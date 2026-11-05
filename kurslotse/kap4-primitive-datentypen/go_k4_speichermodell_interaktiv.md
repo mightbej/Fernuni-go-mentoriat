@@ -1,6 +1,6 @@
 # Speichermodell: Name, Typ und Adresse in Go
 
-Die Seite zeigt, dass eine Variable ein Stück Hauptspeicher mit einem Namen ist. Der Typ legt fest, wie viele Zellen zur Variable gehören und wie ihre Bits zu lesen sind. Schritt 1 führt ein Programm mit acht Zeilen aus und zeigt dabei Hauptspeicher und Namenstabelle im Modell. Schritt 2 zeigt einen Wert in vier Schreibweisen. Schritt 3 liest ein Bitmuster mit vier verschiedenen Typen. Die Seite gehört zu Abschnitt 2.2 und zu den Abschnitten 4.3.1 bis 4.3.4 des Kurstexts.
+Die Seite zeigt, dass eine Variable ein Stück Hauptspeicher mit einem Namen ist. Der Typ legt fest, wie viele Zellen zur Variable gehören und wie ihre Bits zu lesen sind. Schritt 1 führt ein Programm mit acht Zeilen aus und zeigt dabei Hauptspeicher und Namenstabelle im Modell. Schritt 2 zeigt kurz, dass zwei Literale denselben Wert haben können, und verweist für die vier Zahlensysteme auf die Lektion „Bytes und Zeichen“. Schritt 3 liest ein Bitmuster mit vier verschiedenen Typen. Die Seite gehört zu Abschnitt 2.2 und zu den Abschnitten 4.3.1 bis 4.3.4 des Kurstexts.
 
 Die Seite hat sechs Reiter. Sichtbar ist immer nur ein Schritt.
 
@@ -25,7 +25,8 @@ Reiter: worum
 ### Aufbau der Darstellung
 
 - Zu sehen sind zwei Karten mit Text. Eine Demo gibt es hier nicht.
-- Die erste Karte erklärt Zelle, Adresse und Namenstabelle im Modell, mit dem Satz, dass es diese Tabelle so nicht gibt. Eine nummerierte Liste nennt, was die Namenstabelle zum Namen `a` angibt: die Adresse und den Typ.
+- Die erste Karte beginnt mit dem Satz aus Abschnitt 2.2: Jede Variable belegt im Rechner Speicherplatz. Der Speicherplatz besteht aus binären Speicherelementen, von denen jedes genau zwei Werte annehmen kann: 0 oder 1.
+- Danach erklärt die Karte Zelle, Adresse und Namenstabelle im Modell, mit dem Satz, dass es diese Tabelle so nicht gibt. Eine nummerierte Liste nennt, was die Namenstabelle zum Namen `a` angibt: die Adresse und den Typ.
 - Eine Liste nennt zwei HTML-Seiten, die dem Modell vorausgehen: „Variablen, Typen und Speicher“ zu Abschnitt 2.2 und den Exkurs „Speichern und Rechnen im Rechner“.
 - Ein gelber Kasten sagt, dass das Modell vereinfacht.
 - Die zweite Karte enthält eine Tabelle mit sechs Typen: `int8`, `int16`, `int32`, `int64`, `float64` und `bool`. Spalten: Typ, Bits, Zellen im Hauptspeicher und was in den Zellen steht. Die Zeilen von `int8` und `int32` sind markiert, weil das Programm in Schritt 1 diese zwei Typen benutzt.
@@ -84,22 +85,15 @@ Reiter: schreibweisen
 
 ### Aufbau der Darstellung
 
-- Zu sehen ist eine einzelne Zelle mit acht Bits als Knöpfen. Über jedem Bit steht seine Wertigkeit von 128 bis 1.
-- Darüber stehen vier Knöpfe mit Beispielen: 01111011, 01000001, 11111111 und 00001000.
-- Unter den Bits stehen zwei Zeilen mit Gruppen. Vier Bits ergeben eine Hexadezimalziffer. Drei Bits ergeben eine Oktalziffer, für die linke Oktalziffer bleiben zwei Bits.
-- Darunter steht eine Tabelle mit vier Zeilen: Dezimalsystem, Binärsystem, Oktalsystem und Hexadezimalsystem. Spalten: Zahlensystem, Literal im Quelltext, Formatverb für `fmt.Printf` und Ausgabe.
-- Für 01111011: dezimal `123`, binär `0b01111011`, oktal `0o173`, hexadezimal `0x7b`. Die Formatverben sind `%d`, `%b`, `%o` und `%x`. Die Ausgaben sind `123`, `1111011`, `173` und `7b`.
-- Die Ausgabe mit `%b` lässt führende Nullen weg. Die Ausgabe hat kein Präfix wie `0x`.
-- Der Kurstext nennt in Abschnitt 4.3.3 die Literale `123` und `0x7b`: zwei Schreibweisen, ein Wert. Der Compiler rechnet jede Schreibweise in ein Bitmuster um.
-- Ein gelber Kasten warnt: Auch eine führende `0` ohne Buchstaben leitet eine Oktalzahl ein. `0173` hat den Wert 123, `173` den Wert 173.
-- Der Schritt endet mit einem Link auf die HTML-Seite „Zahlensysteme in Go“.
+- Zu sehen ist eine Karte mit zwei Absätzen Text. Eine Demo gibt es hier nicht.
+- Der erste Absatz: Im Quelltext lässt sich dieselbe Zahl auf mehrere Arten schreiben. `123` und `0x7b` sind zwei Literale für denselben Wert. Der Compiler rechnet jede Schreibweise in dasselbe Bitmuster um. In der Zelle kommt nur der Wert an.
+- Der zweite Absatz verweist mit einem Link auf die Lektion „Bytes und Zeichen“, Schritt 2 „Literale“. Dort stehen die Literale in den vier Zahlensystemen dezimal, binär, oktal und hexadezimal mit einer Demo.
+- Der Kurstext behandelt Literale und die syntaktische und semantische Ebene in den Abschnitten 4.3.1 bis 4.3.3. Für 123 lauten die Literale `123`, `0b01111011`, `0o173` und `0x7b`.
 
 ### Handgriffe
 
-- Ein Bit anklicken: Es wechselt zwischen 0 und 1. Gruppen und Tabelle rechnen sofort mit.
-- Einen der vier Knöpfe mit Beispielen wählen.
-- Die Zelle ist dieselbe wie in Schritt 3. Ein Bitmuster, das hier eingestellt ist, steht auch dort.
-- Ein Typ lässt sich in diesem Schritt nicht wählen. Die Zelle wird als Zahl ohne Vorzeichen von 0 bis 255 gezeigt.
+- Dem Link zur Lektion „Bytes und Zeichen“ folgen.
+- In diesem Schritt lässt sich nichts ausprobieren.
 
 ### Abschnitte des Kurstexts
 
@@ -113,7 +107,7 @@ Reiter: typen
 
 ### Aufbau der Darstellung
 
-- Zu sehen ist die Zelle aus Schritt 2 mit acht Bits als Knöpfen.
+- Zu sehen ist eine einzelne Zelle mit acht Bits als Knöpfen. Darüber steht: „Ein Klick auf ein Bit schaltet es um.“
 - Darüber stehen vier Knöpfe mit Beispielen: 01111011, 01000001, 11111111 und 00000001.
 - Unter den Bits stehen vier Knöpfe für die Lesart: „als int8“, „als uint8“, „als Zeichen“ und „als bool“. Die gewählte Lesart ist grün.
 - Darunter steht, welchen Wert das Bitmuster in dieser Lesart hat.
@@ -144,9 +138,9 @@ Reiter: aufgaben
 ### Aufbau der Darstellung
 
 - Zu sehen sind zwei Karten mit Text. Eine Demo gibt es hier nicht.
-- Die erste Karte heißt „Erst vorhersagen, dann ausprobieren“ und stellt acht Aufgaben. Vor jeder Aufgabe steht ein Link „In Schritt 1 lösen“, „In Schritt 2 lösen“ oder „In Schritt 3 lösen“, der diesen Schritt öffnet; die Demo behält dabei ihren Stand. Die Aufgaben 1 bis 5 gehören zu Schritt 1, Aufgabe 6 gehört zu Schritt 2, die Aufgaben 7 und 8 gehören zu Schritt 3.
+- Die erste Karte heißt „Erst vorhersagen, dann ausprobieren“ und stellt sieben Aufgaben. Vor jeder Aufgabe steht ein Link „In Schritt 1 lösen“ oder „In Schritt 3 lösen“, der diesen Schritt öffnet; die Demo behält dabei ihren Stand. Die Aufgaben 1 bis 5 gehören zu Schritt 1, die Aufgaben 6 und 7 gehören zu Schritt 3.
 - Unter jeder Aufgabe steht eine aufklappbare „Antwort“. Sie ist verdeckt, bis der Student sie aufklappt.
-- Die Antworten: Aufgabe 1: 5 Zellen. Aufgabe 2: 23. Aufgabe 3: 1000 braucht 10 Bit. Aufgabe 4: Nein, `c` hat eine eigene Zelle. Aufgabe 5: −125. Aufgabe 6: `0xff` und `0o377`. Aufgabe 7: −1 und 255. Aufgabe 8: 01100001, das ist die Nummer 97.
+- Die Antworten: Aufgabe 1: 5 Zellen. Aufgabe 2: 23. Aufgabe 3: 1000 braucht 10 Bit. Aufgabe 4: Nein, `c` hat eine eigene Zelle. Aufgabe 5: −125. Aufgabe 6: −1 und 255. Aufgabe 7: 01100001, das ist die Nummer 97.
 - Fragt der Student nach einer Aufgabe, deren Antwort er noch nicht aufgeklappt hat, bekommt er einen Hinweis auf den Weg und nicht gleich das Ergebnis.
 - Die zweite Karte nennt die vier HTML-Seiten mit dem Speichermodell: diese zu Kapitel 4, dann Arrays in Kapitel 6, Zeiger in Kapitel 7 und Verbund in Kapitel 8.
 - Am Ende des Schritts steht „Nächste Schritte“:
@@ -156,14 +150,13 @@ Reiter: aufgaben
 ### Handgriffe
 
 - Eine „Antwort“ aufklappen.
-- Für eine Aufgabe mit den Reitern oben zu Schritt 1, 2 oder 3 wechseln und dort ausprobieren.
+- Für eine Aufgabe mit den Reitern oben zu Schritt 1 oder 3 wechseln und dort ausprobieren.
 - Den Links zu den drei anderen HTML-Seiten mit dem Speichermodell folgen.
 - In diesem Schritt selbst lässt sich nichts ausprobieren.
 
 ### Abschnitte des Kurstexts
 
 - 2.2
-- 4.3.1
 - 4.3.4
 
 ## Bezug zum Kurstext
@@ -176,9 +169,9 @@ Reiter: kurstext
 - Eine Tabelle hat je Schritt eine Zeile. Die Spalten: Schritt, Abschnitt im Kurstext mit gedruckten Seiten, was aus dem Kurstext stammt, was nicht im Kurstext steht.
   - Worum es geht, 2.2, Seiten 8–10: Speicherplatz; 4.3.4, Seite 63: Ganzzahl-Typen: Dass eine Variable Speicherplatz aus Speicherelementen belegt, steht in Abschnitt 2.2. Die Tabelle der Ganzzahl-Typen stammt aus Abschnitt 4.3.4. Zellen mit Adressen und die Namenstabelle im Modell mit Name, Typ und Adresse gibt die Lektion dazu.
   - 1 Name, Typ und Adresse, 2.2, Seiten 8–10; 4.3.4, Seite 63: Die Typen und ihre Größe in Bit stammen aus dem Kurstext. Der Hauptspeicher mit den Zellen 100 bis 131 und das Programm Zeile für Zeile gibt die Lektion dazu.
-  - 2 Ein Wert, mehrere Schreibweisen, 4.3.1 bis 4.3.3, Seiten 59–63: Literale: Literale in vier Zahlensystemen und der Unterschied zwischen Literal und Wert stammen aus dem Kurstext. Die Demo gibt die Lektion dazu.
+  - 2 Ein Wert, mehrere Schreibweisen, 4.3.1 bis 4.3.3, Seiten 59–63: Literale: Der Unterschied zwischen Literal und Wert stammt aus dem Kurstext. Die Literale in vier Zahlensystemen behandelt die Lektion „Bytes und Zeichen“.
   - 3 Ein Bitmuster, mehrere Werte, 2.2, Seiten 8–10; 4.3.5, Seiten 64–66: Zweierkomplement: Dass der Typ festlegt, wie die Bits gelesen werden, steht in Abschnitt 2.2. Das Lesen derselben Zelle als int8, uint8, Zeichen und bool gibt die Lektion dazu.
-  - Aufgaben, kein eigener Abschnitt: Die Aufgaben beziehen sich auf die Abschnitte der Schritte 1 bis 3. Die Aufgaben gibt die Lektion dazu.
+  - Aufgaben, kein eigener Abschnitt: Die Aufgaben beziehen sich auf die Abschnitte der Schritte 1 und 3. Die Aufgaben gibt die Lektion dazu.
 - Unter „Wo das Thema im Kurstext noch vorkommt“ stehen diese Abschnitte:
   - Abschnitt 2.2, Seiten 8–10, Variable als Speicherplatz: Lektion: Variablen, Typen und Speicher, Schritt 4.
   - Abschnitt 3.3.3, Seiten 29–30, Datentyp: Der Typ einer Variable legt ihren Wertebereich fest. Eine Lektion zu diesem Abschnitt gibt es nicht.

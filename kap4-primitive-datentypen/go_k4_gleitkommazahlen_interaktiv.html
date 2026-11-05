@@ -1,0 +1,1002 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="abschnitt" content="4.4.1">
+  <title>Gleitkommazahlen in Go</title>
+  <link rel="stylesheet" href="../stil.css">
+  <style>
+    :root { --bg:#f7f9fc;--card:#fff;--text:#1f2937;--muted:#4b5563;--line:#e5e7eb;--accent:#0f766e;--an:#0f766e;--an-bg:#d1fae5;--exp:#1e40af;--exp-bg:#dbeafe;--rot:#dc2626;--highlight:#fef3c7; }
+    .container { max-width:1200px; }
+    .hero p { opacity:.96; }
+    h3 { margin:18px 0 8px; }
+    code { color:inherit;font-family:Consolas,"Courier New",monospace;font-size:.92rem; }
+    pre { margin:10px 0;background:#1e293b;color:#e2e8f0;border-radius:8px;padding:14px;font-family:Consolas,monospace;font-size:.95rem;line-height:1.5;white-space:pre;overflow-x:auto; }
+    .hinweis { margin:12px 0; }
+    .frage { border-left:4px solid #1e40af;background:#eff6ff;border-radius:8px;padding:12px 14px;margin:12px 0; }
+    .frage ol { margin:6px 0 0; }
+    button { border:1px solid var(--line);border-radius:8px;padding:9px 14px;font-weight:600;cursor:pointer;font-size:.95rem;background:#f3f4f6;color:#111827;font-family:inherit; }
+    button:hover { background:#e5e7eb; }
+    button.code:hover { background:#374151; }
+    button.aktiv { background:var(--accent);color:#fff;border-color:var(--accent); }
+    button.code.gewaehlt { outline:3px solid var(--an);outline-offset:1px; }
+    button:disabled { opacity:.5;cursor:default; }
+    button.code { font-family:Consolas,monospace; }
+    button:focus-visible,a:focus-visible,input:focus,select:focus { outline:2px solid var(--accent);outline-offset:2px; }
+    input[type="text"],select { border:1px solid var(--line);border-radius:8px;padding:9px 10px;font-size:1rem;font-family:Consolas,monospace;width:120px;background:#fff; }
+    select { width:auto; }
+    .zeile { display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0; }
+    .zeile .name, .zeile label { color:var(--muted);font-size:.95rem; }
+    .tabellenrahmen { overflow-x:auto; }
+    table.text { margin:12px 0;font-size:.95rem; }
+    table.text th,table.text td { vertical-align:top; }
+    table.text th { font-weight:600; }
+    table.text td.zahl { font-family:Consolas,monospace;white-space:nowrap; }
+    table.text tr.betont td { background:var(--highlight); }
+    table.text tr.schlecht td { background:#fef2f2; }
+    .fehler { color:var(--rot);font-size:.92rem;min-height:1.4em; }
+    .feld { padding:16px;background:#f8fafc;border:1px solid var(--line);border-radius:10px;margin:12px 0;overflow-x:auto; }
+    .legende { color:var(--muted);font-size:.88rem;text-align:center;margin-top:8px; }
+    .anzeige { display:grid;grid-template-columns:auto 1fr;gap:6px 16px;background:#f8fafc;border:1px solid var(--line);border-radius:8px;padding:14px;font-family:Consolas,monospace;font-size:1.02rem;margin:10px 0;overflow-wrap:anywhere; }
+    .anzeige .name { color:var(--muted);font-family:"Segoe UI",sans-serif;font-size:.95rem; }
+    .meldung { padding:10px 14px;border-radius:8px;border-left:4px solid var(--accent);background:#f0fdfa;margin:10px 0; }
+    .meldung.ueber { border-left-color:var(--rot);background:#fef2f2; }
+    .ausgabe { background:#0f172a;color:#e2e8f0;border-radius:8px;padding:12px 14px;font-family:Consolas,monospace;font-size:1rem;margin:10px 0;white-space:pre;overflow-x:auto; }
+    .ausgabe .wert { background:#475569;color:#fff;white-space:pre; }
+
+    /* Schritt 1: der Punkt im Literal */
+    .punktzeile { font:1.4rem Consolas,monospace;white-space:nowrap;overflow-x:auto;margin:14px 0;padding:4px 0; }
+    .punktzeile span { display:inline-block; }
+    .punktzeile .platz { width:.5em;color:var(--exp); }
+    .punktzeile .platz.punkt { background:var(--exp-bg); }
+    .punktzeile .ziffer { width:.7em; }
+    .punktzeile .ziffer.leer { color:#94a3b8; }
+    .literalwert { text-align:center;font-family:Consolas,monospace;font-size:1.15rem;overflow-wrap:anywhere; }
+
+    /* Schritt 2: Vorzeichen, Mantisse und Exponent im Modell */
+    .teile { display:flex;justify-content:center;align-items:flex-end;gap:18px;flex-wrap:wrap; }
+    .teil { display:flex;flex-direction:column;align-items:center;gap:6px; }
+    .teilname { color:var(--muted);font-size:.9rem; }
+    .bitreihe { display:flex;gap:6px; }
+    .bitzelle { display:flex;flex-direction:column;align-items:center;gap:4px;width:48px; }
+    .bitzelle .gewicht { font-family:Consolas,monospace;font-size:.85rem;color:var(--muted); }
+    .bitzelle.an .gewicht { color:#111827;font-weight:700; }
+    .bitzelle button { width:100%;padding:4px 0;font-family:Consolas,monospace;font-size:1.6rem;line-height:1.2;font-weight:700;background:#fff;color:#9ca3af;border:2px solid #cbd5e1; }
+    .bitzelle.an button { background:var(--an-bg);color:#111827;border-color:var(--an); }
+    .bitzelle button:disabled { cursor:default;opacity:1; }
+    .vorkomma { font-family:Consolas,monospace;font-size:1.6rem;font-weight:700;padding-bottom:6px; }
+    .expfeld { display:flex;align-items:center;gap:6px; }
+    .expwert { font-family:Consolas,monospace;font-size:1.6rem;font-weight:700;min-width:64px;text-align:center;padding:4px 8px;background:var(--exp-bg);border:2px solid var(--exp);border-radius:8px; }
+    .vzknopf { font-family:Consolas,monospace;font-size:1.6rem;font-weight:700;min-width:52px;padding:4px 0; }
+    .rund { min-width:42px;font-size:1.2rem;font-family:Consolas,monospace; }
+    .bitsumme { font-family:Consolas,monospace;font-size:1.05rem;margin-top:14px;line-height:1.9;text-align:center;overflow-wrap:anywhere; }
+
+    /* Quiz in Schritt 8 */
+    .qfrage { border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:12px 0;background:#fff; }
+    .qfrage h3 { margin:0 0 8px;font-size:1rem; }
+    .qwahl { display:grid;gap:6px; }
+    .qwahl button { text-align:left;font-weight:400;white-space:pre-wrap; }
+    .qwahl.mono button { font-family:Consolas,monospace; }
+    .qwahl button.richtig { background:var(--an-bg);border-color:var(--an); }
+    .qwahl button.falsch { background:#fef2f2;border-color:var(--rot); }
+    .qloesung { margin-top:8px;padding:8px 12px;border-radius:8px;background:#f8fafc;border-left:4px solid var(--accent); }
+    @media (max-width:600px) {
+      .feld { padding:10px 6px; }
+      .teile { justify-content:flex-start;gap:10px; }
+      .bitreihe { gap:3px; }
+      .bitzelle { width:30px; }
+      .bitzelle .gewicht { font-size:.62rem; }
+      .bitzelle button { font-size:1.1rem; }
+      .vorkomma, .expwert, .vzknopf { font-size:1.15rem; }
+      table.text th,table.text td { padding:6px 6px; }
+      input[type="text"] { width:96px; }
+    }
+
+    /* Reiter und Stufen: sichtbar ist immer nur eine Stufe */
+    .tabs { display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px; }
+    .tab:hover { background:#ecfdf5; }
+    .tab.active { background:var(--accent);color:#fff;border-color:var(--accent); }
+    .stufe { display:none; }
+    .stufe.active { display:block; }
+    .nav { display:flex;justify-content:space-between;gap:10px;margin:6px 0 18px; }
+    .zurueck { display:inline-block;margin:4px 0 24px;color:var(--muted);font-size:.95rem; }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <div class="hero">
+    <h1>Gleitkommazahlen</h1>
+    <p>Eine Gleitkommazahl ist eine Näherung einer reellen Zahl mit endlich vielen Stellen. Die Lektion zeigt, wie du sie schreibst, wie sie gespeichert wird, wie du mit ihr rechnest, wie du sie ausgibst und wo ihre Grenzen liegen.</p>
+  </div>
+
+  <div class="tabs" id="tabs">
+    <button type="button" class="tab active" data-stufe="0">Wo wir stehen</button>
+    <button type="button" class="tab" data-stufe="1">Worum es geht</button>
+    <button type="button" class="tab" data-stufe="2">1 Literale</button>
+    <button type="button" class="tab" data-stufe="3">2 Mantisse und Exponent</button>
+    <button type="button" class="tab" data-stufe="4">3 Im Modell rechnen</button>
+    <button type="button" class="tab" data-stufe="5">4 float32 und float64</button>
+    <button type="button" class="tab" data-stufe="6">5 Rechnen</button>
+    <button type="button" class="tab" data-stufe="7">6 Grenzen</button>
+    <button type="button" class="tab" data-stufe="8">7 Ausgabe</button>
+    <button type="button" class="tab" data-stufe="9">8 Quiz</button>
+    <button type="button" class="tab" data-stufe="10">9 Selbst ausprobieren</button>
+    <button type="button" class="tab" data-stufe="11">10 Bezug zum Kurstext</button>
+  </div>
+
+  <section class="stufe active" id="stufe-0">
+    <div class="card">
+      <h2>Wo wir stehen</h2>
+      <p>Diese Lektion baut auf drei früheren auf. Beantworte die drei Fragen, bevor du weitergehst. Wenn dir eine Antwort nicht einfällt, führt dich der Hinweis zur passenden Lektion.</p>
+      <div class="frage"><strong>Was du schon kennst</strong>
+        <ol>
+          <li><code>fmt.Println(7 / 2)</code> gibt <code>3</code> aus. Warum nicht 3,5?
+            <details><summary>Auflösung</summary>Beide Operanden sind ganze Zahlen. Die Division zweier ganzer Zahlen liefert wieder eine ganze Zahl, der Rest fällt weg. Das zeigt die Lektion <a href="go_k4_ganzzahlen_rechnen_interaktiv.html">Rechnen mit Ganzzahlen</a>.</details></li>
+          <li>Was gibt <code>fmt.Println(7 &gt; 3)</code> aus, und welchen Typ hat der Wert?
+            <details><summary>Auflösung</summary><code>true</code>, einen Wert vom Typ <code>bool</code>. Ein Vergleich liefert immer einen Wahrheitswert. Das zeigt die Lektion <a href="go_k4_wahrheitswerte_interaktiv.html">Wahrheitswerte</a>.</details></li>
+          <li>Welchen Wert hat das Byte 0000 0101?
+            <details><summary>Auflösung</summary>5. Zwei Bits stehen auf 1, sie haben die Wertigkeiten 4 und 1. Das zeigt die Lektion <a href="go_k4_bytes_zeichen_interaktiv.html#bits">Bytes und Zeichen</a> in Schritt 1.</details></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" disabled>Zurück</button>
+      <button type="button" class="knopf aktiv" data-gehe="1">Weiter zu „Worum es geht“</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-1">
+    <div class="card">
+      <h2>Worum es geht</h2>
+      <p>Viele Größen sind keine ganzen Zahlen: ein Radius von 2,5 Metern, eine Temperatur von −0,5 Grad oder die Kreiszahl π. Für solche Werte bietet Go Gleitkommazahlen. Eine Gleitkommazahl ist eine Näherung einer reellen Zahl, denn sie hat nur endlich viele Stellen.</p>
+      <p>Go kennt zwei Typen für Gleitkommazahlen: <code>float32</code> und <code>float64</code>. In der Praxis nutzt man <code>float64</code>. Dass eine Gleitkommazahl nur endlich viele Stellen hat, hat Folgen: In Go ergibt 0.1 + 0.2 nicht genau 0.3. Die Lektion zeigt, warum das so ist und wie du damit umgehst.</p>
+
+      <h3>Wie die Lektion vorgeht</h3>
+      <p>Die Lektion hat neun Schritte:</p>
+      <ul>
+        <li><strong>Schritt 1, Literale:</strong> wie du eine Gleitkommazahl im Quelltext schreibst, zum Beispiel <code>3.14</code> oder <code>1e3</code>.</li>
+        <li><strong>Schritt 2, Mantisse und Exponent:</strong> wie eine Gleitkommazahl im Speicher liegt, gezeigt an einem Modell mit wenigen Bits.</li>
+        <li><strong>Schritt 3, Im Modell rechnen:</strong> wie beim Rechnen mit gespeicherten Zahlen Fehler entstehen und wachsen.</li>
+        <li><strong>Schritt 4, float32 und float64:</strong> was die beiden Typen unterscheidet.</li>
+        <li><strong>Schritt 5, Rechnen:</strong> welche Operatoren es gibt und warum Go Gleitkommazahlen und ganze Zahlen nicht mischt.</li>
+        <li><strong>Schritt 6, Grenzen:</strong> warum 0.1 + 0.2 nicht 0.3 ergibt und wie du zwei Gleitkommazahlen vergleichst.</li>
+        <li><strong>Schritt 7, Ausgabe:</strong> wie <code>fmt.Printf</code> eine Gleitkommazahl mit einer festen Anzahl von Nachkommastellen ausgibt.</li>
+        <li><strong>Schritt 8, Quiz:</strong> vier Fragen zu dieser Lektion.</li>
+        <li><strong>Schritt 9, Selbst ausprobieren:</strong> ein Programm für Fläche und Umfang eines Kreises sowie drei weitere kleine Programme.</li>
+      </ul>
+
+      <div class="hinweis">Auf dieser HTML-Seite läuft kein Go, der Browser rechnet. Die Programme und ihre Ausgaben sind mit Go 1.26 geprüft.</div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="0">Zurück zu „Wo wir stehen“</button>
+      <button type="button" class="knopf aktiv" data-gehe="2">Weiter zu Schritt 1</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-2">
+    <div class="card">
+      <h2>Schritt 1: Literale</h2>
+      <p>Ein Gleitkomma-Literal ist eine Gleitkommazahl, die direkt im Quelltext steht. Den ganzzahligen Anteil trennt ein Punkt vom Nachkommaanteil, kein Komma: <code>3.14</code> bedeutet 3,14.</p>
+      <h3>Mit einem Exponenten</h3>
+      <p>Nach <code>e</code> oder <code>E</code> folgt ein Exponent zur Basis 10. <code>1e3</code> bedeutet 1 · 10<sup>3</sup> = 1000, <code>28.5e6</code> bedeutet 28,5 · 10<sup>6</sup> = 28.500.000. Ein positiver Exponent verschiebt den Punkt um die angegebene Zahl von Stellen nach rechts, ein negativer nach links. So steht <code>2.5e-2</code> für den Wert 0,025.</p>
+      <h3>Woran Go ein Gleitkomma-Literal erkennt</h3>
+      <ul>
+        <li>Ein Gleitkomma-Literal enthält einen Punkt, ein <code>e</code> oder ein <code>E</code>. <code>25</code> ist deshalb ein Integer-Literal, <code>25.0</code> und <code>25e0</code> sind Gleitkomma-Literale.</li>
+        <li>Ist der ganzzahlige Anteil oder der Nachkommaanteil null, darf er fehlen: <code>.25</code> bedeutet 0.25, <code>867.</code> bedeutet 867.0.</li>
+        <li>Der Exponent darf ein Vorzeichen haben: <code>2.5e+3</code> und <code>2.5E3</code> bedeuten beide 2500.</li>
+        <li>Ein Unterstrich darf lange Ziffernfolgen gliedern, zum Beispiel <code>1_000.5</code>.</li>
+      </ul>
+      <h3>Ausprobieren: den Punkt verschieben</h3>
+      <div class="zeile">
+        <label for="literalBasis">Zahl vor e</label><select id="literalBasis"><option>1</option><option>3.14</option><option>28.5</option><option>0.25</option></select>
+        <label for="literalExponent">Exponent</label><input id="literalExponent" type="range" min="-6" max="6" value="3">
+        <label for="literalE">Zeichen</label><select id="literalE"><option>e</option><option>E</option></select>
+      </div>
+      <div class="feld" aria-live="polite">
+        <div class="literalwert" id="literalGleichung"></div>
+        <div class="punktzeile" id="literalPunkt"></div>
+        <div class="legende" id="literalWeg"></div>
+      </div>
+      <p>Die schwarzen Ziffern bleiben stehen, graue Nullen füllen freie Stellen auf. Der blau markierte Punkt wandert um so viele Stellen, wie der Exponent angibt.</p>
+      <div class="frage"><strong>Teste dich</strong>
+        <ol>
+          <li>Welchen Wert hat das Literal <code>4.2e-3</code>?
+            <details><summary>Auflösung</summary>0,0042. Der Exponent −3 verschiebt den Punkt um drei Stellen nach links: 4,2 · 10<sup>−3</sup> = 0,0042.</details></li>
+          <li>Welches der drei Literale ist kein Gleitkomma-Literal: <code>100</code>, <code>100.</code> oder <code>1e2</code>?
+            <details><summary>Auflösung</summary><code>100</code>. Es enthält weder einen Punkt noch ein <code>e</code> und ist deshalb ein Integer-Literal. <code>100.</code> und <code>1e2</code> haben beide den Wert 100, sind aber Gleitkomma-Literale.</details></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="1">Zurück zu „Worum es geht“</button>
+      <button type="button" class="knopf aktiv" data-gehe="3">Weiter zu Schritt 2</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-3">
+    <div class="card">
+      <h2>Schritt 2: Mantisse und Exponent</h2>
+      <p>Im Speicher liegt eine Gleitkommazahl als Bitmuster aus drei Teilen:</p>
+      <ul>
+        <li><strong>Vorzeichen:</strong> ein Bit für plus oder minus.</li>
+        <li><strong>Mantisse:</strong> eine Binärzahl, die mit 0,1 beginnt. Ihr Wert liegt deshalb zwischen 1/2 und 1. Die Bits nach dem Komma haben die Wertigkeiten 1/2, 1/4, 1/8 und so weiter.</li>
+        <li><strong>Exponent:</strong> eine ganze Zahl. Er gibt an, mit welcher Zweierpotenz die Mantisse multipliziert wird.</li>
+      </ul>
+      <p>Der Wert der Zahl ist Mantisse · 2<sup>Exponent</sup>. Ein Beispiel: Die Mantisse 0,1 hat den Wert 1/2. Mit dem Exponenten 1 ergibt sie 1/2 · 2<sup>1</sup> = 1. Der Exponent verschiebt also das Komma der Binärzahl. Daher kommt der Name Gleitkommazahl.</p>
+      <p>Die Null bildet eine Ausnahme: Für sie gibt es keine Mantisse, die mit 0,1 beginnt.</p>
+
+      <h3>Das Modell dieser Lektion</h3>
+      <p>Im Modell hat die Mantisse 8 Bit, und der Exponent reicht von −12 bis 12. Einen solchen Typ gibt es in Go in Wirklichkeit nicht. Das Modell hat bewusst so wenige Stellen, damit du die Lücken zwischen den darstellbaren Zahlen siehst. <code>float64</code> verwendet für die Mantisse 52 Bit. Dort sind die Lücken viel kleiner, aber es gibt sie ebenfalls.</p>
+      <p>Wie groß eine Lücke ist, hängt vom Exponenten ab. Das letzte Bit der Mantisse hat die Wertigkeit 1/256. Zwei benachbarte darstellbare Zahlen liegen deshalb 1/256 · 2<sup>Exponent</sup> auseinander, beim Exponenten 0 also 1/256.</p>
+      <p>Fällt eine Zahl in eine Lücke, speichert das Modell eine Nachbarzahl. Diese Abweichung heißt Darstellungsfehler. Das Modell schneidet dazu die überzähligen Stellen ab, genau wie die Beispiele im Kurstext. Go dagegen rundet zur nächsten darstellbaren Zahl.</p>
+
+      <h3>Ausprobieren: eine Zahl speichern</h3>
+      <div class="zeile">
+        <label for="eingabe">Zahl</label>
+        <input id="eingabe" type="text" value="0,67" aria-label="Zahl, die im Modell gespeichert werden soll">
+        <button type="button" class="aktiv" id="speichere">speichern</button>
+        <button type="button" class="code" data-zahl="2/3">2/3</button>
+        <button type="button" class="code" data-zahl="0,67">0,67</button>
+        <button type="button" class="code" data-zahl="0,1">0,1</button>
+        <button type="button" class="code" data-zahl="0,5">0,5</button>
+        <button type="button" class="code" data-zahl="100,3">100,3</button>
+      </div>
+      <div class="fehler" id="fehlerA"></div>
+      <div class="feld">
+        <div class="teile">
+          <div class="teil"><span class="teilname">Vorzeichen</span><button class="vzknopf" id="vz" type="button" aria-label="Vorzeichen umschalten">+</button></div>
+          <div class="teil"><span class="teilname">Mantisse, über jedem Bit die Wertigkeit</span>
+            <div class="bitreihe"><span class="vorkomma">0,</span><span class="bitreihe" id="bitreihe"></span></div></div>
+          <div class="teil"><span class="teilname">Exponent</span>
+            <div class="expfeld"><button class="rund" id="expMinus" type="button" aria-label="Exponent um 1 vermindern">−</button><span class="expwert" id="expwert"></span><button class="rund" id="expPlus" type="button" aria-label="Exponent um 1 erhöhen">+</button></div></div>
+        </div>
+        <div class="bitsumme" id="bitsumme"></div>
+        <div class="legende">Ein Klick auf ein Bit schaltet es um. Das erste Bit der Mantisse ist immer 1.</div>
+      </div>
+      <div class="anzeige">
+        <span class="name">Eingegeben</span><span id="aEin"></span>
+        <span class="name">Gespeichert</span><span id="aGesp"></span>
+        <span class="name">Darstellungsfehler</span><span id="aFehler"></span>
+        <span class="name">Abstand zur nächstgrößeren Zahl</span><span id="aAbstand"></span>
+      </div>
+
+      <div class="frage"><strong>Teste dich</strong>
+        <ol>
+          <li>Welchen Wert hat im Modell die Mantisse 0,11000000 mit dem Exponenten 2?
+            <details><summary>Auflösung</summary>3. Die Mantisse hat den Wert 1/2 + 1/4 = 3/4. Mit dem Exponenten 2 ergibt das 3/4 · 2<sup>2</sup> = 3/4 · 4 = 3.</details></li>
+          <li>Wie weit liegen im Modell zwei benachbarte darstellbare Zahlen mit dem Exponenten 3 auseinander?
+            <details><summary>Auflösung</summary>1/32 = 0,03125. Das letzte Bit der Mantisse hat die Wertigkeit 1/256. Mit dem Exponenten 3 ergibt das 1/256 · 2<sup>3</sup> = 8/256 = 1/32.</details></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="2">Zurück zu Schritt 1</button>
+      <button type="button" class="knopf aktiv" data-gehe="4">Weiter zu Schritt 3</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-4">
+    <div class="card">
+      <h2>Schritt 3: Im Modell rechnen</h2>
+      <p>Ein Programm rechnet mit den gespeicherten Werten, nicht mit den Zahlen, die du eingegeben hast. Beim Speichern des Ergebnisses entsteht ein neuer Darstellungsfehler. Im Modell aus Schritt 2 lässt sich das genau verfolgen. Drei Fälle sind wichtig:</p>
+      <ul>
+        <li><strong>Zwei fast gleich große Zahlen subtrahieren:</strong> Die vorderen Stellen heben sich auf, übrig bleibt vor allem der Fehler. Im Verhältnis zum Ergebnis kann er groß sein, obwohl beide Zahlen recht genau gespeichert waren.</li>
+        <li><strong>Eine kleine Zahl zu einer großen addieren:</strong> Ist die kleine Zahl kleiner als die Lücke beim Exponenten der großen Zahl, fällt sie beim Speichern des Ergebnisses ganz weg.</li>
+        <li><strong>Eine Zahl vervielfachen:</strong> Der Darstellungsfehler wird mit vervielfacht. Deshalb ergibt 3 · 2/3 im Modell nicht genau 2.</li>
+      </ul>
+
+      <h3>Ausprobieren: im Modell rechnen</h3>
+      <p>Wähle eine Rechnung. Die Tabelle zeigt beide Zahlen, wie das Modell sie speichert, das Ergebnis im Modell, das wahre Ergebnis und die Abweichung.</p>
+      <div class="zeile"><span class="name">Rechnung:</span>
+        <button type="button" class="code" data-r="0,67|-|2/3">0,67 − 2/3</button>
+        <button type="button" class="code" data-r="0,67|+|2/3">0,67 + 2/3</button>
+        <button type="button" class="code" data-r="3|*|2/3">3 · 2/3</button>
+        <button type="button" class="code" data-r="100|+|0,2">100 + 0,2</button>
+      </div>
+      <div class="tabellenrahmen">
+      <table class="text">
+        <thead><tr><th></th><th>Mantisse und Exponent</th><th>Wert</th></tr></thead>
+        <tbody id="rtab"></tbody>
+      </table>
+      </div>
+      <div class="meldung" id="rmeldung"></div>
+
+      <div class="frage"><strong>Teste dich</strong>
+        <ol>
+          <li>Was ergibt im Modell 3 · 1/3?
+            <details><summary>Auflösung</summary>0,99609375. Das Modell speichert 1/3 als 0,10101010 · 2<sup>−1</sup> = 0,33203125, also etwas zu klein. Das Dreifache 0,99609375 lässt sich als 0,11111111 · 2<sup>0</sup> darstellen. Das wahre Ergebnis 1 erreicht das Modell nicht.</details></li>
+          <li>Was ergibt im Modell 200 + 0,5?
+            <details><summary>Auflösung</summary>200. Die Zahl 200 hat den Exponenten 8. Zwei darstellbare Zahlen liegen dort 1/256 · 2<sup>8</sup> = 1 auseinander. Der Summand 0,5 ist kleiner als diese Lücke und fällt beim Abschneiden weg.</details></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="3">Zurück zu Schritt 2</button>
+      <button type="button" class="knopf aktiv" data-gehe="5">Weiter zu Schritt 4</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-5">
+    <div class="card">
+      <h2>Schritt 4: float32 und float64</h2>
+      <p>Go bietet zwei Typen für Gleitkommazahlen. Sie unterscheiden sich darin, wie viele Bits für Exponent und Mantisse bereitstehen:</p>
+      <div class="tabellenrahmen">
+      <table class="text">
+        <thead><tr><th>Typ</th><th>Bits</th><th>Vorzeichen</th><th>Exponent</th><th>Mantisse</th><th>Genauigkeit</th></tr></thead>
+        <tbody>
+          <tr><td><code>float32</code></td><td>32</td><td>1 Bit</td><td>8 Bit</td><td>23 Bit</td><td>etwa 7 Dezimalziffern</td></tr>
+          <tr><td><code>float64</code></td><td>64</td><td>1 Bit</td><td>11 Bit</td><td>52 Bit</td><td>etwa 16 Dezimalziffern</td></tr>
+          <tr class="betont"><td>Modell aus Schritt 2</td><td></td><td>1 Bit</td><td>−12 bis 12</td><td>8 Bit</td><td>etwa 2 Dezimalziffern</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p>Verwende in der Praxis <code>float64</code>. Bei <code>float32</code> wachsen Rundungsfehler beim Rechnen schnell an. Ein Gleitkomma-Literal ohne Typangabe hat in Go den Typ <code>float64</code>: Nach <code>r := 2.5</code> hat <code>r</code> den Typ <code>float64</code>.</p>
+      <p><code>fmt.Println</code> gibt eine Gleitkommazahl mit so vielen Ziffern aus, wie nötig sind, um den gespeicherten Wert in seinem Typ eindeutig zu bestimmen. Bei <code>float32</code> sind das weniger Ziffern als bei <code>float64</code>.</p>
+
+      <h3>Ausprobieren: ein Wert in zwei Typen</h3>
+      <div class="zeile"><span class="name">Literal:</span>
+        <button type="button" class="code" data-typ="0">3.14159265358979</button>
+        <button type="button" class="code" data-typ="1">123456.789</button>
+        <button type="button" class="code" data-typ="2">0.1</button>
+      </div>
+      <div class="tabellenrahmen">
+      <table class="text">
+        <thead><tr><th>Deklaration</th><th><code>fmt.Println</code> gibt aus</th><th>Gespeichert, auf 20 Nachkommastellen</th></tr></thead>
+        <tbody id="typtab"></tbody>
+      </table>
+      </div>
+      <div class="meldung" id="typsatz"></div>
+      <div class="frage"><strong>Teste dich</strong>
+        <ol>
+          <li><code>x</code> hat den Typ <code>float32</code> und den Wert <code>2.718281828</code>. Was gibt <code>fmt.Println(x)</code> eher aus: <code>2.7182817</code> oder <code>2.718281828</code>?
+            <details><summary>Auflösung</summary><code>2.7182817</code>. <code>float32</code> stellt nur etwa 7 Dezimalziffern genau dar. Die achte Ziffer weicht schon ab. Mit <code>float64</code> gibt Go <code>2.718281828</code> aus.</details></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="4">Zurück zu Schritt 3</button>
+      <button type="button" class="knopf aktiv" data-gehe="6">Weiter zu Schritt 5</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-6">
+    <div class="card">
+      <h2>Schritt 5: Rechnen</h2>
+      <p>Für Gleitkommazahlen gibt es die Operatoren <code>+</code>, <code>-</code>, <code>*</code> und <code>/</code>. Die Division liefert Nachkommastellen: <code>7.0 / 2</code> ergibt 3.5. Bei zwei ganzen Zahlen ergäbe sie 3.</p>
+      <h3>Kein Rest</h3>
+      <p>Den Operator <code>%</code> für den Rest einer Division gibt es nur für ganze Zahlen. Steht er bei einer Gleitkommazahl, übersetzt Go das Programm nicht.</p>
+      <h3>Kein Mischen mit int</h3>
+      <p>Die beiden Operanden eines Operators müssen denselben Typ haben. Eine Ausnahme bilden ganzzahlige Literale wie <code>2</code>: Go passt sie an den Typ <code>float64</code> an, <code>2 * r</code> ist also erlaubt. Eine Variable vom Typ <code>int</code> passt Go dagegen nicht an. Wie du ihren Wert in eine Gleitkommazahl umwandelst, zeigt die Lektion <a href="go_k4_konvertierung_interaktiv.html">Typkonvertierung</a>.</p>
+      <h3>Zwei ganze Zahlen bleiben ganze Zahlen</h3>
+      <p>Bei <code>var y float64 = 7 / 2</code> sind beide Operanden ganzzahlige Literale. Go rechnet deshalb zuerst 7 / 2 = 3 als Division ganzer Zahlen und weist <code>y</code> dann den Wert 3 zu. Mit <code>7.0 / 2</code> ergibt sich 3.5.</p>
+
+      <h3>Ausprobieren: welche Rechnung übersetzt Go?</h3>
+      <div class="zeile"><span class="name">Rechnung für y:</span>
+        <button type="button" class="code" data-rechnung="0">x / 2</button>
+        <button type="button" class="code" data-rechnung="1">x - 0.5</button>
+        <button type="button" class="code" data-rechnung="2">x * 1.5</button>
+        <button type="button" class="code" data-rechnung="3">7.0 / 2</button>
+        <button type="button" class="code" data-rechnung="4">7 / 2</button>
+        <button type="button" class="code" data-rechnung="5">x % 2</button>
+        <button type="button" class="code" data-rechnung="6">x * n</button>
+      </div>
+      <pre id="rechenCode"></pre>
+      <div class="meldung" id="rechenErgebnis"></div>
+      <div class="frage"><strong>Teste dich</strong>
+        <ol>
+          <li><code>m</code> hat den Typ <code>float64</code> und den Wert 9. Was ergibt <code>m / 4</code>?
+            <details><summary>Auflösung</summary>2.25. Go passt das Literal <code>4</code> an <code>float64</code> an und rechnet mit Nachkommastellen.</details></li>
+          <li>Dazu hat <code>k</code> den Typ <code>int</code> und den Wert 4. Übersetzt Go <code>m / k</code>?
+            <details><summary>Auflösung</summary>Nein. Go meldet <code>invalid operation: m / k (mismatched types float64 and int)</code>, denn die Typen der Operanden passen nicht zusammen.</details></li>
+          <li>Welchen Wert hat <code>z</code> nach <code>var z float64 = 9 / 4</code>?
+            <details><summary>Auflösung</summary>2. Beide Operanden sind ganzzahlige Literale, Go rechnet 9 / 4 = 2 als Division ganzer Zahlen. Erst danach wird <code>z</code> der Wert 2 zugewiesen.</details></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="5">Zurück zu Schritt 4</button>
+      <button type="button" class="knopf aktiv" data-gehe="7">Weiter zu Schritt 6</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-7">
+    <div class="card">
+      <h2>Schritt 6: Grenzen</h2>
+      <p>Die Zahl 0,1 ist im Binärsystem ein unendlicher periodischer Bruch, genau wie 1/3 im Dezimalsystem. Auch <code>float64</code> speichert deshalb nur eine Näherung. Rechnet ein Programm mit solchen Näherungen, können sich die Fehler aufsummieren. Haben <code>a</code> und <code>b</code> den Typ <code>float64</code> und die Werte 0.1 und 0.2, ergibt <code>a + b</code> den Wert 0.30000000000000004.</p>
+      <h3>Vergleich mit Toleranz</h3>
+      <p>Der Operator <code>==</code> vergleicht die gespeicherten Werte exakt. <code>a + b == 0.3</code> liefert deshalb <code>false</code>, einen Wert vom Typ <code>bool</code>. Prüfe bei berechneten Gleitkommazahlen stattdessen, ob ihr Abstand kleiner als eine kleine Schranke ε ist, also |a + b − 0,3| &lt; ε. In Go speicherst du dafür zuerst die Differenz in einer Variable: <code>var d float64 = a + b - 0.3</code>. Der Betrag von d ist kleiner als ε, wenn d zwischen −ε und ε liegt. Das prüft der Ausdruck <code>d &lt; 1e-9 &amp;&amp; d &gt; -1e-9</code> mit dem Operator <code>&amp;&amp;</code> aus der Lektion <a href="go_k4_wahrheitswerte_interaktiv.html">Wahrheitswerte</a>. Die Schranke muss zur Größenordnung der Zahlen passen.</p>
+      <div class="hinweis">Stehen nur Literale im Vergleich, also <code>0.1 + 0.2 == 0.3</code>, liefert Go <code>true</code>. Go berechnet Ausdrücke aus Konstanten bereits beim Übersetzen exakt. Der Fehler entsteht erst, wenn die Werte in Variablen vom Typ <code>float64</code> stehen.</div>
+      <h3>Zu groß und zu klein</h3>
+      <p>Auch für den Exponenten gibt es nur endlich viele Bits. Wird ein Ergebnis zu groß, entsteht ein Überlauf. <code>float64</code> liefert dann den Wert <code>+Inf</code> für „unendlich“. Wird ein Ergebnis zu klein, entsteht ein Unterlauf, und das Ergebnis ist 0. Hinter <code>//</code> steht, was Go ausgibt:</p>
+      <pre>var gross float64 = 1e308
+fmt.Println(gross * 10)   // +Inf
+var klein float64 = 1e-300
+fmt.Println(klein / 1e100) // 0</pre>
+
+      <h3>Ausprobieren: a + b mit c vergleichen</h3>
+      <p>Der Browser rechnet hier mit 64-Bit-Gleitkommazahlen nach dem Standard IEEE 754, genau wie <code>float64</code> in Go.</p>
+      <div class="zeile">
+        <label for="ga">a</label><input id="ga" type="text" value="0.1">
+        <label for="gb">b</label><input id="gb" type="text" value="0.2">
+        <label for="gc">c</label><input id="gc" type="text" value="0.3">
+        <button type="button" class="aktiv" id="grechne">vergleichen</button>
+      </div>
+      <div class="fehler" id="fehlerC"></div>
+      <div class="tabellenrahmen">
+      <table class="text">
+        <thead><tr><th>Variable</th><th>Gespeicherter Wert, auf 22 Ziffern</th></tr></thead>
+        <tbody id="gtab"></tbody>
+      </table>
+      </div>
+      <pre id="gcode"></pre>
+      <div class="frage"><strong>Teste dich</strong>
+        <ol>
+          <li><code>a</code> hat den Typ <code>float64</code> und den Wert 0.1. Was gibt <code>fmt.Println(a*3 == 0.3)</code> aus?
+            <details><summary>Auflösung</summary><code>false</code>. <code>a*3</code> ergibt 0.30000000000000004, und <code>==</code> vergleicht genau.</details></li>
+          <li><code>d</code> hat den Typ <code>float64</code> und den Wert von <code>a*3 - 0.3</code>. Was gibt <code>fmt.Println(d &lt; 1e-9 &amp;&amp; d &gt; -1e-9)</code> aus?
+            <details><summary>Auflösung</summary><code>true</code>. d ist etwa 0.00000000000000006 und liegt damit zwischen −1e-9 und 1e-9.</details></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="6">Zurück zu Schritt 5</button>
+      <button type="button" class="knopf aktiv" data-gehe="8">Weiter zu Schritt 7</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-8">
+    <div class="card">
+      <h2>Schritt 7: Ausgabe</h2>
+      <p><code>fmt.Println</code> gibt eine Gleitkommazahl im Standardformat ihres Typs aus. Mit <code>fmt.Printf</code> und einem Verb bestimmst du das Format selbst:</p>
+      <ul>
+        <li><strong><code>%v</code>:</strong> das Standardformat wie bei <code>fmt.Println</code>. Der Wert 2.0 erscheint als <code>2</code>.</li>
+        <li><strong><code>%f</code>:</strong> immer sechs Nachkommastellen, zum Beispiel <code>2.000000</code>.</li>
+        <li><strong><code>%.2f</code>:</strong> Der Punkt und die Zahl danach heißen Genauigkeit. Sie bestimmen die Zahl der Nachkommastellen, hier zwei. Die letzte Stelle wird gerundet.</li>
+        <li><strong><code>%8.3f</code>:</strong> Die Zahl direkt nach <code>%</code> heißt Mindestbreite. Der Wert belegt mindestens 8 Zeichen, Punkt und Nachkommastellen zählen mit. Ist er kürzer, stehen links davon Leerzeichen. So lassen sich mehrere Zahlen untereinander am Dezimalpunkt ausrichten.</li>
+      </ul>
+      <h3>Ausprobieren: ein Wert, viele Formate</h3>
+      <p>Der erste Wert zum Ausprobieren ist die Kreiszahl π, auf fünf Nachkommastellen gerundet. Das Programm legt sie mit <code>const pi = 3.14159</code> als Konstante fest. Eine Konstante hat einen festen Wert, den das Programm nicht ändern kann.</p>
+      <div class="zeile"><span class="name">Wert von x:</span><span id="a-wert" class="zeile"></span></div>
+      <div class="zeile"><span class="name">Verb:</span><span id="a-verb" class="zeile"></span></div>
+      <div class="zeile"><span class="name">Mindestbreite:</span><span id="a-breite" class="zeile"></span></div>
+      <div class="zeile"><span class="name">Genauigkeit:</span><span id="a-genau" class="zeile"></span></div>
+      <pre id="a-aufruf"></pre>
+      <div class="ausgabe" id="a-ausgabe" aria-live="polite"></div>
+      <div class="meldung" id="a-satz"></div>
+      <p>Weitere Verben mit Mindestbreite und Genauigkeit zeigt die Lektion <a href="go_k4_printf_interaktiv.html">Formatierte Ausgabe mit fmt.Printf</a>.</p>
+      <div class="frage"><strong>Teste dich</strong>
+        <ol>
+          <li><code>w</code> hat den Typ <code>float64</code> und den Wert 2.71828. Was gibt <code>fmt.Printf("%.1f|%7.3f|\n", w, w)</code> aus?
+            <details><summary>Auflösung</summary><code>2.7|&nbsp;&nbsp;2.718|</code>. <code>%.1f</code> rundet auf eine Nachkommastelle. <code>%7.3f</code> gibt drei Nachkommastellen aus. Das sind 5 Zeichen, deshalb stehen links davon zwei Leerzeichen.</details></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="7">Zurück zu Schritt 6</button>
+      <button type="button" class="knopf aktiv" data-gehe="9">Weiter zu Schritt 8</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-9">
+    <div class="card">
+      <h2>Schritt 8: Quiz</h2>
+      <p>Vier Fragen zu dieser Lektion. Wähle jeweils eine Antwort. Darunter steht sofort, ob sie stimmt und warum.</p>
+      <div id="quiz"></div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="8">Zurück zu Schritt 7</button>
+      <button type="button" class="knopf aktiv" data-gehe="10">Weiter zu Schritt 9</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-10">
+    <div class="card">
+      <h2>Schritt 9: Selbst ausprobieren</h2>
+      <p>Hier stehen vier kleine Programme zu dieser Lektion. Das erste berechnet Fläche und Umfang eines Kreises mit dem Radius 2,5. Die Kreiszahl π steht darin wie in Schritt 7 als Konstante <code>pi</code>. Wähle ein Programm aus, überlege dir vorab die Ausgabe oder Fehlermeldung von Go und führe das Programm dann aus.</p>
+      <p>Vorschläge zum Ausprobieren:</p>
+      <ul>
+        <li><strong>Anderer Radius:</strong> Setze im Programm „Kreis“ den Radius auf <code>10</code>. Stehen Fläche und Umfang noch am Dezimalpunkt untereinander?</li>
+        <li><strong>Zwei Nachkommastellen:</strong> Ersetze im Programm „Kreis“ beide <code>%8.3f</code> durch <code>%.2f</code>.</li>
+        <li><strong>Engere Schranke:</strong> Ersetze im Programm „Zehntel addieren“ die Schranke <code>1e-9</code> durch <code>1e-20</code>. Was gibt die letzte Zeile jetzt aus?</li>
+      </ul>
+      <div id="werkstatt"></div>
+      <p>Die Lektion speichert deine Eingaben nicht. Wenn du die HTML-Seite neu lädst, steht dort wieder das ursprüngliche Programm.</p>
+
+      <h3>Nächste Schritte</h3>
+      <ul>
+        <li><strong>Nächste Lektion:</strong> <a href="go_k4_string_typ_interaktiv.html">Strings</a>.</li>
+        <li><strong>Vertiefung:</strong> Die Lektion <a href="go_k4_gleitkomma_interaktiv.html">Gleitkommazahlen: Mantisse, Exponent und Rundungsfehler</a> zeigt das Modell mit Zahlenstrahl, Überlauf und Unterlauf im Modell sowie zu kleine Abbruchgrenzen.</li>
+        <li><strong>Nachschlagen:</strong> Alle Verben von <code>fmt.Printf</code> zeigt die Lektion <a href="go_k4_printf_interaktiv.html">Formatierte Ausgabe mit fmt.Printf</a>.</li>
+        <li><strong>Quiz:</strong> <a href="go_k4_float_typen_quiz.html">float32 und float64</a>.</li>
+      </ul>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="9">Zurück zu Schritt 8</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-11">
+    <div class="card">
+      <h2>Schritt 10: Bezug zum Kurstext</h2>
+      <p>Die Lektion folgt Abschnitt 4.4 des Kurstexts und greift Stoff aus anderen Abschnitten auf. Die Tabelle nennt zu jedem Schritt den passenden Abschnitt und die Seiten zum Nachlesen. Zudem zeigt sie, was aus dem Kurstext stammt und was die Lektion ergänzt.</p>
+      <div class="tabellenrahmen">
+      <table class="text">
+        <tr><th>Schritt</th><th>Abschnitt im Kurstext</th><th>Was aus dem Kurstext stammt</th><th>Was nicht im Kurstext steht</th></tr>
+        <tr><td>Wo wir stehen und Worum es geht</td><td>2.3, Seiten 10–11: FLOAT<br>3.3.3, Seiten 29–30: <code>float64</code><br>4.4.2, Seiten 86–87</td><td>Eine Gleitkommazahl ist eine Näherung einer reellen Zahl. <code>float64</code> ist der Typ für die Praxis.</td><td>Die Fragen zum Vorwissen und die Beispiele Radius, Temperatur und π ergänzt die Lektion.</td></tr>
+        <tr><td>1 Literale</td><td>4.4.1, Seiten 85–86: Floating-Point-Literale</td><td>Punkt als Dezimaltrennzeichen, Exponent mit <code>e</code> oder <code>E</code> zur Basis 10, <code>28.5e6</code>, weggelassene Nullen wie <code>.25</code> und <code>867.</code>, Unterstrich.</td><td>Das Verschieben des Punkts zum Ausprobieren und die Literale <code>1e3</code> und <code>4.2e-3</code> ergänzt die Lektion.</td></tr>
+        <tr><td>2 Mantisse und Exponent</td><td>4.4.2, Seiten 86–87: Gleitkomma-Typen<br>4.4.3, Seiten 87–90: Rundungsfehler</td><td>Vorzeichen, Mantisse mit 0,1 am Anfang, Exponent, das Modell mit 8 Bit Mantisse, die Zahlen 2/3 und 0,67, der Abstand 1/256 zweier darstellbarer Zahlen beim Exponenten 0.</td><td>Die Exponenten von −12 bis 12, der Abstand bei anderen Exponenten und das Speichern einer eingegebenen Zahl ergänzt die Lektion.</td></tr>
+        <tr><td>3 Im Modell rechnen</td><td>4.4.3, Seiten 87–90: Rundungsfehler<br>4.4.4, Seiten 90–91: Vergleich</td><td>Die Rechnungen 0,67 − 2/3 und 0,67 + 2/3 aus 4.4.3, der Fehler bei der Subtraktion fast gleich großer Zahlen, die Rechnung 3 · 2/3 aus 4.4.4.</td><td>Die Rechnung 100 + 0,2 und der wegfallende kleine Summand ergänzt die Lektion.</td></tr>
+        <tr><td>4 float32 und float64</td><td>4.4.2, Seiten 86–87</td><td>Bits für Vorzeichen, Exponent und Mantisse, etwa 7 und 16 Dezimalziffern, <code>float64</code> für die Praxis.</td><td>Die drei Literale in beiden Typen und ihre Ausgaben stammen aus der Lektion, mit Go 1.26 erzeugt. Dass <code>r := 2.5</code> den Typ <code>float64</code> ergibt, steht erst in Abschnitt 5.1.</td></tr>
+        <tr><td>5 Rechnen</td><td>4.1, Seiten 45–47: Tabelle 4.1 und Typanpassung<br>4.3.7.1, Seiten 69–71: <code>%</code> nur für Ganzzahlen<br>4.7, Seiten 109–111: Typkonvertierung</td><td>Die Operatoren für Gleitkommazahlen, <code>%</code> nur für Ganzzahlen, die Anpassung eines ganzzahligen Literals an <code>float64</code>, kein Mischen mit einer Variablen vom Typ <code>int</code>.</td><td>Die Rechnungen mit <code>x</code> und <code>n</code>, die Meldungen von Go und das Beispiel <code>7 / 2</code> ergänzt die Lektion.</td></tr>
+        <tr><td>6 Grenzen</td><td>4.4.4, Seiten 90–91: Vergleich<br>4.4.5, Seiten 91–92: Überlauf und Unterlauf</td><td>Kein Vergleich auf Gleichheit, stattdessen |a − b| &lt; ε, Überlauf und Unterlauf beim Exponenten.</td><td>Das Beispiel 0.1 + 0.2, die Prüfung des Betrags mit <code>&amp;&amp;</code>, der Hinweis zu Ausdrücken aus Konstanten, <code>+Inf</code> und die Demo ergänzt die Lektion.</td></tr>
+        <tr><td>7 Ausgabe</td><td>4.2.1, Seiten 54–57: <code>%v</code>, <code>%f</code>, Mindestbreite und Genauigkeit<br>4.1.2, Seite 52: <code>const</code></td><td><code>%v</code> im Standardformat, <code>%f</code> mit sechs Nachkommastellen, Mindestbreite und Genauigkeit. Im Kurstext werden sie an <code>%7.2f</code> gezeigt. Eine Konstante mit <code>const</code> kommt in Abschnitt 4.1.2 vor.</td><td>Die Werte und Formate zum Ausprobieren, darunter die Konstante <code>pi</code> mit dem Wert 3.14159, und ihre Ausgaben stammen aus der Lektion, mit Go 1.26 erzeugt.</td></tr>
+        <tr><td>8 Quiz</td><td>4.4.1, 4.4.2, 4.2.1, 4.3.7.1</td><td>Literale, Division, Ausgabe mit Mindestbreite, <code>%</code> nur für Ganzzahlen.</td><td>Die vier Fragen sind eigene Beispiele.</td></tr>
+        <tr><td>9 Selbst ausprobieren</td><td>4.4, Seiten 85–92<br>4.2.1, Seiten 54–57</td><td>Der Typ <code>float64</code>, der Vergleich mit Toleranz und die Ausgabe mit Mindestbreite.</td><td>Die vier Programme sind eigene Beispiele, ebenso Fläche und Umfang eines Kreises.</td></tr>
+      </table>
+      </div>
+
+      <h3>Wo das Thema im Kurstext noch vorkommt</h3>
+      <ul>
+        <li><strong>Abschnitt 2.4, Seiten 11–12, Typen und Konversionen:</strong> Warum eine streng typisierte Sprache ganze Zahlen und Gleitkommazahlen nicht von selbst mischt. Lektion: <a href="go_k4_konvertierung_interaktiv.html">Typkonvertierung</a>.</li>
+        <li><strong>Abschnitt 4.2, Seiten 53–58, <code>fmt.Printf</code>:</strong> alle Verben, Mindestbreite und Genauigkeit. Lektion: <a href="go_k4_printf_interaktiv.html">Formatierte Ausgabe mit fmt.Printf</a>.</li>
+        <li><strong>Abschnitt 5.1, Seiten 113–114, Deklaration von Variablen:</strong> <code>float64</code> als Standardtyp eines Gleitkomma-Literals.</li>
+      </ul>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="10">Zurück zu Schritt 9</button>
+      <button type="button" class="knopf" data-gehe="0">Zum Anfang</button>
+    </div>
+  </section>
+
+  <a class="zurueck" href="../index.html">← Zurück zur Startseite</a>
+
+</div>
+
+<script src="../kurslotse.js"></script>
+<script src="../ausprobieren.js"></script>
+<script>
+(function () {
+  const el = id => document.getElementById(id);
+  const NL = '\n';
+  const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+  // ---------- Reiter ----------
+  // Jede Stufe hat eine eigene Adresse, zum Beispiel …interaktiv.html#grenzen
+  const ANKER = ['stand', 'worum', 'literale', 'speichern', 'modellrechnen', 'typen', 'rechnen', 'grenzen', 'ausgabe', 'quiz', 'ausprobieren', 'kurstext'];
+  let aktuell = 0;                                                     // Nummer der sichtbaren Stufe
+  let angemeldet = false;                                              // der Kurslotse kennt die Seite erst nach Kurslotse.einrichten
+  const geaendert = () => { if (angemeldet) Kurslotse.standGeaendert(); };
+  function zeigeStufe(nummer, nachOben) {
+    const gewechselt = nummer !== aktuell;
+    aktuell = nummer;
+    if (gewechselt && angemeldet) Kurslotse.schrittGewechselt();      // die Antworten gehören zum Schritt davor
+    document.querySelectorAll('.stufe').forEach(s => s.classList.toggle('active', s.id === 'stufe-' + nummer));
+    document.querySelectorAll('.tab').forEach(k => k.classList.toggle('active', Number(k.dataset.stufe) === nummer));
+    if (nummer === 2) punktZeigen();
+    if (nachOben) {
+      history.replaceState(null, '', '#' + ANKER[nummer]);
+      (function () { const r = document.querySelector('.tabs'); if (r && r.getBoundingClientRect().top < 0) r.scrollIntoView({ behavior: 'smooth', block: 'start' }); })();
+    }
+  }
+  const stufeAusAdresse = () => Math.max(0, ANKER.indexOf(location.hash.slice(1)));
+  window.addEventListener('hashchange', () => zeigeStufe(stufeAusAdresse(), false));
+  document.addEventListener('click', ev => {
+    const k = ev.target.closest('[data-stufe], [data-gehe]');
+    if (k) zeigeStufe(Number(k.dataset.stufe !== undefined ? k.dataset.stufe : k.dataset.gehe), true);
+  });
+
+  // Zahl mit Komma und ohne überflüssige Nullen
+  function komma(v) {
+    if (!Number.isFinite(v)) return String(v);
+    let s = String(v);                                                 // kürzeste eindeutige Darstellung
+    if (s.includes('e')) {                                             // Exponentenschreibweise in Dezimalstellen auflösen
+      const t = s.split('e'), nach = (t[0].split('.')[1] || '').length - Number(t[1]);
+      s = v.toFixed(Math.max(0, Math.min(100, nach)));
+    }
+    return s.replace('-', '−').replace('.', ',');
+  }
+  const kurzZahl = v => komma(parseFloat(v.toPrecision(7)));
+  const prozent = p => (p < 0.01 && p > 0 ? 'unter 0,01' : komma(parseFloat(p.toFixed(2)))) + ' %';
+
+  // ---------- Schritt 1: den Punkt verschieben ----------
+  const verschiebung = e => e === 0 ? 'der Punkt bleibt stehen'
+    : 'der Punkt wandert ' + Math.abs(e) + (Math.abs(e) === 1 ? ' Stelle' : ' Stellen') + ' nach ' + (e > 0 ? 'rechts' : 'links');
+  let literalWert = '';
+  function zeigeLiteral() {
+    const basis = el('literalBasis').value, e = Number(el('literalExponent').value);
+    const teile = basis.split('.'), ziffern = teile.join('');
+    const position = teile[0].length + e;                              // vor dieser Ziffer steht der Punkt
+    let bild = '';
+    for (let i = -6; i < ziffern.length + 7; i++) {
+      const echt = i >= 0 && i < ziffern.length;
+      bild += '<span class="platz' + (i === position ? ' punkt" data-punkt="1' : '') + '">' + (i === position ? '.' : '&nbsp;') + '</span>';
+      bild += '<span class="ziffer' + (echt ? '' : ' leer') + '">' + (echt ? ziffern[i] : '0') + '</span>';
+    }
+    // Den Wert als Zeichenfolge bilden, ohne mit binären Brüchen zu rechnen
+    let dezimal;
+    if (position <= 0) dezimal = '0.' + '0'.repeat(-position) + ziffern;
+    else if (position >= ziffern.length) dezimal = ziffern + '0'.repeat(position - ziffern.length);
+    else dezimal = ziffern.slice(0, position) + '.' + ziffern.slice(position);
+    dezimal = dezimal.replace(/^0+(?=\d)/, '').replace(/(\.\d*?)0+$/, '$1').replace(/\.$/, '');
+    literalWert = dezimal;
+    el('literalGleichung').innerHTML = esc(basis + el('literalE').value + e) + ' = ' + esc(basis) + ' · 10<sup>' + String(e).replace('-', '−') + '</sup> = <strong>' + esc(dezimal) + '</strong>';
+    el('literalPunkt').innerHTML = bild;
+    el('literalWeg').textContent = 'Ausgangspunkt ' + basis + ', ' + verschiebung(e) + '.';
+    punktZeigen();
+    geaendert();
+  }
+  // Ist der Kasten schmaler als die Zeile, rollt er so, dass der Punkt in der Mitte steht.
+  function punktZeigen() {
+    const kasten = el('literalPunkt'), punkt = kasten.querySelector('[data-punkt]');
+    if (!punkt || kasten.clientWidth === 0) return;
+    kasten.scrollLeft += punkt.getBoundingClientRect().left - kasten.getBoundingClientRect().left - kasten.clientWidth / 2;
+  }
+  ['literalBasis', 'literalExponent', 'literalE'].forEach(id => el(id).addEventListener('input', zeigeLiteral));
+
+  // ---------- Schritt 2: das Modell mit 8 Bit Mantisse ----------
+  const GEWICHT = ['1/2', '1/4', '1/8', '1/16', '1/32', '1/64', '1/128', '1/256'];
+  const EMIN = -12, EMAX = 12;
+  function lies(text) {
+    const s = text.trim().replace(/\s/g, '').replace('−', '-').replace(',', '.');
+    if (s === '') return null;
+    let v;
+    if (s.includes('/')) { const t = s.split('/'); if (t.length !== 2) return null; v = Number(t[0]) / Number(t[1]); }
+    else v = Number(s);
+    return Number.isFinite(v) ? v : null;
+  }
+  // Zerlegt x in Vorzeichen, 8-Bit-Mantisse M (128 bis 255) und Exponent e, so dass |x| ≈ M/256 · 2^e.
+  // Überzählige Stellen werden abgeschnitten, wie in den Beispielen des Kurstexts.
+  function zerlege(x) {
+    if (x === 0) return { neg: false, M: 0, e: 0 };
+    const a = Math.abs(x);
+    let e = Math.floor(Math.log2(a)) + 1, m = a / Math.pow(2, e);
+    if (m >= 1) { e++; m /= 2; }
+    if (m < 0.5) { e--; m *= 2; }
+    return { neg: x < 0, M: Math.floor(m * 256), e: e };
+  }
+  const wertVon = z => (z.neg ? -1 : 1) * z.M / 256 * Math.pow(2, z.e);
+  const bitsVon = M => M.toString(2).padStart(8, '0');
+  const hoch = e => '2<sup>' + String(e).replace('-', '−') + '</sup>';
+  const alsText = z => z.M === 0 ? '0' : (z.neg ? '−' : '') + '0,' + bitsVon(z.M) + ' · ' + hoch(z.e);
+  const passt = z => z.M === 0 || (z.e >= EMIN && z.e <= EMAX);
+
+  const A = { z: zerlege(0.67), eingabe: 0.67 };
+  function zeigeA() {
+    const z = A.z, S = wertVon(z), teile = [];
+    const reihe = el('bitreihe');
+    reihe.replaceChildren();
+    for (let j = 0; j < 8; j++) {
+      const an = (z.M >> (7 - j)) & 1;
+      if (an) teile.push(GEWICHT[j]);
+      const zelle = document.createElement('div'); zelle.className = 'bitzelle' + (an ? ' an' : '');
+      const g = document.createElement('span'); g.className = 'gewicht'; g.textContent = GEWICHT[j];
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = an;
+      b.setAttribute('aria-label', 'Bit mit der Wertigkeit ' + GEWICHT[j] + ', steht auf ' + an);
+      if (j === 0) { b.disabled = true; b.title = 'Das erste Bit der Mantisse ist immer 1.'; }
+      else b.addEventListener('click', () => { A.z = { neg: z.neg, M: (z.M ^ (1 << (7 - j))) | 128, e: z.e }; A.eingabe = null; el('fehlerA').textContent = ''; zeigeA(); });
+      zelle.append(g, b); reihe.append(zelle);
+    }
+    el('vz').textContent = z.neg ? '−' : '+';
+    el('expwert').textContent = String(z.e).replace('-', '−');
+    el('bitsumme').innerHTML = z.M === 0 ? 'Die Null ist eine Ausnahme. Sie hat keine Mantisse, die mit 0,1 beginnt.'
+      : 'Mantisse: ' + teile.join(' + ') + ' = ' + komma(z.M / 256) + '<br>Wert: ' + (z.neg ? '−' : '') + komma(z.M / 256) + ' · ' + hoch(z.e) + ' = <strong>' + komma(S) + '</strong>';
+    el('aGesp').textContent = komma(S);
+    el('aAbstand').textContent = z.M === 0 ? '–' : komma(Math.pow(2, z.e - 8));
+    if (A.eingabe === null) { el('aEin').textContent = '– (Bits von Hand gesetzt)'; el('aFehler').textContent = '–'; }
+    else {
+      const f = Math.abs(A.eingabe - S);
+      el('aEin').textContent = kurzZahl(A.eingabe) + (kurzZahl(A.eingabe) !== komma(A.eingabe) ? '…' : '');
+      el('aFehler').textContent = f === 0 ? '0, die Zahl ist genau darstellbar' : kurzZahl(f) + (A.eingabe !== 0 ? ', das sind ' + prozent(f / Math.abs(A.eingabe) * 100) + ' der Eingabe' : '');
+    }
+    geaendert();
+  }
+  function speichere(text) {
+    const v = lies(text);
+    if (v === null) { el('fehlerA').textContent = 'Bitte eine Zahl eingeben, zum Beispiel 0,67 oder 2/3.'; geaendert(); return; }
+    const z = zerlege(v);
+    if (!passt(z)) { el('fehlerA').textContent = 'Das Modell stellt nur Exponenten von −12 bis 12 dar. Diese Zahl ist zu ' + (z.e > EMAX ? 'groß.' : 'klein.'); geaendert(); return; }
+    el('fehlerA').textContent = ''; el('eingabe').value = text;
+    A.z = z; A.eingabe = v; zeigeA();
+  }
+  el('speichere').addEventListener('click', () => speichere(el('eingabe').value));
+  el('eingabe').addEventListener('keydown', e => { if (e.key === 'Enter') speichere(el('eingabe').value); });
+  document.querySelectorAll('[data-zahl]').forEach(b => b.addEventListener('click', () => speichere(b.dataset.zahl)));
+  el('vz').addEventListener('click', () => { if (A.z.M === 0) return; A.z = { neg: !A.z.neg, M: A.z.M, e: A.z.e }; if (A.eingabe !== null) A.eingabe = -A.eingabe; zeigeA(); });
+  function schiebe(r) {
+    if (A.z.M === 0) return;
+    const e = A.z.e + r;
+    if (e < EMIN || e > EMAX) { el('fehlerA').textContent = 'Das Modell stellt nur Exponenten von −12 bis 12 dar.'; geaendert(); return; }
+    el('fehlerA').textContent = ''; A.z = { neg: A.z.neg, M: A.z.M, e: e }; A.eingabe = null; zeigeA();
+  }
+  el('expPlus').addEventListener('click', () => schiebe(1));
+  el('expMinus').addEventListener('click', () => schiebe(-1));
+
+  // ---------- Schritt 3: im Modell rechnen ----------
+  // Beide Zahlen speichern, mit den gespeicherten Werten rechnen, das Ergebnis wieder speichern
+  const OPS = { '+': (a, b) => a + b, '-': (a, b) => a - b, '*': (a, b) => a * b };
+  const OPZ = { '+': '+', '-': '−', '*': '·' };
+  let R = ['0,67', '-', '2/3'];
+  function rechneModell() {
+    const a = lies(R[0]), b = lies(R[2]), op = R[1];
+    const za = zerlege(a), zb = zerlege(b), va = wertVon(za), vb = wertVon(zb);
+    const zr = zerlege(OPS[op](va, vb)), vr = wertVon(zr), wahr = OPS[op](a, b);
+    const f = Math.abs(vr - wahr), p = wahr !== 0 ? f / Math.abs(wahr) * 100 : 0;
+    const zeile = (name, mant, w, kl) => '<tr' + (kl ? ' class="' + kl + '"' : '') + '><td>' + name + '</td><td class="zahl">' + mant + '</td><td class="zahl">' + w + '</td></tr>';
+    const fa = prozent(Math.abs(va - a) / Math.abs(a) * 100), fb = prozent(Math.abs(vb - b) / Math.abs(b) * 100);
+    el('rtab').innerHTML =
+      zeile('Erste Zahl ' + R[0] + ', gespeichert', alsText(za), komma(va) + ' (Fehler ' + fa + ')') +
+      zeile('Zweite Zahl ' + R[2] + ', gespeichert', alsText(zb), komma(vb) + ' (Fehler ' + fb + ')') +
+      zeile('Ergebnis im Modell', alsText(zr), komma(vr), 'betont') +
+      zeile('Wahres Ergebnis', '', kurzZahl(wahr) + (kurzZahl(wahr) !== komma(wahr) ? '…' : '')) +
+      zeile('Abweichung', '', f === 0 ? '0' : kurzZahl(f) + ', das sind ' + prozent(p) + ' des wahren Ergebnisses', p >= 1 ? 'schlecht' : '');
+    let m;
+    if (op === '+' && (vr === va || vr === vb)) m = 'Der kleinere Summand ist verschwunden. Er ist kleiner als der Abstand zweier darstellbarer Zahlen bei diesem Exponenten.';
+    else if (p >= 5) m = 'Die beiden Zahlen waren genauer gespeichert als das Ergebnis. Der Fehler ist beim Rechnen gewachsen.';
+    else m = 'Der Fehler des Ergebnisses ist etwa so groß wie der Fehler der beiden Zahlen.';
+    el('rmeldung').className = 'meldung' + (p >= 5 || (op === '+' && (vr === va || vr === vb)) ? ' ueber' : '');
+    el('rmeldung').textContent = m;
+    document.querySelectorAll('[data-r]').forEach(k => k.classList.toggle('gewaehlt', k.dataset.r === R.join('|')));
+    geaendert();
+  }
+  document.querySelectorAll('[data-r]').forEach(b => b.addEventListener('click', () => { R = b.dataset.r.split('|'); rechneModell(); }));
+
+  // ---------- Schritt 4: ein Wert in zwei Typen ----------
+  // Ausgaben von Go 1.26.10: fmt.Println und fmt.Printf("%.20f")
+  const TYPEN = [
+    { lit: '3.14159265358979', f32: ['3.1415927', '3.14159274101257324219'], f64: ['3.14159265358979', '3.14159265358979000737'] },
+    { lit: '123456.789', f32: ['123456.79', '123456.78906250000000000000'], f64: ['123456.789', '123456.78900000000430736691'] },
+    { lit: '0.1', f32: ['0.1', '0.10000000149011611938'], f64: ['0.1', '0.10000000000000000555'] }
+  ];
+  let T = 0;
+  function satzZumTyp(t) {
+    if (t.f32[0] === t.f64[0]) return 'fmt.Println gibt in beiden Typen ' + t.f32[0] + ' aus, denn diese Ziffern bestimmen den gespeicherten Wert schon eindeutig. Gespeichert ist aber nicht genau ' + t.lit + ', und bei float32 weicht der Wert schon in der neunten Nachkommastelle ab.';
+    return 'float32 behält etwa 7 Dezimalziffern, fmt.Println gibt deshalb ' + t.f32[0] + ' aus. float64 behält etwa 16 Dezimalziffern und gibt ' + t.f64[0] + ' aus.';
+  }
+  function zeigeTyp() {
+    const t = TYPEN[T];
+    el('typtab').innerHTML = [['float32', t.f32], ['float64', t.f64]].map(r =>
+      '<tr><td class="zahl">var x ' + r[0] + ' = ' + t.lit + '</td><td class="zahl">' + r[1][0] + '</td><td class="zahl">' + r[1][1] + '</td></tr>').join('');
+    el('typsatz').textContent = satzZumTyp(t);
+    document.querySelectorAll('[data-typ]').forEach(k => k.classList.toggle('gewaehlt', Number(k.dataset.typ) === T));
+    geaendert();
+  }
+  document.querySelectorAll('[data-typ]').forEach(b => b.addEventListener('click', () => { T = Number(b.dataset.typ); zeigeTyp(); }));
+
+  // ---------- Schritt 5: welche Rechnung übersetzt Go? ----------
+  // Jedes Programm so, wie es auf der Seite steht, mit Go 1.26.10 übersetzt und ausgeführt
+  const RECHNUNGEN = [
+    { z: 'x / 2', aus: '3.5', satz: 'Go passt das Literal 2 an float64 an. Die Division liefert Nachkommastellen.' },
+    { z: 'x - 0.5', aus: '6.5', satz: 'Beide Operanden haben den Typ float64.' },
+    { z: 'x * 1.5', aus: '10.5', satz: 'Beide Operanden haben den Typ float64.' },
+    { z: '7.0 / 2', aus: '3.5', satz: '7.0 ist ein Gleitkomma-Literal. Go passt die 2 an und rechnet mit Nachkommastellen.' },
+    { z: '7 / 2', aus: '3', satz: 'Beide Operanden sind ganzzahlige Literale. Go rechnet 7 / 2 = 3 als Division ganzer Zahlen und weist erst danach y den Wert 3 zu.' },
+    { z: 'x % 2', meldung: '.\\main.go:7:18: invalid operation: operator % not defined on x (variable of type float64)', satz: 'Den Operator % gibt es nur für ganze Zahlen.' },
+    { z: 'x * n', meldung: '.\\main.go:8:18: invalid operation: x * n (mismatched types float64 and int)', satz: 'x hat den Typ float64, n den Typ int. Go mischt die beiden Typen nicht. Wie du n umwandelst, zeigt die Lektion „Typkonvertierung“.' }
+  ];
+  let RN = 0;
+  const rechenZeilen = r => (r.z.includes('x') ? ['var x float64 = 7'] : []).concat(r.z.includes('n') ? ['var n int = 2'] : [], ['var y float64 = ' + r.z, 'fmt.Println(y)']);
+  function zeigeRechnung() {
+    const r = RECHNUNGEN[RN];
+    el('rechenCode').textContent = rechenZeilen(r).join(NL);
+    el('rechenErgebnis').className = 'meldung' + (r.meldung ? ' ueber' : '');
+    el('rechenErgebnis').innerHTML = (r.meldung ? 'Go übersetzt das Programm nicht und meldet:<br><code>' + esc(r.meldung) + '</code>' : 'Go gibt <code>' + r.aus + '</code> aus.') + '<br>' + esc(r.satz);
+    document.querySelectorAll('[data-rechnung]').forEach(k => k.classList.toggle('gewaehlt', Number(k.dataset.rechnung) === RN));
+    geaendert();
+  }
+  document.querySelectorAll('[data-rechnung]').forEach(b => b.addEventListener('click', () => { RN = Number(b.dataset.rechnung); zeigeRechnung(); }));
+
+  // ---------- Schritt 6: a + b mit c vergleichen ----------
+  // Ausgabe wie fmt.Println bei float64: kürzeste eindeutige Darstellung, Exponentenschreibweise
+  // bei einem Betrag unter 1e-4 und ab 1e6 (Go: %v ist %g mit kürzester Darstellung, Schwelle 6)
+  function goAusgabe(x) {
+    if (x === 0) return '0';
+    const t = x.toExponential().split('e'), exp = Number(t[1]);
+    if (exp < -4 || exp >= 6) return t[0] + 'e' + (exp < 0 ? '-' : '+') + String(Math.abs(exp)).padStart(2, '0');
+    return String(x);
+  }
+  const liesGo = text => { const s = text.trim().replace(',', '.'); if (s === '') return null; const v = Number(s); return Number.isFinite(v) ? v : null; };
+  let G = null;                                                        // der letzte Vergleich
+  function vergleiche() {
+    const a = liesGo(el('ga').value), b = liesGo(el('gb').value), c = liesGo(el('gc').value);
+    if (a === null || b === null || c === null) { el('fehlerC').textContent = 'Bitte drei Zahlen eingeben, zum Beispiel 0.1, 0.2 und 0.3.'; geaendert(); return; }
+    if ([a, b, c].some(v => Math.abs(v) > 1e15)) { el('fehlerC').textContent = 'Bitte Zahlen mit einem Betrag bis 10^15 eingeben.'; geaendert(); return; }
+    el('fehlerC').textContent = '';
+    const s = a + b;
+    const zeile = (n, v, kl) => '<tr' + (kl ? ' class="' + kl + '"' : '') + '><td><code>' + n + '</code></td><td class="zahl">' + v.toPrecision(22) + '</td></tr>';
+    el('gtab').innerHTML = zeile('a', a) + zeile('b', b) + zeile('a + b', s, 'betont') + zeile('c', c);
+    const aus = [['fmt.Println(a + b)', goAusgabe(s)], ['fmt.Println(a+b == c)', String(s === c)], ['fmt.Println(d < 1e-9 && d > -1e-9)', String(s - c < 1e-9 && s - c > -1e-9)]];
+    const breite = Math.max(...aus.map(q => q[0].length));
+    G = { a: a, b: b, c: c, zeilen: ['var a float64 = ' + goAusgabe(a), 'var b float64 = ' + goAusgabe(b), 'var c float64 = ' + goAusgabe(c), 'var d float64 = a + b - c'].concat(aus.map(q => q[0].padEnd(breite) + ' // ' + q[1])) };
+    el('gcode').textContent = G.zeilen.join(NL);
+    geaendert();
+  }
+  el('grechne').addEventListener('click', vergleiche);
+  ['ga', 'gb', 'gc'].forEach(id => el(id).addEventListener('keydown', e => { if (e.key === 'Enter') vergleiche(); }));
+
+  // ---------- Schritt 7: ein Wert, viele Formate ----------
+  // Alle Ausgaben mit Go 1.26.10 erzeugt: fmt.Sprintf(Format, x)
+  const AUSGABE = {"gross":{"%.0f":"1235","%.2f":"1234.57","%.3f":"1234.568","%12.0f":"        1235","%12.2f":"     1234.57","%12.3f":"    1234.568","%12f":" 1234.567800","%12v":"   1234.5678","%8.0f":"    1235","%8.2f":" 1234.57","%8.3f":"1234.568","%8f":"1234.567800","%8v":"1234.5678","%f":"1234.567800","%v":"1234.5678"},"pi":{"%.0f":"3","%.2f":"3.14","%.3f":"3.142","%12.0f":"           3","%12.2f":"        3.14","%12.3f":"       3.142","%12f":"    3.141590","%12v":"     3.14159","%8.0f":"       3","%8.2f":"    3.14","%8.3f":"   3.142","%8f":"3.141590","%8v":" 3.14159","%f":"3.141590","%v":"3.14159"},"summe":{"%.0f":"0","%.2f":"0.30","%.3f":"0.300","%12.0f":"           0","%12.2f":"        0.30","%12.3f":"       0.300","%12f":"    0.300000","%12v":"0.30000000000000004","%8.0f":"       0","%8.2f":"    0.30","%8.3f":"   0.300","%8f":"0.300000","%8v":"0.30000000000000004","%f":"0.300000","%v":"0.30000000000000004"},"zwei":{"%.0f":"2","%.2f":"2.00","%.3f":"2.000","%12.0f":"           2","%12.2f":"        2.00","%12.3f":"       2.000","%12f":"    2.000000","%12v":"           2","%8.0f":"       2","%8.2f":"    2.00","%8.3f":"   2.000","%8f":"2.000000","%8v":"       2","%f":"2.000000","%v":"2"}};
+  const WERTE = [
+    { k: 'pi', name: 'pi', code: 'const pi = 3.14159' + NL + 'var x float64 = pi' },
+    { k: 'gross', name: '1234.5678', code: 'var x float64 = 1234.5678' },
+    { k: 'zwei', name: '2', code: 'var x float64 = 2' },
+    { k: 'summe', name: 'a + b', code: 'var a float64 = 0.1' + NL + 'var b float64 = 0.2' + NL + 'var x float64 = a + b' }
+  ];
+  const wahl = { wert: 0, verb: 'f', breite: '8', genau: '3' };
+  function knoepfe(ziel, werte, schluessel, name) {
+    werte.forEach(w => {
+      const k = document.createElement('button');
+      k.type = 'button'; k.className = 'code'; k.textContent = name(w); k.dataset.wahl = String(w);
+      k.addEventListener('click', () => { wahl[schluessel] = w; zeigeFormat(); });
+      el(ziel).appendChild(k);
+    });
+  }
+  knoepfe('a-wert', [0, 1, 2, 3], 'wert', i => WERTE[i].name);
+  knoepfe('a-verb', ['f', 'v'], 'verb', w => '%' + w);
+  knoepfe('a-breite', ['', '8', '12'], 'breite', w => w === '' ? 'ohne' : w);
+  knoepfe('a-genau', ['', '0', '2', '3'], 'genau', w => w === '' ? 'ohne' : '.' + w);
+  const format = () => '%' + wahl.breite + (wahl.verb === 'f' && wahl.genau !== '' ? '.' + wahl.genau : '') + wahl.verb;
+  function satzZumFormat() {
+    const f = format(), aus = AUSGABE[WERTE[wahl.wert].k][f];
+    const breit = wahl.breite === '' ? 'ohne Mindestbreite' : 'mit der Mindestbreite ' + wahl.breite;
+    const art = wahl.verb === 'v' ? 'im Standardformat' : wahl.genau === '' ? 'mit sechs Nachkommastellen' : 'mit ' + wahl.genau + (wahl.genau === '1' ? ' Nachkommastelle' : ' Nachkommastellen') + (wahl.genau === '0' ? ', also ohne Punkt' : '');
+    let s = f + ' gibt x ' + art + ' aus, ' + breit + '. Die Ausgabe belegt ' + aus.length + ' Zeichen';
+    const leer = aus.length - aus.trimStart().length;
+    s += leer ? ', davon ' + leer + ' Leerzeichen links.' : '.';
+    if (wahl.breite !== '' && aus.trimStart().length > Number(wahl.breite)) s += ' Der Wert ist länger als die Mindestbreite und belegt deshalb mehr Zeichen.';
+    if (wahl.verb === 'v') s += ' Eine Genauigkeit wählt diese Lektion nur für %f.';
+    return s;
+  }
+  function zeigeFormat() {
+    const f = format(), w = WERTE[wahl.wert], aus = AUSGABE[w.k][f];
+    const markiere = (id, wert) => el(id).querySelectorAll('button').forEach(k => k.classList.toggle('gewaehlt', k.dataset.wahl === String(wert)));
+    markiere('a-wert', wahl.wert); markiere('a-verb', wahl.verb); markiere('a-breite', wahl.breite);
+    el('a-genau').querySelectorAll('button').forEach(k => { k.classList.toggle('gewaehlt', wahl.verb === 'f' && k.dataset.wahl === wahl.genau); k.disabled = wahl.verb !== 'f'; });
+    el('a-aufruf').textContent = w.code + NL + 'fmt.Printf("' + f + '\\n", x)';
+    el('a-ausgabe').innerHTML = '<span class="wert">' + esc(aus) + '</span>';
+    el('a-satz').textContent = satzZumFormat();
+    geaendert();
+  }
+
+  // ---------- Schritt 9: selbst ausprobieren ----------
+  // Eingerückt mit einem Tabulator wie im Editor. Was Go 1.26.10 meldet oder ausgibt.
+  const PROG = (imp, zeilen) => 'package main' + NL + NL + imp + NL + NL + 'func main() {' + NL + zeilen.map(z => '\t' + z + NL).join('') + '}' + NL;
+  const NUR_FMT = 'import "fmt"';
+  const probe = Ausprobieren.einrichten({
+    ziel: el('werkstatt'),
+    reiter: document.querySelector('.tab[data-stufe="10"]'),
+    fassungen: [
+      { name: 'Kreis', code: PROG(NUR_FMT, ['const pi = 3.14159', 'var r float64 = 2.5', 'var flaeche float64 = pi * r * r', 'var umfang float64 = 2 * pi * r', 'fmt.Println(flaeche, umfang)', 'fmt.Printf("Fläche: %8.3f\\n", flaeche)', 'fmt.Printf("Umfang: %8.3f\\n", umfang)']),
+        ergebnis: { ausgabe: '19.6349375 15.70795' + NL + 'Fläche:   19.635' + NL + 'Umfang:   15.708' + NL } },
+      { name: 'Zehntel addieren', code: PROG(NUR_FMT, ['var a float64 = 0.1', 'var b float64 = 0.2', 'var d float64 = a + b - 0.3', 'fmt.Println(a + b)', 'fmt.Println(a+b == 0.3)', 'fmt.Println(d < 1e-9 && d > -1e-9)']),
+        ergebnis: { ausgabe: '0.30000000000000004' + NL + 'false' + NL + 'true' + NL } },
+      { name: 'float32 und float64', code: PROG(NUR_FMT, ['var x float32 = 1.0 / 3', 'var y float64 = 1.0 / 3', 'fmt.Println(x, y)', 'fmt.Printf("%.10f %.10f\\n", x, y)']),
+        ergebnis: { ausgabe: '0.33333334 0.3333333333333333' + NL + '0.3333333433 0.3333333333' + NL } },
+      { name: 'int und float64 mischen', code: PROG(NUR_FMT, ['var r float64 = 2.5', 'var n int = 3', 'fmt.Println(r * n)']),
+        ergebnis: { meldungen: ['.\\main.go:8:14: invalid operation: r * n (mismatched types float64 and int)'] } }
+    ],
+    beiAenderung: () => { if (aktuell === 10) geaendert(); }
+  });
+
+  // ---------- Schritt 8: Quiz ----------
+  // f: Frage, c: Code zur Frage, a: Antworten, r: Index der richtigen Antwort, l: Begründung, mono: Antworten in Schrift für Code
+  const FRAGEN = [
+    { f: 'Welches der vier Literale ist kein Gleitkomma-Literal?', a: ['2.5e3', '.5', '25', '7.'], r: 2, mono: true,
+      l: '25 enthält weder einen Punkt noch ein e und ist deshalb ein Integer-Literal. 2.5e3 ist 2500, .5 ist 0.5 und 7. ist 7.0.' },
+    { f: 'Was gibt das Programm aus?', c: 'var q float64 = 10' + NL + 'fmt.Println(q / 4)', a: ['2', '2.5', '2.50', 'Go übersetzt das Programm nicht.'], r: 1,
+      l: 'q hat den Typ float64. Go passt das Literal 4 an und rechnet mit Nachkommastellen: 10 / 4 = 2.5. fmt.Println gibt 2.5 im Standardformat aus, ohne Null am Ende.' },
+    { f: 'Was gibt der Aufruf aus? Das Zeichen | zeigt, wo die Ausgabe endet.', c: 'fmt.Printf("%6.2f|\\n", 3.14159)', a: ['3.14|', '  3.14|', '3.141590|', '   3.1|'], r: 1, mono: true,
+      l: '%6.2f gibt zwei Nachkommastellen aus, also 3.14. Das sind 4 Zeichen. Die Mindestbreite 6 füllt links mit zwei Leerzeichen auf.' },
+    { f: 'Welche Zeile übersetzt Go nicht? Davor steht var x float64 = 9, danach fmt.Println(y).', a: ['var y float64 = x / 2', 'var y float64 = x % 2', 'var y float64 = x * 2.5', 'var y float64 = x - 1'], r: 1, mono: true,
+      l: 'Den Operator % gibt es nur für ganze Zahlen. Go meldet: invalid operation: operator % not defined on x (variable of type float64).' }
+  ];
+  const Q = { wahl: [] };
+  function zeichneQuiz() {
+    el('quiz').innerHTML = FRAGEN.map((q, i) => {
+      const w = Q.wahl[i];
+      return '<div class="qfrage"><h3>Frage ' + (i + 1) + ': ' + esc(q.f) + '</h3>' + (q.c ? '<pre>' + esc(q.c) + '</pre>' : '') + '<div class="qwahl' + (q.mono ? ' mono' : '') + '">' +
+        q.a.map((t, k) => '<button type="button" data-frage="' + i + '" data-antwort="' + k + '" class="' + (w === undefined ? '' : k === q.r ? 'richtig' : k === w ? 'falsch' : '') + '"' + (w === undefined ? '' : ' disabled') + '>' + 'ABCD'[k] + ') ' + esc(t) + '</button>').join('') + '</div>' +
+        (w === undefined ? '' : '<div class="qloesung">' + (w === q.r ? 'Richtig. ' : 'Falsch, richtig ist ' + 'ABCD'[q.r] + '. ') + esc(q.l) + '</div>') + '</div>';
+    }).join('');
+  }
+  el('quiz').addEventListener('click', ev => {
+    const k = ev.target.closest('[data-frage]');
+    if (!k || Q.wahl[k.dataset.frage] !== undefined) return;
+    Q.wahl[k.dataset.frage] = Number(k.dataset.antwort);
+    zeichneQuiz();
+    geaendert();
+  });
+  function quizStand() {
+    const t = ['Der Schritt zeigt vier Fragen mit je vier Antworten. Nach einem Klick auf eine Antwort steht darunter, ob sie stimmt und warum. Eine Antwort lässt sich nicht ändern, bis die Seite neu geladen wird.'];
+    FRAGEN.forEach((q, i) => {
+      const w = Q.wahl[i];
+      t.push('Frage ' + (i + 1) + ': ' + q.f + (q.c ? ' Code: ' + q.c.split(NL).join(' ; ') : '') + ' Antworten: ' + q.a.map((x, k) => 'ABCD'[k] + ') „' + x + '“').join(', ') + '. ' +
+        (w === undefined ? 'Noch nicht beantwortet. Die Lösung nennt die Leiste nicht, sie gibt einen Hinweis.' : 'Gewählt: ' + 'ABCD'[w] + ', ' + (w === q.r ? 'richtig.' : 'falsch, richtig ist ' + 'ABCD'[q.r] + '.') + ' Begründung auf der Seite: ' + q.l));
+    });
+    return t;
+  }
+  zeichneQuiz();
+
+  // ---------- Kurslotse ----------
+  // Der Dialog selbst steht in kurslotse.js. Hier steht, was nur diese Seite weiß.
+  const SCHRITTE = ['Wo wir stehen', 'Worum es geht', 'Schritt 1: Literale', 'Schritt 2: Mantisse und Exponent', 'Schritt 3: Im Modell rechnen', 'Schritt 4: float32 und float64', 'Schritt 5: Rechnen', 'Schritt 6: Grenzen', 'Schritt 7: Ausgabe', 'Schritt 8: Quiz', 'Schritt 9: Selbst ausprobieren', 'Schritt 10: Bezug zum Kurstext'];
+  const textVon = knoten => { const k = knoten.cloneNode(true); k.querySelectorAll('sup').forEach(h => h.replaceWith('^' + h.textContent)); k.querySelectorAll('br').forEach(b => b.replaceWith(' ; ')); return k.textContent.replace(/\s+/g, ' ').trim(); };
+  const zeilenVon = id => Array.from(el(id).querySelectorAll('tr')).map(z => Array.from(z.children).map(textVon).filter(Boolean).join(': '));
+
+  // Der Stand der Demo in Sätzen, wie ihn das Sprachmodell lesen soll
+  function stand() {
+    switch (aktuell) {
+      case 0: return ['Dieser Schritt hat keine Demo. Er stellt drei Fragen zum Vorwissen aus den Lektionen „Rechnen mit Ganzzahlen“, „Wahrheitswerte“ und „Bytes und Zeichen“, jede mit einer aufklappbaren Auflösung.'];
+      case 1: return ['Dieser Schritt hat keine Demo. In diesem Schritt lässt sich nichts ausprobieren.'];
+      case 2: return ['Eingestellt ist: Zahl vor e ' + el('literalBasis').value + ', Zeichen ' + el('literalE').value + ', Exponent ' + el('literalExponent').value + '.',
+        'Die Seite zeigt: ' + textVon(el('literalGleichung')) + '. ' + el('literalWeg').textContent,
+        'Die Anzeige verschiebt Dezimalziffern und speichert keine Gleitkommazahl.'];
+      case 3: {
+        const z = A.z;
+        return ['Im Modell mit 8 Bit Mantisse gespeichert ist: Vorzeichen ' + (z.neg ? 'minus' : 'plus') + ', Mantisse 0,' + bitsVon(z.M) + ', Exponent ' + z.e + '.',
+          'Unter den Bits steht: ' + textVon(el('bitsumme')),
+          'Eingegeben: ' + el('aEin').textContent + '. Gespeichert: ' + el('aGesp').textContent + '. Darstellungsfehler: ' + el('aFehler').textContent + '. Abstand zur nächstgrößeren Zahl: ' + el('aAbstand').textContent + '.',
+          el('fehlerA').textContent ? 'Die Seite meldet: ' + el('fehlerA').textContent : 'Die Seite zeigt keine Fehlermeldung.'];
+      }
+      case 4: return ['Im Modell mit 8 Bit Mantisse gewählt ist die Rechnung ' + R[0] + ' ' + OPZ[R[1]] + ' ' + R[2] + '.',
+        'Die Tabelle zeigt: ' + zeilenVon('rtab').join(' ; '),
+        'Die Seite sagt dazu: ' + el('rmeldung').textContent];
+      case 5: { const t = TYPEN[T]; return ['Gewählt ist das Literal ' + t.lit + '.', 'var x float32 = ' + t.lit + ': fmt.Println gibt ' + t.f32[0] + ' aus, gespeichert ist ' + t.f32[1] + '.', 'var x float64 = ' + t.lit + ': fmt.Println gibt ' + t.f64[0] + ' aus, gespeichert ist ' + t.f64[1] + '.', 'Die Seite sagt dazu: ' + el('typsatz').textContent]; }
+      case 6: { const r = RECHNUNGEN[RN]; return ['Gewählt ist die Rechnung y = ' + r.z + '.', r.meldung ? 'Go übersetzt das Programm nicht und meldet: ' + r.meldung : 'Go gibt ' + r.aus + ' aus.', 'Die Seite sagt dazu: ' + r.satz]; }
+      case 7: return [el('fehlerC').textContent ? 'Die Seite meldet: ' + el('fehlerC').textContent : 'Eingetragen sind a = ' + el('ga').value + ', b = ' + el('gb').value + ', c = ' + el('gc').value + '.',
+        G ? 'Die Tabelle zeigt die gespeicherten Werte auf 22 Ziffern: ' + zeilenVon('gtab').join(' ; ') : '',
+        'Die Seite prüft immer a + b gegen c. Die Werte rechnet der Browser mit 64-Bit-Gleitkommazahlen wie float64. Eine andere Rechnung lässt sich nicht einstellen.'].filter(Boolean);
+      case 8: return ['Gewählt ist x = ' + WERTE[wahl.wert].name + ' und das Format ' + format() + '.', 'Go gibt aus: „' + AUSGABE[WERTE[wahl.wert].k][format()] + '“. Die Ausgabe ist grau hinterlegt, so dass Leerzeichen links zu sehen sind.', 'Die Seite sagt dazu: ' + el('a-satz').textContent];
+      case 9: return quizStand();
+      case 10: return probe.stand();
+      default: return ['Dieser Schritt hat keine Demo. Er ordnet die Schritte der Lektion dem Kurstext zu.'];
+    }
+  }
+  // Der Stand in einer Zeile, sie steht über dem Eingabefeld des Dialogs
+  function kurz() {
+    switch (aktuell) {
+      case 2: return el('literalBasis').value + el('literalE').value + el('literalExponent').value + ' = ' + literalWert;
+      case 3: return 'gespeichert ' + el('aGesp').textContent + ', Exponent ' + A.z.e;
+      case 4: return R[0] + ' ' + OPZ[R[1]] + ' ' + R[2] + ' im Modell';
+      case 5: return 'Literal ' + TYPEN[T].lit;
+      case 6: return 'y = ' + RECHNUNGEN[RN].z;
+      case 7: return 'a = ' + el('ga').value + ', b = ' + el('gb').value + ', c = ' + el('gc').value;
+      case 8: return 'x = ' + WERTE[wahl.wert].name + ', Format ' + format();
+      case 9: return Q.wahl.filter(w => w !== undefined).length + ' von ' + FRAGEN.length + ' Fragen beantwortet';
+      case 10: return probe.kurz();
+      default: return '';
+    }
+  }
+  // Die Programmzeilen des sichtbaren Schritts
+  function zeilen() {
+    switch (aktuell) {
+      case 6: return rechenZeilen(RECHNUNGEN[RN]);
+      case 7: return (G ? G.zeilen : []).concat(['var gross float64 = 1e308', 'fmt.Println(gross * 10)   // +Inf', 'var klein float64 = 1e-300', 'fmt.Println(klein / 1e100) // 0']);
+      case 8: return el('a-aufruf').textContent.split(NL);
+      case 10: return probe.zeilen();
+      default: return Array.from(el('stufe-' + aktuell).querySelectorAll('pre')).flatMap(p => p.textContent.split(NL)).map(t => t.trimEnd()).filter(Boolean);
+    }
+  }
+
+  zeigeLiteral(); zeigeA(); rechneModell(); zeigeTyp(); zeigeRechnung(); vergleiche(); zeigeFormat();
+  zeigeStufe(stufeAusAdresse(), false);
+  Kurslotse.einrichten({
+    titel: 'Gleitkommazahlen in Go',
+    thema: 'Gleitkommazahlen, float32, float64, Mantisse, Exponent, Vergleich mit Toleranz, %f',
+    bezug: 'Kurstext v3.0.6, Abschnitt 4.4, Seiten 85–92, dazu Abschnitt 4.1, Seiten 45–47, und Abschnitt 4.2.1, Seiten 54–57',
+    beschreibung: '../kurslotse/kap4-primitive-datentypen/go_k4_gleitkommazahlen_interaktiv.md',
+    reiter: () => ANKER[aktuell],
+    schritt: () => SCHRITTE[aktuell],
+    sichtbar: () => el('stufe-' + aktuell),
+    zeilen: zeilen,
+    stand: stand,
+    kurz: kurz,
+    beispiel: 'Warum ergibt 0.1 + 0.2 hier nicht 0.3?'
+  });
+  angemeldet = true;
+})();
+</script>
+</body>
+</html>
