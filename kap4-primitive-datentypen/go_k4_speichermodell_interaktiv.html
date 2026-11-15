@@ -3,39 +3,44 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="abschnitt" content="4.3">
   <title>Speichermodell: Name, Typ und Adresse in Go</title>
   <link rel="stylesheet" href="../stil.css">
   <style>
-    :root { --bg:#f7f9fc;--card:#fff;--text:#1f2937;--muted:#4b5563;--line:#e5e7eb;--accent:#0f766e;--pos:#0f766e;--pos-bg:#d1fae5;--neg:#1e40af;--neg-bg:#dbeafe;--naht:#dc2626;--highlight:#fef3c7;--lesen:#2563eb;--schreiben:#dc2626; }
+    :root { --bg:#f7f9fc;--card:#fff;--text:#1f2937;--muted:#4b5563;--line:#e5e7eb;--accent:#0f766e;--pos:#0f766e;--pos-bg:#d1fae5;--neg:#1e40af;--neg-bg:#dbeafe;--naht:#dc2626;--rot:#dc2626;--highlight:#fef3c7;--lesen:#2563eb;--schreiben:#dc2626; }
     .container { max-width:1200px; }
-    .hero p {opacity:.96;}
-    .hero p + p { margin-top:8px;font-size:.95rem; }
-    h3 {margin:18px 0 8px;}
-    code {font-family:Consolas,"Courier New",monospace;font-size:.92rem; }
-    .formel { font-family:Consolas,monospace;font-size:1.1rem;background:#f8fafc;border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:12px 0; }
+    .hero p { opacity:.96; }
+    h3 { margin:18px 0 8px; }
+    code { color:inherit;font-family:Consolas,"Courier New",monospace;font-size:.92rem; }
+    pre { margin:10px 0;background:#1e293b;color:#e2e8f0;border-radius:8px;padding:14px;font-family:Consolas,monospace;font-size:.95rem;line-height:1.5;white-space:pre;overflow-x:auto; }
+    .hinweis { margin:12px 0; }
+    .frage { border-left:4px solid #1e40af;background:#eff6ff;border-radius:8px;padding:12px 14px;margin:12px 0; }
+    .frage ol { margin:6px 0 0; }
     .layout { display:grid;grid-template-columns:minmax(320px,600px) 1fr;gap:24px;align-items:start; }
     .layout > div { min-width:0; }
     @media (max-width:900px) { .layout { grid-template-columns:minmax(0,1fr); } }
-    @media (max-width:640px) { .container { padding:12px; } .card { padding:14px; } .programm { overflow-x:auto; } .bitzelle button { font-size:1.4rem; } .bitzelle .gewicht { font-size:.7rem; } }
+    @media (max-width:640px) { .container { padding:12px; } .card { padding:14px; } .programm { overflow-x:auto; } .bitzelle button, .bitzelle .bit { font-size:1.4rem; } .bitzelle .gewicht { font-size:.7rem; } table.text th,table.text td { padding:6px 6px; } }
     button { border:1px solid var(--line);border-radius:8px;padding:9px 14px;font-weight:600;cursor:pointer;font-size:.95rem;background:#f3f4f6;color:#111827;font-family:inherit; }
     button:hover { background:#e5e7eb; }
-    button.haupt { background:var(--accent);color:#fff;border-color:var(--accent); }
-    button.haupt:hover { background:#0d5f59; }
+    button.haupt, button.aktiv { background:var(--accent);color:#fff;border-color:var(--accent); }
+    button.haupt:hover, button.aktiv:hover { background:#0d5f59; }
+    button.code { font-family:Consolas,monospace; }
     button:disabled { opacity:.5;cursor:default; }
-    button:focus-visible { outline:2px solid var(--accent);outline-offset:2px; }
+    button:focus-visible,a:focus-visible { outline:2px solid var(--accent);outline-offset:2px; }
     .zeile { display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0; }
+    .zeile .name { color:var(--muted);font-size:.95rem; }
     .meldung { padding:14px;border-radius:8px;border-left:4px solid var(--accent);background:var(--pos-bg);margin:12px 0;min-height:120px; }
     .meldung ol { margin:0;padding-left:22px; } .meldung li { margin:6px 0;overflow-wrap:anywhere; }
-    .hinweis {margin:12px 0; }
+    .auskunft { padding:10px 14px;border-radius:8px;border-left:4px solid var(--accent);background:#f0fdfa;margin:10px 0; }
+    .auskunft p { margin:0 0 6px; } .auskunft p:last-child { margin-bottom:0; }
     ol { padding-left:22px; } li { margin:8px 0; }
     details { margin-top:6px; } summary { cursor:pointer;color:var(--accent);font-weight:600; }
-    .seiten { margin:0;padding-left:22px; }
-    .seiten .hier { font-weight:700; }
 
     /* Tabellen */
     .tabellenrahmen { overflow-x:auto; }
-    table {margin:12px 0;font-size:.95rem; }
-    th {font-weight:600; }
+    table { margin:12px 0;font-size:.95rem; }
+    th { font-weight:600; }
+    table.text th,table.text td { vertical-align:top; }
     tr.benutzt td { background:#f0fdfa; }
 
     /* Programm */
@@ -77,7 +82,7 @@
     .legende .l2::before { border-color:var(--schreiben); }
     .legende .l3::before { border-color:#cbd5e1;border-width:2px; }
 
-    /* Tabelle der Namen */
+    /* Namenstabelle im Modell */
     #namen td { font-family:Consolas,monospace;font-size:1.05rem;cursor:pointer;white-space:nowrap; }
     #namen td.ohne { font-family:"Segoe UI",sans-serif;font-style:italic;color:var(--muted);font-size:.95rem; }
     #namen tr.hell td, #namen tr.markiert td { background:var(--highlight); }
@@ -92,15 +97,25 @@
     .bitzelle { display:flex;flex-direction:column;align-items:center;gap:4px;flex:0 1 64px;min-width:0; }
     .bitzelle .gewicht { font-family:Consolas,monospace;font-size:.9rem;color:var(--muted);white-space:nowrap; }
     .bitzelle.an .gewicht { color:#111827;font-weight:700; }
-    .bitzelle button { width:100%;padding:6px 0;font-family:Consolas,monospace;font-size:2rem;line-height:1.2;font-weight:700;background:#fff;color:#9ca3af;border:2px solid #cbd5e1; }
-    .bitzelle.an button { background:var(--pos-bg);color:#111827;border-color:var(--pos); }
+    .bitzelle button, .bitzelle .bit { display:block;width:100%;padding:6px 0;font-family:Consolas,monospace;font-size:2rem;line-height:1.2;font-weight:700;background:#fff;color:#9ca3af;border:2px solid #cbd5e1;border-radius:8px;text-align:center; }
+    .bitzelle.an button, .bitzelle.an .bit { background:var(--pos-bg);color:#111827;border-color:var(--pos); }
     .bitzelle.an.minus button { background:var(--neg-bg);border-color:var(--neg); }
     .bitzelle:nth-child(4) { margin-right:12px; }
     .bitsumme { margin-top:12px;min-height:3.2em; }
     .bitsumme .muster { font-family:Consolas,monospace;font-size:1.15rem;display:block;margin-top:4px;overflow-wrap:anywhere; }
     .lesarten { justify-content:center;margin:14px 0 0; }
-    .lesarten .frage { color:var(--muted);font-size:.95rem; }
     .lesarten button { font-family:Consolas,monospace; }
+    /* Schritt 2 und 3: eine einzelne Zelle */
+    .einzeln { max-width:640px;margin:14px auto; }
+
+    /* Quiz in Schritt 4 */
+    .qfrage { border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:12px 0;background:#fff; }
+    .qfrage h3 { margin:0 0 8px;font-size:1rem; }
+    .qwahl { display:grid;gap:6px; }
+    .qwahl button { text-align:left;font-weight:400; }
+    .qwahl button.richtig { background:var(--pos-bg);border-color:var(--pos); }
+    .qwahl button.falsch { background:#fef2f2;border-color:var(--rot); }
+    .qloesung { margin-top:8px;padding:8px 12px;border-radius:8px;background:#f8fafc;border-left:4px solid var(--accent); }
 
     /* Reiter und Stufen: sichtbar ist immer nur eine Stufe */
     .tabs { display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px; }
@@ -108,10 +123,8 @@
     .tab.active { background:var(--accent);color:#fff;border-color:var(--accent); }
     .stufe { display:none; }
     .stufe.active { display:block; }
-    .schritte { justify-content:space-between;margin:0 0 24px; }
-
-    /* Schritt 3: eine einzelne Zelle */
-    .probe { max-width:640px;margin:14px auto; }
+    .nav { display:flex;justify-content:space-between;gap:10px;margin:6px 0 18px; }
+    .zurueck { display:inline-block;margin:4px 0 24px;color:var(--muted);font-size:.95rem; }
   </style>
 </head>
 <body>
@@ -119,249 +132,342 @@
 
   <div class="hero">
     <h1>Speichermodell: Name, Typ und Adresse</h1>
-    <p>Eine Variable ist ein Stück Hauptspeicher mit einem Namen. Der Typ legt fest, wie viele Zellen dazugehören und wie ihre Bits zu lesen sind.</p>
-    <p>Kurstext v3.0.6, Abschnitt 2.2, Seiten 8–10, und Abschnitte 4.3.1 bis 4.3.4, Seiten 59–63</p>
+    <p>Eine Variable ist ein Stück Hauptspeicher mit einem Namen. Diese Lektion zeigt, wo der Wert einer Variable liegt, wie viele Zellen ihr Typ braucht und wie der Typ die Bits in diesen Zellen liest.</p>
   </div>
 
-  <div class="tabs">
-    <button type="button" class="tab active" data-stufe="0">Worum es geht</button>
-    <button type="button" class="tab" data-stufe="1">1 Name, Typ und Adresse</button>
-    <button type="button" class="tab" data-stufe="2">2 Ein Wert, mehrere Schreibweisen</button>
-    <button type="button" class="tab" data-stufe="3">3 Ein Bitmuster, mehrere Werte</button>
-    <button type="button" class="tab" data-stufe="4">Aufgaben</button>
-    <button type="button" class="tab" data-stufe="5">Bezug zum Kurstext</button>
+  <div class="tabs" id="tabs">
+    <button type="button" class="tab active" data-stufe="0">Wo wir stehen</button>
+    <button type="button" class="tab" data-stufe="1">Worum es geht</button>
+    <button type="button" class="tab" data-stufe="2">1 Name, Typ und Adresse</button>
+    <button type="button" class="tab" data-stufe="3">2 Ein Wert, mehrere Schreibweisen</button>
+    <button type="button" class="tab" data-stufe="4">3 Ein Bitmuster, mehrere Werte</button>
+    <button type="button" class="tab" data-stufe="5">4 Quiz</button>
+    <button type="button" class="tab" data-stufe="6">5 Selbst ausprobieren</button>
+    <button type="button" class="tab" data-stufe="7">6 Bezug zum Kurstext</button>
   </div>
 
   <section class="stufe active" id="stufe-0">
-  <div class="card">
-    <h2>Worum es geht</h2>
-    <p>Jede Variable belegt im Rechner Speicherplatz. Der Speicherplatz besteht aus binären Speicherelementen, von denen jedes genau zwei Werte annehmen kann: 0 oder 1.</p>
-    <p>Der Hauptspeicher ist eine lange Reihe von Zellen. Jede Zelle fasst 8 Bit, also 1 Byte. Jede Zelle hat eine Nummer, ihre Adresse. Der Rechner findet eine Zelle nur über ihre Adresse.</p>
-    <p>Im Programm stehen jedoch Namen wie <code>a</code> und <code>b</code>. Die HTML-Seite zeigt deshalb neben dem Hauptspeicher eine Namenstabelle im Modell. Jede Zeile enthält einen Namen, einen Typ und eine Adresse.</p>
-    <p>Diese Tabelle gibt es so nicht. Sie ist ein Modell dafür, wie der Compiler einem Namen einen Typ und eine Adresse zuordnet. Das laufende Programm kennt nur noch Adressen.</p>
-    <p>Zum Namen <code>a</code> nennt die Namenstabelle zwei Angaben:</p>
-    <ol>
-      <li>die Adresse: Dort beginnt die Variable.</li>
-      <li>den Typ: Er legt fest, wie viele Zellen zur Variable gehören und was ihre Bits bedeuten.</li>
-    </ol>
-    <p>Der Wert einer Variable steht nur im Hauptspeicher, nicht in der Namenstabelle.</p>
-    <p>Die Seite geht in drei Schritten vor. Schritt 1 führt ein Programm Zeile für Zeile aus und zeigt Hauptspeicher und Namenstabelle. Schritt 2 zeigt kurz, dass zwei Schreibweisen im Quelltext denselben Wert haben können. Schritt 3 liest ein Bitmuster mit verschiedenen Typen. Jeder Schritt hat oben einen Reiter.</p>
-    <p>Zwei HTML-Seiten gehen diesem Modell voraus:</p>
-    <ul>
-      <li>Abschnitt 2.2, ohne Go: <a href="../kap2-grundlagen/go_k2_variablen_typen_speicher_interaktiv.html">Variablen, Typen und Speicher</a> zeigt die Variable als Speicherplatz aus acht Speicherelementen, noch ohne Zellen und Adressen.</li>
-      <li>Exkurs: <a href="go_k4_exkurs_von_neumann_interaktiv.html">Speichern und Rechnen im Rechner</a> zeigt, woher die Aufteilung in Hauptspeicher und Rechenwerk kommt.</li>
-    </ul>
-    <div class="hinweis">Das Modell vereinfacht: In Go ordnet der Compiler jedem Namen beim Übersetzen einen Typ und eine Adresse zu und setzt die Adressen fest in das Programm ein. Andere Sprachen wie Python schlagen Namen auch dann noch nach, wenn das Programm läuft.</div>
-  </div>
-
-  <div class="card">
-    <h2>Wie viele Zellen ein Typ braucht</h2>
-    <p>Jeder Typ in Go hat eine feste Größe. Die Zeilen der Typen, die das Programm unten benutzt, sind markiert.</p>
-    <div class="tabellenrahmen">
-    <table>
-      <thead><tr><th>Typ</th><th>Bits</th><th>Zellen im Hauptspeicher</th><th>Was in den Zellen steht</th></tr></thead>
-      <tbody>
-        <tr class="benutzt"><td><code>int8</code></td><td>8</td><td>1</td><td>Die Zelle enthält eine ganze Zahl von −128 bis 127.</td></tr>
-        <tr><td><code>int16</code></td><td>16</td><td>2</td><td>Die Zellen enthalten eine ganze Zahl von −32.768 bis 32.767.</td></tr>
-        <tr class="benutzt"><td><code>int32</code></td><td>32</td><td>4</td><td>Die Zellen enthalten eine ganze Zahl von −2.147.483.648 bis 2.147.483.647.</td></tr>
-        <tr><td><code>int64</code></td><td>64</td><td>8</td><td>Die Zellen enthalten eine ganze Zahl mit bis zu 19 Stellen.</td></tr>
-        <tr><td><code>float64</code></td><td>64</td><td>8</td><td>Die Zellen enthalten eine Gleitkommazahl.</td></tr>
-        <tr><td><code>bool</code></td><td>8</td><td>1</td><td>Die Zelle enthält <code>true</code> oder <code>false</code>.</td></tr>
-      </tbody>
-    </table>
+    <div class="card">
+      <h2>Wo wir stehen</h2>
+      <p>Diese Lektion baut auf der Lektion <a href="../kap3-einfuehrung/go_k3_erstes_programm_interaktiv.html">Das erste eigene Programm</a> auf. Beantworte die drei Fragen, bevor du weitergehst. Fällt dir eine Antwort nicht ein, lies dort noch einmal nach.</p>
+      <div class="frage"><strong>Was du schon kennst</strong>
+        <ol>
+          <li>Was tut die Zeile <code>var x int = 5</code>?
+            <details><summary>Auflösung</summary>Sie deklariert eine Variable mit dem Namen <code>x</code> und dem Typ <code>int</code> und gibt ihr den Anfangswert 5. Das zeigt Schritt 3 der Lektion <a href="../kap3-einfuehrung/go_k3_erstes_programm_interaktiv.html#variablen">Das erste eigene Programm</a>.</details></li>
+          <li>Welchen Wert hat <code>n</code> nach <code>var n int</code>?
+            <details><summary>Auflösung</summary>0. Ohne Anfangswert bekommt eine Variable den Null-Wert ihres Typs, bei Zahlen ist das 0. Auch das steht in <a href="../kap3-einfuehrung/go_k3_erstes_programm_interaktiv.html#variablen">Schritt 3</a>.</details></li>
+          <li>Was gibt das Programm aus?
+            <pre>a := 4
+b := 9
+a = a + b
+fmt.Println(a, b)</pre>
+            <details><summary>Auflösung</summary><code>13 9</code>. Die dritte Zeile rechnet mit den Werten 4 und 9 und weist <code>a</code> das Ergebnis 13 zu. <code>b</code> behält seinen Wert. <code>fmt.Println</code> setzt zwischen die beiden Werte ein Leerzeichen. Das zeigt <a href="../kap3-einfuehrung/go_k3_erstes_programm_interaktiv.html#rechnen">Schritt 4</a>.</details></li>
+        </ol>
+      </div>
     </div>
-  </div>
-  <div class="zeile schritte">
-    <button type="button" disabled>Zurück</button>
-    <button type="button" class="haupt" data-gehe="1">Weiter zu Schritt 1</button>
-  </div>
+    <div class="nav">
+      <button type="button" class="knopf" disabled>Zurück</button>
+      <button type="button" class="knopf aktiv" data-gehe="1">Weiter zu „Worum es geht“</button>
+    </div>
   </section>
 
   <section class="stufe" id="stufe-1">
-  <div class="card">
-    <h2>Ausprobieren</h2>
-    <p>Das Programm läuft Zeile für Zeile. Die Zeilen stehen im Rumpf von <code>main</code>.</p>
-    <ol class="programm" id="programm"></ol>
-    <div class="zeile">
-      <button id="weiter" class="haupt" type="button">nächste Zeile ausführen</button>
-      <button id="zurueck" type="button">eine Zeile zurück</button>
-      <button id="vorn" type="button">von vorn</button>
+    <div class="card">
+      <h2>Worum es geht</h2>
+      <p>In der Lektion „Das erste eigene Programm“ hast du Variablen angelegt, ihnen Werte zugewiesen und sie ausgegeben. Diese Lektion zeigt, was dabei im Rechner geschieht: wo der Wert einer Variable liegt, wie viel Platz er braucht und warum dasselbe Bitmuster je nach Typ etwas anderes bedeutet.</p>
+      <p>Dazu verwendet die Lektion ein Modell des Hauptspeichers. Es vereinfacht den echten Rechner, zeigt aber das Wesentliche: Eine Variable ist ein Stück Hauptspeicher mit einem Namen. Der Typ legt fest, wie viele Zellen dazugehören und wie ihre Bits zu lesen sind.</p>
+
+      <h3>Wie die Lektion vorgeht</h3>
+      <p>Die Lektion hat fünf Schritte:</p>
+      <ul>
+        <li><strong>Schritt 1, Name, Typ und Adresse:</strong> ein Programm Zeile für Zeile, mit dem Hauptspeicher und der Namenstabelle im Modell.</li>
+        <li><strong>Schritt 2, Ein Wert, mehrere Schreibweisen:</strong> warum verschiedene Literale das gleiche Bitmuster ergeben können.</li>
+        <li><strong>Schritt 3, Ein Bitmuster, mehrere Werte:</strong> wie der Typ entscheidet, welchen Wert die Bits einer Zelle haben.</li>
+        <li><strong>Schritt 4, Quiz:</strong> vier Fragen zu dieser Lektion.</li>
+        <li><strong>Schritt 5, Selbst ausprobieren:</strong> ein Programm, das Variablen mehrerer Typen anlegt, kopiert und ausgibt.</li>
+      </ul>
+
+      <div class="hinweis">Auf dieser HTML-Seite läuft kein Go. Der Browser stellt nach, was das Programm tut. Die Programme und ihre Ausgaben sind mit Go 1.26 geprüft.</div>
     </div>
-
-    <div class="layout">
-
-      <div>
-        <h3>Hauptspeicher, Zellen 100 bis 131</h3>
-        <div class="speicher" id="speicher">
-          <div class="zellen" id="zellen"></div>
-          <svg id="pfeile" aria-hidden="true">
-            <defs><marker id="spitze" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:#111827;stroke:none"/></marker></defs>
-            <g id="pfeilgruppe"></g>
-          </svg>
-        </div>
-        <div class="legende">
-          <span class="l1">Diese Zellen hat die Zeile gelesen.</span>
-          <span class="l2">Diese Zellen hat die Zeile beschrieben.</span>
-          <span class="l3">Diese Zellen sind frei.</span>
-        </div>
-
-        <div class="bitfeld">
-          <div class="bitkopf" id="bitkopf"></div>
-          <div class="bitreihe" id="bitreihe"></div>
-          <div class="bitsumme" id="bitsumme"></div>
-          <div class="bitfuss">Ein Klick auf eine Zelle im Hauptspeicher zeigt sie hier groß. Ein Klick auf ein Bit schaltet es um.</div>
-        </div>
-      </div>
-
-      <div>
-        <h3>Namenstabelle im Modell</h3>
-        <div class="tabellenrahmen">
-        <table id="namen">
-          <thead><tr><th>Name</th><th>Typ</th><th>Adresse</th><th>Zellen</th></tr></thead>
-          <tbody id="namenkoerper"></tbody>
-        </table>
-        </div>
-        <h3>Was der Rechner in dieser Zeile tut</h3>
-        <div class="meldung" id="meldung"></div>
-      </div>
-
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="0">Zurück zu „Wo wir stehen“</button>
+      <button type="button" class="knopf aktiv" data-gehe="2">Weiter zu Schritt 1</button>
     </div>
-  </div>
-
-  <div class="zeile schritte">
-    <button type="button" data-gehe="0">Zurück zu „Worum es geht“</button>
-    <button type="button" class="haupt" data-gehe="2">Weiter zu Schritt 2</button>
-  </div>
   </section>
 
   <section class="stufe" id="stufe-2">
-  <div class="card">
-    <h2>Ein Wert, mehrere Schreibweisen</h2>
-    <p>Im Quelltext lässt sich dieselbe Zahl auf mehrere Arten schreiben. <code>123</code> und <code>0x7b</code> sind zwei Literale für denselben Wert. Der Compiler rechnet jede Schreibweise in dasselbe Bitmuster um. In der Zelle kommt nur der Wert an.</p>
-    <p>Die Literale in den vier Zahlensystemen dezimal, binär, oktal und hexadezimal behandelt Schritt 2 der Lektion <a href="go_k4_bytes_zeichen_interaktiv.html#literale">Bytes und Zeichen</a>.</p>
-  </div>
-  <div class="zeile schritte">
-    <button type="button" data-gehe="1">Zurück zu Schritt 1</button>
-    <button type="button" class="haupt" data-gehe="3">Weiter zu Schritt 3</button>
-  </div>
+    <div class="card">
+      <h2>Schritt 1: Name, Typ und Adresse</h2>
+      <p>Jede Variable belegt im Rechner Speicherplatz. Der Speicherplatz besteht aus binären Speicherelementen, von denen jedes genau zwei Werte annehmen kann: 0 oder 1. Ein solches Speicherelement heißt Bit.</p>
+
+      <h3>Zellen und Adressen</h3>
+      <p>Der Hauptspeicher ist eine lange Reihe von Zellen. Jede Zelle fasst 8 Bit, also 1 Byte. Jede Zelle hat eine Nummer, ihre Adresse. Der Rechner findet eine Zelle nur über ihre Adresse.</p>
+
+      <h3>Wie viele Zellen ein Typ braucht</h3>
+      <p>Jeder Typ in Go hat eine feste Größe. Die Zeilen der Typen, die das Programm unten benutzt, sind hervorgehoben.</p>
+      <div class="tabellenrahmen">
+      <table>
+        <thead><tr><th>Typ</th><th>Bits</th><th>Zellen im Hauptspeicher</th><th>Was in den Zellen steht</th></tr></thead>
+        <tbody>
+          <tr class="benutzt"><td><code>int8</code></td><td>8</td><td>1</td><td>Die Zelle enthält eine ganze Zahl von −128 bis 127.</td></tr>
+          <tr><td><code>int16</code></td><td>16</td><td>2</td><td>Die Zellen enthalten eine ganze Zahl von −32.768 bis 32.767.</td></tr>
+          <tr class="benutzt"><td><code>int32</code></td><td>32</td><td>4</td><td>Die Zellen enthalten eine ganze Zahl von −2.147.483.648 bis 2.147.483.647.</td></tr>
+          <tr><td><code>int64</code></td><td>64</td><td>8</td><td>Die Zellen enthalten eine ganze Zahl mit bis zu 19 Stellen.</td></tr>
+          <tr><td><code>float64</code></td><td>64</td><td>8</td><td>Die Zellen enthalten eine Gleitkommazahl.</td></tr>
+          <tr><td><code>bool</code></td><td>8</td><td>1</td><td>Die Zelle enthält <code>true</code> oder <code>false</code>.</td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <h3>Die Namenstabelle im Modell</h3>
+      <p>Im Programm stehen Namen wie <code>a</code> und <code>b</code>, der Rechner kennt aber nur Adressen. Die Demo zeigt deshalb neben dem Hauptspeicher eine Namenstabelle im Modell. Jede Zeile enthält einen Namen, einen Typ und eine Adresse.</p>
+      <p>Diese Tabelle gibt es so nicht. Sie ist ein Modell dafür, wie der Compiler einem Namen einen Typ und eine Adresse zuordnet. Das laufende Programm kennt nur noch Adressen.</p>
+      <p>Zum Namen <code>a</code> nennt die Namenstabelle zwei Angaben:</p>
+      <ol>
+        <li>die Adresse: Dort beginnt die Variable.</li>
+        <li>den Typ: Er legt fest, wie viele Zellen zur Variable gehören und was ihre Bits bedeuten.</li>
+      </ol>
+      <p>Der Wert einer Variable steht nur im Hauptspeicher, nicht in der Namenstabelle.</p>
+
+      <h3>Deklarieren, zuweisen, kopieren</h3>
+      <ul>
+        <li><strong>Deklaration:</strong> <code>var a int8</code> reserviert so viele Zellen, wie der Typ braucht, und füllt sie mit Nullen.</li>
+        <li><strong>Zuweisung:</strong> <code>a = 17</code> schreibt den Wert als Bitmuster in alle Zellen der Variable. Der alte Inhalt geht dabei verloren.</li>
+        <li><strong>Kopie:</strong> <code>c = a</code> liest das Bitmuster von <code>a</code> und schreibt es in die Zellen von <code>c</code>. Danach hat jede der beiden Variablen ihr eigenes Bitmuster.</li>
+      </ul>
+      <div class="hinweis">Das Modell vereinfacht: In Go ordnet der Compiler jedem Namen beim Übersetzen einen Typ und eine Adresse zu und setzt die Adressen fest in das Programm ein. Andere Sprachen wie Python schlagen Namen auch dann noch nach, wenn das Programm läuft.</div>
+
+      <h3>Ausprobieren: ein Programm Zeile für Zeile</h3>
+      <p>Das Programm hat acht Zeilen im Rumpf von <code>main</code>. Führe es Zeile für Zeile aus und beobachte Hauptspeicher und Namenstabelle.</p>
+      <ol class="programm" id="programm"></ol>
+      <div class="zeile">
+        <button id="weiter" class="haupt" type="button">nächste Zeile ausführen</button>
+        <button id="zurueck" type="button">eine Zeile zurück</button>
+        <button id="vorn" type="button">von vorn</button>
+      </div>
+
+      <div class="layout">
+
+        <div>
+          <h3>Hauptspeicher, Zellen 100 bis 131</h3>
+          <div class="speicher" id="speicher">
+            <div class="zellen" id="zellen"></div>
+            <svg id="pfeile" aria-hidden="true">
+              <defs><marker id="spitze" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:#111827;stroke:none"/></marker></defs>
+              <g id="pfeilgruppe"></g>
+            </svg>
+          </div>
+          <div class="legende">
+            <span class="l1">Diese Zellen hat die Zeile gelesen.</span>
+            <span class="l2">Diese Zellen hat die Zeile beschrieben.</span>
+            <span class="l3">Diese Zellen sind frei.</span>
+          </div>
+
+          <div class="bitfeld">
+            <div class="bitkopf" id="bitkopf"></div>
+            <div class="bitreihe" id="bitreihe"></div>
+            <div class="bitsumme" id="bitsumme"></div>
+            <div class="bitfuss">Ein Klick auf eine Zelle im Hauptspeicher zeigt sie hier groß an. Ein Klick auf ein Bit schaltet es um.</div>
+          </div>
+        </div>
+
+        <div>
+          <h3>Namenstabelle im Modell</h3>
+          <div class="tabellenrahmen">
+          <table id="namen">
+            <thead><tr><th>Name</th><th>Typ</th><th>Adresse</th><th>Zellen</th></tr></thead>
+            <tbody id="namenkoerper"></tbody>
+          </table>
+          </div>
+          <h3>Was der Rechner in dieser Zeile tut</h3>
+          <div class="meldung" id="meldung"></div>
+        </div>
+
+      </div>
+
+      <div class="frage"><strong>Teste dich</strong>
+        <ol>
+          <li>Ein Programm deklariert nacheinander <code>var x int16</code> und <code>var y int8</code>. Die nächste freie Zelle hat die Adresse 200. An welcher Adresse beginnt <code>y</code>, und wie viele Zellen sind danach reserviert?
+            <details><summary>Auflösung</summary><code>y</code> beginnt an der Adresse 202, reserviert sind 3 Zellen. <code>x</code> braucht als <code>int16</code> die Zellen 200 und 201, <code>y</code> als <code>int8</code> nur die Zelle 202.</details></li>
+          <li>Die Variable <code>m</code> hat den Typ <code>int8</code>, ihre Zelle enthält 0001 0100, also 20. Jemand schaltet das Bit mit der Wertigkeit 8 an. Welchen Wert hat <code>m</code> jetzt, und was ändert sich in der Namenstabelle?
+            <details><summary>Auflösung</summary>28, denn 20 + 8 = 28. In der Namenstabelle ändert sich nichts. Sie nennt nur Name, Typ und Adresse, der Wert steht allein in der Zelle.</details></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="1">Zurück zu „Worum es geht“</button>
+      <button type="button" class="knopf aktiv" data-gehe="3">Weiter zu Schritt 2</button>
+    </div>
   </section>
 
   <section class="stufe" id="stufe-3">
-  <div class="card">
-    <h2>Ein Bitmuster, mehrere Werte</h2>
-    <p>Eine Zelle enthält 8 Bit. Welcher Wert das ist, steht in der Zelle nicht. Erst der Typ legt fest, wie die Bits zu lesen sind. Stelle ein Bitmuster ein und wechsle mit den Schaltflächen den Typ. Die Bits bleiben stehen, der Wert ändert sich.</p>
-    <div class="zeile">
-      <span>Beispiel einstellen:</span>
-      <button type="button" data-probe="123">01111011</button>
-      <button type="button" data-probe="65">01000001</button>
-      <button type="button" data-probe="255">11111111</button>
-      <button type="button" data-probe="1">00000001</button>
-    </div>
-    <div class="bitfeld probe">
-      <div class="bitkopf">Ein Klick auf ein Bit schaltet es um.</div>
-      <div class="bitreihe" id="bits3"></div>
-      <div class="zeile lesarten" id="lesarten">
-        <span class="frage">Diese Zelle lesen</span>
-        <button type="button" data-lesart="int8">als int8</button>
-        <button type="button" data-lesart="uint8">als uint8</button>
-        <button type="button" data-lesart="zeichen">als Zeichen</button>
-        <button type="button" data-lesart="bool">als bool</button>
+    <div class="card">
+      <h2>Schritt 2: Ein Wert, mehrere Schreibweisen</h2>
+      <p>Ein Wert, der direkt im Quelltext steht, heißt Literal. Denselben Wert kannst du mit verschiedenen Literalen schreiben. <code>123</code> und <code>0x7b</code> sind zwei Literale für denselben Wert: Das Präfix <code>0x</code> steht für hexadezimal, und 7 · 16 + 11 = 123. Ebenso gibt es <code>0o</code> für oktal und <code>0b</code> für binär.</p>
+      <p>Der Compiler rechnet jedes Literal in das Bitmuster seines Werts um. In der Zelle steht nur dieses Bitmuster. Wie der Wert im Quelltext geschrieben war, merkt sich Go nicht.</p>
+      <p>Die Literale in allen vier Zahlensystemen behandelt Schritt 2 der Lektion <a href="go_k4_bytes_zeichen_interaktiv.html#literale">Bytes und Zeichen</a> ausführlich.</p>
+
+      <h3>Ausprobieren: fünf Literale, eine Zelle</h3>
+      <div class="zeile"><span class="name">Literal in der Zeile:</span>
+        <button type="button" class="code" data-lit="0">123</button>
+        <button type="button" class="code" data-lit="1">0x7b</button>
+        <button type="button" class="code" data-lit="2">0o173</button>
+        <button type="button" class="code" data-lit="3">0b0111_1011</button>
+        <button type="button" class="code" data-lit="4">0x7c</button>
       </div>
-      <div class="bitsumme" id="gelesen"></div>
+      <pre id="code2"></pre>
+      <div class="bitfeld einzeln">
+        <div class="bitkopf">Die Zelle von <code>x</code> nach dieser Zeile</div>
+        <div class="bitreihe" id="bits2"></div>
+      </div>
+      <div class="auskunft" id="aus2"></div>
+
+      <div class="frage"><strong>Teste dich</strong>
+        <ol>
+          <li>Welche dieser drei Zeilen geben <code>x</code> den Wert 26: <code>var x int8 = 0x1a</code>, <code>var x int8 = 0b11010</code> und <code>var x int8 = 26</code>?
+            <details><summary>Auflösung</summary>Alle drei. <code>0x1a</code> ist 1 · 16 + 10 = 26, <code>0b11010</code> ist 16 + 8 + 2 = 26. In der Zelle von <code>x</code> steht jedes Mal 0001 1010.</details></li>
+          <li>Ein Programm deklariert <code>var a uint8 = 0x10</code> und <code>var b uint8 = 16</code>. Stehen in den Zellen von <code>a</code> und <code>b</code> verschiedene Bitmuster?
+            <details><summary>Auflösung</summary>Nein, in beiden steht 0001 0000. <code>0x10</code> ist 1 · 16 + 0 = 16. Der Compiler rechnet jedes Literal in das Bitmuster seines Werts um, die Schreibweise bleibt nicht erhalten.</details></li>
+        </ol>
+      </div>
     </div>
-    <div class="tabellenrahmen">
-    <table>
-      <thead><tr><th>Bitmuster in der Zelle</th><th>Wert als <code>int8</code></th><th>Wert als <code>uint8</code></th><th>Wert als Zeichen</th></tr></thead>
-      <tbody>
-        <tr><td><code>01000001</code></td><td>Der Wert ist 65.</td><td>Der Wert ist 65.</td><td>Das Zeichen ist <code>A</code>.</td></tr>
-        <tr><td><code>11111111</code></td><td>Der Wert ist −1.</td><td>Der Wert ist 255.</td><td>Das Byte steht nicht allein für ein Zeichen.</td></tr>
-      </tbody>
-    </table>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="2">Zurück zu Schritt 1</button>
+      <button type="button" class="knopf aktiv" data-gehe="4">Weiter zu Schritt 3</button>
     </div>
-    <div class="hinweis">Der Kurstext unterscheidet in Abschnitt 4.3.3 auf Seite 63 die syntaktische von der semantischen Ebene. Sein Beispiel sind die Literale <code>123</code> und <code>0x7b</code>: zwei Schreibweisen im Quelltext, ein Wert. Das war Schritt 2. Dieser Schritt dreht die Richtung um: ein Bitmuster im Speicher, mehrere Werte. Auch das steht im Kurstext, in Abschnitt 2.2 auf den Seiten 8–10: Wie eine Folge von 0 und 1 als Wert gelesen wird, hängt vom Typ ab. In einem Go-Programm legt die Deklaration den Typ einer Variable fest, und er bleibt. Nur auf dieser Seite lässt er sich für eine Zelle wechseln.</div>
-    <p>Dem Wechsel des Typs kommt in Go die Konvertierung am nächsten, zum Beispiel <code>int8(u)</code>. Sie steht auf der Seite <a href="go_k4_typkonvertierung_interaktiv.html">Typkonvertierung</a>.</p>
-  </div>
-  <div class="zeile schritte">
-    <button type="button" data-gehe="2">Zurück zu Schritt 2</button>
-    <button type="button" class="haupt" data-gehe="4">Weiter zu den Aufgaben</button>
-  </div>
   </section>
 
   <section class="stufe" id="stufe-4">
-  <div class="card">
-    <h2>Erst vorhersagen, dann ausprobieren</h2>
-    <p>Jede Aufgabe nennt den Schritt, in dem du sie löst. Ein Klick auf den Link öffnet diesen Schritt. Die Demo behält dabei ihren Stand.</p>
-    <ol>
-      <li><a class="wo" href="#speicher">In Schritt 1 lösen</a>: Führe die ersten zwei Zeilen aus. Wie viele Zellen sind jetzt reserviert?
-        <details><summary>Antwort</summary>5 Zellen. <code>int8</code> braucht 1 Zelle, <code>int32</code> braucht 4.</details></li>
-      <li><a class="wo" href="#speicher">In Schritt 1 lösen</a>: Führe das Programm bis <code>a = a + 4</code> aus. Schalte dann in Zelle 100 das Bit mit der Wertigkeit 2 an. Welchen Wert hat <code>a</code> jetzt?
-        <details><summary>Antwort</summary>23. In der Namenstabelle hat sich nichts geändert. Der Wert steht nur in der Zelle.</details></li>
-      <li><a class="wo" href="#speicher">In Schritt 1 lösen</a>: Warum braucht <code>b = 1000</code> mehr als eine Zelle?
-        <details><summary>Antwort</summary>Mit 8 Bit gibt es 256 Bitmuster. Die Zahl 1000 hat das Bitmuster 11 1110 1000, das sind 10 Bit. Sie verteilen sich auf die Zellen 103 und 104.</details></li>
-      <li><a class="wo" href="#speicher">In Schritt 1 lösen</a>: Führe das Programm bis <code>c = a</code> aus. Schalte dann in Zelle 100 ein Bit um. Ändert sich <code>c</code>?
-        <details><summary>Antwort</summary>Nein. <code>c</code> hat eine eigene Zelle mit der Adresse 105. Die Zuweisung hat das Bitmuster dorthin kopiert.</details></li>
-      <li><a class="wo" href="#speicher">In Schritt 1 lösen</a>: Geh zurück bis nach <code>a = 17</code>. Stelle in Zelle 100 das Bitmuster 01111111 ein, das ist 127. Was steht nach <code>a = a + 4</code> in der Zelle?
-        <details><summary>Antwort</summary>−125. Die Summe 131 passt nicht in einen <code>int8</code>. Das ist der Überlauf vom Zahlenkreis.</details></li>
-      <li><a class="wo" href="#typen">In Schritt 3 lösen</a>: Stelle das Bitmuster 11111111 ein. Welchen Wert hat es als <code>int8</code>, welchen als <code>uint8</code>?
-        <details><summary>Antwort</summary>−1 und 255. Das linke Bit hat bei <code>int8</code> die Wertigkeit −128, bei <code>uint8</code> die Wertigkeit 128. Die übrigen sieben Bits zählen in beiden Typen gleich.</details></li>
-      <li><a class="wo" href="#typen">In Schritt 3 lösen</a>: Welches Bitmuster ergibt als Zeichen gelesen ein kleines <code>a</code>? Geh vom großen <code>A</code> mit 01000001 aus.
-        <details><summary>Antwort</summary>01100001. Das ist die Nummer 97. Zwischen einem großen und dem kleinen Buchstaben liegt immer 32, also genau ein Bit.</details></li>
-    </ol>
-  </div>
+    <div class="card">
+      <h2>Schritt 3: Ein Bitmuster, mehrere Werte</h2>
+      <p>Eine Zelle enthält 8 Bit. Welcher Wert gemeint ist, steht nicht in der Zelle. Erst der Typ legt fest, wie die Bits zu lesen sind. Vier Typen lesen eine einzelne Zelle so:</p>
+      <ul>
+        <li><strong><code>uint8</code>:</strong> eine ganze Zahl ohne Vorzeichen. Die Bits haben von rechts die Wertigkeiten 1, 2, 4 und so weiter bis 128. Der Wert reicht von 0 bis 255.</li>
+        <li><strong><code>int8</code>:</strong> eine ganze Zahl mit Vorzeichen. Das linke Bit zählt −128 statt 128, die übrigen sieben Bits zählen wie bei <code>uint8</code>. Der Wert reicht von −128 bis 127.</li>
+        <li><strong>als Zeichen:</strong> Der Wert ist die Nummer eines Zeichens. Eine Tabelle ordnet jedem Zeichen eine Nummer zu, dem Buchstaben <code>A</code> zum Beispiel die 65.</li>
+        <li><strong><code>bool</code>:</strong> ein Wahrheitswert. Go verwendet nur zwei Bitmuster: 0000 0000 für <code>false</code> und 0000 0001 für <code>true</code>.</li>
+      </ul>
+      <div class="tabellenrahmen">
+      <table>
+        <thead><tr><th>Bitmuster in der Zelle</th><th>Wert als <code>int8</code></th><th>Wert als <code>uint8</code></th><th>Wert als Zeichen</th></tr></thead>
+        <tbody>
+          <tr><td><code>01000001</code></td><td>Der Wert ist 65.</td><td>Der Wert ist 65.</td><td>Das Zeichen ist <code>A</code>.</td></tr>
+          <tr><td><code>11111111</code></td><td>Der Wert ist −1.</td><td>Der Wert ist 255.</td><td>Das Byte steht nicht allein für ein Zeichen.</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <div class="hinweis">In einem Go-Programm legt die Deklaration den Typ einer Variable fest, und er bleibt unverändert. Nur in dieser Demo lässt er sich für eine Zelle wechseln. Am nächsten kommt dem in Go die Konvertierung, zum Beispiel <code>int8(u)</code>. Sie steht in der Lektion <a href="go_k4_konvertierung_interaktiv.html">Typkonvertierung</a>.</div>
 
-  <div class="card">
-    <h2>Dasselbe Modell auf vier Seiten</h2>
-    <p>Hauptspeicher, Namenstabelle und Programm sehen auf jeder Seite gleich aus. Von Seite zu Seite kommt eine Art von Typ dazu.</p>
-    <ol class="seiten">
-      <li class="hier">Primitive Datentypen: Name, Typ und Adresse (Kapitel 4). Das ist diese Seite.</li>
-      <li><a href="../kap6-arrays/go_k6_speichermodell_arrays_interaktiv.html">Arrays: ein Name für viele Elemente (Kapitel 6)</a></li>
-      <li><a href="../kap7-funktionen-zeiger/go_k7_speichermodell_zeiger_interaktiv.html">Zeiger: eine Adresse als Wert (Kapitel 7)</a></li>
-      <li><a href="../kap8-verbund/go_k8_speichermodell_verbund_interaktiv.html">Verbund: ein Name für Felder verschiedener Typen (Kapitel 8)</a></li>
-    </ol>
+      <h3>Ausprobieren: eine Zelle, vier Lesarten</h3>
+      <p>Stelle ein Bitmuster ein und wechsle mit den Knöpfen unter der Zelle den Typ. Die Bits bleiben unverändert, der Wert ändert sich.</p>
+      <div class="zeile">
+        <span class="name">Beispiel einstellen:</span>
+        <button type="button" class="code" data-beispiel="123">01111011</button>
+        <button type="button" class="code" data-beispiel="65">01000001</button>
+        <button type="button" class="code" data-beispiel="255">11111111</button>
+        <button type="button" class="code" data-beispiel="1">00000001</button>
+      </div>
+      <div class="bitfeld einzeln">
+        <div class="bitkopf">Ein Klick auf ein Bit schaltet es um.</div>
+        <div class="bitreihe" id="bits3"></div>
+        <div class="zeile lesarten" id="lesarten">
+          <span class="name">Diese Zelle lesen</span>
+          <button type="button" data-lesart="int8">als int8</button>
+          <button type="button" data-lesart="uint8">als uint8</button>
+          <button type="button" data-lesart="zeichen">als Zeichen</button>
+          <button type="button" data-lesart="bool">als bool</button>
+        </div>
+        <div class="bitsumme" id="gelesen"></div>
+      </div>
 
-    <h3>Nächste Schritte</h3>
-    <ul>
-      <li><strong>Nächste Lektion:</strong> <a href="go_k4_zweierkomplement_interaktiv.html">Zweierkomplement: negative Zahlen als Bitmuster in Go</a>.</li>
-      <li><strong>Quiz:</strong> <a href="go_k4_speichermodell_quiz.html">Selbsttest: Speichermodell</a> mit 12 Fragen und je vier Antworten, dazu <a href="go_k4_primitive_grundlagen_quiz.html">Grundlagen der primitiven Datentypen</a>.</li>
-    </ul>
-  </div>
-  <div class="zeile schritte">
-    <button type="button" data-gehe="3">Zurück zu Schritt 3</button>
-  </div>
+      <div class="frage"><strong>Teste dich</strong>
+        <ol>
+          <li>Eine Zelle enthält 1111 1110. Welchen Wert hat sie als <code>uint8</code>, welchen als <code>int8</code>?
+            <details><summary>Auflösung</summary>Als <code>uint8</code> 254, denn 128 + 64 + 32 + 16 + 8 + 4 + 2 = 254. Als <code>int8</code> −2, denn das linke Bit zählt dort −128: −128 + 126 = −2.</details></li>
+          <li>Das große <code>C</code> hat die Nummer 67, das Bitmuster 0100 0011. Welches Bitmuster ergibt als Zeichen gelesen das kleine <code>c</code>?
+            <details><summary>Auflösung</summary>0110 0011, das ist die Nummer 99. Zwischen einem großen und dem zugehörigen kleinen Buchstaben liegt immer 32, also genau das Bit mit der Wertigkeit 32.</details></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="3">Zurück zu Schritt 2</button>
+      <button type="button" class="knopf aktiv" data-gehe="5">Weiter zu Schritt 4</button>
+    </div>
   </section>
 
   <section class="stufe" id="stufe-5">
-  <div class="card">
-    <h2>Bezug zum Kurstext</h2>
-    <p>Die Tabelle nennt zu jedem Schritt den Abschnitt und die Seiten des Kurstexts zum Nachlesen. Sie trennt, was aus dem Kurstext stammt und was die Lektion dazugibt.</p>
-
-    <div class="tabellenrahmen">
-    <table class="text">
-      <tr><th>Schritt</th><th>Abschnitt im Kurstext</th><th>Was aus dem Kurstext stammt</th><th>Was nicht im Kurstext steht</th></tr>
-      <tr><td>Worum es geht</td><td>2.2, Seiten 8–10: Speicherplatz<br>4.3.4, Seite 63: Ganzzahl-Typen</td><td>Dass eine Variable Speicherplatz aus Speicherelementen belegt, steht in Abschnitt 2.2. Die Tabelle der Ganzzahl-Typen stammt aus Abschnitt 4.3.4.</td><td>Zellen mit Adressen und die Namenstabelle im Modell mit Name, Typ und Adresse gibt die Lektion dazu.</td></tr>
-      <tr><td>1 Name, Typ und Adresse</td><td>2.2, Seiten 8–10<br>4.3.4, Seite 63</td><td>Die Typen und ihre Größe in Bit stammen aus dem Kurstext.</td><td>Der Hauptspeicher mit den Zellen 100 bis 131 und das Programm Zeile für Zeile gibt die Lektion dazu.</td></tr>
-      <tr><td>2 Ein Wert, mehrere Schreibweisen</td><td>4.3.1 bis 4.3.3, Seiten 59–63: Literale</td><td>Der Unterschied zwischen Literal und Wert stammt aus dem Kurstext.</td><td>Die Literale in vier Zahlensystemen behandelt die Lektion „Bytes und Zeichen“.</td></tr>
-      <tr><td>3 Ein Bitmuster, mehrere Werte</td><td>2.2, Seiten 8–10<br>4.3.5, Seiten 64–66: Zweierkomplement</td><td>Dass der Typ festlegt, wie die Bits gelesen werden, steht in Abschnitt 2.2.</td><td>Das Lesen derselben Zelle als <code>int8</code>, <code>uint8</code>, Zeichen und <code>bool</code> gibt die Lektion dazu.</td></tr>
-      <tr><td>Aufgaben</td><td>kein eigener Abschnitt</td><td>Die Aufgaben beziehen sich auf die Abschnitte der Schritte 1 und 3.</td><td>Die Aufgaben gibt die Lektion dazu.</td></tr>
-    </table>
+    <div class="card">
+      <h2>Schritt 4: Quiz</h2>
+      <p>Es folgen vier Fragen zu dieser Lektion. Wähle jeweils eine Antwort aus. Darunter erfährst du sofort, ob sie stimmt und warum.</p>
+      <div id="quiz"></div>
     </div>
-
-    <h3>Wo das Thema im Kurstext noch vorkommt</h3>
-    <ul>
-      <li><strong>Abschnitt 2.2, Seiten 8–10, Variable als Speicherplatz:</strong> Lektion: <a href="../kap2-grundlagen/go_k2_variablen_typen_speicher_interaktiv.html#speicher">Variablen, Typen und Speicher</a>, Schritt 4.</li>
-      <li><strong>Abschnitt 3.3.3, Seiten 29–30, Datentyp:</strong> Der Typ einer Variable legt ihren Wertebereich fest. Eine Lektion zu diesem Abschnitt gibt es nicht.</li>
-      <li><strong>Abschnitt 4.3.5, Seiten 64–66, Zweierkomplement:</strong> Lektion: <a href="go_k4_zweierkomplement_interaktiv.html">Zweierkomplement</a>.</li>
-    </ul>
-  </div>
-  <div class="zeile schritte">
-    <button type="button" data-gehe="4">Zurück zu „Aufgaben“</button>
-    <button type="button" disabled>Weiter</button>
-  </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="4">Zurück zu Schritt 3</button>
+      <button type="button" class="knopf aktiv" data-gehe="6">Weiter zu Schritt 5</button>
+    </div>
   </section>
+
+  <section class="stufe" id="stufe-6">
+    <div class="card">
+      <h2>Schritt 5: Selbst ausprobieren</h2>
+      <p>Hier findest du vier kleine Programme zu dieser Lektion. Das erste legt Variablen vom Typ <code>int8</code> und <code>int32</code> an, kopiert <code>a</code> nach <code>c</code> und ändert danach <code>a</code>. Wähle ein Programm, überlege dir vorab die Ausgabe oder die Meldung von Go und führe das Programm dann aus.</p>
+      <p>Vorschläge zum Ausprobieren:</p>
+      <ul>
+        <li><strong>Die Kopie prüfen:</strong> Ändere im Programm „Kopieren“ die Zeile <code>a = 21</code> in <code>a = 99</code>. Welchen Wert gibt das Programm danach für <code>c</code> aus?</li>
+        <li><strong>Ein kleinerer Typ:</strong> Ersetze im Programm „Kopieren“ den Typ <code>int32</code> durch <code>int8</code>. Was meldet Go zum Wert 1000?</li>
+        <li><strong>Die Grenze finden:</strong> Setze im Programm „Zu groß für int8“ statt 200 die Werte 127 und 128 ein.</li>
+      </ul>
+      <div id="werkstatt"></div>
+      <p>Die Lektion speichert deine Eingaben nicht. Lädst du die HTML-Seite neu, erscheint wieder das ursprüngliche Programm.</p>
+
+      <h3>Nächste Schritte</h3>
+      <ul>
+        <li><strong>Nächste Lektion:</strong> <a href="go_k4_wahrheitswerte_interaktiv.html">Wahrheitswerte</a>.</li>
+        <li><strong>Exkurs:</strong> Woher die Aufteilung in Hauptspeicher und Rechenwerk kommt, zeigt der Exkurs <a href="go_k4_exkurs_von_neumann_interaktiv.html">Speichern und Rechnen im Rechner</a>.</li>
+        <li><strong>Dasselbe Modell später:</strong> Hauptspeicher, Namenstabelle und Programm sehen auch auf drei späteren Seiten so aus. Dort kommt je eine Art von Typ dazu: <a href="../kap6-arrays/go_k6_speichermodell_arrays_interaktiv.html">Arrays</a> in Kapitel 6, <a href="../kap7-funktionen-zeiger/go_k7_speichermodell_zeiger_interaktiv.html">Zeiger</a> in Kapitel 7 und <a href="../kap8-verbund/go_k8_speichermodell_verbund_interaktiv.html">Verbund</a> in Kapitel 8.</li>
+        <li><strong>Quiz:</strong> <a href="go_k4_speichermodell_quiz.html">Selbsttest: Speichermodell</a> mit 12 Fragen und <a href="go_k4_primitive_grundlagen_quiz.html">Grundlagen der primitiven Datentypen</a>.</li>
+      </ul>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="5">Zurück zu Schritt 4</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-7">
+    <div class="card">
+      <h2>Schritt 6: Bezug zum Kurstext</h2>
+      <p>Die Lektion weicht von der Reihenfolge des Kurstexts ab. Sie verbindet den Speicherplatz aus Abschnitt 2.2 mit den Ganzzahl-Typen aus Abschnitt 4.3. Die Tabelle nennt zu jedem Schritt den passenden Abschnitt und die Seiten zum Nachlesen. Außerdem zeigt sie, was aus dem Kurstext stammt und was die Lektion ergänzt.</p>
+      <div class="tabellenrahmen">
+      <table class="text">
+        <tr><th>Schritt</th><th>Abschnitt im Kurstext</th><th>Was aus dem Kurstext stammt</th><th>Was nicht im Kurstext steht</th></tr>
+        <tr><td>Wo wir stehen und Worum es geht</td><td>3.3.3, Seiten 29–30: Variablendeklaration, Null-Wert<br>3.3.5, Seiten 33–35: Zuweisung, Ausgabe mehrerer Werte</td><td>Dass eine Deklaration Name und Typ festlegt, dass eine Variable ohne Anfangswert den Null-Wert 0 bekommt und dass eine Zuweisung den alten Wert ersetzt, stammt aus dem Kurstext.</td><td>Die Lektion ergänzt die Fragen zum Vorwissen.</td></tr>
+        <tr><td>1 Name, Typ und Adresse</td><td>2.2, Seiten 8–10: Speicherplatz<br>4.3.4, Seite 63: Ganzzahl-Typen</td><td>Dass eine Variable Speicherplatz aus binären Speicherelementen belegt und dass eine Zuweisung alle diese Speicherelemente beschreibt, steht in Abschnitt 2.2. Die Größe der Ganzzahl-Typen in Bit stammt aus Abschnitt 4.3.4.</td><td>Die Lektion ergänzt die Zellen mit Adressen, die Namenstabelle im Modell, den Hauptspeicher mit den Zellen 100 bis 131 und das Programm Zeile für Zeile. Die Größe von <code>bool</code> nennt der Kurstext nicht.</td></tr>
+        <tr><td>2 Ein Wert, mehrere Schreibweisen</td><td>4.3.1, Seiten 59–61: Integer-Literale<br>4.3.3, Seite 63: syntaktisch und semantisch</td><td>Die Präfixe <code>0b</code>, <code>0o</code> und <code>0x</code>, der Unterstrich und das Beispiel <code>123</code> und <code>0x7b</code> stammen aus dem Kurstext.</td><td>Die Lektion ergänzt die Demo mit der Zelle von <code>x</code> und die Beispiele unter „Teste dich“.</td></tr>
+        <tr><td>3 Ein Bitmuster, mehrere Werte</td><td>2.2, Seiten 8–10<br>4.3.5, Seiten 64–66: binäre Codierung<br>4.6, Seite 99: ASCII</td><td>Dass der Typ festlegt, wie eine Folge von 0 und 1 als Wert gelesen wird, steht in Abschnitt 2.2. Die Codierung von <code>uint8</code> und <code>int8</code> mit der Wertigkeit −128 für das linke Bit stammt aus Abschnitt 4.3.5, der Zeichensatz ASCII aus Abschnitt 4.6.</td><td>Die Lektion ergänzt das Lesen derselben Zelle unter vier Typen; in Go selbst geht das nicht. Dass <code>bool</code> die Bitmuster 0000 0000 und 0000 0001 verwendet, steht nicht im Kurstext.</td></tr>
+        <tr><td>4 Quiz</td><td>2.2, 4.3.4 und 4.3.5</td><td>Speicherplatz, Größe der Typen und ihre Codierung stammen aus dem Kurstext.</td><td>Die vier Fragen sind eigene Beispiele.</td></tr>
+        <tr><td>5 Selbst ausprobieren</td><td>3.3.3, Seiten 29–30<br>4.3.4, Seite 63<br>4.3.8, Seiten 78–84: Meldung bei zu großem Wert</td><td>Deklaration, Null-Wert und Zuweisung stammen aus dem Kurstext. Die Meldung des Compilers zu <code>200</code> entspricht der im Kurstext zu <code>200 + 80</code>.</td><td>Die vier Programme sind eigene Beispiele.</td></tr>
+      </table>
+      </div>
+
+      <h3>Wo das Thema im Kurstext noch vorkommt</h3>
+      <ul>
+        <li><strong>Abschnitt 2.2, Seiten 8–10, Variable als Speicherplatz:</strong> noch ohne Go. Lektion <a href="../kap2-grundlagen/go_k2_variablen_typen_speicher_interaktiv.html#speicher">Variablen, Typen und Speicher</a>, Schritt 4.</li>
+        <li><strong>Abschnitt 4.3.5, Seiten 64–66, Zweierkomplement:</strong> Wie das linke Bit eine Zahl negativ macht. Lektion <a href="go_k4_ganzzahlen_typen_interaktiv.html#vorzeichen">Ganzzahlen: Typen, Vorzeichen, Überlauf</a>, Schritt 2.</li>
+        <li><strong>Abschnitt 4.6, Seiten 99–108, ASCII und Unicode:</strong> Lektion <a href="go_k4_bytes_zeichen_interaktiv.html#zeichen">Bytes und Zeichen</a>, Schritt 4.</li>
+      </ul>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="6">Zurück zu Schritt 5</button>
+      <button type="button" class="knopf" data-gehe="0">Zum Anfang</button>
+    </div>
+  </section>
+
+  <a class="zurueck" href="../index.html">← Zurück zur Startseite</a>
 
 </div>
 
 <script src="../kurslotse.js"></script>
+<script src="../ausprobieren.js"></script>
 <script>
 (function () {
   "use strict";
@@ -380,10 +486,8 @@
   var FLAECHE = ["#d1fae5", "#dbeafe", "#fef3c7", "#fce7f3", "#ede9fe"];
 
   var zellen, tabelle, frei, schritt, verlauf, marke, text, auswahl, abgebrochen;
-  // Schritt 3 zeigt eine einzelne Zelle.
-  var probe = 123, lesart = "int8";
-  // Jeder Schritt hat eine eigene Adresse, zum Beispiel …interaktiv.html#typen
-  var ANKER = ["worum", "speicher", "schreibweisen", "typen", "aufgaben", "kurstext"];
+  // Schritt 3 zeigt eine einzelne Zelle mit diesem Bitmuster.
+  var bitwert = 123, lesart = "int8";
   var stufe = 0;
   var angemeldet = false;   // der Kurslotse kennt die Seite erst nach Kurslotse.einrichten
   function melde(gewechselt) { if (angemeldet) { if (gewechselt) Kurslotse.schrittGewechselt(); else Kurslotse.standGeaendert(); } }
@@ -830,25 +934,26 @@
       if (wert > 1) return "Der Typ " + c("bool") + " kennt nur zwei Bitmuster: " + c("00000000") + " für " + c("false") + " und " + c("00000001") + " für " + c("true") + ". Dieses Bitmuster kommt in einer Variable vom Typ " + c("bool") + " nicht vor.";
       return "Als " + c("bool") + " gelesen ist das Bitmuster ein Wahrheitswert." + m + (wert ? "true" : "false") + "</span>";
     }
-    if (wert >= 128) return "Die Nummer " + wert + " steht in einem Go-String nicht allein für ein Zeichen. Das Byte ist Teil eines Zeichens aus mehreren Bytes, wie beim " + c("ü") + " in " + c("Tür") + ".";
+    if (wert === 192 || wert === 193 || wert >= 245) return "Die Nummer " + wert + " steht in einem Go-String nicht allein für ein Zeichen. In UTF-8 kommt dieses Byte in keinem Zeichen vor.";
+    if (wert >= 128) return "Die Nummer " + wert + " steht in einem Go-String nicht allein für ein Zeichen. Viele solche Bytes sind Teil eines Zeichens aus mehreren Bytes, wie beim " + c("ü") + " in " + c("Tür") + ".";
     if (wert < 32 || wert === 127) return "Die Nummer " + wert + " gehört zu einem Steuerzeichen. Es hat kein Schriftbild.";
     if (wert === 32) return "Als Zeichen gelesen ist das Bitmuster das Leerzeichen mit der Nummer 32.";
     var z = String.fromCharCode(wert).replace(/&/g, "&amp;").replace(/</g, "&lt;");
     return "Als Zeichen gelesen ist das Bitmuster das Zeichen mit der Nummer " + wert + "." + m + "<code>" + z + "</code></span>";
   }
 
-  // Die acht Bits der einzelnen Zelle aus Schritt 3
+  // Die acht Bits der einzelnen Zelle aus Schritt 3, zum Umschalten
   function zeichneProbeBits(reihe, mitGewicht, minusLinks) {
     reihe.textContent = "";
     for (var j = 7; j >= 0; j--) {
       (function (j) {
-        var an = (probe >> j) & 1, negativ = minusLinks && j === 7;
+        var an = (bitwert >> j) & 1, negativ = minusLinks && j === 7;
         var d = document.createElement("div");
         d.className = "bitzelle" + (an ? " an" : "") + (negativ ? " minus" : "");
         var g = document.createElement("span"); g.className = "gewicht"; g.innerHTML = mitGewicht ? gewicht(j, negativ) : "&nbsp;";
         var b = document.createElement("button"); b.type = "button"; b.textContent = an;
         b.setAttribute("aria-label", "Bit " + j + ", steht auf " + an);
-        b.addEventListener("click", function () { probe ^= (1 << j); zeichneProbe(); });
+        b.addEventListener("click", function () { bitwert ^= (1 << j); zeichneProbe(); });
         d.appendChild(g); d.appendChild(b);
         reihe.appendChild(d);
       })(j);
@@ -857,28 +962,12 @@
 
   function zeichneProbe() {
     zeichneProbeBits($("bits3"), lesart !== "bool", lesart === "int8");
-    $("gelesen").innerHTML = gelesenAls(probe);
+    $("gelesen").innerHTML = gelesenAls(bitwert);
     Array.prototype.forEach.call($("lesarten").querySelectorAll("button"), function (k) {
       k.className = k.dataset.lesart === lesart ? "haupt" : "";
     });
     melde(false);
   }
-
-  // ---- Reiter ----
-
-  function zeigeStufe(nummer, nachOben) {
-    var gewechselt = nummer !== stufe;
-    stufe = nummer;
-    Array.prototype.forEach.call(document.querySelectorAll(".stufe"), function (s) { s.classList.toggle("active", s.id === "stufe-" + nummer); });
-    Array.prototype.forEach.call(document.querySelectorAll(".tab"), function (k) { k.classList.toggle("active", Number(k.dataset.stufe) === nummer); });
-    if (nachOben) {
-      history.replaceState(null, "", "#" + ANKER[nummer]);
-      (function () { const r = document.querySelector(".tabs"); if (r && r.getBoundingClientRect().top < 0) r.scrollIntoView({ behavior: "smooth", block: "start" }); })();
-    }
-    requestAnimationFrame(zeichnePfeile);
-    if (gewechselt) melde(true);   // die Antworten gehören zum Schritt davor
-  }
-  function stufeAusAdresse() { return Math.max(0, ANKER.indexOf(location.hash.slice(1))); }
 
   function zeichneBits() {
     var tb = teilBei(auswahl), e = tb && tb.e, t = tb && tb.t, wert = zellen[auswahl - START];
@@ -949,6 +1038,66 @@
     });
   }
 
+  // ---- Schritt 2: ein Wert, mehrere Schreibweisen ----
+  // Fünf Literale für die Zeile var x uint8 = …, die ersten vier mit dem Wert 123
+  var LITERALE = [
+    { lit: "123", wie: "Ohne Präfix ist das Literal dezimal geschrieben." },
+    { lit: "0x7b", wie: "Das Präfix 0x steht für hexadezimal: 7 · 16 + 11 = 123. Die Ziffer b steht für 11." },
+    { lit: "0o173", wie: "Das Präfix 0o steht für oktal: 1 · 64 + 7 · 8 + 3 = 123." },
+    { lit: "0b0111_1011", wie: "Das Präfix 0b steht für binär: 64 + 32 + 16 + 8 + 2 + 1 = 123. Der Unterstrich gliedert nur die Ziffern." },
+    { lit: "0x7c", wie: "Das Präfix 0x steht für hexadezimal: 7 · 16 + 12 = 124. Die Ziffer c steht für 12. Ein anderer Wert ergibt ein anderes Bitmuster." }
+  ];
+  var literal2 = 1;
+  function wertVonLiteral(t) { return Number(t.replace(/_/g, "")); }
+  function mitLuecke(w) { var b = bits(w); return b.slice(0, 4) + " " + b.slice(4); }
+
+  // Die acht Bits einer Zelle, nur zum Ansehen
+  function zeichneBitsFest(reihe, wert) {
+    reihe.textContent = "";
+    for (var j = 7; j >= 0; j--) {
+      var an = (wert >> j) & 1;
+      var d = document.createElement("div");
+      d.className = "bitzelle" + (an ? " an" : "");
+      var g = document.createElement("span"); g.className = "gewicht"; g.textContent = String(1 << j);
+      var b = document.createElement("span"); b.className = "bit"; b.textContent = an;
+      d.appendChild(g); d.appendChild(b);
+      reihe.appendChild(d);
+    }
+  }
+
+  function zeichne2() {
+    var l = LITERALE[literal2], w = wertVonLiteral(l.lit);
+    $("code2").textContent = "var x uint8 = " + l.lit;
+    zeichneBitsFest($("bits2"), w);
+    $("aus2").innerHTML = "<p>" + l.wie + "</p><p>Der Compiler rechnet das Literal " + c(l.lit) + " in den Wert " + w + " um. In der Zelle von " + c("x") + " steht das Bitmuster " + c(mitLuecke(w)) + ".</p>";
+    Array.prototype.forEach.call(document.querySelectorAll("[data-lit]"), function (k) { k.classList.toggle("aktiv", Number(k.dataset.lit) === literal2); });
+    melde(false);
+  }
+
+  // ---- Reiter ----
+  // Jede Stufe hat eine eigene Adresse, zum Beispiel …interaktiv.html#typen
+  var ANKER = ["stand", "worum", "speicher", "schreibweisen", "typen", "quiz", "ausprobieren", "kurstext"];
+  var ALT = { aufgaben: "quiz" };   // Adressen der früheren Fassung
+  var S_SPEICHER = 2, S_SCHREIBWEISEN = 3, S_TYPEN = 4, S_QUIZ = 5, S_PROBE = 6, S_KURSTEXT = 7;
+
+  function zeigeStufe(nummer, nachOben) {
+    var gewechselt = nummer !== stufe;
+    stufe = nummer;
+    Array.prototype.forEach.call(document.querySelectorAll(".stufe"), function (s) { s.classList.toggle("active", s.id === "stufe-" + nummer); });
+    Array.prototype.forEach.call(document.querySelectorAll(".tab"), function (k) { k.classList.toggle("active", Number(k.dataset.stufe) === nummer); });
+    if (nachOben) {
+      history.replaceState(null, "", "#" + ANKER[nummer]);
+      (function () { var r = document.querySelector(".tabs"); if (r && r.getBoundingClientRect().top < 0) r.scrollIntoView({ behavior: "smooth", block: "start" }); })();
+    }
+    requestAnimationFrame(zeichnePfeile);
+    if (gewechselt) melde(true);   // die Antworten gehören zum Schritt davor
+  }
+  function stufeAusAdresse() {
+    var h = location.hash.slice(1);
+    return Math.max(0, ANKER.indexOf(ALT[h] || h));
+  }
+
+  // ---- Bedienung ----
   $("weiter").addEventListener("click", weiter);
   $("zurueck").addEventListener("click", zurueck);
   $("vorn").addEventListener("click", vonVorn);
@@ -957,26 +1106,92 @@
     if (b) { lesart = b.dataset.lesart; zeichneProbe(); }
   });
   document.addEventListener("click", function (ev) {
-    var k = ev.target.closest("[data-stufe], [data-gehe], [data-probe]");
+    var k = ev.target.closest("[data-stufe], [data-gehe], [data-beispiel], [data-lit]");
     if (!k) return;
-    if (k.dataset.probe !== undefined) { probe = Number(k.dataset.probe); zeichneProbe(); return; }
+    if (k.dataset.beispiel !== undefined) { bitwert = Number(k.dataset.beispiel); zeichneProbe(); return; }
+    if (k.dataset.lit !== undefined) { literal2 = Number(k.dataset.lit); zeichne2(); return; }
     zeigeStufe(Number(k.dataset.stufe !== undefined ? k.dataset.stufe : k.dataset.gehe), true);
   });
   window.addEventListener("hashchange", function () { zeigeStufe(stufeAusAdresse(), false); });
   window.addEventListener("resize", zeichnePfeile);
+
+  // ---- Schritt 5: selbst ausprobieren ----
+  // Eingerückt mit einem Tabulator wie im Editor. Was Go 1.26.10 meldet oder ausgibt.
+  var NL = "\n";
+  function PROG(zeilen) { return "package main" + NL + NL + 'import "fmt"' + NL + NL + "func main() {" + NL + zeilen.map(function (z) { return "\t" + z + NL; }).join("") + "}" + NL; }
+  var probe = Ausprobieren.einrichten({
+    ziel: $("werkstatt"),
+    reiter: document.querySelector('.tab[data-stufe="6"]'),
+    fassungen: [
+      { name: "Kopieren", code: PROG(["var a int8 = 17", "var b int32 = 1000", "var c int8", "fmt.Println(a, b, c)", "c = a", "a = 21", "fmt.Println(a, b, c)"]), ergebnis: { ausgabe: "17 1000 0" + NL + "21 1000 17" + NL } },
+      { name: "Drei Schreibweisen", code: PROG(["var x uint8 = 0x7b", "var y uint8 = 123", "var z uint8 = 0b0111_1011", "fmt.Println(x, y, z)"]), ergebnis: { ausgabe: "123 123 123" + NL } },
+      { name: "Zu groß für int8", code: PROG(["var a int8 = 200", "fmt.Println(a)"]), ergebnis: { meldungen: [".\\main.go:6:15: cannot use 200 (untyped int constant) as int8 value in variable declaration (overflows)"] } },
+      { name: "Der Typ bleibt", code: PROG(["var a int8 = 17", "a = true", "fmt.Println(a)"]), ergebnis: { meldungen: [".\\main.go:7:6: cannot use true (untyped bool constant) as int8 value in assignment"] } }
+    ],
+    beiAenderung: function () { if (stufe === S_PROBE) melde(false); }
+  });
+
+  // ---- Schritt 4: Quiz ----
+  // f: Frage, c: Code zur Frage, a: Antworten, r: Index der richtigen Antwort, l: Begründung
+  var FRAGEN = [
+    { f: "Was legt der Typ einer Variable im Modell fest?", a: ["nur, welche Werte die Variable annehmen darf", "wie viele Zellen zur Variable gehören und wie ihre Bits zu lesen sind", "an welcher Adresse die Variable liegt", "welchen Namen die Variable hat"], r: 1,
+      l: "Der Typ legt die Zahl der Zellen fest, int8 zum Beispiel 1 und int32 4, und wie die Bits darin als Wert zu lesen sind. Die Adresse vergibt der Compiler, den Namen wählt der Programmierer." },
+    { f: "Was gibt das Programm aus?", c: "var p int8 = 5" + NL + "var q int8" + NL + "q = p" + NL + "p = p + 1" + NL + "fmt.Println(p, q)", a: ["6 6", "6 5", "5 5", "5 6"], r: 1,
+      l: "q = p kopiert das Bitmuster von p in die eigene Zelle von q. Danach ändert p = p + 1 nur die Zelle von p. p hat den Wert 6, q behält 5." },
+    { f: "Wo steht im Modell der Wert einer Variable?", a: ["in der Namenstabelle neben Name und Typ", "in den Zellen ab ihrer Adresse", "im Literal im Quelltext", "nirgends, der Rechner rechnet ihn bei jedem Zugriff neu aus"], r: 1,
+      l: "Die Namenstabelle nennt nur Name, Typ und Adresse. Der Wert steht als Bitmuster in den Zellen, die an dieser Adresse beginnen." },
+    { f: "Eine Zelle enthält 1000 0000. Welchen Wert hat sie als uint8 und welchen als int8?", a: ["128 und 128", "128 und −128", "−128 und 128", "0 und −0"], r: 1,
+      l: "Nur das linke Bit steht auf 1. Bei uint8 zählt es 128, bei int8 zählt es −128." }
+  ];
+  var Q = { wahl: [] };
+  function escQ(t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+  function zeichneQuiz() {
+    $("quiz").innerHTML = FRAGEN.map(function (q, i) {
+      var w = Q.wahl[i];
+      return '<div class="qfrage"><h3>Frage ' + (i + 1) + ": " + escQ(q.f) + "</h3>" + (q.c ? "<pre>" + escQ(q.c) + "</pre>" : "") + '<div class="qwahl">' +
+        q.a.map(function (t, k) { return '<button type="button" data-frage="' + i + '" data-antwort="' + k + '" class="' + (w === undefined ? "" : k === q.r ? "richtig" : k === w ? "falsch" : "") + '"' + (w === undefined ? "" : " disabled") + ">" + "ABCD"[k] + ") " + escQ(t) + "</button>"; }).join("") + "</div>" +
+        (w === undefined ? "" : '<div class="qloesung">' + (w === q.r ? "Richtig. " : "Falsch, richtig ist " + "ABCD"[q.r] + ". ") + escQ(q.l) + "</div>") + "</div>";
+    }).join("");
+  }
+  $("quiz").addEventListener("click", function (ev) {
+    var k = ev.target.closest("[data-frage]");
+    if (!k || Q.wahl[k.dataset.frage] !== undefined) return;
+    Q.wahl[k.dataset.frage] = Number(k.dataset.antwort);
+    zeichneQuiz();
+    melde(false);
+  });
+  function quizStand() {
+    var t = ["Der Schritt zeigt vier Fragen mit je vier Antworten. Nach einem Klick auf eine Antwort steht darunter, ob sie stimmt und warum. Eine Antwort lässt sich nicht ändern, bis die Seite neu geladen wird."];
+    FRAGEN.forEach(function (q, i) {
+      var w = Q.wahl[i];
+      t.push("Frage " + (i + 1) + ": " + q.f + (q.c ? " Code: " + q.c.split(NL).join(" ; ") : "") + " Antworten: " + q.a.map(function (x, k) { return "ABCD"[k] + ") " + x; }).join(", ") + ". " +
+        (w === undefined ? "Noch nicht beantwortet. Die Lösung nennt die Leiste nicht, sie gibt einen Hinweis." : "Gewählt: " + "ABCD"[w] + ", " + (w === q.r ? "richtig." : "falsch, richtig ist " + "ABCD"[q.r] + ".") + " Begründung auf der Seite: " + q.l));
+    });
+    return t;
+  }
+
   // ---- Kurslotse ----
   // Der Dialog selbst steht in kurslotse.js. Hier steht, was nur diese Seite weiß: der Stand der Demo in Sätzen.
-  var SCHRITTE = ["Worum es geht", "Schritt 1: Name, Typ und Adresse", "Schritt 2: Ein Wert, mehrere Schreibweisen", "Schritt 3: Ein Bitmuster, mehrere Werte", "Aufgaben", "Bezug zum Kurstext"];
+  var SCHRITTE = ["Wo wir stehen", "Worum es geht", "Schritt 1: Name, Typ und Adresse", "Schritt 2: Ein Wert, mehrere Schreibweisen", "Schritt 3: Ein Bitmuster, mehrere Werte", "Schritt 4: Quiz", "Schritt 5: Selbst ausprobieren", "Schritt 6: Bezug zum Kurstext"];
   function glatt(t) { return t.replace(/\s+/g, " ").trim(); }
   function textVon(id) { return glatt($(id).innerText || $(id).textContent); }
 
   function standSaetze() {
-    if (stufe === 5) return ["Dieser Schritt hat keine Demo. Er ordnet die Schritte der Lektion dem Kurstext zu."];
-    if (stufe === 0) return ["Dieser Schritt hat keine Demo. In diesem Schritt lässt sich nichts ausprobieren."];
-    if (stufe === 2) return ["Dieser Schritt hat keine Demo. Er nennt das Beispiel 123 und 0x7b: zwei Literale, ein Wert. Die Literale in den vier Zahlensystemen behandelt die Lektion „Bytes und Zeichen“ in Schritt 2."];
-    if (stufe === 4) return ["Dieser Schritt hat keine Demo. Die Aufgaben beziehen sich auf die Demos in Schritt 1 und 3.",
-      "Die Antwort einer Aufgabe ist verdeckt, bis der Student „Antwort“ aufklappt."];
-    if (stufe === 1) {
+    if (stufe === 0) return ["Dieser Schritt hat keine Demo. Er stellt drei Fragen zum Vorwissen aus der Lektion „Das erste eigene Programm“, jede mit einer aufklappbaren Auflösung."];
+    if (stufe === 1) return ["Dieser Schritt hat keine Demo. In diesem Schritt lässt sich nichts ausprobieren."];
+    if (stufe === S_QUIZ) return quizStand();
+    if (stufe === S_PROBE) return probe.stand();
+    if (stufe === S_KURSTEXT) return ["Dieser Schritt hat keine Demo. Er ordnet die Schritte der Lektion dem Kurstext zu."];
+    if (stufe === S_SCHREIBWEISEN) {
+      var l = LITERALE[literal2], w = wertVonLiteral(l.lit);
+      return [
+        "Gewählt ist das Literal " + l.lit + ". Die Programmzeile lautet: var x uint8 = " + l.lit,
+        "Das Literal hat den Wert " + w + ". In der Zelle von x steht das Bitmuster " + mitLuecke(w) + ". Grün hinterlegt sind die Bits, die auf 1 stehen.",
+        "Unter der Zelle steht: " + textVon("aus2"),
+        "Handgriffe: eines der fünf Literale 123, 0x7b, 0o173, 0b0111_1011 und 0x7c wählen. Die ersten vier haben den Wert 123, 0x7c hat den Wert 124. Eigene Literale lassen sich nicht eingeben, die Bits der Zelle lassen sich hier nicht umschalten."
+      ];
+    }
+    if (stufe === S_SPEICHER) {
       var belegt = [];
       for (var i = 0; i < ANZAHL; i++) if (eintragBei(START + i)) belegt.push("Zelle " + (START + i) + " enthält " + bits(zellen[i]));
       var zeilen = tabelle.map(function (e) {
@@ -992,47 +1207,55 @@
         "Unter „Was der Rechner in dieser Zeile tut“ steht: " + textVon("meldung"),
         "Groß gezeigt wird Zelle " + auswahl + " mit dem Bitmuster " + bits(zellen[auswahl - START]) + ". Darüber steht: " + textVon("bitkopf") + " Darunter steht: " + textVon("bitsumme"),
         "Ein Bit, das der Student von Hand umschaltet, ändert den Inhalt der Zelle sofort. Die Namenstabelle ändert sich dabei nicht.",
-        "Handgriffe: „nächste Zeile ausführen“, „eine Zeile zurück“, „von vorn“, eine Zelle im Hauptspeicher anklicken, eine Zeile der Namenstabelle anklicken, ein Bit der groß gezeigten Zelle umschalten."
+        "Handgriffe: „nächste Zeile ausführen“, „eine Zeile zurück“, „von vorn“, eine Zelle im Hauptspeicher anklicken, eine Zeile der Namenstabelle anklicken, ein Bit der groß gezeigten Zelle umschalten. Das Programm selbst lässt sich nicht ändern."
       ];
     }
-    var b = bits(probe);
+    var b = bits(bitwert);
     return [
       "Die Zelle enthält das Bitmuster " + b + ".",
       "Gewählt ist die Lesart " + (lesart === "zeichen" ? "als Zeichen" : "als " + lesart) + ".",
       "Unter der Zelle steht: " + textVon("gelesen"),
-      "Das gleiche Bitmuster in allen vier Lesarten: als int8 " + (probe > 127 ? "−" + (256 - probe) : probe) + ", als uint8 " + probe + ", als Zeichen " +
-        (probe >= 128 ? "kein einzelnes Zeichen" : probe < 32 || probe === 127 ? "ein Steuerzeichen" : probe === 32 ? "das Leerzeichen" : String.fromCharCode(probe)) +
-        ", als bool " + (probe === 0 ? "false" : probe === 1 ? "true" : "kein gültiges Bitmuster") + ".",
+      "Das gleiche Bitmuster in allen vier Lesarten: als int8 " + (bitwert > 127 ? "−" + (256 - bitwert) : bitwert) + ", als uint8 " + bitwert + ", als Zeichen " +
+        (bitwert >= 128 ? "kein einzelnes Zeichen" : bitwert < 32 || bitwert === 127 ? "ein Steuerzeichen" : bitwert === 32 ? "das Leerzeichen" : String.fromCharCode(bitwert)) +
+        ", als bool " + (bitwert === 0 ? "false" : bitwert === 1 ? "true" : "kein gültiges Bitmuster") + ".",
       "Handgriffe: ein Bit anklicken und damit umschalten, einen der vier Knöpfe 01111011, 01000001, 11111111 und 00000001 wählen, eine der Lesarten „als int8“, „als uint8“, „als Zeichen“ und „als bool“ wählen."
     ];
   }
   function kurzStand() {
-    if (stufe === 1) return schritt === 0 ? "keine Zeile ausgeführt" : "Zeile " + schritt + ": " + PROGRAMM[schritt - 1].code;
-    if (stufe === 3) return bits(probe) + " als " + (lesart === "zeichen" ? "Zeichen" : lesart);
+    if (stufe === S_SPEICHER) return schritt === 0 ? "keine Zeile ausgeführt" : "Zeile " + schritt + ": " + PROGRAMM[schritt - 1].code;
+    if (stufe === S_SCHREIBWEISEN) return "var x uint8 = " + LITERALE[literal2].lit;
+    if (stufe === S_TYPEN) return bits(bitwert) + " als " + (lesart === "zeichen" ? "Zeichen" : lesart);
+    if (stufe === S_QUIZ) return Q.wahl.filter(function (w) { return w !== undefined; }).length + " von " + FRAGEN.length + " Fragen beantwortet";
+    if (stufe === S_PROBE) return probe.kurz();
     return "";
   }
-  // Die Programmzeilen von Schritt 1 stehen in einer Liste und nicht in pre
+  // Das Programm von Schritt 1 steht in einer Liste und nicht in pre, das in Schritt 5 im Kasten zum Ausprobieren.
   function programmZeilen() {
-    if (stufe !== 1) return [];
-    return PROGRAMM.map(function (z, i) {
+    if (stufe === S_SPEICHER) return PROGRAMM.map(function (z, i) {
       return (i + 1) + "  " + z.code + (i === schritt - 1 ? "   // zuletzt ausgeführt" : i < schritt ? "   // ausgeführt" : "");
     });
+    if (stufe === S_PROBE) return probe.zeilen();
+    return Array.prototype.slice.call($("stufe-" + stufe).querySelectorAll("pre"))
+      .reduce(function (alle, p) { return alle.concat(p.textContent.split("\n")); }, [])
+      .map(function (t) { return t.replace(/\s+$/, ""); }).filter(Boolean);
   }
 
   vonVorn();
+  zeichne2();
   zeichneProbe();
+  zeichneQuiz();
   zeigeStufe(stufeAusAdresse(), false);
   Kurslotse.einrichten({
     titel: "Speichermodell: Name, Typ und Adresse in Go",
-    thema: "Variable, Hauptspeicher, Zelle, Adresse, Typ, Bitmuster, Literal, Zahlensystem, int8, int32",
+    thema: "Variable, Hauptspeicher, Zelle, Adresse, Typ, Bitmuster, Literal, int8, uint8, int32",
     bezug: "Kurstext v3.0.6, Abschnitt 2.2, Seiten 8–10, und Abschnitte 4.3.1 bis 4.3.4, Seiten 59–63",
     beschreibung: "../kurslotse/kap4-primitive-datentypen/go_k4_speichermodell_interaktiv.md",
     reiter: function () { return ANKER[stufe]; },
     schritt: function () { return SCHRITTE[stufe]; },
     sichtbar: function () { return $("stufe-" + stufe); },
-    text: ".card > h2, .card > p:not(.quelle), .card > ul, .card > ol:not(.programm), .hinweis, .card > .tabellenrahmen table",
+    text: ".card > h2, .card > h3, .card > p:not(.quelle), .card > ul, .card > ol:not(.programm), .card > .hinweis, .card > .tabellenrahmen table",
     zeilen: programmZeilen,
-    zeilenTitel: "Programm von Schritt 1, die Zeilen stehen im Rumpf von main:",
+    get zeilenTitel() { return stufe === S_SPEICHER ? "Programm von Schritt 1, die Zeilen stehen im Rumpf von main:" : undefined; },
     stand: standSaetze,
     kurz: kurzStand,
     beispiel: "Warum steht der Wert nicht in der Namenstabelle?"

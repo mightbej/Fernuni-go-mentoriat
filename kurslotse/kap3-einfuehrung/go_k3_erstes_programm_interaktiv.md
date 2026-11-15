@@ -282,14 +282,14 @@ Reiter: kurstext
 - Eine Tabelle hat je Schritt eine Zeile. Die Spalten: Schritt, Abschnitt im Kurstext mit gedruckten Seiten, was aus dem Kurstext stammt, was nicht im Kurstext steht.
   - Wo wir stehen und Worum es geht: 2.1, Seiten 5–8, und 2.7, Seiten 17–19.
   - 1 Das Gerüst: 3.1, Seite 21, und 3.2, Seiten 22–24. Das Programm mit „Guten Morgen!“ ersetzt Listing 3.1.
-  - 2 Anweisungen, Kommentare, Leerraum: 3.2, 3.3.1, Seiten 26–27, und 3.3.2, Seiten 27–29.
+  - 2 Anweisungen, Kommentare, Leerraum: 3.2, 3.3.1, Seiten 26–27, und 3.3.2, Seiten 27–29. Dazu 2.8, Seite 19, Idiomatic Go: Zeilenumbrüche und Einrückungen erhöhen die Lesbarkeit.
   - 3 Variablen: 3.3.3, Seiten 29–30, 5.1.1, Seiten 114–116, und 5.1.2, Seiten 116–118. Die Konstantendeklaration aus 3.3.3 nimmt die Lektion nicht auf.
-  - 4 Rechnen und ausgeben: 3.3.5, Seiten 33–35, 3.3.6, Seiten 35–36, und 3.3.7, Seite 36.
+  - 4 Rechnen und ausgeben: 2.3, Seiten 10–11, Ausdrücke und Zuweisungen, 3.3.5, Seiten 33–35, 3.3.6, Seiten 35–36, und 3.3.7, Seite 36.
   - 5 Bezeichner: 3.3.4, Seiten 30–32.
   - 6 Fehler finden: 3.3.2 für die öffnende Klammer und ihre Meldung, 5.1.5, Seiten 122–123, für die ungenutzte Variable. Der Kurstext druckt dort den älteren Wortlaut `b declared but not used`, Go 1.26 meldet `declared and not used: b`. Wie man eine Meldung liest und dass die Spalte Bytes zählt, ergänzt die Lektion.
   - 7 Quiz: 3.2 bis 3.3.7.
   - 8 Selbst ausprobieren: 3.3 bis 3.3.7. Ein Rechteck berechnet auch Listing 3.3 in Abschnitt 3.4, dort mit eigenen Funktionen.
-- Unter „Wo das Thema im Kurstext noch vorkommt“: 2.2 mit der Lektion „Speichermodell“, 3.4 Funktionen, die im Mentoriat mit Kapitel 7 kommen, 4.1 mit der Lektion „Rechnen mit Ganzzahlen“, 4.2 mit der Lektion „Formatierte Ausgabe mit fmt.Printf“, 5.1 und 5.2 mit den Lektionen „Variablendeklaration in Go“ und „Konstanten in Go“.
+- Unter „Wo das Thema im Kurstext noch vorkommt“: 2.2 mit der Lektion „Speichermodell“, 2.6, Seiten 15–17, Unterprogramme und Funktionen, und 3.4 Funktionen, beide kommen im Mentoriat mit Kapitel 7, 4.1 mit der Lektion „Rechnen mit Ganzzahlen“, 4.2 mit der Lektion „Formatierte Ausgabe mit fmt.Printf“, 5.1 und 5.2 mit den Lektionen „Variablendeklaration in Go“ und „Konstanten in Go“.
 
 ### Handgriffe
 
