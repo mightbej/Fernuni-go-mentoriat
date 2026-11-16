@@ -223,6 +223,7 @@ Reiter: ausprobieren
 - Jedes Programm hat `package main`, `import "fmt"` und `func main` und kommt ohne `if` und ohne Schleife aus.
 - Im Editorlotsen lässt sich das Programm ändern und ausführen. Auf GitHub Pages zeigt der Kasten das Programm und die festgehaltene Ausgabe, dazu die Knöpfe „Diese Lektion im Editorlotsen öffnen“ und „Dieses Programm kopieren“.
 - Unter „Nächste Schritte“ stehen: die nächste Lektion „Rechnen mit Ganzzahlen“ mit Link; als Vertiefung die Lektionen „Zahlenkreis“, „Zweierkomplement“ und „Überlauf bei Ganzzahlen“; als Exkurs die Lektion „Rechenwerk“ ab Schritt 3; die Quiz „Ganzzahl-Typen und Wertebereiche“ und „Selbsttest: Zweierkomplement“.
+- In Kapitel 5 rechnet eine Schleife in der Lektion „Die break-Anweisung“ die Fakultät aus, bis der Typ überläuft, und `break` hält sie dann an, mit Link.
 
 ### Handgriffe
 

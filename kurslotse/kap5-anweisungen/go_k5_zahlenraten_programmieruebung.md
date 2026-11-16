@@ -2,7 +2,7 @@
 
 Die Seite baut ein Go-Programm in sieben Schritten auf: ein Zahlenratespiel über mehrere Runden mit Statistik und Wertung. Sie setzt den Exkurs „Von der Problemstellung zum Go-Programm“ zu Kapitel 3 fort, dessen Ablauf aus Stufe 5 hier zu Go wird. Das Programm braucht fast alle Anweisungen aus Kapitel 5 des Kurstexts.
 
-Die Seite hat acht Reiter. Sichtbar ist immer nur ein Schritt.
+Die Seite hat neun Reiter: zuerst „Wo wir stehen“ und „Worum es geht“, danach die sieben Schritte. Sichtbar ist immer nur ein Reiter.
 
 Für alle Schritte gilt:
 
@@ -16,6 +16,34 @@ Für alle Schritte gilt:
 - Die Variablen einer Runde: `zielZahl` für die gesuchte Zahl, `versuchsZaehler` für die Nummer des Versuchs, `gewonnen` als Flag-Variable, `geratenZahl` für den Tipp.
 - Das Programm hat zwei Schleifen ineinander. Die äußere `for {` wiederholt die Runden. Die innere `for versuchsZaehler < MAX_VERSUCHE {` wiederholt die Tipps einer Runde.
 - Die Namen der Konstanten in Großbuchstaben mit Unterstrich sind in Go unüblich. Im Kurstext heißen Konstanten zum Beispiel `maxAnzahl`. Go übersetzt beide Schreibweisen.
+
+## Wo wir stehen
+
+Reiter: stand
+
+### Aufbau der Darstellung
+
+- Ein Satz sagt, dass die Übung die Lektionen zu Kapitel 5 in einem Programm zusammenführt. Die Zeilen der Fragen stehen jeweils im Rumpf von `main`.
+- Ein blauer Kasten „Was du schon kennst“ mit fünf Fragen, jede mit Code und aufklappbarer Auflösung:
+  - `const maxVersuche = 7`, `maxVersuche = 10`, `fmt.Println(maxVersuche)`: Go übersetzt das nicht und meldet `cannot assign to maxVersuche (neither addressable nor a map index expression)`. Einer Konstante lässt sich nichts zuweisen, man ändert die Deklaration. Link auf Schritt 4 der Lektion „Konstanten“.
+  - `tipp := 30`, `ziel := 42` und eine if-Anweisung mit `if tipp == ziel`, `else if tipp < ziel` und `else`: Ausgabe `zu klein`. Go prüft die Bedingungen von oben nach unten und führt nur den ersten Zweig aus, dessen Bedingung `true` ergibt. Link auf die Lektion „Die if-Anweisung“.
+  - `punkte := 85` und `switch {` ohne switch-Ausdruck mit `case punkte >= 50:` „bestanden“, `case punkte >= 80:` „gut“, `default:` „nicht bestanden“: Ausgabe `bestanden`. Go führt den ersten case-Abschnitt aus, dessen Bedingung `true` ergibt. „gut“ kommt nie an die Reihe, die strengere Bedingung muss zuerst stehen. Link auf Schritt 3 der Lektion „Die switch-Anweisung“.
+  - `versuch := 0`, `for versuch < 3 { versuch++; fmt.Println("Versuch", versuch) }`, danach `fmt.Println("Ende:", versuch)`: Der Rumpf läuft dreimal, die Ausgabe ist `Versuch 1`, `Versuch 2`, `Versuch 3`, `Ende: 3`. Link auf Schritt 2 der Lektion „for mit Bedingung“.
+  - Zwei Schleifen ineinander: `for runde := 1; runde <= 2; runde++` und darin `for tipp := 1; tipp <= 5; tipp++` mit `if tipp == 2 { break }` vor `fmt.Println(runde, tipp)`, danach `fmt.Println("fertig")`: Ausgabe `1 1`, `2 1`, `fertig`. Das `break` verlässt nur die innere Schleife. Link auf Schritt 3 der Lektion „Die break-Anweisung“.
+- Unten führt „Weiter zu „Worum es geht““ zum nächsten Reiter.
+
+### Handgriffe
+
+- Die Auflösungen aufklappen und den Links folgen. Jeder Link führt zu einer eigenen HTML-Seite.
+- In diesem Reiter lässt sich nichts ausprobieren. Auf der Seite läuft kein Go.
+
+### Abschnitte des Kurstexts
+
+- 5.2
+- 5.5.1
+- 5.5.2
+- 5.5.3.1
+- 5.5.3.3
 
 ## Worum es geht
 
@@ -32,7 +60,7 @@ Reiter: worum
 
 ### Handgriffe
 
-- Mit den Reitern oben oder mit „Weiter zu Schritt 1“ zu einem anderen Schritt wechseln.
+- Mit den Reitern oben, mit „Zurück zu „Wo wir stehen““ oder mit „Weiter zu Schritt 1“ zu einem anderen Reiter wechseln.
 - Dem Link zum Exkurs folgen. Er ist eine eigene HTML-Seite.
 - In diesem Schritt lässt sich nichts ausprobieren.
 
@@ -80,7 +108,7 @@ Reiter: daten
 ### Handgriffe
 
 - In diesem Schritt lässt sich nichts einstellen. Die Codeblöcke sind fest.
-- Den Links zu den Seiten „Konstanten“ und „Variablendeklaration“ folgen. Beide sind eigene HTML-Seiten.
+- Den Links zu den Lektionen „Konstanten“ (Schritt 5, Aus der Praxis) und „Variablen“ (Schritt 3, Gültigkeitsbereich) folgen. Beide sind eigene HTML-Seiten.
 
 ### Abschnitte des Kurstexts
 
@@ -103,12 +131,12 @@ Reiter: raten
 - `break` verlässt die Rateschleife sofort.
 - Hinter der Schleife steht `if !gewonnen {`. Dann meldet das Programm „Leider verloren“ mit der gesuchten Zahl und erhöht `anzahlNiederlagen`.
 - Die Schleife endet auf zwei Wegen: durch `break` nach einem Treffer oder regulär, wenn `versuchsZaehler` den Wert 7 hat und `7 < 7` den Wert `false` ergibt.
-- Der Teil „Zum Weiterdenken“ fragt, wie der Kopf der Rateschleife ohne `break` lauten müsste. Die Seite nennt die Antwort nicht, sie verweist auf Schritt 3 der Seite „break-Anweisung“. Die Antwort wäre `for versuchsZaehler < MAX_VERSUCHE && !gewonnen {`.
+- Der Teil „Zum Weiterdenken“ fragt, wie der Kopf der Rateschleife ohne `break` lauten müsste. Die Seite nennt die Antwort nicht, sie verweist auf die Faustregel zur Flag-Variable in Schritt 5 der Lektion „Die break-Anweisung“. Die Antwort wäre `for versuchsZaehler < MAX_VERSUCHE && !gewonnen {`.
 
 ### Handgriffe
 
 - In diesem Schritt lässt sich nichts einstellen. Der Codeblock ist fest. Tipps lassen sich hier nicht eingeben.
-- Den Links zur Seite „break-Anweisung“ folgen. Sie ist eine eigene HTML-Seite.
+- Den Links folgen: Schritt 2 und Schritt 5 der Lektion „Die break-Anweisung“, dazu zur Vertiefung Schritt 2 der älteren Lektion „break-Anweisung“, die Listing 5.7 Anweisung für Anweisung ausführt. Jede ist eine eigene HTML-Seite.
 
 ### Abschnitte des Kurstexts
 
@@ -137,7 +165,7 @@ Reiter: wertung
 ### Handgriffe
 
 - In diesem Schritt lässt sich nichts einstellen. Der Codeblock ist fest.
-- Den Links zu den Seiten „Typkonvertierung“ und „switch-Anweisung“ folgen. Beide sind eigene HTML-Seiten.
+- Den Links zu den Lektionen „Typkonvertierung“ (Schritt 4, Division) und „Die switch-Anweisung“ (Schritt 3, Varianten) folgen. Beide sind eigene HTML-Seiten.
 
 ### Abschnitte des Kurstexts
 
@@ -160,7 +188,7 @@ Reiter: runden
 ### Handgriffe
 
 - In diesem Schritt lässt sich nichts einstellen. Der Codeblock ist fest.
-- Den Links zu den Seiten „for-Anweisung mit for-Klausel“ und „break-Anweisung“ folgen. Beide sind eigene HTML-Seiten.
+- Den Links zu den Lektionen „for mit for-Klausel“ (Schritt 3, Varianten) und „Die break-Anweisung“ (Schritt 3, Varianten) folgen. Beide sind eigene HTML-Seiten.
 
 ### Abschnitte des Kurstexts
 
@@ -205,9 +233,9 @@ Reiter: kurstext
 
 ### Aufbau der Darstellung
 
-- Zu sehen ist eine Tabelle mit vier Spalten: Stelle im Programm, was dort steht, Abschnitt im Kurstext, Seite dazu. Sie hat zwölf Zeilen.
+- Zu sehen ist eine Tabelle mit vier Spalten: Stelle im Programm, was dort steht, Abschnitt im Kurstext, Lektion dazu. Sie hat zwölf Zeilen.
 - Die Zuordnung: Konstanten zu 5.2, globale Variablen zu 5.1.1 und 5.1.3, kurze Variablendeklaration zu 5.1.2, Zuweisungen zu 5.3, `if … else if … else` zu 5.5.1, `switch` zu 5.5.2, die Rateschleife zu 5.5.3.1, `for {` zu 5.5.3.2 mit dem Expertenwissen 5.16, `break` zu 5.5.3.3, `float64(…)` zu 4.7, `||` und `!` zu 4.5, `fmt.Printf` zu 4.2.
-- Die letzte Spalte verlinkt je Zeile eine HTML-Seite des Mentoriats. Zu `fmt.Printf` ist das die Lektion „Formatierte Ausgabe mit fmt.Printf“.
+- Die letzte Spalte verlinkt je Zeile eine Lektion des Mentoriats: „Konstanten“, „Variablen“, „Zuweisungen“, „Die if-Anweisung“, „Die switch-Anweisung“, „for mit Bedingung“, „for mit for-Klausel“, „Die break-Anweisung“ und zur Vertiefung von Listing 5.7 die ältere Lektion „break-Anweisung“, „Typkonvertierung“, „Wahrheitswerte“ und „Formatierte Ausgabe mit fmt.Printf“.
 - Darunter steht, was über den Kurstext hinausgeht: Das Programm ist ein eigenes Beispiel des Mentoriats, mit Go 1.26 übersetzt und gespielt. Das Paket `math/rand` mit `rand.Intn` kommt im Kurstext nicht vor.
 - Am Ende steht ein Link zur Übung „Sortieren mit Bubble Sort“ in Kapitel 6.
 

@@ -280,7 +280,7 @@ Reiter: kurstext
   - 5 Fehler: 2.7, Seite 19. Das Halteproblem lässt die Lektion aus.
   - 6 Quiz: 2.1 und 2.7.
   - 7 Compiler oder Laufzeit?: 2.7, Seite 19; 3.3.2, Seiten 27–29; 4.1.2, Seiten 50–52; 4.3.4, Seite 63; 4.3.8, Seiten 78–84; 4.5.1, Seite 95. Die fünf Programme sind eigene Beispiele.
-- Unter „Wo das Thema im Kurstext noch vorkommt“: 2.5 mit der Lektion „Größter gemeinsamer Teiler“, 3.3.2 mit „Fehlersuche: drei kurze Go-Programme“, 3.3.4 mit „Bezeichner und Schlüsselwörter“, 5.5.1 mit „if-Anweisungen“, 5.5.3 und 5.5.3.1 mit „for-Anweisung mit Bedingung“.
+- Unter „Wo das Thema im Kurstext noch vorkommt“: 2.5 mit der Lektion „Größter gemeinsamer Teiler“, 3.3.2 mit „Fehlersuche: drei kurze Go-Programme“, 3.3.4 mit „Bezeichner und Schlüsselwörter“, 5.5.1 mit „Die if-Anweisung in Go“, 5.5.3 und 5.5.3.1 mit „Die for-Anweisung mit Bedingung“.
 
 ### Handgriffe
 

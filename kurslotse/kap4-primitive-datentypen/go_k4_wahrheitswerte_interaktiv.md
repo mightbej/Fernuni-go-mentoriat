@@ -223,6 +223,7 @@ Reiter: ausprobieren
 - Jedes Programm hat `package main`, `import "fmt"` und `func main` und kommt ohne `if` und ohne Schleife aus. Das Schaltjahr gibt `true` oder `false` aus, ohne `if`.
 - Auf GitHub Pages zeigt der Kasten das Programm und die festgehaltene Ausgabe, dazu die Knöpfe „Diese Lektion im Editorlotsen öffnen“ und „Dieses Programm kopieren“.
 - Unter „Nächste Schritte“ stehen: die nächste Lektion „Bytes und Zeichen“, der Exkurs „Gatter aus Schaltern“, als Vertiefung die Lektionen „Logische Operatoren und Vergleiche“ und „Wahrheitswerte und Kurzschluss-Auswertung“, die Quiz „bool-Typ und Vergleichsoperatoren“ und „Logische Operatoren“.
+- In Kapitel 5 gibt das Programm zum Schaltjahr in der Lektion „Die if-Anweisung“ die Antwort in Worten aus, mit Link.
 
 ### Handgriffe
 
@@ -245,7 +246,7 @@ Reiter: kurstext
 - Eine Tabelle hat je Schritt eine Zeile. Die Spalten: Schritt, Abschnitt im Kurstext mit gedruckten Seiten, was aus dem Kurstext stammt, was nicht im Kurstext steht.
 - Aus dem Kurstext stammen: der Typ `bool` mit `true` und `false` (4.5, Seite 93, und schon 3.3.3), die sechs Vergleichsoperatoren (4.1 und 4.5.2), die Wahrheitstabelle und die Begriffe Negation, Konjunktion, Disjunktion (4.5), die Bindungsstärken (4.1.2, Seiten 50–52), die Kurzschluss-Auswertung mit `x != 0 && (100 / x) > 10` (4.5.1, Seiten 93–96), dass Go nicht zwischen `bool` und Zahlen umwandelt und `false < true` in C++ und Pascal gilt (Sprachvergleich 4.17 in 4.5.2), das Verb `%v` (4.2) und der Operator `%` (4.3.7.1).
 - Nicht im Kurstext stehen: die Fallstricke `=` statt `==`, `!x > 5` und `&&` vor `||` als Programme, die Ausgabe von `%d` mit einem Wahrheitswert, das Schaltjahr und alle übrigen Programme.
-- Unter „Wo das Thema im Kurstext noch vorkommt“: 2.3 mit dem ersten Beispiel zur Kurzschluss-Auswertung ohne Go, 4.5.2 Strings vergleichen mit der Lektion „Logische Operatoren und Vergleiche“, 5.5.1 Bedingung mit der Lektion „if-Anweisung in Go“.
+- Unter „Wo das Thema im Kurstext noch vorkommt“: 2.3 mit dem ersten Beispiel zur Kurzschluss-Auswertung ohne Go, 4.5.2 Strings vergleichen mit der Lektion „Logische Operatoren und Vergleiche“, 5.5.1 Bedingung mit der Lektion „Die if-Anweisung in Go“.
 
 ### Handgriffe
 

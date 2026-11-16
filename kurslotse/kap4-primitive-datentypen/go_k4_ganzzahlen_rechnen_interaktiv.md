@@ -212,6 +212,7 @@ Reiter: ausprobieren
 - Jedes Programm hat `package main`, `import "fmt"` und `func main` und kommt ohne `if` und ohne Schleife aus.
 - Im Editorlotsen lässt sich das Programm ändern und ausführen. Auf GitHub Pages zeigt der Kasten das Programm und die festgehaltene Ausgabe, dazu die Knöpfe „Diese Lektion im Editorlotsen öffnen“ und „Dieses Programm kopieren“.
 - Unter „Nächste Schritte“ stehen: die nächste Lektion „Gleitkommazahlen“, die Lektionen „Operatoren und Ausdrücke“ und „Rechnen mit Ganzzahlen: Division und Rest in Go“ als Vertiefung, die Lektion „Rechenwerk“ als Exkurs und die Quiz „Ganzzahl-Division und Modulo“ und „Selbsttest: Operatoren und Ausdrücke“.
+- In Kapitel 5 zerlegt eine Schleife in der Lektion „Die for-Anweisung mit Bedingung“ eine Zahl mit `/ 10` und `% 10` in ihre Ziffern, so wie das Programm zu den Sekunden mit `/` und `%` zerlegt, mit Link.
 
 ### Handgriffe
 

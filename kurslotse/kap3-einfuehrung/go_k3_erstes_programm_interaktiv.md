@@ -259,7 +259,7 @@ Reiter: ausprobieren
   - „Einkauf“: das Programm aus „Worum es geht“. Ausgabe `Gesamtpreis: 10`.
   - „Gemischte Typen“: `länge := 2.5`, `breite := 4`. Go übersetzt nicht: `.\main.go:8:13: invalid operation: länge * breite (mismatched types float64 and int)` und die gleiche Meldung zu Zeile 9. Die Spalte 13 in Zeile 8 zählt Bytes: Das ä in `fläche` belegt zwei, nach Zeichen wäre es Spalte 12. Wie man Typen umwandelt, zeigt später die Lektion „Typkonvertierung“; der Satz mit dem Link steht unter den Vorschlägen bei „Zwei Typen“.
 - Im Editorlotsen lässt sich das Programm ändern und ausführen. Auf GitHub Pages zeigt der Kasten das Programm und die festgehaltene Ausgabe, dazu die Knöpfe „Diese Lektion im Editorlotsen öffnen“ und „Dieses Programm kopieren“.
-- Unter „Nächste Schritte“ stehen: die Lektion „Speichermodell: Name, Typ und Adresse“ als nächste Lektion, die Lektionen „Variablendeklaration in Go“ und „Bezeichner und Schlüsselwörter in Go“ als Vertiefung und vier Quiz zu Kapitel 3.
+- Unter „Nächste Schritte“ stehen: die Lektion „Speichermodell: Name, Typ und Adresse“ als nächste Lektion, die Lektionen „Variablen in Go“ und „Bezeichner und Schlüsselwörter in Go“ als Vertiefung und vier Quiz zu Kapitel 3.
 
 ### Handgriffe
 
@@ -289,7 +289,7 @@ Reiter: kurstext
   - 6 Fehler finden: 3.3.2 für die öffnende Klammer und ihre Meldung, 5.1.5, Seiten 122–123, für die ungenutzte Variable. Der Kurstext druckt dort den älteren Wortlaut `b declared but not used`, Go 1.26 meldet `declared and not used: b`. Wie man eine Meldung liest und dass die Spalte Bytes zählt, ergänzt die Lektion.
   - 7 Quiz: 3.2 bis 3.3.7.
   - 8 Selbst ausprobieren: 3.3 bis 3.3.7. Ein Rechteck berechnet auch Listing 3.3 in Abschnitt 3.4, dort mit eigenen Funktionen.
-- Unter „Wo das Thema im Kurstext noch vorkommt“: 2.2 mit der Lektion „Speichermodell“, 2.6, Seiten 15–17, Unterprogramme und Funktionen, und 3.4 Funktionen, beide kommen im Mentoriat mit Kapitel 7, 4.1 mit der Lektion „Rechnen mit Ganzzahlen“, 4.2 mit der Lektion „Formatierte Ausgabe mit fmt.Printf“, 5.1 und 5.2 mit den Lektionen „Variablendeklaration in Go“ und „Konstanten in Go“.
+- Unter „Wo das Thema im Kurstext noch vorkommt“: 2.2 mit der Lektion „Speichermodell“, 2.6, Seiten 15–17, Unterprogramme und Funktionen, und 3.4 Funktionen, beide kommen im Mentoriat mit Kapitel 7, 4.1 mit der Lektion „Rechnen mit Ganzzahlen“, 4.2 mit der Lektion „Formatierte Ausgabe mit fmt.Printf“, 5.1 und 5.2 mit den Lektionen „Variablen in Go“ und „Konstanten in Go“.
 
 ### Handgriffe
 

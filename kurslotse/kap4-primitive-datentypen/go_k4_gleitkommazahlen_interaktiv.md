@@ -252,6 +252,7 @@ Reiter: ausprobieren
 - Jedes Programm hat `package main`, `import` und `func main` und kommt ohne `if` und ohne Schleife aus. Alle Programme haben nur `import "fmt"`.
 - Im Editorlotsen lässt sich das Programm ändern und ausführen. Auf GitHub Pages zeigt der Kasten das Programm und die festgehaltene Ausgabe, dazu die Knöpfe „Diese Lektion im Editorlotsen öffnen“ und „Dieses Programm kopieren“.
 - Unter „Nächste Schritte“ stehen, jeweils mit Link: die nächste Lektion „Strings“, die Lektion „Gleitkommazahlen: Mantisse, Exponent und Rundungsfehler“ als Vertiefung, die Lektion „Formatierte Ausgabe mit fmt.Printf“ zum Nachschlagen und das Quiz „float32 und float64“.
+- In Kapitel 5 berechnet das Programm „Kreis“ in der Lektion „Die for-Anweisung mit for-Klausel“ Fläche und Umfang für die Radien 1 bis 10 als Tabelle, mit Link.
 
 ### Handgriffe
 

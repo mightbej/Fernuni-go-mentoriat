@@ -1,0 +1,964 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="abschnitt" content="5.3">
+  <title>Zuweisungen in Go</title>
+  <link rel="stylesheet" href="../stil.css">
+  <style>
+    :root { --bg:#f7f9fc;--card:#fff;--text:#1f2937;--muted:#4b5563;--line:#e5e7eb;--accent:#0f766e;--an:#0f766e;--an-bg:#d1fae5;--neu:#1e40af;--neu-bg:#dbeafe;--rot:#dc2626;--highlight:#fef3c7;--aktiv:#fbbf24; }
+    .container { max-width:1200px; }
+    .hero p { opacity:.96; }
+    h3 { margin:18px 0 8px; }
+    code { color:inherit;font-family:Consolas,"Courier New",monospace;font-size:.92rem; }
+    pre { margin:10px 0;background:#1e293b;color:#e2e8f0;border-radius:8px;padding:14px;font-family:Consolas,monospace;font-size:.95rem;line-height:1.5;white-space:pre;overflow-x:auto; }
+    .hinweis { margin:12px 0; }
+    .frage { border-left:4px solid #1e40af;background:#eff6ff;border-radius:8px;padding:12px 14px;margin:12px 0; }
+    .frage ol { margin:6px 0 0; }
+    .frage li { margin:6px 0; }
+    button { border:1px solid var(--line);border-radius:8px;padding:9px 14px;font-weight:600;cursor:pointer;font-size:.95rem;background:#f3f4f6;color:#111827;font-family:inherit; }
+    button:hover { background:#e5e7eb; }
+    button.aktiv { background:var(--accent);color:#fff;border-color:var(--accent); }
+    button.wahl.gewaehlt { background:var(--an-bg);border-color:var(--an); }
+    button:disabled { opacity:.5;cursor:default; }
+    button.code { font-family:Consolas,monospace;white-space:pre;text-align:left; }
+    button:focus-visible,a:focus-visible { outline:2px solid var(--accent);outline-offset:2px; }
+    .zeile { display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0; }
+    .zeile .name { color:var(--muted);font-size:.95rem;min-width:7.5em; }
+    .tabellenrahmen { overflow-x:auto; }
+    table.text { margin:12px 0;font-size:.95rem; }
+    table.text th,table.text td { vertical-align:top; }
+    table.text th { font-weight:600; }
+    table.text td code { white-space:nowrap; }
+    .legende { color:var(--muted);font-size:.88rem;margin-top:8px; }
+    .konsole { background:#111827;color:#f9fafb;border-radius:8px;padding:10px 14px;font-family:Consolas,"Courier New",monospace;white-space:pre;overflow-x:auto;min-height:1.6em;margin:8px 0; }
+    .unterschrift { font-weight:600;margin:10px 0 0; }
+    .auskunft { border-left:4px solid var(--accent);background:#f0fdfa;border-radius:8px;padding:12px 14px;margin:12px 0; }
+    .auskunft p { margin:0 0 6px; } .auskunft p:last-child { margin-bottom:0; }
+    .falle { border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:12px 0;background:#fff; }
+    .falle h3 { margin:0 0 6px; }
+    .feld { display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:12px 0;padding:12px 14px;background:#f8fafc;border:1px solid var(--line);border-radius:8px;font-size:.95rem; }
+    .feld .was { color:var(--muted); }
+    .feld .wie { font-family:Consolas,"Courier New",monospace;font-weight:600;white-space:pre-wrap;overflow-wrap:anywhere; }
+    .feld .wie.fehler { color:#b91c1c; }
+
+    /* Programm mit Zeilennummern. Grüner Strich: Die Zeile ist schon gelaufen. Gelb: Hier steht der Lauf. */
+    .programm { margin:12px 0;background:#1e293b;border-radius:8px;padding:10px 0;font-family:Consolas,"Courier New",monospace;font-size:1rem;line-height:1.7;list-style:none;overflow-x:auto; }
+    .programm li { margin:0;padding:1px 14px 1px 0;color:#e2e8f0;border-left:4px solid transparent;white-space:pre; }
+    .programm li .nr { display:inline-block;width:2.6em;padding-right:.9em;text-align:right;color:#64748b;user-select:none; }
+    .programm li.war { border-left-color:#34d399; }
+    .programm li.aktuell { background:#334155;border-left-color:var(--aktiv);font-weight:700; }
+
+    /* Die Variablen als Kästen. Gelb: im letzten Schritt geändert. Gestrichelt: ein Wert, den Go sich nur für diese Anweisung merkt. */
+    .speicher { display:flex;flex-wrap:wrap;gap:10px;margin:12px 0;min-height:2.6em; }
+    .speicher .kasten { min-width:110px;display:flex;justify-content:space-between;gap:14px;background:#fff;border:2px solid var(--neu);border-radius:8px;padding:8px 12px;font-family:Consolas,"Courier New",monospace;font-size:1.05rem; }
+    .speicher .kasten.neu { background:var(--highlight);border-color:var(--aktiv); }
+    .speicher .kasten.merk { border-style:dashed;border-color:var(--muted); }
+    .speicher .kasten.merk span { font-family:"Segoe UI",system-ui,sans-serif;font-size:.9rem;color:var(--muted); }
+    .speicher .kasten b { font-weight:700; }
+
+    /* Quiz */
+    .qfrage { border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:12px 0;background:#fff; }
+    .qfrage h3 { margin:0 0 8px;font-size:1rem; }
+    .qwahl { display:grid;gap:6px; }
+    .qwahl button { text-align:left;font-weight:400; }
+    .qwahl button.richtig { background:var(--an-bg);border-color:var(--an); }
+    .qwahl button.falsch { background:#fef2f2;border-color:var(--rot); }
+    .qloesung { margin-top:8px;padding:8px 12px;border-radius:8px;background:#f8fafc;border-left:4px solid var(--accent); }
+    @media (max-width:600px) {
+      table.text th,table.text td { padding:6px 6px; }
+      .feld { grid-template-columns:1fr;gap:2px; }
+      .feld .was { margin-top:6px; }
+      .programm { font-size:.92rem; }
+      .programm li .nr { width:2em;padding-right:.6em; }
+    }
+
+    /* Reiter und Stufen: sichtbar ist immer nur eine Stufe */
+    .tabs { display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px; }
+    .tab:hover { background:#ecfdf5; }
+    .tab.active { background:var(--accent);color:#fff;border-color:var(--accent); }
+    .stufe { display:none; }
+    .stufe.active { display:block; }
+    .nav { display:flex;justify-content:space-between;gap:10px;margin:6px 0 18px; }
+    .zurueck { display:inline-block;margin:4px 0 24px;color:var(--muted);font-size:.95rem; }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <div class="hero">
+    <h1>Zuweisungen</h1>
+    <p>Die Lektion zeigt, wie eine Zuweisung den Wert einer Variable ändert, welche kurzen Schreibweisen Go dafür hat und wie du zwei Werte mit einer einzigen Anweisung vertauschst.</p>
+  </div>
+
+  <div class="tabs" id="tabs">
+    <button type="button" class="tab active" data-stufe="0">Wo wir stehen</button>
+    <button type="button" class="tab" data-stufe="1">Worum es geht</button>
+    <button type="button" class="tab" data-stufe="2">1 Zuweisung mit =</button>
+    <button type="button" class="tab" data-stufe="3">2 Kombinierte Operatoren</button>
+    <button type="button" class="tab" data-stufe="4">3 ++ und --</button>
+    <button type="button" class="tab" data-stufe="5">4 Tupel-Zuweisung</button>
+    <button type="button" class="tab" data-stufe="6">5 Einfache Anweisungen</button>
+    <button type="button" class="tab" data-stufe="7">6 Fallstricke</button>
+    <button type="button" class="tab" data-stufe="8">7 Aus der Praxis</button>
+    <button type="button" class="tab" data-stufe="9">8 Quiz</button>
+    <button type="button" class="tab" data-stufe="10">9 Selbst ausprobieren</button>
+    <button type="button" class="tab" data-stufe="11">10 Bezug zum Kurstext</button>
+  </div>
+
+  <section class="stufe active" id="stufe-0">
+    <div class="card">
+      <h2>Wo wir stehen</h2>
+      <p>Diese Lektion baut auf vier früheren Lektionen auf. Beantworte die vier Fragen, bevor du weitergehst. Fällt dir eine Antwort nicht ein, führt dich der Hinweis zur passenden Lektion.</p>
+      <div class="frage"><strong>Was du schon kennst</strong>
+        <ol>
+          <li>Im Rumpf von <code>main</code> steht <code>anzahl := 3</code>. Was unterscheidet die Zeile <code>anzahl = 4</code> von der Zeile <code>anzahl := 4</code>?
+            <details><summary>Auflösung</summary><code>:=</code> deklariert eine neue Variable, <code>=</code> gibt einer vorhandenen Variable einen neuen Wert. <code>anzahl = 4</code> ist deshalb richtig. Zu <code>anzahl := 4</code> meldet Go <code>no new variables on left side of :=</code>, denn <code>anzahl</code> gibt es schon. Das zeigen die Lektionen <a href="go_k5_variablen_interaktiv.html#fallstricke">Variablen</a> und <a href="../kap3-einfuehrung/go_k3_erstes_programm_interaktiv.html#variablen">Das erste eigene Programm</a> in Schritt 3.</details></li>
+          <li>Welchen Wert hat <code>x</code> nach den Zeilen <code>x := 3</code> und <code>x = x*x - 1</code>?
+            <details><summary>Auflösung</summary>8. Rechts steht der alte Wert 3: Zuerst 3*3 = 9, dann 9 − 1 = 8. Diesen Wert bekommt <code>x</code>. Das zeigt die Lektion <a href="../kap3-einfuehrung/go_k3_erstes_programm_interaktiv.html#rechnen">Das erste eigene Programm</a> in Schritt 4.</details></li>
+          <li>Übersetzt Go die Zeilen <code>const mwst = 19</code> und <code>mwst = 7</code>?
+            <details><summary>Auflösung</summary>Nein. Der Wert einer Konstante steht mit ihrer Deklaration fest. Go meldet <code>cannot assign to mwst (neither addressable nor a map index expression)</code>. Das zeigt die Lektion <a href="go_k5_konstanten_deklaration_interaktiv.html#fallstricke">Konstanten</a>.</details></li>
+          <li>Welche Werte haben <code>17 / 5</code> und <code>17 % 5</code>?
+            <details><summary>Auflösung</summary>3 und 2. Die 5 passt dreimal ganz in die 17, das sind 15. Übrig bleiben 2. Das zeigt die Lektion <a href="../kap4-primitive-datentypen/go_k4_ganzzahlen_rechnen_interaktiv.html#division">Rechnen mit Ganzzahlen</a> in Schritt 3.</details></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" disabled>Zurück</button>
+      <button type="button" class="knopf aktiv" data-gehe="1">Weiter zu „Worum es geht“</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-1">
+    <div class="card">
+      <h2>Worum es geht</h2>
+      <p>Eine Variable behält ihren Wert, bis das Programm ihr einen neuen gibt. Das tut die <strong>Zuweisung</strong>. Ein imperatives Programm ändert so Schritt für Schritt die Werte seiner Variablen. Die Zuweisung mit <code>=</code> kennst du schon aus der Lektion „Das erste eigene Programm“.</p>
+      <p>Oft hängt der neue Wert einer Variable von ihrem bisherigen Wert ab: Ein Kontostand wächst um eine Einzahlung, ein Zähler um 1. Für solche Zuweisungen bietet Go kürzere Schreibweisen. Außerdem kann eine einzige Zuweisung mehreren Variablen zugleich einen Wert geben. Damit vertauschst du am Ende zwei Werte und schreibst einen Kontostand fort.</p>
+
+      <h3>Wie die Lektion vorgeht</h3>
+      <p>Die Lektion hat neun Schritte:</p>
+      <ul>
+        <li><strong>Schritt 1, Zuweisung mit =:</strong> was Go bei einer Zuweisung Zeile für Zeile tut.</li>
+        <li><strong>Schritt 2, Kombinierte Operatoren:</strong> <code>+=</code>, <code>-=</code>, <code>*=</code>, <code>/=</code> und <code>%=</code>.</li>
+        <li><strong>Schritt 3, ++ und --:</strong> zwei Anweisungen, die eine Variable um 1 erhöhen oder verringern.</li>
+        <li><strong>Schritt 4, Tupel-Zuweisung:</strong> mehrere Variablen in einer Zuweisung, darunter der Tausch zweier Werte.</li>
+        <li><strong>Schritt 5, Einfache Anweisungen:</strong> welche Anweisungen Go so nennt und wozu man den Begriff braucht.</li>
+        <li><strong>Schritt 6, Fallstricke:</strong> fünf kurze Programme, die unerwartete Ergebnisse ausgeben oder Fehler melden.</li>
+        <li><strong>Schritt 7, Aus der Praxis:</strong> welche Schreibweise sich für welchen Zweck eignet.</li>
+        <li><strong>Schritt 8, Quiz:</strong> vier Fragen zu dieser Lektion.</li>
+        <li><strong>Schritt 9, Selbst ausprobieren:</strong> kleine Programme, die du änderst und ausführst, darunter der Tausch und der Kontostand.</li>
+      </ul>
+
+      <div class="hinweis">Auf dieser HTML-Seite läuft kein Go, der Browser rechnet. Die Programme und ihre Ausgaben sind mit Go 1.26 geprüft.</div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="0">Zurück zu „Wo wir stehen“</button>
+      <button type="button" class="knopf aktiv" data-gehe="2">Weiter zu Schritt 1</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-2">
+    <div class="card">
+      <h2>Schritt 1: Zuweisung mit =</h2>
+      <p>Eine Zuweisung besteht aus drei Teilen:</p>
+      <ul>
+        <li><strong>Links</strong> steht eine Variable. Sie bekommt den neuen Wert.</li>
+        <li><strong>In der Mitte</strong> steht der Zuweisungsoperator <code>=</code>.</li>
+        <li><strong>Rechts</strong> steht ein Ausdruck. Dessen Typ muss zum Typ der Variable passen.</li>
+      </ul>
+      <p>Bei <code>x = x + 5</code> geht Go in zwei Schritten vor:</p>
+      <ul>
+        <li><strong>Erst auswerten:</strong> Go berechnet die rechte Seite mit dem aktuellen Wert von <code>x</code>. Hat <code>x</code> den Wert 10, ergibt <code>x + 5</code> den Wert 15.</li>
+        <li><strong>Dann zuweisen:</strong> Go speichert diesen Wert in der linken Variable. Der alte Wert 10 ist überschrieben und verloren.</li>
+      </ul>
+      <p>Das Zeichen <code>=</code> ist deshalb kein Gleichheitszeichen: In der Mathematik hätte <code>x = x + 5</code> keine Lösung. In Go liest man die Zeile so: Der Variable <code>x</code> wird der Wert von <code>x + 5</code> zugewiesen. Ob zwei Werte gleich sind, prüft dagegen der Operator <code>==</code>.</p>
+      <p>Steht rechts eine andere Variable, wie in <code>x = y</code>, kopiert Go deren Wert. Danach bleiben <code>x</code> und <code>y</code> zwei getrennte Variablen. Ändert sich <code>y</code> später, behält <code>x</code> seinen Wert.</p>
+
+      <h3>Ausprobieren: Zeile für Zeile</h3>
+      <p>Wähle ein Programm und klicke auf „Nächster Schritt“. Bei jeder Zuweisung zeigt die Demo erst das Ergebnis der rechten Seite in einem gestrichelten Kasten und dann die Variable mit dem neuen Wert.</p>
+      <div class="zeile" id="z-wahl"></div>
+      <ol class="programm" id="z-programm"></ol>
+      <div class="zeile">
+        <button type="button" class="aktiv" data-ablauf="z" data-tu="weiter" id="z-weiter">Nächster Schritt</button>
+        <button type="button" data-ablauf="z" data-tu="zurueck" id="z-zurueck">Einen Schritt zurück</button>
+        <button type="button" data-ablauf="z" data-tu="vorn">Von vorn</button>
+      </div>
+      <div class="speicher" id="z-speicher"></div>
+      <div class="auskunft" id="z-text"></div>
+      <p class="unterschrift">Ausgabe</p>
+      <div class="konsole" id="z-ausgabe"></div>
+      <p class="legende">Gelb markiert ist die Zeile, die gerade ausgeführt wird. Ein grüner Strich links zeigt: Diese Zeile wurde bereits ausgeführt. Ein gelb hinterlegter Kasten hat sich im letzten Schritt geändert. Der gestrichelte Kasten zeigt den Wert der rechten Seite, den Go nur für diese Zuweisung braucht.</p>
+
+      <div class="frage"><strong>Teste dich</strong>
+        <ol>
+          <li>Was gibt das Programm mit diesen Zeilen im Rumpf aus: <code>a := 4</code>, <code>b := 9</code>, <code>a = b - a</code>, <code>fmt.Println(a, b)</code>?
+            <details><summary>Auflösung</summary><code>5 9</code>. Rechts steht der alte Wert von <code>a</code>: 9 − 4 = 5. Diesen Wert bekommt <code>a</code>. <code>b</code> bleibt unverändert.</details></li>
+          <li>Was gibt das Programm mit diesen Zeilen im Rumpf aus: <code>n := 6</code>, <code>m := n</code>, <code>n = n * 2</code>, <code>fmt.Println(n, m)</code>?
+            <details><summary>Auflösung</summary><code>12 6</code>. <code>m := n</code> kopiert den Wert 6. Die Zuweisung an <code>n</code> ändert danach nur <code>n</code>.</details></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="1">Zurück zu „Worum es geht“</button>
+      <button type="button" class="knopf aktiv" data-gehe="3">Weiter zu Schritt 2</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-3">
+    <div class="card">
+      <h2>Schritt 2: Kombinierte Operatoren</h2>
+      <p>Oft steht die Variable links vom <code>=</code> noch einmal als linker Operand auf der rechten Seite. Für solche Zuweisungen bietet Go eine kürzere Schreibweise:</p>
+      <pre>konto += 50      // entspricht konto = konto + 50
+punkte *= 3      // entspricht punkte = punkte * 3
+rest -= 4 + 1    // entspricht rest = rest - (4 + 1)</pre>
+      <p>Der Operator <code>+=</code> verbindet den Zuweisungsoperator <code>=</code> mit dem Additionsoperator <code>+</code>. Die linke Variable dient zugleich als linker Operand der Addition, der Ausdruck rechts als rechter Operand. Solche <strong>kombinierten Operatoren</strong> gibt es für alle Rechenoperatoren, die du von den Ganzzahlen kennst:</p>
+      <div class="tabellenrahmen">
+      <table class="text">
+        <tr><th>Kurze Schreibweise</th><th>Lange Schreibweise</th><th>Was die Zuweisung tut</th></tr>
+        <tr><td><code>x += 8</code></td><td><code>x = x + 8</code></td><td>Sie erhöht <code>x</code> um 8.</td></tr>
+        <tr><td><code>x -= 8</code></td><td><code>x = x - 8</code></td><td>Sie verringert <code>x</code> um 8.</td></tr>
+        <tr><td><code>x *= 8</code></td><td><code>x = x * 8</code></td><td>Sie multipliziert <code>x</code> mit 8.</td></tr>
+        <tr><td><code>x /= 8</code></td><td><code>x = x / 8</code></td><td>Sie teilt <code>x</code> durch 8. Bei Ganzzahlen fallen die Nachkommastellen weg.</td></tr>
+        <tr><td><code>x %= 8</code></td><td><code>x = x % 8</code></td><td>Sie ersetzt <code>x</code> durch den Rest der Division durch 8.</td></tr>
+      </table>
+      </div>
+      <p>Die dritte Zeile im Beispiel oben verdient einen genaueren Blick: Go wertet zuerst den gesamten Ausdruck rechts aus. <code>rest -= 4 + 1</code> zieht also 5 ab und entspricht <code>rest = rest - (4 + 1)</code> mit Klammern. Ohne Klammern ergäbe <code>rest - 4 + 1</code> ein anderes Ergebnis.</p>
+      <p>Auch für die Bit-Operatoren gibt es kombinierte Operatoren, zum Beispiel <code>&lt;&lt;=</code>. Und weil <code>+</code> zwei Strings verkettet, hängt <code>+=</code> einen String an: Hat <code>wetter</code> den Wert <code>"Regen"</code>, hat es nach <code>wetter += "schauer"</code> den Wert <code>"Regenschauer"</code>.</p>
+
+      <h3>Ausprobieren: kurz und lang</h3>
+      <p><code>x</code> hat den Typ <code>int</code>. Wähle den Ausgangswert, den Operator und die rechte Seite.</p>
+      <div class="zeile" id="o-start"><span class="name">Wert von x vorher:</span>
+        <button type="button" class="wahl code" data-ostart="20">20</button>
+        <button type="button" class="wahl code" data-ostart="7">7</button>
+        <button type="button" class="wahl code" data-ostart="-9">-9</button>
+      </div>
+      <div class="zeile" id="o-op"><span class="name">Operator:</span>
+        <button type="button" class="wahl code" data-oop="0">+=</button>
+        <button type="button" class="wahl code" data-oop="1">-=</button>
+        <button type="button" class="wahl code" data-oop="2">*=</button>
+        <button type="button" class="wahl code" data-oop="3">/=</button>
+        <button type="button" class="wahl code" data-oop="4">%=</button>
+      </div>
+      <div class="zeile" id="o-rechts"><span class="name">Rechte Seite:</span>
+        <button type="button" class="wahl code" data-orechts="0">3</button>
+        <button type="button" class="wahl code" data-orechts="1">4</button>
+        <button type="button" class="wahl code" data-orechts="2">2 + 3</button>
+      </div>
+      <div class="feld">
+        <span class="was">Kurze Schreibweise</span><span class="wie" id="o-kurz"></span>
+        <span class="was">Lange Schreibweise</span><span class="wie" id="o-lang"></span>
+        <span class="was">Rechnung</span><span class="wie" id="o-rechnung"></span>
+        <span class="was">Wert von x danach</span><span class="wie" id="o-wert"></span>
+      </div>
+      <div class="auskunft" id="o-text"></div>
+
+      <div class="frage"><strong>Teste dich</strong>
+        <ol>
+          <li><code>x</code> hat den Wert 17. Welchen Wert hat <code>x</code> nach <code>x %= 5</code>?
+            <details><summary>Auflösung</summary>2. <code>x %= 5</code> entspricht <code>x = x % 5</code>, und 17 durch 5 ergibt 3, Rest 2.</details></li>
+          <li><code>k</code> hat den Wert 10. Welchen Wert hat <code>k</code> nach <code>k *= 2 + 1</code>?
+            <details><summary>Auflösung</summary>30. Go wertet erst die rechte Seite <code>2 + 1</code> aus, das ergibt 3. Die Zeile entspricht <code>k = k * (2 + 1)</code>. Wer die Klammern vergisst, rechnet 10 · 2 + 1 = 21.</details></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="2">Zurück zu Schritt 1</button>
+      <button type="button" class="knopf aktiv" data-gehe="4">Weiter zu Schritt 3</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-4">
+    <div class="card">
+      <h2>Schritt 3: ++ und --</h2>
+      <p>Sehr oft ändert ein Programm eine Variable um genau 1, etwa beim Zählen. Dafür bietet Go zwei eigene Anweisungen:</p>
+      <ul>
+        <li><strong>Inkrementierungs-Anweisung <code>x++</code>:</strong> Sie erhöht <code>x</code> um 1 und entspricht <code>x += 1</code>.</li>
+        <li><strong>Dekrementierungs-Anweisung <code>x--</code>:</strong> Sie verringert <code>x</code> um 1 und entspricht <code>x -= 1</code>.</li>
+      </ul>
+
+      <h3>Eine Anweisung, kein Ausdruck</h3>
+      <p><code>++</code> und <code>--</code> sehen aus wie Operatoren, sind in Go aber Anweisungen. Den Unterschied musst du kennen:</p>
+      <ul>
+        <li><strong><code>+</code> und <code>-</code> sind Operatoren.</strong> Mit ihnen bildest du Ausdrücke, und ein Ausdruck hat einen Wert. Hat <code>x</code> den Wert 10, ergibt <code>x + 1</code> den Wert 11.</li>
+        <li><strong><code>x++</code> ist eine Anweisung.</strong> Sie ändert <code>x</code>, hat aber selbst keinen Wert. Deshalb darf <code>x++</code> nicht dort stehen, wo Go einen Ausdruck erwartet, etwa rechts von <code>=</code>.</li>
+      </ul>
+      <p>In Java und einigen anderen Sprachen ist <code>x++</code> zugleich ein Ausdruck, und es gibt dort auch die Form <code>++x</code>. Beides kennt Go nicht. Soll <code>y</code> den alten Wert von <code>x</code> bekommen und <code>x</code> danach wachsen, schreibst du in Go zwei Zeilen: erst <code>y = x</code>, dann <code>x++</code>.</p>
+
+      <h3>Ausprobieren: was Go annimmt</h3>
+      <p>Zeile 1, 2 und 4 stehen fest. Wähle Zeile 3. Darunter steht, was Go dazu sagt.</p>
+      <div class="zeile" id="i-knoepfe">
+        <button type="button" class="wahl code" data-ink="0">x++</button>
+        <button type="button" class="wahl code" data-ink="1">x--</button>
+        <button type="button" class="wahl code" data-ink="2">y = x++</button>
+        <button type="button" class="wahl code" data-ink="3">y = 5 + x++</button>
+        <button type="button" class="wahl code" data-ink="4">++x</button>
+      </div>
+      <ol class="programm" id="i-programm"></ol>
+      <div class="feld">
+        <span class="was" id="i-art"></span><span class="wie" id="i-ergebnis"></span>
+      </div>
+      <div class="auskunft" id="i-text"></div>
+
+      <div class="frage"><strong>Teste dich</strong>
+        <ol>
+          <li><code>n</code> hat den Wert 7. Welchen Wert hat <code>n</code> nach den Zeilen <code>n++</code>, <code>n++</code> und <code>n--</code>?
+            <details><summary>Auflösung</summary>8. Zweimal um 1 erhöht ergibt 9, einmal um 1 verringert ergibt 8.</details></li>
+          <li>Übersetzt Go die Zeile <code>fmt.Println(n++)</code>?
+            <details><summary>Auflösung</summary>Nein. In den Klammern erwartet Go einen Ausdruck, <code>n++</code> hat aber keinen Wert. Go meldet <code>syntax error: unexpected ++ in argument list; possibly missing comma or )</code>. Richtig sind zwei Zeilen: erst <code>n++</code>, dann <code>fmt.Println(n)</code>.</details></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="3">Zurück zu Schritt 2</button>
+      <button type="button" class="knopf aktiv" data-gehe="5">Weiter zu Schritt 4</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-5">
+    <div class="card">
+      <h2>Schritt 4: Tupel-Zuweisung</h2>
+      <p>Eine kurze Deklaration kann mehrere Variablen auf einmal anlegen. Genauso kann eine Zuweisung mehreren Variablen auf einmal einen Wert geben. Sie heißt <strong>Tupel-Zuweisung</strong>:</p>
+      <pre>x, y := 0, 0     // Deklaration von zwei Variablen
+x, y = 4, 7      // Tupel-Zuweisung an zwei Variablen</pre>
+      <p>Links und rechts vom <code>=</code> stehen gleich viele Einträge. Die erste Variable bekommt den ersten Wert, die zweite den zweiten und so weiter. Stimmt die Anzahl nicht, übersetzt Go das Programm nicht. Bei <code>x, y = 22, 33, 44</code> meldet der Compiler <code>assignment mismatch: 2 variables but 3 values</code>.</p>
+
+      <h3>Erst alle auswerten, dann alle zuweisen</h3>
+      <p>Go führt eine Tupel-Zuweisung in zwei Schritten aus:</p>
+      <ul>
+        <li><strong>Erst auswerten:</strong> Go wertet alle Ausdrücke auf der rechten Seite aus und merkt sich die Werte.</li>
+        <li><strong>Dann zuweisen:</strong> Go weist die gemerkten Werte den Variablen auf der linken Seite zu.</li>
+      </ul>
+      <p>Weil Go sich alle Werte merkt, bevor es die erste Variable überschreibt, vertauscht <code>a, b = b, a</code> die Werte von <code>a</code> und <code>b</code> in einer einzigen Anweisung. Ohne Tupel-Zuweisung braucht man dafür drei Anweisungen und eine Hilfsvariable, die einen der Werte zwischenspeichert.</p>
+
+      <h3>Ausprobieren: zwei Werte vertauschen</h3>
+      <p><code>a</code> beginnt mit 3, <code>b</code> mit 8. Am Ende soll <code>a</code> den Wert 8 und <code>b</code> den Wert 3 haben. Wähle ein Programm und klicke auf „Nächster Schritt“.</p>
+      <div class="zeile" id="t-wahl"></div>
+      <ol class="programm" id="t-programm"></ol>
+      <div class="zeile">
+        <button type="button" class="aktiv" data-ablauf="t" data-tu="weiter" id="t-weiter">Nächster Schritt</button>
+        <button type="button" data-ablauf="t" data-tu="zurueck" id="t-zurueck">Einen Schritt zurück</button>
+        <button type="button" data-ablauf="t" data-tu="vorn">Von vorn</button>
+      </div>
+      <div class="speicher" id="t-speicher"></div>
+      <div class="auskunft" id="t-text"></div>
+      <p class="unterschrift">Ausgabe</p>
+      <div class="konsole" id="t-ausgabe"></div>
+      <p class="legende">Gelb markiert ist die Zeile, die gerade läuft. Ein grüner Strich links zeigt, dass die Zeile schon ausgeführt wurde. Ein gelb hinterlegter Kasten hat sich im letzten Schritt geändert. Der gestrichelte Kasten zeigt die Werte, die Go sich nur für diese Zuweisung merkt.</p>
+
+      <div class="frage"><strong>Teste dich</strong>
+        <ol>
+          <li><code>p</code> hat den Wert 5, <code>q</code> den Wert 2. Welche Werte haben beide nach <code>p, q = q, p+q</code>?
+            <details><summary>Auflösung</summary><code>p</code> hat den Wert 2, <code>q</code> den Wert 7. Go wertet beide Ausdrücke mit den alten Werten aus: <code>q</code> ergibt 2, <code>p+q</code> ergibt 5 + 2 = 7. Erst danach weist es zu.</details></li>
+          <li>Welche Werte haben <code>x</code>, <code>y</code> und <code>z</code> nach <code>x, y, z := 1, 2, 3</code> und <code>x, y, z = z, x, y</code>?
+            <details><summary>Auflösung</summary>3, 1 und 2. Rechts stehen die alten Werte 3, 1 und 2 in dieser Reihenfolge. Jeder Wert rückt eine Variable weiter.</details></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="4">Zurück zu Schritt 3</button>
+      <button type="button" class="knopf aktiv" data-gehe="6">Weiter zu Schritt 5</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-6">
+    <div class="card">
+      <h2>Schritt 5: Einfache Anweisungen</h2>
+      <p>Go fasst fünf Arten von Anweisungen unter dem Namen <strong>einfache Anweisung</strong> zusammen:</p>
+      <ul>
+        <li><strong>Kurze Variablendeklaration:</strong> zum Beispiel <code>zahl := 20</code> oder <code>x, y := 1, -1</code>.</li>
+        <li><strong>Zuweisung:</strong> auch mit einem kombinierten Operator und als Tupel-Zuweisung, zum Beispiel <code>x = 3 * y</code> oder <code>x += 5</code>.</li>
+        <li><strong>Inkrementierungs- und Dekrementierungs-Anweisung:</strong> zum Beispiel <code>i++</code> oder <code>alter--</code>.</li>
+        <li><strong>Funktionsaufruf:</strong> zum Beispiel <code>fmt.Println(x)</code>.</li>
+        <li><strong>Leere Anweisung:</strong> nichts, nur Leerraum.</li>
+      </ul>
+      <p>Nicht dazu gehören die Deklaration mit <code>var</code>, die Deklaration einer Konstante mit <code>const</code> und die Anweisungen, die den Ablauf steuern. Diese <strong>Kontrollfluss-Anweisungen</strong> lernst du ab der nächsten Lektion kennen, zum Beispiel <code>if</code> und <code>for</code>.</p>
+
+      <h3>Wozu man den Begriff braucht</h3>
+      <p>An manchen Stellen einer Kontrollfluss-Anweisung erlaubt Go nur eine einfache Anweisung. Ein Vorgriff auf die Lektion zur for-Anweisung mit for-Klausel zeigt das:</p>
+      <pre>for i := 1; i &lt;= 3; i++ {
+	fmt.Println(i)
+}</pre>
+      <p>Die Schleife gibt 1, 2 und 3 aus. Vor dem ersten Semikolon steht <code>i := 1</code>, hinter dem zweiten <code>i++</code>. An beiden Stellen muss eine einfache Anweisung stehen. Mit <code>var i int = 1</code> statt <code>i := 1</code> übersetzt Go die Schleife nicht.</p>
+
+      <h3>Ausprobieren: einfach oder nicht</h3>
+      <p>Wähle eine Zeile. Darunter steht, ob sie eine einfache Anweisung ist.</p>
+      <div class="zeile" id="e-knoepfe">
+        <button type="button" class="wahl code" data-einfach="0">zahl := 20</button>
+        <button type="button" class="wahl code" data-einfach="1">x = 3 * y</button>
+        <button type="button" class="wahl code" data-einfach="2">x += 5</button>
+        <button type="button" class="wahl code" data-einfach="3">a, b = b, a</button>
+        <button type="button" class="wahl code" data-einfach="4">i++</button>
+        <button type="button" class="wahl code" data-einfach="5">fmt.Println(x)</button>
+        <button type="button" class="wahl code" data-einfach="6">var zahl int = 20</button>
+        <button type="button" class="wahl code" data-einfach="7">if x &gt; 0 { x-- }</button>
+      </div>
+      <div class="feld">
+        <span class="was">Einfache Anweisung</span><span class="wie" id="e-ja"></span>
+        <span class="was">Art der Anweisung</span><span class="wie" id="e-art"></span>
+      </div>
+      <div class="auskunft" id="e-text"></div>
+
+      <div class="frage"><strong>Teste dich</strong>
+        <ol>
+          <li>Ist <code>preis, menge := 4, 3</code> eine einfache Anweisung?
+            <details><summary>Auflösung</summary>Ja. Es ist eine kurze Variablendeklaration, auch wenn sie zwei Variablen anlegt.</details></li>
+          <li>Ist <code>const mwst = 19</code> eine einfache Anweisung?
+            <details><summary>Auflösung</summary>Nein. Die Deklaration einer Konstante gehört nicht zu den fünf Arten.</details></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="5">Zurück zu Schritt 4</button>
+      <button type="button" class="knopf aktiv" data-gehe="7">Weiter zu Schritt 6</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-7">
+    <div class="card">
+      <h2>Schritt 6: Fallstricke</h2>
+      <p>Vier der fünf Programme übersetzt Go nicht. Überlege zuerst, was sie ausgeben oder melden, und klappe dann die Auflösung auf. Die Zeilen stehen jeweils im Rumpf von <code>main</code>.</p>
+
+      <div class="falle">
+        <h3>Eine Gewohnheit aus Java</h3>
+        <pre>x := 5
+x = x++
+fmt.Println(x)</pre>
+        <details><summary>Auflösung</summary><p>Go übersetzt das Programm nicht und meldet:</p>
+          <pre>syntax error: unexpected ++ at end of statement</pre>
+          <p><code>x++</code> ist eine Anweisung und hat keinen Wert, den <code>x</code> bekommen könnte. Für Go ist die Zuweisung nach <code>x = x</code> zu Ende, und das folgende <code>++</code> passt syntaktisch nicht mehr. Gemeint war einfach <code>x++</code>.</p></details>
+      </div>
+
+      <div class="falle">
+        <h3>Zuweisung ohne Deklaration</h3>
+        <pre>summe = 10
+fmt.Println(summe)</pre>
+        <details><summary>Auflösung</summary><p>Go übersetzt das Programm nicht und meldet für beide Zeilen:</p>
+          <pre>undefined: summe</pre>
+          <p>Eine Zuweisung braucht eine Variable, die es schon gibt. Die erste Zeile muss <code>summe := 10</code> heißen. Den umgekehrten Fehler, <code>:=</code> für eine vorhandene Variable, zeigt die Lektion <a href="../kap3-einfuehrung/go_k3_erstes_programm_interaktiv.html#variablen">Das erste eigene Programm</a> in Schritt 3.</p></details>
+      </div>
+
+      <div class="falle">
+        <h3>Der Typ passt nicht</h3>
+        <pre>var preis int = 10
+preis = preis * 1.5
+fmt.Println(preis)</pre>
+        <details><summary>Auflösung</summary><p>Go übersetzt das Programm nicht und meldet:</p>
+          <pre>1.5 (untyped float constant) truncated to int</pre>
+          <p><code>preis</code> hat den Typ <code>int</code>, also müsste auch <code>1.5</code> eine ganze Zahl sein. Dabei ginge die Nachkommastelle verloren; das englische Wort „truncated“ bedeutet „abgeschnitten“. Ebenso meldet Go einen Fehler bei <code>preis = 9.99</code> und bei <code>preis *= 1.5</code>. Wie man mit Kommazahlen rechnet, zeigt die Lektion <a href="../kap4-primitive-datentypen/go_k4_konvertierung_interaktiv.html">Typkonvertierung</a>.</p></details>
+      </div>
+
+      <div class="falle">
+        <h3>Eine Kette von Zuweisungen</h3>
+        <pre>x, y := 1, 2
+x = y = 5
+fmt.Println(x, y)</pre>
+        <details><summary>Auflösung</summary><p>Go übersetzt das Programm nicht und meldet:</p>
+          <pre>syntax error: unexpected = at end of statement</pre>
+          <p>In C, Java und Python setzt eine solche Kette beide Variablen auf 5. In Go ist eine Zuweisung kein Ausdruck: <code>y = 5</code> hat keinen Wert, den <code>x</code> erhalten könnte. In Go schreibst du dafür die Tupel-Zuweisung <code>x, y = 5, 5</code> oder zwei Zeilen.</p></details>
+      </div>
+
+      <div class="falle">
+        <h3>Zu früh überschrieben</h3>
+        <p>Das Programm soll 135 Minuten in Stunden und Minuten zerlegen.</p>
+        <pre>minuten := 135
+minuten = minuten % 60
+stunden := minuten / 60
+fmt.Println(stunden, minuten)</pre>
+        <details><summary>Auflösung</summary><p>Go übersetzt das Programm. Es gibt <code>0 15</code> aus statt <code>2 15</code>. Die zweite Zeile überschreibt die 135 mit dem Rest 15. Die dritte Zeile rechnet dann mit 15 und erhält 0 Stunden. Vertauscht man die zweite und die dritte Zeile, rechnet <code>stunden</code> noch mit 135, und das Programm gibt wie gewünscht <code>2 15</code> aus. Go meldet einen solchen logischen Fehler nicht; er liegt allein in der falschen Reihenfolge der Zuweisungen.</p></details>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="6">Zurück zu Schritt 5</button>
+      <button type="button" class="knopf aktiv" data-gehe="8">Weiter zu Schritt 7</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-8">
+    <div class="card">
+      <h2>Schritt 7: Aus der Praxis</h2>
+      <p>Für dieselbe Änderung gibt es in Go oft mehrere Schreibweisen. Go übersetzt sie alle, aber sie lesen sich unterschiedlich gut. Diese Faustregeln haben sich bewährt:</p>
+      <ul>
+        <li><strong>Kurz schreiben, wenn eine Variable von ihrem eigenen Wert abhängt:</strong> <code>konto += einzahlung</code> statt <code>konto = konto + einzahlung</code>. Wer den Code liest, sieht sofort, dass sich nur <code>konto</code> ändert.</li>
+        <li><strong>Um 1 zählen mit <code>++</code> und <code>--</code>:</strong> <code>anzahl++</code> ist in Go-Programmen üblich, <code>anzahl += 1</code> selten.</li>
+        <li><strong>Tupel-Zuweisung nur für Zusammengehöriges:</strong> Sie passt, wenn die Variablen inhaltlich zusammengehören und rechts einfache Ausdrücke stehen, etwa bei den Koordinaten eines Punkts. Haben die Variablen nichts miteinander zu tun oder stehen rechts längere Ausdrücke, liest sich eine Zuweisung je Zeile besser.</li>
+        <li><strong>Zum Tauschen die Tupel-Zuweisung:</strong> <code>a, b = b, a</code> kommt ohne Hilfsvariable aus.</li>
+        <li><strong>Den alten Wert vorher sichern:</strong> Brauchst du den alten Wert einer Variable später noch, kopiere ihn vor der Zuweisung in eine eigene Variable.</li>
+      </ul>
+
+      <h3>Ausprobieren: welche Schreibweise?</h3>
+      <p>Wähle eine Aufgabe und dann eine der Möglichkeiten. Darunter steht, wie die Faustregeln sie beurteilen.</p>
+      <div class="zeile" id="p-aufgaben"></div>
+      <div class="zeile" id="p-moeglichkeiten"></div>
+      <div class="feld">
+        <span class="was">Übersetzt Go</span><span class="wie" id="p-go"></span>
+        <span class="was">Einschätzung</span><span class="wie" id="p-urteil"></span>
+      </div>
+      <div class="auskunft" id="p-text"></div>
+
+      <div class="frage"><strong>Teste dich</strong>
+        <ol>
+          <li>Wie schreibst du <code>punkte = punkte - 1</code> nach den Faustregeln?
+            <details><summary>Auflösung</summary><code>punkte--</code>. Die Variable ändert sich um genau 1.</details></li>
+          <li>Welche der beiden Zeilen passt zur Faustregel für die Tupel-Zuweisung: <code>breite, hoehe = 30, 20</code> oder <code>preis, name = 4, "Tee"</code>?
+            <details><summary>Auflösung</summary><code>breite, hoehe = 30, 20</code>. Breite und Höhe beschreiben zusammen ein Rechteck. Preis und Name haben wenig miteinander zu tun, deshalb liest sich hier eine Zuweisung je Zeile besser.</details></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="7">Zurück zu Schritt 6</button>
+      <button type="button" class="knopf aktiv" data-gehe="9">Weiter zu Schritt 8</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-9">
+    <div class="card">
+      <h2>Schritt 8: Quiz</h2>
+      <p>Vier Fragen zu dieser Lektion. Wähle jeweils eine Antwort. Darunter erfährst du sofort, ob sie stimmt und warum.</p>
+      <div id="quiz"></div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="8">Zurück zu Schritt 7</button>
+      <button type="button" class="knopf aktiv" data-gehe="10">Weiter zu Schritt 9</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-10">
+    <div class="card">
+      <h2>Schritt 9: Selbst ausprobieren</h2>
+      <p>Hier findest du vier kleine Programme zu dieser Lektion. Wähle eines aus, überlege dir vorab die Ausgabe oder Fehlermeldung von Go und führe das Programm dann aus.</p>
+      <p>Das Programm „Werte tauschen“ vertauscht zwei Werte mit einer Tupel-Zuweisung. Das Programm „Kontostand fortschreiben“ führt einen Kontostand in ganzen Euro: Es bucht eine Einzahlung und eine Abhebung und schreibt dann 2 Prozent Zinsen gut. <code>konto * 2 / 100</code> rechnet Go von links nach rechts: erst <code>konto * 2</code>, dann <code>/ 100</code>. Die Nachkommastellen fallen dabei weg.</p>
+      <p>Vorschläge zum Ausprobieren:</p>
+      <ul>
+        <li><strong>Drei Werte im Kreis:</strong> Ergänze im Programm „Werte tauschen“ eine dritte Variable <code>dritter := 80</code>. Lass mit einer Tupel-Zuweisung jeden Wert eine Variable weiterrücken.</li>
+        <li><strong>Ins Minus:</strong> Hebe im Programm „Kontostand fortschreiben“ 400 statt 75 Euro ab. Wie viele Zinsen schreibt das Programm dann gut, und warum?</li>
+        <li><strong>Mit Hilfsvariable:</strong> Repariere das Programm „Tausch nacheinander“ mit einer Hilfsvariable, ohne Tupel-Zuweisung.</li>
+        <li><strong>Zinsen ohne Komma:</strong> Ändere im Programm „Zinsen mit Komma“ die zweite Zeile so, dass Go sie übersetzt und 2 Prozent Zinsen gutschreibt.</li>
+      </ul>
+      <div id="werkstatt"></div>
+      <p>Die Lektion speichert deine Eingaben nicht. Wenn du die HTML-Seite neu lädst, erscheint wieder das ursprüngliche Programm.</p>
+
+      <h3>Nächste Schritte</h3>
+      <ul>
+        <li><strong>Nächste Lektion:</strong> <a href="go_k5_if_interaktiv.html">Die if-Anweisung</a>. Dort entscheidet ein Programm, ob es eine Anweisung ausführt.</li>
+        <li><strong>Vertiefung:</strong> Die Lektion <a href="go_k5_zuweisungen_interaktiv.html">Zuweisungen in Go</a> zeigt denselben Stoff mit weiteren Zeilen und Meldungen des Compilers, zum Beispiel zu <code>20 = x</code>.</li>
+        <li><strong>Quiz:</strong> <a href="130_go_k5_zuweisungen_quiz.html">Zuweisungen in Go</a>.</li>
+      </ul>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="9">Zurück zu Schritt 8</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-11">
+    <div class="card">
+      <h2>Schritt 10: Bezug zum Kurstext</h2>
+      <p>Die Lektion folgt im Wesentlichen der Reihenfolge des Kurstexts, zieht aber die Zuweisung mit <code>=</code> aus Kapitel 3 heran und ergänzt Fallstricke und Faustregeln. Die Tabelle nennt zu jedem Schritt den passenden Abschnitt und die Seiten zum Nachlesen. Zudem zeigt sie, was aus dem Kurstext stammt und was die Lektion ergänzt.</p>
+      <div class="tabellenrahmen">
+      <table class="text">
+        <tr><th>Schritt</th><th>Abschnitt im Kurstext</th><th>Was aus dem Kurstext stammt</th><th>Was nicht im Kurstext steht</th></tr>
+        <tr><td>Wo wir stehen und Worum es geht</td><td>3.3.5, Seiten 33–35: Zuweisung<br>5.1.2, Seiten 116–118: kurze Deklaration<br>5.2, Seiten 124–126: Konstanten<br>4.3.7.1, Seiten 69–71: Division und Rest</td><td>Der Unterschied zwischen <code>:=</code> und <code>=</code>, das Auswerten mit dem alten Wert, der unveränderliche Wert einer Konstante, <code>/</code> und <code>%</code> sowie die Zuweisung als Kennzeichen der imperativen Programmierung stammen aus dem Kurstext.</td><td>Die Fragen zum Vorwissen und die Meldungen des Compilers ergänzt die Lektion.</td></tr>
+        <tr><td>1 Zuweisung mit =</td><td>3.3.5, Seiten 33–35: Hinweis 3.6<br>5.3, Seite 126<br>4.6.2.2, Seite 108: Kopie eines Werts</td><td>Die Variable links, der Ausdruck rechts, der passende Typ, der verlorene alte Wert, <code>=</code> als Zuweisungsoperator statt Gleichheitszeichen und das Kopieren des Werts bei <code>b = a</code> stammen aus dem Kurstext.</td><td>Die zwei Schritte „erst auswerten, dann zuweisen“ in der Demo und die drei Programme sind eigene Beispiele.</td></tr>
+        <tr><td>2 Kombinierte Operatoren</td><td>5.3, Seiten 126–127<br>4.1.2, Seite 50: Bindungsstärken 5 und 4</td><td>Die Kurzschreibweise, die Klammern bei <code>z -= 2 + 3</code> und die Operatoren <code>*=</code>, <code>/=</code>, <code>%=</code>, <code>+=</code> und <code>-=</code> für alle Operatoren der Bindungsstärken 5 und 4 stammen aus dem Kurstext.</td><td><code>+=</code> für Strings, die Tabelle und die Werte in der Demo ergänzt die Lektion.</td></tr>
+        <tr><td>3 ++ und --</td><td>5.3.1, Seiten 127–128<br>Sprachvergleich 5.7, Seite 128</td><td>Die Inkrementierungs- und die Dekrementierungs-Anweisung, ihre Gleichwertigkeit mit <code>+= 1</code> und <code>-= 1</code>, der Unterschied zwischen Anweisung und Operator, die unzulässigen Zeilen <code>y = x++</code> und <code>y = 5 + x++</code> sowie der Vergleich mit Java stammen aus dem Kurstext.</td><td>Die Meldungen des Compilers, <code>++x</code> in der Demo und <code>fmt.Println(n++)</code> ergänzt die Lektion.</td></tr>
+        <tr><td>4 Tupel-Zuweisung</td><td>5.3.2, Seiten 128–129</td><td>Die Tupel-Zuweisung, ihre zwei Schritte sowie das Tauschen mit <code>a, b = b, a</code> und mit einer Hilfsvariable stammen aus dem Kurstext.</td><td>Das Programm ohne Hilfsvariable, die Meldung <code>assignment mismatch</code> und die Demo im Einzelschritt ergänzt die Lektion.</td></tr>
+        <tr><td>5 Einfache Anweisungen</td><td>5.4, Seite 129<br>5.5.3.2, Seiten 142–146: for-Klausel</td><td>Die fünf Arten einfacher Anweisungen, ihre Beispiele <code>zahl := 20</code>, <code>x, y := 1, -1</code>, <code>x = 3 * y</code>, <code>i++</code> und <code>alter--</code> sowie die Regel für Kontrollfluss-Anweisungen stammen aus dem Kurstext.</td><td>Das Zuordnen der acht Zeilen in der Demo, <code>fmt.Println(x)</code> als Beispiel und die Meldung zu <code>var</code> in der for-Klausel ergänzt die Lektion.</td></tr>
+        <tr><td>6 Fallstricke</td><td>5.3.1, Seite 128: Sprachvergleich 5.7<br>3.3.5, Seiten 33–35: passender Typ<br>5.1.2, Seiten 116–118</td><td>Dass <code>x++</code> kein Ausdruck ist, dass der Typ passen muss und dass eine Zuweisung eine deklarierte Variable braucht, stammt aus dem Kurstext.</td><td>Die fünf Programme, ihre Meldungen und die Kette <code>x = y = 5</code> ergänzt die Lektion.</td></tr>
+        <tr><td>7 Aus der Praxis</td><td>5.3, Seite 127<br>5.3.2, Seite 128</td><td>Die kompakte Schreibweise für häufige Zuweisungen und die Empfehlung, wann sich eine Tupel-Zuweisung eignet, stammen aus dem Kurstext.</td><td>Die Faustregeln zu <code>++</code> und zum Sichern des alten Werts sowie die Demo ergänzt die Lektion.</td></tr>
+        <tr><td>8 Quiz</td><td>5.3 bis 5.4</td><td>Kombinierte Operatoren, <code>++</code> als Anweisung, die Tupel-Zuweisung und die einfachen Anweisungen stammen aus dem Kurstext.</td><td>Die vier Fragen sind eigene Beispiele.</td></tr>
+        <tr><td>9 Selbst ausprobieren</td><td>5.3, Seiten 126–127<br>5.3.2, Seiten 128–129</td><td>Das Tauschen mit der Tupel-Zuweisung und die kombinierten Operatoren stammen aus dem Kurstext.</td><td>Der Kontostand und die übrigen Programme sind eigene Beispiele.</td></tr>
+      </table>
+      </div>
+
+      <h3>Wo das Thema im Kurstext noch vorkommt</h3>
+      <ul>
+        <li><strong>Abschnitt 2.3, Seiten 10–11, Ausdrücke und Zuweisungen:</strong> die Zuweisung ohne Go, mit einem Pfeil nach links. Lektion: <a href="../kap4-primitive-datentypen/go_k4_exkurs_von_neumann_interaktiv.html#ablauf">Exkurs: Speichern und Rechnen im Rechner</a>.</li>
+        <li><strong>Abschnitt 2.6, Seite 15, Unterprogramme und Funktionen:</strong> zwei Werte mit einer dritten Variable vertauschen, ohne Go. Lektion: <a href="../kap2-grundlagen/go_k2_unterprogramme_funktionen_interaktiv.html#aufruf">Unterprogramme und Funktionen</a>.</li>
+        <li><strong>Abschnitt 4.6.2.2, Seite 108, Operationen auf Strings:</strong> <code>a = a + "zeit"</code> verkettet und weist zu. Lektion: <a href="../kap4-primitive-datentypen/go_k4_string_typ_interaktiv.html#verketten">Strings</a>.</li>
+        <li><strong>Abschnitt 5.5.3.2, Seiten 142–146, for-Anweisung mit for-Klausel:</strong> <code>i++</code> und <code>i := 1</code> als einfache Anweisungen in der for-Klausel. Lektion: <a href="go_k5_for_schleife_klausel_interaktiv.html">for mit for-Klausel</a>.</li>
+      </ul>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="10">Zurück zu Schritt 9</button>
+      <button type="button" class="knopf" data-gehe="0">Zum Anfang</button>
+    </div>
+  </section>
+
+  <a class="zurueck" href="../index.html">← Zurück zur Startseite</a>
+
+</div>
+
+<script src="../kurslotse.js"></script>
+<script src="../ausprobieren.js"></script>
+<script>
+(function () {
+  const el = id => document.getElementById(id);
+  const NL = String.fromCharCode(10);
+  const BS = String.fromCharCode(92);
+  const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const klammer = n => n < 0 ? '(' + n + ')' : String(n);
+
+  // ---------- Schritt 1 und 4: ein Programm Zeile für Zeile ----------
+  // Ein Schritt: z Zeile, w Werte der Variablen nach dem Schritt, m Wert der rechten Seite, den Go sich merkt,
+  // neu: die Kästen, die sich geändert haben, a Ausgabe bis hier, t Text unter den Kästen.
+  const D1 = { z: 1, w: { x: 10 }, neu: ['x'], t: 'Die kurze Deklaration erzeugt die Variable x mit dem Wert 10.' };
+  const D2 = { z: 2, w: { x: 10, y: 3 }, neu: ['y'], t: 'Die Variable y entsteht mit dem Wert 3.' };
+  const ZUWEISUNG = [
+    { name: 'x = x + 5', zeilen: ['x := 10', 'y := 3', 'x = x + 5', 'fmt.Println(x, y)'], schritte: [D1, D2,
+      { z: 3, w: { x: 10, y: 3 }, m: '15', neu: ['merk'], t: 'Erst auswerten: Go rechnet die rechte Seite x + 5 mit dem Wert aus, den x gerade hat. 10 + 5 ergibt 15. x hat noch den Wert 10.' },
+      { z: 3, w: { x: 15, y: 3 }, neu: ['x'], t: 'Dann zuweisen: Go legt den Wert 15 in x ab. Der alte Wert 10 ist überschrieben und verloren.' },
+      { z: 4, w: { x: 15, y: 3 }, neu: [], a: '15 3', t: 'fmt.Println gibt die Werte von x und y aus: 15 3.' }] },
+    { name: 'x = y, dann y = 7', zeilen: ['x := 10', 'y := 3', 'x = y', 'y = 7', 'fmt.Println(x, y)'], schritte: [D1, D2,
+      { z: 3, w: { x: 10, y: 3 }, m: '3', neu: ['merk'], t: 'Erst auswerten: Rechts steht nur die Variable y. Go liest ihren Wert 3.' },
+      { z: 3, w: { x: 3, y: 3 }, neu: ['x'], t: 'Dann zuweisen: x bekommt den Wert 3. Go hat den Wert kopiert, x und y bleiben zwei getrennte Variablen.' },
+      { z: 4, w: { x: 3, y: 7 }, neu: ['y'], t: 'y bekommt den Wert 7. x behält den Wert 3, denn Zeile 3 hat x nur den Wert von y gegeben.' },
+      { z: 5, w: { x: 3, y: 7 }, neu: [], a: '3 7', t: 'fmt.Println gibt die Werte von x und y aus: 3 7.' }] },
+    { name: 'x = y * x, dann y = x - y', zeilen: ['x := 10', 'y := 3', 'x = y * x', 'y = x - y', 'fmt.Println(x, y)'], schritte: [D1, D2,
+      { z: 3, w: { x: 10, y: 3 }, m: '30', neu: ['merk'], t: 'Erst auswerten: y * x ergibt mit y = 3 und x = 10 den Wert 30.' },
+      { z: 3, w: { x: 30, y: 3 }, neu: ['x'], t: 'Dann zuweisen: x bekommt den Wert 30.' },
+      { z: 4, w: { x: 30, y: 3 }, m: '27', neu: ['merk'], t: 'Erst auswerten: x - y rechnet mit dem neuen Wert von x aus Zeile 3. 30 - 3 ergibt 27.' },
+      { z: 4, w: { x: 30, y: 27 }, neu: ['y'], t: 'Dann zuweisen: y bekommt den Wert 27. Jede Zeile rechnet mit den Werten, die die Zeilen davor hinterlassen haben.' },
+      { z: 5, w: { x: 30, y: 27 }, neu: [], a: '30 27', t: 'fmt.Println gibt die Werte von x und y aus: 30 27.' }] }
+  ];
+  const T1 = { z: 1, w: { a: 3, b: 8 }, neu: ['a', 'b'], t: 'Die kurze Deklaration erzeugt a mit dem Wert 3 und b mit dem Wert 8.' };
+  const TAUSCH = [
+    { name: 'mit Tupel-Zuweisung', zeilen: ['a, b := 3, 8', 'a, b = b, a', 'fmt.Println(a, b)'], schritte: [T1,
+      { z: 2, w: { a: 3, b: 8 }, m: '8, 3', neu: ['merk'], t: 'Erst auswerten: Go wertet die rechte Seite b, a aus und merkt sich die zwei Werte 8 und 3. a und b sind noch unverändert.' },
+      { z: 2, w: { a: 8, b: 3 }, neu: ['a', 'b'], t: 'Dann zuweisen: a bekommt den ersten gemerkten Wert 8, b den zweiten gemerkten Wert 3. Die Werte sind vertauscht.' },
+      { z: 3, w: { a: 8, b: 3 }, neu: [], a: '8 3', t: 'fmt.Println gibt 8 3 aus. Eine einzige Anweisung hat die Werte vertauscht.' }] },
+    { name: 'mit Hilfsvariable tmp', zeilen: ['a, b := 3, 8', 'tmp := a', 'a = b', 'b = tmp', 'fmt.Println(a, b)'], schritte: [T1,
+      { z: 2, w: { a: 3, b: 8, tmp: 3 }, neu: ['tmp'], t: 'Die Hilfsvariable tmp hebt den Wert von a auf. Sonst ginge er in der nächsten Zeile verloren.' },
+      { z: 3, w: { a: 8, b: 8, tmp: 3 }, neu: ['a'], t: 'a bekommt den Wert von b. Jetzt haben a und b beide den Wert 8. Die 3 steht nur noch in tmp.' },
+      { z: 4, w: { a: 8, b: 3, tmp: 3 }, neu: ['b'], t: 'b bekommt den alten Wert von a aus tmp. Die Werte sind vertauscht.' },
+      { z: 5, w: { a: 8, b: 3, tmp: 3 }, neu: [], a: '8 3', t: 'fmt.Println gibt 8 3 aus. Der Tausch hat drei Anweisungen und eine zusätzliche Variable gebraucht.' }] },
+    { name: 'ohne Hilfsvariable', zeilen: ['a, b := 3, 8', 'a = b', 'b = a', 'fmt.Println(a, b)'], schritte: [T1,
+      { z: 2, w: { a: 8, b: 8 }, neu: ['a'], t: 'a bekommt den Wert von b. Der alte Wert 3 von a ist verloren, keine Variable hat ihn aufgehoben.' },
+      { z: 3, w: { a: 8, b: 8 }, neu: ['b'], t: 'b bekommt den Wert von a. a hat aber schon den Wert 8, also bleibt b bei 8.' },
+      { z: 4, w: { a: 8, b: 8 }, neu: [], a: '8 8', t: 'fmt.Println gibt 8 8 aus. Dieses Programm vertauscht nicht. Go übersetzt es trotzdem, der Fehler steckt in der Reihenfolge der Zuweisungen.' }] }
+  ];
+  function ablauf(praefix, programme, merkName) {
+    const A = { p: 0, k: 0, programme: programme, merkName: merkName };
+    A.zeige = function () {
+      const f = programme[A.p], s = f.schritte[A.k];
+      const war = f.schritte.slice(0, A.k).map(x => x.z);
+      el(praefix + '-wahl').innerHTML = programme.map((q, i) => '<button type="button" class="wahl' + (i === A.p ? ' gewaehlt' : '') + '" data-ablauf="' + praefix + '" data-programm="' + i + '">' + esc(q.name) + '</button>').join('');
+      el(praefix + '-programm').innerHTML = f.zeilen.map((t, i) => '<li class="' + (i + 1 === s.z ? 'aktuell' : war.indexOf(i + 1) >= 0 ? 'war' : '') + '"><span class="nr">' + (i + 1) + '</span>' + esc(t) + '</li>').join('');
+      el(praefix + '-speicher').innerHTML = Object.keys(s.w).map(n => '<div class="kasten' + (s.neu.indexOf(n) >= 0 ? ' neu' : '') + '"><span>' + n + '</span><b>' + s.w[n] + '</b></div>').join('') +
+        (s.m !== undefined ? '<div class="kasten merk neu"><span>' + merkName + '</span><b>' + s.m + '</b></div>' : '');
+      el(praefix + '-text').innerHTML = '<p><strong>Zeile ' + s.z + ':</strong> ' + esc(s.t) + '</p>';
+      el(praefix + '-ausgabe').textContent = s.a || '';
+      el(praefix + '-weiter').disabled = A.k === f.schritte.length - 1;
+      el(praefix + '-zurueck').disabled = A.k === 0;
+    };
+    A.tu = function (was) {
+      const n = programme[A.p].schritte.length;
+      if (was === 'weiter' && A.k < n - 1) A.k++;
+      else if (was === 'zurueck' && A.k > 0) A.k--;
+      else if (was === 'vorn') A.k = 0;
+      A.zeige();
+    };
+    A.stand = function () {
+      const f = programme[A.p], s = f.schritte[A.k], ende = f.schritte[f.schritte.length - 1];
+      return ['Gewählt ist das Programm „' + f.name + '“. Wählbar sind nur die Programme ' + programme.map(q => '„' + q.name + '“').join(', ') + '.',
+        'Das Programm hat diese Zeilen im Rumpf von main: ' + f.zeilen.map((t, i) => (i + 1) + ': ' + t).join(' | '),
+        'Der Lauf steht bei Zeile ' + s.z + ', auf der Seite gelb markiert. Das ist Schritt ' + (A.k + 1) + ' von ' + f.schritte.length + ' dieses Programms.',
+        'Zu diesem Schritt sagt die Seite: ' + s.t,
+        'Die Kästen zeigen: ' + Object.keys(s.w).map(n => n + ' = ' + s.w[n]).join(', ') + '.' + (s.m !== undefined ? ' Im gestrichelten Kasten „' + merkName + '“ steht ' + s.m + '.' : ''),
+        s.a ? 'Die Ausgabe zeigt: ' + s.a + '.' : 'Die Ausgabe ist noch leer.',
+        A.k === f.schritte.length - 1 ? 'Der Lauf ist zu Ende.' : 'Der Lauf ist noch nicht zu Ende. Am Ende gibt das Programm ' + ende.a + ' aus.'];
+    };
+    A.kurz = () => programme[A.p].name + ', Zeile ' + programme[A.p].schritte[A.k].z;
+    return A;
+  }
+  const ABL = { z: ablauf('z', ZUWEISUNG, 'rechte Seite'), t: ablauf('t', TAUSCH, 'gemerkt') };
+
+  // ---------- Schritt 2: kombinierte Operatoren ----------
+  // Ganzzahlige Division und Rest wie in Go: Abschneiden in Richtung null. „|| 0“ macht aus −0 eine 0.
+  const OPS = [
+    { zeichen: '+', wort: 'erhöht x um', rechne: (a, b) => a + b },
+    { zeichen: '-', wort: 'verringert x um', rechne: (a, b) => a - b },
+    { zeichen: '*', wort: 'multipliziert x mit', rechne: (a, b) => a * b },
+    { zeichen: '/', wort: 'teilt x durch', rechne: (a, b) => Math.trunc(a / b) || 0 },
+    { zeichen: '%', wort: 'ersetzt x durch den Rest der Division durch', rechne: (a, b) => (a % b) || 0 }
+  ];
+  const RECHTS = [{ text: '3', wert: 3 }, { text: '4', wert: 4 }, { text: '2 + 3', wert: 5 }];
+  const O = { start: 20, op: 0, rechts: 0 };
+  function kombiniert() {
+    const op = OPS[O.op], r = RECHTS[O.rechts], mitKlammer = O.rechts === 2;
+    const neu = op.rechne(O.start, r.wert);
+    // Wer bei 2 + 3 die Klammern vergisst, rechnet nach den Bindungsstärken: erst x op 2, dann + 3
+    const ohne = mitKlammer ? op.rechne(O.start, 2) + 3 : neu;
+    return { kurz: 'x ' + op.zeichen + '= ' + r.text, lang: 'x = x ' + op.zeichen + ' ' + (mitKlammer ? '(' + r.text + ')' : r.text),
+      rechnung: klammer(O.start) + ' ' + op.zeichen + ' ' + r.wert + ' = ' + neu, neu: neu, mitKlammer: mitKlammer, ohne: ohne, op: op, r: r };
+  }
+  function saetze2(k) {
+    const s = ['Die Zuweisung ' + k.op.wort + ' ' + k.r.wert + '.'];
+    if (k.mitKlammer) s.push('Go wertet erst die rechte Seite 2 + 3 aus, das ergibt 5. Deshalb stehen in der langen Schreibweise Klammern.' +
+      (k.ohne !== k.neu ? ' Ohne die Klammern hieße die Zeile x = x ' + k.op.zeichen + ' 2 + 3, und x hätte danach den Wert ' + k.ohne + ' statt ' + k.neu + '.'
+                        : ' Bei der Addition kommt mit und ohne Klammern das Gleiche heraus.'));
+    const rest = (O.start % k.r.wert) || 0;
+    if (k.op.zeichen === '/') s.push('x hat den Typ int, also ist auch der Quotient eine ganze Zahl' + (rest !== 0 ? ': ' + O.start + ' durch ' + k.r.wert + ' ergibt ' + k.neu + ', die Nachkommastellen fallen weg.' : '. Hier geht die Division auf.'));
+    if (k.op.zeichen === '%') s.push(O.start + ' durch ' + k.r.wert + ' ergibt ' + (Math.trunc(O.start / k.r.wert) || 0) + ', Rest ' + k.neu + '.' + (O.start < 0 && k.neu !== 0 ? ' Der Rest hat das Vorzeichen von x.' : ''));
+    return s;
+  }
+  function zeigeKombiniert() {
+    const k = kombiniert();
+    el('o-kurz').textContent = k.kurz;
+    el('o-lang').textContent = k.lang;
+    el('o-rechnung').textContent = k.rechnung;
+    el('o-wert').textContent = k.neu;
+    el('o-text').innerHTML = saetze2(k).map(s => '<p>' + esc(s) + '</p>').join('');
+    document.querySelectorAll('[data-ostart]').forEach(b => b.classList.toggle('gewaehlt', Number(b.dataset.ostart) === O.start));
+    document.querySelectorAll('[data-oop]').forEach(b => b.classList.toggle('gewaehlt', Number(b.dataset.oop) === O.op));
+    document.querySelectorAll('[data-orechts]').forEach(b => b.classList.toggle('gewaehlt', Number(b.dataset.orechts) === O.rechts));
+  }
+
+  // ---------- Schritt 3: ++ und -- ----------
+  // Die Meldungen stammen aus Läufen mit Go 1.26.10. Die Seite zeigt sie ohne Zeilen- und Spaltennummer.
+  const KOPF3 = ['x := 10', 'y := 0'], FUSS3 = 'fmt.Println(x, y)';
+  const INK = [
+    { zeile: 'x++', ausgabe: '11 0', text: 'Die Inkrementierungs-Anweisung erhöht x um 1. Sie steht allein in ihrer Zeile, so ist sie erlaubt.' },
+    { zeile: 'x--', ausgabe: '9 0', text: 'Die Dekrementierungs-Anweisung verringert x um 1.' },
+    { zeile: 'y = x++', meldung: 'syntax error: unexpected ++ at end of statement',
+      text: 'Rechts vom = erwartet Go einen Ausdruck. x++ ist eine Anweisung und hat keinen Wert. Für Go ist die Zuweisung nach y = x zu Ende, das ++ danach passt nicht mehr. Gemeint war vielleicht y = x und danach x++.' },
+    { zeile: 'y = 5 + x++', meldung: 'syntax error: unexpected ++ at end of statement',
+      text: 'Auch mitten in einer Rechnung darf x++ nicht stehen. Go liest y = 5 + x als vollständige Zuweisung und stößt dann auf das ++.' },
+    { zeile: '++x', meldung: 'syntax error: unexpected ++, expected }',
+      text: 'Die Form mit ++ vor der Variable gibt es in Go nicht. Mit ++ kann keine Anweisung beginnen. Go erwartet deshalb an dieser Stelle das Ende des Rumpfs, also die schließende Klammer.' }
+  ];
+  let inkWahl = 0;
+  function zeigeInk() {
+    const z = INK[inkWahl];
+    const zeilen = KOPF3.concat([z.zeile, FUSS3]);
+    el('i-programm').innerHTML = zeilen.map((t, i) => '<li class="' + (i === 2 ? 'aktuell' : '') + '"><span class="nr">' + (i + 1) + '</span>' + esc(t) + '</li>').join('');
+    el('i-art').textContent = z.meldung ? 'Meldung des Compilers' : 'Ausgabe';
+    el('i-ergebnis').textContent = z.meldung || z.ausgabe;
+    el('i-ergebnis').classList.toggle('fehler', !!z.meldung);
+    el('i-text').innerHTML = '<p><strong>Zeile 3:</strong> ' + esc(z.text) + '</p>';
+    document.querySelectorAll('[data-ink]').forEach(b => b.classList.toggle('gewaehlt', Number(b.dataset.ink) === inkWahl));
+  }
+
+  // ---------- Schritt 5: einfache Anweisung oder nicht ----------
+  const EINFACH = [
+    { zeile: 'zahl := 20', ja: true, art: 'kurze Variablendeklaration', text: 'Die kurze Variablendeklaration ist eine einfache Anweisung. In einer for-Klausel steht sie oft vor dem ersten Semikolon, zum Beispiel i := 1.' },
+    { zeile: 'x = 3 * y', ja: true, art: 'Zuweisung', text: 'Jede Zuweisung ist eine einfache Anweisung. Wie lang der Ausdruck auf der rechten Seite ist, spielt dafür keine Rolle.' },
+    { zeile: 'x += 5', ja: true, art: 'Zuweisung', text: 'Auch die Zuweisung mit einem kombinierten Operator ist eine Zuweisung und damit eine einfache Anweisung.' },
+    { zeile: 'a, b = b, a', ja: true, art: 'Zuweisung', text: 'Die Tupel-Zuweisung ist eine einzige Zuweisung und damit eine einzige einfache Anweisung, auch wenn sie zwei Variablen ändert.' },
+    { zeile: 'i++', ja: true, art: 'Inkrementierungs-Anweisung', text: 'i++ ist eine einfache Anweisung. In einer for-Klausel steht sie oft hinter dem zweiten Semikolon.' },
+    { zeile: 'fmt.Println(x)', ja: true, art: 'Funktionsaufruf', text: 'Ein Funktionsaufruf, der allein als Anweisung steht, ist eine einfache Anweisung. Was die Funktion tut, spielt dafür keine Rolle.' },
+    { zeile: 'var zahl int = 20', ja: false, art: 'Variablendeklaration mit var', text: 'Von den Variablendeklarationen zählt nur die kurze mit := zu den einfachen Anweisungen. In einer for-Klausel ist var deshalb nicht erlaubt. Zu for var i int = 1; i <= 3; i++ { meldet Go: syntax error: var declaration not allowed in for initializer' },
+    { zeile: 'if x > 0 { x-- }', ja: false, art: 'if-Anweisung, eine Kontrollfluss-Anweisung', text: 'Die if-Anweisung steuert den Ablauf und enthält einen Block mit weiteren Anweisungen. Sie ist keine einfache Anweisung. Die Anweisung x-- in ihrem Block ist für sich genommen eine einfache Anweisung. Die if-Anweisung zeigt die nächste Lektion.' }
+  ];
+  let einfachWahl = 0;
+  function zeigeEinfach() {
+    const e = EINFACH[einfachWahl];
+    el('e-ja').textContent = e.ja ? 'ja' : 'nein';
+    el('e-ja').classList.toggle('fehler', !e.ja);
+    el('e-art').textContent = e.art;
+    el('e-text').innerHTML = '<p>' + esc(e.text) + '</p>';
+    document.querySelectorAll('[data-einfach]').forEach(b => b.classList.toggle('gewaehlt', Number(b.dataset.einfach) === einfachWahl));
+  }
+
+  // ---------- Schritt 7: welche Schreibweise? ----------
+  // Jede Möglichkeit ist mit Go 1.26.10 übersetzt. Mehrzeilige Möglichkeiten trennt NL.
+  const PRAXIS = [
+    { aufgabe: 'Einen Zähler um 1 erhöhen', moeglich: [
+      { code: 'anzahl = anzahl + 1', urteil: 'möglich, aber lang', text: 'Go übersetzt die Zeile. Der Name anzahl steht zweimal da, und man muss genau lesen, um die Änderung um 1 zu erkennen.' },
+      { code: 'anzahl += 1', urteil: 'möglich', text: 'Kürzer als die lange Schreibweise. Für die Änderung um genau 1 hat Go aber eine eigene Anweisung.' },
+      { code: 'anzahl++', urteil: 'empfohlen', text: 'Die Inkrementierungs-Anweisung sagt am kürzesten, was geschieht. So zählen Go-Programme.' }] },
+    { aufgabe: 'Eine Einzahlung buchen', moeglich: [
+      { code: 'konto = konto + einzahlung', urteil: 'möglich, aber lang', text: 'Go übersetzt die Zeile. Wer sie liest, muss prüfen, ob links und rechts wirklich dieselbe Variable steht.' },
+      { code: 'konto += einzahlung', urteil: 'empfohlen', text: 'Die kurze Schreibweise zeigt sofort: konto wächst um die Einzahlung.' },
+      { code: 'konto = einzahlung', urteil: 'falsch', text: 'Go übersetzt die Zeile, aber sie tut etwas anderes. Der alte Kontostand ist überschrieben, auf dem Konto steht nur noch die Einzahlung.' }] },
+    { aufgabe: 'Einen Punkt setzen', moeglich: [
+      { code: 'x, y = 4, 7', urteil: 'empfohlen', text: 'x und y sind die Koordinaten desselben Punkts, rechts stehen nur Literale. Hier passt die Tupel-Zuweisung.' },
+      { code: 'x = 4' + NL + 'y = 7', urteil: 'auch gut', text: 'Zwei Zeilen sind ebenso richtig und gut lesbar. Die Tupel-Zuweisung zeigt nur deutlicher, dass beide Werte zusammengehören.' }] },
+    { aufgabe: 'Name, Alter und Kontostand setzen', moeglich: [
+      { code: 'name, alter, konto = "Ada", 36, 120', urteil: 'unpassend', text: 'Go übersetzt die Zeile. Die drei Variablen haben aber wenig miteinander zu tun, und man muss abzählen, welcher Wert zu welcher Variable gehört.' },
+      { code: 'name = "Ada"' + NL + 'alter = 36' + NL + 'konto = 120', urteil: 'empfohlen', text: 'Eine Zuweisung je Zeile: Jede Variable steht direkt neben ihrem Wert.' }] },
+    { aufgabe: 'Den alten Kontostand behalten', moeglich: [
+      { code: 'konto += 50', urteil: 'falsch, wenn der alte Wert noch gebraucht wird', text: 'Go übersetzt die Zeile. Danach ist der alte Kontostand verloren, und das Programm kann ihn nicht mehr ausgeben.' },
+      { code: 'vorher := konto' + NL + 'konto += 50', urteil: 'empfohlen', text: 'Die Variable vorher sichert den alten Wert, bevor die Zuweisung ihn überschreibt. Mit konto := 100 gibt fmt.Println(vorher, konto) danach 100 150 aus.' }] }
+  ];
+  const PR = { aufgabe: 0, wahl: 0 };
+  function zeigePraxis() {
+    const a = PRAXIS[PR.aufgabe], m = a.moeglich[PR.wahl];
+    el('p-aufgaben').innerHTML = PRAXIS.map((x, i) => '<button type="button" class="wahl' + (i === PR.aufgabe ? ' gewaehlt' : '') + '" data-paufgabe="' + i + '">' + esc(x.aufgabe) + '</button>').join('');
+    el('p-moeglichkeiten').innerHTML = a.moeglich.map((x, i) => '<button type="button" class="wahl code' + (i === PR.wahl ? ' gewaehlt' : '') + '" data-pwahl="' + i + '">' + esc(x.code) + '</button>').join('');
+    el('p-go').textContent = 'ja';
+    el('p-urteil').textContent = m.urteil;
+    el('p-urteil').classList.toggle('fehler', m.urteil.indexOf('falsch') === 0 || m.urteil === 'unpassend');
+    el('p-text').innerHTML = '<p>' + esc(m.text) + '</p>';
+  }
+
+  // ---------- Reiter ----------
+  // Jede Stufe hat eine eigene Adresse, zum Beispiel …interaktiv.html#tupel
+  const ANKER = ['stand', 'worum', 'zuweisung', 'kombiniert', 'inkrement', 'tupel', 'einfach', 'fallstricke', 'praxis', 'quiz', 'ausprobieren', 'kurstext'];
+  let aktuell = 0;                                                     // Nummer der sichtbaren Stufe
+  function zeigeStufe(nummer, nachOben) {
+    const gewechselt = nummer !== aktuell;
+    aktuell = nummer;
+    if (gewechselt) Kurslotse.schrittGewechselt();                     // die Antworten gehören zum Schritt davor
+    document.querySelectorAll('.stufe').forEach(s => s.classList.toggle('active', s.id === 'stufe-' + nummer));
+    document.querySelectorAll('.tab').forEach(k => k.classList.toggle('active', Number(k.dataset.stufe) === nummer));
+    if (nachOben) {
+      history.replaceState(null, '', '#' + ANKER[nummer]);
+      (function () { const r = document.querySelector('.tabs'); if (r && r.getBoundingClientRect().top < 0) r.scrollIntoView({ behavior: 'smooth', block: 'start' }); })();
+    }
+  }
+  const stufeAusAdresse = () => Math.max(0, ANKER.indexOf(location.hash.slice(1)));
+  window.addEventListener('hashchange', () => zeigeStufe(stufeAusAdresse(), false));
+
+  // ---------- Bedienung ----------
+  document.addEventListener('click', ev => {
+    const t = ev.target;
+    let k;
+    if ((k = t.closest('[data-stufe], [data-gehe]'))) {
+      zeigeStufe(Number(k.dataset.stufe !== undefined ? k.dataset.stufe : k.dataset.gehe), true);
+      return;
+    }
+    if ((k = t.closest('[data-ablauf]'))) {
+      const A = ABL[k.dataset.ablauf];
+      if (k.dataset.programm !== undefined) { A.p = Number(k.dataset.programm); A.k = 0; A.zeige(); }
+      else A.tu(k.dataset.tu);
+    }
+    else if ((k = t.closest('[data-ostart]'))) { O.start = Number(k.dataset.ostart); zeigeKombiniert(); }
+    else if ((k = t.closest('[data-oop]'))) { O.op = Number(k.dataset.oop); zeigeKombiniert(); }
+    else if ((k = t.closest('[data-orechts]'))) { O.rechts = Number(k.dataset.orechts); zeigeKombiniert(); }
+    else if ((k = t.closest('[data-ink]'))) { inkWahl = Number(k.dataset.ink); zeigeInk(); }
+    else if ((k = t.closest('[data-einfach]'))) { einfachWahl = Number(k.dataset.einfach); zeigeEinfach(); }
+    else if ((k = t.closest('[data-paufgabe]'))) { PR.aufgabe = Number(k.dataset.paufgabe); PR.wahl = 0; zeigePraxis(); }
+    else if ((k = t.closest('[data-pwahl]'))) { PR.wahl = Number(k.dataset.pwahl); zeigePraxis(); }
+    else return;
+    Kurslotse.standGeaendert();
+  });
+
+  // ---------- Schritt 9: selbst ausprobieren ----------
+  // Eingerückt mit einem Tabulator wie im Editor. Was Go 1.26.10 meldet oder ausgibt.
+  const TAB = String.fromCharCode(9);
+  const PROG = zeilen => 'package main' + NL + NL + 'import "fmt"' + NL + NL + 'func main() {' + NL + zeilen.map(z => TAB + z + NL).join('') + '}' + NL;
+  const probe = Ausprobieren.einrichten({
+    ziel: el('werkstatt'),
+    reiter: document.querySelector('.tab[data-stufe="10"]'),
+    fassungen: [
+      { name: 'Werte tauschen', code: PROG(['erster := 12', 'zweiter := 47', 'fmt.Println(erster, zweiter)', 'erster, zweiter = zweiter, erster', 'fmt.Println(erster, zweiter)']), ergebnis: { ausgabe: '12 47' + NL + '47 12' + NL } },
+      { name: 'Kontostand fortschreiben', code: PROG(['konto := 250', 'fmt.Println("Start:", konto)', 'konto += 120', 'fmt.Println("nach Einzahlung:", konto)', 'konto -= 75', 'fmt.Println("nach Abhebung:", konto)', 'konto += konto * 2 / 100', 'fmt.Println("nach Zinsen:", konto)']), ergebnis: { ausgabe: 'Start: 250' + NL + 'nach Einzahlung: 370' + NL + 'nach Abhebung: 295' + NL + 'nach Zinsen: 300' + NL } },
+      { name: 'Tausch nacheinander', code: PROG(['erster := 12', 'zweiter := 47', 'erster = zweiter', 'zweiter = erster', 'fmt.Println(erster, zweiter)']), ergebnis: { ausgabe: '47 47' + NL } },
+      { name: 'Zinsen mit Komma', code: PROG(['konto := 300', 'konto += konto * 0.02', 'fmt.Println(konto)']), ergebnis: { meldungen: ['.' + BS + 'main.go:7:19: 0.02 (untyped float constant) truncated to int'] } }
+    ],
+    beiAenderung: () => { if (aktuell === 10) Kurslotse.standGeaendert(); }
+  });
+
+  // ---------- Schritt 8: Quiz ----------
+  // f: Frage, c: Code zur Frage, a: Antworten, r: Index der richtigen Antwort, l: Begründung
+  const FRAGEN = [
+    { f: 'Was gibt das Programm aus? Die Zeilen stehen im Rumpf von main.', c: 'a := 6' + NL + 'a += a * 2' + NL + 'fmt.Println(a)', a: ['24', '18', '12', 'Go übersetzt das Programm nicht.'], r: 1,
+      l: 'a += a * 2 entspricht a = a + (a * 2). Die rechte Seite ergibt 6 * 2 = 12, dazu kommt der alte Wert 6. Zusammen sind das 18.' },
+    { f: 'i hat den Wert 3, j den Wert 0. Welche Zeile übersetzt Go? Danach folgt fmt.Println(i, j).', a: ['j = i++', 'j = ++i', 'i++', 'j = i += 1'], r: 2,
+      l: 'i++ ist eine Anweisung und steht allein in ihrer Zeile. In den drei anderen Zeilen steht ++ oder += dort, wo Go einen Ausdruck erwartet. Zu j = i += 1 meldet Go zum Beispiel: syntax error: unexpected += at end of statement.' },
+    { f: 'Was gibt das Programm aus? Die Zeilen stehen im Rumpf von main.', c: 'a, b := 1, 2' + NL + 'a, b = b, a+b' + NL + 'a, b = b, a+b' + NL + 'fmt.Println(a, b)', a: ['2 3', '4 8', '3 5', '5 8'], r: 2,
+      l: 'Jede Tupel-Zuweisung wertet erst beide Ausdrücke rechts mit den alten Werten aus. Aus 1 und 2 werden 2 und 1 + 2 = 3, daraus 3 und 2 + 3 = 5. Wer die zwei Zuweisungen einer Zeile nacheinander ausführt, kommt auf 4 8.' },
+    { f: 'Welche Zeile ist keine einfache Anweisung?', a: ['zahl++', 'zahl := 5', 'var zahl int = 5', 'zahl *= 5'], r: 2,
+      l: 'Von den Variablendeklarationen zählt nur die kurze mit := zu den einfachen Anweisungen, die Deklaration mit var nicht. zahl++ ist eine Inkrementierungs-Anweisung, zahl *= 5 eine Zuweisung.' }
+  ];
+  const Q = { wahl: [] };
+  function zeichneQuiz() {
+    el('quiz').innerHTML = FRAGEN.map((q, i) => {
+      const w = Q.wahl[i];
+      return '<div class="qfrage"><h3>Frage ' + (i + 1) + ': ' + esc(q.f) + '</h3>' + (q.c ? '<pre>' + esc(q.c) + '</pre>' : '') + '<div class="qwahl">' +
+        q.a.map((t, k) => '<button type="button" data-frage="' + i + '" data-antwort="' + k + '" class="' + (w === undefined ? '' : k === q.r ? 'richtig' : k === w ? 'falsch' : '') + '"' + (w === undefined ? '' : ' disabled') + '>' + 'ABCD'[k] + ') ' + esc(t) + '</button>').join('') + '</div>' +
+        (w === undefined ? '' : '<div class="qloesung">' + (w === q.r ? 'Richtig. ' : 'Falsch, richtig ist ' + 'ABCD'[q.r] + '. ') + esc(q.l) + '</div>') + '</div>';
+    }).join('');
+  }
+  el('quiz').addEventListener('click', ev => {
+    const k = ev.target.closest('[data-frage]');
+    if (!k || Q.wahl[k.dataset.frage] !== undefined) return;
+    Q.wahl[k.dataset.frage] = Number(k.dataset.antwort);
+    zeichneQuiz();
+    Kurslotse.standGeaendert();
+  });
+  function quizStand() {
+    const t = ['Der Schritt zeigt vier Fragen mit je vier Antworten. Nach einem Klick auf eine Antwort steht darunter, ob sie stimmt und warum. Eine Antwort lässt sich nicht ändern, bis die Seite neu geladen wird.'];
+    FRAGEN.forEach((q, i) => {
+      const w = Q.wahl[i];
+      t.push('Frage ' + (i + 1) + ': ' + q.f + (q.c ? ' Code: ' + q.c.split(NL).join(' ; ') : '') + ' Antworten: ' + q.a.map((x, k) => 'ABCD'[k] + ') ' + x).join(', ') + '. ' +
+        (w === undefined ? 'Noch nicht beantwortet. Die Lösung nennt die Leiste nicht, sie gibt einen Hinweis.' : 'Gewählt: ' + 'ABCD'[w] + ', ' + (w === q.r ? 'richtig.' : 'falsch, richtig ist ' + 'ABCD'[q.r] + '.') + ' Begründung auf der Seite: ' + q.l));
+    });
+    return t;
+  }
+  zeichneQuiz();
+
+  // ---------- Kurslotse ----------
+  // Der Dialog selbst steht in kurslotse.js. Hier steht, was nur diese Seite weiß.
+  const SCHRITTE = ['Wo wir stehen', 'Worum es geht', 'Schritt 1: Zuweisung mit =', 'Schritt 2: Kombinierte Operatoren', 'Schritt 3: ++ und --', 'Schritt 4: Tupel-Zuweisung', 'Schritt 5: Einfache Anweisungen', 'Schritt 6: Fallstricke', 'Schritt 7: Aus der Praxis', 'Schritt 8: Quiz', 'Schritt 9: Selbst ausprobieren', 'Schritt 10: Bezug zum Kurstext'];
+
+  // Der Stand der Demo in Sätzen, wie ihn das Sprachmodell lesen soll
+  function stand() {
+    if (aktuell === 0) return ['Dieser Schritt hat keine Demo. Er stellt vier Fragen zum Vorwissen aus den Lektionen „Variablen“, „Das erste eigene Programm“, „Konstanten“ und „Rechnen mit Ganzzahlen“, jede mit einer aufklappbaren Auflösung.'];
+    if (aktuell === 1) return ['Dieser Schritt hat keine Demo. In diesem Schritt lässt sich nichts ausprobieren.'];
+    if (aktuell === 2) return ABL.z.stand();
+    if (aktuell === 3) {
+      const k = kombiniert();
+      return ['x hat den Typ int und vorher den Wert ' + O.start + '. Gewählt sind der Operator ' + k.op.zeichen + '= und die rechte Seite ' + k.r.text + '.',
+        'Kurze Schreibweise: ' + k.kurz + '. Lange Schreibweise: ' + k.lang + '. Rechnung: ' + k.rechnung + '. x hat danach den Wert ' + k.neu + '.']
+        .concat(saetze2(k).map(s => 'Dazu sagt die Seite: ' + s),
+          ['Wählbar sind nur die Werte 20, 7 und -9, die Operatoren +=, -=, *=, /= und %= und die rechten Seiten 3, 4 und 2 + 3. Ein Eingabefeld gibt es nicht.']);
+    }
+    if (aktuell === 4) {
+      const z = INK[inkWahl];
+      return ['Zeile 1, 2 und 4 der Demo stehen fest: ' + KOPF3.join(' ; ') + ' ; ' + FUSS3 + '. Als Zeile 3 ist gewählt: ' + z.zeile,
+        z.meldung ? 'Go übersetzt das Programm nicht. Die Meldung des Compilers: ' + z.meldung : 'Go übersetzt das Programm. Die Ausgabe ist: ' + z.ausgabe + '.',
+        'Dazu sagt die Seite: ' + z.text,
+        'Als Zeile 3 wählbar sind nur die Knöpfe: ' + INK.map(x => x.zeile).join(' ; ') + '. Ein Eingabefeld gibt es nicht.'];
+    }
+    if (aktuell === 5) return ABL.t.stand();
+    if (aktuell === 6) {
+      const e = EINFACH[einfachWahl];
+      return ['Gewählt ist die Zeile: ' + e.zeile,
+        'Die Seite ordnet sie so ein: einfache Anweisung ' + (e.ja ? 'ja' : 'nein') + ', Art der Anweisung: ' + e.art + '. Das ist eine Einordnung der Seite und keine Meldung des Compilers.',
+        'Dazu sagt die Seite: ' + e.text,
+        'Wählbar sind nur die acht Knöpfe: ' + EINFACH.map(x => x.zeile).join(' ; ') + '. Ein Eingabefeld gibt es nicht.'];
+    }
+    if (aktuell === 7) return ['Dieser Schritt hat keine Demo. Er zeigt fünf feste Programme, jedes mit einer aufklappbaren Auflösung.'];
+    if (aktuell === 8) {
+      const a = PRAXIS[PR.aufgabe], m = a.moeglich[PR.wahl];
+      return ['Gewählt ist die Aufgabe „' + a.aufgabe + '“ und die Möglichkeit: ' + m.code.split(NL).join(' ; '),
+        'Go übersetzt sie. Die Einschätzung der Seite nach den Faustregeln: ' + m.urteil + '.',
+        'Dazu sagt die Seite: ' + m.text,
+        'Die Aufgaben: ' + PRAXIS.map(x => '„' + x.aufgabe + '“ mit den Möglichkeiten ' + x.moeglich.map(y => y.code.split(NL).join(' ; ') + ' (' + y.urteil + ')').join(', ')).join('; ') + '.'];
+    }
+    if (aktuell === 9) return quizStand();
+    if (aktuell === 10) return probe.stand();
+    return ['Dieser Schritt hat keine Demo. Er ordnet die Schritte der Lektion dem Kurstext zu.'];
+  }
+  // Der Stand in einer Zeile, sie steht über dem Eingabefeld des Dialogs
+  function kurz() {
+    if (aktuell === 2) return ABL.z.kurz();
+    if (aktuell === 3) return 'x = ' + O.start + ', ' + kombiniert().kurz;
+    if (aktuell === 4) return 'Zeile 3: ' + INK[inkWahl].zeile;
+    if (aktuell === 5) return ABL.t.kurz();
+    if (aktuell === 6) return EINFACH[einfachWahl].zeile;
+    if (aktuell === 8) return PRAXIS[PR.aufgabe].aufgabe + ': ' + PRAXIS[PR.aufgabe].moeglich[PR.wahl].code.split(NL).join(' ; ');
+    if (aktuell === 9) return Q.wahl.filter(w => w !== undefined).length + ' von ' + FRAGEN.length + ' Fragen beantwortet';
+    if (aktuell === 10) return probe.kurz();
+    return '';
+  }
+
+  ABL.z.zeige(); ABL.t.zeige(); zeigeKombiniert(); zeigeInk(); zeigeEinfach(); zeigePraxis();
+  zeigeStufe(stufeAusAdresse(), false);
+  Kurslotse.einrichten({
+    titel: 'Zuweisungen in Go',
+    thema: 'Zuweisung, kombinierte Operatoren, Inkrementierungs- und Dekrementierungs-Anweisung, Tupel-Zuweisung, Tausch zweier Werte, einfache Anweisungen',
+    bezug: 'Kurstext v3.0.6, Abschnitte 5.3 und 5.4, Seiten 126–129',
+    beschreibung: '../kurslotse/kap5-anweisungen/go_k5_zuweisung_interaktiv.md',
+    reiter: () => ANKER[aktuell],
+    schritt: () => SCHRITTE[aktuell],
+    sichtbar: () => el('stufe-' + aktuell),
+    stand: stand,
+    kurz: kurz,
+    beispiel: 'Warum darf ich nicht y = x++ schreiben?'
+  });
+})();
+</script>
+</body>
+</html>

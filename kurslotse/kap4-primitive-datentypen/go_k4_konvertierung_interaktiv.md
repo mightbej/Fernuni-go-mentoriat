@@ -240,7 +240,7 @@ Reiter: ausprobieren
   - „Gemischte Typen“: `var a int = 4`, `var f float64 = 0.5`, `fmt.Println(a * f)`. Go übersetzt es nicht und meldet in Zeile 8: `invalid operation: a * f (mismatched types int and float64)`. Mit `float64(a) * f` lautet die Ausgabe `2`.
 - Jedes Programm hat `package main`, `import "fmt"` und `func main` und kommt ohne `if` und ohne Schleife aus.
 - Im Editorlotsen lässt sich das Programm ändern und ausführen. Auf GitHub Pages zeigt der Kasten das Programm und die festgehaltene Ausgabe, dazu die Knöpfe „Diese Lektion im Editorlotsen öffnen“ und „Dieses Programm kopieren“.
-- Unter „Nächste Schritte“ stehen: die Lektion „Variablendeklaration in Go“ als Beginn von Kapitel 5, als Vertiefung die Lektionen „Typkonvertierung: implizite Typanpassung und explizite Typkonvertierung“ und „Konstanten“ Schritt 4, die Quiz „Selbsttest: Typkonvertierung“ und „Go Quiz K4: Typkonvertierung“.
+- Unter „Nächste Schritte“ stehen: die Lektion „Variablen in Go“ als Beginn von Kapitel 5, als Vertiefung die Lektionen „Typkonvertierung: implizite Typanpassung und explizite Typkonvertierung“ und „Konstanten in Go“ Schritt 2, die Quiz „Selbsttest: Typkonvertierung“ und „Go Quiz K4: Typkonvertierung“.
 
 ### Handgriffe
 
@@ -267,7 +267,7 @@ Reiter: kurstext
   - 4 Division: 4.7, Seiten 110–111, und 4.3.7.1, Seiten 69–71.
   - 5 Zahl und Zeichen: 4.3.6, Seiten 66–68, 4.6, Seite 99, und 4.6.2.1, Seiten 105–107. `byte('A')` und `string(rune(n))` ergänzt die Lektion.
   - 6 Fallstricke, 7 Quiz, 8 Selbst ausprobieren: 4.7, dazu 4.3.8 und 4.2.
-- Unter „Wo das Thema im Kurstext noch vorkommt“: 4.4 Gleitkommazahlen mit der Lektion „Gleitkommazahlen“, 5.2 Konstanten mit der Lektion „Konstanten“.
+- Unter „Wo das Thema im Kurstext noch vorkommt“: 4.4 Gleitkommazahlen mit der Lektion „Gleitkommazahlen“, 5.2 Konstanten mit der Lektion „Konstanten in Go“, Schritt 2.
 
 ### Handgriffe
 
