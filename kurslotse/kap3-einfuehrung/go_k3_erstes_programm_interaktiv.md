@@ -1,6 +1,6 @@
 # Das erste eigene Programm in Go
 
-Die Seite führt in das erste eigene Go-Programm ein und folgt dabei nicht der Reihenfolge des Kurstexts. Schritt 1 zeigt das Gerüst aus Paketklausel, Importdeklaration und Funktion `main`. Schritt 2 zeigt Anweisungen, Kommentare und Leerraum, Schritt 3 die Deklaration von Variablen mit `var` und `:=`, Schritt 4 Zuweisung, Auswertung mit Punkt vor Strich und die Ausgabe mit `fmt.Println`. Schritt 5 zeigt die Regeln für Bezeichner und die Schlüsselwörter, Schritt 6 das Lesen einer Meldung des Compilers. Schritt 7 ist ein Quiz mit vier Fragen, Schritt 8 hat vier kleine Programme zum Ausführen, darunter Fläche und Umfang eines Rechtecks. Vor „Worum es geht“ steht der Reiter „Wo wir stehen“ mit drei Fragen zum Vorwissen. Die Seite gehört zu den Abschnitten 3.1 bis 3.3 des Kurstexts, dazu 5.1.1, 5.1.2 und 5.1.5 für `:=`, die Deklaration ohne Typ und die ungenutzte Variable.
+Die Seite führt in das erste eigene Go-Programm ein und folgt dabei nicht der Reihenfolge des Kurstexts. Schritt 1 zeigt das Gerüst aus Paketklausel, Importdeklaration und Funktion `main`. Schritt 2 zeigt Anweisungen, Kommentare und Leerraum, Schritt 3 die Deklaration von Variablen mit `var x int = 5` und `x := 5`, Schritt 4 Zuweisung, Auswertung mit Punkt vor Strich und die Ausgabe mit `fmt.Println`. Schritt 5 zeigt die Regeln für Bezeichner und die Schlüsselwörter, Schritt 6 das Lesen einer Meldung des Compilers. Schritt 7 ist ein Quiz mit vier Fragen, Schritt 8 hat vier kleine Programme zum Ausführen, darunter Fläche und Umfang eines Rechtecks. Vor „Worum es geht“ steht der Reiter „Wo wir stehen“ mit drei Fragen zum Vorwissen. Die Seite gehört zu den Abschnitten 3.1 bis 3.3 des Kurstexts, dazu 5.1.1, 5.1.2 und 5.1.5 für die Deklaration mit Typ und Anfangswert, `:=` und die ungenutzte Variable.
 
 Die Seite hat elf Reiter: Wo wir stehen, Worum es geht, die Schritte 1 bis 8 und Bezug zum Kurstext als Schritt 9. Sichtbar ist immer nur ein Reiter.
 
@@ -11,7 +11,8 @@ Für alle Schritte gilt:
 - Jeder Schritt 1 bis 6 hat drei Teile: zuerst die Unterweisung, dann „Ausprobieren“ mit der Demo, zuletzt den blauen Kasten „Teste dich“ mit Fragen und aufklappbarer Auflösung. Die Fragen in „Teste dich“ nehmen andere Werte als die Demo.
 - In den Demos der Schritte 1, 2, 3 und 5 wählt der Student ein festes Programm. Was Go damit macht, ist verdeckt, bis er „Was macht Go?“ wählt. Er soll es erst vorhersagen.
 - Kein Programm verwendet `if`, Schleifen oder eigene Funktionen außer `main`. Eigene Funktionen aus Abschnitt 3.4 kommen im Mentoriat erst mit Kapitel 7.
-- Die kurze Deklaration mit `:=` und die Deklaration ohne Typ stehen nicht in Kapitel 3 des Kurstexts, sondern in Abschnitt 5.1.1 und 5.1.2. Kapitel 3 nennt `:=` nur in einer Fußnote zu Hinweis 3.6. Die Meldung `declared and not used` steht in Abschnitt 5.1.5. Die Konstantendeklaration aus Abschnitt 3.3.3 nimmt die Seite nicht auf.
+- Die Lektion ist der Einstieg in Variablen, Thomas' Beschluss vom 2026-11-15. Sie zeigt nur `var x int = 5` mit Typ und Anfangswert, `x := 5` und die Zuweisung mit `=`. Den Null-Wert, `var` ohne Typ oder ohne Wert, `var ( … )`, die Deklaration mehrerer Variablen in einer Zeile, die doppelte Deklaration mit `:=` und alle übrigen Regeln lehrt erst die Lektion „Variablen“ in Kapitel 5. Fragt der Student danach, nennt die Leiste kurz die Antwort und verweist auf diese Lektion. Was im Hauptspeicher geschieht, zeigt die nächste Lektion „Speichermodell“.
+- Die Deklaration mit Typ und Anfangswert steht in Abschnitt 5.1.1, die kurze Deklaration mit `:=` in Abschnitt 5.1.2, nicht in Kapitel 3 des Kurstexts. Kapitel 3 nennt `:=` nur in einer Fußnote zu Hinweis 3.6. Die Meldung `declared and not used` steht in Abschnitt 5.1.5. Die Konstantendeklaration aus Abschnitt 3.3.3 nimmt die Seite nicht auf.
 - Die Seite verwendet eigene Beispiele, nicht die Listings 3.1 und 3.2 des Kurstexts.
 - Auf der Seite läuft kein Go. Alle Programme, Ausgaben und Meldungen sind mit Go 1.26 nachgeprüft.
 - Welche Aufgaben die Klausur stellt, ist nicht bekannt. Verbindlich sind der Kurstext und Moodle der FernUniversität.
@@ -46,7 +47,7 @@ Reiter: worum
 ### Aufbau der Darstellung
 
 - Ein Text sagt, dass der Student sein erstes eigenes Programm schreibt.
-- Darunter steht ein festes Programm zum Einkauf: `hefte := 3`, `preis := 2`, `versand := 4`, `var gesamt int`, `gesamt = hefte*preis + versand`, `fmt.Println("Gesamtpreis:", gesamt)`. Darunter seine Ausgabe `Gesamtpreis: 10`. Es ist ein eigenes Beispiel der Lektion. Schritt 4 wertet seinen Ausdruck aus.
+- Darunter steht ein festes Programm zum Einkauf: `hefte := 3`, `preis := 2`, `versand := 4`, `gesamt := 0`, `gesamt = hefte*preis + versand`, `fmt.Println("Gesamtpreis:", gesamt)`. Darunter seine Ausgabe `Gesamtpreis: 10`. Es ist ein eigenes Beispiel der Lektion. Schritt 4 wertet seinen Ausdruck aus.
 - Eine Liste nennt die acht Schritte der Lektion.
 - Ein gelber Kasten sagt, dass auf der Seite kein Go läuft.
 
@@ -122,18 +123,18 @@ Reiter: variablen
 ### Aufbau der Darstellung
 
 - Der Text erklärt Variable, Typ, Wertebereich und statische Typisierung. Eine Tabelle nennt `int`, `float64`, `string` und `bool` mit Beispielen.
-- Der Teil „Die Deklaration mit var“ erklärt die vier Teile von `var anzahl int = 3`, die Form ohne Wert mit dem Null-Wert (0, `""`, `false`) und die Form ohne Typ, bei der Go den Typ aus dem Wert nimmt.
-- Der Teil „Die kurze Deklaration mit :=“ erklärt `anzahl := 3`, den Deklarationsoperator, den Pflichtwert und dass `:=` immer eine neue Variable erzeugt.
-- Unter „Ausprobieren: neun Deklarationen“ neun Knöpfe. Jedes Programm deklariert in Zeile 6 eine Variable und gibt sie in Zeile 7 aus:
-  - `var anzahl int = 3`: 3. `var anzahl int`: 0. `var anzahl = 3`: 3. `anzahl := 3`: 3. `preis := 2.5`: 2.5, Typ `float64`. `var gruss string`: eine leere Zeile.
-  - `var anzahl`: `.\main.go:6:12: syntax error: unexpected newline, expected type`.
-  - `anzahl := 3`, dann `anzahl := 4`: `.\main.go:7:9: no new variables on left side of :=`.
+- Der Teil „Die Deklaration mit var“ erklärt die vier Teile von `var anzahl int = 3`: Schlüsselwort, Name, Typ, Anfangswert. Der Anfangswert muss zum Typ passen.
+- Der Teil „Die kurze Deklaration mit :=“ erklärt `anzahl := 3`, den Deklarationsoperator und dass Go den Typ aus dem Wert bestimmt: ganze Zahl `int`, Zahl mit Punkt `float64`, Text in Anführungszeichen `string`. `:=` erzeugt immer eine neue Variable, einer bestehenden weist man mit `=` einen neuen Wert zu.
+- Ein Satz sagt, dass Go weitere Formen der Deklaration kennt, zum Beispiel ohne Anfangswert, und verlinkt die Lektion „Variablen“ in Kapitel 5.
+- Unter „Ausprobieren: sechs Deklarationen“ sechs Knöpfe. Jedes Programm deklariert in Zeile 6 eine Variable und gibt sie danach aus:
+  - `var anzahl int = 3`: 3. `anzahl := 3`: 3, Typ `int`. `preis := 2.5`: 2.5, Typ `float64`. `gruss := "Hallo"`: `Hallo`, Typ `string`.
+  - `var anzahl int = 2.5`: `.\main.go:6:19: cannot use 2.5 (untyped float constant) as int value in variable declaration (truncated)`. Der Anfangswert passt nicht zum Typ.
   - `anzahl := 3`, dann `anzahl = 4`: Ausgabe 4.
-- Am Ende „Teste dich“ mit drei Fragen: Typ und Wert nach `var ok bool`; Typen von `t := 36.6` und `n := 36`; übersetzt Go `var tage := 7`? Die Auflösungen: `bool` und `false`; `float64` und `int`; nein, `syntax error: unexpected :=, expected =`.
+- Am Ende „Teste dich“ mit drei Fragen: Typen von `t := 36.6` und `n := 36`; übersetzt Go `var name string = 5`?; wie lautet `var name string = "Ada"` als kurze Deklaration? Die Auflösungen: `float64` und `int`; nein, `cannot use 5 (untyped int constant) as string value in variable declaration`; `name := "Ada"`.
 
 ### Handgriffe
 
-- Eine der neun Deklarationen wählen und „Was macht Go?“ wählen.
+- Eine der sechs Deklarationen wählen und „Was macht Go?“ wählen.
 - Die Programme lassen sich hier nicht ändern.
 
 ### Abschnitte des Kurstexts
@@ -229,7 +230,7 @@ Reiter: quiz
 - Ein Satz sagt: vier Fragen zu dieser Lektion, nach dem Klick auf eine Antwort steht darunter, ob sie stimmt und warum.
 - Vier Fragen mit je vier Antworten als Knöpfe A bis D:
   - Frage 1: `x := 4`, `x = x + x*2`, `fmt.Println(x)`. A) 16, B) 12, richtig, C) 8, D) Go übersetzt das Programm nicht.
-  - Frage 2: Welche Zeile übersetzt Go nicht, danach folgt `fmt.Println(n)`? A) `n := 7`, B) `var n = 7`, C) `var n int`, D) `var n`, richtig.
+  - Frage 2: Welchen Typ bekommt `n` bei `n := 7.0`? A) `int`, B) `float64`, richtig, C) `string`, D) Go übersetzt die Zeile nicht. Der Punkt macht den Typ `float64`, auch wenn hinter dem Punkt nur eine Null steht.
   - Frage 3: `fmt.Println("Tage:", 3*7, "Wochen:", 3)`. A) `Tage: 21 Wochen: 3`, richtig, B) ohne Leerzeichen, C) mit `3*7`, D) mit Komma.
   - Frage 4: `var a int = 2`, `fmt.Println("fertig")`. A) gibt fertig aus, B) gibt 2 aus, C) `declared and not used: a`, richtig, D) `"fmt" imported and not used`.
 - Nach dem Klick wird die richtige Antwort grün, eine falsch gewählte rot. Darunter steht die Begründung. Eine Antwort lässt sich nicht ändern, bis die Seite neu geladen wird.
@@ -283,7 +284,7 @@ Reiter: kurstext
   - Wo wir stehen und Worum es geht: 2.1, Seiten 5–8, und 2.7, Seiten 17–19.
   - 1 Das Gerüst: 3.1, Seite 21, und 3.2, Seiten 22–24. Das Programm mit „Guten Morgen!“ ersetzt Listing 3.1.
   - 2 Anweisungen, Kommentare, Leerraum: 3.2, 3.3.1, Seiten 26–27, und 3.3.2, Seiten 27–29. Dazu 2.8, Seite 19, Idiomatic Go: Zeilenumbrüche und Einrückungen erhöhen die Lesbarkeit.
-  - 3 Variablen: 3.3.3, Seiten 29–30, 5.1.1, Seiten 114–116, und 5.1.2, Seiten 116–118. Die Konstantendeklaration aus 3.3.3 nimmt die Lektion nicht auf.
+  - 3 Variablen: 3.3.3, Seiten 29–30, 5.1.1, Seiten 114–116, und 5.1.2, Seiten 116–118. Aus 5.1.1 stammt die Deklaration mit Typ und Anfangswert, aus 5.1.2 die kurze Deklaration. Den Null-Wert und die übrigen Formen der Deklaration aus 3.3.3 und 5.1 zeigt erst die Lektion „Variablen“. Die Konstantendeklaration aus 3.3.3 nimmt die Lektion nicht auf.
   - 4 Rechnen und ausgeben: 2.3, Seiten 10–11, Ausdrücke und Zuweisungen, 3.3.5, Seiten 33–35, 3.3.6, Seiten 35–36, und 3.3.7, Seite 36.
   - 5 Bezeichner: 3.3.4, Seiten 30–32.
   - 6 Fehler finden: 3.3.2 für die öffnende Klammer und ihre Meldung, 5.1.5, Seiten 122–123, für die ungenutzte Variable. Der Kurstext druckt dort den älteren Wortlaut `b declared but not used`, Go 1.26 meldet `declared and not used: b`. Wie man eine Meldung liest und dass die Spalte Bytes zählt, ergänzt die Lektion.

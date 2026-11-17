@@ -14,7 +14,7 @@ Für alle Schritte gilt:
 - `int8` belegt 1 Zelle, `int16` 2 Zellen, `int32` 4 Zellen, `int64` und `float64` 8 Zellen, `bool` 1 Zelle.
 - Ein Wert aus mehreren Zellen steht im Modell so, dass die vorderen Bits in der Zelle mit der kleineren Adresse stehen. Ein echter Rechner mit Intel- oder AMD-Prozessor legt die Zellen in umgekehrter Reihenfolge ab. Das steht nicht auf der Seite und nicht im Kurstext.
 - Über jedem Bit steht seine Wertigkeit. Bei einem Typ mit Vorzeichen hat das linke Bit eine negative Wertigkeit, bei `int8` ist sie −128.
-- Die Lektion setzt aus der Lektion „Das erste eigene Programm“ Variablen mit `var` und `:=`, den Null-Wert, die Zuweisung mit `=` und `fmt.Println` voraus. Wahrheitswerte als eigenes Thema kommen erst in der nächsten Lektion „Wahrheitswerte“, Zeichen in der Lektion „Bytes und Zeichen“.
+- Die Lektion setzt aus der Lektion „Das erste eigene Programm“ Variablen mit `var x int = 5` und `x := 5`, die Zuweisung mit `=` und `fmt.Println` voraus. Den Null-Wert setzt sie nicht voraus: Schritt 1 nennt ihn, die Regeln dazu bringt erst die Lektion „Variablen“ in Kapitel 5. Wahrheitswerte als eigenes Thema kommen erst in der nächsten Lektion „Wahrheitswerte“, Zeichen in der Lektion „Bytes und Zeichen“.
 - Jeder Schritt 1 bis 3 hat drei Teile, Thomas' Beschluss vom 2026-11-04: zuerst die Unterweisung, dann „Ausprobieren“ mit der Demo, zuletzt den blauen Kasten „Teste dich“ mit zwei Fragen und aufklappbarer Auflösung. Die Fragen in „Teste dich“ nehmen andere Werte als Unterweisung und Demo.
 - Die Abschnitte des Kurstexts nennt die Seite nur im Reiter „Bezug zum Kurstext“, nicht im Text der Schritte.
 - Auf der Seite läuft kein Go. Der Browser stellt nach, was das Programm tut. In den Schritten 1 bis 3 kann der Student keinen eigenen Code eingeben. Alle Programme, Ausgaben und Meldungen sind mit Go 1.26 nachgeprüft.
@@ -30,7 +30,7 @@ Reiter: stand
 - Ein Satz sagt, dass die Lektion auf der Lektion „Das erste eigene Programm“ aufbaut und der Student die drei Fragen vor dem Weitergehen beantworten soll.
 - Ein blauer Kasten „Was du schon kennst“ mit drei Fragen, jede mit aufklappbarer Auflösung und einem Link auf die Stelle in der Lektion „Das erste eigene Programm“:
   - Was tut die Zeile `var x int = 5`? Sie deklariert eine Variable mit dem Namen `x` und dem Typ `int` und gibt ihr den Anfangswert 5. Link auf Schritt 3 „Variablen“.
-  - Welchen Wert hat `n` nach `var n int`? 0, den Null-Wert für Zahlen. Link auf Schritt 3.
+  - Welchen Typ hat `preis` nach `preis := 2.5`? `float64`. Der Wert hat einen Punkt, deshalb bekommt `preis` den Typ `float64`. Link auf Schritt 3 „Variablen“.
   - Was gibt `a := 4`, `b := 9`, `a = a + b`, `fmt.Println(a, b)` aus? `13 9`. `b` behält seinen Wert, `fmt.Println` setzt ein Leerzeichen zwischen die Werte. Link auf Schritt 4 „Rechnen und ausgeben“.
 
 ### Handgriffe
@@ -73,7 +73,7 @@ Reiter: speicher
 - Unter „Zellen und Adressen“ steht: Der Hauptspeicher ist eine lange Reihe von Zellen, jede fasst 8 Bit, jede hat eine Adresse, und der Rechner findet eine Zelle nur über ihre Adresse.
 - Unter „Wie viele Zellen ein Typ braucht“ steht eine Tabelle mit sechs Typen: `int8`, `int16`, `int32`, `int64`, `float64` und `bool`. Spalten: Typ, Bits, Zellen im Hauptspeicher und was in den Zellen steht. Die Zeilen von `int8` und `int32` sind hervorgehoben, weil das Programm diese zwei Typen benutzt.
 - Unter „Die Namenstabelle im Modell“ erklärt der Text die Tabelle mit dem Satz, dass es sie so nicht gibt. Eine nummerierte Liste nennt, was die Namenstabelle zum Namen `a` angibt: die Adresse und den Typ. Der Wert steht nur im Hauptspeicher.
-- Unter „Deklarieren, zuweisen, kopieren“ erklärt eine Liste: `var a int8` reserviert Zellen und füllt sie mit Nullen. `a = 17` schreibt den Wert als Bitmuster in alle Zellen der Variable, der alte Inhalt geht verloren. `c = a` liest das Bitmuster von `a` und schreibt es in die Zellen von `c`.
+- Unter „Deklarieren, zuweisen, kopieren“ erklärt eine Liste: `var a int8` reserviert Zellen und füllt sie mit Nullen. Den Wert, mit dem Go die Zellen einer Variable ohne Anfangswert füllt, nennt man Null-Wert. Die Regeln dazu bringt die Lektion „Variablen“ in Kapitel 5, mit Link. Die Form `var a int8` ohne Anfangswert kennt der Student aus der Lektion „Das erste eigene Programm“ nicht, dort steht nur `var x int = 5`. `a = 17` schreibt den Wert als Bitmuster in alle Zellen der Variable, der alte Inhalt geht verloren. `c = a` liest das Bitmuster von `a` und schreibt es in die Zellen von `c`.
 - Ein gelber Kasten sagt, dass das Modell vereinfacht, und nennt Python als Sprache, die Namen beim Lauf nachschlägt.
 - Unter „Ausprobieren: ein Programm Zeile für Zeile“ steht das Programm als nummerierte Liste mit acht Zeilen: `var a int8`, `var b int32`, `a = 17`, `a = a + 4`, `b = 1000`, `var c int8`, `c = a`, `fmt.Println(a, b, c)`. Die Zeilen stehen im Rumpf von `main`.
 - Die zuletzt ausgeführte Zeile steht weiß auf dunklem Grund. Die Zeilen davor sind blass.
@@ -106,6 +106,7 @@ Reiter: speicher
 ### Abschnitte des Kurstexts
 
 - 2.2
+- 3.3.3
 - 4.3.4
 
 ## Schritt 2: Ein Wert, mehrere Schreibweisen
@@ -223,7 +224,7 @@ Reiter: kurstext
 
 - Ein Satz sagt, dass die Lektion von der Reihenfolge des Kurstexts abweicht und den Speicherplatz aus Abschnitt 2.2 mit den Ganzzahl-Typen aus Abschnitt 4.3 verbindet.
 - Eine Tabelle hat je Schritt eine Zeile. Die Spalten: Schritt, Abschnitt im Kurstext mit gedruckten Seiten, was aus dem Kurstext stammt, was nicht im Kurstext steht.
-- Aus dem Kurstext stammen: Deklaration, Null-Wert und Zuweisung (3.3.3, Seiten 29–30, und 3.3.5, Seiten 33–35); die Variable als Speicherplatz aus binären Speicherelementen, die Zuweisung an alle Speicherelemente und dass der Typ bestimmt, wie eine Folge von 0 und 1 als Wert gelesen wird (2.2, Seiten 8–10); die Größe der Ganzzahl-Typen (4.3.4, Seite 63); die Präfixe und der Unterstrich (4.3.1, Seiten 59–61); das Beispiel `123` und `0x7b` (4.3.3, Seite 63); die Codierung von `uint8` und `int8` mit −128 für das linke Bit (4.3.5, Seiten 64–66); ASCII (4.6, Seite 99); die Meldung „overflows“ zu `200 + 80` (4.3.8, Seiten 78–84).
+- Aus dem Kurstext stammen: Deklaration und Zuweisung (3.3.3, Seiten 29–30, und 3.3.5, Seiten 33–35), in der Zeile zu „Wo wir stehen“; der Null-Wert (3.3.3, Seiten 29–30), in der Zeile zu Schritt 1; die Variable als Speicherplatz aus binären Speicherelementen, die Zuweisung an alle Speicherelemente und dass der Typ bestimmt, wie eine Folge von 0 und 1 als Wert gelesen wird (2.2, Seiten 8–10); die Größe der Ganzzahl-Typen (4.3.4, Seite 63); die Präfixe und der Unterstrich (4.3.1, Seiten 59–61); das Beispiel `123` und `0x7b` (4.3.3, Seite 63); die Codierung von `uint8` und `int8` mit −128 für das linke Bit (4.3.5, Seiten 64–66); ASCII (4.6, Seite 99); die Meldung „overflows“ zu `200 + 80` (4.3.8, Seiten 78–84).
 - Nicht im Kurstext stehen: Zellen mit Adressen, die Namenstabelle im Modell, das Programm Zeile für Zeile, die Größe von `bool` und seine zwei Bitmuster, das Lesen derselben Zelle unter vier Typen, alle Fragen und Programme.
 - Unter „Wo das Thema im Kurstext noch vorkommt“: 2.2 mit der Lektion „Variablen, Typen und Speicher“, Schritt 4; 4.3.5 Zweierkomplement mit der Lektion „Ganzzahlen: Typen, Vorzeichen, Überlauf“, Schritt 2; 4.6 ASCII und Unicode mit der Lektion „Bytes und Zeichen“, Schritt 4.
 

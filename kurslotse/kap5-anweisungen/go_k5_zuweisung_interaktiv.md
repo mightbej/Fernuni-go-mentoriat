@@ -1,13 +1,13 @@
 # Zuweisungen in Go
 
-Die Seite ist die neue Lektion 3 zu Kapitel 5. Sie zeigt die Zuweisung mit `=`, die kombinierten Operatoren wie `+=`, die Anweisungen `++` und `--`, die Tupel-Zuweisung mit dem Tausch zweier Werte und die einfachen Anweisungen. Schritt 1 wiederholt die Zuweisung mit `=` und zeigt im Einzelschritt, dass Go erst die rechte Seite auswertet und dann zuweist. Schritt 2 zeigt die kombinierten Operatoren, Schritt 3 `++` und `--`, Schritt 4 die Tupel-Zuweisung, Schritt 5 die einfachen Anweisungen, Schritt 6 fünf Fallstricke, Schritt 7 Faustregeln aus der Praxis, Schritt 8 ein Quiz mit vier Fragen, Schritt 9 vier kleine Programme zum Ausführen. Vor „Worum es geht“ steht der Reiter „Wo wir stehen“ mit vier Fragen zum Vorwissen. Die Seite gehört zu den Abschnitten 5.3 und 5.4 des Kurstexts.
+Die Seite ist die neue Lektion 3 zu Kapitel 5. Sie zeigt die Zuweisung mit `=`, die kombinierten Operatoren wie `+=`, die Anweisungen `++` und `--`, die Tupel-Zuweisung mit dem Tausch zweier Werte und die einfachen Anweisungen. Schritt 1 wiederholt die Zuweisung mit `=` aus der Lektion „Das erste eigene Programm“ nur knapp und zeigt im Einzelschritt, dass Go erst die rechte Seite auswertet und dann zuweist. Auf dieser Reihenfolge bauen die kombinierten Operatoren und die Tupel-Zuweisung auf. Schritt 2 zeigt die kombinierten Operatoren, Schritt 3 `++` und `--`, Schritt 4 die Tupel-Zuweisung, Schritt 5 die einfachen Anweisungen, Schritt 6 fünf Fallstricke, Schritt 7 Faustregeln aus der Praxis, Schritt 8 ein Quiz mit vier Fragen, Schritt 9 vier kleine Programme zum Ausführen. Vor „Worum es geht“ steht der Reiter „Wo wir stehen“ mit vier Fragen zum Vorwissen. Die Seite gehört zu den Abschnitten 5.3 und 5.4 des Kurstexts.
 
 Die Seite hat zwölf Reiter: Wo wir stehen, Worum es geht, die Schritte 1 bis 9 und Bezug zum Kurstext als Schritt 10. Sichtbar ist immer nur ein Reiter.
 
 Für alle Schritte gilt:
 
 - Eine Zuweisung hat links eine Variable, in der Mitte den Zuweisungsoperator `=` und rechts einen Ausdruck. Der Typ des Ausdrucks muss zum Typ der Variable passen. Go wertet erst die rechte Seite mit den aktuellen Werten aus und legt dann den Wert in der Variable ab. Der alte Wert ist danach verloren.
-- `=` weist einer vorhandenen Variable einen Wert zu, `:=` deklariert eine neue. Das kennt der Student aus der Lektion „Das erste eigene Programm“ und aus der Lektion „Variablen“.
+- `=` weist einer vorhandenen Variable einen Wert zu, `:=` deklariert eine neue. Das kennt der Student aus der Lektion „Das erste eigene Programm“ und aus der Lektion „Variablen“. Die Seite fragt danach nicht mehr in „Wo wir stehen“ und erklärt es nicht noch einmal.
 - `x++` und `x--` sind in Go Anweisungen und keine Ausdrücke. Sie haben keinen Wert und dürfen nicht rechts von `=` oder in einem Funktionsaufruf stehen. `++x` gibt es in Go nicht.
 - Eine Tupel-Zuweisung wertet erst alle Ausdrücke rechts aus und weist dann zu. Deshalb vertauscht `a, b = b, a` zwei Werte.
 - Die Seite nennt die Operatoren wie `+=` „kombinierte Operatoren“, wie der Kurstext.
@@ -24,7 +24,7 @@ Reiter: stand
 
 - Ein Satz sagt, dass die Lektion auf vier früheren Lektionen aufbaut und der Student die vier Fragen vor dem Weitergehen beantworten soll.
 - Ein blauer Kasten „Was du schon kennst“ mit vier Fragen, jede mit aufklappbarer Auflösung:
-  - Was unterscheidet `anzahl = 4` von `anzahl := 4`, wenn `anzahl := 3` schon dasteht? `:=` deklariert neu, `=` weist zu. Zu `anzahl := 4` meldet Go `no new variables on left side of :=`. Links auf die Lektion „Variablen“ und auf Schritt 3 der Lektion „Das erste eigene Programm“.
+  - Was gibt das Programm mit `a, b := 7, 2` und `fmt.Println(b, a)` aus? `2 7`, die kurze Deklaration erzeugt beide Variablen, der erste Wert gehört zur ersten Variable. Link auf die Lektion „Variablen“, Reiter kurz. Die Frage bereitet die Tupel-Zuweisung in Schritt 4 vor.
   - Welchen Wert hat `x` nach `x := 3` und `x = x*x - 1`? 8. Link auf Schritt 4 der Lektion „Das erste eigene Programm“.
   - Übersetzt Go `const mwst = 19` und `mwst = 7`? Nein, Meldung `cannot assign to mwst (neither addressable nor a map index expression)`. Link auf die Lektion „Konstanten“.
   - Welche Werte haben `17 / 5` und `17 % 5`? 3 und 2. Link auf Schritt 3 der Lektion „Rechnen mit Ganzzahlen“.
@@ -69,8 +69,8 @@ Reiter: zuweisung
 
 ### Aufbau der Darstellung
 
-- Der Text nennt die drei Teile einer Zuweisung und die zwei Schritte bei `x = x + 5`: „Erst auswerten“ mit dem aktuellen Wert von `x`, „Dann zuweisen“, der alte Wert ist überschrieben und verloren.
-- Ein Absatz sagt: `=` ist kein Gleichheitszeichen, in Go liest man „Der Variable x wird der Wert von x + 5 zugewiesen“. Ob zwei Werte gleich sind, prüft `==`.
+- Der Text erinnert in einem Satz an die Lektion „Das erste eigene Programm“: links eine Variable, rechts ein Ausdruck mit passendem Typ. Dann nennt er die zwei Schritte bei `x = x + 5`: „Erst auswerten“ mit dem aktuellen Wert von `x`, „Dann zuweisen“, der alte Wert ist überschrieben und verloren.
+- Ein Satz sagt: Auf dieser Reihenfolge bauen die kombinierten Operatoren in Schritt 2 und die Tupel-Zuweisung in Schritt 4 auf.
 - Ein Absatz sagt: Bei `x = y` kopiert Go den Wert. `x` und `y` bleiben zwei getrennte Variablen.
 - Unter „Ausprobieren: Zeile für Zeile“ drei Knöpfe für drei Programme: „x = x + 5“ (Ausgabe `15 3`), „x = y, dann y = 7“ (Ausgabe `3 7`) und „x = y * x, dann y = x - y“ (Ausgabe `30 27`). Alle beginnen mit `x := 10` und `y := 3` und enden mit `fmt.Println(x, y)`.
 - Darunter das Programm mit Zeilennummern, die Knöpfe „Nächster Schritt“, „Einen Schritt zurück“ und „Von vorn“, die Variablen als blaue Kästen, ein Kasten mit dem Text zum Schritt und die Ausgabe des Programms.
@@ -180,7 +180,7 @@ Reiter: fallstricke
 
 - Fünf Kästen mit je einem kurzen Programm. Die Zeilen stehen im Rumpf von `main`. Unter jedem Programm steht eine aufklappbare „Auflösung“.
 - „Eine Gewohnheit aus Java“: `x := 5`, `x = x++`. Meldung `syntax error: unexpected ++ at end of statement`.
-- „Zuweisung ohne Deklaration“: `summe = 10`. Meldung `undefined: summe` für beide Zeilen. Richtig ist `summe := 10`. Link auf Schritt 3 der Lektion „Das erste eigene Programm“ für den umgekehrten Fehler.
+- „Zuweisung ohne Deklaration“: `summe = 10`. Meldung `undefined: summe` für beide Zeilen. Richtig ist `summe := 10`. Link auf die Lektion „Variablen“, Reiter fallstricke, für den umgekehrten Fehler.
 - „Der Typ passt nicht“: `var preis int = 10`, `preis = preis * 1.5`. Meldung `1.5 (untyped float constant) truncated to int`. Auch `preis = 9.99` und `preis *= 1.5` übersetzt Go nicht. Link auf die Lektion „Typkonvertierung“.
 - „Eine Kette von Zuweisungen“: `x, y := 1, 2`, `x = y = 5`. Meldung `syntax error: unexpected = at end of statement`. In Go schreibt man `x, y = 5, 5`.
 - „Zu früh überschrieben“: 135 Minuten mit `minuten = minuten % 60` vor `stunden := minuten / 60`. Ausgabe `0 15` statt `2 15`. Go meldet nichts, der Fehler liegt in der Reihenfolge.
