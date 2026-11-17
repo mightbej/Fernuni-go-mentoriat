@@ -25,7 +25,7 @@ Reiter: stand
 - Ein Satz sagt, dass die Lektion auf vier früheren aufbaut und der Student die vier Fragen vor dem Weitergehen beantworten soll.
 - Ein blauer Kasten „Was du schon kennst“ mit vier Fragen, jede mit aufklappbarer Auflösung:
   - Welchen Wert hat `n` nach `var n int`? 0, der Null-Wert. Link auf die Lektion „Variablen“.
-  - In der Lektion „Gleitkommazahlen“ steht `const pi = 3.14159`, was unterscheidet `pi` von einer Variable? Der Wert ist fest. Link auf Schritt 7 der Lektion „Gleitkommazahlen“.
+  - In der Lektion „Gleitkommazahlen“ legt ein Programm die Kreiszahl mit `const pi = 3.14159` fest. Was gibt `fmt.Printf("%.3f\n", pi)` aus? `3.142`, die Genauigkeit `.3` verlangt drei Nachkommastellen, die letzte wird gerundet. Link auf Schritt 8 der Lektion „Gleitkommazahlen“. Die Frage fragt nicht, was eine Konstante ist, denn das ist der Stoff dieser Lektion.
   - Warum übersetzt Go `var b int8 = 100 + 100` nicht? Der Compiler rechnet 200 beim Übersetzen aus, das passt nicht in `int8`. Link auf Schritt 4 der Lektion „Ganzzahlen: Typen, Vorzeichen, Überlauf“.
   - Warum übersetzt Go `f * 2` mit `f` vom Typ `float64`? Go passt den Typ des Literals an. Link auf Schritt 1 der Lektion „Typkonvertierung“.
 
@@ -38,6 +38,7 @@ Reiter: stand
 ### Abschnitte des Kurstexts
 
 - 4.1.2
+- 4.2.1
 - 4.7
 - 5.1
 
