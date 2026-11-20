@@ -1,0 +1,868 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="abschnitt" content="5.5.3.2">
+  <title>Die for-Anweisung mit for-Klausel</title>
+  <link rel="stylesheet" href="../stil.css">
+  <style>
+    :root { --bg:#f7f9fc;--card:#fff;--text:#1f2937;--muted:#4b5563;--line:#e5e7eb;--accent:#0f766e;--an:#0f766e;--an-bg:#d1fae5;--neu:#1e40af;--neu-bg:#dbeafe;--rot:#dc2626;--highlight:#fef3c7;--aktiv:#fbbf24; }
+    .container { max-width:1200px; }
+    .hero p { opacity:.96; }
+    h3 { margin:18px 0 8px; }
+    code { color:inherit;font-family:Consolas,"Courier New",monospace;font-size:.92rem; }
+    pre { margin:10px 0;background:#1e293b;color:#e2e8f0;border-radius:8px;padding:14px;font-family:Consolas,monospace;font-size:.95rem;line-height:1.5;white-space:pre;overflow-x:auto; }
+    .hinweis { margin:12px 0; }
+    .frage { border-left:4px solid #1e40af;background:#eff6ff;border-radius:8px;padding:12px 14px;margin:12px 0; }
+    .frage ol { margin:6px 0 0; }
+    .frage li { margin:6px 0; }
+    button { border:1px solid var(--line);border-radius:8px;padding:9px 14px;font-weight:600;cursor:pointer;font-size:.95rem;background:#f3f4f6;color:#111827;font-family:inherit; }
+    button:hover { background:#e5e7eb; }
+    button.aktiv { background:var(--accent);color:#fff;border-color:var(--accent); }
+    button.wahl.gewaehlt { background:var(--an-bg);border-color:var(--an); }
+    button:disabled { opacity:.5;cursor:default; }
+    button.code { font-family:Consolas,monospace;white-space:pre;text-align:left; }
+    button:focus-visible,a:focus-visible { outline:2px solid var(--accent);outline-offset:2px; }
+    .zeile { display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0; }
+    .tabellenrahmen { overflow-x:auto; }
+    table.text { margin:12px 0;font-size:.95rem; }
+    table.text th,table.text td { vertical-align:top; }
+    table.text th { font-weight:600; }
+    table.text td code { white-space:nowrap; }
+    .legende { color:var(--muted);font-size:.88rem;margin-top:8px; }
+    .konsole { background:#111827;color:#f9fafb;border-radius:8px;padding:10px 14px;font-family:Consolas,"Courier New",monospace;white-space:pre;overflow-x:auto;min-height:1.6em;margin:8px 0; }
+    .unterschrift { font-weight:600;margin:10px 0 0; }
+    .auskunft { border-left:4px solid var(--accent);background:#f0fdfa;border-radius:8px;padding:12px 14px;margin:12px 0; }
+    .auskunft p { margin:0 0 6px; } .auskunft p:last-child { margin-bottom:0; }
+    .feld { display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:12px 0;padding:12px 14px;background:#f8fafc;border:1px solid var(--line);border-radius:8px;font-size:.95rem; }
+    .feld .was { color:var(--muted); }
+    .feld .wie { font-family:Consolas,"Courier New",monospace;font-weight:600;white-space:pre-wrap;overflow-wrap:anywhere; }
+    .feld .wie.fehler { color:#b91c1c; }
+    .paar { display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px; }
+    .paar .unterschrift { margin:4px 0 0; }
+
+    /* Programm mit Zeilennummern. Grüner Strich: Die Zeile ist schon gelaufen. Gelb: Hier steht der Lauf. */
+    .programm { margin:12px 0;background:#1e293b;border-radius:8px;padding:10px 0;font-family:Consolas,"Courier New",monospace;font-size:1rem;line-height:1.7;list-style:none;overflow-x:auto; }
+    .programm li { margin:0;padding:1px 14px 1px 0;color:#e2e8f0;border-left:4px solid transparent;white-space:pre; }
+    .programm li .nr { display:inline-block;width:2.6em;padding-right:.9em;text-align:right;color:#64748b;user-select:none; }
+    .programm li.war { border-left-color:#34d399; }
+    .programm li.aktuell { background:#334155;border-left-color:var(--aktiv);font-weight:700; }
+    .programm mark { background:var(--aktiv);color:#111827;border-radius:4px;padding:0 3px;font-weight:700; }
+    .programm .marke { display:inline-block;margin-left:1.2em;padding:0 8px;border-radius:999px;font-size:.82rem;font-weight:700;line-height:1.6;font-family:"Segoe UI",system-ui,sans-serif; }
+    .programm .marke.wahr { background:#bbf7d0;color:#14532d; }
+    .programm .marke.falsch { background:#fecaca;color:#7f1d1d; }
+    .programm .marke.offen { background:#475569;color:#e2e8f0; }
+
+    /* Die Variablen als Kästen. Gelb: im letzten Schritt geändert. */
+    .speicher { display:flex;flex-wrap:wrap;gap:10px;margin:12px 0;min-height:2.6em; }
+    .speicher .kasten { min-width:110px;display:flex;justify-content:space-between;gap:14px;background:#fff;border:2px solid var(--neu);border-radius:8px;padding:8px 12px;font-family:Consolas,"Courier New",monospace;font-size:1.05rem; }
+    .speicher .kasten.neu { background:var(--highlight);border-color:var(--aktiv); }
+    .speicher .kasten.zahl { border-style:dashed;border-color:var(--muted); }
+    .speicher .kasten.zahl span { font-family:"Segoe UI",system-ui,sans-serif;font-size:.9rem;color:var(--muted); }
+    .speicher .kasten b { font-weight:700; }
+
+    /* Quiz */
+    .qfrage { border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:12px 0;background:#fff; }
+    .qfrage h3 { margin:0 0 8px;font-size:1rem; }
+    .qwahl { display:grid;gap:6px; }
+    .qwahl button { text-align:left;font-weight:400; }
+    .qwahl button.richtig { background:var(--an-bg);border-color:var(--an); }
+    .qwahl button.falsch { background:#fef2f2;border-color:var(--rot); }
+    .qloesung { margin-top:8px;padding:8px 12px;border-radius:8px;background:#f8fafc;border-left:4px solid var(--accent); }
+    @media (max-width:600px) {
+      table.text th,table.text td { padding:6px 6px; }
+      .feld { grid-template-columns:1fr;gap:2px; }
+      .feld .was { margin-top:6px; }
+      .programm { font-size:.92rem; }
+      .programm li .nr { width:2em;padding-right:.6em; }
+      .programm .marke { margin-left:.6em; }
+    }
+
+    /* Reiter und Stufen: sichtbar ist immer nur eine Stufe */
+    .tabs { display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px; }
+    .tab:hover { background:#ecfdf5; }
+    .tab.active { background:var(--accent);color:#fff;border-color:var(--accent); }
+    .stufe { display:none; }
+    .stufe.active { display:block; }
+    .nav { display:flex;justify-content:space-between;gap:10px;margin:6px 0 18px; }
+    .zurueck { display:inline-block;margin:4px 0 24px;color:var(--muted);font-size:.95rem; }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <div class="hero">
+    <h1>Die for-Anweisung mit for-Klausel</h1>
+    <p>Die Lektion zeigt, wie eine Schleife zählt: Startwert, Bedingung und Zählschritt stehen in einer einzigen Zeile. Am Ende gibt dein Programm Fläche und Umfang für zehn Kreise als Tabelle aus.</p>
+  </div>
+
+  <div class="tabs" id="tabs">
+    <button type="button" class="tab active" data-stufe="0">Wo wir stehen</button>
+    <button type="button" class="tab" data-stufe="1">Worum es geht</button>
+    <button type="button" class="tab" data-stufe="2">1 Form</button>
+    <button type="button" class="tab" data-stufe="3">2 Ablauf</button>
+    <button type="button" class="tab" data-stufe="4">3 Varianten</button>
+    <button type="button" class="tab" data-stufe="5">4 Fallstricke</button>
+    <button type="button" class="tab" data-stufe="6">5 Aus der Praxis</button>
+    <button type="button" class="tab" data-stufe="7">6 Quiz</button>
+    <button type="button" class="tab" data-stufe="8">7 Selbst ausprobieren</button>
+    <button type="button" class="tab" data-stufe="9">8 Bezug zum Kurstext</button>
+  </div>
+
+  <section class="stufe active" id="stufe-0">
+    <div class="card">
+      <h2>Wo wir stehen</h2>
+      <p>Diese Lektion baut auf drei früheren Lektionen auf. Beantworte die vier Fragen, bevor du weitergehst. Fällt dir eine Antwort nicht ein, führt dich der Hinweis zur passenden Lektion.</p>
+      <div class="frage"><strong>Was du schon kennst</strong>
+        <ol>
+          <li>Was gibt das Programm mit diesen Zeilen im Rumpf von <code>main</code> aus?
+            <pre>n := 3
+for n &gt; 0 {
+    fmt.Println(n)
+    n--
+}</pre>
+            <details><summary>Auflösung</summary>3, 2 und 1, jede Zahl in einer eigenen Zeile. Vor jedem Schleifendurchlauf prüft das Programm die Schleifenbedingung <code>n &gt; 0</code>. Nach dem dritten Durchlauf hat <code>n</code> den Wert 0, und <code>0 &gt; 0</code> ergibt <code>false</code>. Das zeigt die Lektion <a href="go_k5_for_schleife_bedingung_interaktiv.html#ablauf">Die for-Anweisung mit Bedingung</a>.</details></li>
+          <li><code>k</code> hat den Wert 5. Welchen Wert hat <code>k</code> nach den Zeilen <code>k++</code> und <code>k -= 2</code>?
+            <details><summary>Auflösung</summary>4. <code>k++</code> erhöht <code>k</code> um 1 auf 6, <code>k -= 2</code> verringert es um 2 auf 4. Das zeigen die Schritte 2 und 3 der Lektion <a href="go_k5_zuweisung_interaktiv.html#inkrement">Zuweisungen</a>.</details></li>
+          <li><code>w</code> hat den Typ <code>float64</code> und den Wert 7.25. Was gibt <code>fmt.Printf("|%7.2f|\n", w)</code> aus?
+            <details><summary>Auflösung</summary><code>|&nbsp;&nbsp;&nbsp;7.25|</code>. Die Mindestbreite 7 gibt der Zahl sieben Zeichen Platz. <code>7.25</code> belegt vier davon, deshalb stehen links drei Leerzeichen. Das zeigt Schritt 8 der Lektion <a href="../kap4-primitive-datentypen/go_k4_gleitkommazahlen_interaktiv.html#ausgabe">Gleitkommazahlen</a>.</details></li>
+          <li>In der Lektion „Gleitkommazahlen“ hast du dieses Programm ausgeführt. Es berechnet Fläche und Umfang eines Kreises mit dem Radius 2,5:
+            <pre>const pi = 3.14159
+var r float64 = 2.5
+var flaeche float64 = pi * r * r
+var umfang float64 = 2 * pi * r
+fmt.Println(flaeche, umfang)
+fmt.Printf("Fläche: %8.3f\n", flaeche)
+fmt.Printf("Umfang: %8.3f\n", umfang)</pre>
+            Du willst Fläche und Umfang für die Radien 1 bis 10 ausgeben. Was müsstest du ohne Schleife tun, und was verbessert eine Schleife daran?
+            <details><summary>Auflösung</summary>Ohne Schleife müsstest du die Rechnung und die Ausgabe zehnmal abschreiben und jedes Mal den Radius ändern. Eine Schleife enthält diese Zeilen nur einmal und lässt den Radius von 1 bis 10 zählen. Die for-Anweisung mit for-Klausel fasst dabei Startwert, Bedingung und Zählschritt in einer Zeile zusammen. Im Reiter „Selbst ausprobieren“ dieser Lektion wird aus dem Programm eine Tabelle. Das ursprüngliche Programm steht im Reiter „Selbst ausprobieren“ der Lektion <a href="../kap4-primitive-datentypen/go_k4_gleitkommazahlen_interaktiv.html#ausprobieren">Gleitkommazahlen</a>.</details></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" disabled>Zurück</button>
+      <button type="button" class="knopf aktiv" data-gehe="1">Weiter zu „Worum es geht“</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-1">
+    <div class="card">
+      <h2>Worum es geht</h2>
+      <p>In der Lektion „Die for-Anweisung mit Bedingung“ läuft eine Schleife, solange ihre Bedingung gilt. Viele Schleifen zählen dabei: Sie beginnen bei einem Startwert, ändern eine Variable in jedem Schleifendurchlauf um einen festen Schritt und hören bei einem Zielwert auf. In der for-Anweisung mit Bedingung stehen diese drei Teile an drei verschiedenen Stellen:</p>
+      <pre>i := 1
+for i &lt;= 5 {
+    fmt.Println(i * 10)
+    i++
+}</pre>
+      <p>Programme brauchen solche Schleifen sehr oft. Go hat deshalb dafür eine eigene Schreibweise: Die <strong>for-Anweisung mit for-Klausel</strong> fasst Startwert, Bedingung und Zählschritt in einer Zeile zusammen.</p>
+      <pre>for i := 1; i &lt;= 5; i++ {
+    fmt.Println(i * 10)
+}</pre>
+      <p>Beide Programme geben 10, 20, 30, 40 und 50 aus. Am Ende der Lektion gibt dein Programm Fläche und Umfang für die Radien 1 bis 10 als Tabelle aus.</p>
+
+      <h3>Wie die Lektion vorgeht</h3>
+      <p>Die Lektion hat sieben Schritte:</p>
+      <ul>
+        <li><strong>Schritt 1, Form:</strong> die drei Teile der for-Klausel und was Go dabei verlangt.</li>
+        <li><strong>Schritt 2, Ablauf:</strong> wann welcher Teil abläuft, Zeile für Zeile.</li>
+        <li><strong>Schritt 3, Varianten:</strong> ab 0 zählen, rückwärts zählen, andere Schrittweiten, zwei Laufvariablen und weggelassene Teile.</li>
+        <li><strong>Schritt 4, Fallstricke:</strong> vier kurze Programme mit unerwarteten Ausgaben oder Fehlermeldungen und ein fünftes, das richtig zählt.</li>
+        <li><strong>Schritt 5, Aus der Praxis:</strong> Faustregeln für gut lesbare Schleifen.</li>
+        <li><strong>Schritt 6, Quiz:</strong> vier Fragen zu dieser Lektion.</li>
+        <li><strong>Schritt 7, Selbst ausprobieren:</strong> die Tabelle der Kreise und weitere Programme, die du änderst und ausführst.</li>
+      </ul>
+
+      <div class="hinweis">Auf dieser HTML-Seite läuft kein Go, der Browser rechnet. Die Programme und ihre Ausgaben sind mit Go 1.26 geprüft.</div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="0">Zurück zu „Wo wir stehen“</button>
+      <button type="button" class="knopf aktiv" data-gehe="2">Weiter zu Schritt 1</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-2">
+    <div class="card">
+      <h2>Schritt 1: Form</h2>
+      <p>Die for-Klausel steht zwischen dem Schlüsselwort <code>for</code> und der öffnenden Klammer <code>{</code> des Schleifenrumpfs. Zwei Semikolons teilen sie in drei Teile:</p>
+      <pre>for Init-Anweisung; Schleifenbedingung; Post-Anweisung {
+    Schleifenrumpf
+}</pre>
+      <ul>
+        <li><strong>Init-Anweisung:</strong> im Beispiel <code>i := 1</code>. Sie belegt eine Variable mit dem Startwert. „Init“ ist die Kurzform von „initial“, also anfänglich.</li>
+        <li><strong>Schleifenbedingung:</strong> im Beispiel <code>i &lt;= 5</code>. Sie ist ein boolescher Ausdruck, wie bei der for-Anweisung mit Bedingung.</li>
+        <li><strong>Post-Anweisung:</strong> im Beispiel <code>i++</code>. Sie ändert die Variable nach jedem Schleifendurchlauf. „Post“ bedeutet hier „danach“.</li>
+      </ul>
+      <p>Die Variable, die in der Init-Anweisung entsteht und in der Schleife zählt, heißt <strong>Laufvariable</strong>, manchmal auch Kontrollvariable.</p>
+
+      <h3>Was Go an der for-Klausel verlangt</h3>
+      <ul>
+        <li><strong>Init- und Post-Anweisung sind einfache Anweisungen.</strong> Welche Anweisungen dazu gehören, zeigt Schritt 5 der Lektion <a href="go_k5_zuweisung_interaktiv.html#einfach">Zuweisungen</a>. Die Deklaration mit <code>var</code> gehört nicht dazu. Bei <code>for var i int = 0; i &lt; 3; i++ {</code> meldet Go <code>syntax error: var declaration not allowed in for initializer</code>.</li>
+        <li><strong>In der Post-Anweisung ist keine kurze Variablendeklaration erlaubt.</strong> Bei <code>for i := 0; i &lt; 3; j := i {</code> meldet Go <code>syntax error: cannot declare in post statement of for loop</code>.</li>
+        <li><strong>Um die for-Klausel stehen keine runden Klammern,</strong> anders als in Java und C. Bei <code>for (i := 0; i &lt; 3; i++) {</code> meldet Go <code>syntax error: unexpected :=, expected )</code>.</li>
+      </ul>
+
+      <h3>Ausprobieren: die Teile finden</h3>
+      <p>Links steht die Schleife mit Bedingung aus „Worum es geht“, rechts die gleiche Schleife mit for-Klausel. Wähle einen Teil. Er ist in beiden Programmen gelb markiert.</p>
+      <div class="zeile" id="f-knoepfe">
+        <button type="button" class="wahl" data-teil="0">Init-Anweisung</button>
+        <button type="button" class="wahl" data-teil="1">Schleifenbedingung</button>
+        <button type="button" class="wahl" data-teil="2">Schleifenrumpf</button>
+        <button type="button" class="wahl" data-teil="3">Post-Anweisung</button>
+      </div>
+      <div class="paar">
+        <div><p class="unterschrift">Mit Bedingung</p><ol class="programm" id="f-alt"></ol></div>
+        <div><p class="unterschrift">Mit for-Klausel</p><ol class="programm" id="f-neu"></ol></div>
+      </div>
+      <div class="auskunft" id="f-text"></div>
+
+      <div class="frage"><strong>Teste dich</strong>
+        <ol>
+          <li>Welcher Teil der Zeile <code>for k := 10; k &gt; 0; k -= 3 {</code> ist die Init-Anweisung, welcher die Schleifenbedingung und welcher die Post-Anweisung?
+            <details><summary>Auflösung</summary><code>k := 10</code> ist die Init-Anweisung, <code>k &gt; 0</code> die Schleifenbedingung und <code>k -= 3</code> die Post-Anweisung. Mit <code>fmt.Println(k)</code> im Schleifenrumpf gibt die Schleife 10, 7, 4 und 1 aus.</details></li>
+          <li>Übersetzt Go die Zeile <code>for n := 0; n &lt; 4; m := n {</code>?
+            <details><summary>Auflösung</summary>Nein. Hinter dem zweiten Semikolon steht eine kurze Variablendeklaration, und die ist in der Post-Anweisung nicht erlaubt. Go meldet <code>syntax error: cannot declare in post statement of for loop</code>.</details></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="1">Zurück zu „Worum es geht“</button>
+      <button type="button" class="knopf aktiv" data-gehe="3">Weiter zu Schritt 2</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-3">
+    <div class="card">
+      <h2>Schritt 2: Ablauf</h2>
+      <p>Die drei Teile der for-Klausel stehen in einer Zeile, laufen aber zu verschiedenen Zeiten ab:</p>
+      <ul>
+        <li><strong>Init-Anweisung:</strong> genau einmal, ganz am Anfang.</li>
+        <li><strong>Schleifenbedingung:</strong> vor jedem Schleifendurchlauf, auch vor dem ersten. Ergibt sie <code>false</code>, ist die for-Anweisung beendet.</li>
+        <li><strong>Post-Anweisung:</strong> nach jedem Schleifendurchlauf, also nach dem Schleifenrumpf. Danach prüft das Programm die Schleifenbedingung erneut.</li>
+      </ul>
+      <p>Der Ablauf gleicht damit dem einer for-Anweisung mit Bedingung, deren Schleifenrumpf mit <code>i++</code> endet. Zwei Folgerungen helfen beim Nachrechnen:</p>
+      <ul>
+        <li><strong>Eine Prüfung mehr:</strong> Das Programm prüft die Schleifenbedingung einmal öfter, als der Schleifenrumpf läuft. Die letzte Prüfung ergibt <code>false</code>.</li>
+        <li><strong>Die Post-Anweisung läuft auch nach dem letzten Durchlauf.</strong> Bei <code>for i := 1; i &lt;= 5; i++</code> hat <code>i</code> am Ende deshalb den Wert 6. Erst die Prüfung <code>6 &lt;= 5</code> beendet die Schleife.</li>
+      </ul>
+
+      <h3>Ausprobieren: Zeile für Zeile</h3>
+      <p>Das Programm addiert die Zahlen, die die Laufvariable durchläuft, und gibt nach jedem Durchlauf die Zwischensumme aus. Wähle ein Programm und klicke auf „Nächster Schritt“. Hinter Zeile 2 steht, welcher Teil der for-Klausel gerade abläuft.</p>
+      <div class="zeile" id="a-wahl"></div>
+      <ol class="programm" id="a-programm"></ol>
+      <div class="zeile">
+        <button type="button" class="aktiv" data-ablauf="a" data-tu="weiter" id="a-weiter">Nächster Schritt</button>
+        <button type="button" data-ablauf="a" data-tu="zurueck" id="a-zurueck">Einen Schritt zurück</button>
+        <button type="button" data-ablauf="a" data-tu="vorn">Von vorn</button>
+      </div>
+      <div class="speicher" id="a-speicher"></div>
+      <div class="auskunft" id="a-text"></div>
+      <p class="unterschrift">Ausgabe</p>
+      <div class="konsole" id="a-ausgabe"></div>
+      <p class="legende">Gelb markiert ist die Zeile, die gerade ausgeführt wird. Ein grüner Strich links zeigt, dass diese Zeile bereits ausgeführt wurde. Ein gelb hinterlegter Kasten hat sich im letzten Schritt geändert. Die gestrichelten Kästen zählen die Prüfungen der Schleifenbedingung und die Schleifendurchläufe. Das Schild hinter Zeile 2 ist bei der Init- und der Post-Anweisung grau und zeigt das Ergebnis der Schleifenbedingung in Grün oder Rot.</p>
+
+      <div class="frage"><strong>Teste dich</strong>
+        <ol>
+          <li>Wie oft prüft das Programm bei <code>for i := 0; i &lt; 6; i++ { … }</code> die Schleifenbedingung, und wie oft läuft der Schleifenrumpf?
+            <details><summary>Auflösung</summary>Das Programm prüft die Schleifenbedingung siebenmal, der Schleifenrumpf läuft sechsmal, für <code>i</code> von 0 bis 5. Bei der siebten Prüfung hat <code>i</code> den Wert 6, und <code>6 &lt; 6</code> ergibt <code>false</code>.</details></li>
+          <li>Was gibt das Programm mit diesen Zeilen im Rumpf von <code>main</code> aus?
+            <pre>s := 1
+for i := 1; i &lt;= 3; i++ {
+    s *= 2
+}
+fmt.Println(s)</pre>
+            <details><summary>Auflösung</summary>8. Der Schleifenrumpf läuft dreimal und verdoppelt <code>s</code> jedes Mal: 2, 4, 8.</details></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="2">Zurück zu Schritt 1</button>
+      <button type="button" class="knopf aktiv" data-gehe="4">Weiter zu Schritt 3</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-4">
+    <div class="card">
+      <h2>Schritt 3: Varianten</h2>
+      <p>Startwert, Schleifenbedingung und Post-Anweisung wählst du frei. So zählt eine Schleife ab 0, rückwärts oder in größeren Schritten:</p>
+      <ul>
+        <li><strong>Ab 0:</strong> <code>for i := 0; i &lt; 5; i++</code> läuft fünfmal, für <code>i</code> von 0 bis 4.</li>
+        <li><strong>Rückwärts:</strong> <code>for i := 5; i &gt;= 1; i--</code> zählt von 5 bis 1. Dabei ändern sich alle drei Teile.</li>
+        <li><strong>Andere Schrittweite:</strong> <code>for i := 0; i &lt;= 10; i += 2</code> zählt in Zweierschritten. Die Post-Anweisung darf jede Zuweisung sein, zum Beispiel auch <code>i *= 3</code>.</li>
+      </ul>
+
+      <h3>Zwei Laufvariablen</h3>
+      <p>Eine kurze Variablendeklaration kann mehrere Variablen anlegen, eine Tupel-Zuweisung mehreren Variablen einen Wert zuweisen. Beide zählen als je eine einzige einfache Anweisung. Deshalb kann eine for-Klausel zwei Laufvariablen verwalten:</p>
+      <pre>for i, j := 0, 10; i &lt; j; i, j = i+1, j-3 {</pre>
+
+      <h3>Teile weglassen</h3>
+      <p>Jeder der drei Teile der for-Klausel darf fehlen:</p>
+      <ul>
+        <li><strong>Ohne Init-Anweisung:</strong> <code>for ; i &lt;= 5; i++ {</code>. Die Laufvariable entsteht dann vor der Schleife, und das erste Semikolon bleibt stehen.</li>
+        <li><strong>Ohne Init- und Post-Anweisung:</strong> <code>for ; i &lt;= 5; {</code>. Die beiden Semikolons sind dann überflüssig. Lässt man sie weg, entsteht die for-Anweisung mit Bedingung <code>for i &lt;= 5 {</code>. Sie ist also eine verkürzte for-Anweisung mit for-Klausel.</li>
+        <li><strong>Ohne Schleifenbedingung:</strong> <code>for i := 1; ; i++ {</code>, und ohne alle drei Teile einfach <code>for {</code>. Go setzt dann <code>true</code> als Bedingung ein, und die Schleife läuft endlos weiter. Beenden kann sie die break-Anweisung aus der nächsten Lektion.</li>
+      </ul>
+      <p>Go kennt im Grunde also nur eine einzige Schleife, die du auf verschiedene Arten schreiben kannst.</p>
+
+      <h3>Ausprobieren: Schleifen im Vergleich</h3>
+      <p>Wähle eine Schleife. Darunter stehen ihre Ausgabe, die Zahl der Schleifendurchläufe und eine Erklärung.</p>
+      <div class="zeile" id="v-knoepfe"></div>
+      <ol class="programm" id="v-programm"></ol>
+      <div class="feld">
+        <span class="was">Schleifendurchläufe</span><span class="wie" id="v-anzahl"></span>
+      </div>
+      <p class="unterschrift">Ausgabe</p>
+      <div class="konsole" id="v-ausgabe"></div>
+      <div class="auskunft" id="v-text"></div>
+
+      <div class="frage"><strong>Teste dich</strong>
+        <ol>
+          <li>Was gibt <code>for i := 10; i &gt; 0; i -= 4 { fmt.Println(i) }</code> aus?
+            <details><summary>Auflösung</summary>10, 6 und 2. Danach hat <code>i</code> den Wert −2, und <code>-2 &gt; 0</code> ergibt <code>false</code>.</details></li>
+          <li>Mit <code>fmt.Println(i)</code> im Schleifenrumpf soll eine Schleife 3, 6, 9 und 12 ausgeben. Wie lautet ihre erste Zeile?
+            <details><summary>Auflösung</summary><code>for i := 3; i &lt;= 12; i += 3 {</code>. Der Startwert ist 3, die Post-Anweisung erhöht <code>i</code> jedes Mal um 3, und bei 15 endet die Schleife.</details></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="3">Zurück zu Schritt 2</button>
+      <button type="button" class="knopf aktiv" data-gehe="5">Weiter zu Schritt 4</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-5">
+    <div class="card">
+      <h2>Schritt 4: Fallstricke</h2>
+      <p>Vier Fehler kommen bei der for-Klausel immer wieder vor:</p>
+      <ul>
+        <li><strong>Die Laufvariable nach der Schleife:</strong> Die Laufvariable gilt nur in der for-Anweisung, also in der for-Klausel und im Schleifenrumpf. Sie ist eine lokale Variable der Schleife. Hinter der schließenden Klammer gibt es sie nicht mehr. Wie Gültigkeitsbereiche funktionieren, zeigt Schritt 3 der Lektion <a href="go_k5_variablen_interaktiv.html#gueltigkeit">Variablen</a>.</li>
+        <li><strong>Um eins daneben:</strong> Wer bei 1 beginnt und mit <code>&lt;</code> vergleicht, zählt einmal zu wenig. Wer bei 0 beginnt und mit <code>&lt;=</code> vergleicht, zählt einmal zu viel. Auf Englisch heißt dieser Fehler „off-by-one error“.</li>
+        <li><strong>Eine Gleitkommazahl als Laufvariable:</strong> Die Zahl 0,1 speichert <code>float64</code> nur näherungsweise; das zeigt Schritt 7 der Lektion <a href="../kap4-primitive-datentypen/go_k4_gleitkommazahlen_interaktiv.html#grenzen">Gleitkommazahlen</a>. Zählt eine Schleife mit <code>x += 0.1</code>, summieren sich die Rundungsfehler. Dann läuft die Schleife womöglich einmal zu oft oder zu wenig. Zähle deshalb mit einer ganzen Zahl und berechne den Wert im Schleifenrumpf.</li>
+        <li><strong>Komma statt Semikolon:</strong> Die Teile der for-Klausel trennt ein Semikolon. Mit Kommas übersetzt Go die Schleife nicht.</li>
+      </ul>
+
+      <h3>Ausprobieren: was Go dazu sagt</h3>
+      <p>Wähle ein Programm. Die Zeilen stehen jeweils im Rumpf von <code>main</code>. Überlege zuerst, was Go ausgibt oder meldet. Das fünfte Programm zeigt, wie man in Zehntelschritten richtig zählt.</p>
+      <div class="zeile" id="s-knoepfe"></div>
+      <ol class="programm" id="s-programm"></ol>
+      <div class="feld">
+        <span class="was" id="s-art"></span><span class="wie" id="s-ergebnis"></span>
+      </div>
+      <div class="auskunft" id="s-text"></div>
+      <p class="legende">Gelb markiert ist die Zeile, auf die es im gewählten Programm ankommt.</p>
+
+      <div class="frage"><strong>Teste dich</strong>
+        <ol>
+          <li>Wie oft läuft der Schleifenrumpf bei <code>for i := 0; i &lt;= 7; i++ { … }</code>? Wie änderst du die Zeile, damit er genau siebenmal läuft?
+            <details><summary>Auflösung</summary>Achtmal, für <code>i</code> von 0 bis 7. Für sieben Durchläufe schreibst du <code>i &lt; 7</code> oder beginnst mit <code>i := 1</code>.</details></li>
+          <li>Was gibt <code>for x := 0.0; x &lt;= 0.3; x += 0.1 { fmt.Println(x) }</code> aus?
+            <details><summary>Auflösung</summary>Nur 0, 0.1 und 0.2. Nach dem dritten Durchlauf hat <code>x</code> den Wert 0.30000000000000004, und der ist größer als 0.3. Die erwartete Zeile 0.3 fehlt.</details></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="4">Zurück zu Schritt 3</button>
+      <button type="button" class="knopf aktiv" data-gehe="6">Weiter zu Schritt 5</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-6">
+    <div class="card">
+      <h2>Schritt 5: Aus der Praxis</h2>
+      <p>Go übersetzt viele Schleifen, die sich unterschiedlich gut lesen. Diese Faustregeln haben sich bewährt:</p>
+      <ul>
+        <li><strong>Zählen mit der for-Klausel:</strong> Steht die Zahl der Durchläufe vorher fest, nimm die for-Klausel. Hängt das Ende von einer Rechnung im Schleifenrumpf ab, passt die for-Anweisung mit Bedingung besser.</li>
+        <li><strong>Startwert und Vergleich gehören zusammen:</strong> Für zehn Durchläufe beginnst du entweder bei 0 mit <code>&lt;</code> oder bei 1 mit <code>&lt;=</code>. In Go beginnt man meist bei 0. Den Grund zeigt Kapitel 6: Das erste Element eines Arrays hat den Index 0.</li>
+        <li><strong>Die Laufvariable ändert nur die Post-Anweisung:</strong> Ändert der Schleifenrumpf sie zusätzlich, stimmt die erste Zeile nicht mehr mit dem Ablauf überein. Andere Schrittweiten gehören in die Post-Anweisung, zum Beispiel <code>i += 2</code>.</li>
+        <li><strong>Wer rückwärts zählt, ändert alle drei Teile:</strong> Startwert, Vergleich und Post-Anweisung.</li>
+        <li><strong>Kurze Namen:</strong> Laufvariablen heißen meist <code>i</code>, <code>j</code> oder <code>k</code>. Dahinter steht ein Grundsatz: Je kleiner der Gültigkeitsbereich einer Variable ist, desto kürzer darf ihr Name sein. Steht die Laufvariable für eine Größe wie den Radius, passt auch <code>r</code>.</li>
+      </ul>
+
+      <h3>Ausprobieren: welche Schleife?</h3>
+      <p>Wähle eine Aufgabe und danach eine der Möglichkeiten. Darunter steht, wie die Faustregeln sie beurteilen.</p>
+      <div class="zeile" id="p-aufgaben"></div>
+      <div class="zeile" id="p-moeglichkeiten"></div>
+      <div class="feld">
+        <span class="was">Übersetzt Go</span><span class="wie" id="p-go"></span>
+        <span class="was">Einschätzung</span><span class="wie" id="p-urteil"></span>
+      </div>
+      <div class="auskunft" id="p-text"></div>
+
+      <div class="frage"><strong>Teste dich</strong>
+        <ol>
+          <li>Wie schreibst du diese Schleife nach den Faustregeln?
+            <pre>for i := 0; i &lt;= 8; i++ {
+    fmt.Println(i)
+    i += 3
+}</pre>
+            <details><summary>Auflösung</summary><code>for i := 0; i &lt;= 8; i += 4 { fmt.Println(i) }</code>. Beide Schleifen geben 0, 4 und 8 aus. Im Original ändern Schleifenrumpf und Post-Anweisung die Laufvariable zusammen um 4. Das sieht man der ersten Zeile nicht an.</details></li>
+          <li>Ein Programm soll einen Kontostand jedes Jahr um 3 Prozent erhöhen, bis er 1000 Euro übersteigt. Passt die for-Klausel oder die for-Anweisung mit Bedingung?
+            <details><summary>Auflösung</summary>Die for-Anweisung mit Bedingung, zum Beispiel <code>for konto &lt;= 1000 { … }</code>. Wie viele Jahre es dauert, steht vorher nicht fest.</details></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="5">Zurück zu Schritt 4</button>
+      <button type="button" class="knopf aktiv" data-gehe="7">Weiter zu Schritt 6</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-7">
+    <div class="card">
+      <h2>Schritt 6: Quiz</h2>
+      <p>Vier Fragen zu dieser Lektion. Wähle jeweils eine Antwort. Darunter erfährst du sofort, ob sie stimmt und warum.</p>
+      <div id="quiz"></div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="6">Zurück zu Schritt 5</button>
+      <button type="button" class="knopf aktiv" data-gehe="8">Weiter zu Schritt 7</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-8">
+    <div class="card">
+      <h2>Schritt 7: Selbst ausprobieren</h2>
+      <p>Hier findest du vier kleine Programme zu dieser Lektion. Das erste greift das Programm „Kreis“ aus der Lektion „Gleitkommazahlen“ wieder auf. Es gibt Fläche und Umfang für die Radien 1 bis 10 als Tabelle aus. Wähle ein Programm, überlege dir vorab die Ausgabe oder Fehlermeldung von Go und führe das Programm dann aus.</p>
+      <p>Im Programm „Kreistabelle“ zählt die Laufvariable <code>r</code> als ganze Zahl von 1 bis 10. Für die Rechnung wandelt <code>float64(r)</code> sie in eine Gleitkommazahl um, wie in der Lektion <a href="../kap4-primitive-datentypen/go_k4_konvertierung_interaktiv.html#konvertierung">Typkonvertierung</a>. Die Mindestbreiten in <code>%6d</code> und <code>%8.3f</code> richten die Zahlen in Spalten untereinander aus. Die Überschrift ist mit Leerzeichen an die Spalten angepasst.</p>
+      <p>Vorschläge zum Ausprobieren:</p>
+      <ul>
+        <li><strong>Größere Radien:</strong> Lass <code>r</code> im Programm „Kreistabelle“ bis 100 zählen. Ab welchem Radius verrutscht die Spalte der Fläche und warum?</li>
+        <li><strong>Rückwärts:</strong> Ändere die for-Klausel so, dass die Tabelle beim Radius 10 beginnt und beim Radius 1 endet.</li>
+        <li><strong>Mit einer Gleitkommazahl zählen:</strong> Ersetze im Programm „Radien in Zehnteln“ die for-Klausel durch <code>radius := 0.1; radius &lt;= 1.0; radius += 0.1</code>, lösche die Zeile <code>var radius float64 = float64(r) / 10</code> und gib <code>radius</code> mit <code>%v</code> statt <code>%6.1f</code> aus. Was fällt dir auf?</li>
+        <li><strong>Reparieren:</strong> Ändere das Programm „Radius als int“ so, dass Go es übersetzt. Die Laufvariable soll eine ganze Zahl bleiben.</li>
+      </ul>
+      <div id="werkstatt"></div>
+      <p>Die Lektion speichert deine Eingaben nicht. Wenn du die HTML-Seite neu lädst, erscheint wieder das ursprüngliche Programm.</p>
+
+      <h3>Nächste Schritte</h3>
+      <ul>
+        <li><strong>Nächste Lektion:</strong> <a href="go_k5_break_anweisung_interaktiv.html">Die break-Anweisung</a>. Dort verlässt ein Programm eine Schleife vorzeitig, auch eine Schleife ohne Schleifenbedingung.</li>
+        <li><strong>Vertiefung:</strong> Die Lektion <a href="go_k5_for_klausel_interaktiv.html">for-Anweisung mit for-Klausel in Go</a> führt das Programm zu den Quadratzahlen aus dem Kurstext Anweisung für Anweisung aus.</li>
+        <li><strong>Quiz:</strong> <a href="151_go_k5_for_klausel_quiz.html">for-Anweisung mit for-Klausel</a>.</li>
+      </ul>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="7">Zurück zu Schritt 6</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-9">
+    <div class="card">
+      <h2>Schritt 8: Bezug zum Kurstext</h2>
+      <p>Die Lektion folgt Abschnitt 5.5.3.2 des Kurstexts, verwendet aber eigene Beispiele statt Listing 5.6 und ergänzt Fallstricke sowie Faustregeln. Die Tabelle nennt zu jedem Schritt den passenden Abschnitt und die Seiten zum Nachlesen. Zudem zeigt sie, was aus dem Kurstext stammt und was die Lektion ergänzt.</p>
+      <div class="tabellenrahmen">
+      <table class="text">
+        <tr><th>Schritt</th><th>Abschnitt im Kurstext</th><th>Was aus dem Kurstext stammt</th><th>Was nicht im Kurstext steht</th></tr>
+        <tr><td>Wo wir stehen und Worum es geht</td><td>5.5.3.1, Seiten 138–142: for mit Bedingung<br>5.3.1, Seiten 127–128: <code>++</code> und <code>--</code><br>4.2.1, Seiten 54–57: Mindestbreite<br>5.5.3.2, Seiten 142–143</td><td>Die for-Anweisung mit Bedingung, die Inkrementierungs-Anweisung und die Mindestbreite stammen aus dem Kurstext. Dort steht eine zählende Schleife mit Bedingung neben der gleichen Schleife mit for-Klausel.</td><td>Die Fragen zum Vorwissen, das Programm „Kreis“ und das Beispiel mit <code>i * 10</code> ergänzt die Lektion. Im Kurstext zeigt Listing 5.6 die Quadratzahlen von 1 bis 10.</td></tr>
+        <tr><td>1 Form</td><td>5.5.3.2, Seiten 143–144<br>5.4, Seite 129: einfache Anweisungen</td><td>Die drei Teile der for-Klausel, die Semikolons, die Init- und Post-Anweisung als einfache Anweisungen, das Verbot der kurzen Variablendeklaration in der Post-Anweisung, die Begriffe Laufvariable und Kontrollvariable sowie die Bedeutung von „Init“ stammen aus dem Kurstext.</td><td>Die drei Meldungen des Compilers, der Vergleich mit Java und C und die Demo ergänzt die Lektion.</td></tr>
+        <tr><td>2 Ablauf</td><td>5.5.3.2, Seiten 143–144</td><td>Wann Init-Anweisung, Schleifenbedingung und Post-Anweisung laufen, stammt aus dem Kurstext. Dort wird der Ablauf an den Quadratzahlen bis zur Prüfung <code>11 &lt;= 10</code> nachvollzogen.</td><td>Das Programm mit der Zwischensumme, das Zählen der Prüfungen und die Demo im Einzelschritt ergänzt die Lektion.</td></tr>
+        <tr><td>3 Varianten</td><td>5.5.3.2, Seite 144: Post-Anweisung<br>Seite 145: Expertenwissen 5.15<br>Seiten 145–146: Expertenwissen 5.16</td><td>Die Post-Anweisung als In- oder Dekrementierung oder Zuweisung, zwei Laufvariablen, das Weglassen von Teilen, die for-Anweisung mit Bedingung als verkürzte Form und <code>for {</code> mit der Bedingung <code>true</code> stammen aus dem Kurstext.</td><td>Das Zählen ab 0, rückwärts, in Zweierschritten und mit <code>i *= 3</code> sowie alle Programme der Demo ergänzt die Lektion.</td></tr>
+        <tr><td>4 Fallstricke</td><td>5.5.3.2, Seite 144: Gültigkeitsbereich der Laufvariable<br>4.4.4, Seiten 90–91: Vergleich von Gleitkommazahlen</td><td>Dass die Laufvariable nach der Schleife nicht mehr gilt, stammt aus dem Kurstext, ebenso die Ungenauigkeit von Gleitkommazahlen.</td><td>Die fünf Programme, ihre Meldungen und Ausgaben, der Fehler um eins daneben und das Komma statt des Semikolons ergänzt die Lektion.</td></tr>
+        <tr><td>5 Aus der Praxis</td><td>5.5.3.1, Seite 139: wann die Zahl der Durchläufe vorher nicht feststeht<br>5.5.3.2, Seiten 144–145: Namen der Laufvariable</td><td>Die erste Faustregel steht dem Sinn nach im Kurstext: Die for-Anweisung mit Bedingung passt, wenn die Zahl der Durchläufe vorher nicht feststeht. Auch die kurzen Namen <code>i</code>, <code>j</code> und <code>k</code> und der Grundsatz zum Gültigkeitsbereich stammen aus dem Kurstext.</td><td>Die übrigen Faustregeln und die Demo ergänzt die Lektion.</td></tr>
+        <tr><td>6 Quiz</td><td>5.5.3.2, Seiten 142–146</td><td>Ablauf, Form und Gültigkeitsbereich der for-Klausel stammen aus dem Kurstext.</td><td>Die vier Fragen sind eigene Beispiele.</td></tr>
+        <tr><td>7 Selbst ausprobieren</td><td>5.5.3.2, Seiten 142–146<br>4.2.1, Seiten 54–57: Mindestbreite<br>4.7, Seiten 109–111: Typkonvertierung</td><td>Die for-Klausel, die Ausgabe mit Mindestbreite und die Typkonvertierung stammen aus dem Kurstext.</td><td>Die Tabelle der Kreise und die übrigen Programme sind eigene Beispiele.</td></tr>
+      </table>
+      </div>
+
+      <h3>Wo das Thema im Kurstext noch vorkommt</h3>
+      <ul>
+        <li><strong>Abschnitt 2.1, Seiten 5–8, Imperative Programmierung:</strong> Schleifen ändern die Reihenfolge, in der Anweisungen laufen. Lektion: <a href="../kap2-grundlagen/go_k2_imperative_programmierung_interaktiv.html#bausteine">Imperative Programmierung</a>.</li>
+        <li><strong>Abschnitt 5.5.3, Seiten 137–138, Schleife:</strong> Schleifenbedingung, Schleifenrumpf, Schleifendurchlauf und Endlosschleife. Dort steht auch, dass Go drei Arten von Schleifen hat. Die dritte, die for-Anweisung mit <code>range</code>, folgt erst in Kapitel 6.2. Lektion: <a href="go_k5_for_schleife_bedingung_interaktiv.html">Die for-Anweisung mit Bedingung</a>.</li>
+        <li><strong>Abschnitt 5.5.3.3, ab Seite 146, break-Anweisung:</strong> eine Schleife vorzeitig verlassen. Lektion: <a href="go_k5_break_anweisung_interaktiv.html">Die break-Anweisung</a>.</li>
+        <li><strong>Abschnitt 6.2, Seiten 156–160, Arrays durchlaufen:</strong> Die for-Klausel zählt den Index eines Arrays hoch. Lektion: <a href="../kap6-arrays/go_k6_arrays_interaktiv.html#durchlaufen">Arrays in Go</a>.</li>
+      </ul>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="8">Zurück zu Schritt 7</button>
+      <button type="button" class="knopf" data-gehe="0">Zum Anfang</button>
+    </div>
+  </section>
+
+  <a class="zurueck" href="../index.html">← Zurück zur Startseite</a>
+
+</div>
+
+<script src="../kurslotse.js"></script>
+<script src="../ausprobieren.js"></script>
+<script>
+(function () {
+  const el = id => document.getElementById(id);
+  const NL = String.fromCharCode(10);
+  const BS = String.fromCharCode(92);
+  const TAB = String.fromCharCode(9);
+  const V4 = '    ';                                                  // Einrückung in den Demos
+  const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const mal = n => n === 0 ? 'kein einziges Mal' : n === 1 ? 'einmal' : n + '-mal';
+  // Ein Programm als nummerierte Liste. Eine Zeile: html schon maskiert, k Klasse (war, aktuell)
+  const liste = zeilen => zeilen.map((z, i) => '<li class="' + (z.k || '') + '"><span class="nr">' + (i + 1) + '</span>' + z.html + '</li>').join('');
+  const schlicht = (zeilen, markiert) => liste(zeilen.map((t, i) => ({ html: esc(t), k: i + 1 === markiert ? 'aktuell' : '' })));
+
+  // ---------- Schritt 1: die Teile finden ----------
+  const ALT = ['i := 1', 'for i <= 5 {', V4 + 'fmt.Println(i * 10)', V4 + 'i++', '}'];
+  const NEU = ['for i := 1; i <= 5; i++ {', V4 + 'fmt.Println(i * 10)', '}'];
+  const TEILE = [
+    { name: 'Init-Anweisung', stueck: 'i := 1', alt: 'als eigene Zeile vor der Schleife', neu: 'vor dem ersten Semikolon',
+      text: 'Die Init-Anweisung läuft genau einmal, bevor das Programm die Schleifenbedingung zum ersten Mal prüft. Sie erzeugt die Laufvariable i mit dem Startwert 1.' },
+    { name: 'Schleifenbedingung', stueck: 'i <= 5', alt: 'direkt hinter for', neu: 'zwischen den beiden Semikolons',
+      text: 'Die Schleifenbedingung prüft das Programm vor jedem Schleifendurchlauf. Ergibt sie false, ist die for-Anweisung zu Ende.' },
+    { name: 'Schleifenrumpf', stueck: 'fmt.Println(i * 10)', alt: 'zwischen den geschweiften Klammern, zusammen mit i++', neu: 'zwischen den geschweiften Klammern',
+      text: 'Der Schleifenrumpf enthält die Anweisungen, die sich wiederholen. Mit for-Klausel steht darin nur noch die eigentliche Arbeit, das Zählen hat die erste Zeile übernommen.' },
+    { name: 'Post-Anweisung', stueck: 'i++', alt: 'als letzte Zeile im Schleifenrumpf', neu: 'hinter dem zweiten Semikolon',
+      text: 'Die Post-Anweisung läuft nach jedem Schleifendurchlauf. Danach prüft das Programm wieder die Schleifenbedingung.' }
+  ];
+  let teil = 0;
+  function markiert(zeilen, stueck) {
+    let gefunden = false;
+    return zeilen.map(z => {
+      const ort = gefunden ? -1 : z.indexOf(stueck);
+      if (ort < 0) return { html: esc(z) };
+      gefunden = true;
+      return { html: esc(z.slice(0, ort)) + '<mark>' + esc(stueck) + '</mark>' + esc(z.slice(ort + stueck.length)) };
+    });
+  }
+  function zeigeTeil() {
+    const t = TEILE[teil];
+    el('f-alt').innerHTML = liste(markiert(ALT, t.stueck));
+    el('f-neu').innerHTML = liste(markiert(NEU, t.stueck));
+    el('f-text').innerHTML = '<p><strong>' + esc(t.name) + ':</strong> ' + esc(t.text) + '</p><p>Links steht sie ' + esc(t.alt) + ', rechts ' + esc(t.neu) + '.</p>';
+    document.querySelectorAll('[data-teil]').forEach(b => b.classList.toggle('gewaehlt', Number(b.dataset.teil) === teil));
+  }
+
+  // ---------- Schritt 2: Zeile für Zeile ----------
+  // Ein Schritt: z Zeile, teil der Teil der for-Klausel in Zeile 2, b Ergebnis der Bedingung, w Werte der Variablen,
+  // neu die Kästen, die sich geändert haben, k Prüfungen bisher, d Durchläufe bisher, a Ausgabe bis hier, t Text.
+  const ABLAEUFE = [
+    { name: 'aufwärts bis 4', start: 1, bed: 'i <= 4', post: 'i++', test: i => i <= 4, weiter: i => i + 1 },
+    { name: 'abwärts ab 3', start: 3, bed: 'i >= 1', post: 'i--', test: i => i >= 1, weiter: i => i - 1 },
+    { name: 'Bedingung sofort falsch', start: 5, bed: 'i <= 4', post: 'i++', test: i => i <= 4, weiter: i => i + 1 }
+  ];
+  function ablaufZeilen(P) {
+    return ['summe := 0', 'for i := ' + P.start + '; ' + P.bed + '; ' + P.post + ' {', V4 + 'summe += i', V4 + 'fmt.Println(i, summe)', '}', 'fmt.Println("Summe:", summe)'];
+  }
+  function lauf(P) {
+    const s = [], aus = [];
+    let summe = 0, i = null, k = 0, d = 0;
+    const dazu = (z, teil, b, neu, t) => s.push({ z: z, teil: teil, b: b, neu: neu, t: t, k: k, d: d, a: aus.join(NL),
+      w: i === null ? { summe: summe } : { summe: summe, i: i } });
+    dazu(1, '', null, ['summe'], 'Die kurze Deklaration erzeugt die Variable summe mit dem Wert 0.');
+    i = P.start;
+    dazu(2, 'Init-Anweisung', null, ['i'], 'Die Init-Anweisung i := ' + P.start + ' erzeugt die Laufvariable i mit dem Startwert ' + P.start + '. Sie läuft nur dieses eine Mal.');
+    for (;;) {
+      k++;
+      const b = P.test(i);
+      dazu(2, 'Schleifenbedingung', b, ['pruef'], k + '. Prüfung der Schleifenbedingung: ' + P.bed.replace('i', String(i)) + ' ergibt ' + b + '.' +
+        (b ? ' Es folgt ein Schleifendurchlauf.' : ' Die for-Anweisung ist zu Ende. Das Programm macht hinter der schließenden Klammer in Zeile 6 weiter.'));
+      if (!b) break;
+      d++;
+      const alt = summe;
+      summe += i;
+      dazu(3, '', null, ['summe', 'durch'], d + '. Schleifendurchlauf: summe wächst um i. ' + alt + ' + ' + i + ' ergibt ' + summe + '.');
+      aus.push(i + ' ' + summe);
+      dazu(4, '', null, [], 'fmt.Println gibt i und summe aus: ' + i + ' ' + summe + '. Der Schleifenrumpf ist zu Ende.');
+      i = P.weiter(i);
+      dazu(2, 'Post-Anweisung', null, ['i'], 'Die Post-Anweisung ' + P.post + ' ändert die Laufvariable. i hat jetzt den Wert ' + i + '. Danach prüft das Programm wieder die Schleifenbedingung.');
+    }
+    i = null;
+    aus.push('Summe: ' + summe);
+    dazu(6, '', null, [], 'Hinter der Schleife gibt es die Laufvariable i nicht mehr. fmt.Println gibt Summe: ' + summe + ' aus. Der Schleifenrumpf lief ' + mal(d) + ', die Schleifenbedingung hat das Programm ' + mal(k) + ' geprüft.');
+    return s;
+  }
+  const A = { p: 0, k: 0 };
+  const schild = e => e.teil === 'Schleifenbedingung' ? 'Schleifenbedingung: ' + e.b : e.teil;
+  function zeigeAblauf() {
+    const P = ABLAEUFE[A.p], s = lauf(P), e = s[A.k];
+    const war = s.slice(0, A.k).map(x => x.z);
+    el('a-wahl').innerHTML = ABLAEUFE.map((q, i) => '<button type="button" class="wahl' + (i === A.p ? ' gewaehlt' : '') + '" data-ablauf="a" data-programm="' + i + '">' + esc(q.name) + '</button>').join('');
+    el('a-programm').innerHTML = liste(ablaufZeilen(P).map((t, i) => {
+      const hier = i + 1 === e.z;
+      return { html: esc(t) + (hier && e.teil ? '<span class="marke ' + (e.b === null ? 'offen' : e.b ? 'wahr' : 'falsch') + '">' + esc(schild(e)) + '</span>' : ''),
+        k: hier ? 'aktuell' : war.indexOf(i + 1) >= 0 ? 'war' : '' };
+    }));
+    el('a-speicher').innerHTML = Object.keys(e.w).map(n => '<div class="kasten' + (e.neu.indexOf(n) >= 0 ? ' neu' : '') + '"><span>' + n + '</span><b>' + e.w[n] + '</b></div>').join('') +
+      '<div class="kasten zahl' + (e.neu.indexOf('pruef') >= 0 ? ' neu' : '') + '"><span>Prüfungen</span><b>' + e.k + '</b></div>' +
+      '<div class="kasten zahl' + (e.neu.indexOf('durch') >= 0 ? ' neu' : '') + '"><span>Durchläufe</span><b>' + e.d + '</b></div>';
+    el('a-text').innerHTML = '<p><strong>Zeile ' + e.z + (e.teil ? ', ' + esc(e.teil) : '') + ':</strong> ' + esc(e.t) + '</p>';
+    el('a-ausgabe').textContent = e.a;
+    el('a-weiter').disabled = A.k === s.length - 1;
+    el('a-zurueck').disabled = A.k === 0;
+  }
+  function tuAblauf(was) {
+    const n = lauf(ABLAEUFE[A.p]).length;
+    if (was === 'weiter' && A.k < n - 1) A.k++;
+    else if (was === 'zurueck' && A.k > 0) A.k--;
+    else if (was === 'vorn') A.k = 0;
+    zeigeAblauf();
+  }
+  function ablaufStand() {
+    const P = ABLAEUFE[A.p], s = lauf(P), e = s[A.k], ende = s[s.length - 1];
+    return ['Gewählt ist das Programm „' + P.name + '“. Wählbar sind nur die Programme ' + ABLAEUFE.map(q => '„' + q.name + '“').join(', ') + '.',
+      'Das Programm hat diese Zeilen im Rumpf von main: ' + ablaufZeilen(P).map((t, i) => (i + 1) + ': ' + t.trim()).join(' | '),
+      'Der Lauf steht bei Zeile ' + e.z + ', auf der Seite gelb markiert. Das ist Schritt ' + (A.k + 1) + ' von ' + s.length + ' dieses Programms.' + (e.teil ? ' Hinter Zeile 2 steht das Schild „' + schild(e) + '“.' : ''),
+      'Zu diesem Schritt sagt die Seite: ' + e.t,
+      'Die Kästen zeigen: ' + Object.keys(e.w).map(n => n + ' = ' + e.w[n]).join(', ') + (e.w.i === undefined ? ', die Laufvariable i gibt es ' + (A.k === 0 ? 'noch nicht' : 'nicht mehr') : '') + '. Prüfungen der Schleifenbedingung bisher: ' + e.k + '. Schleifendurchläufe bisher: ' + e.d + '.',
+      e.a ? 'Die Ausgabe zeigt: ' + e.a.split(NL).join(' ; ') + '.' : 'Die Ausgabe ist noch leer.',
+      A.k === s.length - 1 ? 'Der Lauf ist zu Ende.' : 'Der Lauf ist noch nicht zu Ende. Am Ende lief der Schleifenrumpf ' + mal(ende.d) + ', und die Schleifenbedingung wurde ' + mal(ende.k) + ' geprüft.'];
+  }
+
+  // ---------- Schritt 3: Schleifen im Vergleich ----------
+  // Programme und Ausgaben aus Läufen mit Go 1.26.10. Die Zeilen stehen im Rumpf von main.
+  const VARIANTEN = [
+    { name: 'von 1 bis 5', zeilen: ['for i := 1; i <= 5; i++ {', V4 + 'fmt.Println(i)', '}'], ausgabe: ['1', '2', '3', '4', '5'], durch: 5,
+      text: 'Die übliche Form, wenn ab 1 gezählt wird: Startwert 1 und Vergleich mit <=. Nach dem fünften Durchlauf hat i den Wert 6, und 6 <= 5 ergibt false.' },
+    { name: 'von 0 bis 4', zeilen: ['for i := 0; i < 5; i++ {', V4 + 'fmt.Println(i)', '}'], ausgabe: ['0', '1', '2', '3', '4'], durch: 5,
+      text: 'Startwert 0 und Vergleich mit <. Auch diese Schleife läuft fünfmal, aber für i von 0 bis 4.' },
+    { name: 'rückwärts', zeilen: ['for i := 5; i >= 1; i-- {', V4 + 'fmt.Println(i)', '}'], ausgabe: ['5', '4', '3', '2', '1'], durch: 5,
+      text: 'Startwert 5, Vergleich mit >= und Post-Anweisung i--. Beim Rückwärtszählen ändern sich alle drei Teile. Nach dem letzten Durchlauf hat i den Wert 0, und 0 >= 1 ergibt false.' },
+    { name: 'Schrittweite 2', zeilen: ['for i := 0; i <= 10; i += 2 {', V4 + 'fmt.Println(i)', '}'], ausgabe: ['0', '2', '4', '6', '8', '10'], durch: 6,
+      text: 'Die Post-Anweisung i += 2 erhöht i jedes Mal um 2. Die Schleife gibt die sechs geraden Zahlen von 0 bis 10 aus.' },
+    { name: 'mal 3', zeilen: ['for i := 1; i <= 100; i *= 3 {', V4 + 'fmt.Println(i)', '}'], ausgabe: ['1', '3', '9', '27', '81'], durch: 5,
+      text: 'Die Post-Anweisung darf jede Zuweisung sein. i *= 3 verdreifacht i. Nach 81 hat i den Wert 243, und 243 <= 100 ergibt false.' },
+    { name: 'zwei Laufvariablen', zeilen: ['for i, j := 0, 10; i < j; i, j = i+1, j-3 {', V4 + 'fmt.Println(i, j)', '}'], ausgabe: ['0 10', '1 7', '2 4'], durch: 3,
+      text: 'Die Init-Anweisung deklariert zwei Variablen, die Post-Anweisung ist eine Tupel-Zuweisung. i wächst um 1, j schrumpft um 3. Nach dem dritten Durchlauf hat i den Wert 3 und j den Wert 1, und 3 < 1 ergibt false.' },
+    { name: 'ohne Init-Anweisung', zeilen: ['i := 1', 'for ; i <= 5; i++ {', V4 + 'fmt.Println(i)', '}', 'fmt.Println("danach:", i)'], ausgabe: ['1', '2', '3', '4', '5', 'danach: 6'], durch: 5,
+      text: 'Die Init-Anweisung ist leer, das erste Semikolon bleibt stehen. i entsteht vor der Schleife und gilt deshalb auch dahinter. Dort hat i den Wert 6: Mit ihm hat die Prüfung 6 <= 5 die Schleife beendet.' },
+    { name: 'ohne Init- und Post-Anweisung', zeilen: ['i := 1', 'for ; i <= 5; {', V4 + 'fmt.Println(i)', V4 + 'i++', '}'], ausgabe: ['1', '2', '3', '4', '5'], durch: 5,
+      text: 'Von der for-Klausel bleiben die Schleifenbedingung und zwei nutzlose Semikolons. i++ steht jetzt im Schleifenrumpf. Ohne die Semikolons ist das die for-Anweisung mit Bedingung aus der vorigen Lektion.' }
+  ];
+  const zeilenVon = v => v.ausgabe;
+  let variante = 0;
+  function zeigeVariante() {
+    const v = VARIANTEN[variante];
+    el('v-knoepfe').innerHTML = VARIANTEN.map((x, i) => '<button type="button" class="wahl' + (i === variante ? ' gewaehlt' : '') + '" data-variante="' + i + '">' + esc(x.name) + '</button>').join('');
+    el('v-programm').innerHTML = schlicht(v.zeilen, v.zeilen[0].indexOf('for') === 0 ? 1 : 2);
+    el('v-anzahl').textContent = v.durch;
+    el('v-ausgabe').textContent = zeilenVon(v).join(NL);
+    el('v-text').innerHTML = '<p>' + esc(v.text) + '</p>';
+  }
+
+  // ---------- Schritt 4: Fallstricke ----------
+  // Ausgaben und Meldungen aus Läufen mit Go 1.26.10. Die Seite zeigt Meldungen ohne Zeilen- und Spaltennummer.
+  const FALLEN = [
+    { name: 'i nach der Schleife', zeilen: ['summe := 0', 'for i := 1; i <= 3; i++ {', V4 + 'summe += i', '}', 'fmt.Println(i, summe)'], marke: 5,
+      meldung: 'undefined: i',
+      text: 'In Zeile 5 gibt es die Laufvariable i nicht mehr. Sie gilt nur in der for-Anweisung, also in den Zeilen 2 bis 4. Braucht das Programm den letzten Wert nach der Schleife, deklariert es die Variable vor der Schleife, wie in Schritt 3 bei der Schleife ohne Init-Anweisung.' },
+    { name: 'um eins daneben', zeilen: ['// zehn Zeilen gewünscht', 'for i := 1; i < 10; i++ {', V4 + 'fmt.Println(i)', '}'], marke: 2,
+      ausgabe: ['1', '2', '3', '4', '5', '6', '7', '8', '9'],
+      text: 'Go übersetzt das Programm, aber es gibt nur neun Zeilen aus. Die Schleife beginnt bei 1 und vergleicht mit <. Hat i den Wert 10, ergibt 10 < 10 schon false. Für zehn Zeilen braucht die Schleife i <= 10 oder den Startwert 0.' },
+    { name: 'Gleitkommazahl als Zähler', zeilen: ['for x := 0.0; x < 1.0; x += 0.1 {', V4 + 'fmt.Println(x)', '}'], marke: 1,
+      ausgabe: ['0', '0.1', '0.2', '0.30000000000000004', '0.4', '0.5', '0.6', '0.7', '0.7999999999999999', '0.8999999999999999', '0.9999999999999999'],
+      text: 'Go übersetzt das Programm. Gemeint waren zehn Zeilen von 0 bis 0.9, ausgegeben werden elf. 0.1 ist als float64 nur eine Näherung, und mit jedem Schritt summieren sich die Fehler. Nach zehn Schritten hat x den Wert 0.9999999999999999, und der ist kleiner als 1.0. Mit der Bedingung x != 1.0 würde die Schleife nie enden.' },
+    { name: 'Zehntel richtig zählen', zeilen: ['for i := 0; i < 10; i++ {', V4 + 'var x float64 = float64(i) / 10', V4 + 'fmt.Println(x)', '}'], marke: 2,
+      ausgabe: ['0', '0.1', '0.2', '0.3', '0.4', '0.5', '0.6', '0.7', '0.8', '0.9'],
+      text: 'So zählt man in Zehnteln: Die Laufvariable i ist eine ganze Zahl und zählt genau zehnmal. Erst im Schleifenrumpf entsteht x, aus i geteilt durch 10. Jeder Wert entsteht so mit einer einzigen Rechnung, und keine Fehler summieren sich.' },
+    { name: 'Komma statt Semikolon', zeilen: ['for i := 1, i <= 3, i++ {', V4 + 'fmt.Println(i)', '}'], marke: 1,
+      meldung: 'syntax error: unexpected ++, expected {',
+      text: 'Die Teile der for-Klausel trennt ein Semikolon. Mit Kommas erkennt Go die drei Teile nicht. Es liest i := 1, i <= 3, i als eine einzige Anweisung und erwartet danach die öffnende Klammer { des Schleifenrumpfs. Stattdessen folgt ++.' }
+  ];
+  let falle = 0;
+  function zeigeFalle() {
+    const f = FALLEN[falle];
+    el('s-knoepfe').innerHTML = FALLEN.map((x, i) => '<button type="button" class="wahl' + (i === falle ? ' gewaehlt' : '') + '" data-falle="' + i + '">' + esc(x.name) + '</button>').join('');
+    el('s-programm').innerHTML = schlicht(f.zeilen, f.marke);
+    el('s-art').textContent = f.meldung ? 'Meldung des Compilers' : 'Ausgabe';
+    el('s-ergebnis').textContent = f.meldung || f.ausgabe.join(NL);
+    el('s-ergebnis').classList.toggle('fehler', !!f.meldung);
+    el('s-text').innerHTML = '<p>' + esc(f.text) + '</p>';
+  }
+
+  // ---------- Schritt 5: welche Schleife? ----------
+  // Jede Möglichkeit ist mit Go 1.26.10 übersetzt. Mehrzeilige Möglichkeiten trennt NL.
+  const PRAXIS = [
+    { aufgabe: 'Zehnmal etwas ausgeben', moeglich: [
+      { code: 'for i := 0; i < 10; i++ {', urteil: 'empfohlen', text: 'Startwert 0 mit <: Die Schleife läuft zehnmal, für i von 0 bis 9. In Go ist diese Form die häufigste.' },
+      { code: 'for i := 1; i <= 10; i++ {', urteil: 'auch gut', text: 'Startwert 1 mit <=: zehn Durchläufe, für i von 1 bis 10. Diese Form passt, wenn das Programm die Werte 1 bis 10 selbst braucht.' },
+      { code: 'for i := 1; i < 10; i++ {', urteil: 'falsch, nur neun Durchläufe', text: 'Startwert 1 und Vergleich mit < passen nicht zusammen. Die Schleife läuft nur für i von 1 bis 9.' },
+      { code: 'for i := 0; i <= 10; i++ {', urteil: 'falsch, elf Durchläufe', text: 'Startwert 0 und Vergleich mit <= passen nicht zusammen. Die Schleife läuft für i von 0 bis 10, also elfmal.' }] },
+    { aufgabe: 'Von 10 bis 1 herunterzählen', moeglich: [
+      { code: 'for i := 10; i >= 1; i-- {', urteil: 'empfohlen', text: 'Startwert, Vergleich und Post-Anweisung sind umgedreht. Die Schleife läuft zehnmal, für i von 10 bis 1.' },
+      { code: 'for i := 10; i <= 1; i-- {', urteil: 'falsch, kein Durchlauf', text: 'Der Vergleich ist stehen geblieben. 10 <= 1 ergibt schon bei der ersten Prüfung false, und die Schleife läuft kein einziges Mal.' }] },
+    { aufgabe: 'Die Zahlen 1, 3 und 5 ausgeben', moeglich: [
+      { code: 'for i := 1; i <= 5; i += 2 {' + NL + V4 + 'fmt.Println(i)' + NL + '}', urteil: 'empfohlen', text: 'Die Schrittweite steht in der Post-Anweisung. Wer die erste Zeile liest, sieht sofort: von 1 bis 5 in Zweierschritten.' },
+      { code: 'for i := 1; i <= 5; i++ {' + NL + V4 + 'fmt.Println(i)' + NL + V4 + 'i++' + NL + '}', urteil: 'unübersichtlich', text: 'Go übersetzt die Schleife, und sie gibt ebenfalls 1, 3 und 5 aus. Aber der Schleifenrumpf ändert die Laufvariable zusätzlich. Die erste Zeile verspricht Einerschritte, tatsächlich sind es Zweierschritte.' }] },
+    { aufgabe: 'Halbieren, bis die Zahl höchstens 1 ist', moeglich: [
+      { code: 'for n > 1 {' + NL + V4 + 'n /= 2' + NL + '}', urteil: 'empfohlen', text: 'Wie oft das Programm halbiert, steht vorher nicht fest. Dafür passt die for-Anweisung mit Bedingung. Mit n := 100 endet die Schleife, wenn n den Wert 1 hat.' },
+      { code: 'for i := 0; n > 1; i++ {' + NL + V4 + 'n /= 2' + NL + '}', urteil: 'unpassend', text: 'Go übersetzt die Schleife. Die Laufvariable i zählt aber nur mit, das Programm braucht ihren Wert nicht. Die for-Klausel weckt hier den falschen Eindruck einer zählenden Schleife.' }] }
+  ];
+  const PR = { aufgabe: 0, wahl: 0 };
+  function zeigePraxis() {
+    const a = PRAXIS[PR.aufgabe], m = a.moeglich[PR.wahl];
+    el('p-aufgaben').innerHTML = PRAXIS.map((x, i) => '<button type="button" class="wahl' + (i === PR.aufgabe ? ' gewaehlt' : '') + '" data-paufgabe="' + i + '">' + esc(x.aufgabe) + '</button>').join('');
+    el('p-moeglichkeiten').innerHTML = a.moeglich.map((x, i) => '<button type="button" class="wahl code' + (i === PR.wahl ? ' gewaehlt' : '') + '" data-pwahl="' + i + '">' + esc(x.code) + '</button>').join('');
+    el('p-go').textContent = 'ja';
+    el('p-urteil').textContent = m.urteil;
+    el('p-urteil').classList.toggle('fehler', m.urteil !== 'empfohlen' && m.urteil !== 'auch gut');
+    el('p-text').innerHTML = '<p>' + esc(m.text) + '</p>';
+  }
+
+  // ---------- Reiter ----------
+  // Jede Stufe hat eine eigene Adresse, zum Beispiel …interaktiv.html#ablauf
+  const ANKER = ['stand', 'worum', 'form', 'ablauf', 'varianten', 'fallstricke', 'praxis', 'quiz', 'ausprobieren', 'kurstext'];
+  let aktuell = 0;                                                     // Nummer der sichtbaren Stufe
+  function zeigeStufe(nummer, nachOben) {
+    const gewechselt = nummer !== aktuell;
+    aktuell = nummer;
+    if (gewechselt) Kurslotse.schrittGewechselt();                     // die Antworten gehören zum Schritt davor
+    document.querySelectorAll('.stufe').forEach(s => s.classList.toggle('active', s.id === 'stufe-' + nummer));
+    document.querySelectorAll('.tab').forEach(k => k.classList.toggle('active', Number(k.dataset.stufe) === nummer));
+    if (nachOben) {
+      history.replaceState(null, '', '#' + ANKER[nummer]);
+      (function () { const r = document.querySelector('.tabs'); if (r && r.getBoundingClientRect().top < 0) r.scrollIntoView({ behavior: 'smooth', block: 'start' }); })();
+    }
+  }
+  const stufeAusAdresse = () => Math.max(0, ANKER.indexOf(location.hash.slice(1)));
+  window.addEventListener('hashchange', () => zeigeStufe(stufeAusAdresse(), false));
+
+  // ---------- Bedienung ----------
+  document.addEventListener('click', ev => {
+    const t = ev.target;
+    let k;
+    if ((k = t.closest('[data-stufe], [data-gehe]'))) {
+      zeigeStufe(Number(k.dataset.stufe !== undefined ? k.dataset.stufe : k.dataset.gehe), true);
+      return;
+    }
+    if ((k = t.closest('[data-ablauf]'))) {
+      if (k.dataset.programm !== undefined) { A.p = Number(k.dataset.programm); A.k = 0; zeigeAblauf(); }
+      else tuAblauf(k.dataset.tu);
+    }
+    else if ((k = t.closest('[data-teil]'))) { teil = Number(k.dataset.teil); zeigeTeil(); }
+    else if ((k = t.closest('[data-variante]'))) { variante = Number(k.dataset.variante); zeigeVariante(); }
+    else if ((k = t.closest('[data-falle]'))) { falle = Number(k.dataset.falle); zeigeFalle(); }
+    else if ((k = t.closest('[data-paufgabe]'))) { PR.aufgabe = Number(k.dataset.paufgabe); PR.wahl = 0; zeigePraxis(); }
+    else if ((k = t.closest('[data-pwahl]'))) { PR.wahl = Number(k.dataset.pwahl); zeigePraxis(); }
+    else return;
+    Kurslotse.standGeaendert();
+  });
+
+  // ---------- Schritt 7: selbst ausprobieren ----------
+  // Eingerückt mit einem Tabulator wie im Editor. Was Go 1.26.10 meldet oder ausgibt.
+  const PROG = zeilen => 'package main' + NL + NL + 'import "fmt"' + NL + NL + 'func main() {' + NL + zeilen.map(z => TAB + z + NL).join('') + '}' + NL;
+  const KOPF = 'fmt.Println("Radius   Fläche   Umfang")';
+  const ZEILE_D = 'fmt.Printf("%6d %8.3f %8.3f' + BS + 'n", r, flaeche, umfang)';
+  const ZEILE_F = 'fmt.Printf("%6.1f %8.3f %8.3f' + BS + 'n", radius, flaeche, umfang)';
+  const probe = Ausprobieren.einrichten({
+    ziel: el('werkstatt'),
+    reiter: document.querySelector('.tab[data-stufe="8"]'),
+    fassungen: [
+      { name: 'Kreistabelle', code: PROG(['const pi = 3.14159', KOPF, 'for r := 1; r <= 10; r++ {', TAB + 'var radius float64 = float64(r)', TAB + 'var flaeche float64 = pi * radius * radius', TAB + 'var umfang float64 = 2 * pi * radius', TAB + ZEILE_D, '}']),
+        ergebnis: { ausgabe: ['Radius   Fläche   Umfang', '     1    3.142    6.283', '     2   12.566   12.566', '     3   28.274   18.850', '     4   50.265   25.133', '     5   78.540   31.416', '     6  113.097   37.699', '     7  153.938   43.982', '     8  201.062   50.265', '     9  254.469   56.549', '    10  314.159   62.832'].join(NL) + NL } },
+      { name: 'Gerade Radien bis 20', code: PROG(['const pi = 3.14159', KOPF, 'for r := 2; r <= 20; r += 2 {', TAB + 'var radius float64 = float64(r)', TAB + 'var flaeche float64 = pi * radius * radius', TAB + 'var umfang float64 = 2 * pi * radius', TAB + ZEILE_D, '}']),
+        ergebnis: { ausgabe: ['Radius   Fläche   Umfang', '     2   12.566   12.566', '     4   50.265   25.133', '     6  113.097   37.699', '     8  201.062   50.265', '    10  314.159   62.832', '    12  452.389   75.398', '    14  615.752   87.965', '    16  804.247  100.531', '    18 1017.875  113.097', '    20 1256.636  125.664'].join(NL) + NL } },
+      { name: 'Radien in Zehnteln', code: PROG(['const pi = 3.14159', KOPF, 'for r := 1; r <= 10; r++ {', TAB + 'var radius float64 = float64(r) / 10', TAB + 'var flaeche float64 = pi * radius * radius', TAB + 'var umfang float64 = 2 * pi * radius', TAB + ZEILE_F, '}']),
+        ergebnis: { ausgabe: ['Radius   Fläche   Umfang', '   0.1    0.031    0.628', '   0.2    0.126    1.257', '   0.3    0.283    1.885', '   0.4    0.503    2.513', '   0.5    0.785    3.142', '   0.6    1.131    3.770', '   0.7    1.539    4.398', '   0.8    2.011    5.027', '   0.9    2.545    5.655', '   1.0    3.142    6.283'].join(NL) + NL } },
+      { name: 'Radius als int', code: PROG(['const pi = 3.14159', KOPF, 'for r := 1; r <= 10; r++ {', TAB + 'var flaeche float64 = pi * r * r', TAB + 'var umfang float64 = 2 * pi * r', TAB + ZEILE_D, '}']),
+        ergebnis: { meldungen: ['.' + BS + 'main.go:9:25: pi (untyped float constant 3.14159) truncated to int', '.' + BS + 'main.go:10:24: 2 * pi (untyped float constant 6.28318) truncated to int'] } }
+    ],
+    beiAenderung: () => { if (aktuell === 8) Kurslotse.standGeaendert(); }
+  });
+
+  // ---------- Schritt 6: Quiz ----------
+  // f: Frage, c: Code zur Frage, a: Antworten, r: Index der richtigen Antwort, l: Begründung
+  const FRAGEN = [
+    { f: 'Was gibt das Programm aus? Die Zeilen stehen im Rumpf von main.', c: 'for i := 2; i <= 8; i += 3 {' + NL + V4 + 'fmt.Println(i)' + NL + '}', a: ['2, 5 und 8', '2 und 5', '2, 5, 8 und 11', '3, 6 und 9'], r: 0,
+      l: 'i beginnt bei 2 und wächst jedes Mal um 3: 2, 5, 8. Danach hat i den Wert 11, und 11 <= 8 ergibt false. Die 11 gibt das Programm deshalb nicht aus.' },
+    { f: 'Wie oft prüft das Programm die Schleifenbedingung?', c: 'for i := 0; i < 4; i++ {' + NL + V4 + 'fmt.Println(i)' + NL + '}', a: ['dreimal', 'viermal', 'fünfmal', 'sechsmal'], r: 2,
+      l: 'Der Schleifenrumpf läuft viermal, für i von 0 bis 3. Vor jedem Durchlauf prüft das Programm die Schleifenbedingung. Dazu kommt die letzte Prüfung 4 < 4, die false ergibt. Das sind fünf Prüfungen.' },
+    { f: 'Welche Zeile übersetzt Go?', a: ['for i := 0, i < 3, i++ {', 'for (i := 0; i < 3; i++) {', 'for i := 0; i < 3; i++ {', 'for var i = 0; i < 3; i++ {'], r: 2,
+      l: 'Die Teile der for-Klausel trennt ein Semikolon, und um die Klausel stehen keine runden Klammern. In der Init-Anweisung ist var nicht erlaubt, Go meldet zu D: syntax error: var declaration not allowed in for initializer.' },
+    { f: 'Was gibt das Programm aus? Die Zeilen stehen im Rumpf von main.', c: 'summe := 0' + NL + 'for i := 1; i <= 3; i++ {' + NL + V4 + 'summe += i' + NL + '}' + NL + 'fmt.Println(summe, i)', a: ['6 3', '6 4', '6 0', 'Go übersetzt das Programm nicht.'], r: 3,
+      l: 'Die Laufvariable i gilt nur in der for-Anweisung. In der letzten Zeile gibt es sie nicht mehr, Go meldet: undefined: i. Wer 6 4 gewählt hat, kennt den Ablauf richtig, denn nach der Schleife hätte i den Wert 4. Nur gibt es i dort nicht mehr.' }
+  ];
+  const Q = { wahl: [] };
+  function zeichneQuiz() {
+    el('quiz').innerHTML = FRAGEN.map((q, i) => {
+      const w = Q.wahl[i];
+      return '<div class="qfrage"><h3>Frage ' + (i + 1) + ': ' + esc(q.f) + '</h3>' + (q.c ? '<pre>' + esc(q.c) + '</pre>' : '') + '<div class="qwahl">' +
+        q.a.map((t, k) => '<button type="button" data-frage="' + i + '" data-antwort="' + k + '" class="' + (w === undefined ? '' : k === q.r ? 'richtig' : k === w ? 'falsch' : '') + '"' + (w === undefined ? '' : ' disabled') + '>' + 'ABCD'[k] + ') ' + esc(t) + '</button>').join('') + '</div>' +
+        (w === undefined ? '' : '<div class="qloesung">' + (w === q.r ? 'Richtig. ' : 'Falsch, richtig ist ' + 'ABCD'[q.r] + '. ') + esc(q.l) + '</div>') + '</div>';
+    }).join('');
+  }
+  el('quiz').addEventListener('click', ev => {
+    const k = ev.target.closest('[data-frage]');
+    if (!k || Q.wahl[k.dataset.frage] !== undefined) return;
+    Q.wahl[k.dataset.frage] = Number(k.dataset.antwort);
+    zeichneQuiz();
+    Kurslotse.standGeaendert();
+  });
+  function quizStand() {
+    const t = ['Der Schritt zeigt vier Fragen mit je vier Antworten. Nach einem Klick auf eine Antwort steht darunter, ob sie stimmt und warum. Eine Antwort lässt sich nicht ändern, bis die Seite neu geladen wird.'];
+    FRAGEN.forEach((q, i) => {
+      const w = Q.wahl[i];
+      t.push('Frage ' + (i + 1) + ': ' + q.f + (q.c ? ' Code: ' + q.c.split(NL).map(z => z.trim()).join(' ; ') : '') + ' Antworten: ' + q.a.map((x, k) => 'ABCD'[k] + ') ' + x).join(', ') + '. ' +
+        (w === undefined ? 'Noch nicht beantwortet. Die Lösung nennt die Leiste nicht, sie gibt einen Hinweis.' : 'Gewählt: ' + 'ABCD'[w] + ', ' + (w === q.r ? 'richtig.' : 'falsch, richtig ist ' + 'ABCD'[q.r] + '.') + ' Begründung auf der Seite: ' + q.l));
+    });
+    return t;
+  }
+  zeichneQuiz();
+
+  // ---------- Kurslotse ----------
+  // Der Dialog selbst steht in kurslotse.js. Hier steht, was nur diese Seite weiß.
+  const SCHRITTE = ['Wo wir stehen', 'Worum es geht', 'Schritt 1: Form', 'Schritt 2: Ablauf', 'Schritt 3: Varianten', 'Schritt 4: Fallstricke', 'Schritt 5: Aus der Praxis', 'Schritt 6: Quiz', 'Schritt 7: Selbst ausprobieren', 'Schritt 8: Bezug zum Kurstext'];
+
+  // Der Stand der Demo in Sätzen, wie ihn das Sprachmodell lesen soll
+  function stand() {
+    if (aktuell === 0) return ['Dieser Schritt hat keine Demo. Er stellt vier Fragen zum Vorwissen aus den Lektionen „Die for-Anweisung mit Bedingung“, „Zuweisungen“ und „Gleitkommazahlen“, jede mit einer aufklappbaren Auflösung. Die vierte Frage zeigt das Programm „Kreis“ aus der Lektion „Gleitkommazahlen“ und fragt, was eine Schleife daran verbessert.'];
+    if (aktuell === 1) return ['Dieser Schritt hat keine Demo. In diesem Schritt lässt sich nichts ausprobieren.'];
+    if (aktuell === 2) {
+      const t = TEILE[teil];
+      return ['Gewählt ist der Teil „' + t.name + '“. Gelb markiert ist in beiden Programmen das Stück ' + t.stueck + '.',
+        'Links, im Programm mit Bedingung, steht es ' + t.alt + '. Rechts, im Programm mit for-Klausel, steht es ' + t.neu + '.',
+        'Links: ' + ALT.map(z => z.trim()).join(' ; ') + '. Rechts: ' + NEU.map(z => z.trim()).join(' ; ') + '.',
+        'Dazu sagt die Seite: ' + t.text,
+        'Wählbar sind nur die vier Teile Init-Anweisung, Schleifenbedingung, Schleifenrumpf und Post-Anweisung. Die Demo führt die Programme nicht aus.'];
+    }
+    if (aktuell === 3) return ablaufStand();
+    if (aktuell === 4) {
+      const v = VARIANTEN[variante];
+      return ['Gewählt ist die Schleife „' + v.name + '“. Ihre Zeilen im Rumpf von main: ' + v.zeilen.map(z => z.trim()).join(' ; '),
+        'Der Schleifenrumpf läuft ' + mal(v.durch) + '. Die Ausgabe: ' + zeilenVon(v).join(' ; ') + '.',
+        'Dazu sagt die Seite: ' + v.text,
+        'Wählbar sind nur die Schleifen ' + VARIANTEN.map(x => '„' + x.name + '“').join(', ') + '. Ein Eingabefeld gibt es nicht.'];
+    }
+    if (aktuell === 5) {
+      const f = FALLEN[falle];
+      return ['Gewählt ist das Programm „' + f.name + '“. Seine Zeilen im Rumpf von main: ' + f.zeilen.map((z, i) => (i + 1) + ': ' + z.trim()).join(' | ') + '. Gelb markiert ist Zeile ' + f.marke + '.',
+        f.meldung ? 'Go übersetzt das Programm nicht. Die Meldung des Compilers: ' + f.meldung : 'Go übersetzt das Programm. Die Ausgabe: ' + f.ausgabe.join(' ; ') + '.',
+        'Dazu sagt die Seite: ' + f.text,
+        'Wählbar sind nur die Programme ' + FALLEN.map(x => '„' + x.name + '“').join(', ') + '. Ein Eingabefeld gibt es nicht.'];
+    }
+    if (aktuell === 6) {
+      const a = PRAXIS[PR.aufgabe], m = a.moeglich[PR.wahl];
+      return ['Gewählt ist die Aufgabe „' + a.aufgabe + '“ und die Möglichkeit: ' + m.code.split(NL).map(z => z.trim()).join(' ; '),
+        'Go übersetzt sie. Die Einschätzung der Seite nach den Faustregeln: ' + m.urteil + '.',
+        'Dazu sagt die Seite: ' + m.text,
+        'Die Aufgaben: ' + PRAXIS.map(x => '„' + x.aufgabe + '“ mit den Möglichkeiten ' + x.moeglich.map(y => y.code.split(NL).map(z => z.trim()).join(' ; ') + ' (' + y.urteil + ')').join(', ')).join('; ') + '.'];
+    }
+    if (aktuell === 7) return quizStand();
+    if (aktuell === 8) return probe.stand();
+    return ['Dieser Schritt hat keine Demo. Er ordnet die Schritte der Lektion dem Kurstext zu.'];
+  }
+  // Der Stand in einer Zeile, sie steht über dem Eingabefeld des Dialogs
+  function kurz() {
+    if (aktuell === 2) return TEILE[teil].name;
+    if (aktuell === 3) { const e = lauf(ABLAEUFE[A.p])[A.k]; return ABLAEUFE[A.p].name + ', Zeile ' + e.z + (e.teil ? ', ' + e.teil : ''); }
+    if (aktuell === 4) return VARIANTEN[variante].name;
+    if (aktuell === 5) return FALLEN[falle].name;
+    if (aktuell === 6) return PRAXIS[PR.aufgabe].aufgabe + ': ' + PRAXIS[PR.aufgabe].moeglich[PR.wahl].code.split(NL)[0];
+    if (aktuell === 7) return Q.wahl.filter(w => w !== undefined).length + ' von ' + FRAGEN.length + ' Fragen beantwortet';
+    if (aktuell === 8) return probe.kurz();
+    return '';
+  }
+
+  zeigeTeil(); zeigeAblauf(); zeigeVariante(); zeigeFalle(); zeigePraxis();
+  zeigeStufe(stufeAusAdresse(), false);
+  Kurslotse.einrichten({
+    titel: 'Die for-Anweisung mit for-Klausel',
+    thema: 'for-Anweisung mit for-Klausel, Init-Anweisung, Schleifenbedingung, Post-Anweisung, Laufvariable, Varianten der for-Anweisung, Gültigkeitsbereich der Laufvariable',
+    bezug: 'Kurstext v3.0.6, Abschnitt 5.5.3.2, Seiten 142–146',
+    beschreibung: '../kurslotse/kap5-anweisungen/go_k5_for_schleife_klausel_interaktiv.md',
+    reiter: () => ANKER[aktuell],
+    schritt: () => SCHRITTE[aktuell],
+    sichtbar: () => el('stufe-' + aktuell),
+    stand: stand,
+    kurz: kurz,
+    beispiel: 'Wann genau läuft die Post-Anweisung?'
+  });
+})();
+</script>
+</body>
+</html>

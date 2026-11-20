@@ -1,0 +1,820 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="abschnitt" content="4.5">
+  <title>Wahrheitswerte in Go</title>
+  <link rel="stylesheet" href="../stil.css">
+  <style>
+    :root { --bg:#f7f9fc;--card:#fff;--text:#1f2937;--muted:#4b5563;--line:#e5e7eb;--accent:#0f766e;--wahr:#0f766e;--wahr-bg:#d1fae5;--falsch:#b91c1c;--falsch-bg:#fee2e2;--aus:#6b7280;--aus-bg:#f3f4f6;--rot:#dc2626;--highlight:#fef3c7; }
+    .container { max-width:1200px; }
+    .hero p { opacity:.96; }
+    h3 { margin:18px 0 8px; }
+    code { color:inherit;font-family:Consolas,"Courier New",monospace;font-size:.92rem; }
+    pre { margin:10px 0;background:#1e293b;color:#e2e8f0;border-radius:8px;padding:14px;font-family:Consolas,monospace;font-size:.95rem;line-height:1.5;white-space:pre;overflow-x:auto; }
+    .hinweis { margin:12px 0; }
+    .frage { border-left:4px solid #1e40af;background:#eff6ff;border-radius:8px;padding:12px 14px;margin:12px 0; }
+    .frage ol { margin:6px 0 0; }
+    button { border:1px solid var(--line);border-radius:8px;padding:9px 14px;font-weight:600;cursor:pointer;font-size:.95rem;background:#f3f4f6;color:#111827;font-family:inherit; }
+    button:hover { background:#e5e7eb; }
+    button.code:hover { background:#374151; }
+    button.aktiv { background:var(--accent);color:#fff;border-color:var(--accent); }
+    button.code.aktiv { outline:3px solid #34d399;outline-offset:1px; }
+    button:disabled { opacity:.5;cursor:default; }
+    button.code { font-family:Consolas,monospace; }
+    button:focus-visible,a:focus-visible { outline:2px solid var(--accent);outline-offset:2px; }
+    .zeile { display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0; }
+    .zeile .name { color:var(--muted);font-size:.95rem; }
+    .tabellenrahmen { overflow-x:auto; }
+    table.text { margin:12px 0;font-size:.95rem; }
+    table.text th,table.text td { vertical-align:top; }
+    table.text th { font-weight:600; }
+    table.text td.zahl { font-family:Consolas,monospace;white-space:nowrap; }
+    table.text td code { white-space:nowrap; }
+    .legende { color:var(--muted);font-size:.88rem;margin-top:8px; }
+
+    /* Wahrheitswerte farbig: grün wahr, rot falsch */
+    .feld { padding:16px;background:#f8fafc;border:1px solid var(--line);border-radius:10px;margin:12px 0;overflow-x:auto; }
+    .marke { display:inline-block;padding:1px 10px;border-radius:6px;font-weight:700;border:2px solid;font-family:Consolas,monospace; }
+    .marke.wahr { background:var(--wahr-bg);border-color:var(--wahr);color:var(--wahr); }
+    .marke.falsch { background:var(--falsch-bg);border-color:var(--falsch);color:var(--falsch); }
+    .meldung { padding:10px 14px;border-radius:8px;border-left:4px solid var(--accent);background:#f0fdfa;margin:10px 0; }
+    .meldung.fehler { border-left-color:var(--rot);background:#fef2f2; }
+    .meldung p { margin:0 0 6px; } .meldung p:last-child { margin-bottom:0; }
+    .werte { display:flex;gap:18px;flex-wrap:wrap;align-items:center;font-family:Consolas,monospace;font-size:1.15rem; }
+    .werte strong { color:var(--accent);font-size:1.4rem; }
+    /* Schritt 3: die Teile eines verknüpften Ausdrucks */
+    .teile { display:flex;flex-wrap:wrap;gap:10px;align-items:stretch;margin:12px 0; }
+    .teile > div { background:#fff;border:2px solid #1e40af;border-radius:8px;padding:8px 12px;min-width:140px; }
+    .teile > div.op { border:none;background:none;min-width:0;align-self:center;font-family:Consolas,monospace;font-size:1.3rem;font-weight:700;padding:0 2px; }
+    .teile span { display:block;font-family:Consolas,monospace;font-size:1.02rem;margin-top:2px; }
+    .teile small { color:var(--muted); }
+    /* Schritt 4: Schritte der Auswertung */
+    .ausdruck { font-family:Consolas,monospace;font-size:1.3rem;font-weight:700;display:flex;justify-content:center;gap:10px;flex-wrap:wrap;align-items:center;margin:4px 0 12px; }
+    .teil { padding:6px 12px;border-radius:8px;border:2px solid #cbd5e1;background:#fff; }
+    .teil.wahr { background:var(--wahr-bg);border-color:var(--wahr); }
+    .teil.falsch { background:var(--falsch-bg);border-color:var(--falsch); }
+    .teil.aus { background:var(--aus-bg);border-color:#9ca3af;color:#9ca3af;text-decoration:line-through; }
+    .teil.abbruch { background:#111827;border-color:#111827;color:#fca5a5; }
+    .schritt { padding:10px 14px;border-radius:8px;border-left:4px solid #cbd5e1;background:#fff;margin:8px 0; }
+    .schritt.wahr { border-left-color:var(--wahr); }
+    .schritt.falsch { border-left-color:var(--falsch); }
+    .schritt.aus { border-left-color:#9ca3af;color:var(--aus);background:var(--aus-bg); }
+    .schritt.abbruch { border-left-color:#111827;background:#fef2f2; }
+    .schluss { padding:10px 14px;border-radius:8px;margin-top:10px;text-align:center;font-weight:700; }
+    .schluss.wahr { background:var(--wahr-bg);color:var(--wahr); }
+    .schluss.falsch { background:var(--falsch-bg);color:var(--falsch); }
+    .schluss.abbruch { background:#111827;color:#fca5a5; }
+    .falle { border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:12px 0;background:#fff; }
+    .falle h3 { margin:0 0 6px; }
+    /* Quiz in Schritt 7 */
+    .qfrage { border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:12px 0;background:#fff; }
+    .qfrage h3 { margin:0 0 8px;font-size:1rem; }
+    .qwahl { display:grid;gap:6px; }
+    .qwahl button { text-align:left;font-weight:400; }
+    .qwahl button.richtig { background:var(--wahr-bg);border-color:var(--wahr); }
+    .qwahl button.falsch { background:#fef2f2;border-color:var(--rot); }
+    .qloesung { margin-top:8px;padding:8px 12px;border-radius:8px;background:#f8fafc;border-left:4px solid var(--accent); }
+    @media (max-width:600px) {
+      .feld { padding:10px 8px; }
+      .ausdruck { font-size:1.05rem; }
+      .teile > div { min-width:0;flex:1 1 100%; }
+      .werte { font-size:1rem; }
+      table.text th,table.text td { padding:6px 6px; }
+    }
+
+    /* Reiter und Stufen: sichtbar ist immer nur eine Stufe */
+    .tabs { display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px; }
+    .tab:hover { background:#ecfdf5; }
+    .tab.active { background:var(--accent);color:#fff;border-color:var(--accent); }
+    .stufe { display:none; }
+    .stufe.active { display:block; }
+    .nav { display:flex;justify-content:space-between;gap:10px;margin:6px 0 18px; }
+    .zurueck { display:inline-block;margin:4px 0 24px;color:var(--muted);font-size:.95rem; }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <div class="hero">
+    <h1>Wahrheitswerte</h1>
+    <p>Ein Vergleich wie <code>alter &gt;= 18</code> ist wahr oder falsch. Die Lektion zeigt den Typ <code>bool</code> für diese zwei Werte, wie du Vergleiche schreibst und verknüpfst und in welcher Reihenfolge Go sie auswertet.</p>
+  </div>
+
+  <div class="tabs" id="tabs">
+    <button type="button" class="tab active" data-stufe="0">Wo wir stehen</button>
+    <button type="button" class="tab" data-stufe="1">Worum es geht</button>
+    <button type="button" class="tab" data-stufe="2">1 Der Typ bool</button>
+    <button type="button" class="tab" data-stufe="3">2 Vergleichen</button>
+    <button type="button" class="tab" data-stufe="4">3 Verknüpfen</button>
+    <button type="button" class="tab" data-stufe="5">4 Kurzschluss-Auswertung</button>
+    <button type="button" class="tab" data-stufe="6">5 Fallstricke</button>
+    <button type="button" class="tab" data-stufe="7">6 Ausgabe</button>
+    <button type="button" class="tab" data-stufe="8">7 Quiz</button>
+    <button type="button" class="tab" data-stufe="9">8 Selbst ausprobieren</button>
+    <button type="button" class="tab" data-stufe="10">9 Bezug zum Kurstext</button>
+  </div>
+
+  <section class="stufe active" id="stufe-0">
+    <div class="card">
+      <h2>Wo wir stehen</h2>
+      <p>Diese Lektion baut auf der Lektion <a href="../kap3-einfuehrung/go_k3_erstes_programm_interaktiv.html">Das erste eigene Programm</a> auf. Beantworte die drei Fragen, bevor du weitergehst. Fällt dir eine Antwort nicht ein, lies dort noch einmal nach.</p>
+      <div class="frage"><strong>Was du schon kennst</strong>
+        <ol>
+          <li>Was gibt das Programm aus?
+            <pre>x := 7
+x = x + 3
+fmt.Println(x)</pre>
+            <details><summary>Auflösung</summary><code>10</code>. Die zweite Zeile rechnet mit dem alten Wert 7 und weist <code>x</code> das Ergebnis 10 zu.</details></li>
+          <li>Welchen Wert hat der Ausdruck <code>2 + 3*4</code>?
+            <details><summary>Auflösung</summary>14. Punkt vor Strich: Go rechnet zuerst 3 · 4 = 12 und dann 2 + 12.</details></li>
+          <li>Worin unterscheiden sich <code>x := 7</code> und <code>x = 7</code>?
+            <details><summary>Auflösung</summary><code>x := 7</code> deklariert eine neue Variable <code>x</code> und gibt ihr den Wert 7. <code>x = 7</code> weist einer Variable, die es schon gibt, den Wert 7 zu. Das Zeichen <code>=</code> brauchst du in Schritt 5 wieder.</details></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" disabled>Zurück</button>
+      <button type="button" class="knopf aktiv" data-gehe="1">Weiter zu „Worum es geht“</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-1">
+    <div class="card">
+      <h2>Worum es geht</h2>
+      <p>Ein Programm muss oft eine Frage beantworten: Ist die Person volljährig? Liegt die Uhrzeit in der Öffnungszeit? Ist das Jahr ein Schaltjahr? Die Antwort ist immer wahr oder falsch.</p>
+      <p>Für diese zwei Werte hat Go den Typ <code>bool</code>. Ein Wert dieses Typs heißt Wahrheitswert. Er entsteht meist aus einem Vergleich, und mehrere Vergleiche lassen sich zu einer Bedingung verknüpfen.</p>
+
+      <h3>Wie die Lektion vorgeht</h3>
+      <p>Die Lektion hat acht Schritte:</p>
+      <ul>
+        <li><strong>Schritt 1, Der Typ bool:</strong> die zwei Werte <code>true</code> und <code>false</code> in einer Variable.</li>
+        <li><strong>Schritt 2, Vergleichen:</strong> die sechs Vergleichsoperatoren für ganze Zahlen.</li>
+        <li><strong>Schritt 3, Verknüpfen:</strong> mehrere Vergleiche mit <code>&amp;&amp;</code>, <code>||</code> und <code>!</code> und die Reihenfolge, in der Go sie auswertet.</li>
+        <li><strong>Schritt 4, Kurzschluss-Auswertung:</strong> wann Go den rechten Teil eines Ausdrucks gar nicht mehr auswertet.</li>
+        <li><strong>Schritt 5, Fallstricke:</strong> vier kurze Programme, die sich anders verhalten als erwartet.</li>
+        <li><strong>Schritt 6, Ausgabe:</strong> wie <code>fmt.Println</code> und <code>fmt.Printf</code> einen Wahrheitswert ausgeben.</li>
+        <li><strong>Schritt 7, Quiz:</strong> vier Fragen zu dieser Lektion.</li>
+        <li><strong>Schritt 8, Selbst ausprobieren:</strong> ein Programm, das ausgibt, ob ein Jahr ein Schaltjahr ist.</li>
+      </ul>
+
+      <div class="hinweis">Auf dieser HTML-Seite läuft kein Go, der Browser rechnet. Die Programme und ihre Ausgaben sind mit Go 1.26 geprüft.</div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="0">Zurück zu „Wo wir stehen“</button>
+      <button type="button" class="knopf aktiv" data-gehe="2">Weiter zu Schritt 1</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-2">
+    <div class="card">
+      <h2>Schritt 1: Der Typ bool</h2>
+      <p>Der Typ <code>bool</code> hat genau zwei Werte: <code>true</code> für wahr und <code>false</code> für falsch. Beide sind in Go vordefinierte Konstanten. Du schreibst sie klein und ohne Anführungszeichen.</p>
+      <p>Eine Variable vom Typ <code>bool</code> deklarierst du wie eine Variable vom Typ <code>int</code>. Mit <code>var</code> gibst du den Typ selbst an, mit <code>:=</code> leitet Go ihn aus dem Wert ab:</p>
+      <pre>var regen bool = true
+sonne := false
+fmt.Println(regen, sonne)    // true false</pre>
+      <p>Einer Variable vom Typ <code>bool</code> kannst du nur <code>true</code> oder <code>false</code> zuweisen, weder eine Zahl noch Text. <code>fmt.Println</code> gibt den Wert als Wort <code>true</code> oder <code>false</code> aus.</p>
+
+      <h3>Ausprobieren: eine Variable vom Typ bool</h3>
+      <div class="zeile"><span class="name">Wert in der ersten Zeile:</span>
+        <button type="button" class="code" data-licht="true">true</button>
+        <button type="button" class="code" data-licht="false">false</button>
+        <button type="button" class="code" data-licht="0">0</button>
+        <button type="button" class="code" data-licht="&quot;true&quot;">"true"</button>
+      </div>
+      <pre id="code1"></pre>
+      <div class="meldung" id="aus1"></div>
+
+      <div class="frage"><strong>Teste dich</strong>
+        <ol>
+          <li>Was gibt das Programm aus?
+            <pre>var a bool = true
+a = false
+fmt.Println(a)</pre>
+            <details><summary>Auflösung</summary><code>false</code>. Die zweite Zeile weist <code>a</code> einen neuen Wert zu. <code>fmt.Println</code> gibt den Wert aus, den <code>a</code> danach hat.</details></li>
+          <li>Welchen Typ hat <code>fertig</code> nach <code>fertig := false</code>?
+            <details><summary>Auflösung</summary><code>bool</code>. Bei <code>:=</code> leitet Go den Typ aus dem Wert ab, und <code>false</code> ist ein Wahrheitswert.</details></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="1">Zurück zu „Worum es geht“</button>
+      <button type="button" class="knopf aktiv" data-gehe="3">Weiter zu Schritt 2</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-3">
+    <div class="card">
+      <h2>Schritt 2: Vergleichen</h2>
+      <p>Ein Vergleich prüft zwei Werte und liefert einen Wahrheitswert. Für ganze Zahlen gibt es sechs Vergleichsoperatoren:</p>
+      <div class="tabellenrahmen">
+      <table class="text">
+        <thead><tr><th>Operator</th><th>Der Vergleich ist <code>true</code>, wenn …</th></tr></thead>
+        <tbody>
+          <tr><td><code>a == b</code></td><td>beide Werte gleich sind</td></tr>
+          <tr><td><code>a != b</code></td><td>die Werte verschieden sind</td></tr>
+          <tr><td><code>a &lt; b</code></td><td>a kleiner als b ist</td></tr>
+          <tr><td><code>a &lt;= b</code></td><td>a kleiner als b oder gleich b ist</td></tr>
+          <tr><td><code>a &gt; b</code></td><td>a größer als b ist</td></tr>
+          <tr><td><code>a &gt;= b</code></td><td>a größer als b oder gleich b ist</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p><code>&lt;=</code> und <code>&gt;=</code> stehen für ≤ und ≥. Das Gleichheitszeichen steht immer hinten. Das Ergebnis eines Vergleichs kannst du ausgeben oder in einer Variable vom Typ <code>bool</code> speichern:</p>
+      <pre>alter := 17
+volljaehrig := alter &gt;= 18
+fmt.Println(volljaehrig)    // false</pre>
+      <p>Die Vergleichsoperatoren binden schwächer als <code>+</code>, <code>-</code>, <code>*</code> und <code>/</code>. In <code>10*5 == 70-20</code> berechnet Go zuerst beide Seiten und vergleicht dann 50 mit 50. Das Ergebnis ist <code>true</code>.</p>
+
+      <h3>Ausprobieren: zwei Zahlen, sechs Vergleiche</h3>
+      <div class="zeile">
+        <button type="button" class="code" data-ab="a-1">a - 1</button>
+        <button type="button" class="code" data-ab="a+1">a + 1</button>
+        <button type="button" class="code" data-ab="b-1">b - 1</button>
+        <button type="button" class="code" data-ab="b+1">b + 1</button>
+        <span class="name">Beispiele:</span>
+        <button type="button" class="code" data-paar="3,7">3 und 7</button>
+        <button type="button" class="code" data-paar="5,5">5 und 5</button>
+        <button type="button" class="code" data-paar="8,-2">8 und -2</button>
+      </div>
+      <div class="feld">
+        <div class="werte" id="werte2"></div>
+        <div class="tabellenrahmen">
+        <table class="text">
+          <thead><tr><th>Ausdruck</th><th>eingesetzt</th><th>Wert</th></tr></thead>
+          <tbody id="vergleiche2"></tbody>
+        </table>
+        </div>
+        <div class="legende">a und b reichen von −20 bis 20. Grün heißt <code>true</code>, rot heißt <code>false</code>.</div>
+      </div>
+
+      <div class="frage"><strong>Teste dich</strong>
+        <ol>
+          <li><code>x</code> hat den Wert 7. Welchen Wert hat <code>x*2 &gt;= 15</code>?
+            <details><summary>Auflösung</summary><code>false</code>. Go rechnet zuerst <code>x*2</code> = 14 und vergleicht dann: 14 ist nicht größer als 15 und nicht gleich 15.</details></li>
+          <li>Mit welchem Operator prüfst du, ob <code>punkte</code> höchstens 100 ist?
+            <details><summary>Auflösung</summary>Mit <code>&lt;=</code>: <code>punkte &lt;= 100</code>. „Höchstens 100“ heißt kleiner als 100 oder gleich 100.</details></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="2">Zurück zu Schritt 1</button>
+      <button type="button" class="knopf aktiv" data-gehe="4">Weiter zu Schritt 3</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-4">
+    <div class="card">
+      <h2>Schritt 3: Verknüpfen</h2>
+      <p>Drei logische Operatoren verknüpfen Wahrheitswerte zu einem neuen Wahrheitswert:</p>
+      <ul>
+        <li><strong><code>!a</code>, die Negation:</strong> kehrt den Wert um.</li>
+        <li><strong><code>a &amp;&amp; b</code>, die Konjunktion oder AND-Verknüpfung:</strong> ist <code>true</code>, wenn beide Operanden <code>true</code> sind.</li>
+        <li><strong><code>a || b</code>, die Disjunktion oder OR-Verknüpfung:</strong> ist <code>true</code>, wenn mindestens ein Operand <code>true</code> ist.</li>
+      </ul>
+      <p>Die Wahrheitstabelle zeigt alle vier Belegungen von <code>a</code> und <code>b</code>:</p>
+      <div class="tabellenrahmen">
+      <table class="text">
+        <thead><tr><th>a</th><th>b</th><th>!a</th><th>a &amp;&amp; b</th><th>a || b</th></tr></thead>
+        <tbody>
+          <tr><td class="zahl">false</td><td class="zahl">false</td><td class="zahl">true</td><td class="zahl">false</td><td class="zahl">false</td></tr>
+          <tr><td class="zahl">false</td><td class="zahl">true</td><td class="zahl">true</td><td class="zahl">false</td><td class="zahl">true</td></tr>
+          <tr><td class="zahl">true</td><td class="zahl">false</td><td class="zahl">false</td><td class="zahl">false</td><td class="zahl">true</td></tr>
+          <tr><td class="zahl">true</td><td class="zahl">true</td><td class="zahl">false</td><td class="zahl">true</td><td class="zahl">true</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p>Ein Bereich braucht zwei Vergleiche: <code>x &gt;= 0 &amp;&amp; x &lt;= 9</code> prüft, ob <code>x</code> zwischen 0 und 9 liegt. <code>x &lt; 0 || x &gt; 9</code> prüft, ob es außerhalb liegt.</p>
+
+      <h3>Was zuerst ausgewertet wird</h3>
+      <p>Die Bindungsstärke legt fest, welcher Operator seine Operanden zuerst bindet. Von stark nach schwach geordnet:</p>
+      <ol>
+        <li>die einstelligen Operatoren, zum Beispiel <code>!</code> und das Minus vor einer Zahl</li>
+        <li><code>*</code> und <code>/</code>, danach <code>+</code> und <code>-</code></li>
+        <li>die sechs Vergleichsoperatoren</li>
+        <li><code>&amp;&amp;</code></li>
+        <li><code>||</code></li>
+      </ol>
+      <p>Deshalb braucht <code>x &gt;= 0 &amp;&amp; x &lt;= 9</code> keine Klammern. Das <code>!</code> bindet dagegen am stärksten. Soll es einen ganzen Vergleich umkehren, muss der Vergleich in Klammern stehen: <code>!(x &gt;= 0 &amp;&amp; x &lt;= 9)</code>. Operatoren mit gleicher Bindungsstärke wertet Go von links nach rechts aus.</p>
+
+      <h3>Ausprobieren: Liegt x im Bereich?</h3>
+      <div class="zeile"><span class="name">Wert von x:</span>
+        <button type="button" class="code" data-x3="-3">-3</button>
+        <button type="button" class="code" data-x3="0">0</button>
+        <button type="button" class="code" data-x3="5">5</button>
+        <button type="button" class="code" data-x3="9">9</button>
+        <button type="button" class="code" data-x3="12">12</button>
+      </div>
+      <div class="zeile"><span class="name">Ausdruck:</span><span id="ausdruecke3" class="zeile" style="margin:0"></span></div>
+      <pre id="code3"></pre>
+      <div class="teile" id="teile3"></div>
+      <div class="meldung" id="aus3"></div>
+      <p class="legende">Die Demo zeigt den Wert beider Vergleiche. Go wertet den rechten Vergleich aber nicht immer aus: Steht das Ergebnis nach dem linken schon fest, lässt Go den rechten weg. Das zeigt Schritt 4.</p>
+
+      <div class="frage"><strong>Teste dich</strong>
+        <ol>
+          <li><code>x</code> hat den Wert 15. Welche Werte haben <code>x &gt;= 10 &amp;&amp; x &lt;= 20</code>, <code>x &lt; 10 || x &gt; 12</code> und <code>!(x &gt; 12)</code>?
+            <details><summary>Auflösung</summary><code>true</code>, <code>true</code> und <code>false</code>. Beim ersten Ausdruck sind beide Vergleiche wahr. Beim zweiten genügt der rechte Vergleich 15 &gt; 12. Beim dritten ist <code>x &gt; 12</code> wahr, und <code>!</code> kehrt das um.</details></li>
+          <li>Wie prüfst du, ob <code>tag</code> <em>nicht</em> zwischen 1 und 31 liegt?
+            <details><summary>Auflösung</summary>Mit <code>tag &lt; 1 || tag &gt; 31</code> oder mit <code>!(tag &gt;= 1 &amp;&amp; tag &lt;= 31)</code>. Beide Ausdrücke haben immer den gleichen Wert.</details></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="3">Zurück zu Schritt 2</button>
+      <button type="button" class="knopf aktiv" data-gehe="5">Weiter zu Schritt 4</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-5">
+    <div class="card">
+      <h2>Schritt 4: Kurzschluss-Auswertung</h2>
+      <p>Bei <code>a &amp;&amp; b</code> und <code>a || b</code> wertet Go immer zuerst den linken Operanden aus. Den rechten wertet es nur aus, wenn das Ergebnis danach noch nicht feststeht. Das nennt man Kurzschluss-Auswertung.</p>
+      <ul>
+        <li><strong>Bei <code>&amp;&amp;</code>:</strong> Ist der linke Operand <code>false</code>, ist der gesamte Ausdruck <code>false</code>. Go wertet den rechten Operanden dann gar nicht mehr aus.</li>
+        <li><strong>Bei <code>||</code>:</strong> Ist der linke Operand <code>true</code>, ist der gesamte Ausdruck <code>true</code>. Go wertet den rechten Operanden dann gar nicht mehr aus.</li>
+      </ul>
+      <p>Am Wert des Ausdrucks ändert das nichts. Es spart aber Rechenzeit, und der linke Teil kann den rechten schützen. In <code>x != 0 &amp;&amp; 100/x &gt; 10</code> teilt Go nur, wenn <code>x</code> nicht 0 ist. Eine Division durch 0 würde das Programm abbrechen.</p>
+
+      <h3>Ausprobieren: x wählen und die Reihenfolge tauschen</h3>
+      <div class="zeile"><span class="name">Wert von x:</span>
+        <button type="button" class="code" data-x4="0">0</button>
+        <button type="button" class="code" data-x4="5">5</button>
+        <button type="button" class="code" data-x4="10">10</button>
+        <button type="button" class="code" data-x4="20">20</button>
+      </div>
+      <div class="zeile"><span class="name">Reihenfolge:</span>
+        <button type="button" class="code" data-ord="0">x != 0 &amp;&amp; 100/x &gt; 10</button>
+        <button type="button" class="code" data-ord="1">100/x &gt; 10 &amp;&amp; x != 0</button>
+      </div>
+      <div class="feld">
+        <div class="ausdruck" id="ausdruck4"></div>
+        <div id="schritte4"></div>
+      </div>
+      <pre id="code4"></pre>
+      <div class="legende">Grün: Der Teil ist wahr. Rot: Der Teil ist falsch. Grau und durchgestrichen: Go wertet den Teil nicht aus. Schwarz: Bei diesem Teil bricht das Programm ab.</div>
+
+      <div class="frage"><strong>Teste dich</strong>
+        <ol>
+          <li><code>x</code> hat den Wert 4. Welchen Wert hat <code>x != 0 &amp;&amp; 100/x &gt; 10</code>, und wertet Go beide Operanden aus?
+            <details><summary>Auflösung</summary><code>true</code>, und Go wertet beide aus. Der linke Operand ist wahr, also entscheidet der rechte: 100 / 4 = 25, und 25 &gt; 10.</details></li>
+          <li><code>x</code> hat den Wert 0. Was liefert <code>x == 0 || 100/x &gt; 10</code>?
+            <details><summary>Auflösung</summary><code>true</code>, ohne Abbruch. Der linke Operand ist wahr, bei <code>||</code> steht das Ergebnis damit fest. Die Division findet nicht statt.</details></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="4">Zurück zu Schritt 3</button>
+      <button type="button" class="knopf aktiv" data-gehe="6">Weiter zu Schritt 5</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-6">
+    <div class="card">
+      <h2>Schritt 5: Fallstricke</h2>
+      <p>Überlege bei jedem Programm zuerst, was Go ausgibt oder meldet, und klappe dann die Auflösung auf. Die Zeilen stehen jeweils im Rumpf von <code>main</code>.</p>
+
+      <div class="falle">
+        <h3>= statt ==</h3>
+        <pre>x := 5
+fmt.Println(x = 5)</pre>
+        <details><summary>Auflösung</summary><p>Go übersetzt das Programm nicht und meldet <code>syntax error: unexpected = in argument list; possibly missing comma or )</code>. Ein einzelnes <code>=</code> steht für eine Zuweisung. Eine Zuweisung hat in Go keinen Wert und darf nicht als Argument stehen. Gemeint war der Vergleich <code>x == 5</code>; er liefert <code>true</code>.</p></details>
+      </div>
+
+      <div class="falle">
+        <h3>Der Vorrang von !</h3>
+        <pre>x := 3
+fmt.Println(!x &gt; 5)</pre>
+        <details><summary>Auflösung</summary><p>Go übersetzt das Programm nicht und meldet <code>invalid operation: operator ! not defined on x (variable of type int)</code>. Das <code>!</code> bindet stärker als <code>&gt;</code> und bezieht sich deshalb nur auf <code>x</code>. Eine Zahl lässt sich aber nicht umkehren. Richtig ist <code>!(x &gt; 5)</code>; das ergibt <code>true</code>.</p></details>
+      </div>
+
+      <div class="falle">
+        <h3>Ein Wahrheitswert ist keine Zahl</h3>
+        <pre>fertig := true
+fmt.Println(fertig == 1)</pre>
+        <details><summary>Auflösung</summary><p>Go übersetzt das Programm nicht und meldet <code>invalid operation: fertig == 1 (mismatched types bool and untyped int)</code>. Beide Seiten eines Vergleichs brauchen denselben Typ. Go wandelt einen Wahrheitswert nie von selbst in eine Zahl um. In C++ dagegen gilt <code>true</code> als 1 und <code>false</code> als 0. Auch <code>false &lt; true</code> übersetzt Go nicht, denn für <code>bool</code> gibt es nur <code>==</code> und <code>!=</code>.</p></details>
+      </div>
+
+      <div class="falle">
+        <h3>&amp;&amp; vor ||</h3>
+        <p>Gemeint ist: Ein Kind unter 6 Jahren oder ein Gast ab 65 Jahren kommt kostenlos hinein, aber nur mit Ausweis.</p>
+        <pre>alter := 4
+ausweis := false
+fmt.Println(alter &lt; 6 || alter &gt;= 65 &amp;&amp; ausweis)</pre>
+        <details><summary>Auflösung</summary><p>Ausgabe: <code>true</code>, obwohl das Kind keinen Ausweis hat. <code>&amp;&amp;</code> bindet stärker als <code>||</code>. Go liest den Ausdruck deshalb als <code>alter &lt; 6 || (alter &gt;= 65 &amp;&amp; ausweis)</code>, und <code>alter &lt; 6</code> ist wahr. Für das Gemeinte muss der linke Teil in Klammern stehen: <code>(alter &lt; 6 || alter &gt;= 65) &amp;&amp; ausweis</code> ergibt <code>false</code>.</p></details>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="5">Zurück zu Schritt 4</button>
+      <button type="button" class="knopf aktiv" data-gehe="7">Weiter zu Schritt 6</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-7">
+    <div class="card">
+      <h2>Schritt 6: Ausgabe</h2>
+      <p><code>fmt.Println</code> gibt einen Wahrheitswert als Wort aus, <code>true</code> oder <code>false</code>. Mit <code>fmt.Printf</code> und dem Verb <code>%v</code> erscheint er genauso. <code>%v</code> gibt jeden Wert im Standardformat seines Typs aus.</p>
+      <p>Ein Verb für Zahlen wie <code>%d</code> passt nicht zu <code>bool</code>. Go übersetzt das Programm trotzdem. Die Ausgabe zeigt dann anstelle des Werts einen Hinweis, der mit <code>%!</code> beginnt.</p>
+
+      <h3>Ausprobieren: ein Wahrheitswert, fünf Ausgaben</h3>
+      <div class="zeile"><span class="name">Wert von b:</span>
+        <button type="button" class="code" data-b6="true">true</button>
+        <button type="button" class="code" data-b6="false">false</button>
+      </div>
+      <div class="tabellenrahmen">
+      <table class="text">
+        <thead><tr><th>Anweisung</th><th>Ausgabe</th></tr></thead>
+        <tbody id="ausgabe6"></tbody>
+      </table>
+      </div>
+      <p>Alle Verben samt Mindestbreite und Genauigkeit zeigt die Lektion <a href="go_k4_printf_interaktiv.html">Formatierte Ausgabe mit fmt.Printf</a>.</p>
+
+      <div class="frage"><strong>Teste dich</strong>
+        <ol>
+          <li>Was gibt <code>fmt.Printf("%v und %v\n", 2 &gt; 3, !false)</code> aus?
+            <details><summary>Auflösung</summary><code>false und true</code>. <code>2 &gt; 3</code> ist falsch, <code>!false</code> ist wahr. Jedes <code>%v</code> wird der Reihe nach durch einen der Werte ersetzt.</details></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="6">Zurück zu Schritt 5</button>
+      <button type="button" class="knopf aktiv" data-gehe="8">Weiter zu Schritt 7</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-8">
+    <div class="card">
+      <h2>Schritt 7: Quiz</h2>
+      <p>Es folgen vier Fragen zu dieser Lektion. Wähle jeweils eine Antwort aus. Darunter erfährst du sofort, ob sie stimmt und warum.</p>
+      <div id="quiz"></div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="7">Zurück zu Schritt 6</button>
+      <button type="button" class="knopf aktiv" data-gehe="9">Weiter zu Schritt 8</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-9">
+    <div class="card">
+      <h2>Schritt 8: Selbst ausprobieren</h2>
+      <p>Hier findest du vier kleine Programme zu dieser Lektion. Wähle eines aus, überlege dir vorab die Ausgabe oder Fehlermeldung von Go und führe das Programm dann aus.</p>
+      <h3>Ist ein Jahr ein Schaltjahr?</h3>
+      <p>Ein Jahr ist ein Schaltjahr, wenn es sich durch 4 teilen lässt, aber nicht durch 100. Durch 400 teilbare Jahre sind trotzdem Schaltjahre. 2024 und 2000 sind Schaltjahre, 2023 und 1900 nicht.</p>
+      <p>Ob eine Zahl durch eine andere teilbar ist, prüft der Operator <code>%</code>. Er liefert den Rest einer ganzzahligen Division: <code>2024 % 4</code> ergibt 0, <code>2023 % 4</code> ergibt 3. Ist der Rest 0, ist die Zahl teilbar. <code>%</code> bindet so stark wie <code>*</code>. Mehr dazu zeigt die Lektion <a href="go_k4_division_rest_interaktiv.html">Rechnen mit Ganzzahlen: Division und Rest</a>.</p>
+      <p>Vorschläge zum Ausprobieren:</p>
+      <ul>
+        <li><strong>Andere Jahre:</strong> Setze im Programm „Schaltjahr“ für <code>jahr</code> die Werte 1900, 2000 und 2023 ein.</li>
+        <li><strong>Mit Klammern:</strong> Klammere im Programm „Schaltjahr“ zuerst den Teil vor <code>||</code>, dann stattdessen <code>jahr%100 != 0 || jahr%400 == 0</code>. Ändert sich die Ausgabe für 1900, 2000 und 2024?</li>
+        <li><strong>Reihenfolge tauschen:</strong> Vertausche im Programm „Division schützen“ die zwei Teile um <code>&amp;&amp;</code> und führe das Programm aus.</li>
+      </ul>
+      <div id="werkstatt"></div>
+      <p>Die Lektion speichert deine Eingaben nicht. Wenn du die HTML-Seite neu lädst, erscheint wieder das ursprüngliche Programm.</p>
+
+      <h3>Nächste Schritte</h3>
+      <ul>
+        <li><strong>Nächste Lektion:</strong> <a href="go_k4_bytes_zeichen_interaktiv.html">Bytes und Zeichen</a>.</li>
+        <li><strong>In Kapitel 5:</strong> In der Lektion <a href="../kap5-anweisungen/go_k5_if_interaktiv.html">Die if-Anweisung</a> gibt dein Programm zum Schaltjahr die Antwort in Worten aus.</li>
+        <li><strong>Exkurs:</strong> Wie ein Rechner AND, OR und NOT aus Schaltern aufbaut, zeigt die Lektion <a href="go_k4_schalter_interaktiv.html">Gatter aus Schaltern</a>.</li>
+        <li><strong>Vertiefung:</strong> Wie man Strings vergleicht, zeigt die Lektion <a href="go_k4_logische_operatoren_interaktiv.html">Logische Operatoren und Vergleiche</a>, die Kurzschluss-Auswertung mit einem Funktionsaufruf die Lektion <a href="go_k4_kurzschluss_interaktiv.html">Wahrheitswerte und Kurzschluss-Auswertung</a>.</li>
+        <li><strong>Quiz:</strong> <a href="go_k4_bool_vergleich_quiz.html">bool-Typ und Vergleichsoperatoren</a> und <a href="go_k4_logische_operatoren_quiz.html">Logische Operatoren</a>.</li>
+      </ul>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="8">Zurück zu Schritt 7</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-10">
+    <div class="card">
+      <h2>Schritt 9: Bezug zum Kurstext</h2>
+      <p>Die Lektion weicht von der Reihenfolge des Kurstexts ab. Sie fasst zusammen, was der Kurstext zum Typ <code>bool</code> erklärt, und ergänzt die Bindungsstärken aus Abschnitt 4.1. Die Tabelle nennt zu jedem Schritt den passenden Abschnitt und die Seiten zum Nachlesen. Außerdem zeigt sie, was aus dem Kurstext stammt und was die Lektion ergänzt.</p>
+      <div class="tabellenrahmen">
+      <table class="text">
+        <tr><th>Schritt</th><th>Abschnitt im Kurstext</th><th>Was aus dem Kurstext stammt</th><th>Was nicht im Kurstext steht</th></tr>
+        <tr><td>Wo wir stehen und Worum es geht</td><td>3.3.3, Seiten 29–30: <code>bool</code><br>3.3.6, Seiten 35–36: Punkt vor Strich<br>4.5, Seite 93: boolescher Datentyp</td><td>Dass der Typ <code>bool</code> die Wahrheitswerte <code>true</code> und <code>false</code> umfasst, steht schon in Abschnitt 3.3.3.</td><td>Die Fragen zum Vorwissen und die Beispiele für Fragen, die ein Programm beantwortet, ergänzt die Lektion.</td></tr>
+        <tr><td>1 Der Typ bool</td><td>4.5, Seite 93<br>3.3.3, Seiten 29–30</td><td>Der Typ <code>bool</code> mit den vordefinierten Konstanten <code>true</code> und <code>false</code> stammt aus dem Kurstext.</td><td>Die Variablen <code>regen</code>, <code>sonne</code> und <code>licht</code> und die Meldungen des Compilers sind eigene Beispiele.</td></tr>
+        <tr><td>2 Vergleichen</td><td>4.1, Seiten 45–52: Tabelle 4.1<br>4.1.2, Seiten 50–52: Bindungsstärken<br>4.5.2, Seiten 96–98: Vergleichsoperatoren</td><td>Die sechs Operatoren, ihr Ergebnistyp <code>bool</code>, die Schreibweise von ≤ und ≥ und <code>10*5 == 70-20</code> stammen aus dem Kurstext.</td><td>Die Demo mit a und b und das Beispiel <code>volljaehrig</code> ergänzt die Lektion.</td></tr>
+        <tr><td>3 Verknüpfen</td><td>4.5, Seite 93: Wahrheitstabellen<br>4.1.2, Seiten 50–52: Bindungsstärken, Linksassoziativität</td><td>Die drei Operatoren, die Begriffe Negation, Konjunktion und Disjunktion, die Wahrheitstabelle und die Reihenfolge der Bindungsstärken stammen aus dem Kurstext.</td><td>Die Bereichsprüfung mit <code>x</code> und der Ausdruck <code>0 &lt;= x &lt;= 9</code> mit der Meldung des Compilers sind eigene Beispiele.</td></tr>
+        <tr><td>4 Kurzschluss-Auswertung</td><td>4.5.1, Seiten 93–96</td><td>Die Regel für <code>&amp;&amp;</code> und <code>||</code>, die gesparte Rechenzeit und der Ausdruck <code>x != 0 &amp;&amp; (100 / x) &gt; 10</code> stammen aus dem Kurstext.</td><td>Die vertauschte Reihenfolge und den Abbruch bei 0 ergänzt die Lektion. Das Beispiel mit einem Funktionsaufruf, Listing 4.2, folgt erst in der Vertiefung, weil Funktionen in Kapitel 7 behandelt werden.</td></tr>
+        <tr><td>5 Fallstricke</td><td>4.1, Seiten 45–52: derselbe Typ beider Operanden<br>4.1.2, Seiten 50–52: Bindungsstärken<br>4.5.2, Seiten 96–98: Sprachvergleich 4.17</td><td>Dass beide Operanden denselben Typ brauchen, dass Go nicht zwischen <code>bool</code> und Zahlen umwandelt und dass <code>false &lt; true</code> in C++ und Pascal gilt, stammt aus dem Kurstext.</td><td>Die vier Programme sind eigene Beispiele.</td></tr>
+        <tr><td>6 Ausgabe</td><td>4.2, Seiten 53–58: <code>fmt.Printf</code> und <code>%v</code></td><td>Das Verb <code>%v</code> für das Standardformat stammt aus dem Kurstext.</td><td>Die Ausgabe von <code>%d</code> mit einem Wahrheitswert ergänzt die Lektion.</td></tr>
+        <tr><td>7 Quiz</td><td>4.1.2, 4.5 bis 4.5.2</td><td>Bindungsstärken, logische Operatoren und Kurzschluss-Auswertung stammen aus dem Kurstext.</td><td>Die vier Fragen sind eigene Beispiele.</td></tr>
+        <tr><td>8 Selbst ausprobieren</td><td>4.5, Seiten 93–98<br>4.3.7.1, Seiten 69–71: Operator <code>%</code></td><td>Die logischen Operatoren und der Operator <code>%</code> für den Rest stammen aus dem Kurstext.</td><td>Das Schaltjahr und die übrigen Programme sind eigene Beispiele.</td></tr>
+      </table>
+      </div>
+
+      <h3>Wo das Thema im Kurstext noch vorkommt</h3>
+      <ul>
+        <li><strong>Abschnitt 2.3, Seiten 10–11, Ausdrücke:</strong> Dort steht ein Beispiel zur Kurzschluss-Auswertung zum ersten Mal, noch ohne Go.</li>
+        <li><strong>Abschnitt 4.5.2, Seiten 96–98, Strings vergleichen:</strong> Lektion <a href="go_k4_logische_operatoren_interaktiv.html">Logische Operatoren und Vergleiche</a>, Schritt 2.</li>
+        <li><strong>Abschnitt 5.5.1, Seiten 129–132, Bedingung:</strong> Wo ein Wahrheitswert gebraucht wird. Lektion <a href="../kap5-anweisungen/go_k5_if_interaktiv.html">Die if-Anweisung in Go</a>.</li>
+      </ul>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="9">Zurück zu Schritt 8</button>
+      <button type="button" class="knopf" data-gehe="0">Zum Anfang</button>
+    </div>
+  </section>
+
+  <a class="zurueck" href="../index.html">← Zurück zur Startseite</a>
+
+</div>
+
+<script src="../kurslotse.js"></script>
+<script src="../ausprobieren.js"></script>
+<script>
+(function () {
+  const el = id => document.getElementById(id);
+  const NL = '\n';
+  const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const kl = w => w ? 'wahr' : 'falsch';
+  const marke = w => '<span class="marke ' + kl(w) + '">' + w + '</span>';
+  const minus = n => n < 0 ? '−' + (-n) : String(n);
+
+  // ---------- Schritt 1: eine Variable vom Typ bool ----------
+  // Die Meldungen stammen aus Läufen mit Go 1.26.10.
+  const LICHT = {
+    'true': { ausgabe: 'true' },
+    'false': { ausgabe: 'false' },
+    '0': { meldung: 'cannot use 0 (untyped int constant) as bool value in variable declaration' },
+    '"true"': { meldung: 'cannot use "true" (untyped string constant) as bool value in variable declaration' }
+  };
+  let licht = 'true';
+  function zeige1() {
+    const l = LICHT[licht];
+    el('code1').textContent = 'var licht bool = ' + licht + NL + 'fmt.Println(licht)';
+    el('aus1').className = 'meldung' + (l.meldung ? ' fehler' : '');
+    el('aus1').innerHTML = l.meldung
+      ? '<p>Go übersetzt das Programm nicht und meldet: <code>' + esc(l.meldung) + '</code></p><p>' + (licht === '0' ? 'Eine Zahl ist kein Wahrheitswert.' : 'In Anführungszeichen ist <code>"true"</code> ein Text und kein Wahrheitswert.') + '</p>'
+      : '<p>Ausgabe: <code>' + l.ausgabe + '</code></p>';
+    document.querySelectorAll('[data-licht]').forEach(k => k.classList.toggle('aktiv', k.dataset.licht === licht));
+  }
+
+  // ---------- Schritt 2: zwei Zahlen, sechs Vergleiche ----------
+  const V = { a: 3, b: 7 };
+  const OPS = [
+    ['==', (a, b) => a === b], ['!=', (a, b) => a !== b], ['<', (a, b) => a < b],
+    ['<=', (a, b) => a <= b], ['>', (a, b) => a > b], ['>=', (a, b) => a >= b]
+  ];
+  function zeige2() {
+    el('werte2').innerHTML = '<span>a = <strong>' + minus(V.a) + '</strong></span><span>b = <strong>' + minus(V.b) + '</strong></span>';
+    el('vergleiche2').innerHTML = OPS.map(o => '<tr><td><code>a ' + esc(o[0]) + ' b</code></td><td class="zahl">' + esc(minus(V.a) + ' ' + o[0] + ' ' + minus(V.b)) + '</td><td>' + marke(o[1](V.a, V.b)) + '</td></tr>').join('');
+  }
+
+  // ---------- Schritt 3: liegt x im Bereich? ----------
+  const AUSDRUECKE = [
+    { text: 'x >= 0 && x <= 9', op: '&&', l: ['x >= 0', x => x >= 0], r: ['x <= 9', x => x <= 9], sagt: 'x liegt im Bereich von 0 bis 9' },
+    { text: 'x < 0 || x > 9', op: '||', l: ['x < 0', x => x < 0], r: ['x > 9', x => x > 9], sagt: 'x liegt außerhalb des Bereichs von 0 bis 9' },
+    { text: '!(x >= 0 && x <= 9)', op: '&&', nicht: true, l: ['x >= 0', x => x >= 0], r: ['x <= 9', x => x <= 9], sagt: 'x liegt nicht im Bereich von 0 bis 9' },
+    { text: '0 <= x <= 9', meldung: 'invalid operation: 0 <= x <= 9 (mismatched types untyped bool and untyped int)' }
+  ];
+  const D3 = { x: 5, i: 0 };
+  el('ausdruecke3').innerHTML = AUSDRUECKE.map((a, i) => '<button type="button" class="code" data-ausdruck="' + i + '">' + esc(a.text) + '</button>').join('');
+  function zeige3() {
+    const a = AUSDRUECKE[D3.i], x = D3.x;
+    document.querySelectorAll('[data-ausdruck]').forEach(k => k.classList.toggle('aktiv', Number(k.dataset.ausdruck) === D3.i));
+    document.querySelectorAll('[data-x3]').forEach(k => k.classList.toggle('aktiv', Number(k.dataset.x3) === x));
+    el('aus3').className = 'meldung' + (a.meldung ? ' fehler' : '');
+    if (a.meldung) {
+      D3.erg = null;
+      el('code3').textContent = 'x := ' + x + NL + 'fmt.Println(' + a.text + ')';
+      el('teile3').innerHTML = '';
+      el('aus3').innerHTML = '<p>Go übersetzt das Programm nicht, bei jedem Wert von <code>x</code>. Der Compiler meldet: <code>' + esc(a.meldung) + '</code></p>' +
+        '<p>Go wertet von links aus. <code>0 &lt;= x</code> ist ein Wahrheitswert, und einen Wahrheitswert kann man nicht mit 9 vergleichen. Gemeint ist <code>x &gt;= 0 &amp;&amp; x &lt;= 9</code>.</p>';
+      return;
+    }
+    const l = a.l[1](x), r = a.r[1](x);
+    const innen = a.op === '&&' ? l && r : l || r, ganz = a.nicht ? !innen : innen;
+    D3.erg = { l: l, r: r, innen: innen, ganz: ganz };
+    el('code3').textContent = 'x := ' + x + NL + 'fmt.Println(' + a.text + ')    // ' + ganz;
+    const einsetzen = t => t.replace('x', minus(x));
+    el('teile3').innerHTML =
+      '<div><small>linker Vergleich</small><span>' + esc(a.l[0]) + '</span><span>' + esc(einsetzen(a.l[0])) + ' ist ' + marke(l) + '</span></div>' +
+      '<div class="op">' + esc(a.op) + '</div>' +
+      '<div><small>rechter Vergleich</small><span>' + esc(a.r[0]) + '</span><span>' + esc(einsetzen(a.r[0])) + ' ist ' + marke(r) + '</span></div>' +
+      (a.nicht ? '<div class="op">dann !</div><div><small>das Ergebnis umkehren</small><span>!' + innen + '</span><span>ist ' + marke(ganz) + '</span></div>' : '');
+    el('aus3').innerHTML = '<p>Mit <code>x</code> gleich ' + minus(x) + ' hat der Ausdruck den Wert ' + marke(ganz) + '. In Worten: Der Satz „' + a.sagt + '“ ist ' + (ganz ? 'wahr' : 'falsch') + '.</p>';
+  }
+
+  // ---------- Schritt 4: Kurzschluss-Auswertung ----------
+  const D4 = { x: 0, divisionZuerst: false };
+  function zeige4() {
+    const x = D4.x;
+    document.querySelectorAll('[data-x4]').forEach(k => k.classList.toggle('aktiv', Number(k.dataset.x4) === x));
+    document.querySelectorAll('[data-ord]').forEach(k => k.classList.toggle('aktiv', (k.dataset.ord === '1') === D4.divisionZuerst));
+    const pruefung = { text: 'x != 0', werte: () => ({ w: x !== 0, rechnung: x + ' != 0' }) };
+    const division = { text: '100/x > 10', werte: () => x === 0 ? { abbruch: true, rechnung: '100 / 0' }
+      : { w: 100 / x > 10, rechnung: '100 / ' + x + ' ist ' + (100 / x) + ', und ' + (100 / x) + ' > 10' } };
+    const teile = D4.divisionZuerst ? [division, pruefung] : [pruefung, division];
+    const links = teile[0].werte();
+    let rechts = null, zustand, schritte = '', schluss;
+    if (links.abbruch) {
+      zustand = ['abbruch', 'aus'];
+      schritte += '<div class="schritt abbruch"><strong>Zuerst:</strong> Go wertet den linken Operanden aus: <code>' + links.rechnung + '</code>. Durch 0 kann man nicht teilen.</div>';
+      schritte += '<div class="schritt aus"><strong>Danach:</strong> Der rechte Operand kommt nicht mehr an die Reihe. Die Prüfung auf 0 steht an der falschen Stelle.</div>';
+      schluss = '<div class="schluss abbruch">Das Programm bricht ab: panic: runtime error: integer divide by zero</div>';
+    } else {
+      schritte += '<div class="schritt ' + kl(links.w) + '"><strong>Zuerst:</strong> Go wertet den linken Operanden aus: <code>' + esc(links.rechnung) + '</code> ist ' + marke(links.w) + '</div>';
+      if (!links.w) {
+        zustand = ['falsch', 'aus'];
+        schritte += '<div class="schritt aus"><strong>Danach:</strong> Go lässt den rechten Operanden aus. Mit einem falschen linken Operanden ist <code>&amp;&amp;</code> immer <code>false</code>.' + (D4.divisionZuerst ? '' : ' Die Division findet nicht statt.') + '</div>';
+        schluss = '<div class="schluss falsch">Der Ausdruck hat den Wert false</div>';
+      } else {
+        rechts = teile[1].werte();
+        zustand = ['wahr', kl(rechts.w)];
+        schritte += '<div class="schritt ' + kl(rechts.w) + '"><strong>Danach:</strong> Der linke Operand ist wahr, also entscheidet der rechte: <code>' + esc(rechts.rechnung) + '</code> ist ' + marke(rechts.w) + '</div>';
+        schluss = '<div class="schluss ' + kl(rechts.w) + '">Der Ausdruck hat den Wert ' + rechts.w + '</div>';
+      }
+    }
+    D4.links = links; D4.rechts = rechts;
+    el('ausdruck4').innerHTML = '<span class="teil ' + zustand[0] + '">' + esc(teile[0].text) + '</span><span>&amp;&amp;</span><span class="teil ' + zustand[1] + '">' + esc(teile[1].text) + '</span>';
+    el('schritte4').innerHTML = schritte + schluss;
+    const ausgabe = links.abbruch ? 'panic: runtime error: integer divide by zero' : String(links.w && rechts.w);
+    el('code4').textContent = 'x := ' + x + NL + 'fmt.Println(' + teile[0].text + ' && ' + teile[1].text + ')' + NL + '// Ausgabe: ' + ausgabe;
+  }
+
+  // ---------- Schritt 6: Ausgabe ----------
+  let b6 = true;
+  const AUSGABE = [
+    ['fmt.Println(b)', b => String(b)],
+    ['fmt.Println("b ist", b)', b => 'b ist ' + b],
+    ['fmt.Printf("%v\\n", b)', b => String(b)],
+    ['fmt.Printf("b = %v\\n", b)', b => 'b = ' + b],
+    ['fmt.Printf("%d\\n", b)', b => '%!d(bool=' + b + ')']
+  ];
+  function zeige6() {
+    document.querySelectorAll('[data-b6]').forEach(k => k.classList.toggle('aktiv', (k.dataset.b6 === 'true') === b6));
+    el('ausgabe6').innerHTML = AUSGABE.map(a => '<tr><td><code>' + esc(a[0]) + '</code></td><td class="zahl">' + esc(a[1](b6)) + '</td></tr>').join('');
+  }
+
+  function zeigeAlles() {
+    zeige1(); zeige2(); zeige3(); zeige4(); zeige6();
+    Kurslotse.standGeaendert();
+  }
+
+  // ---------- Reiter ----------
+  // Jede Stufe hat eine eigene Adresse, zum Beispiel …interaktiv.html#kurzschluss
+  const ANKER = ['stand', 'worum', 'bool', 'vergleichen', 'verknuepfen', 'kurzschluss', 'fallstricke', 'ausgabe', 'quiz', 'ausprobieren', 'kurstext'];
+  let aktuell = 0;                                                     // Nummer der sichtbaren Stufe
+  function zeigeStufe(nummer, nachOben) {
+    const gewechselt = nummer !== aktuell;
+    aktuell = nummer;
+    if (gewechselt) Kurslotse.schrittGewechselt();                     // die Antworten gehören zum Schritt davor
+    document.querySelectorAll('.stufe').forEach(s => s.classList.toggle('active', s.id === 'stufe-' + nummer));
+    document.querySelectorAll('.tab').forEach(k => k.classList.toggle('active', Number(k.dataset.stufe) === nummer));
+    if (nachOben) {
+      history.replaceState(null, '', '#' + ANKER[nummer]);
+      (function () { const r = document.querySelector('.tabs'); if (r && r.getBoundingClientRect().top < 0) r.scrollIntoView({ behavior: 'smooth', block: 'start' }); })();
+    }
+  }
+  const stufeAusAdresse = () => Math.max(0, ANKER.indexOf(location.hash.slice(1)));
+  window.addEventListener('hashchange', () => zeigeStufe(stufeAusAdresse(), false));
+
+  // ---------- Bedienung ----------
+  document.addEventListener('click', ev => {
+    const t = ev.target;
+    let k;
+    if ((k = t.closest('[data-stufe], [data-gehe]'))) {
+      zeigeStufe(Number(k.dataset.stufe !== undefined ? k.dataset.stufe : k.dataset.gehe), true);
+      return;
+    }
+    if ((k = t.closest('[data-licht]'))) licht = k.dataset.licht;
+    else if ((k = t.closest('[data-ab]'))) {
+      const w = k.dataset.ab, d = w.slice(1) === '+1' ? 1 : -1, n = w[0];
+      V[n] = Math.max(-20, Math.min(20, V[n] + d));
+    } else if ((k = t.closest('[data-paar]'))) { const p = k.dataset.paar.split(','); V.a = Number(p[0]); V.b = Number(p[1]); }
+    else if ((k = t.closest('[data-x3]'))) D3.x = Number(k.dataset.x3);
+    else if ((k = t.closest('[data-ausdruck]'))) D3.i = Number(k.dataset.ausdruck);
+    else if ((k = t.closest('[data-x4]'))) D4.x = Number(k.dataset.x4);
+    else if ((k = t.closest('[data-ord]'))) D4.divisionZuerst = k.dataset.ord === '1';
+    else if ((k = t.closest('[data-b6]'))) b6 = k.dataset.b6 === 'true';
+    else return;
+    zeigeAlles();
+  });
+
+  // ---------- Schritt 8: selbst ausprobieren ----------
+  // Eingerückt mit einem Tabulator wie im Editor. Was Go 1.26.10 meldet oder ausgibt.
+  const PROG = zeilen => 'package main' + NL + NL + 'import "fmt"' + NL + NL + 'func main() {' + NL + zeilen.map(z => '\t' + z + NL).join('') + '}' + NL;
+  const probe = Ausprobieren.einrichten({
+    ziel: el('werkstatt'),
+    reiter: document.querySelector('.tab[data-stufe="9"]'),
+    fassungen: [
+      { name: 'Schaltjahr', code: PROG(['jahr := 2024', 'schaltjahr := jahr%4 == 0 && jahr%100 != 0 || jahr%400 == 0', 'fmt.Println(jahr, schaltjahr)']), ergebnis: { ausgabe: '2024 true' + NL } },
+      { name: 'Öffnungszeit', code: PROG(['stunde := 14', 'offen := stunde >= 9 && stunde < 18', 'fmt.Println("Stunde", stunde, "offen:", offen)', 'fmt.Printf("geschlossen: %v\\n", !offen)']), ergebnis: { ausgabe: 'Stunde 14 offen: true' + NL + 'geschlossen: false' + NL } },
+      { name: 'Division schützen', code: PROG(['x := 0', 'fmt.Println(x != 0 && 100/x > 10)']), ergebnis: { ausgabe: 'false' + NL } },
+      { name: 'Wahrheitswert und Zahl', code: PROG(['fertig := true', 'fmt.Println(fertig == 1)']), ergebnis: { meldungen: ['.\\main.go:7:24: invalid operation: fertig == 1 (mismatched types bool and untyped int)'] } }
+    ],
+    beiAenderung: () => { if (aktuell === 9) Kurslotse.standGeaendert(); }
+  });
+
+  // ---------- Schritt 7: Quiz ----------
+  // f: Frage, c: Code zur Frage, a: Antworten, r: Index der richtigen Antwort, l: Begründung
+  const FRAGEN = [
+    { f: 'Was gibt das Programm aus?', c: 'x := 12' + NL + 'fmt.Println(x > 10 && x < 12)', a: ['true', 'false', '12', 'Go übersetzt das Programm nicht.'], r: 1,
+      l: '12 > 10 ist wahr, 12 < 12 ist falsch. Bei && müssen beide Vergleiche wahr sein, also ist der Ausdruck false.' },
+    { f: 'Welche Zeile übersetzt Go nicht? Die Zeile steht im Rumpf von main, danach folgt fmt.Println(ok).', a: ['ok := 3 < 5', 'ok := !(3 < 5)', 'ok := !3 < 5', 'ok := 3 < 5 == true'], r: 2,
+      l: 'Das ! bindet stärker als <. In !3 < 5 gehört es zur Zahl 3, und eine Zahl lässt sich nicht umkehren. Go meldet: invalid operation: operator ! not defined on 3 (untyped int constant). Die Zeile 3 < 5 == true übersetzt Go: Erst wird 3 < 5 ausgewertet, dann true == true.' },
+    { f: 'Was geschieht?', c: 'x := 0' + NL + 'fmt.Println(10/x > 1 || x == 0)', a: ['Ausgabe: true', 'Ausgabe: false', 'Das Programm bricht beim Ausführen ab.', 'Go übersetzt das Programm nicht.'], r: 2,
+      l: 'Go wertet zuerst den linken Operanden aus, und dort steht die Division durch 0. Das Programm bricht mit panic: runtime error: integer divide by zero ab. Die Prüfung x == 0 kommt zu spät. Übersetzen lässt es sich, denn x ist eine Variable.' },
+    { f: 'Was gibt das Programm aus?', c: 'a := true' + NL + 'b := false' + NL + 'fmt.Println(a || b && !a)', a: ['true', 'false', 'Go übersetzt das Programm nicht.', 'Das hängt von der Reihenfolge der Zeilen ab.'], r: 0,
+      l: '&& bindet stärker als ||. Go liest a || (b && !a). Der linke Operand a ist true, also ist der ganze Ausdruck true. Von links gelesen, (a || b) && !a, käme false heraus.' }
+  ];
+  const Q = { wahl: [] };
+  function zeichneQuiz() {
+    el('quiz').innerHTML = FRAGEN.map((q, i) => {
+      const w = Q.wahl[i];
+      return '<div class="qfrage"><h3>Frage ' + (i + 1) + ': ' + esc(q.f) + '</h3>' + (q.c ? '<pre>' + esc(q.c) + '</pre>' : '') + '<div class="qwahl">' +
+        q.a.map((t, k) => '<button type="button" data-frage="' + i + '" data-antwort="' + k + '" class="' + (w === undefined ? '' : k === q.r ? 'richtig' : k === w ? 'falsch' : '') + '"' + (w === undefined ? '' : ' disabled') + '>' + 'ABCD'[k] + ') ' + esc(t) + '</button>').join('') + '</div>' +
+        (w === undefined ? '' : '<div class="qloesung">' + (w === q.r ? 'Richtig. ' : 'Falsch, richtig ist ' + 'ABCD'[q.r] + '. ') + esc(q.l) + '</div>') + '</div>';
+    }).join('');
+  }
+  el('quiz').addEventListener('click', ev => {
+    const k = ev.target.closest('[data-frage]');
+    if (!k || Q.wahl[k.dataset.frage] !== undefined) return;
+    Q.wahl[k.dataset.frage] = Number(k.dataset.antwort);
+    zeichneQuiz();
+    Kurslotse.standGeaendert();
+  });
+  function quizStand() {
+    const t = ['Der Schritt zeigt vier Fragen mit je vier Antworten. Nach einem Klick auf eine Antwort steht darunter, ob sie stimmt und warum. Eine Antwort lässt sich nicht ändern, bis die Seite neu geladen wird.'];
+    FRAGEN.forEach((q, i) => {
+      const w = Q.wahl[i];
+      t.push('Frage ' + (i + 1) + ': ' + q.f + (q.c ? ' Code: ' + q.c.split(NL).join(' ; ') : '') + ' Antworten: ' + q.a.map((x, k) => 'ABCD'[k] + ') ' + x).join(', ') + '. ' +
+        (w === undefined ? 'Noch nicht beantwortet. Die Lösung nennt die Leiste nicht, sie gibt einen Hinweis.' : 'Gewählt: ' + 'ABCD'[w] + ', ' + (w === q.r ? 'richtig.' : 'falsch, richtig ist ' + 'ABCD'[q.r] + '.') + ' Begründung auf der Seite: ' + q.l));
+    });
+    return t;
+  }
+  zeichneQuiz();
+
+  // ---------- Kurslotse ----------
+  // Der Dialog selbst steht in kurslotse.js. Hier steht, was nur diese Seite weiß.
+  const SCHRITTE = ['Wo wir stehen', 'Worum es geht', 'Schritt 1: Der Typ bool', 'Schritt 2: Vergleichen', 'Schritt 3: Verknüpfen', 'Schritt 4: Kurzschluss-Auswertung', 'Schritt 5: Fallstricke', 'Schritt 6: Ausgabe', 'Schritt 7: Quiz', 'Schritt 8: Selbst ausprobieren', 'Schritt 9: Bezug zum Kurstext'];
+  const glatt = t => t.replace(/\s+/g, ' ').trim();
+
+  // Der Stand der Demo in Sätzen, wie ihn das Sprachmodell lesen soll
+  function stand() {
+    if (aktuell === 0) return ['Dieser Schritt hat keine Demo. Er stellt drei Fragen zum Vorwissen aus der Lektion „Das erste eigene Programm“, jede mit einer aufklappbaren Auflösung.'];
+    if (aktuell === 1) return ['Dieser Schritt hat keine Demo. In diesem Schritt lässt sich nichts ausprobieren.'];
+    if (aktuell === 6) return ['Dieser Schritt hat keine Demo. Er zeigt vier feste Programme, jedes mit einer aufklappbaren Auflösung.'];
+    if (aktuell === 8) return quizStand();
+    if (aktuell === 9) return probe.stand();
+    if (aktuell === 10) return ['Dieser Schritt hat keine Demo. Er ordnet die Schritte der Lektion dem Kurstext zu.'];
+    if (aktuell === 2) {
+      const l = LICHT[licht];
+      return ['Gewählt ist der Wert ' + licht + ' in der ersten Zeile. Das Programm lautet: var licht bool = ' + licht + ' ; fmt.Println(licht)',
+        l.meldung ? 'Go übersetzt das Programm nicht. Die Meldung aus einem Lauf mit Go 1.26: ' + l.meldung : 'Die Ausgabe ist ' + l.ausgabe + '.',
+        'Handgriffe: einen der vier Werte true, false, 0 und "true" wählen. Eigene Werte lassen sich nicht eingeben.'];
+    }
+    if (aktuell === 3) return ['a hat den Wert ' + V.a + ', b hat den Wert ' + V.b + '. Beide haben den Typ int.',
+      'Die Tabelle zeigt: ' + OPS.map(o => 'a ' + o[0] + ' b ist ' + o[1](V.a, V.b)).join(', ') + '.',
+      'Handgriffe: a oder b um 1 erhöhen oder vermindern, jeweils im Bereich von −20 bis 20, oder eines der Beispiele 3 und 7, 5 und 5, 8 und −2 wählen.'];
+    if (aktuell === 4) {
+      const a = AUSDRUECKE[D3.i];
+      return ['Gewählt ist x = ' + D3.x + ' und der Ausdruck ' + a.text + '.',
+        a.meldung ? 'Go übersetzt die Zeile nicht, bei jedem Wert von x. Der Compiler meldet: ' + a.meldung
+          : 'Der linke Vergleich ' + a.l[0] + ' ist ' + D3.erg.l + ', der rechte Vergleich ' + a.r[0] + ' ist ' + D3.erg.r + '.' + (a.nicht ? ' Der Ausdruck in der Klammer ist ' + D3.erg.innen + ', das ! kehrt ihn um.' : '') + ' Der ganze Ausdruck hat den Wert ' + D3.erg.ganz + '.',
+        'Die Demo zeigt die Werte beider Vergleiche. Ob Go den rechten Vergleich wirklich auswertet, ist Thema von Schritt 4.',
+        'Die Seite sagt dazu: ' + glatt(el('aus3').innerText),
+        'Handgriffe: einen der fünf Werte −3, 0, 5, 9 und 12 für x wählen, einen der vier Ausdrücke wählen. Eigene Werte und Ausdrücke lassen sich nicht eingeben.'];
+    }
+    if (aktuell === 5) return ['x hat den Wert ' + D4.x + '. Gewählt ist die Reihenfolge ' + (D4.divisionZuerst ? '100/x > 10 && x != 0, die Division steht links. Diese Reihenfolge steht nicht im Kurstext.' : 'x != 0 && 100/x > 10, wie im Kurstext.'),
+      'Die Seite zeigt dazu: ' + glatt(el('schritte4').innerText),
+      'Handgriffe: x mit den Knöpfen 0, 5, 10 und 20 wählen, die Reihenfolge mit zwei Knöpfen wählen. Die Zahl 100 und der Vergleich mit 10 stehen fest.'];
+    if (aktuell === 7) return ['b hat den Wert ' + b6 + '.',
+      'Die Tabelle zeigt: ' + AUSGABE.map(a => a[0] + ' gibt ' + a[1](b6) + ' aus').join(' ; ') + '.',
+      'Handgriffe: b auf true oder false setzen.'];
+    return [];
+  }
+  // Der Stand in einer Zeile, sie steht über dem Eingabefeld des Dialogs
+  function kurz() {
+    if (aktuell === 9) return probe.kurz();
+    if (aktuell === 8) return Q.wahl.filter(w => w !== undefined).length + ' von ' + FRAGEN.length + ' Fragen beantwortet';
+    if (aktuell === 2) return 'var licht bool = ' + licht;
+    if (aktuell === 3) return 'a = ' + V.a + ', b = ' + V.b;
+    if (aktuell === 4) return 'x = ' + D3.x + ', ' + AUSDRUECKE[D3.i].text;
+    if (aktuell === 5) return 'x = ' + D4.x + (D4.divisionZuerst ? ', Division zuerst' : '');
+    if (aktuell === 7) return 'b = ' + b6;
+    return '';
+  }
+
+  zeigeAlles();
+  zeigeStufe(stufeAusAdresse(), false);
+  Kurslotse.einrichten({
+    titel: 'Wahrheitswerte in Go',
+    thema: 'Wahrheitswerte, bool, Vergleichsoperatoren, logische Operatoren, Kurzschluss-Auswertung',
+    bezug: 'Kurstext v3.0.6, Abschnitt 4.5, Seiten 93–98, mit 4.5.1 und 4.5.2, und Abschnitt 4.1.2, Seiten 50–52',
+    beschreibung: '../kurslotse/kap4-primitive-datentypen/go_k4_wahrheitswerte_interaktiv.md',
+    reiter: () => ANKER[aktuell],
+    schritt: () => SCHRITTE[aktuell],
+    sichtbar: () => el('stufe-' + aktuell),
+    text: '.card > h3, .card > p:not(.quelle), .card > ul, .card > ol, .legende, .hinweis, .meldung, table.text',
+    stand: stand,
+    kurz: kurz,
+    beispiel: 'Warum bricht das Programm ab, wenn die Division links steht?'
+  });
+})();
+</script>
+</body>
+</html>

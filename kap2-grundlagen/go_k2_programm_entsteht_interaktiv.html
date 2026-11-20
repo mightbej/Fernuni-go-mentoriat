@@ -1,0 +1,1383 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="abschnitt" content="2.1">
+  <title>Wie ein Programm entsteht und läuft</title>
+  <link rel="stylesheet" href="../stil.css">
+  <style>
+    :root { --bg:#f7f9fc;--card:#fff;--text:#1f2937;--muted:#4b5563;--line:#e5e7eb;--accent:#0f766e;--an:#0f766e;--an-bg:#d1fae5;--blau:#1e40af;--rot:#dc2626;--aktiv:#fbbf24;--aktiv-bg:#fef3c7;--highlight:#fef3c7; }
+    .container { max-width:1200px; }
+    h3 { margin:18px 0 8px; }
+    li { margin:6px 0; }
+    code { color:inherit;font-family:Consolas,"Courier New",monospace;font-size:.92rem; }
+    pre { margin:10px 0;background:#1e293b;color:#e2e8f0;border-radius:8px;padding:14px;font-family:Consolas,monospace;font-size:.95rem;line-height:1.5;white-space:pre;overflow-x:auto; }
+    .hinweis { margin:12px 0; }
+    .frage { border-left:4px solid #1e40af;background:#eff6ff;border-radius:8px;padding:12px 14px;margin:12px 0; }
+    .frage ol { margin:6px 0 0; }
+    button { border:1px solid var(--line);border-radius:8px;padding:9px 14px;font-weight:600;cursor:pointer;font-size:.95rem;background:#f3f4f6;color:#111827;font-family:inherit; }
+    button:hover { background:#e5e7eb; }
+    button.aktiv, button.haupt { background:var(--accent);color:#fff;border-color:var(--accent); }
+    button.haupt:hover { background:#0d5f59; }
+    button.gewaehlt { background:var(--aktiv-bg);border-color:#b45309; }
+    button:disabled { opacity:.5;cursor:default; }
+    button:focus-visible,a:focus-visible,input:focus { outline:2px solid var(--accent);outline-offset:2px; }
+    input[type="text"] { border:1px solid var(--line);border-radius:8px;padding:9px 10px;font-size:1rem;font-family:Consolas,monospace;width:min(100%,26em);background:#fff; }
+    input[type="range"] { width:9em; }
+    .zeile { display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0; }
+    .zeile .name, .zeile label { color:var(--muted);font-size:.95rem; }
+    .zaehler { color:var(--muted);font-size:.95rem;margin-left:6px; }
+    .tabellenrahmen { overflow-x:auto; }
+    table.text { margin:12px 0;font-size:.95rem; }
+    table.text th,table.text td { vertical-align:top; }
+    table.text th { font-weight:600; }
+    .auskunft { border-left:4px solid var(--accent);background:#f0fdfa;border-radius:8px;padding:12px 14px;margin:12px 0;min-height:3em; }
+    .auskunft ul { margin:0;padding-left:22px; }
+    .legende { display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--muted);font-size:.9rem;margin:6px 0; }
+
+    /* Worum es geht: der Weg vom Programmtext zum Prozessor */
+    .weg { display:flex;flex-wrap:wrap;align-items:stretch;gap:6px;margin:14px 0; }
+    .weg .station { flex:1 1 150px;background:#fff;border:2px solid #cbd5e1;border-radius:10px;padding:10px 12px; }
+    .weg .station .titel { display:block;font-weight:700;color:var(--accent); }
+    .weg .station .aufgabe { display:block;color:var(--muted);font-size:.9rem; }
+    .weg .station.werkzeug { border-color:#b45309;background:var(--aktiv-bg); }
+    .weg .pfeil { align-self:center;font-size:1.4rem;color:var(--muted); }
+
+    /* Programme mit Zeilennummern, zwei nebeneinander */
+    .zwei { display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:14px 0;align-items:start; }
+    .zwei > div { min-width:0; }
+    .progtitel { font-weight:700;color:var(--blau);margin:0 0 6px; }
+    .programm { margin:0;background:#1e293b;border-radius:8px;padding:10px 0;font-family:Consolas,monospace;font-size:1rem;line-height:1.5;list-style:none;overflow-x:auto;min-height:2.6em; }
+    .programm li { margin:0;padding:3px 14px 3px 10px;color:#94a3b8;border-left:4px solid transparent;white-space:pre;display:flex;gap:14px; }
+    .programm li .nr { width:1.6em;text-align:right;flex:none;color:#64748b; }
+    .programm li .oft { margin-left:auto;padding-left:14px;color:#fcd34d;font-family:"Segoe UI",sans-serif;font-size:.85rem; }
+    .programm li.fertig { color:#cbd5e1; }
+    .programm li.aktuell { color:#fff;background:#334155;border-left-color:var(--aktiv);font-weight:700; }
+    .programm li.aktuell .nr { color:#fff; }
+    .programm li.keins { color:#94a3b8;font-family:"Segoe UI",sans-serif;font-size:.92rem;white-space:normal; }
+    .werte { display:grid;grid-template-columns:auto 1fr;gap:4px 12px;background:#f8fafc;border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-top:8px;font-size:.95rem; }
+    .werte .was { color:var(--muted); }
+    .werte .wie { font-family:Consolas,monospace;min-height:1.5em;overflow-wrap:anywhere; }
+
+    /* Schritt 2: der Speicher als Reihe von Bytes */
+    .bytes { display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px;margin:12px 0; }
+    .byte { border:2px solid #cbd5e1;border-radius:8px;background:#fff;text-align:center;padding:4px 2px 6px; }
+    .byte .adr { display:block;color:var(--muted);font-size:.8rem; }
+    .byte .bits { font-family:Consolas,monospace;font-size:1rem;font-weight:700; }
+    .byte.b-alt { background:#f1f5f9;color:#64748b; }
+    .byte.b-code { background:var(--aktiv-bg);border-color:#b45309;box-shadow:0 0 0 2px var(--aktiv); }
+    .byte.b-arg { background:#dbeafe;border-color:var(--blau); }
+    .legende span::before { content:"";display:inline-block;width:.9em;height:.9em;border-radius:3px;margin-right:6px;vertical-align:-1px;border:2px solid #cbd5e1;background:#fff; }
+    .legende .l-code::before { background:var(--aktiv-bg);border-color:#b45309; }
+    .legende .l-arg::before { background:#dbeafe;border-color:var(--blau); }
+    .legende .l-alt::before { background:#f1f5f9; }
+
+    /* Variablen als Kästen */
+    .speicher { background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:14px;margin:12px 0; }
+    .speicher h4 { margin:0 0 8px;font-size:.92rem;color:var(--muted);font-weight:600; }
+    .kaesten { display:flex;flex-wrap:wrap;gap:10px 18px; }
+    .kasten { display:flex;align-items:center;gap:8px; }
+    .kasten .etikett { font-family:Consolas,monospace;font-size:1.15rem;font-weight:700; }
+    .kasten .inhalt { min-width:3.4em;text-align:center;border:2px solid #1f2937;border-radius:8px;padding:6px 10px;font-family:Consolas,monospace;font-size:1.25rem;font-weight:700;background:#fff; }
+    .kasten .inhalt.leer { color:#9ca3af;border-style:dashed;font-size:.95rem;font-weight:400; }
+    .kasten .inhalt.neu { background:var(--aktiv-bg);border-color:#b45309;box-shadow:0 0 0 2px var(--aktiv); }
+    .ausgabe { background:#0f172a;color:#e2e8f0;border-radius:8px;padding:8px 14px;font-family:Consolas,monospace;font-size:.95rem;line-height:1.5;min-height:2.4em;white-space:pre-wrap;overflow-wrap:anywhere;margin-top:12px; }
+    .ausgabe .leer { color:#94a3b8;font-style:italic;font-family:"Segoe UI",sans-serif; }
+    .ausgabe .fehler { color:#fca5a5; }
+    .verlauf { font-family:Consolas,monospace;font-size:.95rem;margin-top:10px;overflow-wrap:anywhere; }
+
+    /* Schritt 3: Compiler je Paar aus Sprache und Prozessor */
+    .netze { display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:12px 0; }
+    .netz { background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:10px; }
+    .netz p { margin:0 0 4px;font-weight:700;color:var(--blau); }
+    .netz .zahl { font-weight:400;color:#111827; }
+    .netz svg { display:block;width:100%;height:auto; }
+    .netz rect { fill:#fff;stroke:#1f2937;stroke-width:1.5; }
+    .netz rect.mitte { fill:var(--aktiv-bg);stroke:#b45309; }
+    .netz line { stroke:var(--accent);stroke-width:2; }
+    .netz text { font-family:"Segoe UI",Tahoma,sans-serif;font-size:12px;fill:#111827; }
+
+    /* Schritt 4: Token als Marken, Aufbau als Kästen ineinander */
+    .marken { display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;min-height:3.6em; }
+    .marke { border:2px solid #cbd5e1;border-radius:8px;padding:4px 10px 6px;text-align:center;background:#fff; }
+    .marke .t { display:block;font-family:Consolas,monospace;font-size:1.2rem;font-weight:700; }
+    .marke .a { display:block;font-size:.8rem;color:var(--muted); }
+    .marke.wort { border-color:#b45309;background:var(--aktiv-bg); }
+    .marke.name { border-color:var(--blau);background:#dbeafe; }
+    .marke.zahl { border-color:var(--accent);background:#ccfbf1; }
+    .aufbau { margin:10px 0;min-height:3em;overflow-x:auto; }
+    .knoten { border:2px solid var(--blau);border-radius:8px;padding:6px 10px 8px;margin:4px 0 0;background:#eff6ff;width:max-content; }
+    .knoten > .teile { display:flex;gap:12px;align-items:flex-start; }
+    .knoten .knoten { background:#fff; }
+    .knoten .knoten .knoten { background:#eff6ff; }
+    .knoten .knoten .knoten .knoten { background:#fff; }
+    .knoten > .titel { display:block;font-weight:700;color:var(--blau);font-size:.92rem; }
+    .knoten .rolle { color:var(--muted);font-size:.88rem;margin-top:4px; }
+    .blatt { font-family:Consolas,monospace;font-size:1.05rem;font-weight:700; }
+    .meldung { border-left:4px solid #b91c1c;background:#fef2f2;border-radius:8px;padding:10px 14px;margin:10px 0;color:#7f1d1d; }
+
+    /* Schritt 6 und 7: Fragen mit Rückmeldung nach dem Klick */
+    .qfrage { border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:12px 0;background:#fff; }
+    .qfrage h3 { margin:0 0 8px;font-size:1rem; }
+    .qfrage p { margin:4px 0 8px; }
+    .qwahl { display:grid;gap:6px; }
+    .qwahl button { text-align:left;font-weight:400; }
+    .qwahl button.richtig { background:var(--an-bg);border-color:var(--an); }
+    .qwahl button.falsch { background:#fef2f2;border-color:var(--rot); }
+    .qloesung { margin-top:8px;padding:8px 12px;border-radius:8px;background:#f8fafc;border-left:4px solid var(--accent); }
+    .qloesung pre { margin:8px 0; }
+    .regel { border-left:4px solid var(--blau);background:#eff6ff;border-radius:8px;padding:12px 14px;margin:12px 0; }
+    .regel ul { margin:6px 0 0; }
+
+    @media (max-width:760px) { .zwei, .netze { grid-template-columns:minmax(0,1fr); } .weg .pfeil { display:none; } }
+    @media (max-width:600px) {
+      table.text th,table.text td { padding:6px 6px; }
+      .programm { font-size:.92rem; }
+      .programm li { gap:8px;padding-right:10px; }
+      .bytes { grid-template-columns:repeat(auto-fill,minmax(84px,1fr)); }
+    }
+
+    /* Reiter und Stufen: sichtbar ist immer nur eine Stufe */
+    .tabs { display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px; }
+    .tab:hover { background:#ecfdf5; }
+    .tab.active { background:var(--accent);color:#fff;border-color:var(--accent); }
+    .stufe { display:none; }
+    .stufe.active { display:block; }
+    .nav { display:flex;justify-content:space-between;gap:10px;margin:6px 0 18px; }
+    .zurueck { display:inline-block;margin:4px 0 24px;color:var(--muted);font-size:.95rem; }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <div class="hero">
+    <h1>Wie ein Programm entsteht und läuft</h1>
+    <p>Die Lektion zeigt, wie aus den Anweisungen eines Programms Befehle für den Prozessor werden und welche Fehler dabei wann auffallen.</p>
+  </div>
+
+  <div class="tabs" id="tabs">
+    <button type="button" class="tab active" data-stufe="0">Wo wir stehen</button>
+    <button type="button" class="tab" data-stufe="1">Worum es geht</button>
+    <button type="button" class="tab" data-stufe="2">1 Anweisungen nacheinander</button>
+    <button type="button" class="tab" data-stufe="3">2 Maschinensprache</button>
+    <button type="button" class="tab" data-stufe="4">3 Compiler und Interpreter</button>
+    <button type="button" class="tab" data-stufe="5">4 Token und Syntax</button>
+    <button type="button" class="tab" data-stufe="6">5 Fehler</button>
+    <button type="button" class="tab" data-stufe="7">6 Quiz</button>
+    <button type="button" class="tab" data-stufe="8">7 Compiler oder Laufzeit?</button>
+    <button type="button" class="tab" data-stufe="9">8 Bezug zum Kurstext</button>
+  </div>
+
+  <section class="stufe active" id="stufe-0">
+    <div class="card">
+      <h2>Wo wir stehen</h2>
+      <p>Diese Lektion folgt auf die Willkommenslektion und setzt wenig voraus. Beantworte die drei Fragen, bevor du weitergehst. Fällt dir eine Antwort nicht ein, hilft dir die Auflösung.</p>
+      <div class="frage"><strong>Was du schon kennst</strong>
+        <ol>
+          <li>Ein Rezept lautet: Nudeln abgießen, Wasser kochen, Nudeln ins Wasser geben. Was ist daran falsch?
+            <details><summary>Auflösung</summary>Die Reihenfolge. Jeder Schritt für sich ist richtig, aber abgießen kannst du erst, wenn die Nudeln gekocht sind. In einem Programm ist es genauso: Es kommt auf die einzelnen Anweisungen an und auf ihre Reihenfolge. Darum geht es in Schritt 1.</details></li>
+          <li>Was tut der Befehl <code>go run hallo.go</code>?
+            <details><summary>Auflösung</summary>Er übersetzt das Programm in der Datei <code>hallo.go</code> und startet es gleich danach. Das zeigt die Lektion <a href="../kap1-einleitung/go_k1_willkommen_interaktiv.html#go">Willkommen im Mentoriat</a> im Schritt „Go auf dem Rechner“.</details></li>
+          <li>Wie viele Bits hat ein Byte, und welche Werte kann ein Bit annehmen?
+            <details><summary>Auflösung</summary>Ein Byte hat 8 Bits, und ein Bit ist 0 oder 1. Genauer zeigt das später die Lektion <a href="../kap4-primitive-datentypen/go_k4_bytes_zeichen_interaktiv.html">Bytes und Zeichen</a>.</details></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" disabled>Zurück</button>
+      <button type="button" class="knopf aktiv" data-gehe="1">Weiter zu „Worum es geht“</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-1">
+    <div class="card">
+      <h2>Worum es geht</h2>
+      <p>Ein Programm in Go schreibt ein Mensch, und ein Mensch soll es lesen können. Der Prozessor versteht diesen Text nicht. Er führt nur Befehle seiner Maschinensprache aus, und jeder Prozessortyp hat eine eigene.</p>
+      <p>Ein Programm in einer höheren Programmiersprache wie Go wird deshalb meist erst in Maschinensprache übersetzt. Das erledigt ein Übersetzungsprogramm, der Compiler. Erst danach läuft das Programm. Einen zweiten Weg ohne Übersetzung zeigt Schritt 3.</p>
+      <div class="weg">
+        <div class="station"><span class="titel">Programm in höherer Sprache</span><span class="aufgabe">Ein Mensch schreibt und liest es.</span></div>
+        <span class="pfeil">→</span>
+        <div class="station werkzeug"><span class="titel">Compiler</span><span class="aufgabe">Er zerlegt den Text und übersetzt ihn.</span></div>
+        <span class="pfeil">→</span>
+        <div class="station"><span class="titel">Programm in Maschinensprache</span><span class="aufgabe">Es besteht aus Bitmustern.</span></div>
+        <span class="pfeil">→</span>
+        <div class="station"><span class="titel">Prozessor</span><span class="aufgabe">Er führt Befehl für Befehl aus.</span></div>
+      </div>
+      <p>Fehler fallen an zwei Stellen auf: schon beim Übersetzen oder erst, wenn das Programm läuft. Welcher Fehler wohin gehört, übst du am Ende der Lektion an fünf Go-Programmen.</p>
+
+      <h3>Wie die Lektion vorgeht</h3>
+      <p>Die Lektion hat sieben Schritte:</p>
+      <ul>
+        <li><strong>Schritt 1, Anweisungen nacheinander:</strong> woraus ein imperatives Programm besteht und wie es Anweisungen auslässt oder wiederholt.</li>
+        <li><strong>Schritt 2, Maschinensprache:</strong> wie ein Programm für den Prozessor aussieht.</li>
+        <li><strong>Schritt 3, Compiler und Interpreter:</strong> zwei Wege, ein Programm auszuführen.</li>
+        <li><strong>Schritt 4, Token und Syntax:</strong> wie der Compiler eine Anweisung zerlegt.</li>
+        <li><strong>Schritt 5, Fehler:</strong> drei Arten von Fehlern und wer sie bemerkt.</li>
+        <li><strong>Schritt 6, Quiz:</strong> vier Fragen zu dieser Lektion.</li>
+        <li><strong>Schritt 7, Compiler oder Laufzeit?:</strong> fünf Go-Programme mit je einem Fehler, die du zuordnest.</li>
+      </ul>
+      <p>Die Programme in Schritt 1 bis 5 gehören zu keiner bestimmten Programmiersprache. Erst Schritt 7 zeigt Go.</p>
+
+      <div class="hinweis">Auf dieser HTML-Seite läuft kein Go, der Browser rechnet. Die Go-Programme in Schritt 7 und ihre Meldungen sind mit Go 1.26 geprüft.</div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="0">Zurück zu „Wo wir stehen“</button>
+      <button type="button" class="knopf aktiv" data-gehe="2">Weiter zu Schritt 1</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-2">
+    <div class="card">
+      <h2>Schritt 1: Anweisungen nacheinander</h2>
+      <p>Das Modul heißt „Imperative Programmierung“. Das Wort kommt vom lateinischen <em>imperare</em>, befehlen. Ein imperatives Programm gibt dem Rechner Befehle, einen nach dem anderen. In einer höheren Programmiersprache wie Go heißt ein solcher Befehl Anweisung.</p>
+      <p>Zu einem imperativen Programm gehören zwei Dinge: die einzelnen Anweisungen und ihre Reihenfolge. Nach einer Anweisung führt der Rechner die nächste aus. Soll er Anweisungen auslassen oder wiederholen, gibt es zwei Schreibweisen:</p>
+      <ul>
+        <li><strong>Mit Sprung:</strong> Der Befehl <code>GOTO</code> nennt die Zeile, an der es weitergeht. So schrieb man in der frühen imperativen Programmierung.</li>
+        <li><strong>Mit Block:</strong> Die Anweisungen, die zusammengehören, stehen in geschweiften Klammern. So schreibt man in der strukturierten Programmierung, die sich in den 1970er Jahren durchgesetzt hat. Go ist eine strukturierte Programmiersprache.</li>
+      </ul>
+      <p>Neben der imperativen gibt es weitere Arten zu programmieren: die Programmierparadigmen. Die objektorientierte Programmierung baut auf der imperativen auf und folgt in späteren Modulen des Studiums. Die funktionale und die logische Programmierung arbeiten anders. Dieses Modul behandelt die strukturierte Programmierung.</p>
+      <p>In den Programmen dieses Schritts bedeutet der Pfeil <code>←</code>: Die Variable links bekommt den Wert, der rechts steht. Die Anweisung <code>gib aus</code> schreibt einen Wert auf den Bildschirm.</p>
+
+      <h3>Ausprobieren: Sprung und Block</h3>
+      <p>Links steht ein Programm mit Sprung, rechts das gleiche Programm mit Block. Beide laufen im gleichen Takt.</p>
+      <div class="zeile" id="bausteine">
+        <span class="name">Baustein:</span>
+        <button type="button" data-baustein="0">Verzweigung</button>
+        <button type="button" data-baustein="1">Schleife</button>
+        <button type="button" data-baustein="2">Zwei Schleifen im Vergleich</button>
+      </div>
+      <p id="bausteintext"></p>
+      <div class="zeile" id="startwerte"></div>
+      <div class="zeile">
+        <button type="button" class="haupt" data-lauf="2,1">nächster Schritt</button>
+        <button type="button" data-lauf="2,-1">einen Schritt zurück</button>
+        <button type="button" data-lauf="2,0">von vorn</button>
+        <span class="zaehler" id="zaehler2"></span>
+      </div>
+      <div class="zwei">
+        <div>
+          <p class="progtitel" id="titel0"></p>
+          <ol class="programm" id="programm0"></ol>
+          <div class="werte"><span class="was" id="var0"></span><span class="wie" id="wert0"></span><span class="was">Ausgabe</span><span class="wie" id="aus0"></span></div>
+        </div>
+        <div>
+          <p class="progtitel" id="titel1"></p>
+          <ol class="programm" id="programm1"></ol>
+          <div class="werte"><span class="was" id="var1"></span><span class="wie" id="wert1"></span><span class="was">Ausgabe</span><span class="wie" id="aus1"></span></div>
+        </div>
+      </div>
+      <div class="auskunft" id="ablauf2"></div>
+
+      <div class="frage"><strong>Teste dich</strong>
+        <ol>
+          <li>Das Programm „Verzweigung“ mit Sprung startet mit <code>a = 4</code>. Was gibt es aus?
+            <details><summary>Auflösung</summary>Erst „groß“, dann 1. Die Bedingung <code>a ≤ 3</code> ist bei 4 nicht erfüllt, also springt der Rechner nicht. Er gibt „groß“ aus, zieht 3 ab und gibt den Wert 1 aus.</details></li>
+          <li>Das Programm „Schleife“ mit Sprung startet mit <code>n = 4</code>. Wie oft führt der Rechner die Anweisung <code>GOTO 1</code> in Zeile 4 aus?
+            <details><summary>Auflösung</summary>Viermal. Das Programm gibt 4, 3, 2 und 1 aus und springt nach jeder Ausgabe zurück. Erst bei <code>n = 0</code> ist <code>n ≤ 0</code> erfüllt, und der Rechner springt aus der Schleife zu Zeile 5.</details></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="1">Zurück zu „Worum es geht“</button>
+      <button type="button" class="knopf aktiv" data-gehe="3">Weiter zu Schritt 2</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-3">
+    <div class="card">
+      <h2>Schritt 2: Maschinensprache</h2>
+      <p>Ein Programm in Maschinensprache ist eine Reihe von Bitmustern im Speicher. Ein Befehl beginnt mit einem Bitmuster für die Art des Befehls: dem Befehlscode. Direkt dahinter stehen die Bitmuster für seine Argumente, und direkt danach beginnt der nächste Befehl.</p>
+      <p>Wie viele Argumente ein Befehl hat, hängt von seiner Art ab. Die Befehle sind deshalb verschieden lang. Der Prozessor muss bei jedem Befehl neu berechnen, wo der nächste beginnt.</p>
+      <p>Als Beispiel dient in Schritt 2, 3 und 5 ein Programm, das den größten gemeinsamen Teiler von zwei Zahlen berechnet:</p>
+      <div class="code-block">Eingabe n, m (positive ganze Zahlen);
+WHILE n ≠ m
+   IF n &gt; m THEN n ← n − m
+   ELSE m ← m − n;
+Ausgabe n</div>
+
+      <h3>Das Modell: eine Maschinensprache mit sieben Befehlen</h3>
+      <p>Die Maschinensprache dieser Lektion ist ein Modell. Einen Prozessor mit genau diesen sieben Befehlen gibt es nicht; echte Maschinensprachen haben weit mehr Befehle. Jedes Bitmuster im Modell ist ein Byte groß, also 8 Bit. Die Variable n hat die Nummer <code>00000001</code>, die Variable m die Nummer <code>00000010</code>.</p>
+      <div class="tabellenrahmen">
+      <table class="text">
+        <thead><tr><th>Befehlscode</th><th>Befehl in lesbarer Schreibweise</th><th>Was der Befehl bewirkt</th><th>Länge</th></tr></thead>
+        <tbody>
+          <tr><td><code>00000000</code></td><td><code>HALT</code></td><td>Das Programm endet.</td><td>1 Byte</td></tr>
+          <tr><td><code>00000001</code></td><td><code>LIES x</code></td><td>Der Prozessor liest eine Zahl ein und speichert sie in der Variable x.</td><td>2 Bytes</td></tr>
+          <tr><td><code>00000010</code></td><td><code>GIB AUS x</code></td><td>Der Prozessor gibt den Wert der Variable x aus.</td><td>2 Bytes</td></tr>
+          <tr><td><code>00000011</code></td><td><code>SUB x, y</code></td><td>Die Variable x bekommt den Wert x − y.</td><td>3 Bytes</td></tr>
+          <tr><td><code>00000100</code></td><td><code>SPRINGE ZU a</code></td><td>Der Prozessor macht mit dem Befehl an der Adresse a weiter.</td><td>2 Bytes</td></tr>
+          <tr><td><code>00000101</code></td><td><code>SPRINGE WENN x = y ZU a</code></td><td>Sind x und y gleich, macht der Prozessor an der Adresse a weiter. Sonst folgt der nächste Befehl.</td><td>4 Bytes</td></tr>
+          <tr><td><code>00000110</code></td><td><code>SPRINGE WENN x &gt; y ZU a</code></td><td>Ist x größer als y, macht der Prozessor an der Adresse a weiter. Sonst folgt der nächste Befehl.</td><td>4 Bytes</td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <h3>Ausprobieren: das Programm im Speicher</h3>
+      <p>Unten steht das Programm zum größten gemeinsamen Teiler in dieser Maschinensprache. Es belegt 25 Bytes, über jedem Byte steht seine Adresse. Jeder Klick zerlegt einen Befehl, so wie es der Prozessor tut.</p>
+      <div class="zeile">
+        <button type="button" class="haupt" data-lauf="3,1">nächsten Befehl zerlegen</button>
+        <button type="button" data-lauf="3,-1">einen Befehl zurück</button>
+        <button type="button" data-lauf="3,0">von vorn</button>
+        <span class="zaehler" id="zaehler3"></span>
+      </div>
+      <div class="bytes" id="bytes3"></div>
+      <div class="legende"><span class="l-code">Befehlscode des Befehls, der gerade zerlegt ist</span><span class="l-arg">seine Argumente</span><span class="l-alt">schon zerlegt</span><span>noch nicht zerlegt</span></div>
+      <div class="auskunft" id="erkl3"></div>
+      <div class="zwei">
+        <div>
+          <p class="progtitel">Programm in höherer Sprache</p>
+          <ol class="programm" id="hoch3"></ol>
+        </div>
+        <div>
+          <p class="progtitel">Zerlegte Befehle in lesbarer Schreibweise, vorn die Adresse</p>
+          <ol class="programm" id="masch3"></ol>
+        </div>
+      </div>
+      <p>Das Programm in Maschinensprache ist imperativ: Jeder Befehl ist eine Anweisung an den Prozessor. Strukturiert ist es nicht, denn die <code>WHILE</code>-Schleife besteht hier aus drei Sprungbefehlen. Für Menschen ist es schlecht lesbar, und auf einem anderen Prozessortyp sieht dasselbe Programm anders aus.</p>
+
+      <div class="frage"><strong>Teste dich</strong>
+        <ol>
+          <li>Ein Befehl <code>SPRINGE WENN x &gt; y ZU a</code> beginnt an der Adresse 30. An welcher Adresse beginnt der nächste Befehl?
+            <details><summary>Auflösung</summary>An der Adresse 34. Der Befehl ist 4 Bytes lang: der Befehlscode und drei Argumente. 30 + 4 = 34.</details></li>
+          <li>Welche Bitmuster stehen im Modell für den Befehl <code>GIB AUS m</code>?
+            <details><summary>Auflösung</summary><code>00000010</code> für GIB AUS und <code>00000010</code> für m. Die zwei Bitmuster sind gleich. Ob ein Bitmuster ein Befehlscode oder ein Argument ist, ergibt sich nur aus seiner Stelle im Speicher.</details></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="2">Zurück zu Schritt 1</button>
+      <button type="button" class="knopf aktiv" data-gehe="4">Weiter zu Schritt 3</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-4">
+    <div class="card">
+      <h2>Schritt 3: Compiler und Interpreter</h2>
+      <p>Es gibt zwei Wege, ein Programm in einer höheren Sprache auszuführen:</p>
+      <ul>
+        <li><strong>Mit Compiler:</strong> Der Compiler übersetzt das ganze Programm in Maschinensprache. Erst danach läuft das übersetzte Programm auf dem Prozessor.</li>
+        <li><strong>Mit Interpreter:</strong> Der Interpreter ist selbst ein Programm. Er liest eine Anweisung, bildet ihre Wirkung nach und liest dann die nächste. Ein Programm in Maschinensprache entsteht dabei nicht.</li>
+      </ul>
+      <p>Go wird übersetzt. Der Befehl <code>go run</code> übersetzt ein Go-Programm und startet es gleich danach.</p>
+      <div class="hinweis"><strong>Wozu das heute gebraucht wird.</strong> Am 21. und 22. Oktober 2026 war das Moodle der FernUniversität von außen nicht erreichbar. Der Grund war ein Fehler im Interpreter von PHP, also in dem Programm, das die PHP-Programme von Moodle ausführt. Mehr dazu zeigt der <a href="go_k2_exkurs_php_luecke_interaktiv.html">Exkurs: Warum Moodle am 21. Oktober 2026 nicht erreichbar war</a>.</div>
+
+      <h3>Ausprobieren: zwei Wege</h3>
+      <p>Das Programm zum größten gemeinsamen Teiler läuft mit den Eingaben 6 und 4. Neben jeder Zeile steht, wie oft sie übersetzt oder gelesen wurde.</p>
+      <div class="zeile">
+        <span class="name">Weg:</span>
+        <button type="button" data-weg="compiler">mit Compiler</button>
+        <button type="button" data-weg="interpreter">mit Interpreter</button>
+      </div>
+      <div class="zeile">
+        <button type="button" class="haupt" data-lauf="4,1">nächster Schritt</button>
+        <button type="button" data-lauf="4,-1">einen Schritt zurück</button>
+        <button type="button" data-lauf="4,0">von vorn</button>
+        <span class="zaehler" id="zaehler4"></span>
+      </div>
+      <div class="zwei">
+        <div>
+          <p class="progtitel">Programm in höherer Sprache</p>
+          <ol class="programm" id="hoch4"></ol>
+        </div>
+        <div>
+          <p class="progtitel">Programm in Maschinensprache, lesbar geschrieben</p>
+          <ol class="programm" id="masch4"></ol>
+        </div>
+      </div>
+      <div class="speicher">
+        <h4>Variablen</h4>
+        <div class="kaesten" id="vars4"></div>
+        <h4 style="margin-top:12px">Ausgabe</h4>
+        <div class="ausgabe" id="aus4"></div>
+      </div>
+      <div class="auskunft" id="erkl4"></div>
+
+      <h3>Viele Sprachen, viele Prozessoren</h3>
+      <p>Ein Compiler übersetzt aus genau einer höheren Sprache in genau eine Maschinensprache. Gibt es n höhere Sprachen und m Maschinensprachen, braucht man deshalb n · m Compiler.</p>
+      <p>Mit einer Zwischensprache sinkt diese Zahl. Dazu wird jede höhere Sprache in die Zwischensprache übersetzt und die Zwischensprache in jede Maschinensprache. Das sind n + m Compiler.</p>
+
+      <h3>Ausprobieren: mit und ohne Zwischensprache</h3>
+      <div class="zeile">
+        <label for="reglerN">höhere Sprachen n</label><input type="range" id="reglerN" min="1" max="6" value="4">
+        <label for="reglerM">Maschinensprachen m</label><input type="range" id="reglerM" min="1" max="6" value="3">
+      </div>
+      <div class="netze">
+        <div class="netz"><p>Ohne Zwischensprache: <span class="zahl" id="zahlOhne"></span></p><svg id="netzOhne" viewBox="0 0 330 250" role="img" aria-label="Je höherer Sprache und Maschinensprache ein Compiler"></svg></div>
+        <div class="netz"><p>Mit Zwischensprache: <span class="zahl" id="zahlMit"></span></p><svg id="netzMit" viewBox="0 0 330 250" role="img" aria-label="Alle Compiler führen über die Zwischensprache"></svg></div>
+      </div>
+      <div class="auskunft" id="erklNetz" style="min-height:0"></div>
+      <p>Jeder Strich ist ein Compiler. Links stehen die höheren Sprachen, rechts die Maschinensprachen.</p>
+
+      <div class="frage"><strong>Teste dich</strong>
+        <ol>
+          <li>Das Programm zum größten gemeinsamen Teiler läuft mit den Eingaben 9 und 3. Wie oft liest der Interpreter die Zeile 2 mit <code>WHILE</code>, und wie oft übersetzt der Compiler sie?
+            <details><summary>Auflösung</summary>Der Interpreter liest sie dreimal: bei (9, 3), bei (6, 3) und bei (3, 3). Beim dritten Mal sind n und m gleich, und die Schleife endet. Der Compiler übersetzt die Zeile einmal, gleich wie oft die Schleife später läuft.</details></li>
+          <li>Wie viele Compiler braucht man für 10 höhere Sprachen und 8 Maschinensprachen, ohne und mit Zwischensprache?
+            <details><summary>Auflösung</summary>Ohne Zwischensprache 10 · 8 = 80, mit Zwischensprache 10 + 8 = 18.</details></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="3">Zurück zu Schritt 2</button>
+      <button type="button" class="knopf aktiv" data-gehe="5">Weiter zu Schritt 4</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-5">
+    <div class="card">
+      <h2>Schritt 4: Token und Syntax</h2>
+      <p>Ein Compiler arbeitet ähnlich wie jemand, der einen Text aus dem Deutschen ins Englische übersetzt. Er zerlegt den deutschen Satz erst nach den Regeln der Grammatik in Subjekt, Prädikat und Objekt. Danach bildet er einen englischen Satz mit derselben Bedeutung.</p>
+      <p>Bei Programmiersprachen unterscheidet man dabei zwei Begriffe:</p>
+      <ul>
+        <li><strong>Syntax:</strong> Die Syntax ist die Grammatik der Sprache. Sie legt fest, welche Zeichenfolgen gültige Anweisungen und gültige Programme sind.</li>
+        <li><strong>Semantik:</strong> Die Semantik ist die Bedeutung, also was ein Programm an den gespeicherten Werten ändert und was es ausgibt. Das übersetzte Programm muss bei gleicher Eingabe die gleiche Ausgabe liefern wie das ursprüngliche.</li>
+      </ul>
+      <p>Die Zerlegung geschieht in zwei Schritten:</p>
+      <ul>
+        <li><strong>Lexikalische Analyse:</strong> Der Compiler teilt den Programmtext in seine kleinsten Elemente. Sie heißen Token. Ein Token ist zum Beispiel ein Name, eine Zahl, ein Zeichen wie <code>+</code> oder ein Schlüsselwort wie <code>IF</code>, also ein Wort mit fester Bedeutung.</li>
+        <li><strong>Syntaktische Analyse:</strong> Der Compiler erkennt an der Folge der Token, welche Anweisung dort steht und wie sie aufgebaut ist.</li>
+      </ul>
+
+      <h3>Ausprobieren: eine Anweisung zerlegen</h3>
+      <div class="zeile">
+        <label for="eingabe5">Anweisung</label><input id="eingabe5" type="text" maxlength="60" spellcheck="false">
+        <button type="button" class="haupt" id="zerlege5">zerlegen</button>
+      </div>
+      <div class="zeile">
+        <span class="name">Beispiele:</span>
+        <button type="button" data-bsp="a ← a + b">a ← a + b</button>
+        <button type="button" data-bsp="x ← a + 2 · b">x ← a + 2 · b</button>
+        <button type="button" data-bsp="IF n &gt; m THEN n ← n − m ELSE m ← m − n">IF n &gt; m THEN … ELSE …</button>
+        <button type="button" data-bsp="a + b ← 5">a + b ← 5</button>
+        <button type="button" data-bsp="IF ← 3">IF ← 3</button>
+        <button type="button" data-bsp="preis ← 3 € + 2">preis ← 3 € + 2</button>
+      </div>
+      <p>Die Demo versteht zwei Arten von Anweisungen: die Zuweisung und die Verzweigung mit <code>IF</code>, <code>THEN</code> und <code>ELSE</code>. Beim Tippen steht <code>&lt;-</code> für den Pfeil, <code>-</code> für Minus, <code>*</code> für den Malpunkt und <code>!=</code> für <code>≠</code>.</p>
+      <p class="progtitel">1. Lexikalische Analyse: die Token</p>
+      <div class="marken" id="marken5"></div>
+      <p class="progtitel">2. Syntaktische Analyse: der Aufbau der Anweisung</p>
+      <div class="aufbau" id="aufbau5"></div>
+      <div class="auskunft" id="erkl5"></div>
+      <p>Die Regeln für Token schließen Mehrdeutigkeiten aus. Ein Name darf kein <code>+</code> enthalten, sonst könnte <code>a + b</code> ein Name sein oder ein Ausdruck mit den Variablen a und b. Ein Schlüsselwort wie <code>IF</code> darf kein Variablenname sein. Im Aufbau von <code>x ← a + 2 · b</code> steckt die Multiplikation innen; sie wird zuerst ausgerechnet.</p>
+
+      <div class="frage"><strong>Teste dich</strong>
+        <ol>
+          <li>Wie viele Token hat die Anweisung <code>summe ← summe + 12</code>?
+            <details><summary>Auflösung</summary>Fünf: den Namen <code>summe</code>, das Zeichen <code>←</code>, noch einmal den Namen <code>summe</code>, das Zeichen <code>+</code> und die Zahl <code>12</code>.</details></li>
+          <li>In welcher der zwei Analysen fällt der Fehler in <code>2x ← 5</code> auf?
+            <details><summary>Auflösung</summary>In der syntaktischen Analyse. Die lexikalische Analyse findet ohne Fehler die Zahl <code>2</code>, den Namen <code>x</code>, das Zeichen <code>←</code> und die Zahl <code>5</code>. Erst die syntaktische Analyse scheitert, denn eine Zuweisung muss mit einem Namen beginnen.</details></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="4">Zurück zu Schritt 3</button>
+      <button type="button" class="knopf aktiv" data-gehe="6">Weiter zu Schritt 5</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-6">
+    <div class="card">
+      <h2>Schritt 5: Fehler</h2>
+      <p>Ob ein Programm richtig ist, lässt sich nur an einer Spezifikation messen. Sie legt fest, welche Eingaben gültig sind und welche Ausgabe zu welcher Eingabe richtig ist. Für das Programm zum größten gemeinsamen Teiler lautet sie:</p>
+      <ul>
+        <li><strong>Gültige Eingabe:</strong> zwei positive ganze Zahlen n und m.</li>
+        <li><strong>Richtige Ausgabe:</strong> der größte gemeinsame Teiler von n und m. Für 6 und 4 ist das 2, für 4 und 6 ebenfalls.</li>
+      </ul>
+      <p>Die Zeit, in der der Compiler ein Programm übersetzt, heißt Compile-Zeit. Die Zeit, in der das Programm läuft, heißt Laufzeit. Es gibt drei Arten von Fehlern:</p>
+      <div class="tabellenrahmen">
+      <table class="text">
+        <thead><tr><th>Art des Fehlers</th><th>Was am Programm falsch ist</th><th>Wer den Fehler bemerkt und wann</th></tr></thead>
+        <tbody>
+          <tr><td>Syntaxfehler</td><td>Das Programm hält die Syntax der Sprache nicht ein.</td><td>Der Compiler bemerkt ihn zur Compile-Zeit. Er kann das Programm nicht übersetzen, und es läuft nie.</td></tr>
+          <tr><td>Semantischer Fehler mit falscher Ausgabe</td><td>Das Programm lässt sich übersetzen und läuft, liefert aber eine andere Ausgabe, als die Spezifikation verlangt.</td><td>Der Compiler bemerkt ihn nicht. Ein Mensch bemerkt ihn, wenn er die Ausgabe mit der Spezifikation vergleicht.</td></tr>
+          <tr><td>Semantischer Fehler ohne Ausgabe: Nichtterminierung</td><td>Das Programm lässt sich übersetzen und läuft, kommt aber nie zu einem Ende, zum Beispiel wegen einer schlecht gewählten Schleifenbedingung.</td><td>Der Compiler bemerkt ihn nicht. Ein Mensch wartet auf die Ausgabe und kann nicht sicher sein, ob das Programm nur sehr lange rechnet.</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p>Im Modell dieser Demo prüft der Compiler nur die Syntax. Einen solchen Compiler gibt es für Go nicht: Der Go-Compiler prüft mehr, wie Schritt 7 zeigt.</p>
+
+      <h3>Ausprobieren: drei fehlerhafte Programme</h3>
+      <p>Zur Wahl stehen das richtige Programm und drei Programme mit je einem Fehler in einer Zeile. Bei einem Programm fällt der Fehler nur bei einer der zwei Eingaben auf.</p>
+      <div class="zeile">
+        <span class="name">Programm:</span>
+        <button type="button" data-fassung="ok">richtiges Programm</button>
+        <button type="button" data-fassung="A">Programm A</button>
+        <button type="button" data-fassung="B">Programm B</button>
+        <button type="button" data-fassung="C">Programm C</button>
+      </div>
+      <div class="zeile">
+        <span class="name">Eingabe:</span>
+        <button type="button" data-eingabe="6,4">6 und 4</button>
+        <button type="button" data-eingabe="4,6">4 und 6</button>
+      </div>
+      <div class="zeile">
+        <button type="button" class="haupt" data-lauf="6,1">nächster Schritt</button>
+        <button type="button" data-lauf="6,-1">einen Schritt zurück</button>
+        <button type="button" data-lauf="6,0">von vorn</button>
+        <span class="zaehler" id="zaehler6"></span>
+      </div>
+      <ol class="programm" id="prog6"></ol>
+      <div class="speicher">
+        <h4>Meldung des Compilers</h4>
+        <div class="ausgabe" id="comp6"></div>
+        <h4 style="margin-top:12px">Variablen</h4>
+        <div class="kaesten" id="vars6"></div>
+        <div class="verlauf" id="verlauf6"></div>
+        <h4 style="margin-top:12px">Ausgabe des Programms</h4>
+        <div class="ausgabe" id="aus6"></div>
+      </div>
+      <div class="auskunft" id="erkl6"></div>
+
+      <div class="frage"><strong>Teste dich</strong>
+        <ol>
+          <li>Ein Programm soll das Doppelte einer Zahl ausgeben. Mit der Eingabe 2 gibt es 4 aus, mit der Eingabe 3 die Zahl 9. Welche Art von Fehler hat es?
+            <details><summary>Auflösung</summary>Einen semantischen Fehler mit falscher Ausgabe: Richtig wäre 6. Das Programm rechnet offenbar das Quadrat. Bei der Eingabe 2 fällt das nicht auf, denn 2 · 2 = 2 + 2. Der Compiler bemerkt den Fehler nicht.</details></li>
+          <li>Das Programm zum größten gemeinsamen Teiler läuft mit den Eingaben 0 und 5 endlos. Ist das ein semantischer Fehler?
+            <details><summary>Auflösung</summary>Nein. Nach der Spezifikation sind nur positive ganze Zahlen gültig, und 0 ist keine. Für eine ungültige Eingabe verlangt die Spezifikation nichts. Das Programm läuft trotzdem endlos: Bei n = 0 bleibt m immer 5.</details></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="5">Zurück zu Schritt 4</button>
+      <button type="button" class="knopf aktiv" data-gehe="7">Weiter zu Schritt 6</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-7">
+    <div class="card">
+      <h2>Schritt 6: Quiz</h2>
+      <p>Vier Fragen zu dieser Lektion. Wähle eine Antwort. Darunter siehst du sofort, ob sie stimmt und warum.</p>
+      <div id="quiz"></div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="6">Zurück zu Schritt 5</button>
+      <button type="button" class="knopf aktiv" data-gehe="8">Weiter zu Schritt 7</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-8">
+    <div class="card">
+      <h2>Schritt 7: Compiler oder Laufzeit?</h2>
+      <p>Jetzt geht es um Go. Unten stehen fünf kurze Go-Programme mit je einem Fehler. Überlege bei jedem: Meldet der Compiler den Fehler schon zur Compile-Zeit, oder fällt er erst zur Laufzeit auf? Die Auflösung darunter zeigt, was Go 1.26 meldet oder ausgibt.</p>
+      <p>Go musst du dafür noch nicht können. Die Zeilen stehen jeweils im Rumpf von <code>main</code>, und das bedeuten sie:</p>
+      <ul>
+        <li><code>var x int8 = 127</code> legt eine Variable x mit dem Wert 127 an. Der Typ <code>int8</code> fasst ganze Zahlen von −128 bis 127, der Typ <code>int</code> viel größere.</li>
+        <li><code>x = x + 1</code> bedeutet in Go: x bekommt den Wert x + 1. Das <code>=</code> entspricht dem Pfeil <code>←</code> aus den Schritten 1 bis 5.</li>
+        <li><code>fmt.Println(…)</code> gibt aus, was in den Klammern steht. Der Operator <code>/</code> teilt zwei ganze Zahlen.</li>
+      </ul>
+      <p>Vor jeder Meldung des Compilers nennt Go die Datei, die Zeile und die Stelle in der Zeile. Zeile 6 ist die erste Zeile im Rumpf von <code>main</code>.</p>
+      <div id="zuordnung"></div>
+      <div class="regel" id="regel" hidden><strong>Was die fünf Programme zeigen</strong>
+        <ul>
+          <li>Der Compiler meldet, was er beim Übersetzen sicher erkennt: Syntaxfehler und konstante Werte, die nicht zum Typ passen. Der Go-Compiler prüft also mehr als nur die Syntax.</li>
+          <li>Hängt ein Fehler von Werten ab, die erst beim Ausführen in einer Variablen stehen, sieht er ihn nicht. Das Programm bricht dann ab oder liefert ein falsches Ergebnis.</li>
+          <li>Ob ein Ergebnis zur Spezifikation passt, prüft der Compiler nie. Das musst du selbst prüfen.</li>
+        </ul>
+      </div>
+      <p>Die Lektion speichert deine Antworten nicht. Wenn du die HTML-Seite neu lädst, beginnt die Zuordnung von vorn.</p>
+
+      <h3>Nächste Schritte</h3>
+      <ul>
+        <li><strong>Nächste Lektion:</strong> <a href="../kap3-einfuehrung/go_k3_erstes_programm_interaktiv.html">Das erste eigene Programm</a>. Dort schreibst du ein Go-Programm mit Variablen, Rechnung und Ausgabe und übersetzt es selbst.</li>
+        <li><strong>Vertiefung:</strong> Die Lektionen <a href="go_k2_imperative_programmierung_interaktiv.html">Imperative Programmierung</a>, <a href="go_k2_maschinensprache_compiler_interaktiv.html">Höhere und niedrigere Programmiersprachen</a> und <a href="go_k2_ggt_darstellung_interaktiv.html">Größter gemeinsamer Teiler</a> behandeln die Schritte 1 bis 5 ausführlicher.</li>
+        <li><strong>Exkurs:</strong> <a href="go_k2_exkurs_php_luecke_interaktiv.html">Warum Moodle am 21. Oktober 2026 nicht erreichbar war</a>.</li>
+        <li><strong>Später:</strong> Werte, die nicht in den Typ <code>int8</code> passen, behandelt die Lektion <a href="../kap4-primitive-datentypen/go_k4_ganzzahlen_typen_interaktiv.html">Ganzzahlen: Typen, Vorzeichen, Überlauf</a>.</li>
+      </ul>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="7">Zurück zu Schritt 6</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-9">
+    <div class="card">
+      <h2>Schritt 8: Bezug zum Kurstext</h2>
+      <p>Die Lektion folgt nicht der Reihenfolge des Kurstexts. Sie fasst zusammen, was der Kurstext über Anweisungen, Maschinensprache, Compiler und Fehler erklärt. Die Tabelle nennt zu jedem Schritt den passenden Abschnitt und die Seiten zum Nachlesen. Zudem zeigt sie, was aus dem Kurstext stammt und was die Lektion ergänzt.</p>
+      <div class="tabellenrahmen">
+      <table class="text">
+        <tr><th>Schritt</th><th>Abschnitt im Kurstext</th><th>Was aus dem Kurstext stammt</th><th>Was nicht im Kurstext steht</th></tr>
+        <tr><td>Wo wir stehen und Worum es geht</td><td>2.7, Seiten 17–18: Maschinensprache und Compiler<br>3.2, Seiten 22–24: <code>go run</code></td><td>Maschinensprache, höhere Programmiersprachen und Compiler stammen aus Abschnitt 2.7, der Befehl <code>go run</code> aus Abschnitt 3.2.</td><td>Die Fragen zum Vorwissen und das Bild mit den vier Stationen ergänzt die Lektion.</td></tr>
+        <tr><td>1 Anweisungen nacheinander</td><td>2.1, Seiten 5–8</td><td>Das Wort <em>imperare</em>, Befehl und Anweisung, die Programmierparadigmen aus Abbildung 2.1, <code>GOTO</code>, der Block in geschweiften Klammern, <code>WHILE</code>, <code>REPEAT-UNTIL</code> und die Bedingung <code>a &gt; 3</code> stammen aus dem Kurstext.</td><td>Die Anweisungen in den Programmen der Demo sind eigene Beispiele.</td></tr>
+        <tr><td>2 Maschinensprache</td><td>2.7, Seiten 17–18<br>2.5, Seite 13: das Programm zum größten gemeinsamen Teiler</td><td>Befehlscode und Argumente, verschieden lange Befehle und Sprungbefehle stammen aus Abschnitt 2.7, das Programm aus Abschnitt 2.5.</td><td>Die sieben Befehle des Modells, ihre Befehlscodes und die Adressen sind für die Lektion erfunden.</td></tr>
+        <tr><td>3 Compiler und Interpreter</td><td>2.7, Seite 18<br>3.2, Seiten 22–24: <code>go run</code></td><td>Compiler, Interpreter und die Zwischensprache mit n + m statt n · m Compilern stammen aus Abschnitt 2.7.</td><td>Die Lektion zählt die gelesenen Zeilen, zeigt das Bild mit den Strichen und verweist auf PHP und Moodle.</td></tr>
+        <tr><td>4 Token und Syntax</td><td>2.7, Seiten 18–19</td><td>Der Vergleich mit einer Übersetzung aus dem Deutschen ins Englische, Syntax und Semantik, Token, die lexikalische und syntaktische Analyse, das Beispiel <code>a + b</code> und das Wort <code>IF</code> stammen aus dem Kurstext.</td><td>Die übrigen Beispiele und die Darstellung in Kästen stammen aus der Lektion.</td></tr>
+        <tr><td>5 Fehler</td><td>2.7, Seite 19</td><td>Compile-Zeit, Syntaxfehler, semantische Fehler, Spezifikation und Nichtterminierung stammen aus dem Kurstext.</td><td>Die drei fehlerhaften Programme und die Eingaben sind eigene Beispiele. Das Halteproblem am Ende des Abschnitts spart die Lektion aus.</td></tr>
+        <tr><td>6 Quiz</td><td>2.1 und 2.7</td><td>Strukturierte Programmierung, Maschinensprache, Compiler und Syntaxfehler stammen aus dem Kurstext.</td><td>Die vier Fragen sind eigene Beispiele.</td></tr>
+        <tr><td>7 Compiler oder Laufzeit?</td><td>2.7, Seite 19: Compile-Zeit<br>3.3.2, Seiten 27–29: <code>syntax error</code><br>4.1.2, Seiten 50–52: Division durch 0 in einem konstanten Ausdruck<br>4.3.4, Seite 63: Wertebereich von <code>int8</code><br>4.3.8, Seiten 78–84: Überlauf zur Laufzeit<br>4.5.1, Seite 95: Division durch 0 zur Laufzeit</td><td>Dass der Compiler einen konstanten Ausdruck selbst ausrechnet und dabei eine Division durch 0 oder einen zu großen Wert meldet, ein Überlauf zur Laufzeit aber ohne Meldung bleibt, stammt aus dem Kurstext. Dass eine Division durch 0 zur Laufzeit zu einer Fehlermeldung führt, steht in Abschnitt 4.5.1.</td><td>Die fünf Programme sind eigene Beispiele. Den Wortlaut der Meldung <code>panic: runtime error: integer divide by zero</code> nennt der Kurstext nicht.</td></tr>
+      </table>
+      </div>
+
+      <h3>Wo das Thema im Kurstext noch vorkommt</h3>
+      <ul>
+        <li><strong>Abschnitt 2.5, Seiten 13–14, Flussdiagramm und Struktogramm:</strong> das Programm zum größten gemeinsamen Teiler. Lektion: <a href="go_k2_ggt_darstellung_interaktiv.html">Größter gemeinsamer Teiler</a>.</li>
+        <li><strong>Abschnitt 3.3.2, Seiten 27–29, die erste Meldung des Compilers:</strong> Steht die Klammer <code>{</code> in einer neuen Zeile, weist der Compiler das Programm mit <code>syntax error</code> ab. Lektion: <a href="../kap3-einfuehrung/go_k3_fehlersuche_einfach_interaktiv.html#klammer">Fehlersuche: drei kurze Go-Programme</a>, Schritt 3.</li>
+        <li><strong>Abschnitt 3.3.4, Seiten 30–32, Token in Go:</strong> Regeln für Namen und Schlüsselwörter. Lektion: <a href="../kap3-einfuehrung/go_k3_bezeichner_interaktiv.html">Bezeichner und Schlüsselwörter</a>.</li>
+        <li><strong>Abschnitt 5.5.1, Seiten 129–132, Verzweigung in Go:</strong> Lektion: <a href="../kap5-anweisungen/go_k5_if_interaktiv.html">Die if-Anweisung in Go</a>.</li>
+        <li><strong>Abschnitt 5.5.3 und 5.5.3.1, Seiten 137–142, Schleifen in Go und Endlosschleife:</strong> Lektion: <a href="../kap5-anweisungen/go_k5_for_schleife_bedingung_interaktiv.html">Die for-Anweisung mit Bedingung</a>.</li>
+      </ul>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="8">Zurück zu Schritt 7</button>
+      <button type="button" class="knopf" data-gehe="0">Zum Anfang</button>
+    </div>
+  </section>
+
+  <a class="zurueck" href="../index.html">← Zurück zur Startseite</a>
+
+</div>
+
+<script src="../kurslotse.js"></script>
+<script>
+(function () {
+  const el = id => document.getElementById(id);
+  const NL = '\n';
+  const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const c = s => '<code>' + esc(s) + '</code>';
+  const ohneCode = html => html.replace(/<[^>]+>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+  const bin = v => v.toString(2).padStart(8, '0');
+  const mal = k => k === 1 ? 'einmal' : k === 2 ? 'zweimal' : k === 3 ? 'dreimal' : k + '-mal';
+  const reihe = (nr, text, klasse, zusatz) => '<li class="' + klasse + '"><span class="nr">' + nr + '</span><span>' + esc(text) + '</span>' + (zusatz || '') + '</li>';
+  const kasten = (name, wert, neu) => '<span class="kasten"><span class="etikett">' + name + '</span><span class="inhalt' + (wert === null ? ' leer' : '') + (neu ? ' neu' : '') + '">' + (wert === null ? 'kein Wert' : String(wert).replace('-', '−')) + '</span></span>';
+  const zahl = v => String(v).replace('-', '−');                       // negative Zahl mit Minuszeichen statt Bindestrich
+  const POS = { 2: 0, 3: 0, 4: 0, 6: 0 };                              // Zahl der ausgeführten Schritte je Reiter mit Ablauf
+  function knoepfe(nr, k, ende) {
+    document.querySelectorAll('[data-lauf^="' + nr + ',"]').forEach(b => {
+      b.disabled = Number(b.dataset.lauf.split(',')[1]) > 0 ? k >= ende : k === 0;
+    });
+  }
+
+  // ---------- Schritt 1: Sprung und Block ----------
+  // Jedes Programm liefert zu einem Startwert seinen Ablauf: Zeile, Erklärung, Wert der Variable, Ausgabe.
+  function ablauf(start, schritt) {
+    const spur = [];
+    let wert = start, zeile = 0, sicherung = 0;
+    while (zeile !== null && sicherung++ < 60) {
+      const s = schritt(zeile, wert);
+      if (s.wert !== undefined) wert = s.wert;
+      spur.push({ zeile: zeile, text: s.text, wert: wert, ausgabe: s.ausgabe });
+      zeile = s.weiter;
+    }
+    return spur;
+  }
+  function solange(z, n) {
+    if (z === 0) return n > 0 ? { text: 'Die Bedingung ' + c('n > 0') + ' ist erfüllt. Der Rechner führt den Block aus.', weiter: 1 }
+                              : { text: 'Die Bedingung ' + c('n > 0') + ' ist nicht erfüllt. Der Rechner lässt den Block aus.', weiter: 4 };
+    if (z === 1) return { text: 'Der Rechner gibt ' + n + ' aus.', ausgabe: String(n), weiter: 2 };
+    if (z === 2) return { text: 'Der Rechner zieht 1 ab. ' + c('n') + ' hat jetzt den Wert ' + zahl(n - 1) + '.', wert: n - 1, weiter: 3 };
+    if (z === 3) return { text: 'Der Block ist zu Ende. Der Rechner geht zurück zur ersten Zeile und prüft die Bedingung erneut.', weiter: 0 };
+    return { text: 'Der Rechner gibt „fertig“ aus. Das Programm ist zu Ende.', ausgabe: 'fertig', weiter: null };
+  }
+  const BAUSTEINE = [
+    { name: 'Verzweigung', variable: 'a', starts: [2, 5],
+      text: 'Die Anweisungen in der Mitte sollen nur laufen, wenn ' + c('a > 3') + ' gilt. Stelle einen Startwert für ' + c('a') + ' ein und vergleiche, welche Zeilen links und rechts ausgeführt werden.',
+      programme: [
+        { titel: 'Mit Sprung', nummern: true, zeilen: ['IF a ≤ 3 THEN GOTO 4', 'gib aus: groß', 'a ← a − 3', 'gib aus: a'],
+          schritt: (z, a) => {
+            if (z === 0) return a <= 3 ? { text: 'Die Bedingung ' + c('a ≤ 3') + ' ist erfüllt. Der Rechner springt zu Zeile 4 und überspringt die Zeilen 2 und 3.', weiter: 3 }
+                                       : { text: 'Die Bedingung ' + c('a ≤ 3') + ' ist nicht erfüllt. Der Rechner springt nicht und macht mit Zeile 2 weiter.', weiter: 1 };
+            if (z === 1) return { text: 'Der Rechner gibt „groß“ aus.', ausgabe: 'groß', weiter: 2 };
+            if (z === 2) return { text: 'Der Rechner zieht 3 ab. ' + c('a') + ' hat jetzt den Wert ' + zahl(a - 3) + '.', wert: a - 3, weiter: 3 };
+            return { text: 'Der Rechner gibt den Wert von ' + c('a') + ' aus. Das Programm ist zu Ende.', ausgabe: String(a), weiter: null };
+          } },
+        { titel: 'Mit Block', nummern: false, zeilen: ['IF a > 3 THEN {', '    gib aus: groß', '    a ← a − 3', '}', 'gib aus: a'],
+          schritt: (z, a) => {
+            if (z === 0) return a > 3 ? { text: 'Die Bedingung ' + c('a > 3') + ' ist erfüllt. Der Rechner führt den Block aus.', weiter: 1 }
+                                      : { text: 'Die Bedingung ' + c('a > 3') + ' ist nicht erfüllt. Der Rechner lässt den ganzen Block aus.', weiter: 4 };
+            if (z === 1) return { text: 'Der Rechner gibt „groß“ aus.', ausgabe: 'groß', weiter: 2 };
+            if (z === 2) return { text: 'Der Rechner zieht 3 ab. ' + c('a') + ' hat jetzt den Wert ' + zahl(a - 3) + '.', wert: a - 3, weiter: 4 };
+            return { text: 'Der Rechner gibt den Wert von ' + c('a') + ' aus. Das Programm ist zu Ende.', ausgabe: String(a), weiter: null };
+          } }
+      ] },
+    { name: 'Schleife', variable: 'n', starts: [0, 2, 3],
+      text: 'Die Anweisungen in der Mitte sollen laufen, solange ' + c('n > 0') + ' gilt. Links springt der Rechner dafür zurück nach oben. Rechts steht eine ' + c('WHILE') + '-Schleife: Sie prüft die Bedingung vor jedem Durchlauf.',
+      programme: [
+        { titel: 'Mit Sprung', nummern: true, zeilen: ['IF n ≤ 0 THEN GOTO 5', 'gib aus: n', 'n ← n − 1', 'GOTO 1', 'gib aus: fertig'],
+          schritt: (z, n) => {
+            if (z === 0) return n <= 0 ? { text: 'Die Bedingung ' + c('n ≤ 0') + ' ist erfüllt. Der Rechner springt zu Zeile 5.', weiter: 4 }
+                                       : { text: 'Die Bedingung ' + c('n ≤ 0') + ' ist nicht erfüllt. Der Rechner macht mit Zeile 2 weiter.', weiter: 1 };
+            if (z === 1) return { text: 'Der Rechner gibt ' + n + ' aus.', ausgabe: String(n), weiter: 2 };
+            if (z === 2) return { text: 'Der Rechner zieht 1 ab. ' + c('n') + ' hat jetzt den Wert ' + zahl(n - 1) + '.', wert: n - 1, weiter: 3 };
+            if (z === 3) return { text: 'Der Rechner springt zurück zu Zeile 1. Durch diesen Sprung entsteht die Schleife.', weiter: 0 };
+            return { text: 'Der Rechner gibt „fertig“ aus. Das Programm ist zu Ende.', ausgabe: 'fertig', weiter: null };
+          } },
+        { titel: 'Mit Block: WHILE', nummern: false, zeilen: ['WHILE n > 0 {', '    gib aus: n', '    n ← n − 1', '}', 'gib aus: fertig'], schritt: solange }
+      ] },
+    { name: 'Zwei Schleifen im Vergleich', variable: 'n', starts: [0, 2],
+      text: 'Beide Programme sind strukturiert. Links prüft ' + c('REPEAT-UNTIL') + ' die Bedingung nach dem Durchlauf, rechts prüft ' + c('WHILE') + ' sie davor. Stelle ' + c('n = 0') + ' ein und vergleiche die Ausgaben.',
+      programme: [
+        { titel: 'REPEAT-UNTIL', nummern: false, zeilen: ['REPEAT {', '    gib aus: n', '    n ← n − 1', '} UNTIL n ≤ 0', 'gib aus: fertig'],
+          schritt: (z, n) => {
+            if (z === 0) return { text: 'Der Rechner betritt den Block, ohne eine Bedingung zu prüfen.', weiter: 1 };
+            if (z === 1) return { text: 'Der Rechner gibt ' + n + ' aus.', ausgabe: String(n), weiter: 2 };
+            if (z === 2) return { text: 'Der Rechner zieht 1 ab. ' + c('n') + ' hat jetzt den Wert ' + zahl(n - 1) + '.', wert: n - 1, weiter: 3 };
+            if (z === 3) return n <= 0 ? { text: 'Die Bedingung ' + c('n ≤ 0') + ' ist erfüllt. Der Rechner verlässt die Schleife.', weiter: 4 }
+                                       : { text: 'Die Bedingung ' + c('n ≤ 0') + ' ist nicht erfüllt. Der Rechner führt den Block noch einmal aus.', weiter: 1 };
+            return { text: 'Der Rechner gibt „fertig“ aus. Das Programm ist zu Ende.', ausgabe: 'fertig', weiter: null };
+          } },
+        { titel: 'WHILE', nummern: false, zeilen: ['WHILE n > 0 {', '    gib aus: n', '    n ← n − 1', '}', 'gib aus: fertig'], schritt: solange }
+      ] }
+  ];
+  let baustein = 0, start = 2, spuren = [];
+  const laenge1 = () => Math.max(spuren[0].length, spuren[1].length);
+  const ausgaben = (spur, bis) => spur.slice(0, bis).filter(s => s.ausgabe !== undefined).map(s => s.ausgabe).join('  ');
+  function waehleBaustein(nummer, wert) {
+    baustein = nummer;
+    start = wert === undefined ? BAUSTEINE[nummer].starts[0] : wert;
+    POS[2] = 0;
+    spuren = BAUSTEINE[nummer].programme.map(p => ablauf(start, p.schritt));
+    zeigeBausteine();
+  }
+  function zeigeBausteine() {
+    const b = BAUSTEINE[baustein], k = POS[2];
+    document.querySelectorAll('[data-baustein]').forEach(x => x.classList.toggle('gewaehlt', Number(x.dataset.baustein) === baustein));
+    el('bausteintext').innerHTML = b.text;
+    el('startwerte').innerHTML = '<span class="name">Startwert:</span>' + b.starts.map(w =>
+      '<button type="button" data-start="' + w + '"' + (w === start ? ' class="gewaehlt"' : '') + '>' + b.variable + ' = ' + w + '</button>').join('');
+    const punkte = [];
+    b.programme.forEach((p, seite) => {
+      const spur = spuren[seite], fertig = k > spur.length, bei = k === 0 ? null : spur[Math.min(k, spur.length) - 1];
+      el('titel' + seite).textContent = p.titel;
+      el('programm' + seite).innerHTML = p.zeilen.map((z, i) => reihe(p.nummern ? i + 1 : '', z, bei && !fertig && bei.zeile === i ? 'aktuell' : 'fertig')).join('');
+      el('var' + seite).textContent = 'Wert von ' + b.variable;
+      el('wert' + seite).textContent = zahl(bei ? bei.wert : start);
+      el('aus' + seite).textContent = ausgaben(spur, k);
+      punkte.push('<li><strong>' + (seite ? 'Rechts' : 'Links') + ':</strong> ' + (k === 0 ? 'Noch ist kein Schritt ausgeführt.' : fertig ? 'Das Programm ist schon zu Ende.' : bei.text) + '</li>');
+    });
+    el('ablauf2').innerHTML = '<ul>' + punkte.join('') + '</ul>';
+    el('zaehler2').textContent = 'Schritt ' + k + ' von ' + laenge1();
+    knoepfe(2, k, laenge1());
+  }
+
+  // ---------- Das Programm zum größten gemeinsamen Teiler in höherer Sprache und in Maschinensprache ----------
+  const HOCH = ['Eingabe n, m', 'WHILE n ≠ m', '   IF n > m THEN n ← n − m', '   ELSE m ← m − n', 'Ausgabe n'];
+  // Ein Befehl ist eine Liste: Befehlscode, danach die Argumente. Variablen haben die Nummern 1 (n) und 2 (m).
+  const VN = { 1: 'n', 2: 'm' };
+  const ARGUMENTE = { 0: [], 1: ['var'], 2: ['var'], 3: ['var', 'var'], 4: ['adr'], 5: ['var', 'var', 'adr'], 6: ['var', 'var', 'adr'] };
+  const NAME = ['HALT', 'LIES', 'GIB AUS', 'SUB', 'SPRINGE ZU', 'SPRINGE WENN GLEICH', 'SPRINGE WENN GRÖSSER'];
+  const BEFEHLE = [[1, 1], [1, 2], [5, 1, 2, 22], [6, 2, 1, 17], [3, 1, 2], [4, 4], [3, 2, 1], [4, 4], [2, 1], [0]];
+  const ZEILE_ZU = [1, 1, 2, 3, 3, 3, 4, 4, 5, 5];                    // zu welcher Zeile des höheren Programms ein Befehl gehört
+  const ADR = [];                                                      // Adresse des ersten Bytes jedes Befehls
+  const BYTES = [];
+  BEFEHLE.forEach(b => { ADR.push(BYTES.length); b.forEach(v => BYTES.push(v)); });
+  function lesbar(b) {
+    switch (b[0]) {
+      case 0: return 'HALT';
+      case 1: return 'LIES ' + VN[b[1]];
+      case 2: return 'GIB AUS ' + VN[b[1]];
+      case 3: return 'SUB ' + VN[b[1]] + ', ' + VN[b[2]];
+      case 4: return 'SPRINGE ZU ' + b[1];
+      case 5: return 'SPRINGE WENN ' + VN[b[1]] + ' = ' + VN[b[2]] + ' ZU ' + b[3];
+      default: return 'SPRINGE WENN ' + VN[b[1]] + ' > ' + VN[b[2]] + ' ZU ' + b[3];
+    }
+  }
+
+  // ---------- Schritt 2: Befehl für Befehl zerlegen ----------
+  function textMaschine(i) {
+    const b = BEFEHLE[i], a = ADR[i], arten = ARGUMENTE[b[0]], L = b.length;
+    let t = 'Adresse ' + a + ': Hier beginnt ein Befehl, also ist ' + bin(b[0]) + ' ein Befehlscode. Er steht für ' + NAME[b[0]] + '. ';
+    t += arten.length === 0 ? 'Dieser Befehl hat kein Argument und ist 1 Byte lang. '
+      : 'Dieser Befehl hat ' + (arten.length === 1 ? 'ein Argument' : arten.length === 2 ? 'zwei Argumente' : 'drei Argumente') + ' und ist ' + L + ' Bytes lang. ';
+    arten.forEach((art, j) => {
+      const v = b[j + 1];
+      t += 'Adresse ' + (a + j + 1) + ': ' + bin(v) + ' ist ' + (art === 'var' ? 'die Nummer der Variable ' + VN[v] : 'die Adresse ' + v) + '. ';
+    });
+    t += 'Lesbar geschrieben: ' + lesbar(b) + '. ';
+    if (b[0] === 0) t += 'Das Programm ist zu Ende. Alle 25 Bytes sind zerlegt.';
+    else t += 'Der nächste Befehl beginnt bei Adresse ' + a + ' + ' + L + ' = ' + (a + L) + '.';
+    if (i === 1) t += ' Von den drei gleichen Bitmustern an den Adressen 0, 1 und 2 sind also zwei Befehlscodes, und eines ist die Variable n.';
+    return t;
+  }
+  function zeigeMaschine() {
+    const k = POS[3], i = k - 1;
+    el('bytes3').innerHTML = BYTES.map((v, a) => {
+      let klasse = '';
+      if (k) {
+        if (a === ADR[i]) klasse = ' b-code';
+        else if (a > ADR[i] && a < ADR[i] + BEFEHLE[i].length) klasse = ' b-arg';
+        else if (a < ADR[i]) klasse = ' b-alt';
+      }
+      return '<div class="byte' + klasse + '"><span class="adr">Adresse ' + a + '</span><span class="bits">' + bin(v) + '</span></div>';
+    }).join('');
+    el('hoch3').innerHTML = HOCH.map((z, j) => reihe(j + 1, z, k && ZEILE_ZU[i] === j + 1 ? 'aktuell' : 'fertig')).join('');
+    el('masch3').innerHTML = k ? BEFEHLE.slice(0, k).map((b, j) => reihe(ADR[j], lesbar(b), j === i ? 'aktuell' : 'fertig')).join('')
+      : '<li class="keins">Noch ist kein Befehl zerlegt.</li>';
+    el('erkl3').textContent = k ? textMaschine(i) + ' Der Befehl gehört zu Zeile ' + ZEILE_ZU[i] + ' des Programms in höherer Sprache.'
+      : 'Noch ist kein Befehl zerlegt. Der Prozessor weiß nur: Das Programm beginnt bei Adresse 0. Das Byte dort ist also ein Befehlscode.';
+    el('zaehler3').textContent = k + ' von ' + BEFEHLE.length + ' Befehlen zerlegt';
+    knoepfe(3, k, BEFEHLE.length);
+  }
+
+  // ---------- Schritt 3: zwei Wege, dasselbe Programm auszuführen ----------
+  // Jeder Stand nennt: markierte Zeile hoch, sichtbare Befehle (bis), markierter Befehl masch, Werte, Ausgabe, Zähler gelesen, Text.
+  const EIN = [6, 4];
+  function ablaufInterpreter() {
+    const T = [], gelesen = [0, 0, 0, 0, 0];
+    let n = null, m = null, aus = null;
+    const merke = (zeile, neu, text) => { gelesen[zeile - 1]++; T.push({ hoch: zeile, bis: 0, masch: -1, n: n, m: m, aus: aus, neu: neu, gelesen: gelesen.slice(), text: text }); };
+    const wieder = z => gelesen[z - 1] ? ' Er liest und zerlegt diese Zeile jetzt zum ' + (gelesen[z - 1] + 1) + '. Mal.' : '';
+    n = EIN[0]; m = EIN[1];
+    merke(1, ['n', 'm'], 'Der Interpreter liest Zeile 1, zerlegt sie und bildet ihre Wirkung sofort nach: n bekommt den Wert ' + n + ', m den Wert ' + m + '.');
+    for (;;) {
+      if (n === m) { merke(2, [], 'Der Interpreter liest Zeile 2 und prüft die Bedingung: n und m haben beide den Wert ' + n + '. Die Schleife endet.' + wieder(2)); break; }
+      merke(2, [], 'Der Interpreter liest Zeile 2 und prüft die Bedingung: ' + n + ' und ' + m + ' sind verschieden. Es geht in die Schleife.' + wieder(2));
+      if (n > m) {
+        const alt = n; n -= m;
+        merke(3, ['n'], 'Der Interpreter liest Zeile 3: ' + alt + ' ist größer als ' + m + '. Er rechnet ' + alt + ' − ' + m + ' = ' + n + ' und speichert das Ergebnis in n.' + wieder(3));
+      } else {
+        merke(3, [], 'Der Interpreter liest Zeile 3: ' + n + ' ist nicht größer als ' + m + '. Die Zuweisung hinter THEN fällt aus.' + wieder(3));
+        const alt = m; m -= n;
+        merke(4, ['m'], 'Der Interpreter liest Zeile 4: Er rechnet ' + alt + ' − ' + n + ' = ' + m + ' und speichert das Ergebnis in m.' + wieder(4));
+      }
+    }
+    aus = String(n);
+    merke(5, [], 'Der Interpreter liest Zeile 5 und gibt den Wert von n aus: ' + n + '. Das Programm ist zu Ende. Der Interpreter hat Zeile 2 ' + mal(gelesen[1]) + ' gelesen und zerlegt. Ein Programm in Maschinensprache ist nicht entstanden.');
+    return T;
+  }
+  function ablaufCompiler() {
+    const T = [];
+    const UEB = [
+      [2, 'Der Compiler übersetzt Zeile 1 in zwei Befehle: LIES n und LIES m.'],
+      [3, 'Der Compiler übersetzt Zeile 2 in einen Sprungbefehl. Die Bedingung steht dort umgekehrt: Sind n und m gleich, springt der Prozessor hinter die Schleife zu Adresse 22.'],
+      [6, 'Der Compiler übersetzt Zeile 3 in drei Befehle. Adresse 8: Ist m größer als n, überspringt der Prozessor die Subtraktion. Gleich sind die zwei Zahlen an dieser Stelle nie. Adresse 12: n ← n − m. Adresse 15: der Sprung zurück zur Bedingung der Schleife.'],
+      [8, 'Der Compiler übersetzt Zeile 4 in zwei Befehle: m ← m − n und den Sprung zurück zu Adresse 4.'],
+      [10, 'Der Compiler übersetzt Zeile 5 in GIB AUS n und HALT. Die Übersetzung ist fertig. Bis hierher ist keine Anweisung ausgeführt: n und m haben noch keinen Wert.']
+    ];
+    const gelesen = [0, 0, 0, 0, 0];
+    UEB.forEach((u, j) => { gelesen[j] = 1; T.push({ hoch: j + 1, bis: u[0], masch: -1, n: null, m: null, aus: null, neu: [], gelesen: gelesen.slice(), text: u[1], phase: 'übersetzen' }); });
+    // Der Prozessor führt das übersetzte Programm aus
+    const v = { 1: null, 2: null }, eingabe = EIN.slice();
+    let i = 0, aus = null;
+    for (let schutz = 0; schutz < 60; schutz++) {
+      const b = BEFEHLE[i], a = ADR[i], x = v[b[1]], y = v[b[2]], nx = VN[b[1]], ny = VN[b[2]];
+      let neu = [], text = 'Adresse ' + a + ', ' + lesbar(b) + ': ', weiter = i + 1;
+      if (b[0] === 1) { v[b[1]] = eingabe.shift(); neu = [nx]; text += 'Der Prozessor liest die Zahl ' + v[b[1]] + ' ein und speichert sie in ' + nx + '.'; }
+      else if (b[0] === 2) { aus = String(x); text += 'Der Prozessor gibt den Wert von ' + nx + ' aus: ' + x + '.'; }
+      else if (b[0] === 3) { v[b[1]] = x - y; neu = [nx]; text += 'Der Prozessor rechnet ' + x + ' − ' + y + ' = ' + (x - y) + ' und speichert das Ergebnis in ' + nx + '.'; }
+      else if (b[0] === 4) { weiter = ADR.indexOf(b[1]); text += 'Der Prozessor springt zu Adresse ' + b[1] + '.'; }
+      else if (b[0] === 5 || b[0] === 6) {
+        const ja = b[0] === 5 ? x === y : x > y;
+        text += nx + ' = ' + x + ' und ' + ny + ' = ' + y + '. ' + (b[0] === 5 ? (ja ? 'Die Werte sind gleich.' : 'Die Werte sind verschieden.') : (ja ? x + ' ist größer als ' + y + '.' : x + ' ist nicht größer als ' + y + '.')) +
+          (ja ? ' Der Prozessor springt zu Adresse ' + b[3] + '.' : ' Der Prozessor springt nicht und macht bei Adresse ' + ADR[i + 1] + ' weiter.');
+        if (ja) weiter = ADR.indexOf(b[3]);
+      } else text += 'Das Programm ist zu Ende. Der Compiler hat jede Zeile einmal übersetzt, auch Zeile 2. Der Prozessor hat das Programm in höherer Sprache nie gesehen.';
+      T.push({ hoch: ZEILE_ZU[i], bis: 10, masch: i, n: v[1], m: v[2], aus: aus, neu: neu, gelesen: gelesen.slice(), text: text, phase: 'ausführen' });
+      if (b[0] === 0) break;
+      i = weiter;
+    }
+    return T;
+  }
+  const ABLAUF = { compiler: ablaufCompiler(), interpreter: ablaufInterpreter() };
+  let weg = 'compiler';
+  function zeigeWege() {
+    const T = ABLAUF[weg], k = POS[4], S = k ? T[k - 1] : null;
+    const leser = weg === 'compiler' ? 'übersetzt' : 'gelesen';
+    el('hoch4').innerHTML = HOCH.map((z, j) => {
+      const oft = S ? S.gelesen[j] : 0;
+      return reihe(j + 1, z, S && S.hoch === j + 1 && S.masch < 0 ? 'aktuell' : oft ? 'fertig' : '', oft ? '<span class="oft">' + mal(oft) + ' ' + leser + '</span>' : '');
+    }).join('');
+    el('masch4').innerHTML = weg === 'interpreter' ? '<li class="keins">Mit Interpreter entsteht kein Programm in Maschinensprache.</li>'
+      : S && S.bis ? BEFEHLE.slice(0, S.bis).map((b, j) => reihe(ADR[j], lesbar(b), S.masch === j ? 'aktuell' : 'fertig')).join('')
+      : '<li class="keins">Noch ist keine Zeile übersetzt.</li>';
+    el('vars4').innerHTML = kasten('n', S ? S.n : null, S && S.neu.indexOf('n') >= 0) + kasten('m', S ? S.m : null, S && S.neu.indexOf('m') >= 0);
+    el('aus4').innerHTML = S && S.aus !== null ? esc(S.aus) : '<span class="leer">Das Programm hat noch nichts ausgegeben.</span>';
+    el('erkl4').textContent = S ? S.text
+      : weg === 'compiler' ? 'Gewählt ist der Weg mit Compiler. Noch ist keine Zeile übersetzt. Erst kommt die Übersetzung aller fünf Zeilen, danach führt der Prozessor das übersetzte Programm aus.'
+                           : 'Gewählt ist der Weg mit Interpreter. Noch ist keine Zeile gelesen. Der Interpreter liest eine Zeile und bildet ihre Wirkung sofort nach.';
+    el('zaehler4').textContent = 'Schritt ' + k + ' von ' + T.length + (S && S.phase ? (S.phase === 'übersetzen' ? ': Der Compiler übersetzt.' : ': Der Prozessor führt aus.') : '');
+    document.querySelectorAll('[data-weg]').forEach(b => b.classList.toggle('gewaehlt', b.dataset.weg === weg));
+    knoepfe(4, k, T.length);
+  }
+
+  // Zwischensprache: n · m Compiler gegen n + m Compiler
+  function zeichneNetz(id, n, m, mitte) {
+    const y = (i, zahl) => zahl === 1 ? 125 : 22 + i * (206 / (zahl - 1));
+    let striche = '', kaestchen = '';
+    for (let i = 0; i < n; i++) kaestchen += '<rect x="6" y="' + (y(i, n) - 12) + '" width="84" height="24" rx="5"/><text x="48" y="' + (y(i, n) + 4) + '" text-anchor="middle">Sprache ' + (i + 1) + '</text>';
+    for (let j = 0; j < m; j++) kaestchen += '<rect x="230" y="' + (y(j, m) - 12) + '" width="94" height="24" rx="5"/><text x="277" y="' + (y(j, m) + 4) + '" text-anchor="middle">Maschine ' + (j + 1) + '</text>';
+    if (mitte) {
+      for (let i = 0; i < n; i++) striche += '<line x1="90" y1="' + y(i, n) + '" x2="126" y2="125"/>';
+      for (let j = 0; j < m; j++) striche += '<line x1="194" y1="125" x2="230" y2="' + y(j, m) + '"/>';
+      kaestchen += '<rect class="mitte" x="126" y="106" width="68" height="38" rx="5"/><text x="160" y="122" text-anchor="middle">Zwischen-</text><text x="160" y="137" text-anchor="middle">sprache</text>';
+    } else {
+      for (let i = 0; i < n; i++) for (let j = 0; j < m; j++) striche += '<line x1="90" y1="' + y(i, n) + '" x2="230" y2="' + y(j, m) + '"/>';
+    }
+    el(id).innerHTML = striche + kaestchen;
+  }
+  let zahlN = 4, zahlM = 3;
+  function zeigeNetz() {
+    zahlN = Number(el('reglerN').value); zahlM = Number(el('reglerM').value);
+    const ohne = zahlN * zahlM, mit = zahlN + zahlM;
+    zeichneNetz('netzOhne', zahlN, zahlM, false);
+    zeichneNetz('netzMit', zahlN, zahlM, true);
+    el('zahlOhne').textContent = 'n · m = ' + zahlN + ' · ' + zahlM + ' = ' + ohne + ' Compiler';
+    el('zahlMit').textContent = 'n + m = ' + zahlN + ' + ' + zahlM + ' = ' + mit + ' Compiler';
+    el('erklNetz').textContent = 'Eingestellt sind n = ' + zahlN + ' höhere Sprachen und m = ' + zahlM + ' Maschinensprachen. ' +
+      (ohne > mit ? 'Die Zwischensprache spart ' + (ohne - mit) + ' Compiler.'
+        : ohne === mit ? 'Beide Wege brauchen gleich viele Compiler. Die Zwischensprache spart hier nichts.'
+        : 'Die Zwischensprache kostet hier ' + (mit - ohne) + ' Compiler mehr. Sie lohnt sich erst, wenn es mehrere Sprachen und mehrere Maschinensprachen gibt.');
+  }
+
+  // ---------- Schritt 4: Token und Aufbau einer Anweisung ----------
+  const WORT = ['IF', 'THEN', 'ELSE', 'WHILE'];
+  const ARTNAME = { wort: 'Schlüsselwort', name: 'Name', zahl: 'Zahl', zeichen: 'Zeichen' };
+  const EINZEL = { '←': '←', '+': '+', '-': '−', '−': '−', '*': '·', '·': '·', '>': '>', '<': '<', '=': '=', '≠': '≠', '(': '(', ')': ')' };
+  // Lexikalische Analyse: aus dem Text wird eine Folge von Token
+  function token(text) {
+    const t = [];
+    let i = 0;
+    while (i < text.length) {
+      const rest = text.slice(i), ch = text[i];
+      let m;
+      if (/\s/.test(ch)) { i++; continue; }
+      if ((m = /^[A-Za-zÄÖÜäöüß][A-Za-zÄÖÜäöüß0-9]*/.exec(rest))) { t.push({ art: WORT.indexOf(m[0]) >= 0 ? 'wort' : 'name', text: m[0] }); i += m[0].length; continue; }
+      if ((m = /^[0-9]+/.exec(rest))) { t.push({ art: 'zahl', text: m[0] }); i += m[0].length; continue; }
+      if (rest.startsWith('<-')) { t.push({ art: 'zeichen', text: '←' }); i += 2; continue; }
+      if (rest.startsWith('!=')) { t.push({ art: 'zeichen', text: '≠' }); i += 2; continue; }
+      if (EINZEL[ch]) { t.push({ art: 'zeichen', text: EINZEL[ch] }); i++; continue; }
+      return { token: t, fehler: 'Das Zeichen „' + ch + '“ gehört zu keinem Token dieser Sprache. Die Zerlegung bricht an dieser Stelle ab.' };
+    }
+    return { token: t, fehler: null };
+  }
+  // Syntaktische Analyse: aus der Folge der Token wird der Aufbau. Ein Fehler wird als Error geworfen.
+  function aufbau(t) {
+    let p = 0;
+    const ist = (art, text) => p < t.length && t[p].art === art && (text === undefined || t[p].text === text);
+    const zeichen = liste => p < t.length && t[p].art === 'zeichen' && liste.indexOf(t[p].text) >= 0;
+    const da = () => p < t.length ? 'Dort steht „' + t[p].text + '“.' : 'Dort ist die Anweisung schon zu Ende.';
+    function faktor() {
+      if (ist('name')) return { blatt: 'Name ' + t[p++].text };
+      if (ist('zahl')) return { blatt: 'Zahl ' + t[p++].text };
+      if (zeichen(['('])) {
+        p++;
+        const a = ausdruck();
+        if (!zeichen([')'])) throw new Error('Zu der Klammer „(“ fehlt die schließende Klammer „)“. ' + da());
+        p++;
+        return a;
+      }
+      throw new Error('An dieser Stelle muss ein Name, eine Zahl oder eine Klammer stehen. ' + da() + (ist('wort') ? ' ' + t[p].text + ' ist ein Schlüsselwort und kein Name.' : ''));
+    }
+    function produkt() {
+      let links = faktor();
+      while (zeichen(['·'])) { p++; links = { titel: 'Operation ·', teile: [['linker Teil', links], ['rechter Teil', faktor()]] }; }
+      return links;
+    }
+    function ausdruck() {
+      let links = produkt();
+      while (zeichen(['+', '−'])) { const op = t[p++].text; links = { titel: 'Operation ' + op, teile: [['linker Teil', links], ['rechter Teil', produkt()]] }; }
+      return links;
+    }
+    function zuweisung() {
+      if (!ist('name')) throw new Error('Eine Zuweisung beginnt mit dem Namen einer Variable. ' + da() + (ist('wort') ? ' ' + t[p].text + ' ist ein Schlüsselwort und kein Name.' : ''));
+      const ziel = t[p++].text;
+      if (!zeichen(['←'])) {
+        if (WORT.indexOf(ziel.toUpperCase()) >= 0) throw new Error('„' + ziel + '“ ist hier ein Name. Die Schlüsselwörter dieser Demo stehen in Großbuchstaben: ' + ziel.toUpperCase() + '. Hinter einem Namen muss der Pfeil ← stehen.');
+        const pfeil = t.findIndex((x, i) => i >= p && x.art === 'zeichen' && x.text === '←');
+        if (pfeil > 0) throw new Error('Links vom Pfeil ← muss genau ein Name stehen. Dort stehen ' + (pfeil - (p - 1)) + ' Token: ' + t.slice(p - 1, pfeil).map(x => x.text).join(', ') + '. Die Zerlegung in Token hat aus „' + t.slice(p - 1, pfeil).map(x => x.text).join(' ') + '“ keinen einzelnen Namen gemacht.');
+        throw new Error('Hinter dem Namen ' + ziel + ' muss der Pfeil ← stehen. ' + da());
+      }
+      p++;
+      return { titel: 'Zuweisung', teile: [['Ziel', { blatt: 'Name ' + ziel }], ['neuer Wert', ausdruck()]] };
+    }
+    function bedingung() {
+      const links = ausdruck();
+      if (!zeichen(['>', '<', '=', '≠'])) throw new Error('In der Bedingung fehlt ein Vergleich mit >, <, = oder ≠. ' + da());
+      const op = t[p++].text;
+      return { titel: 'Vergleich ' + op, teile: [['linker Teil', links], ['rechter Teil', ausdruck()]] };
+    }
+    function anweisung() {
+      if (ist('wort', 'IF')) {
+        p++;
+        if (zeichen(['←'])) throw new Error('Hinter IF muss eine Bedingung stehen. Dort steht „←“. IF ist ein Schlüsselwort und darf kein Name einer Variable sein.');
+        const b = bedingung();
+        if (!ist('wort', 'THEN')) throw new Error('Hinter der Bedingung muss THEN stehen. ' + da());
+        p++;
+        const teile = [['Bedingung', b], ['Anweisung hinter THEN', zuweisung()]];
+        if (ist('wort', 'ELSE')) { p++; teile.push(['Anweisung hinter ELSE', zuweisung()]); }
+        return { titel: 'Verzweigung', teile: teile };
+      }
+      if (ist('wort', 'WHILE')) throw new Error('WHILE ist ein Schlüsselwort. Den Aufbau einer Schleife zeigt diese Demo nicht, sie kennt nur Zuweisung und Verzweigung.');
+      if (ist('wort')) throw new Error('Eine Anweisung beginnt hier mit einem Namen oder mit IF. Dort steht das Schlüsselwort ' + t[p].text + '.');
+      return zuweisung();
+    }
+    if (!t.length) throw new Error('Es gibt kein Token, also auch keine Anweisung.');
+    const a = anweisung();
+    if (p < t.length) throw new Error('Die Anweisung ist bis hierher vollständig. Dahinter steht aber noch „' + t[p].text + '“.');
+    return a;
+  }
+  const knotenHtml = k => k.blatt ? '<span class="blatt">' + esc(k.blatt) + '</span>'
+    : '<div class="knoten"><span class="titel">' + esc(k.titel) + '</span>' + '<div class="teile">' + k.teile.map(q => '<div><div class="rolle">' + esc(q[0]) + ':</div>' + knotenHtml(q[1]) + '</div>').join('') + '</div></div>';
+  const knotenText = k => k.blatt ? k.blatt : k.titel + ' [' + k.teile.map(q => q[0] + ': ' + knotenText(q[1])).join('; ') + ']';
+  let zerlegt = { text: '', token: [], lexFehler: null, baum: null, synFehler: null };
+  function zerlege(text) {
+    const lex = token(text);
+    zerlegt = { text: text.trim(), token: lex.token, lexFehler: lex.fehler, baum: null, synFehler: null };
+    if (!lex.fehler) {
+      try { zerlegt.baum = aufbau(lex.token); } catch (f) { zerlegt.synFehler = f.message; }
+    }
+    el('eingabe5').value = text;
+    el('marken5').innerHTML = lex.token.map(x => '<span class="marke ' + x.art + '"><span class="t">' + esc(x.text) + '</span><span class="a">' + ARTNAME[x.art] + '</span></span>').join('') +
+      (lex.fehler ? '<div class="meldung" style="margin:0">' + esc(lex.fehler) + '</div>' : '');
+    el('aufbau5').innerHTML = lex.fehler ? '<div class="meldung">Ohne vollständige Folge von Token beginnt die syntaktische Analyse nicht.</div>'
+      : zerlegt.baum ? knotenHtml(zerlegt.baum) : '<div class="meldung">' + esc(zerlegt.synFehler) + '</div>';
+    const zahl = lex.token.length + ' Token';
+    el('erkl5').textContent = !lex.fehler && !lex.token.length ? 'Das Eingabefeld ist leer. Tippe eine Anweisung ein oder wähle ein Beispiel.' : lex.fehler ? 'Der Fehler fällt schon in der lexikalischen Analyse auf. Bis zum Fehler hat sie ' + zahl + ' gefunden.'
+      : zerlegt.baum ? 'Die lexikalische Analyse findet ' + zahl + '. Die syntaktische Analyse erkennt darin eine ' + zerlegt.baum.titel + '. Jeder Kasten ist ein Teil der Anweisung, und die Teile stecken ineinander. Die Anweisung hält die Syntax ein.'
+      : 'Die lexikalische Analyse findet ' + zahl + ' und hat nichts zu beanstanden. Erst die syntaktische Analyse scheitert: Die Folge der Token ergibt keine gültige Anweisung. Das ist ein Syntaxfehler.';
+  }
+
+  // ---------- Schritt 5: vier Programme mit und ohne Fehler ----------
+  const PROGRAMM = {
+    ok: { name: 'richtiges Programm', zeile: null, bed: (n, m) => n !== m, sonst: (n, m) => m - n },
+    A: { name: 'Programm A', zeile: [3, '   IF n > THEN n ← n − m'], fehler: 'Zeile 3: Hinter dem Zeichen > muss ein Name, eine Zahl oder eine Klammer stehen. Dort steht THEN.' },
+    B: { name: 'Programm B', zeile: [4, '   ELSE m ← n'], bed: (n, m) => n !== m, sonst: (n, m) => n, sonstText: 'm ← n' },
+    C: { name: 'Programm C', zeile: [2, 'WHILE n ≠ 0'], bed: (n, m) => n !== 0, sonst: (n, m) => m - n, bedText: 'n ≠ 0' }
+  };
+  const GRENZE = 7;                                                    // so viele Durchläufe der Schleife zeigt die Demo höchstens
+  let gewaehlt = 'ok', eingabe = [6, 4];
+  const zeilenFehler = () => HOCH.map((z, j) => PROGRAMM[gewaehlt].zeile && PROGRAMM[gewaehlt].zeile[0] === j + 1 ? PROGRAMM[gewaehlt].zeile[1] : z);
+  const ggT = (a, b) => b ? ggT(b, a % b) : a;
+  function ablaufFehler() {
+    const F = PROGRAMM[gewaehlt], T = [], soll = ggT(eingabe[0], eingabe[1]);
+    let n = null, m = null, aus = null;
+    const paare = [];
+    const merke = (zeile, neu, text, zusatz) => T.push(Object.assign({ zeile: zeile, n: n, m: m, aus: aus, neu: neu, paare: paare.slice(), text: text, comp: F.fehler ? F.fehler : 'Keine Meldung. Das Programm ist übersetzt.' }, zusatz || {}));
+    if (F.fehler) {
+      merke(3, [], 'Der Compiler kann Zeile 3 nicht zerlegen und bricht ab. Es entsteht kein Programm in Maschinensprache, also läuft auch nichts. Das ist ein Syntaxfehler: Der Compiler bemerkt ihn zur Compile-Zeit.', { ende: 'syntax' });
+      return T;
+    }
+    merke(0, [], 'Der Compiler übersetzt das Programm ohne Meldung. Alle fünf Zeilen halten die Syntax ein. Ob das Programm tut, was die Spezifikation verlangt, prüft der Compiler nicht.');
+    n = eingabe[0]; m = eingabe[1]; paare.push('(' + n + ', ' + m + ')');
+    merke(1, ['n', 'm'], 'Das Programm läuft und liest die Eingaben: n = ' + n + ', m = ' + m + '. Laut Spezifikation ist die richtige Ausgabe ' + soll + '.');
+    const bedText = F.bedText || 'n ≠ m';
+    let lauf = 0;
+    while (F.bed(n, m)) {
+      lauf++;
+      if (lauf > GRENZE) {
+        merke(2, [], 'Die Demo bricht hier ab. Das Programm selbst würde nie enden: Die Bedingung ' + bedText + ' bleibt erfüllt, und die Werte ändern sich nicht mehr. Das ist Nichtterminierung. Der Compiler hat nichts gemeldet, und eine Ausgabe kommt nie.', { ende: 'endlos' });
+        return T;
+      }
+      let text = 'Durchlauf ' + lauf + ' der Schleife: Die Bedingung ' + bedText + ' ist erfüllt. ';
+      if (n > m) {
+        const alt = n; n = n - m;
+        text += alt + ' ist größer als ' + m + ', also n ← ' + alt + ' − ' + (m < 0 ? '(' + m + ')' : m) + ' = ' + n + '.';
+        paare.push('(' + n + ', ' + m + ')');
+        merke(3, ['n'], text + (alt === n ? ' Der Wert von n ändert sich dabei nicht.' : ''));
+      } else {
+        const alt = m; m = F.sonst(n, m);
+        text += n + ' ist nicht größer als ' + alt + ', also gilt die Zeile mit ELSE: ' + (F.sonstText ? F.sonstText + ', m bekommt den Wert ' + m + '.' : 'm ← ' + alt + ' − ' + n + ' = ' + m + '.');
+        paare.push('(' + n + ', ' + m + ')');
+        merke(4, ['m'], text);
+      }
+    }
+    aus = String(n);
+    const richtig = n === soll;
+    merke(5, [], 'Die Bedingung ' + bedText + ' ist nicht mehr erfüllt, die Schleife endet. Das Programm gibt ' + n + ' aus. Laut Spezifikation ist ' + soll + ' richtig. ' +
+      (richtig ? (gewaehlt === 'ok' ? 'Die Ausgabe stimmt.' : 'Die Ausgabe stimmt, obwohl dieses Programm einen Fehler hat. Mit dieser Eingabe fällt er nicht auf. Probiere die andere Eingabe.')
+               : 'Die Ausgabe ist falsch. Das ist ein semantischer Fehler: Das Programm ist übersetzbar und läuft, tut aber nicht, was es soll.'),
+      { ende: richtig ? 'richtig' : 'falsch' });
+    return T;
+  }
+  let T6 = ablaufFehler();
+  function zeigeFehler() {
+    const k = POS[6], S = k ? T6[k - 1] : null;
+    el('prog6').innerHTML = zeilenFehler().map((z, j) => reihe(j + 1, z, S && S.zeile === j + 1 ? 'aktuell' : 'fertig')).join('');
+    el('comp6').innerHTML = !S ? '<span class="leer">Das Programm ist noch nicht übersetzt.</span>' : '<span class="' + (S.ende === 'syntax' ? 'fehler' : '') + '">' + esc(S.comp) + '</span>';
+    el('vars6').innerHTML = kasten('n', S ? S.n : null, S && S.neu.indexOf('n') >= 0) + kasten('m', S ? S.m : null, S && S.neu.indexOf('m') >= 0);
+    el('verlauf6').textContent = S && S.paare.length ? 'Werte (n, m) bisher: ' + S.paare.join(' → ').replace(/-/g, '−') : '';
+    el('aus6').innerHTML = S && S.aus !== null ? esc(S.aus)
+      : S && S.ende === 'syntax' ? '<span class="leer">Das Programm läuft nicht.</span>'
+      : S && S.ende === 'endlos' ? '<span class="leer">Das Programm läuft weiter und gibt nichts aus.</span>'
+      : '<span class="leer">Das Programm hat noch nichts ausgegeben.</span>';
+    el('erkl6').textContent = S ? S.text : 'Gewählt ist ' + (gewaehlt === 'ok' ? 'das richtige Programm' : PROGRAMM[gewaehlt].name) + ' mit den Eingaben ' + eingabe[0] + ' und ' + eingabe[1] + '. Der erste Schritt übersetzt das Programm, die weiteren führen es aus.';
+    el('zaehler6').textContent = 'Schritt ' + k + ' von ' + T6.length;
+    document.querySelectorAll('[data-fassung]').forEach(b => b.classList.toggle('gewaehlt', b.dataset.fassung === gewaehlt));
+    document.querySelectorAll('[data-eingabe]').forEach(b => b.classList.toggle('gewaehlt', b.dataset.eingabe === eingabe.join(',')));
+    knoepfe(6, k, T6.length);
+  }
+
+  // ---------- Schritt 6: Quiz ----------
+  // f: Frage, c: Code zur Frage, a: Antworten, r: Index der richtigen Antwort, l: Begründung
+  const FRAGEN = [
+    { f: 'Was unterscheidet die strukturierte von der frühen imperativen Programmierung?', a: ['Sie kommt ohne Anweisungen aus.', 'Sie ersetzt Sprünge mit GOTO durch Blöcke und Schleifen.', 'Ihre Programme werden nicht übersetzt.', 'Sie hat keine Variablen.'], r: 1,
+      l: 'Auch ein strukturiertes Programm ist eine Folge von Anweisungen mit Variablen. Statt mit GOTO zu springen, fasst es zusammengehörige Anweisungen in Blöcke und schreibt Schleifen mit WHILE oder REPEAT-UNTIL.' },
+    { f: 'Warum muss der Prozessor bei jedem Befehl neu berechnen, wo der nächste Befehl beginnt?', a: ['Weil die Befehle verschieden lang sind.', 'Weil er die Befehle in zufälliger Reihenfolge liest.', 'Weil jeder Befehl genau 1 Byte lang ist.', 'Weil der Compiler die Befehle sortiert.'], r: 0,
+      l: 'Wie viele Argumente ein Befehl hat, hängt von seiner Art ab. Im Modell der Lektion ist HALT 1 Byte lang, SUB 3 Bytes und ein bedingter Sprung 4 Bytes.' },
+    { f: 'Eine Schleife läuft beim Ausführen 1000-mal durch. Wie oft übersetzt der Compiler die Zeile mit ihrer Bedingung?', a: ['1000-mal', '1001-mal', 'einmal', 'gar nicht'], r: 2,
+      l: 'Der Compiler übersetzt jede Zeile genau einmal, bevor das Programm läuft. Ein Interpreter dagegen läse die Zeile bei jedem Durchlauf neu.' },
+    { f: 'Welchen Fehler bemerkt der Compiler?', a: ['eine falsche Ausgabe', 'einen Syntaxfehler', 'eine Schleife, die nie endet', 'keinen der drei'], r: 1,
+      l: 'Ein Programm mit Syntaxfehler kann der Compiler nicht übersetzen, er meldet den Fehler zur Compile-Zeit. Eine falsche Ausgabe und eine Schleife ohne Ende sind semantische Fehler, sie zeigen sich erst beim Lauf.' }
+  ];
+  const Q = { wahl: [] };
+  function zeichneQuiz() {
+    el('quiz').innerHTML = FRAGEN.map((q, i) => {
+      const w = Q.wahl[i];
+      return '<div class="qfrage"><h3>Frage ' + (i + 1) + ': ' + esc(q.f) + '</h3>' + (q.c ? '<pre>' + esc(q.c) + '</pre>' : '') + '<div class="qwahl">' +
+        q.a.map((t, k) => '<button type="button" data-frage="' + i + '" data-antwort="' + k + '" class="' + (w === undefined ? '' : k === q.r ? 'richtig' : k === w ? 'falsch' : '') + '"' + (w === undefined ? '' : ' disabled') + '>' + 'ABCD'[k] + ') ' + esc(t) + '</button>').join('') + '</div>' +
+        (w === undefined ? '' : '<div class="qloesung">' + (w === q.r ? 'Richtig. ' : 'Falsch, richtig ist ' + 'ABCD'[q.r] + '. ') + esc(q.l) + '</div>') + '</div>';
+    }).join('');
+  }
+  el('quiz').addEventListener('click', ev => {
+    const k = ev.target.closest('[data-frage]');
+    if (!k || Q.wahl[k.dataset.frage] !== undefined) return;
+    Q.wahl[k.dataset.frage] = Number(k.dataset.antwort);
+    zeichneQuiz();
+    Kurslotse.standGeaendert();
+  });
+  function quizStand() {
+    const t = ['Der Schritt zeigt vier Fragen mit je vier Antworten. Nach einem Klick auf eine Antwort steht darunter, ob sie stimmt und warum. Eine Antwort lässt sich nicht ändern, bis die Seite neu geladen wird.'];
+    FRAGEN.forEach((q, i) => {
+      const w = Q.wahl[i];
+      t.push('Frage ' + (i + 1) + ': ' + q.f + (q.c ? ' Code: ' + q.c.split(NL).join(' ; ') : '') + ' Antworten: ' + q.a.map((x, k) => 'ABCD'[k] + ') ' + x).join(', ') + '. ' +
+        (w === undefined ? 'Noch nicht beantwortet. Die Lösung nennt die Leiste nicht, sie gibt einen Hinweis.' : 'Gewählt: ' + 'ABCD'[w] + ', ' + (w === q.r ? 'richtig.' : 'falsch, richtig ist ' + 'ABCD'[q.r] + '.') + ' Begründung auf der Seite: ' + q.l));
+    });
+    return t;
+  }
+
+  // ---------- Schritt 7: Compiler oder Laufzeit? ----------
+  // Jedes Programm mit Go 1.26.10 geprüft. r: 0 meldet der Compiler, 1 fällt erst zur Laufzeit auf.
+  const WAHL = ['Der Compiler meldet den Fehler zur Compile-Zeit.', 'Der Fehler fällt erst zur Laufzeit auf.'];
+  const FAELLE = [
+    { soll: 'Das Programm soll Hallo ausgeben.', code: ['fmt.Println("Hallo"'], r: 0,
+      wie: 'Go übersetzt das Programm nicht und meldet:', ergebnis: '.\\main.go:6:21: syntax error: unexpected newline in argument list; possibly missing comma or )',
+      l: 'Die schließende Klammer fehlt. Das Programm hält die Syntax von Go nicht ein, also kann der Compiler es nicht übersetzen, und es läuft nie. Das ist ein Syntaxfehler.' },
+    { soll: 'Das Programm soll 127 + 1 ausgeben.', code: ['var x int8 = 127 + 1', 'fmt.Println(x)'], r: 0,
+      wie: 'Go übersetzt das Programm nicht und meldet:', ergebnis: '.\\main.go:6:15: cannot use 127 + 1 (untyped int constant 128) as int8 value in variable declaration (overflows)',
+      l: 'Der Ausdruck 127 + 1 besteht nur aus Literalen. Seinen Wert 128 rechnet der Compiler schon beim Übersetzen aus und sieht, dass er nicht in int8 passt. Ein Syntaxfehler ist das nicht, die Zeile hält die Syntax ein. Der Compiler von Go prüft auch, ob ein Wert zum Typ passt.' },
+    { soll: 'Das Programm soll 127 + 1 ausgeben.', code: ['var x int8 = 127', 'x = x + 1', 'fmt.Println(x)'], r: 1,
+      wie: 'Go übersetzt das Programm ohne Meldung. Es läuft und gibt aus:', ergebnis: '-128',
+      l: 'Die Rechnung x + 1 findet erst zur Laufzeit statt, und den Wert von x kennt der Compiler nicht. 128 passt nicht in int8, das Ergebnis läuft über und wird −128. Go meldet nichts, das Programm gibt eine falsche Zahl aus. Vergleiche mit Programm 2: Dort steht die gleiche Rechnung mit Literalen, und der Compiler meldet sie.' },
+    { soll: 'Das Programm soll a geteilt durch b ausgeben.', code: ['var a int = 10', 'var b int = 0', 'fmt.Println(a / b)'], r: 1,
+      wie: 'Go übersetzt das Programm ohne Meldung. Beim Lauf bricht es ab mit:', ergebnis: 'panic: runtime error: integer divide by zero',
+      l: 'Dass b beim Teilen den Wert 0 hat, sieht der Compiler nicht. Erst zur Laufzeit bricht das Programm ab. Go nennt diesen Abbruch panic und gibt danach die Zeile an, in der er geschah. Stünde dort fmt.Println(10 / 0), meldete schon der Compiler: invalid operation: division by zero.' },
+    { soll: 'Das Programm soll den Mittelwert von a und b ausgeben, also 5.', code: ['var a int = 4', 'var b int = 6', 'fmt.Println(a + b / 2)'], r: 1,
+      wie: 'Go übersetzt das Programm ohne Meldung. Es läuft und gibt aus:', ergebnis: '7',
+      l: 'Go rechnet Punkt vor Strich: erst b / 2 = 3, dann 4 + 3 = 7. Richtig wäre (a + b) / 2. Der Compiler meldet nichts, denn Syntax und Typen stimmen. Was das Programm tun soll, weiß er nicht. Den Fehler zeigt erst der Vergleich mit der Spezifikation.' }
+  ];
+  const Z = { wahl: [] };
+  function zeichneZuordnung() {
+    el('zuordnung').innerHTML = FAELLE.map((f, i) => {
+      const w = Z.wahl[i];
+      return '<div class="qfrage"><h3>Programm ' + (i + 1) + '</h3><p>' + esc(f.soll) + '</p><pre>' + esc(f.code.join(NL)) + '</pre><div class="qwahl">' +
+        WAHL.map((t, k) => '<button type="button" data-fall="' + i + '" data-antwort="' + k + '" class="' + (w === undefined ? '' : k === f.r ? 'richtig' : k === w ? 'falsch' : '') + '"' + (w === undefined ? '' : ' disabled') + '>' + esc(t) + '</button>').join('') + '</div>' +
+        (w === undefined ? '' : '<div class="qloesung">' + (w === f.r ? 'Richtig. ' : 'Falsch. ') + esc(f.wie) + '<pre>' + esc(f.ergebnis) + '</pre>' + esc(f.l) + '</div>') + '</div>';
+    }).join('');
+    el('regel').hidden = Z.wahl.filter(w => w !== undefined).length < FAELLE.length;
+  }
+  el('zuordnung').addEventListener('click', ev => {
+    const k = ev.target.closest('[data-fall]');
+    if (!k || Z.wahl[k.dataset.fall] !== undefined) return;
+    Z.wahl[k.dataset.fall] = Number(k.dataset.antwort);
+    zeichneZuordnung();
+    Kurslotse.standGeaendert();
+  });
+  function zuordnungStand() {
+    const t = ['Der Schritt zeigt fünf Go-Programme mit je einem Fehler. Die Zeilen stehen im Rumpf von main, Zeile 6 des ganzen Programms ist die erste Zeile im Rumpf. Zu jedem Programm gibt es zwei Knöpfe: „' + WAHL[0] + '“ und „' + WAHL[1] + '“. Nach dem Klick steht darunter, ob die Zuordnung stimmt, was Go 1.26 meldet oder ausgibt und warum. Eine Zuordnung lässt sich nicht ändern, bis die Seite neu geladen wird. Ausführen lassen sich die Programme auf der Seite nicht.'];
+    FAELLE.forEach((f, i) => {
+      const w = Z.wahl[i];
+      t.push('Programm ' + (i + 1) + ': ' + f.soll + ' Code: ' + f.code.join(' ; ') + '. ' +
+        (w === undefined ? 'Noch nicht zugeordnet. Die Lösung nennt die Leiste nicht, sie gibt einen Hinweis.'
+          : 'Zugeordnet: „' + WAHL[w] + '“, ' + (w === f.r ? 'richtig.' : 'falsch.') + ' Auf der Seite steht: ' + f.wie + ' ' + f.ergebnis + ' ' + f.l));
+    });
+    t.push(el('regel').hidden ? 'Der Kasten „Was die fünf Programme zeigen“ ist noch verborgen. Er erscheint, wenn alle fünf Programme zugeordnet sind.' : 'Alle fünf Programme sind zugeordnet. Der Kasten „Was die fünf Programme zeigen“ ist zu sehen.');
+    return t;
+  }
+
+  // ---------- Reiter ----------
+  // Jede Stufe hat eine eigene Adresse, zum Beispiel …interaktiv.html#laufzeit
+  const ANKER = ['stand', 'worum', 'anweisungen', 'maschine', 'uebersetzen', 'token', 'fehler', 'quiz', 'laufzeit', 'kurstext'];
+  let aktuell = 0;                                                     // Nummer der sichtbaren Stufe
+  let angemeldet = false;                                              // der Kurslotse kennt die Seite erst nach Kurslotse.einrichten
+  function melde(gewechselt) {
+    if (!angemeldet) return;
+    if (gewechselt) Kurslotse.schrittGewechselt(); else Kurslotse.standGeaendert();
+  }
+  function zeigeStufe(nummer, nachOben) {
+    const gewechselt = nummer !== aktuell;
+    aktuell = nummer;
+    if (gewechselt) melde(true);                                       // die Antworten gehören zum Schritt davor
+    document.querySelectorAll('.stufe').forEach(s => s.classList.toggle('active', s.id === 'stufe-' + nummer));
+    document.querySelectorAll('.tab').forEach(k => k.classList.toggle('active', Number(k.dataset.stufe) === nummer));
+    if (nachOben) {
+      history.replaceState(null, '', '#' + ANKER[nummer]);
+      (function () { const r = document.querySelector('.tabs'); if (r && r.getBoundingClientRect().top < 0) r.scrollIntoView({ behavior: 'smooth', block: 'start' }); })();
+    }
+  }
+  const stufeAusAdresse = () => Math.max(0, ANKER.indexOf(location.hash.slice(1)));
+  window.addEventListener('hashchange', () => zeigeStufe(stufeAusAdresse(), false));
+
+  // ---------- Bedienung ----------
+  const ZEIGE = { 2: zeigeBausteine, 3: zeigeMaschine, 4: zeigeWege, 6: zeigeFehler };
+  const ENDE = { 2: () => laenge1(), 3: () => BEFEHLE.length, 4: () => ABLAUF[weg].length, 6: () => T6.length };
+  document.addEventListener('click', ev => {
+    const t = ev.target;
+    let k;
+    if ((k = t.closest('[data-stufe], [data-gehe]'))) {
+      zeigeStufe(Number(k.dataset.stufe !== undefined ? k.dataset.stufe : k.dataset.gehe), true);
+    } else if ((k = t.closest('[data-lauf]'))) {
+      const q = k.dataset.lauf.split(','), nr = Number(q[0]), schritt = Number(q[1]);
+      POS[nr] = schritt === 0 ? 0 : Math.max(0, Math.min(ENDE[nr](), POS[nr] + schritt));
+      ZEIGE[nr]();
+      melde(false);
+    } else if ((k = t.closest('[data-baustein]'))) {
+      waehleBaustein(Number(k.dataset.baustein));
+      melde(false);
+    } else if ((k = t.closest('[data-start]'))) {
+      waehleBaustein(baustein, Number(k.dataset.start));
+      melde(false);
+    } else if ((k = t.closest('[data-weg]'))) {
+      weg = k.dataset.weg; POS[4] = 0;
+      zeigeWege();
+      melde(false);
+    } else if ((k = t.closest('[data-bsp]'))) {
+      zerlege(k.dataset.bsp);
+      melde(false);
+    } else if (t.id === 'zerlege5') {
+      zerlege(el('eingabe5').value);
+      melde(false);
+    } else if ((k = t.closest('[data-fassung], [data-eingabe]'))) {
+      if (k.dataset.fassung) gewaehlt = k.dataset.fassung; else eingabe = k.dataset.eingabe.split(',').map(Number);
+      T6 = ablaufFehler(); POS[6] = 0;
+      zeigeFehler();
+      melde(false);
+    }
+  });
+  el('eingabe5').addEventListener('keydown', ev => { if (ev.key === 'Enter') { zerlege(el('eingabe5').value); melde(false); } });
+  ['reglerN', 'reglerM'].forEach(id => el(id).addEventListener('input', () => { zeigeNetz(); melde(false); }));
+
+  // ---------- Kurslotse ----------
+  // Der Dialog selbst steht in kurslotse.js. Hier steht, was nur diese Seite weiß.
+  const SCHRITTE = ['Wo wir stehen', 'Worum es geht', 'Schritt 1: Anweisungen nacheinander', 'Schritt 2: Maschinensprache', 'Schritt 3: Compiler und Interpreter', 'Schritt 4: Token und Syntax', 'Schritt 5: Fehler', 'Schritt 6: Quiz', 'Schritt 7: Compiler oder Laufzeit?', 'Schritt 8: Bezug zum Kurstext'];
+  const wert = v => v === null ? 'kein Wert' : v;
+
+  // Der Stand der Demo in Sätzen, wie ihn das Sprachmodell lesen soll
+  function stand() {
+    if (aktuell === 0) return ['Dieser Schritt hat keine Demo. Er stellt drei Fragen zum Vorwissen, jede mit einer aufklappbaren Auflösung: zur Reihenfolge in einem Rezept, zum Befehl go run aus der Lektion „Willkommen im Mentoriat“ und zu Bit und Byte.'];
+    if (aktuell === 1) return ['Dieser Schritt hat keine Demo. In diesem Schritt lässt sich nichts ausprobieren. Zu sehen sind Text, das Bild mit vier Stationen (Programm in höherer Sprache, Compiler, Programm in Maschinensprache, Prozessor) und die Liste der Schritte.'];
+    if (aktuell === 7) return quizStand();
+    if (aktuell === 8) return zuordnungStand();
+    if (aktuell === 9) return ['Dieser Schritt hat keine Demo. Er ordnet die Schritte der Lektion dem Kurstext zu.'];
+    if (aktuell === 2) {
+      const b = BAUSTEINE[baustein], k = POS[2];
+      const t = ['Gewählt ist der Baustein „' + b.name + '“ mit dem Startwert ' + b.variable + ' = ' + start + '.',
+        'Für den Startwert gibt es bei diesem Baustein genau diese Knöpfe: ' + b.starts.map(w => b.variable + ' = ' + w).join(', ') + '. Ein Eingabefeld gibt es nicht, andere Startwerte lassen sich nicht einstellen.',
+        k === 0 ? 'Noch ist kein Schritt ausgeführt. In keinem der zwei Programme ist eine Zeile markiert.' : 'Ausgeführt sind ' + k + ' von ' + laenge1() + ' Schritten.'];
+      b.programme.forEach((p, seite) => {
+        const spur = spuren[seite];
+        let satz = (seite ? 'Rechts' : 'Links') + ', „' + p.titel + '“: ';
+        if (k > 0) {
+          const bei = spur[Math.min(k, spur.length) - 1];
+          satz += k > spur.length ? 'Das Programm ist schon zu Ende, keine Zeile ist markiert. ' : 'Markiert ist die Zeile „' + p.zeilen[bei.zeile].trim() + '“. ' + ohneCode(bei.text) + ' ';
+          satz += 'Wert von ' + b.variable + ': ' + zahl(bei.wert) + '. ';
+        } else satz += 'Wert von ' + b.variable + ': ' + start + '. ';
+        t.push(satz + 'Ausgabe bisher: ' + (ausgaben(spur, k) || 'keine') + '. Das Programm braucht ' + spur.length + ' Schritte, am Ende lautet die Ausgabe: ' + ausgaben(spur, spur.length) + '.');
+      });
+      return t;
+    }
+    if (aktuell === 3) {
+      const k = POS[3], t = ['Im Speicher stehen 25 Bytes. Adresse und Bitmuster: ' + BYTES.map((v, a) => a + ': ' + bin(v)).join(', ') + '.'];
+      t.push(k + ' von ' + BEFEHLE.length + ' Befehlen sind zerlegt.');
+      if (!k) t.push('Noch ist kein Byte markiert.');
+      else {
+        const i = k - 1, b = BEFEHLE[i];
+        t.push('Zuletzt zerlegt ist der Befehl an Adresse ' + ADR[i] + ': ' + lesbar(b) + '. Gelb markiert ist sein Befehlscode an Adresse ' + ADR[i] + '.' +
+          (b.length > 1 ? ' Blau markiert sind seine Argumente an den Adressen ' + b.slice(1).map((v, j) => ADR[i] + j + 1).join(', ') + '.' : ' Er hat kein Argument.') +
+          ' Er gehört zu Zeile ' + ZEILE_ZU[i] + ' des Programms in höherer Sprache.');
+        t.push('Grau sind die Bytes der schon zerlegten Befehle davor. ' + (k < BEFEHLE.length ? 'Die Bytes ab Adresse ' + (ADR[i] + b.length) + ' sind noch nicht zerlegt.' : 'Alle Bytes sind zerlegt.'));
+        t.push('Im grünen Feld steht: ' + el('erkl3').textContent);
+      }
+      return t;
+    }
+    if (aktuell === 4) {
+      const T = ABLAUF[weg], k = POS[4], S = k ? T[k - 1] : null;
+      const t = ['Gewählt ist der Weg mit ' + (weg === 'compiler' ? 'Compiler' : 'Interpreter') + '. Die Eingaben sind 6 und 4. Schritt ' + k + ' von ' + T.length + '.'];
+      if (!S) t.push('Noch ist nichts übersetzt, gelesen oder ausgeführt.');
+      else {
+        if (weg === 'compiler') t.push(S.phase === 'übersetzen' ? 'Der Compiler übersetzt gerade. Markiert ist Zeile ' + S.hoch + ' des Programms in höherer Sprache. Übersetzt sind bisher ' + S.bis + ' von 10 Befehlen. Ausgeführt ist noch nichts.'
+          : 'Die Übersetzung ist fertig. Der Prozessor führt das übersetzte Programm aus. Markiert ist der Befehl an Adresse ' + ADR[S.masch] + ': ' + lesbar(BEFEHLE[S.masch]) + '.');
+        else t.push('Markiert ist Zeile ' + S.hoch + ' des Programms in höherer Sprache. Rechts steht kein Programm in Maschinensprache.');
+        t.push('Variablen: n = ' + wert(S.n) + ', m = ' + wert(S.m) + '. ' + (S.aus === null ? 'Das Programm hat noch nichts ausgegeben.' : 'Ausgabe: ' + S.aus + '.'));
+        t.push('Neben den Zeilen 1 bis 5 steht, wie oft sie ' + (weg === 'compiler' ? 'übersetzt' : 'gelesen') + ' sind: ' + S.gelesen.join(', ') + '.');
+        t.push('Im grünen Feld steht: ' + S.text);
+      }
+      t.push('Die Regler der zweiten Demo stehen auf n = ' + zahlN + ' höhere Sprachen und m = ' + zahlM + ' Maschinensprachen. Ohne Zwischensprache sind das ' + (zahlN * zahlM) + ' Compiler, mit Zwischensprache ' + (zahlN + zahlM) + '.');
+      return t;
+    }
+    if (aktuell === 5) {
+      const s = zerlegt, t = ['Im Eingabefeld steht die Anweisung: ' + s.text];
+      t.push('Token der lexikalischen Analyse, in dieser Reihenfolge: ' + (s.token.length ? s.token.map(x => ARTNAME[x.art] + ' ' + x.text).join(', ') : 'keine') + '.');
+      if (s.lexFehler) t.push('Die lexikalische Analyse meldet einen Fehler: ' + s.lexFehler + ' Die syntaktische Analyse hat nicht begonnen.');
+      else if (s.baum) t.push('Die syntaktische Analyse findet keinen Fehler. Aufbau der Anweisung, Kästen ineinander: ' + knotenText(s.baum));
+      else t.push('Die syntaktische Analyse meldet einen Syntaxfehler: ' + s.synFehler);
+      return t;
+    }
+    // aktuell === 6
+    const F = PROGRAMM[gewaehlt], k = POS[6], S = k ? T6[k - 1] : null;
+    const t = ['Gewählt ist ' + (gewaehlt === 'ok' ? 'das richtige Programm' : F.name) + ' mit den Eingaben ' + eingabe[0] + ' und ' + eingabe[1] + '. Laut Spezifikation ist die richtige Ausgabe ' + ggT(eingabe[0], eingabe[1]) + '.'];
+    t.push(F.zeile ? 'Dieses Programm weicht in Zeile ' + F.zeile[0] + ' vom richtigen Programm ab. Dort steht: ' + F.zeile[1].trim() + '. Im richtigen Programm steht: ' + HOCH[F.zeile[0] - 1].trim() + '. Die Demo markiert die abweichende Zeile nicht, der Student soll sie selbst finden.' : 'Das ist das Programm ohne Fehler.');
+    t.push('Schritt ' + k + ' von ' + T6.length + '.');
+    if (!S) t.push('Das Programm ist noch nicht übersetzt.');
+    else {
+      t.push('Meldung des Compilers der Demo: ' + S.comp);
+      t.push('Variablen: n = ' + wert(S.n) + ', m = ' + wert(S.m) + '.' + (S.paare.length ? ' Werte (n, m) bisher: ' + S.paare.join(', ') + '.' : ''));
+      t.push(S.aus !== null ? 'Ausgabe des Programms: ' + S.aus + '.' : 'Das Programm hat nichts ausgegeben.');
+      t.push('Im grünen Feld steht: ' + S.text);
+    }
+    return t;
+  }
+  // Der Stand in einer Zeile, sie steht über dem Eingabefeld des Dialogs
+  function kurz() {
+    if (aktuell === 2) return BAUSTEINE[baustein].name + ', ' + BAUSTEINE[baustein].variable + ' = ' + start + ', Schritt ' + POS[2] + ' von ' + laenge1();
+    if (aktuell === 3) return POS[3] + ' von ' + BEFEHLE.length + ' Befehlen zerlegt';
+    if (aktuell === 4) return (weg === 'compiler' ? 'mit Compiler' : 'mit Interpreter') + ', Schritt ' + POS[4] + ' von ' + ABLAUF[weg].length + '; n = ' + zahlN + ', m = ' + zahlM + ' bei der Zwischensprache';
+    if (aktuell === 5) return 'Anweisung: ' + zerlegt.text;
+    if (aktuell === 6) return PROGRAMM[gewaehlt].name + ', Eingaben ' + eingabe.join(' und ') + ', Schritt ' + POS[6] + ' von ' + T6.length;
+    if (aktuell === 7) return Q.wahl.filter(w => w !== undefined).length + ' von ' + FRAGEN.length + ' Fragen beantwortet';
+    if (aktuell === 8) return Z.wahl.filter(w => w !== undefined).length + ' von ' + FAELLE.length + ' Programmen zugeordnet';
+    return '';
+  }
+  // Die Programmzeilen des sichtbaren Schritts, mit dem Hinweis, ob es Go ist
+  function zeilen() {
+    const hoch = z => z.map((x, j) => String(j + 1).padStart(3) + '  ' + x);
+    const masch = bis => BEFEHLE.slice(0, bis).map((b, j) => String(ADR[j]).padStart(3) + '  ' + lesbar(b));
+    if (aktuell === 2) {
+      const liste = ['Die zwei Programme gehören zu keiner bestimmten Programmiersprache und sind kein Go.'];
+      BAUSTEINE[baustein].programme.forEach((p, seite) => {
+        liste.push((seite ? 'Rechts' : 'Links') + ', „' + p.titel + '“' + (p.nummern ? ', vorn die Nummer der Zeile:' : ':'));
+        p.zeilen.forEach((z, i) => liste.push((p.nummern ? String(i + 1).padStart(3) + '  ' : '     ') + z));
+      });
+      return liste;
+    }
+    if (aktuell === 3) return ['Programm in höherer Sprache, kein Go, vorn die Nummer der Zeile:'].concat(hoch(HOCH), ['Dasselbe Programm in der Maschinensprache des Modells, lesbar geschrieben, vorn die Adresse. Der Student sieht davon nur die schon zerlegten Befehle:'], masch(10));
+    if (aktuell === 4) return ['Programm in höherer Sprache, kein Go, vorn die Nummer der Zeile:'].concat(hoch(HOCH), ['Programm in Maschinensprache, lesbar geschrieben, vorn die Adresse. Es ist nur beim Weg mit Compiler zu sehen:'], masch(10));
+    if (aktuell === 6) return [PROGRAMM[gewaehlt].name + ', kein Go, vorn die Nummer der Zeile:'].concat(hoch(zeilenFehler()));
+    if (aktuell === 8) {
+      const liste = ['Fünf Programme in Go. Die Zeilen stehen im Rumpf von main, davor stehen package main, import "fmt" und func main() {:'];
+      FAELLE.forEach((f, i) => { liste.push('Programm ' + (i + 1) + ':'); f.code.forEach(z => liste.push('    ' + z)); });
+      return liste;
+    }
+    return [];
+  }
+
+  zeigeNetz(); waehleBaustein(0); zeigeMaschine(); zeigeWege(); zerlege('a ← a + b'); zeigeFehler(); zeichneQuiz(); zeichneZuordnung();
+  zeigeStufe(stufeAusAdresse(), false);
+  Kurslotse.einrichten({
+    titel: 'Wie ein Programm entsteht und läuft',
+    thema: 'Anweisungen, Maschinensprache, Compiler, Interpreter, Syntax und Fehler zur Compile-Zeit und zur Laufzeit',
+    bezug: 'Kurstext v3.0.6, Abschnitt 2.1, Seiten 5–8, und Abschnitt 2.7, Seiten 17–19',
+    beschreibung: '../kurslotse/kap2-grundlagen/go_k2_programm_entsteht_interaktiv.md',
+    reiter: () => ANKER[aktuell],
+    schritt: () => SCHRITTE[aktuell],
+    sichtbar: () => el('stufe-' + aktuell),
+    stand: stand,
+    kurz: kurz,
+    zeilen: zeilen,
+    zeilenTitel: 'Programmzeilen des sichtbaren Schritts. Vor den Zeilen steht, ob es Go ist:',
+    text: '.card > p:not(.progtitel), .card > ul, .legende, .hinweis, .auskunft, .regel:not([hidden]), table.text',
+    beispiel: 'Warum meldet der Compiler bei Programm 2 einen Fehler und bei Programm 3 nicht?'
+  });
+  angemeldet = true;
+})();
+</script>
+</body>
+</html>

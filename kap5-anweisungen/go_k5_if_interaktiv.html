@@ -1,0 +1,1087 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="abschnitt" content="5.5.1">
+  <title>Die if-Anweisung in Go</title>
+  <link rel="stylesheet" href="../stil.css">
+  <style>
+    :root { --bg:#f7f9fc;--card:#fff;--text:#1f2937;--muted:#4b5563;--line:#e5e7eb;--accent:#0f766e;--an:#0f766e;--an-bg:#d1fae5;--neu:#1e40af;--neu-bg:#dbeafe;--rot:#dc2626;--highlight:#fef3c7;--aktiv:#fbbf24; }
+    .container { max-width:1200px; }
+    .hero p { opacity:.96; }
+    h3 { margin:18px 0 8px; }
+    code { color:inherit;font-family:Consolas,"Courier New",monospace;font-size:.92rem; }
+    pre { margin:10px 0;background:#1e293b;color:#e2e8f0;border-radius:8px;padding:14px;font-family:Consolas,monospace;font-size:.95rem;line-height:1.5;white-space:pre;overflow-x:auto; }
+    .hinweis { margin:12px 0; }
+    .frage { border-left:4px solid #1e40af;background:#eff6ff;border-radius:8px;padding:12px 14px;margin:12px 0; }
+    .frage ol { margin:6px 0 0; }
+    .frage li { margin:6px 0; }
+    button { border:1px solid var(--line);border-radius:8px;padding:9px 14px;font-weight:600;cursor:pointer;font-size:.95rem;background:#f3f4f6;color:#111827;font-family:inherit; }
+    button:hover { background:#e5e7eb; }
+    button.aktiv { background:var(--accent);color:#fff;border-color:var(--accent); }
+    button.wahl.gewaehlt { background:var(--an-bg);border-color:var(--an); }
+    button:disabled { opacity:.5;cursor:default; }
+    button.code { font-family:Consolas,monospace;white-space:pre;text-align:left; }
+    button:focus-visible,a:focus-visible { outline:2px solid var(--accent);outline-offset:2px; }
+    .zeile { display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0; }
+    .zeile .name { color:var(--muted);font-size:.95rem;min-width:7.5em; }
+    .zeile .wert { font-family:Consolas,"Courier New",monospace;font-weight:700;min-width:7.5em;text-align:center; }
+    .tabellenrahmen { overflow-x:auto; }
+    table.text { margin:12px 0;font-size:.95rem; }
+    table.text th,table.text td { vertical-align:top; }
+    table.text th { font-weight:600; }
+    table.text td code { white-space:nowrap; }
+    .legende { color:var(--muted);font-size:.88rem;margin-top:8px; }
+    .konsole { background:#111827;color:#f9fafb;border-radius:8px;padding:10px 14px;font-family:Consolas,"Courier New",monospace;white-space:pre;overflow-x:auto;min-height:1.6em;margin:8px 0; }
+    .unterschrift { font-weight:600;margin:10px 0 0; }
+    .auskunft { border-left:4px solid var(--accent);background:#f0fdfa;border-radius:8px;padding:12px 14px;margin:12px 0; }
+    .auskunft p { margin:0 0 6px; } .auskunft p:last-child { margin-bottom:0; }
+    .falle { border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:12px 0;background:#fff; }
+    .falle h3 { margin:0 0 6px; }
+    .feld { display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:12px 0;padding:12px 14px;background:#f8fafc;border:1px solid var(--line);border-radius:8px;font-size:.95rem; }
+    .feld .was { color:var(--muted); }
+    .feld .wie { font-family:Consolas,"Courier New",monospace;font-weight:600;white-space:pre-wrap;overflow-wrap:anywhere; }
+    .feld .wie.fehler { color:#b91c1c; }
+
+    /* Programm mit Zeilennummern. Grüner Strich: Die Zeile ist schon gelaufen. Blass: Sie wurde übersprungen. Gelb: Hier steht der Lauf. */
+    .programm { margin:12px 0;background:#1e293b;border-radius:8px;padding:10px 0;font-family:Consolas,"Courier New",monospace;font-size:1rem;line-height:1.7;list-style:none;overflow-x:auto; }
+    .programm li { margin:0;padding:1px 14px 1px 0;color:#e2e8f0;border-left:4px solid transparent;white-space:pre; }
+    .programm li .nr { display:inline-block;width:2.6em;padding-right:.9em;text-align:right;color:#64748b;user-select:none; }
+    .programm li.war { border-left-color:#34d399; }
+    .programm li.aus { opacity:.4; }
+    .programm li.aktuell { background:#334155;border-left-color:var(--aktiv);font-weight:700; }
+    .programm .marke { display:inline-block;margin-left:1.2em;padding:0 8px;border-radius:999px;font-size:.82rem;font-weight:700;line-height:1.6;font-family:"Segoe UI",Tahoma,sans-serif; }
+    .programm .marke.wahr { background:#bbf7d0;color:#14532d; }
+    .programm .marke.falsch { background:#fecaca;color:#7f1d1d; }
+    .programm .marke.offen { background:#475569;color:#e2e8f0; }
+
+    /* Die Variablen als Kästen. Gelb: im letzten Schritt geändert. Gestrichelt: der Wert der Bedingung. */
+    .speicher { display:flex;flex-wrap:wrap;gap:10px;margin:12px 0;min-height:2.6em; }
+    .speicher .kasten { min-width:110px;display:flex;justify-content:space-between;gap:14px;background:#fff;border:2px solid var(--neu);border-radius:8px;padding:8px 12px;font-family:Consolas,"Courier New",monospace;font-size:1.05rem; }
+    .speicher .kasten.neu { background:var(--highlight);border-color:var(--aktiv); }
+    .speicher .kasten.merk { border-style:dashed;border-color:var(--muted); }
+    .speicher .kasten.merk span { font-family:"Segoe UI",system-ui,sans-serif;font-size:.9rem;color:var(--muted); }
+    .speicher .kasten b { font-weight:700; }
+
+    /* Quiz */
+    .qfrage { border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:12px 0;background:#fff; }
+    .qfrage h3 { margin:0 0 8px;font-size:1rem; }
+    .qwahl { display:grid;gap:6px; }
+    .qwahl button { text-align:left;font-weight:400; }
+    .qwahl button.richtig { background:var(--an-bg);border-color:var(--an); }
+    .qwahl button.falsch { background:#fef2f2;border-color:var(--rot); }
+    .qloesung { margin-top:8px;padding:8px 12px;border-radius:8px;background:#f8fafc;border-left:4px solid var(--accent); }
+    @media (max-width:600px) {
+      table.text th,table.text td { padding:6px 6px; }
+      .feld { grid-template-columns:1fr;gap:2px; }
+      .feld .was { margin-top:6px; }
+      .programm { font-size:.92rem; }
+      .programm li .nr { width:2em;padding-right:.6em; }
+      .programm .marke { margin-left:.6em; }
+    }
+
+    /* Reiter und Stufen: sichtbar ist immer nur eine Stufe */
+    .tabs { display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px; }
+    .tab:hover { background:#ecfdf5; }
+    .tab.active { background:var(--accent);color:#fff;border-color:var(--accent); }
+    .stufe { display:none; }
+    .stufe.active { display:block; }
+    .nav { display:flex;justify-content:space-between;gap:10px;margin:6px 0 18px; }
+    .zurueck { display:inline-block;margin:4px 0 24px;color:var(--muted);font-size:.95rem; }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <div class="hero">
+    <h1>Die if-Anweisung</h1>
+    <p>Die Lektion zeigt, wie ein Programm mit einer if-Anweisung entscheidet, ob es einen Teil seiner Anweisungen ausführt. Am Ende gibt dein Schaltjahr-Programm seine Antwort in Worten aus.</p>
+  </div>
+
+  <div class="tabs" id="tabs">
+    <button type="button" class="tab active" data-stufe="0">Wo wir stehen</button>
+    <button type="button" class="tab" data-stufe="1">Worum es geht</button>
+    <button type="button" class="tab" data-stufe="2">1 Form</button>
+    <button type="button" class="tab" data-stufe="3">2 Ablauf</button>
+    <button type="button" class="tab" data-stufe="4">3 else</button>
+    <button type="button" class="tab" data-stufe="5">4 else if</button>
+    <button type="button" class="tab" data-stufe="6">5 Anweisung vor der Bedingung</button>
+    <button type="button" class="tab" data-stufe="7">6 Fallstricke</button>
+    <button type="button" class="tab" data-stufe="8">7 Aus der Praxis</button>
+    <button type="button" class="tab" data-stufe="9">8 Quiz</button>
+    <button type="button" class="tab" data-stufe="10">9 Selbst ausprobieren</button>
+    <button type="button" class="tab" data-stufe="11">10 Bezug zum Kurstext</button>
+  </div>
+
+  <section class="stufe active" id="stufe-0">
+    <div class="card">
+      <h2>Wo wir stehen</h2>
+      <p>Diese Lektion baut auf drei früheren Lektionen auf. Lies zuerst noch einmal dein Programm aus der Lektion „Wahrheitswerte“ und beantworte dann die vier Fragen. Fällt dir eine Antwort nicht ein, führt dich der Hinweis zur passenden Lektion.</p>
+      <h3>Dein Programm aus der Lektion „Wahrheitswerte“</h3>
+      <p>Im Reiter „Selbst ausprobieren“ der Lektion <a href="../kap4-primitive-datentypen/go_k4_wahrheitswerte_interaktiv.html#ausprobieren">Wahrheitswerte</a> prüft ein Programm, ob ein Jahr ein Schaltjahr ist. Im Rumpf von <code>main</code> stehen diese Zeilen:</p>
+      <pre>jahr := 2024
+schaltjahr := jahr%4 == 0 &amp;&amp; jahr%100 != 0 || jahr%400 == 0
+fmt.Println(jahr, schaltjahr)</pre>
+      <p>Das Programm gibt <code>2024 true</code> aus.</p>
+      <div class="frage"><strong>Was du schon kennst</strong>
+        <ol>
+          <li>Besser wäre die Antwort „2024 ist ein Schaltjahr.“ und für 2023 die Antwort „2023 ist kein Schaltjahr.“ Warum kann das Programm das mit den Mitteln aus Kapitel 4 nicht?
+            <details><summary>Auflösung</summary>Das Programm müsste je nach Wert von <code>schaltjahr</code> einen von zwei Sätzen ausgeben. Bisher führt ein Programm aber jede Anweisung aus, eine nach der anderen. Es kann den Wert eines Ausdrucks ausgeben, aber nicht zwischen zwei Anweisungen wählen. Genau das leistet die if-Anweisung. In Schritt 9 gibt dein Programm seine Antwort in Worten aus.</details></li>
+          <li><code>punkte</code> hat den Wert 47. Welchen Wert und welchen Typ hat der Ausdruck <code>punkte &gt;= 50</code>?
+            <details><summary>Auflösung</summary>Den Wert <code>false</code> vom Typ <code>bool</code>. Ein Vergleich liefert immer einen Wahrheitswert. Das zeigt die Lektion <a href="../kap4-primitive-datentypen/go_k4_wahrheitswerte_interaktiv.html#vergleichen">Wahrheitswerte</a> in Schritt 2.</details></li>
+          <li>Übersetzt Go diese Zeilen im Rumpf von <code>main</code>?
+<pre>menge := 4
+{
+    zuschlag := 3
+    fmt.Println(menge + zuschlag)
+}
+fmt.Println(zuschlag)</pre>
+            <details><summary>Auflösung</summary>Nein. <code>zuschlag</code> gilt nur im inneren Block, also bis zur schließenden Klammer. Zur letzten Zeile meldet Go <code>undefined: zuschlag</code>. <code>menge</code> dagegen gilt auch im inneren Block. Das zeigt die Lektion <a href="go_k5_variablen_interaktiv.html#gueltigkeit">Variablen</a> in Schritt 3.</details></li>
+          <li>Ist <code>rest := zahl % 5</code> eine einfache Anweisung?
+            <details><summary>Auflösung</summary>Ja, eine kurze Variablendeklaration. Zu den einfachen Anweisungen gehören außerdem Zuweisungen, <code>++</code> und <code>--</code>, Funktionsaufrufe und die leere Anweisung. Das zeigt die Lektion <a href="go_k5_zuweisung_interaktiv.html#einfach">Zuweisungen</a> in Schritt 5. In Schritt 5 dieser Lektion steht eine solche Anweisung vor der Bedingung einer if-Anweisung.</details></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" disabled>Zurück</button>
+      <button type="button" class="knopf aktiv" data-gehe="1">Weiter zu „Worum es geht“</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-1">
+    <div class="card">
+      <h2>Worum es geht</h2>
+      <p>Bisher führt ein Programm seine Anweisungen der Reihe nach aus, jede genau einmal. Viele Aufgaben verlangen aber Entscheidungen. Eine Meldung soll zum Beispiel nur erscheinen, wenn ein Konto überzogen ist. Dein Schaltjahr-Programm soll je nach Jahr „ist ein Schaltjahr“ oder „ist kein Schaltjahr“ ausgeben.</p>
+      <p>Dafür gibt es die <strong>bedingte Anweisung</strong>, in Go die <strong>if-Anweisung</strong>. Sie führt einen Teil des Programms nur aus, wenn eine Bedingung erfüllt ist. Ob sie erfüllt ist, entscheidet sich erst, während das Programm läuft. Die if-Anweisung ist eine <strong>Kontrollfluss-Anweisung</strong>: Sie bestimmt, welche Anweisungen das Programm ausführt.</p>
+
+      <h3>Wie die Lektion vorgeht</h3>
+      <p>Die Lektion hat neun Schritte:</p>
+      <ul>
+        <li><strong>Schritt 1, Form:</strong> wie man eine if-Anweisung schreibt und was Go dabei vorschreibt.</li>
+        <li><strong>Schritt 2, Ablauf:</strong> was der Rechner bei einer if-Anweisung Zeile für Zeile tut.</li>
+        <li><strong>Schritt 3, else:</strong> ein zweiter Zweig für den Fall, dass die Bedingung nicht erfüllt ist.</li>
+        <li><strong>Schritt 4, else if:</strong> eine Kette von Bedingungen mit mehreren Zweigen, von denen höchstens einer läuft.</li>
+        <li><strong>Schritt 5, Anweisung vor der Bedingung:</strong> eine Variable, die nur in der if-Anweisung gilt.</li>
+        <li><strong>Schritt 6, Fallstricke:</strong> fünf kurze Programme, die unerwartete Ergebnisse ausgeben oder Fehler melden.</li>
+        <li><strong>Schritt 7, Aus der Praxis:</strong> Faustregeln für gut lesbare Bedingungen.</li>
+        <li><strong>Schritt 8, Quiz:</strong> vier Fragen zu dieser Lektion.</li>
+        <li><strong>Schritt 9, Selbst ausprobieren:</strong> dein Schaltjahr-Programm, jetzt mit einer Antwort in Worten.</li>
+      </ul>
+
+      <div class="hinweis">Auf dieser HTML-Seite läuft kein Go, der Browser rechnet. Die Programme und ihre Ausgaben sind mit Go 1.26 geprüft.</div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="0">Zurück zu „Wo wir stehen“</button>
+      <button type="button" class="knopf aktiv" data-gehe="2">Weiter zu Schritt 1</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-2">
+    <div class="card">
+      <h2>Schritt 1: Form</h2>
+      <p>Eine if-Anweisung besteht in Go aus drei Teilen:</p>
+      <ul>
+        <li><strong>Schlüsselwort:</strong> Die Anweisung beginnt mit <code>if</code>.</li>
+        <li><strong>Bedingung:</strong> Es folgt ein Ausdruck vom Typ <code>bool</code>, also ein boolescher Ausdruck wie <code>alter &lt; 18</code>.</li>
+        <li><strong>Block:</strong> Es folgen Anweisungen zwischen <code>{</code> und <code>}</code>. Dieser Block heißt <strong>if-Zweig</strong>.</li>
+      </ul>
+      <pre>if alter &lt; 18 {
+    fmt.Println("Du bist minderjährig.")
+}</pre>
+      <p>Bei der Schreibweise verlangt Go drei Dinge:</p>
+      <ul>
+        <li><strong>Der Block ist Pflicht,</strong> auch wenn der if-Zweig nur aus einer einzigen Anweisung besteht.</li>
+        <li><strong>Die Klammer <code>{</code> steht in der Zeile der Bedingung.</strong> Am Zeilenende setzt Go selbst ein Semikolon. Stünde <code>{</code> erst in der nächsten Zeile, fehlte der if-Anweisung ihr Block. Dieselbe Regel gilt für <code>func main() {</code>.</li>
+        <li><strong>Die Bedingung hat den Typ <code>bool</code>.</strong> Eine Zahl gilt in Go weder als wahr noch als falsch.</li>
+      </ul>
+      <p>Runde Klammern um die Bedingung braucht Go nicht. In Java sind sie Pflicht, in Go lässt man sie weg.</p>
+
+      <h3>Warum Go den Block verlangt</h3>
+      <p>In Java oder Pascal darf hinter der Bedingung eine einzelne Anweisung ohne Block stehen. Daraus entsteht ein bekannter Fehler: Jemand ergänzt eine zweite Anweisung, rückt sie ein und vergisst die Klammern. Die zweite Anweisung gehört dann nicht zum if-Zweig und läuft immer. Wegen der Einrückung fällt das beim Lesen kaum auf. In Go kann dieser Fehler nicht entstehen, weil der Block Pflicht ist.</p>
+
+      <h3>Ausprobieren: was Go bei der Schreibweise verlangt</h3>
+      <p>Jeder Knopf zeigt eine Schreibweise derselben if-Anweisung. Davor steht die Zeile <code>alter := 16</code>. Darunter steht, ob Go das Programm übersetzt.</p>
+      <div class="zeile" id="f-knoepfe">
+        <button type="button" class="wahl" data-form="0">wie üblich</button>
+        <button type="button" class="wahl" data-form="1">ohne Block</button>
+        <button type="button" class="wahl" data-form="2">{ in der nächsten Zeile</button>
+        <button type="button" class="wahl" data-form="3">mit runden Klammern</button>
+        <button type="button" class="wahl" data-form="4">Zahl als Bedingung</button>
+      </div>
+      <ol class="programm" id="f-programm"></ol>
+      <div class="feld">
+        <span class="was" id="f-art"></span><span class="wie" id="f-ergebnis"></span>
+      </div>
+      <div class="auskunft" id="f-text"></div>
+
+      <div class="frage"><strong>Teste dich</strong>
+        <ol>
+          <li><code>temperatur</code> hat den Typ <code>int</code>. Übersetzt Go die Zeile <code>if temperatur &gt; 30 { fmt.Println("heiß") }</code>?
+            <details><summary>Auflösung</summary>Ja. Die Klammer <code>{</code> steht in der Zeile der Bedingung, und der Block ist da. Er darf in derselben Zeile enden. Üblich sind trotzdem drei Zeilen: Das Werkzeug <code>gofmt</code>, das ein Programm nach der Standardformatierung von Go ausrichtet, verteilt die if-Anweisung so.</details></li>
+          <li>Übersetzt Go die Zeile <code>if alter &lt; 14 fmt.Println("Kind")</code>?
+            <details><summary>Auflösung</summary>Nein, der Block fehlt. Hinter der Bedingung erwartet Go die Klammer <code>{</code>, es findet aber den Namen <code>fmt</code>. Go meldet <code>syntax error: unexpected name fmt, expected {</code>.</details></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="1">Zurück zu „Worum es geht“</button>
+      <button type="button" class="knopf aktiv" data-gehe="3">Weiter zu Schritt 2</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-3">
+    <div class="card">
+      <h2>Schritt 2: Ablauf</h2>
+      <p>Erreicht das Programm eine if-Anweisung, geht es in zwei Schritten vor:</p>
+      <ul>
+        <li><strong>Erst die Bedingung auswerten:</strong> Go berechnet den Wert der Bedingung mit den aktuellen Werten der Variablen. Das Ergebnis ist <code>true</code> oder <code>false</code>.</li>
+        <li><strong>Dann den if-Zweig ausführen oder überspringen:</strong> Ergibt die Bedingung <code>true</code>, führt das Programm die Anweisungen im if-Zweig aus. Ergibt sie <code>false</code>, überspringt es den Zweig.</li>
+      </ul>
+      <p>In beiden Fällen läuft das Programm danach hinter der schließenden Klammer <code>}</code> weiter. Welchen Weg es nimmt, hängt davon ab, welche Werte die Variablen in diesem Augenblick haben. Mit anderen Werten kann dasselbe Programm einen anderen Weg nehmen.</p>
+      <p>Stehen zwei if-Anweisungen hintereinander, wertet Go jede Bedingung einzeln aus. Die zweite Bedingung prüft es auch dann, wenn die erste bereits <code>true</code> ergeben hat.</p>
+
+      <h3>Ausprobieren: Zeile für Zeile</h3>
+      <p>Wähle ein Programm und klicke auf „Nächster Schritt“. Bei jeder Bedingung zeigt ein gestrichelter Kasten ihren Wert.</p>
+      <div class="zeile" id="a-wahl"></div>
+      <ol class="programm" id="a-programm"></ol>
+      <div class="zeile">
+        <button type="button" class="aktiv" data-ablauf="a" data-tu="weiter" id="a-weiter">Nächster Schritt</button>
+        <button type="button" data-ablauf="a" data-tu="zurueck" id="a-zurueck">Einen Schritt zurück</button>
+        <button type="button" data-ablauf="a" data-tu="vorn">Von vorn</button>
+      </div>
+      <div class="speicher" id="a-speicher"></div>
+      <div class="auskunft" id="a-text"></div>
+      <p class="unterschrift">Ausgabe</p>
+      <div class="konsole" id="a-ausgabe"></div>
+      <p class="legende">Gelb markiert ist die Zeile, die gerade ausgeführt wird. Ein grüner Strich links zeigt: Diese Zeile wurde bereits ausgeführt. Eine blasse Zeile hat das Programm übersprungen. Hinter einer ausgewerteten Bedingung steht ihr Wert. Ein gelb hinterlegter Kasten hat sich im letzten Schritt geändert.</p>
+
+      <div class="frage"><strong>Teste dich</strong>
+        <ol>
+          <li>Was gibt das Programm mit diesen Zeilen im Rumpf aus?
+<pre>konto := -20
+if konto &lt; 0 {
+    fmt.Println("im Minus")
+}
+fmt.Println("Stand:", konto)</pre>
+            <details><summary>Auflösung</summary>Zwei Zeilen: <code>im Minus</code> und <code>Stand: -20</code>. Die Bedingung <code>-20 &lt; 0</code> ergibt <code>true</code>, also läuft der if-Zweig. Die letzte Zeile steht hinter dem Block und läuft bei jedem Kontostand.</details></li>
+          <li>Was gibt das Programm mit diesen Zeilen im Rumpf aus?
+<pre>n := 12
+if n%2 == 0 {
+    n = n / 2
+}
+if n%2 == 0 {
+    n = n / 2
+}
+fmt.Println(n)</pre>
+            <details><summary>Auflösung</summary><code>3</code>. Die erste Bedingung ergibt mit 12 den Wert <code>true</code>, und <code>n</code> bekommt den Wert 6. Die zweite Bedingung rechnet mit dem neuen Wert 6. Sie ergibt ebenfalls <code>true</code>, und <code>n</code> bekommt den Wert 3.</details></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="2">Zurück zu Schritt 1</button>
+      <button type="button" class="knopf aktiv" data-gehe="4">Weiter zu Schritt 3</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-4">
+    <div class="card">
+      <h2>Schritt 3: else</h2>
+      <p>Hinter dem if-Zweig darf das Schlüsselwort <code>else</code> mit einem zweiten Block stehen. Dieser Block heißt <strong>else-Zweig</strong>.</p>
+      <pre>if alter &gt;= 18 {
+    fmt.Println("Du bist volljährig.")
+} else {
+    fmt.Println("Du bist minderjährig.")
+}</pre>
+      <ul>
+        <li><strong>Die Bedingung ergibt <code>true</code>:</strong> Das Programm führt den if-Zweig aus und überspringt den else-Zweig.</li>
+        <li><strong>Die Bedingung ergibt <code>false</code>:</strong> Das Programm überspringt den if-Zweig und führt den else-Zweig aus.</li>
+      </ul>
+      <p>Das Programm <strong>verzweigt</strong> sich an dieser Stelle. Nach den beiden Zweigen läuft es hinter der letzten <code>}</code> gemeinsam weiter. Das Schlüsselwort <code>else</code> steht in derselben Zeile wie die schließende Klammer des if-Zweigs. Warum das so ist, zeigt Schritt 6.</p>
+
+      <h3>Genau ein Zweig oder höchstens ein Zweig</h3>
+      <ul>
+        <li><strong>Mit <code>else</code>:</strong> Das Programm führt genau einen der beiden Zweige aus. Welcher das ist, entscheidet die Bedingung.</li>
+        <li><strong>Ohne <code>else</code>:</strong> Das Programm führt höchstens einen Zweig aus. Ergibt die Bedingung <code>false</code>, führt es keinen davon aus.</li>
+      </ul>
+
+      <h3>Ausprobieren: mit und ohne else</h3>
+      <p>Wähle das Programm mit oder ohne <code>else</code> und stelle den Wert von <code>alter</code> ein.</p>
+      <div class="zeile" id="e-fassung">
+        <button type="button" class="wahl" data-else="1">mit else</button>
+        <button type="button" class="wahl" data-else="0">ohne else</button>
+      </div>
+      <div class="zeile">
+        <button type="button" data-alter="-1" aria-label="alter um 1 verkleinern">−</button>
+        <span class="wert" id="e-wert"></span>
+        <button type="button" data-alter="1" aria-label="alter um 1 vergrößern">+</button>
+        <button type="button" class="wahl" data-alter-auf="17">17</button>
+        <button type="button" class="wahl" data-alter-auf="18">18</button>
+      </div>
+      <ol class="programm" id="e-programm"></ol>
+      <p class="legende">Ein grüner Strich links zeigt: Diese Zeile läuft. Eine blasse Zeile überspringt das Programm. Hinter der Bedingung steht ihr Wert.</p>
+      <div class="feld">
+        <span class="was">Bedingung</span><span class="wie" id="e-bedingung"></span>
+        <span class="was">Ausgeführte Zweige</span><span class="wie" id="e-zweige"></span>
+        <span class="was">Ausgabe</span><span class="wie" id="e-ausgabe"></span>
+      </div>
+      <div class="auskunft" id="e-text"></div>
+
+      <div class="frage"><strong>Teste dich</strong>
+        <ol>
+          <li>Was gibt das Programm mit diesen Zeilen im Rumpf aus?
+<pre>punkte := 50
+if punkte &gt; 50 {
+    fmt.Println("bestanden")
+} else {
+    fmt.Println("nicht bestanden")
+}</pre>
+            <details><summary>Auflösung</summary><code>nicht bestanden</code>. 50 ist nicht größer als 50, die Bedingung ergibt <code>false</code>. Deshalb läuft der else-Zweig. Soll man mit 50 Punkten bestehen, muss die Bedingung <code>punkte &gt;= 50</code> heißen.</details></li>
+          <li>Was gibt das Programm mit diesen Zeilen im Rumpf aus?
+<pre>temperatur := 12
+if temperatur &gt; 20 {
+    fmt.Println("warm")
+} else {
+    fmt.Println("kühl")
+}
+fmt.Println("Ende")</pre>
+            <details><summary>Auflösung</summary><code>kühl</code> und <code>Ende</code>. Die Bedingung ergibt <code>false</code>, also läuft der else-Zweig. Danach geht es hinter der letzten <code>}</code> weiter.</details></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="3">Zurück zu Schritt 2</button>
+      <button type="button" class="knopf aktiv" data-gehe="5">Weiter zu Schritt 4</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-5">
+    <div class="card">
+      <h2>Schritt 4: else if</h2>
+      <p>Hinter <code>else</code> darf statt eines Blocks eine weitere if-Anweisung stehen. So entsteht ein <strong>else-if-Zweig</strong> mit eigener Bedingung. Darauf darf wieder ein else-if-Zweig folgen, und die Kette darf mit einem else-Zweig enden. Für diese Kette gelten drei Regeln:</p>
+      <ul>
+        <li><strong>Reihenfolge:</strong> Go wertet die Bedingungen von oben nach unten aus.</li>
+        <li><strong>Erster Treffer:</strong> Das Programm führt den Zweig der ersten Bedingung aus, die <code>true</code> ergibt. Alle Zweige darunter überspringt es; ihre Bedingungen wertet Go nicht mehr aus.</li>
+        <li><strong>Kein Treffer:</strong> Ergibt keine Bedingung <code>true</code>, läuft der else-Zweig. Fehlt er, läuft kein Zweig.</li>
+      </ul>
+      <p>Auch eine lange Kette führt also höchstens einen Zweig aus. Endet sie mit einem else-Zweig, führt sie genau einen aus.</p>
+
+      <h3>Ausprobieren: aus Punkten wird eine Note</h3>
+      <p>Stelle die Punktzahl ein. Mit dem zweiten Knopf der unteren Reihe stehen die Bedingungen in umgekehrter Reihenfolge.</p>
+      <div class="zeile">
+        <button type="button" data-punkte="-10" aria-label="punkte um 10 verkleinern">−10</button>
+        <button type="button" data-punkte="-1" aria-label="punkte um 1 verkleinern">−1</button>
+        <span class="wert" id="k-wert"></span>
+        <button type="button" data-punkte="1" aria-label="punkte um 1 vergrößern">+1</button>
+        <button type="button" data-punkte="10" aria-label="punkte um 10 vergrößern">+10</button>
+      </div>
+      <div class="zeile" id="k-folge">
+        <button type="button" class="wahl" data-folge="richtig">von oben 90, 75, 60, 50</button>
+        <button type="button" class="wahl" data-folge="falsch">von oben 50, 60, 75, 90</button>
+      </div>
+      <ol class="programm" id="k-programm"></ol>
+      <p class="legende">Hinter jeder Bedingung steht <code>true</code>, <code>false</code> oder „nicht geprüft“. Ein grüner Strich links zeigt: Diese Zeile läuft. Eine blasse Zeile überspringt das Programm.</p>
+      <div class="feld">
+        <span class="was">Ausgabe</span><span class="wie" id="k-ausgabe"></span>
+      </div>
+      <div class="auskunft" id="k-text"></div>
+      <p>In der umgekehrten Reihenfolge gibt das Programm für jede Punktzahl ab 50 „Note: Ausreichend“ aus. Die Bedingung <code>punkte &gt;= 50</code> steht oben und fängt alle diese Fälle ab. Die engere Bedingung muss deshalb vor der weiteren stehen.</p>
+      <p>Vergleichen alle Bedingungen einer Kette denselben Wert, bietet Go außerdem die switch-Anweisung. Sie folgt in der nächsten Lektion.</p>
+
+      <div class="frage"><strong>Teste dich</strong>
+        <ol>
+          <li>Welche Note gibt das Programm der Demo in der Reihenfolge 90, 75, 60, 50 für genau 75 Punkte aus?
+            <details><summary>Auflösung</summary><code>Note: Gut</code>. <code>75 &gt;= 90</code> ergibt <code>false</code>, <code>75 &gt;= 75</code> ergibt <code>true</code>. Der Operator <code>&gt;=</code> schließt die Grenze ein.</details></li>
+          <li>Was gibt das Programm mit diesen Zeilen im Rumpf aus, und wie viele Bedingungen wertet Go aus?
+<pre>temperatur := 28
+if temperatur &gt; 30 {
+    fmt.Println("heiß")
+} else if temperatur &gt; 20 {
+    fmt.Println("warm")
+} else if temperatur &gt; 10 {
+    fmt.Println("mild")
+} else {
+    fmt.Println("kalt")
+}</pre>
+            <details><summary>Auflösung</summary><code>warm</code>. Go wertet zwei Bedingungen aus: <code>28 &gt; 30</code> ergibt <code>false</code>, <code>28 &gt; 20</code> ergibt <code>true</code>. Die Bedingung <code>temperatur &gt; 10</code> wertet Go nicht mehr aus, obwohl sie ebenfalls <code>true</code> ergäbe.</details></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="4">Zurück zu Schritt 3</button>
+      <button type="button" class="knopf aktiv" data-gehe="6">Weiter zu Schritt 5</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-6">
+    <div class="card">
+      <h2>Schritt 5: Anweisung vor der Bedingung</h2>
+      <p>Vor der Bedingung darf eine einfache Anweisung stehen, getrennt durch ein Semikolon. Meist ist das eine kurze Variablendeklaration:</p>
+      <pre>if rest := zahl % 5; rest == 0 {
+    fmt.Println(zahl, "ist durch 5 teilbar")
+} else {
+    fmt.Println(zahl, "lässt den Rest", rest)
+}</pre>
+      <p>Go führt zuerst die Anweisung <code>rest := zahl % 5</code> aus und wertet danach die Bedingung <code>rest == 0</code> aus. An dieser Stelle erlaubt Go nur eine einfache Anweisung, also zum Beispiel eine kurze Variablendeklaration, eine Zuweisung oder <code>x++</code>. Eine Deklaration mit <code>var</code> ist dort nicht erlaubt. Welche Anweisungen einfach sind, zeigt die Lektion <a href="go_k5_zuweisung_interaktiv.html#einfach">Zuweisungen</a> in Schritt 5.</p>
+
+      <h3>Wo die Variable gilt</h3>
+      <p>Eine Variable aus dieser Anweisung gilt in der gesamten if-Anweisung: in der Bedingung, im if-Zweig und in jedem else-if- und else-Zweig. Hinter der letzten schließenden Klammer gilt sie nicht mehr. Das eignet sich gut, wenn das Programm einen Wert nur für diese Entscheidung braucht. Der Name ist danach frei und kann nicht versehentlich weiterverwendet werden.</p>
+
+      <h3>Ausprobieren: wo rest gilt</h3>
+      <p>Wähle ein Programm. Darunter siehst du, was Go ausgibt oder meldet. Gelb markiert sind die Zeilen, auf die es ankommt.</p>
+      <div class="zeile" id="i-knoepfe">
+        <button type="button" class="wahl" data-init="0">zahl := 17</button>
+        <button type="button" class="wahl" data-init="1">zahl := 20</button>
+        <button type="button" class="wahl" data-init="2">rest nach der if-Anweisung</button>
+        <button type="button" class="wahl" data-init="3">var statt :=</button>
+        <button type="button" class="wahl" data-init="4">rest vor der if-Anweisung</button>
+      </div>
+      <ol class="programm" id="i-programm"></ol>
+      <div class="feld">
+        <span class="was" id="i-art"></span><span class="wie" id="i-ergebnis"></span>
+      </div>
+      <div class="auskunft" id="i-text"></div>
+
+      <div class="frage"><strong>Teste dich</strong>
+        <ol>
+          <li>Was gibt das Programm mit diesen Zeilen im Rumpf aus?
+<pre>if d := 30 - 12; d &gt; 15 {
+    fmt.Println("weit", d)
+} else {
+    fmt.Println("nah", d)
+}</pre>
+            <details><summary>Auflösung</summary><code>weit 18</code>. Zuerst bekommt <code>d</code> den Wert 18. Danach ergibt die Bedingung <code>18 &gt; 15</code> den Wert <code>true</code>.</details></li>
+          <li>Was gibt das Programm mit diesen Zeilen im Rumpf aus?
+<pre>x := 3
+if x++; x &gt; 3 {
+    fmt.Println("größer", x)
+}
+fmt.Println(x)</pre>
+            <details><summary>Auflösung</summary><code>größer 4</code> und <code>4</code>. <code>x++</code> ist eine einfache Anweisung und läuft vor der Bedingung. Sie ändert die Variable <code>x</code> aus der ersten Zeile, deshalb hat <code>x</code> auch nach der if-Anweisung den Wert 4.</details></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="5">Zurück zu Schritt 4</button>
+      <button type="button" class="knopf aktiv" data-gehe="7">Weiter zu Schritt 6</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-7">
+    <div class="card">
+      <h2>Schritt 6: Fallstricke</h2>
+      <p>Vier der fünf Programme übersetzt Go nicht. Überlege zuerst, was sie ausgeben oder melden, und klappe dann die Auflösung auf. Die Zeilen stehen jeweils im Rumpf von <code>main</code>.</p>
+
+      <div class="falle">
+        <h3>else in einer neuen Zeile</h3>
+        <pre>zahl := 7
+if zahl%2 == 0 {
+    fmt.Println("gerade")
+}
+else {
+    fmt.Println("ungerade")
+}</pre>
+        <details><summary>Auflösung</summary><p>Go übersetzt das Programm nicht und meldet:</p>
+          <pre>syntax error: unexpected keyword else, expected }</pre>
+          <p>Hinter der schließenden Klammer in Zeile 4 setzt Go am Zeilenende ein Semikolon. Damit ist die if-Anweisung zu Ende. Mit <code>else</code> kann aber keine neue Anweisung beginnen. Deshalb steht <code>else</code> in der Zeile der schließenden Klammer: <code>} else {</code>. Wann Go das Semikolon setzt, zeigt die Lektion <a href="../kap3-einfuehrung/go_k3_erstes_programm_interaktiv.html#anweisungen">Das erste eigene Programm</a> in Schritt 2.</p></details>
+      </div>
+
+      <div class="falle">
+        <h3>Zuweisen statt vergleichen</h3>
+        <pre>stunde := 12
+if stunde = 12 {
+    fmt.Println("Mittag")
+}</pre>
+        <details><summary>Auflösung</summary><p>Go übersetzt das Programm nicht und meldet:</p>
+          <pre>syntax error: cannot use assignment stunde = 12 as value</pre>
+          <p><code>=</code> weist zu, <code>==</code> vergleicht. Eine Zuweisung hat in Go keinen Wert und kann deshalb keine Bedingung sein. In C übersetzt der Compiler eine solche Zeile, sodass der Fehler leicht unbemerkt bleibt. Richtig ist <code>if stunde == 12 {</code>.</p></details>
+      </div>
+
+      <div class="falle">
+        <h3>Ein Vergleich mit zwei Grenzen</h3>
+        <pre>alter := 30
+if alter &gt;= 18 &amp;&amp; &lt; 65 {
+    fmt.Println("berufstätig")
+}</pre>
+        <details><summary>Auflösung</summary><p>Go übersetzt das Programm nicht. Die erste von drei Meldungen lautet:</p>
+          <pre>syntax error: unexpected &lt;, expected expression</pre>
+          <p>Jeder Vergleich braucht zwei Operanden. Hinter <code>&amp;&amp;</code> erwartet Go einen vollständigen Ausdruck, findet dort aber nur <code>&lt; 65</code>. Richtig ist <code>alter &gt;= 18 &amp;&amp; alter &lt; 65</code>. Damit gibt das Programm <code>berufstätig</code> aus.</p></details>
+      </div>
+
+      <div class="falle">
+        <h3>Eine zweite Variable mit gleichem Namen</h3>
+        <pre>preis := 100
+if preis &gt; 50 {
+    preis := preis - 10
+    fmt.Println("im if:", preis)
+}
+fmt.Println("danach:", preis)</pre>
+        <details><summary>Auflösung</summary><p>Go übersetzt das Programm und gibt aus:</p>
+          <pre>im if: 90
+danach: 100</pre>
+          <p>Das <code>:=</code> im if-Zweig deklariert eine neue Variable <code>preis</code>. Sie gilt nur im if-Zweig und verdeckt dort die äußere Variable mit dem gleichen Namen. Rechts von <code>:=</code> steht noch die äußere Variable, deshalb ergibt <code>preis - 10</code> den Wert 90. Die äußere Variable behält den Wert 100. Gemeint war vermutlich die Zuweisung <code>preis = preis - 10</code>. Dann gibt das Programm zweimal 90 aus. Go meldet in diesem Fall keinen Fehler.</p></details>
+      </div>
+
+      <div class="falle">
+        <h3>Eine Variable aus dem if-Zweig</h3>
+        <pre>punkte := 80
+if punkte &gt;= 50 {
+    ergebnis := "bestanden"
+}
+fmt.Println(ergebnis)</pre>
+        <details><summary>Auflösung</summary><p>Go übersetzt das Programm nicht und meldet:</p>
+          <pre>declared and not used: ergebnis
+undefined: ergebnis</pre>
+          <p><code>ergebnis</code> gilt nur im if-Zweig, also dem Block, in dem es deklariert ist. Dort liest niemand die Variable, daher die erste Meldung. Hinter dem Block kennt Go den Namen nicht mehr, daher die zweite. Abhilfe: Deklariere die Variable vor der if-Anweisung, zum Beispiel mit <code>ergebnis := "nicht bestanden"</code>, und weise ihr im if-Zweig mit <code>ergebnis = "bestanden"</code> den neuen Wert zu.</p></details>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="6">Zurück zu Schritt 5</button>
+      <button type="button" class="knopf aktiv" data-gehe="8">Weiter zu Schritt 7</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-8">
+    <div class="card">
+      <h2>Schritt 7: Aus der Praxis</h2>
+      <p>Go übersetzt viele Bedingungen, die sich unterschiedlich gut lesen lassen. Diese Faustregeln haben sich bewährt:</p>
+      <ul>
+        <li><strong>Die Ausnahme steht vor der Regel:</strong> In einer Kette mit <code>else if</code> steht die engste Bedingung oben. Sonst fängt eine weite Bedingung die Fälle ab, die für einen Zweig weiter unten gedacht waren.</li>
+        <li><strong>Eine boolesche Variable braucht keinen Vergleich:</strong> <code>if schaltjahr {</code> statt <code>if schaltjahr == true {</code>. Für das Gegenteil gibt es den Operator <code>!</code>: <code>if !schaltjahr {</code>.</li>
+        <li><strong>Eine lange Bedingung bekommt einen Namen:</strong> Eine Variable wie <code>schaltjahr</code> sagt, was die Bedingung bedeutet. Das lohnt sich, wenn man die Bedingung erst entziffern muss oder das Programm sie mehrfach braucht.</li>
+        <li><strong>Kein if im if, wenn eine Bedingung genügt:</strong> Müssen zwei Bedingungen zugleich erfüllt sein, verbindet <code>&amp;&amp;</code> sie in einer Zeile. Jede Verschachtelung rückt den Code weiter nach rechts.</li>
+        <li><strong>Ein Wert nur für die Entscheidung gehört vor die Bedingung:</strong> <code>if rest := zahl % 3; rest == 0 {</code>. Braucht das Programm den Wert danach noch, deklariere ihn vor der if-Anweisung.</li>
+      </ul>
+
+      <h3>Ausprobieren: welche Schreibweise?</h3>
+      <p>Wähle eine Aufgabe und dann eine der Möglichkeiten. Die Möglichkeiten zeigen nur den Anfang der if-Anweisung. Darunter steht, wie die Faustregeln sie beurteilen.</p>
+      <div class="zeile" id="p-aufgaben"></div>
+      <div class="zeile" id="p-moeglichkeiten"></div>
+      <div class="feld">
+        <span class="was">Übersetzt Go</span><span class="wie" id="p-go"></span>
+        <span class="was">Einschätzung</span><span class="wie" id="p-urteil"></span>
+      </div>
+      <div class="auskunft" id="p-text"></div>
+
+      <div class="frage"><strong>Teste dich</strong>
+        <ol>
+          <li>Wie schreibst du <code>if fertig == false {</code> nach den Faustregeln?
+            <details><summary>Auflösung</summary><code>if !fertig {</code>. <code>fertig</code> hat schon den Typ <code>bool</code>, und <code>!</code> kehrt den Wert um.</details></li>
+          <li>Ein Programm soll ab 38 Grad „Fieber“ und ab 39 Grad „hohes Fieber“ ausgeben. Welche Bedingung steht in der Kette oben?
+            <details><summary>Auflösung</summary><code>temperatur &gt;= 39</code>, denn sie ist die engere Bedingung. Steht <code>temperatur &gt;= 38</code> oben, gibt das Programm für 39,5 Grad nur „Fieber“ aus.</details></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="7">Zurück zu Schritt 6</button>
+      <button type="button" class="knopf aktiv" data-gehe="9">Weiter zu Schritt 8</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-9">
+    <div class="card">
+      <h2>Schritt 8: Quiz</h2>
+      <p>Vier Fragen zu dieser Lektion. Wähle jeweils eine Antwort. Darunter erfährst du sofort, ob sie stimmt und warum.</p>
+      <div id="quiz"></div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="8">Zurück zu Schritt 7</button>
+      <button type="button" class="knopf aktiv" data-gehe="10">Weiter zu Schritt 9</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-10">
+    <div class="card">
+      <h2>Schritt 9: Selbst ausprobieren</h2>
+      <p>Hier findest du vier kleine Programme zu dieser Lektion. Wähle eines aus, überlege dir vorab die Ausgabe oder Fehlermeldung von Go und führe das Programm dann aus.</p>
+      <h3>Das Schaltjahr in Worten</h3>
+      <p>Das Programm „Schaltjahr in Worten“ greift dein Programm aus der Lektion <a href="../kap4-primitive-datentypen/go_k4_wahrheitswerte_interaktiv.html#ausprobieren">Wahrheitswerte</a> auf. Es berechnet den Wahrheitswert <code>schaltjahr</code> wie dort und wählt dann mit einer if-Anweisung den passenden Satz aus. Zur Erinnerung die Regel: Ein Jahr ist ein Schaltjahr, wenn es durch 4 teilbar ist, aber nicht durch 100. Durch 400 teilbare Jahre sind trotzdem Schaltjahre.</p>
+      <p>Das Programm „Schaltjahr als Kette“ prüft die Regel Stück für Stück mit <code>else if</code>: erst die Teilbarkeit durch 400, dann durch 100, dann durch 4. Das Programm „Falsche Reihenfolge“ prüft in umgekehrter Reihenfolge. Das Programm „Antwort in einer Variable“ legt den Satz erst in einer Variable ab.</p>
+      <p>Vorschläge zum Ausprobieren:</p>
+      <ul>
+        <li><strong>Andere Jahre:</strong> Setze im Programm „Schaltjahr in Worten“ für <code>jahr</code> die Werte 1900, 2000 und 2023 ein.</li>
+        <li><strong>Wann irrt die Kette?</strong> Führe das Programm „Falsche Reihenfolge“ mit 2023, 2024, 1900 und 2000 aus. Bei welchem Jahr ist die Antwort falsch, und warum?</li>
+        <li><strong>Variable reparieren:</strong> Ändere das Programm „Antwort in einer Variable“ so, dass Go es übersetzt. Deklariere <code>text</code> dazu vor der if-Anweisung und weise der Variable in den Zweigen mit <code>=</code> einen Wert zu.</li>
+        <li><strong>Anweisung vor der Bedingung:</strong> Ziehe im Programm „Schaltjahr in Worten“ die Deklaration von <code>schaltjahr</code> in die if-Anweisung: <code>if schaltjahr := …; schaltjahr {</code>.</li>
+      </ul>
+      <div id="werkstatt"></div>
+      <p>Die Lektion speichert deine Eingaben nicht. Wenn du die HTML-Seite neu lädst, erscheint wieder das ursprüngliche Programm.</p>
+
+      <h3>Nächste Schritte</h3>
+      <ul>
+        <li><strong>Nächste Lektion:</strong> <a href="go_k5_switch_anweisung_interaktiv.html">Die switch-Anweisung</a>. Dort ermittelt ein Programm aus einer Punktzahl eine Note, mit einer switch-Anweisung statt einer Kette aus <code>else if</code>.</li>
+        <li><strong>Vertiefung:</strong> Die Lektion <a href="go_k5_if_anweisungen_interaktiv.html">if-Anweisung in Go</a> behandelt denselben Stoff und führt das Schaltjahr-Programm aus dem Kurstext Zeile für Zeile aus. Dort gibst du das Jahr selbst ein.</li>
+        <li><strong>Quiz:</strong> <a href="136_go_k5_if_anweisungen_quiz.html">if-Anweisungen</a>.</li>
+      </ul>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="9">Zurück zu Schritt 8</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-11">
+    <div class="card">
+      <h2>Schritt 10: Bezug zum Kurstext</h2>
+      <p>Die Lektion folgt dem Abschnitt 5.5.1 des Kurstexts. Sie ergänzt den Ablauf im Einzelschritt, die Anweisung vor der Bedingung, Fallstricke und Faustregeln. Die Tabelle nennt zu jedem Schritt den passenden Abschnitt und die Seiten zum Nachlesen. Zudem zeigt sie, was aus dem Kurstext stammt und was die Lektion ergänzt.</p>
+      <div class="tabellenrahmen">
+      <table class="text">
+        <tr><th>Schritt</th><th>Abschnitt im Kurstext</th><th>Was aus dem Kurstext stammt</th><th>Was nicht im Kurstext steht</th></tr>
+        <tr><td>Wo wir stehen und Worum es geht</td><td>4.5.2, Seiten 96–98: Vergleiche<br>3.4, Seite 39: Block und Gültigkeitsbereich<br>5.4, Seite 129: einfache Anweisungen<br>5.5.1, Seite 129: bedingte Anweisung</td><td>Aus dem Kurstext stammen: dass ein Vergleich einen Wahrheitswert liefert, der Block, der Gültigkeitsbereich, die einfachen Anweisungen und die bedingte Anweisung als Kontrollfluss-Anweisung, deren Bedingung das Programm erst zur Laufzeit auswertet.</td><td>Die Lektion ergänzt die Fragen zum Vorwissen und das Schaltjahr-Programm aus der Lektion „Wahrheitswerte“.</td></tr>
+        <tr><td>1 Form</td><td>5.5.1, Seite 131: Aufbau der if-Anweisung<br>5.5.1, Seite 132: Sprachvergleiche 5.9 und 5.10<br>3.3.2, Seiten 27–29: Semikolon am Zeilenende</td><td>Aus dem Kurstext stammen: Schlüsselwort, boolescher Ausdruck und Block, der Name if-Zweig, die Klammer <code>{</code> in der Zeile der Bedingung, der Block als Pflicht samt dem typischen Fehler in Java und Pascal sowie der Verzicht auf runde Klammern. Das Werkzeug <code>gofmt</code> nennt der Kurstext in Fußnote 10 auf Seite 28.</td><td>Die Lektion ergänzt das Programm mit <code>alter</code>, die Meldungen des Compilers und dass <code>gofmt</code> eine einzeilige if-Anweisung auf drei Zeilen verteilt.</td></tr>
+        <tr><td>2 Ablauf</td><td>5.5.1, Seiten 129 und 131</td><td>Aus dem Kurstext stammt, dass das Programm die Bedingung erst auswertet, wenn es die Anweisung erreicht, und den if-Zweig nur bei <code>true</code> ausführt.</td><td>Die Demo im Einzelschritt und die zwei aufeinanderfolgenden if-Anweisungen sind eigene Beispiele.</td></tr>
+        <tr><td>3 else</td><td>5.5.1, Seiten 131–132</td><td>Aus dem Kurstext stammen der else-Zweig, die Verzweigung und der Unterschied zwischen genau einem und höchstens einem Zweig.</td><td>Das Programm mit <code>alter</code> ist ein eigenes Beispiel.</td></tr>
+        <tr><td>4 else if</td><td>5.5.1, Seiten 131–132<br>5.5.1, Seite 130: Listing 5.2</td><td>Aus dem Kurstext stammen der else-if-Zweig, die Kette, die Auswertung von oben nach unten und das Überspringen aller weiteren Zweige nach dem ersten Treffer. Er erklärt sie am Jahr 1700 in Listing 5.2.</td><td>Die Lektion ergänzt das Programm mit den Noten und die umgekehrte Reihenfolge.</td></tr>
+        <tr><td>5 Anweisung vor der Bedingung</td><td>5.4, Seite 129<br>5.5.3.2, Seiten 142–146: Init-Anweisung der for-Klausel</td><td>Aus dem Kurstext stammt, dass an bestimmten Stellen von Kontrollfluss-Anweisungen nur einfache Anweisungen stehen dürfen. Er zeigt das an der for-Klausel.</td><td>Der Kurstext behandelt weder die einfache Anweisung vor der Bedingung einer if-Anweisung noch den Gültigkeitsbereich ihrer Variable. Beide stammen aus der Sprachbeschreibung von Go.</td></tr>
+        <tr><td>6 Fallstricke</td><td>5.5.1, Seite 131: Klammer in derselben Zeile<br>3.3.2, Seiten 27–29: Semikolon am Zeilenende<br>3.4, Seite 39: Gültigkeitsbereich<br>5.1.5, Seiten 122–123: ungenutzte Variable</td><td>Die Regeln hinter den Fallstricken stammen aus dem Kurstext: das Semikolon am Zeilenende, der Gültigkeitsbereich eines Blocks und die Meldung über eine ungenutzte Variable.</td><td>Die Lektion ergänzt die fünf Programme, ihre Meldungen und das Verdecken einer Variable in einem inneren Block.</td></tr>
+        <tr><td>7 Aus der Praxis</td><td>4.5, Seiten 93–98: <code>&amp;&amp;</code>, <code>||</code> und <code>!</code></td><td>Aus dem Kurstext stammen die Operatoren für zusammengesetzte Bedingungen.</td><td>Die Faustregeln und die Demo stammen vom Mentor.</td></tr>
+        <tr><td>8 Quiz</td><td>5.5.1, Seiten 129–132</td><td>Aus dem Kurstext stammen die Kette mit <code>else if</code> und die boolesche Bedingung.</td><td>Die vier Fragen sind eigene Beispiele.</td></tr>
+        <tr><td>9 Selbst ausprobieren</td><td>5.5.1, Seite 130: Schaltjahrregel und Listing 5.2</td><td>Die Schaltjahrregel und die Reihenfolge 400, 100, 4 in der Kette stammen aus Listing 5.2.</td><td>Die Programme lesen kein Jahr ein, das Jahr steht fest im Programm. Die Lektion ergänzt die falsche Reihenfolge und die Antwort in einer Variable.</td></tr>
+      </table>
+      </div>
+
+      <h3>Wo das Thema im Kurstext noch vorkommt</h3>
+      <ul>
+        <li><strong>Abschnitt 2.1, Seiten 5–8, Imperative Programmierung:</strong> die bedingte Anweisung ohne Go, als <code>IF b THEN</code>. Lektion: <a href="../kap2-grundlagen/go_k2_imperative_programmierung_interaktiv.html#bausteine">Imperative Programmierung</a>.</li>
+        <li><strong>Abschnitt 2.5, Seiten 13–14, Darstellung von Programmen:</strong> die Verzweigung im Flussdiagramm und im Struktogramm. Lektion: <a href="../kap2-grundlagen/go_k2_ggt_darstellung_interaktiv.html">Größter gemeinsamer Teiler</a>.</li>
+        <li><strong>Abschnitt 5.5.1, Seiten 130–131, Listing 5.2 und Exkurs 5.8:</strong> das Schaltjahr-Programm mit Eingabe über <code>fmt.Scan</code>. Lektion: <a href="go_k5_if_anweisungen_interaktiv.html#schaltjahr">if-Anweisung in Go</a>.</li>
+        <li><strong>Abschnitt 5.5.2, Seiten 133–137, Mehrfachverzweigung:</strong> die switch-Anweisung. Lektion: <a href="go_k5_switch_anweisung_interaktiv.html">Die switch-Anweisung</a>.</li>
+        <li><strong>Abschnitt 5.5.3.2, Seiten 142–146, for-Anweisung mit for-Klausel:</strong> eine einfache Anweisung vor der Bedingung, deren Variable nur in der for-Anweisung gilt. Lektion: <a href="go_k5_for_schleife_klausel_interaktiv.html">for mit for-Klausel</a>.</li>
+      </ul>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="10">Zurück zu Schritt 9</button>
+      <button type="button" class="knopf" data-gehe="0">Zum Anfang</button>
+    </div>
+  </section>
+
+  <a class="zurueck" href="../index.html">← Zurück zur Startseite</a>
+
+</div>
+
+<script src="../kurslotse.js"></script>
+<script src="../ausprobieren.js"></script>
+<script>
+(function () {
+  const el = id => document.getElementById(id);
+  const NL = String.fromCharCode(10);
+  const BS = String.fromCharCode(92);
+  const TAB = String.fromCharCode(9);
+  const EIN = '    ';                                                  // Einrückung in den Demos
+  const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const nummern = l => l.length < 2 ? String(l[0]) : l.slice(0, -1).join(', ') + ' und ' + l[l.length - 1];
+  const grenze = (w, von, bis) => Math.min(bis, Math.max(von, w));
+
+  // Ein Programm als nummerierte Liste. Eine Zeile: t Text, k Klasse (war, aus, aktuell), m Marke hinter der Zeile, mk Klasse der Marke
+  function zeigeProgramm(id, zeilen) {
+    el(id).innerHTML = zeilen.map((z, i) => '<li' + (z.k ? ' class="' + z.k + '"' : '') + '><span class="nr">' + (i + 1) + '</span>' + esc(z.t) +
+      (z.m ? '<span class="marke ' + z.mk + '">' + esc(z.m) + '</span>' : '') + '</li>').join('');
+  }
+  const marke = w => ({ m: String(w), mk: w ? 'wahr' : 'falsch' });
+  const Z = (t, k, m) => ({ t: t, k: k || '', m: m ? m.m : '', mk: m ? m.mk : '' });
+  const MJ = 'fmt.Println("Du bist minderjährig.")';
+
+  // ---------- Schritt 1: Schreibweisen ----------
+  // Die Meldungen stammen aus Läufen mit Go 1.26.10. Die Seite zeigt sie ohne Zeilen- und Spaltennummer.
+  const FORM = [
+    { name: 'wie üblich', zeilen: ['alter := 16', 'if alter < 18 {', EIN + MJ, '}'], ausgabe: 'Du bist minderjährig.',
+      text: 'So schreibt man die if-Anweisung in Go: die Bedingung ohne runde Klammern, die Klammer { in der Zeile der Bedingung und den Block auch für eine einzelne Anweisung.' },
+    { name: 'ohne Block', zeilen: ['alter := 16', 'if alter < 18', EIN + MJ], meldung: 'syntax error: unexpected newline, expected { after if clause',
+      text: 'Die geschweiften Klammern fehlen. Die Meldung heißt auf Deutsch: Syntaxfehler, hier steht ein Zeilenende, erwartet war { hinter der Bedingung. Der Block ist in Go Pflicht, auch für eine einzelne Anweisung.' },
+    { name: '{ in der nächsten Zeile', zeilen: ['alter := 16', 'if alter < 18', '{', EIN + MJ, '}'], meldung: 'syntax error: unexpected newline, expected { after if clause',
+      text: 'Der Block ist da, aber die Klammer { steht erst in Zeile 3. Go meldet das Gleiche wie ohne Block, denn am Ende von Zeile 2 fehlt die Klammer. Sie muss in der Zeile der Bedingung stehen.' },
+    { name: 'mit runden Klammern', zeilen: ['alter := 16', 'if (alter < 18) {', EIN + MJ, '}'], ausgabe: 'Du bist minderjährig.',
+      text: 'Runde Klammern um die Bedingung erlaubt Go, sie sind aber überflüssig. In Java sind sie Pflicht. In Go lässt man sie weg.' },
+    { name: 'Zahl als Bedingung', zeilen: ['alter := 16', 'if alter {', EIN + MJ, '}'], meldung: 'non-boolean condition in if statement',
+      text: 'alter hat den Typ int. Die Meldung heißt auf Deutsch: Die Bedingung der if-Anweisung ist nicht boolesch. Die Bedingung muss den Typ bool haben. Eine Zahl gilt in Go nicht als wahr oder falsch.' }
+  ];
+  let form = 0;
+  function zeigeForm() {
+    const f = FORM[form];
+    zeigeProgramm('f-programm', f.zeilen.map(t => Z(t)));
+    el('f-art').textContent = f.meldung ? 'Meldung des Compilers' : 'Ausgabe';
+    el('f-ergebnis').textContent = f.meldung || f.ausgabe;
+    el('f-ergebnis').classList.toggle('fehler', !!f.meldung);
+    el('f-text').innerHTML = '<p>' + esc(f.text) + '</p>';
+    document.querySelectorAll('[data-form]').forEach(b => b.classList.toggle('gewaehlt', Number(b.dataset.form) === form));
+  }
+
+  // ---------- Schritt 2: ein Programm Zeile für Zeile ----------
+  // Ein Schritt: z Zeile, w Werte der Variablen, b Wert der Bedingung in dieser Zeile, neu die geänderten Kästen,
+  // ueber Zeilen, die das Programm in diesem Schritt überspringt, a Ausgabe bis hier, t Text zum Schritt.
+  const ABLAUF = [
+    { name: 'alter := 16', zeilen: ['alter := 16', 'if alter < 18 {', EIN + MJ, '}', 'fmt.Println("Fertig.")'], schritte: [
+      { z: 1, w: { alter: 16 }, neu: ['alter'], t: 'Die kurze Deklaration erzeugt die Variable alter mit dem Wert 16.' },
+      { z: 2, w: { alter: 16 }, b: true, neu: ['merk'], t: 'Erst die Bedingung auswerten: alter < 18 ergibt mit dem Wert 16 den Wert true. Deshalb führt das Programm den if-Zweig aus.' },
+      { z: 3, w: { alter: 16 }, neu: [], a: 'Du bist minderjährig.', t: 'Die Anweisung im if-Zweig gibt den Satz aus. Damit ist der if-Zweig zu Ende.' },
+      { z: 5, w: { alter: 16 }, neu: [], a: 'Du bist minderjährig.' + NL + 'Fertig.', t: 'Das Programm macht hinter der schließenden Klammer in Zeile 4 weiter. Diese Zeile läuft bei jedem Wert von alter.' }] },
+    { name: 'alter := 18', zeilen: ['alter := 18', 'if alter < 18 {', EIN + MJ, '}', 'fmt.Println("Fertig.")'], schritte: [
+      { z: 1, w: { alter: 18 }, neu: ['alter'], t: 'Die kurze Deklaration erzeugt die Variable alter mit dem Wert 18.' },
+      { z: 2, w: { alter: 18 }, b: false, neu: ['merk'], ueber: [3], t: 'Erst die Bedingung auswerten: alter < 18 ergibt mit dem Wert 18 den Wert false, denn 18 ist nicht kleiner als 18. Deshalb überspringt das Programm den if-Zweig in Zeile 3.' },
+      { z: 5, w: { alter: 18 }, neu: [], a: 'Fertig.', t: 'Das Programm macht hinter der schließenden Klammer in Zeile 4 weiter. Zeile 3 ist nicht gelaufen, die Ausgabe hat nur eine Zeile.' }] },
+    { name: 'zwei if-Anweisungen', zeilen: ['temperatur := 25', 'if temperatur > 20 {', EIN + 'fmt.Println("warm")', '}', 'if temperatur > 30 {', EIN + 'fmt.Println("heiß")', '}', 'fmt.Println("Ende")'], schritte: [
+      { z: 1, w: { temperatur: 25 }, neu: ['temperatur'], t: 'Die kurze Deklaration erzeugt die Variable temperatur mit dem Wert 25.' },
+      { z: 2, w: { temperatur: 25 }, b: true, neu: ['merk'], t: 'Erste Bedingung: temperatur > 20 ergibt mit dem Wert 25 den Wert true. Das Programm führt den ersten if-Zweig aus.' },
+      { z: 3, w: { temperatur: 25 }, neu: [], a: 'warm', t: 'Der erste if-Zweig gibt warm aus.' },
+      { z: 5, w: { temperatur: 25 }, b: false, neu: ['merk'], ueber: [6], t: 'Zweite Bedingung: Go wertet sie für sich aus, unabhängig vom Ergebnis der ersten. temperatur > 30 ergibt false. Das Programm überspringt den zweiten if-Zweig in Zeile 6.' },
+      { z: 8, w: { temperatur: 25 }, neu: [], a: 'warm' + NL + 'Ende', t: 'Das Programm macht hinter der zweiten if-Anweisung weiter und gibt Ende aus.' }] }
+  ];
+  function ablauf(praefix, programme) {
+    const A = { p: 0, k: 0 };
+    // Zeilen, die bis zum Schritt k gelaufen, übersprungen oder als Bedingung ausgewertet sind
+    A.bisher = function () {
+      const f = programme[A.p], bis = f.schritte.slice(0, A.k + 1);
+      return { war: bis.slice(0, -1).map(x => x.z), aus: [].concat(...bis.map(x => x.ueber || [])),
+        marken: bis.filter(x => x.b !== undefined).map(x => ({ z: x.z, b: x.b })) };
+    };
+    A.zeige = function () {
+      const f = programme[A.p], s = f.schritte[A.k], b = A.bisher();
+      el(praefix + '-wahl').innerHTML = programme.map((q, i) => '<button type="button" class="wahl' + (i === A.p ? ' gewaehlt' : '') + '" data-ablauf="' + praefix + '" data-programm="' + i + '">' + esc(q.name) + '</button>').join('');
+      zeigeProgramm(praefix + '-programm', f.zeilen.map((t, i) => {
+        const nr = i + 1, mk = b.marken.filter(x => x.z === nr)[0];
+        return Z(t, nr === s.z ? 'aktuell' : b.aus.indexOf(nr) >= 0 ? 'aus' : b.war.indexOf(nr) >= 0 ? 'war' : '', mk ? marke(mk.b) : null);
+      }));
+      el(praefix + '-speicher').innerHTML = Object.keys(s.w).map(n => '<div class="kasten' + (s.neu.indexOf(n) >= 0 ? ' neu' : '') + '"><span>' + n + '</span><b>' + s.w[n] + '</b></div>').join('') +
+        (s.b !== undefined ? '<div class="kasten merk neu"><span>Bedingung</span><b>' + s.b + '</b></div>' : '');
+      el(praefix + '-text').innerHTML = '<p><strong>Zeile ' + s.z + ':</strong> ' + esc(s.t) + '</p>';
+      el(praefix + '-ausgabe').textContent = s.a || '';
+      el(praefix + '-weiter').disabled = A.k === f.schritte.length - 1;
+      el(praefix + '-zurueck').disabled = A.k === 0;
+    };
+    A.tu = function (was) {
+      const n = programme[A.p].schritte.length;
+      if (was === 'weiter' && A.k < n - 1) A.k++;
+      else if (was === 'zurueck' && A.k > 0) A.k--;
+      else if (was === 'vorn') A.k = 0;
+      A.zeige();
+    };
+    A.stand = function () {
+      const f = programme[A.p], s = f.schritte[A.k], ende = f.schritte[f.schritte.length - 1], b = A.bisher();
+      return ['Gewählt ist das Programm „' + f.name + '“. Wählbar sind nur die Programme ' + programme.map(q => '„' + q.name + '“').join(', ') + '.',
+        'Das Programm hat diese Zeilen im Rumpf von main: ' + f.zeilen.map((t, i) => (i + 1) + ': ' + t.trim()).join(' | '),
+        'Der Lauf steht bei Zeile ' + s.z + ', auf der Seite gelb markiert. Das ist Schritt ' + (A.k + 1) + ' von ' + f.schritte.length + ' dieses Programms.',
+        'Zu diesem Schritt sagt die Seite: ' + s.t,
+        'Die Kästen zeigen: ' + Object.keys(s.w).map(n => n + ' = ' + s.w[n]).join(', ') + '.' + (s.b !== undefined ? ' Im gestrichelten Kasten „Bedingung“ steht ' + s.b + '.' : ''),
+        b.marken.length ? 'Ausgewertete Bedingungen bisher: ' + b.marken.map(x => 'Zeile ' + x.z + ' ergibt ' + x.b).join(', ') + '.' : 'Noch ist keine Bedingung ausgewertet.',
+        b.aus.length ? 'Übersprungen hat das Programm bisher Zeile ' + nummern(b.aus) + '.' : 'Übersprungen hat das Programm bisher keine Zeile.',
+        s.a ? 'Die Ausgabe zeigt: ' + s.a.split(NL).join(' ; ') + '.' : 'Die Ausgabe ist noch leer.',
+        A.k === f.schritte.length - 1 ? 'Der Lauf ist zu Ende.' : 'Der Lauf ist noch nicht zu Ende. Am Ende gibt das Programm ' + ende.a.split(NL).join(' ; ') + ' aus.'];
+    };
+    A.kurz = () => programme[A.p].name + ', Zeile ' + programme[A.p].schritte[A.k].z;
+    return A;
+  }
+  const ABL = { a: ablauf('a', ABLAUF) };
+
+  // ---------- Schritt 3: mit und ohne else ----------
+  let alter = 17, mitElse = true;
+  function programmElse() {
+    const b = alter >= 18;
+    const z = [Z('alter := ' + alter, 'war'), Z('if alter >= 18 {', 'war', marke(b)), Z(EIN + 'fmt.Println("Du bist volljährig.")', b ? 'war' : 'aus')];
+    if (mitElse) z.push(Z('} else {'), Z(EIN + MJ, b ? 'aus' : 'war'));
+    z.push(Z('}'), Z('fmt.Println("Fertig.")', 'war'));
+    return z;
+  }
+  const ausgabeElse = () => (alter >= 18 ? 'Du bist volljährig.' + NL : mitElse ? 'Du bist minderjährig.' + NL : '') + 'Fertig.';
+  const zweigeElse = () => alter >= 18 ? 'einer: der if-Zweig in Zeile 3' : mitElse ? 'einer: der else-Zweig in Zeile 5' : 'keiner';
+  function saetzeElse() {
+    const b = alter >= 18, s = [];
+    if (b) s.push('Die Bedingung ' + alter + ' >= 18 ergibt true. Das Programm führt den if-Zweig in Zeile 3 aus.' + (mitElse ? ' Den else-Zweig in Zeile 5 überspringt es.' : ''));
+    else if (mitElse) s.push('Die Bedingung ' + alter + ' >= 18 ergibt false. Das Programm überspringt den if-Zweig und führt den else-Zweig in Zeile 5 aus.');
+    else s.push('Die Bedingung ' + alter + ' >= 18 ergibt false. Das Programm überspringt den if-Zweig. Einen else-Zweig gibt es nicht, also läuft kein Zweig.');
+    s.push('Danach macht das Programm in Zeile ' + (mitElse ? 7 : 5) + ' weiter.');
+    return s;
+  }
+  function zeigeElse() {
+    el('e-wert').textContent = 'alter = ' + alter;
+    zeigeProgramm('e-programm', programmElse());
+    el('e-bedingung').textContent = alter + ' >= 18 ergibt ' + (alter >= 18);
+    el('e-zweige').textContent = zweigeElse();
+    el('e-ausgabe').textContent = ausgabeElse();
+    el('e-text').innerHTML = saetzeElse().map(s => '<p>' + esc(s) + '</p>').join('');
+    document.querySelectorAll('[data-else]').forEach(b => b.classList.toggle('gewaehlt', (b.dataset.else === '1') === mitElse));
+    document.querySelectorAll('[data-alter-auf]').forEach(b => b.classList.toggle('gewaehlt', Number(b.dataset.alterAuf) === alter));
+  }
+
+  // ---------- Schritt 4: Kette mit else if ----------
+  // Bedingung i steht in Zeile 2 + 2i, ihr Zweig in Zeile 3 + 2i, der else-Zweig in Zeile 11.
+  let punkte = 85, folge = 'richtig';
+  const NOTEN = [[90, 'Sehr gut'], [75, 'Gut'], [60, 'Befriedigend'], [50, 'Ausreichend']];
+  const kette = () => folge === 'richtig' ? NOTEN : NOTEN.slice().reverse();
+  function treffer() { const k = kette(); for (let i = 0; i < k.length; i++) if (punkte >= k[i][0]) return i; return k.length; }
+  const note = () => { const t = treffer(), k = kette(); return t < k.length ? k[t][1] : 'Nicht bestanden'; };
+  function programmKette() {
+    const t = treffer(), k = kette(), z = [Z('punkte := ' + punkte, 'war')];
+    k.forEach((n, i) => {
+      z.push(Z((i ? '} else ' : '') + 'if punkte >= ' + n[0] + ' {', i <= t ? 'war' : 'aus', i <= t ? marke(i === t) : { m: 'nicht geprüft', mk: 'offen' }));
+      z.push(Z(EIN + 'fmt.Println("Note: ' + n[1] + '")', i === t ? 'war' : 'aus'));
+    });
+    z.push(Z('} else {', t === k.length ? '' : 'aus'), Z(EIN + 'fmt.Println("Note: Nicht bestanden")', t === k.length ? 'war' : 'aus'), Z('}'));
+    return z;
+  }
+  // Was mit den Bedingungen der Kette geschieht, in Sätzen
+  function saetzeKette() {
+    const t = treffer(), k = kette(), s = [];
+    const falsch = k.slice(0, t).map(n => punkte + ' >= ' + n[0]);
+    if (falsch.length) s.push((falsch.length === 1 ? 'Die Bedingung ' + falsch[0] + ' ergibt' : 'Die Bedingungen ' + nummern(falsch) + ' ergeben') + ' false.');
+    if (t === k.length) { s.push('Keine Bedingung ergibt true. Das Programm führt den else-Zweig in Zeile 11 aus.'); return s; }
+    s.push('Die Bedingung ' + punkte + ' >= ' + k[t][0] + ' in Zeile ' + (2 + 2 * t) + ' ergibt true. Das Programm führt ihren Zweig in Zeile ' + (3 + 2 * t) + ' aus.');
+    const rest = k.slice(t + 1);
+    if (rest.length) {
+      s.push('Alle Zweige darunter überspringt es. Die ' + (rest.length === 1 ? 'Bedingung in Zeile ' : 'Bedingungen in den Zeilen ') +
+        nummern(rest.map((n, i) => 2 + 2 * (t + 1 + i))) + ' wertet Go nicht mehr aus.');
+      const auchWahr = rest.filter(n => punkte >= n[0]);
+      if (auchWahr.length) s.push('Auch ' + nummern(auchWahr.map(n => punkte + ' >= ' + n[0])) + (auchWahr.length === 1 ? ' ergäbe' : ' ergäben') + ' true. Das spielt keine Rolle mehr.');
+    }
+    const soll = NOTEN.filter(n => punkte >= n[0])[0];
+    if (folge === 'falsch' && soll && note() !== soll[1])
+      s.push('In der richtigen Reihenfolge wäre die Note ' + soll[1] + '. Die weite Bedingung oben fängt den Fall ab.');
+    return s;
+  }
+  function zeigeKette() {
+    el('k-wert').textContent = 'punkte = ' + punkte;
+    zeigeProgramm('k-programm', programmKette());
+    el('k-ausgabe').textContent = 'Note: ' + note();
+    el('k-text').innerHTML = saetzeKette().map(s => '<p>' + esc(s) + '</p>').join('');
+    document.querySelectorAll('[data-folge]').forEach(b => b.classList.toggle('gewaehlt', b.dataset.folge === folge));
+  }
+
+  // ---------- Schritt 5: Anweisung vor der Bedingung ----------
+  const IF_REST = ['if rest := zahl % 5; rest == 0 {', EIN + 'fmt.Println(zahl, "ist durch 5 teilbar")', '} else {', EIN + 'fmt.Println(zahl, "lässt den Rest", rest)', '}'];
+  const INIT = [
+    { name: 'zahl := 17', zeilen: ['zahl := 17'].concat(IF_REST), gelb: [2], ausgabe: '17 lässt den Rest 2',
+      text: 'Zuerst führt Go die Anweisung rest := zahl % 5 aus, 17 % 5 ergibt 2. Danach wertet es die Bedingung rest == 0 aus, sie ergibt false. Der else-Zweig gibt den Rest aus, denn rest gilt auch dort.' },
+    { name: 'zahl := 20', zeilen: ['zahl := 20'].concat(IF_REST), gelb: [2], ausgabe: '20 ist durch 5 teilbar',
+      text: '20 % 5 ergibt 0, die Bedingung rest == 0 ergibt true. Das Programm führt den if-Zweig aus und überspringt den else-Zweig.' },
+    { name: 'rest nach der if-Anweisung', zeilen: ['zahl := 17'].concat(IF_REST, ['fmt.Println(rest)']), gelb: [7], meldung: 'undefined: rest',
+      text: 'rest gilt nur in der if-Anweisung. Hinter der letzten schließenden Klammer in Zeile 6 kennt Go den Namen nicht mehr.' },
+    { name: 'var statt :=', zeilen: ['zahl := 17', 'if var rest int = zahl % 5; rest == 0 {'].concat(IF_REST.slice(1)), gelb: [2], meldung: 'syntax error: var declaration not allowed in if initializer',
+      text: 'Vor der Bedingung darf nur eine einfache Anweisung stehen. Die Deklaration mit var gehört nicht dazu. Die Meldung heißt auf Deutsch: Eine Deklaration mit var ist vor der Bedingung einer if-Anweisung nicht erlaubt.' },
+    { name: 'rest vor der if-Anweisung', zeilen: ['zahl := 17', 'rest := zahl % 5', 'if rest == 0 {'].concat(IF_REST.slice(1), ['fmt.Println(rest)']), gelb: [2, 8], ausgabe: '17 lässt den Rest 2' + NL + '2',
+      text: 'Hier steht die Deklaration als eigene Anweisung vor der if-Anweisung. rest gilt dann bis zum Ende von main, und Zeile 8 darf den Wert ausgeben. Braucht das Programm den Wert nach der if-Anweisung noch, ist das der richtige Weg.' }
+  ];
+  let initWahl = 0;
+  function zeigeInit() {
+    const v = INIT[initWahl];
+    zeigeProgramm('i-programm', v.zeilen.map((t, i) => Z(t, v.gelb.indexOf(i + 1) >= 0 ? 'aktuell' : '')));
+    el('i-art').textContent = v.meldung ? 'Meldung des Compilers' : 'Ausgabe';
+    el('i-ergebnis').textContent = v.meldung || v.ausgabe;
+    el('i-ergebnis').classList.toggle('fehler', !!v.meldung);
+    el('i-text').innerHTML = '<p>' + esc(v.text) + '</p>';
+    document.querySelectorAll('[data-init]').forEach(b => b.classList.toggle('gewaehlt', Number(b.dataset.init) === initWahl));
+  }
+
+  // ---------- Schritt 7: welche Schreibweise? ----------
+  // Jede Möglichkeit ist mit Go 1.26.10 übersetzt, jeweils mit einem Block dahinter. Mehrzeilige Möglichkeiten trennt NL.
+  const PRAXIS = [
+    { aufgabe: 'Einen Wahrheitswert prüfen', moeglich: [
+      { code: 'if schaltjahr == true {', urteil: 'möglich, aber umständlich', text: 'Go übersetzt die Zeile. schaltjahr hat aber schon den Typ bool. Der Vergleich mit true ergibt nur denselben Wert noch einmal.' },
+      { code: 'if schaltjahr {', urteil: 'empfohlen', text: 'Die Variable ist selbst die Bedingung. Die Zeile liest sich fast wie ein Satz.' },
+      { code: 'if !schaltjahr {', urteil: 'empfohlen für das Gegenteil', text: 'Für den Fall false nimmt man den Operator ! statt des Vergleichs schaltjahr == false.' }] },
+    { aufgabe: 'Eine lange Bedingung', moeglich: [
+      { code: 'if jahr%4 == 0 && jahr%100 != 0 || jahr%400 == 0 {', urteil: 'möglich', text: 'Go übersetzt die Zeile. Wer sie liest, muss die Bedingung aber erst entziffern, bevor er weiß, was sie prüft.' },
+      { code: 'schaltjahr := jahr%4 == 0 && jahr%100 != 0 || jahr%400 == 0' + NL + 'if schaltjahr {', urteil: 'empfohlen', text: 'Der Name der Variable sagt, was die Bedingung bedeutet. Das lohnt sich bei einer langen Bedingung und wenn das Programm sie mehrmals braucht.' }] },
+    { aufgabe: 'Zwei Bedingungen zugleich', moeglich: [
+      { code: 'if alter >= 18 {' + NL + EIN + 'if hatAusweis {', urteil: 'möglich, aber verschachtelt', text: 'Go übersetzt die Zeilen. Jede weitere Stufe rückt den Code nach rechts, und wer ihn liest, muss sich merken, welche Bedingungen an dieser Stelle gelten.' },
+      { code: 'if alter >= 18 && hatAusweis {', urteil: 'empfohlen', text: 'Der Operator && sagt in einer Zeile, dass beide Bedingungen erfüllt sein müssen.' }] },
+    { aufgabe: 'Noten vergeben', moeglich: [
+      { code: 'if punkte >= 50 {' + NL + '} else if punkte >= 90 {', urteil: 'falsch', text: 'Go übersetzt die Zeilen, aber der Zweig für 90 Punkte läuft nie. Jede Zahl ab 90 erfüllt schon die erste Bedingung punkte >= 50. Für 95 Punkte gibt das Programm deshalb die Note Ausreichend aus.' },
+      { code: 'if punkte >= 90 {' + NL + '} else if punkte >= 50 {', urteil: 'empfohlen', text: 'Die engere Bedingung steht oben. So bekommt jeder Zweig die Fälle, für die er gedacht ist.' }] },
+    { aufgabe: 'Ein Wert nur für die Entscheidung', moeglich: [
+      { code: 'rest := zahl % 3' + NL + 'if rest == 0 {', urteil: 'möglich', text: 'Go übersetzt die Zeilen. rest gilt danach bis zum Ende des Blocks, auch wenn das Programm den Wert dort nicht mehr braucht.' },
+      { code: 'if rest := zahl % 3; rest == 0 {', urteil: 'empfohlen, wenn ein Zweig rest braucht', text: 'rest gilt nur in der if-Anweisung. Die Zweige können den Wert verwenden, das übrige Programm kennt ihn nicht.' },
+      { code: 'if zahl%3 == 0 {', urteil: 'auch gut', text: 'Braucht kein Zweig den Rest, genügt die Rechnung in der Bedingung. Eine Variable ist dann überflüssig.' }] }
+  ];
+  const PR = { aufgabe: 0, wahl: 0 };
+  function zeigePraxis() {
+    const a = PRAXIS[PR.aufgabe], m = a.moeglich[PR.wahl];
+    el('p-aufgaben').innerHTML = PRAXIS.map((x, i) => '<button type="button" class="wahl' + (i === PR.aufgabe ? ' gewaehlt' : '') + '" data-paufgabe="' + i + '">' + esc(x.aufgabe) + '</button>').join('');
+    el('p-moeglichkeiten').innerHTML = a.moeglich.map((x, i) => '<button type="button" class="wahl code' + (i === PR.wahl ? ' gewaehlt' : '') + '" data-pwahl="' + i + '">' + esc(x.code) + '</button>').join('');
+    el('p-go').textContent = 'ja';
+    el('p-urteil').textContent = m.urteil;
+    el('p-urteil').classList.toggle('fehler', m.urteil === 'falsch');
+    el('p-text').innerHTML = '<p>' + esc(m.text) + '</p>';
+  }
+
+  // ---------- Reiter ----------
+  // Jede Stufe hat eine eigene Adresse, zum Beispiel …interaktiv.html#elseif
+  const ANKER = ['stand', 'worum', 'form', 'ablauf', 'else', 'elseif', 'init', 'fallstricke', 'praxis', 'quiz', 'ausprobieren', 'kurstext'];
+  let aktuell = 0;                                                     // Nummer der sichtbaren Stufe
+  function zeigeStufe(nummer, nachOben) {
+    const gewechselt = nummer !== aktuell;
+    aktuell = nummer;
+    if (gewechselt) Kurslotse.schrittGewechselt();                     // die Antworten gehören zum Schritt davor
+    document.querySelectorAll('.stufe').forEach(s => s.classList.toggle('active', s.id === 'stufe-' + nummer));
+    document.querySelectorAll('.tab').forEach(k => k.classList.toggle('active', Number(k.dataset.stufe) === nummer));
+    if (nachOben) {
+      history.replaceState(null, '', '#' + ANKER[nummer]);
+      (function () { const r = document.querySelector('.tabs'); if (r && r.getBoundingClientRect().top < 0) r.scrollIntoView({ behavior: 'smooth', block: 'start' }); })();
+    }
+  }
+  const stufeAusAdresse = () => Math.max(0, ANKER.indexOf(location.hash.slice(1)));
+  window.addEventListener('hashchange', () => zeigeStufe(stufeAusAdresse(), false));
+
+  // ---------- Bedienung ----------
+  document.addEventListener('click', ev => {
+    const t = ev.target;
+    let k;
+    if ((k = t.closest('[data-stufe], [data-gehe]'))) {
+      zeigeStufe(Number(k.dataset.stufe !== undefined ? k.dataset.stufe : k.dataset.gehe), true);
+      return;
+    }
+    if ((k = t.closest('[data-ablauf]'))) {
+      const A = ABL[k.dataset.ablauf];
+      if (k.dataset.programm !== undefined) { A.p = Number(k.dataset.programm); A.k = 0; A.zeige(); }
+      else A.tu(k.dataset.tu);
+    }
+    else if ((k = t.closest('[data-form]'))) { form = Number(k.dataset.form); zeigeForm(); }
+    else if ((k = t.closest('[data-else]'))) { mitElse = k.dataset.else === '1'; zeigeElse(); }
+    else if ((k = t.closest('[data-alter]'))) { alter = grenze(alter + Number(k.dataset.alter), 0, 120); zeigeElse(); }
+    else if ((k = t.closest('[data-alter-auf]'))) { alter = Number(k.dataset.alterAuf); zeigeElse(); }
+    else if ((k = t.closest('[data-punkte]'))) { punkte = grenze(punkte + Number(k.dataset.punkte), 0, 100); zeigeKette(); }
+    else if ((k = t.closest('[data-folge]'))) { folge = k.dataset.folge; zeigeKette(); }
+    else if ((k = t.closest('[data-init]'))) { initWahl = Number(k.dataset.init); zeigeInit(); }
+    else if ((k = t.closest('[data-paufgabe]'))) { PR.aufgabe = Number(k.dataset.paufgabe); PR.wahl = 0; zeigePraxis(); }
+    else if ((k = t.closest('[data-pwahl]'))) { PR.wahl = Number(k.dataset.pwahl); zeigePraxis(); }
+    else return;
+    Kurslotse.standGeaendert();
+  });
+
+  // ---------- Schritt 9: selbst ausprobieren ----------
+  // Eingerückt mit Tabulatoren wie im Editor. Was Go 1.26.10 meldet oder ausgibt.
+  const PROG = zeilen => 'package main' + NL + NL + 'import "fmt"' + NL + NL + 'func main() {' + NL + zeilen.map(z => TAB + z + NL).join('') + '}' + NL;
+  const REGEL = 'jahr%4 == 0 && jahr%100 != 0 || jahr%400 == 0';
+  const JA = TAB + 'fmt.Println(jahr, "ist ein Schaltjahr.")', NEIN = TAB + 'fmt.Println(jahr, "ist kein Schaltjahr.")';
+  const KETTE = (a, b, c) => ['jahr := 1900', 'if jahr%' + a + ' == 0 {', a === 100 ? NEIN : JA, '} else if jahr%' + b + ' == 0 {', b === 100 ? NEIN : JA, '} else if jahr%' + c + ' == 0 {', c === 100 ? NEIN : JA, '} else {', NEIN, '}'];
+  const probe = Ausprobieren.einrichten({
+    ziel: el('werkstatt'),
+    reiter: document.querySelector('.tab[data-stufe="10"]'),
+    fassungen: [
+      { name: 'Schaltjahr in Worten', code: PROG(['jahr := 2024', 'schaltjahr := ' + REGEL, 'if schaltjahr {', JA, '} else {', NEIN, '}']), ergebnis: { ausgabe: '2024 ist ein Schaltjahr.' + NL } },
+      { name: 'Schaltjahr als Kette', code: PROG(KETTE(400, 100, 4)), ergebnis: { ausgabe: '1900 ist kein Schaltjahr.' + NL } },
+      { name: 'Falsche Reihenfolge', code: PROG(KETTE(4, 100, 400)), ergebnis: { ausgabe: '1900 ist ein Schaltjahr.' + NL } },
+      { name: 'Antwort in einer Variable', code: PROG(['jahr := 2023', 'if ' + REGEL + ' {', TAB + 'text := "ein Schaltjahr"', '} else {', TAB + 'text := "kein Schaltjahr"', '}', 'fmt.Println(jahr, "ist", text)']),
+        ergebnis: { meldungen: ['.' + BS + 'main.go:8:3: declared and not used: text', '.' + BS + 'main.go:10:3: declared and not used: text', '.' + BS + 'main.go:12:27: undefined: text'] } }
+    ],
+    beiAenderung: () => { if (aktuell === 10) Kurslotse.standGeaendert(); }
+  });
+
+  // ---------- Schritt 8: Quiz ----------
+  // f: Frage, c: Code zur Frage, a: Antworten, r: Index der richtigen Antwort, l: Begründung
+  const FRAGEN = [
+    { f: 'Was gibt das Programm aus? Die Zeilen stehen im Rumpf von main.', c: 'x := 7' + NL + 'if x > 5 {' + NL + EIN + 'fmt.Println("A")' + NL + '} else if x > 3 {' + NL + EIN + 'fmt.Println("B")' + NL + '} else {' + NL + EIN + 'fmt.Println("C")' + NL + '}',
+      a: ['A', 'A und B, jeweils in einer eigenen Zeile', 'B', 'C'], r: 0,
+      l: 'Die erste Bedingung 7 > 5 ergibt true, also läuft nur der if-Zweig. Die Bedingung x > 3 wertet Go nicht mehr aus, obwohl sie ebenfalls true ergäbe. Eine Kette führt höchstens einen Zweig aus.' },
+    { f: 'x hat den Typ int und den Wert 3. Welche Zeile übersetzt Go, wenn darunter fmt.Println(x) und eine schließende Klammer folgen?', a: ['if x {', 'if x > 0 {', 'if x = 0 {', 'if x > 0 fmt.Println(x)'], r: 1,
+      l: 'Die Bedingung muss den Typ bool haben, und die Klammer { muss in der Zeile der Bedingung stehen. Zu if x { meldet Go non-boolean condition in if statement, zu if x = 0 { meldet es cannot use assignment x = 0 as value. In der letzten Zeile fehlt die Klammer {.' },
+    { f: 'Was gibt das Programm aus? Die Zeilen stehen im Rumpf von main.', c: 'n := 1' + NL + 'if n > 0 {' + NL + EIN + 'n := n * 5' + NL + EIN + 'fmt.Println(n)' + NL + '}' + NL + 'fmt.Println(n)',
+      a: ['5 und dann 1', '5 und dann 5', '1 und dann 1', 'Go übersetzt das Programm nicht.'], r: 0,
+      l: 'n := n * 5 deklariert im if-Zweig eine neue Variable n mit dem Wert 5. Sie verdeckt dort die äußere Variable. Die äußere Variable n behält den Wert 1, und die letzte Zeile gibt 1 aus.' },
+    { f: 'Eine if-Anweisung beginnt mit if r := 10 % 4; r > 2 { und hat einen else-Zweig. Wo gilt die Variable r?', a: ['nur in der Bedingung r > 2', 'nur im if-Zweig', 'in der Bedingung, im if-Zweig und im else-Zweig', 'bis zum Ende von main'], r: 2,
+      l: 'Eine Variable aus der Anweisung vor der Bedingung gilt in der ganzen if-Anweisung, also auch im else-Zweig. Hinter der letzten schließenden Klammer kennt Go sie nicht mehr.' }
+  ];
+  const Q = { wahl: [] };
+  function zeichneQuiz() {
+    el('quiz').innerHTML = FRAGEN.map((q, i) => {
+      const w = Q.wahl[i];
+      return '<div class="qfrage"><h3>Frage ' + (i + 1) + ': ' + esc(q.f) + '</h3>' + (q.c ? '<pre>' + esc(q.c) + '</pre>' : '') + '<div class="qwahl">' +
+        q.a.map((t, k) => '<button type="button" data-frage="' + i + '" data-antwort="' + k + '" class="' + (w === undefined ? '' : k === q.r ? 'richtig' : k === w ? 'falsch' : '') + '"' + (w === undefined ? '' : ' disabled') + '>' + 'ABCD'[k] + ') ' + esc(t) + '</button>').join('') + '</div>' +
+        (w === undefined ? '' : '<div class="qloesung">' + (w === q.r ? 'Richtig. ' : 'Falsch, richtig ist ' + 'ABCD'[q.r] + '. ') + esc(q.l) + '</div>') + '</div>';
+    }).join('');
+  }
+  el('quiz').addEventListener('click', ev => {
+    const k = ev.target.closest('[data-frage]');
+    if (!k || Q.wahl[k.dataset.frage] !== undefined) return;
+    Q.wahl[k.dataset.frage] = Number(k.dataset.antwort);
+    zeichneQuiz();
+    Kurslotse.standGeaendert();
+  });
+  function quizStand() {
+    const t = ['Der Schritt zeigt vier Fragen mit je vier Antworten. Nach einem Klick auf eine Antwort steht darunter, ob sie stimmt und warum. Eine Antwort lässt sich nicht ändern, bis die Seite neu geladen wird.'];
+    FRAGEN.forEach((q, i) => {
+      const w = Q.wahl[i];
+      t.push('Frage ' + (i + 1) + ': ' + q.f + (q.c ? ' Code: ' + q.c.split(NL).map(z => z.trim()).join(' ; ') : '') + ' Antworten: ' + q.a.map((x, k) => 'ABCD'[k] + ') ' + x).join(', ') + '. ' +
+        (w === undefined ? 'Noch nicht beantwortet. Die Lösung nennt die Leiste nicht, sie gibt einen Hinweis.' : 'Gewählt: ' + 'ABCD'[w] + ', ' + (w === q.r ? 'richtig.' : 'falsch, richtig ist ' + 'ABCD'[q.r] + '.') + ' Begründung auf der Seite: ' + q.l));
+    });
+    return t;
+  }
+  zeichneQuiz();
+
+  // ---------- Kurslotse ----------
+  // Der Dialog selbst steht in kurslotse.js. Hier steht, was nur diese Seite weiß.
+  const SCHRITTE = ['Wo wir stehen', 'Worum es geht', 'Schritt 1: Form', 'Schritt 2: Ablauf', 'Schritt 3: else', 'Schritt 4: else if', 'Schritt 5: Anweisung vor der Bedingung', 'Schritt 6: Fallstricke', 'Schritt 7: Aus der Praxis', 'Schritt 8: Quiz', 'Schritt 9: Selbst ausprobieren', 'Schritt 10: Bezug zum Kurstext'];
+  const zeilenText = zeilen => zeilen.map((t, i) => (i + 1) + ': ' + (typeof t === 'string' ? t : t.t).trim()).join(' | ');
+
+  // Der Stand der Demo in Sätzen, wie ihn das Sprachmodell lesen soll
+  function stand() {
+    if (aktuell === 0) return ['Dieser Schritt hat keine Demo. Er zeigt das Schaltjahr-Programm aus der Lektion „Wahrheitswerte“, das 2024 true ausgibt, und stellt vier Fragen zum Vorwissen, jede mit einer aufklappbaren Auflösung. Die Fragen verweisen auf die Lektionen „Wahrheitswerte“, „Variablen“ und „Zuweisungen“.'];
+    if (aktuell === 1) return ['Dieser Schritt hat keine Demo. In diesem Schritt lässt sich nichts ausprobieren.'];
+    if (aktuell === 2) {
+      const f = FORM[form];
+      return ['Gewählt ist die Schreibweise „' + f.name + '“. Ihre Zeilen im Rumpf von main: ' + zeilenText(f.zeilen),
+        f.meldung ? 'Go übersetzt das Programm nicht. Die Meldung des Compilers: ' + f.meldung : 'Go übersetzt das Programm. Die Ausgabe ist: ' + f.ausgabe,
+        'Dazu sagt die Seite: ' + f.text,
+        'Wählbar sind nur die Schreibweisen ' + FORM.map(x => '„' + x.name + '“').join(', ') + '. Ein Eingabefeld gibt es nicht.'];
+    }
+    if (aktuell === 3) return ABL.a.stand();
+    if (aktuell === 4) {
+      return ['Zu sehen ist das Programm ' + (mitElse ? 'mit else.' : 'ohne else.') + ' Seine Zeilen: ' + zeilenText(programmElse()),
+        'alter hat den Wert ' + alter + '. Mit den Knöpfen − und + lässt sich alter von 0 bis 120 einstellen, dazu gibt es die Knöpfe 17 und 18.',
+        'Die Bedingung ' + alter + ' >= 18 ergibt ' + (alter >= 18) + '. Ausgeführte Zweige: ' + zweigeElse() + '.',
+        'Die Ausgabe des Programms: ' + ausgabeElse().split(NL).join(' ; ')]
+        .concat(saetzeElse().map(s => 'Dazu sagt die Seite: ' + s));
+    }
+    if (aktuell === 5) {
+      return ['Zu sehen ist die Kette in der Reihenfolge ' + kette().map(n => n[0]).join(', ') + (folge === 'richtig' ? ', der richtigen Reihenfolge.' : ', der umgekehrten und damit falschen Reihenfolge.') + ' Die Zeilen: ' + zeilenText(programmKette()),
+        'punkte hat den Wert ' + punkte + '. Einstellbar sind 0 bis 100 mit den Knöpfen −10, −1, +1 und +10.']
+        .concat(saetzeKette().map(s => 'Dazu sagt die Seite: ' + s), ['Die Ausgabe des Programms: Note: ' + note()]);
+    }
+    if (aktuell === 6) {
+      const v = INIT[initWahl];
+      return ['Gewählt ist das Programm „' + v.name + '“. Seine Zeilen im Rumpf von main: ' + zeilenText(v.zeilen),
+        'Gelb markiert ' + (v.gelb.length === 1 ? 'ist Zeile ' : 'sind die Zeilen ') + nummern(v.gelb) + '.',
+        v.meldung ? 'Go übersetzt das Programm nicht. Die Meldung des Compilers: ' + v.meldung : 'Go übersetzt das Programm. Die Ausgabe ist: ' + v.ausgabe.split(NL).join(' ; '),
+        'Dazu sagt die Seite: ' + v.text,
+        'Wählbar sind nur die Programme ' + INIT.map(x => '„' + x.name + '“').join(', ') + '. Ein Eingabefeld gibt es nicht.'];
+    }
+    if (aktuell === 7) return ['Dieser Schritt hat keine Demo. Er zeigt fünf feste Programme, jedes mit einer aufklappbaren Auflösung.'];
+    if (aktuell === 8) {
+      const a = PRAXIS[PR.aufgabe], m = a.moeglich[PR.wahl];
+      return ['Gewählt ist die Aufgabe „' + a.aufgabe + '“ und die Möglichkeit: ' + m.code.split(NL).map(z => z.trim()).join(' ; '),
+        'Go übersetzt sie, wenn ein Block folgt. Die Einschätzung der Seite nach den Faustregeln: ' + m.urteil + '.',
+        'Dazu sagt die Seite: ' + m.text,
+        'Die Aufgaben: ' + PRAXIS.map(x => '„' + x.aufgabe + '“ mit den Möglichkeiten ' + x.moeglich.map(y => y.code.split(NL).map(z => z.trim()).join(' ; ') + ' (' + y.urteil + ')').join(', ')).join('; ') + '.'];
+    }
+    if (aktuell === 9) return quizStand();
+    if (aktuell === 10) return probe.stand();
+    return ['Dieser Schritt hat keine Demo. Er ordnet die Schritte der Lektion dem Kurstext zu.'];
+  }
+  // Der Stand in einer Zeile, sie steht über dem Eingabefeld des Dialogs
+  function kurz() {
+    if (aktuell === 2) return 'Schreibweise „' + FORM[form].name + '“';
+    if (aktuell === 3) return ABL.a.kurz();
+    if (aktuell === 4) return 'alter = ' + alter + (mitElse ? ', mit else' : ', ohne else');
+    if (aktuell === 5) return 'punkte = ' + punkte + (folge === 'falsch' ? ', umgekehrte Reihenfolge' : '');
+    if (aktuell === 6) return INIT[initWahl].name;
+    if (aktuell === 8) return PRAXIS[PR.aufgabe].aufgabe + ': ' + PRAXIS[PR.aufgabe].moeglich[PR.wahl].code.split(NL).map(z => z.trim()).join(' ; ');
+    if (aktuell === 9) return Q.wahl.filter(w => w !== undefined).length + ' von ' + FRAGEN.length + ' Fragen beantwortet';
+    if (aktuell === 10) return probe.kurz();
+    return '';
+  }
+
+  ABL.a.zeige(); zeigeForm(); zeigeElse(); zeigeKette(); zeigeInit(); zeigePraxis();
+  zeigeStufe(stufeAusAdresse(), false);
+  Kurslotse.einrichten({
+    titel: 'Die if-Anweisung in Go',
+    thema: 'if-Anweisung, bedingte Anweisung, Bedingung, Block, if-Zweig, else-Zweig, else-if-Zweig, Verzweigung, Anweisung vor der Bedingung, Gültigkeitsbereich, Schaltjahr',
+    bezug: 'Kurstext v3.0.6, Abschnitt 5.5.1, Seiten 129–132',
+    beschreibung: '../kurslotse/kap5-anweisungen/go_k5_if_interaktiv.md',
+    reiter: () => ANKER[aktuell],
+    schritt: () => SCHRITTE[aktuell],
+    sichtbar: () => el('stufe-' + aktuell),
+    stand: stand,
+    kurz: kurz,
+    beispiel: 'Warum wird die Bedingung in Zeile 6 nicht mehr geprüft?'
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,966 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="abschnitt" content="3.1">
+  <title>Das erste eigene Programm in Go</title>
+  <link rel="stylesheet" href="../stil.css">
+  <style>
+    :root { --bg:#f7f9fc;--card:#fff;--text:#1f2937;--muted:#4b5563;--line:#e5e7eb;--accent:#0f766e;--an:#0f766e;--an-bg:#d1fae5;--rot:#dc2626;--aktiv:#fbbf24;--aktiv-bg:#fef3c7; }
+    .container { max-width:1200px; }
+    .hero p { opacity:.96; }
+    h3 { margin:18px 0 8px; }
+    code { color:inherit;font-family:Consolas,"Courier New",monospace;font-size:.92rem; }
+    pre { margin:10px 0;background:#1e293b;color:#e2e8f0;border-radius:8px;padding:14px;font-family:Consolas,monospace;font-size:.95rem;line-height:1.5;white-space:pre;overflow-x:auto;tab-size:4; }
+    .hinweis { margin:12px 0; }
+    .frage { border-left:4px solid #1e40af;background:#eff6ff;border-radius:8px;padding:12px 14px;margin:12px 0; }
+    .frage ol { margin:6px 0 0; }
+    .frage li { margin:6px 0; }
+    button { border:1px solid var(--line);border-radius:8px;padding:9px 14px;font-weight:600;cursor:pointer;font-size:.95rem;background:#f3f4f6;color:#111827;font-family:inherit; }
+    button:hover { background:#e5e7eb; }
+    button.code:hover { background:#374151; }
+    button.aktiv { background:var(--accent);color:#fff;border-color:var(--accent); }
+    /* Das gewählte Programm einer Auswahl ist hell und grün umrandet */
+    button.gewaehlt, button.code.gewaehlt, button.code.gewaehlt:hover { background:var(--an-bg);color:#111827;border-color:var(--accent); }
+    button:disabled { opacity:.5;cursor:default; }
+    button.code { font-family:Consolas,monospace; }
+    button:focus-visible,a:focus-visible { outline:2px solid var(--accent);outline-offset:2px; }
+    .zeile { display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0; }
+    .zeile .name { color:var(--muted);font-size:.95rem; }
+    .tabellenrahmen { overflow-x:auto; }
+    table.text { margin:12px 0;font-size:.95rem; }
+    table.text th,table.text td { vertical-align:top; }
+    table.text th { font-weight:600; }
+    .woerter code { display:inline-block;margin:2px 4px 2px 0;padding:1px 6px;background:#f1f5f9;border:1px solid var(--line);border-radius:4px; }
+
+    /* Programm mit Zeilennummern. Gelb: die Zeile, um die es gerade geht. */
+    .programm { margin:12px 0;background:#1e293b;border-radius:8px;padding:10px 0;font-family:Consolas,"Courier New",monospace;font-size:.95rem;line-height:1.6;list-style:none;overflow-x:auto;tab-size:4; }
+    .programm li { margin:0;padding:1px 14px 1px 0;color:#e2e8f0;border-left:4px solid transparent;white-space:pre;min-height:1.6em; }
+    .programm li .nr { display:inline-block;width:2.6em;padding-right:.9em;text-align:right;color:#64748b;user-select:none; }
+    .programm li.aktuell { background:#334155;border-left-color:var(--aktiv);font-weight:700; }
+    .konsole { background:#111827;color:#f9fafb;border-radius:8px;padding:10px 14px;font-family:Consolas,"Courier New",monospace;white-space:pre-wrap;min-height:2.4em;overflow-wrap:anywhere;margin:8px 0; }
+    .konsole.fehler { color:#fca5a5; }
+    .auskunft { border-left:4px solid var(--accent);background:#f0fdfa;border-radius:8px;padding:10px 14px;margin:10px 0; }
+    .auskunft p { margin:0 0 6px; } .auskunft p:last-child { margin-bottom:0; }
+    .auskunft.fehler { border-left-color:var(--rot);background:#fef2f2; }
+    .legende { color:var(--muted);font-size:.9rem;margin:4px 0; }
+    /* Auswertung eines Ausdrucks in Schritt 4: eine Zeile je Schritt, die neueste gelb */
+    .auswertung { list-style:none;margin:10px 0;padding:0;font-family:Consolas,"Courier New",monospace;font-size:1.02rem; }
+    .auswertung li { margin:4px 0;padding:6px 10px;border-radius:6px;background:#f8fafc;border:1px solid var(--line);overflow-wrap:anywhere; }
+    .auswertung li.neu { background:var(--aktiv-bg);border-color:var(--aktiv); }
+    .auswertung li i { font-style:normal;font-family:"Segoe UI",sans-serif;color:var(--muted);font-size:.88rem;margin-left:8px; }
+    /* Quiz in Schritt 7 */
+    .qfrage { border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:12px 0;background:#fff; }
+    .qfrage h3 { margin:0 0 8px;font-size:1rem; }
+    .qwahl { display:grid;gap:6px; }
+    .qwahl button { text-align:left;font-weight:400; }
+    .qwahl button.richtig { background:var(--an-bg);border-color:var(--an); }
+    .qwahl button.falsch { background:#fef2f2;border-color:var(--rot); }
+    .qloesung { margin-top:8px;padding:8px 12px;border-radius:8px;background:#f8fafc;border-left:4px solid var(--accent); }
+    @media (max-width:600px) {
+      table.text th,table.text td { padding:6px 6px; }
+      .programm { font-size:.85rem; }
+      .programm li .nr { width:2em;padding-right:.6em; }
+    }
+
+    /* Reiter und Stufen: sichtbar ist immer nur eine Stufe */
+    .tabs { display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px; }
+    .tab:hover { background:#ecfdf5; }
+    .tab.active { background:var(--accent);color:#fff;border-color:var(--accent); }
+    .stufe { display:none; }
+    .stufe.active { display:block; }
+    .nav { display:flex;justify-content:space-between;gap:10px;margin:6px 0 18px; }
+    .zurueck { display:inline-block;margin:4px 0 24px;color:var(--muted);font-size:.95rem; }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <div class="hero">
+    <h1>Das erste eigene Programm</h1>
+    <p>Du schreibst ein Go-Programm, das Variablen anlegt, mit ihnen rechnet und das Ergebnis ausgibt.<br>
+    Außerdem lernst du, eine Meldung des Compilers zu lesen.</p>
+  </div>
+
+  <div class="tabs" id="tabs">
+    <button type="button" class="tab active" data-stufe="0">Wo wir stehen</button>
+    <button type="button" class="tab" data-stufe="1">Worum es geht</button>
+    <button type="button" class="tab" data-stufe="2">1 Das Gerüst</button>
+    <button type="button" class="tab" data-stufe="3">2 Anweisungen, Kommentare, Leerraum</button>
+    <button type="button" class="tab" data-stufe="4">3 Variablen</button>
+    <button type="button" class="tab" data-stufe="5">4 Rechnen und ausgeben</button>
+    <button type="button" class="tab" data-stufe="6">5 Bezeichner</button>
+    <button type="button" class="tab" data-stufe="7">6 Fehler finden</button>
+    <button type="button" class="tab" data-stufe="8">7 Quiz</button>
+    <button type="button" class="tab" data-stufe="9">8 Selbst ausprobieren</button>
+    <button type="button" class="tab" data-stufe="10">9 Bezug zum Kurstext</button>
+  </div>
+
+  <section class="stufe active" id="stufe-0">
+    <div class="card">
+      <h2>Wo wir stehen</h2>
+      <p>Diese Lektion baut auf der Lektion <a href="../kap2-grundlagen/go_k2_programm_entsteht_interaktiv.html">Wie ein Programm entsteht und läuft</a> auf.<br>
+      Beantworte die drei Fragen, bevor du weitergehst.<br>
+      Fällt dir eine Antwort nicht ein, lies dort nach.</p>
+      <div class="frage"><strong>Was du schon kennst</strong>
+        <ol>
+          <li>Was tut der Compiler mit deinem Programm, bevor es läuft?
+            <details><summary>Auflösung</summary>Er übersetzt es in Maschinensprache.<br>
+            Erst das übersetzte Programm führt der Rechner aus.</details></li>
+          <li>In welcher Reihenfolge führt der Rechner die Anweisungen eines imperativen Programms aus?
+            <details><summary>Auflösung</summary>Nacheinander, in der Reihenfolge, in der sie im Programm stehen.</details></li>
+          <li>In Zeile 8 eines Programms steht ein Tippfehler, den der Compiler findet.<br>
+          Laufen die Zeilen davor trotzdem?
+            <details><summary>Auflösung</summary>Nein.<br>
+            Der Compiler übersetzt das Programm nicht und meldet den Fehler.<br>
+            Ohne übersetztes Programm läuft keine einzige Zeile.</details></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" disabled>Zurück</button>
+      <button type="button" class="knopf aktiv" data-gehe="1">Weiter zu „Worum es geht“</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-1">
+    <div class="card">
+      <h2>Worum es geht</h2>
+      <p>In dieser Lektion schreibst du dein erstes eigenes Go-Programm.<br>
+      Es legt Variablen an, rechnet mit ihnen und gibt das Ergebnis aus.<br>
+      Ein Beispiel: Drei Hefte kosten je 2 Euro, dazu kommen 4 Euro für den Versand.<br>
+      Dieses Programm berechnet den Gesamtpreis:</p>
+      <pre id="einkauf"></pre>
+      <p>Es gibt eine Zeile aus:</p>
+      <div class="konsole">Gesamtpreis: 10</div>
+      <p>Am Ende der Lektion verstehst du jede Zeile und schreibst selbst ein solches Programm.</p>
+
+      <h3>Wie die Lektion vorgeht</h3>
+      <p>Die Lektion hat acht Schritte:</p>
+      <ul>
+        <li><strong>Schritt 1, Das Gerüst:</strong> die drei Teile, die jedes Go-Programm enthält.</li>
+        <li><strong>Schritt 2, Anweisungen, Kommentare, Leerraum:</strong> was im Rumpf von <code>main</code> steht und was Go nicht beachtet.</li>
+        <li><strong>Schritt 3, Variablen:</strong> wie du eine Variable mit <code>var</code> oder <code>:=</code> anlegst.</li>
+        <li><strong>Schritt 4, Rechnen und ausgeben:</strong> Zuweisung, Punkt vor Strich und <code>fmt.Println</code>.</li>
+        <li><strong>Schritt 5, Bezeichner:</strong> welche Namen Go erlaubt.</li>
+        <li><strong>Schritt 6, Fehler finden:</strong> wie du Meldungen des Compilers liest.</li>
+        <li><strong>Schritt 7, Quiz:</strong> vier Fragen zu dieser Lektion.</li>
+        <li><strong>Schritt 8, Selbst ausprobieren:</strong> ein Programm für Fläche und Umfang eines Rechtecks, das du änderst und ausführst.</li>
+      </ul>
+
+      <div class="hinweis">Auf dieser HTML-Seite läuft kein Go.<br>
+      Die Programme, ihre Ausgaben und die Meldungen des Compilers sind mit Go 1.26 geprüft.</div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="0">Zurück zu „Wo wir stehen“</button>
+      <button type="button" class="knopf aktiv" data-gehe="2">Weiter zu Schritt 1</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-2">
+    <div class="card">
+      <h2>Schritt 1: Das Gerüst</h2>
+      <p>Jedes Programm im Kurs besteht aus drei Teilen.<br>
+      Das kürzeste Programm, das etwas ausgibt, sieht so aus:</p>
+      <pre id="gruss"></pre>
+      <ul>
+        <li><strong>Paketklausel <code>package main</code>:</strong> Sie steht in der ersten Zeile und legt fest, zu welchem Paket der Code gehört.<br>
+        Aus dem Paket <code>main</code> erzeugt Go ein ausführbares Programm.<br>
+        Alle Programme im Kurs beginnen so.</li>
+        <li><strong>Importdeklaration <code>import "fmt"</code>:</strong> Ein Paket fasst Funktionen zusammen, die einem gemeinsamen Zweck dienen.<br>
+        Das Paket <code>fmt</code> gehört zur Standardbibliothek von Go und enthält Funktionen, die Text und Zahlen einlesen und ausgeben.<br>
+        Das Programm muss jedes importierte Paket auch verwenden.</li>
+        <li><strong>Funktionsdeklaration <code>func main() { … }</code>:</strong> Zwischen den geschweiften Klammern steht der Funktionsrumpf.<br>
+        Beim Start ruft Go die Funktion <code>main</code> automatisch auf.<br>
+        Hat Go ihren Rumpf abgearbeitet, endet das Programm.<br>
+        Jedes Programm braucht deshalb eine Funktion <code>main</code>.</li>
+      </ul>
+      <p>Die Zeile im Rumpf ruft die Funktion <code>Println</code> aus dem Paket <code>fmt</code> auf, kurz <code>fmt.Println</code>.<br>
+      In den runden Klammern steht ihr Argument, hier das String-Literal <code>"Guten Morgen!"</code>, also ein Text in doppelten Anführungszeichen.<br>
+      <code>fmt.Println</code> gibt das Argument aus und hängt einen Zeilenumbruch an.</p>
+      <p>Steht das Programm in der Datei <code>main.go</code>, startest du es im Terminal mit <code>go run main.go</code>.<br>
+      Go übersetzt das Programm zuerst und führt es dann aus.</p>
+
+      <h3>Ausprobieren: ein Teil fehlt</h3>
+      <p>Wähle ein Programm und überlege, was Go damit macht.<br>
+      Klicke dann auf „Was macht Go?“.</p>
+      <div class="zeile" id="g-wahl"></div>
+      <ol class="programm" id="g-programm"></ol>
+      <div class="zeile"><button type="button" class="aktiv" id="g-zeigen">Was macht Go?</button></div>
+      <div class="konsole" id="g-ausgabe" hidden></div>
+      <div class="auskunft" id="g-satz" hidden></div>
+
+      <div class="frage"><strong>Teste dich</strong>
+        <ol>
+          <li>Im Rumpf von <code>main</code> stehen zwei Zeilen: <code>fmt.Println("Eins")</code> und darunter <code>fmt.Println("Zwei")</code>.<br>
+          Was gibt das Programm aus?
+            <details><summary>Auflösung</summary><code>Eins</code> und darunter <code>Zwei</code>, in zwei Zeilen.<br>
+            Go führt die beiden Aufrufe nacheinander aus, und jeder hängt einen Zeilenumbruch an.</details></li>
+          <li>Ein Programm hat unter <code>import "fmt"</code> noch die Zeile <code>import "math"</code>, verwendet aber nur <code>fmt.Println</code>.<br>
+          Übersetzt Go das Programm?
+            <details><summary>Auflösung</summary>Nein.<br>
+            Go meldet <code>"math" imported and not used</code>.<br>
+            Das Programm muss jedes importierte Paket auch verwenden.</details></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="1">Zurück zu „Worum es geht“</button>
+      <button type="button" class="knopf aktiv" data-gehe="3">Weiter zu Schritt 2</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-3">
+    <div class="card">
+      <h2>Schritt 2: Anweisungen, Kommentare, Leerraum</h2>
+      <p>Jede Zeile im Rumpf von <code>main</code>, die kein Kommentar ist, bildet eine Anweisung.<br>
+      Eine Anweisung gibt eine Aktion vor: Sie ruft zum Beispiel eine Funktion auf oder weist einer Variablen einen Wert zu.<br>
+      Go führt die Anweisungen nacheinander aus, in der Reihenfolge, in der sie stehen.</p>
+      <p>In der Grammatik von Go endet jede Anweisung mit einem Semikolon <code>;</code>.<br>
+      Im Programm steht meist trotzdem keines, denn Go setzt es beim Übersetzen selbst an das Zeilenende, wenn eine Anweisung dort enden kann.<br>
+      Stehen zwei Anweisungen in einer Zeile, muss ein Semikolon sie trennen.<br>
+      Üblich ist eine Anweisung je Zeile.</p>
+      <h3>Kommentare</h3>
+      <p>Ein Kommentar richtet sich an den Leser des Programms.<br>
+      Go beachtet ihn beim Übersetzen nicht.</p>
+      <ul>
+        <li><strong>Zeilenkommentar:</strong> Er beginnt mit <code>//</code> und reicht bis zum Zeilenende.<br>
+        Er kann allein in einer Zeile oder hinter einer Anweisung stehen.</li>
+        <li><strong>Blockkommentar:</strong> Er beginnt mit <code>/*</code> und endet mit <code>*/</code>, auch über mehrere Zeilen hinweg.<br>
+        Mit ihm lässt sich ein Programmteil stilllegen, also auskommentieren.</li>
+      </ul>
+      <h3>Leerraum</h3>
+      <p>Leerzeichen, Tabulatoren und Zeilenumbrüche heißen zusammen Leerraum.<br>
+      Er trennt die Teile des Programms voneinander.<br>
+      Wie viel Leerraum dazwischen steht, spielt keine Rolle.<br>
+      Nur der Zeilenumbruch kann mehr bewirken: Am Zeilenende setzt Go das Semikolon, wie oben beschrieben.<br>
+      In einem String-Literal dagegen gehört jedes Leerzeichen zum Text.<br>
+      Code zwischen geschweiften Klammern rückt man ein, nach der Standardformatierung von Go mit einem Tabulator.</p>
+
+      <h3>Ausprobieren: fünf Programme, zwei Zeilen Ausgabe</h3>
+      <p>Wähle ein Programm und überlege, was Go damit macht.<br>
+      Klicke dann auf „Was macht Go?“.</p>
+      <div class="zeile" id="a-wahl"></div>
+      <ol class="programm" id="a-programm"></ol>
+      <div class="zeile"><button type="button" class="aktiv" id="a-zeigen">Was macht Go?</button></div>
+      <div class="konsole" id="a-ausgabe" hidden></div>
+      <div class="auskunft" id="a-satz" hidden></div>
+
+      <div class="frage"><strong>Teste dich</strong>
+        <ol>
+          <li>Was gibt die Anweisung <code>fmt.Println("a&nbsp;&nbsp;b") // c d</code> aus?
+            <details><summary>Auflösung</summary><code>a&nbsp;&nbsp;b</code> mit zwei Leerzeichen.<br>
+            Im String-Literal gehört jedes Leerzeichen zum Text.<br>
+            Was hinter <code>//</code> steht, ist ein Kommentar und erscheint nicht.</details></li>
+          <li>Im Rumpf von <code>main</code> steht nur die Zeile <code>/* fmt.Println("A") */ fmt.Println("B")</code>.<br>
+          Was gibt das Programm aus?
+            <details><summary>Auflösung</summary>Nur <code>B</code>.<br>
+            Der erste Aufruf steht in einem Blockkommentar und ist damit auskommentiert.</details></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="2">Zurück zu Schritt 1</button>
+      <button type="button" class="knopf aktiv" data-gehe="4">Weiter zu Schritt 3</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-4">
+    <div class="card">
+      <h2>Schritt 3: Variablen</h2>
+      <p>Eine Variable speichert einen Wert, der sich im Lauf des Programms ändern kann.<br>
+      Über ihren Namen liest das Programm den Wert oder weist der Variablen einen neuen zu.<br>
+      Jede Variable hat einen Datentyp, kurz Typ.<br>
+      Er legt fest, welche Werte die Variable annehmen kann und was man mit ihnen tun kann.<br>
+      Der Typ einer Variablen bleibt immer gleich, das nennt man statische Typisierung.</p>
+      <div class="tabellenrahmen">
+      <table class="text">
+        <thead><tr><th>Typ</th><th>Werte</th><th>Beispiel</th></tr></thead>
+        <tbody>
+          <tr><td><code>int</code></td><td>ganze Zahlen</td><td><code>3</code></td></tr>
+          <tr><td><code>float64</code></td><td>Gleitkommazahlen, mit einem Punkt geschrieben</td><td><code>2.5</code></td></tr>
+          <tr><td><code>string</code></td><td>Text</td><td><code>"Hallo"</code></td></tr>
+          <tr><td><code>bool</code></td><td>Wahrheitswerte</td><td><code>true</code>, <code>false</code></td></tr>
+        </tbody>
+      </table>
+      </div>
+      <h3>Die Deklaration mit var</h3>
+      <p>Eine Variablendeklaration erzeugt eine Variable.<br>
+      In <code>var anzahl int = 3</code> leitet das Schlüsselwort <code>var</code> die Deklaration ein: <code>anzahl</code> ist der Name, <code>int</code> der Typ und <code>3</code> der Anfangswert.<br>
+      Der Anfangswert muss zum Typ passen.</p>
+      <h3>Die kurze Deklaration mit :=</h3>
+      <p><code>anzahl := 3</code> erzeugt die gleiche Variable wie <code>var anzahl int = 3</code>, kommt aber ohne <code>var</code> und ohne Typangabe aus.<br>
+      Das Zeichen <code>:=</code> heißt Deklarationsoperator.</p>
+      <p>Go bestimmt den Typ aus dem Wert.<br>
+      Eine ganze Zahl ergibt <code>int</code>, eine Zahl mit Punkt <code>float64</code>, ein Text in Anführungszeichen <code>string</code>.</p>
+      <p><code>:=</code> erzeugt immer eine neue Variable.<br>
+      Einer bestehenden Variablen weist du einen neuen Wert mit <code>=</code> zu, wie Schritt 4 zeigt.</p>
+      <p>Go kennt noch weitere Formen der Deklaration, zum Beispiel ohne Anfangswert.<br>
+      Die Lektion <a href="../kap5-anweisungen/go_k5_variablen_interaktiv.html">Variablen</a> in Kapitel 5 zeigt sie.</p>
+
+      <h3>Ausprobieren: sechs Deklarationen</h3>
+      <p>Jedes Programm deklariert eine Variable und gibt sie aus.<br>
+      Wähle eine Deklaration und überlege, was Go ausgibt.<br>
+      Klicke dann auf „Was macht Go?“.</p>
+      <div class="zeile" id="v-wahl"></div>
+      <ol class="programm" id="v-programm"></ol>
+      <div class="zeile"><button type="button" class="aktiv" id="v-zeigen">Was macht Go?</button></div>
+      <div class="konsole" id="v-ausgabe" hidden></div>
+      <div class="auskunft" id="v-satz" hidden></div>
+
+      <div class="frage"><strong>Teste dich</strong>
+        <ol>
+          <li>Welchen Typ bekommt <code>t</code> bei <code>t := 36.6</code>, welchen <code>n</code> bei <code>n := 36</code>?
+            <details><summary>Auflösung</summary><code>t</code> bekommt <code>float64</code>, weil der Wert einen Punkt hat.<br>
+            <code>n</code> bekommt <code>int</code>, weil 36 eine ganze Zahl ist.</details></li>
+          <li>Übersetzt Go die Zeile <code>var name string = 5</code>?
+            <details><summary>Auflösung</summary>Nein.<br>Die Zahl 5 passt nicht zum Typ <code>string</code>.<br>Go meldet: <code>cannot use 5 (untyped int constant) as string value in variable declaration</code>.</details></li>
+          <li>Wie lautet <code>var name string = "Ada"</code> als kurze Deklaration?
+            <details><summary>Auflösung</summary><code>name := "Ada"</code>.<br>Der Wert steht in Anführungszeichen, deshalb bekommt <code>name</code> den Typ <code>string</code>.</details></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="3">Zurück zu Schritt 2</button>
+      <button type="button" class="knopf aktiv" data-gehe="5">Weiter zu Schritt 4</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-5">
+    <div class="card">
+      <h2>Schritt 4: Rechnen und ausgeben</h2>
+      <p>Eine Zuweisung gibt einer Variablen einen neuen Wert.<br>
+      Der alte Wert geht dabei verloren.<br>
+      Links vom <code>=</code> steht die Variable, rechts ein Ausdruck.<br>
+      Go wertet den Ausdruck aus und speichert das Ergebnis in der Variablen.<br>
+      Der Wert muss zum Typ der Variablen passen.</p>
+      <div class="hinweis"><strong><code>=</code> ist kein Gleichheitszeichen.</strong><br>
+      Man liest <code>gesamt = gesamt + 1</code> als: „Der Variablen <code>gesamt</code> wird der Wert von <code>gesamt + 1</code> zugewiesen.“<br>
+      Rechts steht der alte Wert, links landet der neue.<br>
+      Ob zwei Werte gleich sind, prüft man in Go mit <code>==</code>.</div>
+      <h3>Ausdrücke</h3>
+      <p>Ein Ausdruck besteht aus Operanden wie Variablen und Zahlen, die Operatoren wie <code>+</code>, <code>-</code> und <code>*</code> miteinander verbinden.<br>
+      Beim Auswerten setzt Go für jede Variable ihren aktuellen Wert ein und wendet die Operatoren dann in dieser Reihenfolge an:</p>
+      <ul>
+        <li><strong>Punkt vor Strich:</strong> <code>*</code> bindet stärker als <code>+</code> und <code>-</code>.</li>
+        <li><strong>Gleiche Bindungsstärke:</strong> von links nach rechts, zum Beispiel bei <code>+</code> und <code>-</code>.</li>
+        <li><strong>Klammern:</strong> Was in Klammern steht, berechnet Go zuerst.</li>
+      </ul>
+      <h3>Ausgabe</h3>
+      <p><code>fmt.Println</code> nimmt beliebig viele Argumente an, durch Kommas getrennt.<br>
+      Die Funktion gibt alle Argumente in einer Zeile aus, setzt Leerzeichen dazwischen und hängt am Ende einen Zeilenumbruch an.<br>
+      Ohne Argument gibt sie nur den Zeilenumbruch aus, also eine Leerzeile.<br>
+      Zwischen zwei Strings verbindet <code>+</code> die Texte, das heißt Verkettung: <code>"Gesamt" + "preis"</code> ergibt <code>"Gesamtpreis"</code>.</p>
+
+      <h3>Ausprobieren: einen Ausdruck auswerten</h3>
+      <p>Im Programm aus „Worum es geht“ haben <code>hefte</code>, <code>preis</code> und <code>versand</code> die Werte 3, 2 und 4.<br>
+      Wähle für Zeile 10 einen Ausdruck und vollziehe seine Auswertung mit „nächster Schritt“ nach.</p>
+      <div class="zeile" id="r-wahl"></div>
+      <ol class="programm" id="r-programm"></ol>
+      <ul class="auswertung" id="r-schritte"></ul>
+      <div class="zeile">
+        <button type="button" class="aktiv" id="r-weiter">nächster Schritt</button>
+        <button type="button" id="r-vorn">von vorn</button>
+      </div>
+      <div class="auskunft" id="r-satz"></div>
+      <p class="legende">Ausgabe des Programms</p>
+      <div class="konsole" id="r-ausgabe"></div>
+
+      <div class="frage"><strong>Teste dich</strong>
+        <ol>
+          <li>Was gibt das Programm mit diesen Zeilen im Rumpf aus: <code>a := 5</code>, <code>a = a*2 + 1</code>, <code>fmt.Println(a)</code>?
+            <details><summary>Auflösung</summary><code>11</code>.<br>
+            Rechts steht der alte Wert 5: Zuerst 5*2 = 10, dann 10 + 1 = 11.<br>
+            Diesen Wert bekommt <code>a</code>.</details></li>
+          <li>Was gibt <code>fmt.Println("Summe:", 2+3*4)</code> aus?
+            <details><summary>Auflösung</summary><code>Summe: 14</code>.<br>
+            Punkt vor Strich: 3*4 = 12, dann 2 + 12 = 14.<br>
+            Zwischen den beiden Argumenten steht ein Leerzeichen.</details></li>
+          <li>Was gibt <code>fmt.Println("x"+"y", "z")</code> aus?
+            <details><summary>Auflösung</summary><code>xy z</code>.<br>
+            Die Verkettung hängt <code>"x"</code> und <code>"y"</code> ohne Leerzeichen aneinander.<br>
+            Das Leerzeichen vor <code>z</code> setzt <code>fmt.Println</code> zwischen die zwei Argumente.</details></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="4">Zurück zu Schritt 3</button>
+      <button type="button" class="knopf aktiv" data-gehe="6">Weiter zu Schritt 5</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-6">
+    <div class="card">
+      <h2>Schritt 5: Bezeichner</h2>
+      <p>Variablen, Konstanten, Typen und Funktionen heißen zusammen Programmelemente.<br>
+      Der Name eines Programmelements heißt Bezeichner.<br>
+      Die Deklaration verbindet ein Programmelement mit seinem Bezeichner, danach spricht das Programm das Element über diesen Namen an.<br>
+      Den Namen einer Variablen wählst du selbst.<br>
+      Jeder Name ist zulässig, der zwei Regeln erfüllt und kein Schlüsselwort ist:</p>
+      <ul>
+        <li><strong>Erstes Zeichen:</strong> ein Buchstabe oder der Unterstrich <code>_</code>.</li>
+        <li><strong>Übrige Zeichen:</strong> Buchstaben, Ziffern und der Unterstrich in beliebiger Folge.</li>
+      </ul>
+      <p>Buchstaben sind alle Buchstaben des Zeichensatzes Unicode, also auch ä, ö, ü und ß.<br>
+      Go unterscheidet zwischen Groß- und Kleinschreibung: <code>preis</code> und <code>Preis</code> sind zwei verschiedene Bezeichner.<br>
+      In den Programmen des Kurses beginnen Bezeichner mit einem Kleinbuchstaben.</p>
+      <h3>Schlüsselwörter</h3>
+      <p>Ein Schlüsselwort gehört fest zur Sprache und hat eine feste Bedeutung.<br>
+      Man darf es nicht als Bezeichner verwenden, deshalb heißt es auch reserviertes Wort.<br>
+      Go hat 25 Schlüsselwörter.<br>
+      Vier davon kennst du bereits aus dieser Lektion: <code>package</code>, <code>import</code>, <code>func</code> und <code>var</code>.</p>
+      <p class="woerter"><code>break</code> <code>case</code> <code>chan</code> <code>const</code> <code>continue</code> <code>default</code> <code>defer</code> <code>else</code> <code>fallthrough</code> <code>for</code> <code>func</code> <code>go</code> <code>goto</code> <code>if</code> <code>import</code> <code>interface</code> <code>map</code> <code>package</code> <code>range</code> <code>return</code> <code>select</code> <code>struct</code> <code>switch</code> <code>type</code> <code>var</code></p>
+
+      <h3>Ausprobieren: sieben Namen</h3>
+      <p>Jedes Programm deklariert eine Variable mit dem gewählten Namen und gibt sie aus.<br>
+      Überlege, ob Go den Namen annimmt.<br>
+      Wähle danach „Was macht Go?“.</p>
+      <div class="zeile" id="b-wahl"></div>
+      <ol class="programm" id="b-programm"></ol>
+      <div class="zeile"><button type="button" class="aktiv" id="b-zeigen">Was macht Go?</button></div>
+      <div class="konsole" id="b-ausgabe" hidden></div>
+      <div class="auskunft" id="b-satz" hidden></div>
+
+      <div class="frage"><strong>Teste dich</strong>
+        <ol>
+          <li>Welche dieser Namen lässt Go als Bezeichner zu: <code>zahl_1</code>, <code>1zahl</code>, <code>var</code>, <code>über</code>, <code>preisInEuro</code>, <code>a b</code>?
+            <details><summary>Auflösung</summary><code>zahl_1</code>, <code>über</code> und <code>preisInEuro</code>.<br>
+            <code>1zahl</code> beginnt mit einer Ziffer, <code>var</code> ist ein Schlüsselwort, und in <code>a b</code> steht ein Leerzeichen, das den Namen nach <code>a</code> beendet.</details></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="5">Zurück zu Schritt 4</button>
+      <button type="button" class="knopf aktiv" data-gehe="7">Weiter zu Schritt 6</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-7">
+    <div class="card">
+      <h2>Schritt 6: Fehler finden</h2>
+      <p>Findet der Compiler Fehler, übersetzt er das Programm nicht und gibt Meldungen aus, oft mehrere untereinander.<br>
+      Eine spätere Meldung ist manchmal nur die Folge einer früheren, wie in Schritt 5 bei <code>2alter</code>.<br>
+      Beginne deshalb immer mit der ersten Meldung.<br>
+      Jede Meldung ist so aufgebaut:</p>
+      <div class="konsole">.\main.go:8:24: syntax error: unexpected name monate in argument list; possibly missing comma or )</div>
+      <ul>
+        <li><strong><code>.\main.go</code>:</strong> die Datei, in der der Compiler den Fehler bemerkt hat.</li>
+        <li><strong><code>8</code>:</strong> die Zeile in dieser Datei.</li>
+        <li><strong><code>24</code>:</strong> die Spalte.<br>
+        Go zählt dabei vom Zeilenanfang an die Bytes, nicht die Zeichen.<br>
+        Ein Tabulator, eine Ziffer und ein Buchstabe ohne Umlaut zählen je als eins, ein Umlaut wie ä und das ß zählen je als zwei.</li>
+        <li><strong>Der Rest:</strong> auf Englisch, was der Compiler an dieser Stelle vorgefunden und was er erwartet hat.</li>
+      </ul>
+      <p>Die Meldung nennt die Stelle, an der der Compiler nicht weiterkam.<br>
+      Der Fehler steht genau dort oder kurz davor.</p>
+      <h3>Ein Zeilenumbruch mit Bedeutung</h3>
+      <p>Go setzt am Ende einer Zeile automatisch ein Semikolon, wenn dort eine Anweisung enden kann.<br>
+      Deshalb darf eine öffnende Klammer wie <code>{</code> oder <code>(</code> nie am Anfang einer neuen Zeile stehen.<br>
+      Sie gehört an das Ende der Zeile davor, wie bei <code>func main() {</code>.</p>
+      <h3>Fehler ohne Meldung</h3>
+      <p>Manche Fehler bemerkt der Compiler nicht.<br>
+      Rechnet ein Programm etwa ohne die nötigen Klammern, übersetzt er es ohne Meldung, und erst die Ausgabe ist falsch.<br>
+      Solche Fehler findest du nur, wenn du die Ausgabe mit dem erwarteten Ergebnis vergleichst.</p>
+
+      <h3>Ausprobieren: drei Programme mit je einem Fehler</h3>
+      <p>Jedes Programm soll ein Alter von 19 Jahren ausgeben, Programm A und B in Monaten.<br>
+      Wähle ein Programm und suche den Fehler.<br>
+      Klicke auf „weiter“, um die Meldung des Compilers zu sehen, und nochmals auf „weiter“ für die Korrektur.</p>
+      <div class="zeile" id="f-wahl"></div>
+      <ol class="programm" id="f-programm"></ol>
+      <div class="zeile">
+        <button type="button" class="aktiv" id="f-weiter">weiter</button>
+        <button type="button" id="f-zurueck">zurück</button>
+        <button type="button" id="f-vorn">von vorn</button>
+      </div>
+      <p class="legende">Meldung des Compilers oder Ausgabe</p>
+      <div class="konsole" id="f-ausgabe"></div>
+      <div class="auskunft" id="f-satz"></div>
+
+      <div class="frage"><strong>Teste dich</strong>
+        <ol>
+          <li>Im Rumpf von <code>main</code> stehen <code>a := 2</code>, <code>b := 3</code>, <code>summe := a + b</code> und <code>fmt.Println(a, b)</code>.<br>
+          Go meldet <code>.\main.go:8:2: declared and not used: summe</code>.<br>
+          Was ist falsch?
+            <details><summary>Auflösung</summary>Die Variable <code>summe</code> ist deklariert, aber das Programm liest sie nie.<br>
+            Eine solche Variable lässt Go nicht zu und übersetzt das Programm nicht.<br>
+            Gemeint war wohl <code>fmt.Println(summe)</code>.</details></li>
+          <li>Ein Programm soll ausgeben, was 2 Tickets zu je 8 Euro kosten.<br>
+          Für jedes Ticket kommen 3 Euro Gebühr dazu.<br>
+          Erwartet sind 22 Euro.<br>
+          Im Rumpf steht <code>kosten := anzahl*preis + gebuehr</code> mit <code>anzahl := 2</code>, <code>preis := 8</code> und <code>gebuehr := 3</code>, danach <code>fmt.Println("Kosten:", kosten)</code>.<br>
+          Was meldet Go, und was gibt das Programm aus?
+            <details><summary>Auflösung</summary>Go meldet nichts, und das Programm gibt <code>Kosten: 19</code> aus.<br>
+            Punkt vor Strich: 2*8 = 16, dann 16 + 3 = 19.<br>
+            Die Gebühr zählt nur einmal.<br>
+            Richtig ist <code>anzahl * (preis + gebuehr)</code>, das ergibt 2 * 11 = 22.</details></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="6">Zurück zu Schritt 5</button>
+      <button type="button" class="knopf aktiv" data-gehe="8">Weiter zu Schritt 7</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-8">
+    <div class="card">
+      <h2>Schritt 7: Quiz</h2>
+      <p>Vier Fragen zu dieser Lektion.<br>
+      Wähle jeweils eine Antwort.<br>
+      Darunter siehst du sofort, ob sie stimmt und warum.</p>
+      <div id="quiz"></div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="7">Zurück zu Schritt 6</button>
+      <button type="button" class="knopf aktiv" data-gehe="9">Weiter zu Schritt 8</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-9">
+    <div class="card">
+      <h2>Schritt 8: Selbst ausprobieren</h2>
+      <p>Hier findest du vier kleine Programme zu dieser Lektion.<br>
+      Das erste berechnet Fläche und Umfang eines Rechtecks mit der Länge 7 und der Breite 4.<br>
+      Wähle ein Programm, überlege dir vorher die Ausgabe oder die Meldung von Go und führe das Programm dann aus.</p>
+      <p>Vorschläge zum Ausprobieren:</p>
+      <ul>
+        <li><strong>Andere Maße:</strong> Setze im Programm „Rechteck“ die Länge auf 12 und die Breite auf 5.<br>
+        Berechne Fläche und Umfang vorher selbst.</li>
+        <li><strong>Ohne Klammern:</strong> Schreibe im Programm „Rechteck“ <code>2*länge + breite</code> statt <code>2 * (länge + breite)</code>.<br>
+        Was passiert mit dem Umfang, und meldet Go einen Fehler?</li>
+        <li><strong>Eine Zeile:</strong> Gib Fläche und Umfang mit einem einzigen Aufruf von <code>fmt.Println</code> aus.</li>
+        <li><strong>Zwei Typen:</strong> Im Programm „Gemischte Typen“ ist <code>länge</code> eine Gleitkommazahl und <code>breite</code> eine ganze Zahl.<br>
+        Ändere eine Zeile so, dass Go das Programm übersetzt.<br>
+        Wie man einen Wert in einen anderen Typ umwandelt, zeigt später die Lektion <a href="../kap4-primitive-datentypen/go_k4_konvertierung_interaktiv.html">Typkonvertierung</a>.</li>
+      </ul>
+      <div id="werkstatt"></div>
+      <p>Die Lektion speichert deine Eingaben nicht.<br>
+      Lädst du die HTML-Seite neu, erscheint wieder das ursprüngliche Programm.</p>
+
+      <h3>Nächste Schritte</h3>
+      <ul>
+        <li><strong>Nächste Lektion:</strong> Was eine Variable im Hauptspeicher ist, zeigt die Lektion <a href="../kap4-primitive-datentypen/go_k4_speichermodell_interaktiv.html">Speichermodell: Name, Typ und Adresse</a>.</li>
+        <li><strong>Vertiefung:</strong> Die übrigen Formen der Deklaration und ihre Regeln zeigt die Lektion <a href="../kap5-anweisungen/go_k5_variablen_interaktiv.html">Variablen in Go</a>, sämtliche Regeln für Namen die Lektion <a href="go_k3_bezeichner_interaktiv.html">Bezeichner und Schlüsselwörter in Go</a>.</li>
+        <li><strong>Quiz:</strong> <a href="go_implizite_semikolons_quiz.html">Implizite Semikolons</a>, <a href="go_auswertungsreihenfolge_bindungsstaerken_quiz.html">Auswertungsreihenfolge und Bindungsstärken</a>, <a href="go_ausgabe_verkettung_string_quiz.html">Ausgabe und String-Verkettung</a> und <a href="go_bezeichner_schluesselwoerter_quiz.html">Bezeichner und Schlüsselwörter</a>.</li>
+      </ul>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="8">Zurück zu Schritt 7</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-10">
+    <div class="card">
+      <h2>Schritt 9: Bezug zum Kurstext</h2>
+      <p>Die Lektion fasst die Abschnitte 3.1 bis 3.3 des Kurstexts zusammen und nutzt eigene Beispiele statt der abgedruckten Listings.<br>
+      Die Tabelle nennt zu jedem Schritt den passenden Abschnitt sowie die Seiten zum Nachlesen.<br>
+      Außerdem zeigt sie, was aus dem Kurstext stammt und was die Lektion ergänzt.</p>
+      <div class="tabellenrahmen">
+      <table class="text">
+        <tr><th>Schritt</th><th>Abschnitt im Kurstext</th><th>Was aus dem Kurstext stammt</th><th>Was nicht im Kurstext steht</th></tr>
+        <tr><td>Wo wir stehen und Worum es geht</td><td>2.1, Seiten 5–8: Anweisungen nacheinander<br>2.7, Seiten 17–19: Compiler</td><td>Aus dem Kurstext stammt, dass der Rechner Anweisungen nacheinander ausführt und ein Compiler das Programm vor dem Ausführen übersetzt.</td><td>Die Fragen zum Vorwissen und das Programm zum Einkauf ergänzt die Lektion.</td></tr>
+        <tr><td>1 Das Gerüst</td><td>3.1, Seite 21: Pakete<br>3.2, Seiten 22–24: Hello-World-Programm</td><td>Paket, Standardbibliothek, Paketklausel, Importdeklaration mit der Pflicht, jedes Paket zu verwenden, <code>main</code> als Einstiegspunkt, <code>fmt.Println</code>, String-Literal und <code>go run</code> stammen aus dem Kurstext.</td><td>Das Programm mit „Guten Morgen!“ ersetzt Listing 3.1. Die vier Programme mit ihren Meldungen ergänzt die Lektion.</td></tr>
+        <tr><td>2 Anweisungen, Kommentare, Leerraum</td><td>3.2, Seiten 22–24: Leerraum<br>3.3.1, Seiten 26–27: Kommentare<br>3.3.2, Seiten 27–29: Anweisungen<br>2.8, Seite 19: Idiomatic Go</td><td>Aus dem Kurstext stammen die Anweisung, die schrittweise Ausführung, das automatisch gesetzte Semikolon, Zeilen- und Blockkommentare, das Auskommentieren, der Leerraum samt Ausnahme im String-Literal sowie das Einrücken mit Tabulatoren. Abschnitt 2.8 begründet, warum Zeilenumbrüche und Einrückungen die Lesbarkeit erhöhen.</td><td>Die fünf Programme sind eigene Beispiele.</td></tr>
+        <tr><td>3 Variablen</td><td>3.3.3, Seiten 29–30: Variablen und Datentypen<br>5.1.1, Seiten 114–116: ausführliche Deklaration<br>5.1.2, Seiten 116–118: kurze Deklaration</td><td>Variable, Typ, Wertebereich, statische Typisierung und die vier Typen stammen aus Abschnitt 3.3.3. Die Deklaration mit Typ und Anfangswert steht in Abschnitt 5.1.1, die kurze Deklaration mit <code>:=</code> in Abschnitt 5.1.2.</td><td>Die sechs Programme sind eigene Beispiele. Den Null-Wert und die übrigen Formen der Deklaration aus den Abschnitten 3.3.3 und 5.1 zeigt erst die Lektion „Variablen“. Die Konstantendeklaration aus Abschnitt 3.3.3 übernimmt die Lektion nicht.</td></tr>
+        <tr><td>4 Rechnen und ausgeben</td><td>2.3, Seiten 10–11: Ausdrücke und Zuweisungen<br>3.3.5, Seiten 33–35: Zuweisungen und Ausdrücke<br>3.3.6, Seiten 35–36: Bindungsstärken<br>3.3.7, Seite 36: Ausgabe und Verkettung</td><td>Zuweisung, der Hinweis zu <code>=</code>, Ausdruck, Operand, Operator, Auswertung, Punkt vor Strich, <code>fmt.Println</code> mit mehreren Argumenten und ohne Argument sowie die Verkettung von Strings stammen aus dem Kurstext.</td><td>Das Programm zum Einkauf und die schrittweise Auswertung ergänzt die Lektion.</td></tr>
+        <tr><td>5 Bezeichner</td><td>3.3.4, Seiten 30–32: Bezeichner und Schlüsselwörter</td><td>Programmelement, die zwei Regeln, Unicode-Buchstaben am Beispiel <code>größe</code>, Groß- und Kleinschreibung sowie die 25 Schlüsselwörter stammen aus dem Kurstext.</td><td>Die übrigen sechs Namen und alle Meldungen ergänzt die Lektion.</td></tr>
+        <tr><td>6 Fehler finden</td><td>3.3.2, Seiten 27–29: öffnende Klammer<br>5.1.5, Seiten 122–123: ungenutzte Variable</td><td>Abschnitt 3.3.2 erklärt, dass eine öffnende Klammer nicht am Zeilenanfang stehen darf, und nennt die Meldung <code>unexpected semicolon or newline before {</code>. Die Meldung zur ungenutzten Variable steht in Abschnitt 5.1.5, dort im älteren Wortlaut <code>b declared but not used</code>. Go 1.26 meldet <code>declared and not used: b</code>.</td><td>Wie man eine Meldung liest, dass die Spalte Bytes zählt, die drei Programme, die Meldung zu Text plus Zahl und der Fehler ohne Meldung ergänzt die Lektion.</td></tr>
+        <tr><td>7 Quiz</td><td>3.2 bis 3.3.7</td><td>Gerüst, Deklaration, Auswertung und Ausgabe stammen aus dem Kurstext.</td><td>Die vier Fragen sind eigene Beispiele.</td></tr>
+        <tr><td>8 Selbst ausprobieren</td><td>3.3 bis 3.3.7</td><td>Ein Rechteck berechnet auch Listing 3.3 in Abschnitt 3.4, dort aber mit eigenen Funktionen.</td><td>Die vier Programme sind eigene Beispiele.</td></tr>
+      </table>
+      </div>
+
+      <h3>Wo das Thema im Kurstext noch vorkommt</h3>
+      <ul>
+        <li><strong>Abschnitt 2.2, Seiten 8–10, Variablen, Typen und Speicher:</strong> Was eine Variable im Speicher ist.<br>
+        Lektion: <a href="../kap4-primitive-datentypen/go_k4_speichermodell_interaktiv.html">Speichermodell: Name, Typ und Adresse</a>.</li>
+        <li><strong>Abschnitt 2.6, Seiten 15–17, Unterprogramme und Funktionen, und Abschnitt 3.4, Seiten 37–41, Funktionen in einem Go-Programm:</strong> eigene Funktionen neben <code>main</code>.<br>
+        Sie folgen im Mentoriat mit Kapitel 7.</li>
+        <li><strong>Abschnitt 4.1, Seiten 45–52, Operatoren und Ausdrücke:</strong> alle Operatoren und wie stark sie binden.<br>
+        Lektion: <a href="../kap4-primitive-datentypen/go_k4_ganzzahlen_rechnen_interaktiv.html">Rechnen mit Ganzzahlen</a>.</li>
+        <li><strong>Abschnitt 4.2, Seiten 53–58, <code>fmt.Printf</code>:</strong> Werte formatiert ausgeben.<br>
+        Lektion: <a href="../kap4-primitive-datentypen/go_k4_printf_interaktiv.html">Formatierte Ausgabe mit fmt.Printf</a>.</li>
+        <li><strong>Abschnitt 5.1 und 5.2, Seiten 113–126, Deklaration von Variablen und Konstanten:</strong> Lektionen <a href="../kap5-anweisungen/go_k5_variablen_interaktiv.html">Variablen in Go</a> und <a href="../kap5-anweisungen/go_k5_konstanten_deklaration_interaktiv.html">Konstanten in Go</a>.</li>
+      </ul>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="9">Zurück zu Schritt 8</button>
+      <button type="button" class="knopf" data-gehe="0">Zum Anfang</button>
+    </div>
+  </section>
+
+  <a class="zurueck" href="../index.html">← Zurück zur Startseite</a>
+
+</div>
+
+<script src="../kurslotse.js"></script>
+<script src="../ausprobieren.js"></script>
+<script>
+(function () {
+  const el = id => document.getElementById(id);
+  const NL = '\n';
+  const T = '\t';
+  const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const ohneTags = t => String(t).replace(/<[^>]+>/g, '');
+  // Jeder Satz eine eigene Zeile, wie im Text der Unterweisung. t ist HTML.
+  const saetze = t => String(t).replace(/([.!?]) (?=[A-Za-zÄÖÜäöüß„<])/g, '$1<br> ');
+  let angemeldet = false;                                              // der Kurslotse kennt die Seite erst nach Kurslotse.einrichten
+  const melde = () => { if (angemeldet) Kurslotse.standGeaendert(); };
+
+  // ---------- Die Programme ----------
+  // Eingerückt mit einem Tabulator wie im Editor. Ausgaben und Meldungen sind mit Go 1.26.10 erzeugt (go run main.go).
+  const PROG = zeilen => 'package main' + NL + NL + 'import "fmt"' + NL + NL + 'func main() {' + NL + zeilen.map(z => T + z + NL).join('') + '}' + NL;
+  const zeilenVon = code => code.replace(/\n$/, '').split(NL);
+  // Ein Programm mit Zeilennummern in ein ol schreiben. gelb: Nummern der hervorgehobenen Zeilen.
+  function zeichneProgramm(ol, code, gelb) {
+    ol.innerHTML = zeilenVon(code).map((z, i) => '<li' + ((gelb || []).includes(i + 1) ? ' class="aktuell"' : '') + '><span class="nr">' + (i + 1) + '</span>' + esc(z) + '</li>').join('');
+  }
+  const mitNummern = (code, gelb) => zeilenVon(code).map((z, i) => (i + 1) + '  ' + z + ((gelb || []).includes(i + 1) ? '   // hervorgehoben' : ''));
+
+  const EINKAUF_KOPF = ['hefte := 3', 'preis := 2', 'versand := 4', 'gesamt := 0'];
+  const einkauf = ausdruck => PROG(EINKAUF_KOPF.concat(['gesamt = ' + ausdruck, 'fmt.Println("Gesamtpreis:", gesamt)']));
+  const EINKAUF = einkauf('hefte*preis + versand');
+  el('einkauf').textContent = EINKAUF.replace(/\n$/, '');
+  el('gruss').textContent = PROG(['fmt.Println("Guten Morgen!")']).replace(/\n$/, '');
+
+  // ---------- Eine Auswahl fester Programme ----------
+  // liste: Einträge mit knopf (Aufschrift), code, ausgabe oder meldungen, satz (HTML). Die Elemente heißen kurz-wahl,
+  // kurz-programm, kurz-zeigen, kurz-ausgabe und kurz-satz. Was Go macht, steht erst nach „Was macht Go?“ da.
+  function wahl(kurz, liste) {
+    const W = { i: 0, gezeigt: false, liste: liste };
+    el(kurz + '-wahl').innerHTML = liste.map((x, k) => '<button type="button" class="code" data-i="' + k + '">' + esc(x.knopf) + '</button>').join('');
+    W.zeichne = function () {
+      const x = liste[W.i];
+      el(kurz + '-wahl').querySelectorAll('button').forEach((b, k) => b.classList.toggle('gewaehlt', k === W.i));
+      zeichneProgramm(el(kurz + '-programm'), x.code, x.gelb);
+      const a = el(kurz + '-ausgabe');
+      a.className = 'konsole' + (x.meldungen ? ' fehler' : '');
+      a.textContent = x.meldungen ? x.meldungen.join(NL) : x.ausgabe.replace(/\n$/, '');
+      el(kurz + '-satz').className = 'auskunft' + (x.meldungen ? ' fehler' : '');
+      el(kurz + '-satz').innerHTML = '<p>' + saetze((x.meldungen ? 'Go übersetzt das Programm nicht. ' : 'Go übersetzt das Programm und führt es aus. ') + x.satz) + '</p>';
+      a.hidden = el(kurz + '-satz').hidden = !W.gezeigt;
+      el(kurz + '-zeigen').hidden = W.gezeigt;
+      melde();
+    };
+    el(kurz + '-wahl').addEventListener('click', ev => { const b = ev.target.closest('button'); if (b) { W.i = Number(b.dataset.i); W.gezeigt = false; W.zeichne(); } });
+    el(kurz + '-zeigen').addEventListener('click', () => { W.gezeigt = true; W.zeichne(); });
+    W.zeichne();
+    return W;
+  }
+  function standWahl(W) {
+    const x = W.liste[W.i];
+    return ['Gewählt ist das Programm „' + x.knopf + '“, ' + (W.i + 1) + ' von ' + W.liste.length + '. Zur Wahl stehen: ' + W.liste.map(y => y.knopf).join(' ; ') + '.',
+      W.gezeigt ? (x.meldungen ? 'Aufgedeckt: Go übersetzt das Programm nicht. Die Meldung des Compilers: ' + x.meldungen.join(' | ')
+                               : 'Aufgedeckt: Go übersetzt das Programm. Die Ausgabe: ' + (x.ausgabe.replace(/\n$/, '') === '' ? 'eine leere Zeile' : x.ausgabe.replace(/\n$/, '').split(NL).join(' | ')))
+                : 'Was Go mit dem Programm macht, ist noch verdeckt. Der Student soll es erst vorhersagen. Die Leiste nennt die Lösung nicht, sie gibt einen Hinweis.',
+      W.gezeigt ? 'Die Seite sagt dazu: ' + ohneTags(x.satz) : '',
+      'Handgriffe: eines der ' + W.liste.length + ' festen Programme wählen und „Was macht Go?“ wählen. Ändern und ausführen lässt sich ein Programm erst in Schritt 8.'].filter(Boolean);
+  }
+
+  // ---------- Schritt 1: das Gerüst ----------
+  const GRUSS = 'fmt.Println("Guten Morgen!")';
+  const W1 = wahl('g', [
+    { knopf: 'vollständig', code: PROG([GRUSS]), ausgabe: 'Guten Morgen!' + NL,
+      satz: 'Es gibt eine Zeile aus. Ist der Rumpf von <code>main</code> abgearbeitet, endet das Programm.' },
+    { knopf: 'ohne import', code: 'package main' + NL + NL + 'func main() {' + NL + T + GRUSS + NL + '}' + NL, meldungen: ['.\\main.go:4:2: undefined: fmt'], gelb: [4],
+      satz: '<code>undefined: fmt</code> heißt: Der Name <code>fmt</code> ist nicht definiert. In Zeile 4, Spalte 2 steht <code>fmt</code>, und ohne Import kennt Go das Paket nicht.' },
+    { knopf: 'ohne Aufruf', code: PROG([]), meldungen: ['.\\main.go:3:8: "fmt" imported and not used'], gelb: [3],
+      satz: '<code>"fmt" imported and not used</code> heißt: <code>fmt</code> ist importiert, wird aber nicht verwendet. Go meldet Zeile 3 mit dem Import.' },
+    { knopf: 'start statt main', code: 'package main' + NL + NL + 'import "fmt"' + NL + NL + 'func start() {' + NL + T + GRUSS + NL + '}' + NL, meldungen: ['runtime.main_main·f: function main is undeclared in the main package'], gelb: [5],
+      satz: 'Die Meldung heißt: Die Funktion <code>main</code> ist im Paket <code>main</code> nicht deklariert. Sie nennt keine Zeile, denn jede Zeile für sich ist richtig. Es fehlt nur der Einstiegspunkt.' }
+  ]);
+
+  // ---------- Schritt 2: Anweisungen, Kommentare, Leerraum ----------
+  const ERSTE = 'fmt.Println("Erste Zeile")', ZWEITE = 'fmt.Println("Zweite Zeile")', ZWEI_ZEILEN = 'Erste Zeile' + NL + 'Zweite Zeile' + NL;
+  const W2 = wahl('a', [
+    { knopf: 'mit Kommentaren', code: PROG(['// Zwei Zeilen Ausgabe', ERSTE, ZWEITE + ' // die zweite Anweisung', '/* fmt.Println("Dritte Zeile")', '   ist auskommentiert */']), ausgabe: ZWEI_ZEILEN, gelb: [6, 8, 9, 10],
+      satz: 'Die Kommentare in Zeile 6, am Ende von Zeile 8 und in Zeile 9 und 10 beachtet Go nicht. Der Aufruf in Zeile 9 steht im Blockkommentar und wird deshalb nicht ausgeführt.' },
+    { knopf: 'ohne Kommentare', code: PROG([ERSTE, ZWEITE]), ausgabe: ZWEI_ZEILEN,
+      satz: 'Die Ausgabe ist die gleiche wie mit Kommentaren. Dem Leser fehlen nur die Erklärungen.' },
+    { knopf: 'viel Leerraum', code: 'package' + NL + 'main' + NL + NL + 'import    "fmt"' + NL + NL + 'func   main( ) {' + NL + T + 'fmt.Println(  "Erste   Zeile"  )' + NL + T + ZWEITE + NL + '}' + NL, ausgabe: 'Erste   Zeile' + NL + 'Zweite Zeile' + NL, gelb: [7],
+      satz: 'Der zusätzliche Leerraum zwischen den Teilen ändert nichts, auch nicht der Zeilenumbruch zwischen <code>package</code> und <code>main</code>. Die drei Leerzeichen im String-Literal in Zeile 7 gehören zum Text und erscheinen in der Ausgabe.' },
+    { knopf: 'zwei Anweisungen in einer Zeile', code: PROG([ERSTE + ' ' + ZWEITE]), meldungen: ['.\\main.go:6:29: syntax error: unexpected name fmt at end of statement'], gelb: [6],
+      satz: 'In Zeile 6, Spalte 29 beginnt die zweite Anweisung. Go erwartet dort das Ende der ersten: <code>unexpected name fmt at end of statement</code>.' },
+    { knopf: 'mit Semikolon', code: PROG([ERSTE + '; ' + ZWEITE]), ausgabe: ZWEI_ZEILEN, gelb: [6],
+      satz: 'Das Semikolon in Zeile 6 trennt die beiden Anweisungen. Das Werkzeug <code>gofmt</code>, das ein Programm nach der Standardformatierung von Go ausrichtet, schreibt sie in zwei Zeilen.' }
+  ]);
+
+  // ---------- Schritt 3: Variablen ----------
+  const W3 = wahl('v', [
+    { knopf: 'var anzahl int = 3', code: PROG(['var anzahl int = 3', 'fmt.Println(anzahl)']), ausgabe: '3' + NL, gelb: [6],
+      satz: 'Zeile 6 erzeugt die Variable <code>anzahl</code> vom Typ <code>int</code> mit dem Wert 3.' },
+    { knopf: 'anzahl := 3', code: PROG(['anzahl := 3', 'fmt.Println(anzahl)']), ausgabe: '3' + NL, gelb: [6],
+      satz: 'Die kurze Deklaration erzeugt die gleiche Variable wie <code>var anzahl int = 3</code>. Weil 3 eine ganze Zahl ist, bekommt <code>anzahl</code> den Typ <code>int</code>.' },
+    { knopf: 'preis := 2.5', code: PROG(['preis := 2.5', 'fmt.Println(preis)']), ausgabe: '2.5' + NL, gelb: [6],
+      satz: 'Der Wert hat einen Punkt, deshalb bekommt <code>preis</code> den Typ <code>float64</code>.' },
+    { knopf: 'gruss := "Hallo"', code: PROG(['gruss := "Hallo"', 'fmt.Println(gruss)']), ausgabe: 'Hallo' + NL, gelb: [6],
+      satz: 'Der Wert steht in Anführungszeichen, deshalb bekommt <code>gruss</code> den Typ <code>string</code>. <code>fmt.Println</code> gibt den Text ohne Anführungszeichen aus.' },
+    { knopf: 'var anzahl int = 2.5', code: PROG(['var anzahl int = 2.5', 'fmt.Println(anzahl)']), meldungen: ['.\\main.go:6:19: cannot use 2.5 (untyped float constant) as int value in variable declaration (truncated)'], gelb: [6],
+      satz: 'Der Anfangswert passt nicht zum Typ. Eine Variable vom Typ <code>int</code> nimmt nur ganze Zahlen auf. Die Meldung besagt: 2.5 lässt sich nicht als Wert vom Typ <code>int</code> verwenden, weil die Nachkommastellen verloren gingen.' },
+    { knopf: 'anzahl := 3, dann anzahl = 4', code: PROG(['anzahl := 3', 'anzahl = 4', 'fmt.Println(anzahl)']), ausgabe: '4' + NL, gelb: [7],
+      satz: 'Zeile 7 ist eine Zuweisung. Die Variable gibt es seit Zeile 6, sie bekommt den neuen Wert 4. Mehr dazu in Schritt 4.' }
+  ]);
+
+  // ---------- Schritt 4: einen Ausdruck auswerten ----------
+  // Je Ausdruck die Schritte der Auswertung mit hefte = 3, preis = 2, versand = 4. Ergebnisse mit Go 1.26.10 geprüft.
+  const AUSDRUECKE = [
+    { ausdruck: 'hefte*preis + versand', wert: 10, schritte: [
+      ['hefte*preis + versand', 'der Ausdruck aus Zeile 10'],
+      ['3*2 + 4', 'Go setzt die Werte der Variablen ein'],
+      ['6 + 4', '* bindet stärker als +, also zuerst 3*2'],
+      ['10', 'dann 6 + 4']],
+      ende: 'Drei Hefte zu 2 Euro und 4 Euro Versand ergeben 10 Euro.' },
+    { ausdruck: 'versand + hefte*preis', wert: 10, schritte: [
+      ['versand + hefte*preis', 'die Summanden in anderer Reihenfolge'],
+      ['4 + 3*2', 'Go setzt die Werte der Variablen ein'],
+      ['4 + 6', 'auch hier zuerst 3*2, obwohl es rechts steht'],
+      ['10', 'dann 4 + 6']],
+      ende: 'Das Ergebnis ist das gleiche. Punkt vor Strich gilt unabhängig davon, wo das Produkt steht.' },
+    { ausdruck: '(hefte + versand) * preis', wert: 14, schritte: [
+      ['(hefte + versand) * preis', 'der Ausdruck mit Klammern'],
+      ['(3 + 4) * 2', 'Go setzt die Werte der Variablen ein'],
+      ['7 * 2', 'was in Klammern steht, zuerst'],
+      ['14', 'dann 7 * 2']],
+      ende: 'Go rechnet richtig, aber 14 ist nicht der Preis des Einkaufs. Die Klammern ändern die Reihenfolge und damit das Ergebnis. Go meldet dazu nichts.' },
+    { ausdruck: 'hefte*preis + versand - 1', wert: 9, schritte: [
+      ['hefte*preis + versand - 1', 'ein Euro Rabatt'],
+      ['3*2 + 4 - 1', 'Go setzt die Werte der Variablen ein'],
+      ['6 + 4 - 1', 'zuerst 3*2'],
+      ['10 - 1', '+ und - binden gleich stark, also von links nach rechts: zuerst 6 + 4'],
+      ['9', 'dann 10 - 1']],
+      ende: 'Mit einem Euro Rabatt kostet der Einkauf 9 Euro.' }
+  ];
+  let ausdruck = 0, ausdruckSchritt = 0;
+  el('r-wahl').innerHTML = AUSDRUECKE.map((a, k) => '<button type="button" class="code" data-i="' + k + '">' + esc(a.ausdruck) + '</button>').join('');
+  el('r-wahl').addEventListener('click', ev => { const b = ev.target.closest('button'); if (b) { ausdruck = Number(b.dataset.i); ausdruckSchritt = 0; zeigeAusdruck(); } });
+  const ausdruckFertig = () => ausdruckSchritt >= AUSDRUECKE[ausdruck].schritte.length - 1;
+  function zeigeAusdruck() {
+    const a = AUSDRUECKE[ausdruck];
+    el('r-wahl').querySelectorAll('button').forEach((b, k) => b.classList.toggle('gewaehlt', k === ausdruck));
+    zeichneProgramm(el('r-programm'), einkauf(a.ausdruck), [10]);
+    el('r-schritte').innerHTML = a.schritte.slice(0, ausdruckSchritt + 1).map((s, i) => '<li' + (i === ausdruckSchritt ? ' class="neu"' : '') + '>' + esc(s[0]) + '<i>' + esc(s[1]) + '</i></li>').join('');
+    const fertig = ausdruckFertig();
+    el('r-satz').innerHTML = fertig
+      ? '<p>Zeile 10 weist <code>gesamt</code> den Wert ' + a.wert + ' zu.<br> Zeile 11 gibt zwei Argumente aus, mit einem Leerzeichen dazwischen.</p><p>' + saetze(esc(a.ende)) + '</p>'
+      : '<p>Schritt ' + (ausdruckSchritt + 1) + ' von ' + a.schritte.length + ' der Auswertung.<br> Wähle „nächster Schritt“.<br> Was am Ende in <code>gesamt</code> steht, erscheint unten in der Ausgabe.</p>';
+    el('r-ausgabe').textContent = fertig ? 'Gesamtpreis: ' + a.wert : '';
+    el('r-weiter').disabled = fertig;
+    melde();
+  }
+  el('r-weiter').addEventListener('click', () => { if (!ausdruckFertig()) { ausdruckSchritt++; zeigeAusdruck(); } });
+  el('r-vorn').addEventListener('click', () => { ausdruckSchritt = 0; zeigeAusdruck(); });
+  zeigeAusdruck();
+
+  // ---------- Schritt 5: Bezeichner ----------
+  const NAME = n => PROG(['var ' + n + ' int = 5', 'fmt.Println(' + n + ')']);
+  const W5 = wahl('b', [
+    { knopf: 'alter2', code: NAME('alter2'), ausgabe: '5' + NL, gelb: [6],
+      satz: 'Der Name ist zulässig. Er beginnt mit einem Buchstaben, die Ziffer steht am Ende.' },
+    { knopf: '2alter', code: NAME('2alter'), meldungen: ['.\\main.go:6:6: syntax error: unexpected literal 2, expected name', '.\\main.go:7:15: syntax error: unexpected name alter in argument list; possibly missing comma or )'], gelb: [6],
+      satz: 'Der Name beginnt mit einer Ziffer. Der Compiler liest die 2 als Zahl, als Literal, und hat an dieser Stelle einen Namen erwartet. Die zweite Meldung zu Zeile 7 ist eine Folge der ersten.' },
+    { knopf: 'mein_name', code: NAME('mein_name'), ausgabe: '5' + NL, gelb: [6],
+      satz: 'Der Name ist zulässig. Der Unterstrich darf an jeder Stelle stehen.' },
+    { knopf: 'mein-name', code: NAME('mein-name'), meldungen: ['.\\main.go:6:10: syntax error: unexpected -, expected type'], gelb: [6],
+      satz: 'Das Minuszeichen gehört nicht zu einem Bezeichner. Der Compiler liest <code>mein</code> als Namen und erwartet danach einen Typ.' },
+    { knopf: 'größe', code: NAME('größe'), ausgabe: '5' + NL, gelb: [6],
+      satz: 'Der Name ist zulässig. ö und ß sind Buchstaben des Zeichensatzes Unicode.' },
+    { knopf: 'func', code: NAME('func'), meldungen: ['.\\main.go:6:6: syntax error: unexpected keyword func, expected name', '.\\main.go:7:18: syntax error: unexpected ), expected ('], gelb: [6],
+      satz: '<code>func</code> ist ein Schlüsselwort und darf kein Bezeichner sein. Die zweite Meldung zu Zeile 7 ist eine Folge der ersten: Hinter <code>func</code> erwartet der Compiler die öffnende Klammer <code>(</code> einer Funktion, findet aber <code>)</code>.' },
+    { knopf: 'preis, ausgegeben als Preis', code: PROG(['var preis int = 5', 'fmt.Println(Preis)']), meldungen: ['.\\main.go:6:6: declared and not used: preis', '.\\main.go:7:14: undefined: Preis'], gelb: [6, 7],
+      satz: 'Go unterscheidet Groß- und Kleinbuchstaben. <code>preis</code> ist deklariert, wird aber nie gelesen, und einen Bezeichner <code>Preis</code> gibt es nicht.' }
+  ]);
+
+  // ---------- Schritt 6: Fehler finden ----------
+  // Je Programm drei Stufen: lesen, übersetzen, korrigieren.
+  const FEHLER = [
+    { knopf: 'A: Monate', stufen: [
+      { titel: 'Das Programm lesen', code: PROG(['jahre := 19', 'monate := jahre * 12', 'fmt.Println("Monate:" monate)']),
+        satz: 'Noch ist nichts übersetzt. Suche den Fehler selbst und wähle dann „weiter“.' },
+      { titel: 'Übersetzen', code: PROG(['jahre := 19', 'monate := jahre * 12', 'fmt.Println("Monate:" monate)']), gelb: [8],
+        meldungen: ['.\\main.go:8:24: syntax error: unexpected name monate in argument list; possibly missing comma or )'],
+        satz: 'Der Compiler meldet Zeile 8, Spalte 24. Dort beginnt <code>monate</code>. Nach dem String hat er ein Komma oder die schließende Klammer erwartet: „possibly missing comma or )“.' },
+      { titel: 'Korrigieren', code: PROG(['jahre := 19', 'monate := jahre * 12', 'fmt.Println("Monate:", monate)']), gelb: [8], ausgabe: 'Monate: 228' + NL,
+        satz: 'Zwischen den zwei Argumenten steht jetzt ein Komma. Das Programm gibt <code>Monate: 228</code> aus.' }] },
+    { knopf: 'B: Text und Zahl', stufen: [
+      { titel: 'Das Programm lesen', code: PROG(['jahre := 19', 'monate := jahre * 12', 'fmt.Println("Monate: " + monate)']),
+        satz: 'Noch ist nichts übersetzt. Suche den Fehler selbst und wähle dann „weiter“.' },
+      { titel: 'Übersetzen', code: PROG(['jahre := 19', 'monate := jahre * 12', 'fmt.Println("Monate: " + monate)']), gelb: [8],
+        meldungen: ['.\\main.go:8:14: invalid operation: "Monate: " + monate (mismatched types untyped string and int)'],
+        satz: 'Der Compiler meldet eine unzulässige Operation in Zeile 8. In Klammern steht der Grund: <code>mismatched types</code>, die Typen passen nicht zusammen. Links vom <code>+</code> steht ein String, rechts eine Variable vom Typ <code>int</code>. <code>+</code> verkettet nur zwei Strings.' },
+      { titel: 'Korrigieren', code: PROG(['jahre := 19', 'monate := jahre * 12', 'fmt.Println("Monate:", monate)']), gelb: [8], ausgabe: 'Monate: 228' + NL,
+        satz: 'Text und Zahl sind jetzt zwei Argumente von <code>fmt.Println</code>. Das Leerzeichen zwischen Doppelpunkt und Zahl setzt <code>fmt.Println</code> selbst.' }] },
+    { knopf: 'C: Klammer', stufen: [
+      { titel: 'Das Programm lesen', code: 'package main' + NL + NL + 'import "fmt"' + NL + NL + 'func main()' + NL + '{' + NL + T + 'jahre := 19' + NL + T + 'fmt.Println("Jahre:", jahre)' + NL + '}' + NL,
+        satz: 'Noch ist nichts übersetzt. Jedes Zeichen des Programms ist richtig. Suche trotzdem den Fehler und wähle dann „weiter“.' },
+      { titel: 'Übersetzen', code: 'package main' + NL + NL + 'import "fmt"' + NL + NL + 'func main()' + NL + '{' + NL + T + 'jahre := 19' + NL + T + 'fmt.Println("Jahre:", jahre)' + NL + '}' + NL, gelb: [5, 6],
+        meldungen: ['.\\main.go:6:1: syntax error: unexpected semicolon or newline before {'],
+        satz: 'Der Compiler meldet Zeile 6, Spalte 1, die Klammer <code>{</code>. Zeile 5 endet mit <code>)</code>, dort hat Go selbst ein Semikolon gesetzt. Die Klammer in Zeile 6 steht danach allein.' },
+      { titel: 'Korrigieren', code: PROG(['jahre := 19', 'fmt.Println("Jahre:", jahre)']), gelb: [5], ausgabe: 'Jahre: 19' + NL,
+        satz: 'Die Klammer steht jetzt am Ende von Zeile 5. Das Programm gibt <code>Jahre: 19</code> aus.' }] }
+  ];
+  let fehler = 0, fehlerStufe = 0;
+  el('f-wahl').innerHTML = FEHLER.map((f, k) => '<button type="button" data-i="' + k + '">' + esc(f.knopf) + '</button>').join('');
+  el('f-wahl').addEventListener('click', ev => { const b = ev.target.closest('button'); if (b) { fehler = Number(b.dataset.i); fehlerStufe = 0; zeigeFehler(); } });
+  function zeigeFehler() {
+    const f = FEHLER[fehler], s = f.stufen[fehlerStufe];
+    el('f-wahl').querySelectorAll('button').forEach((b, k) => b.classList.toggle('gewaehlt', k === fehler));
+    zeichneProgramm(el('f-programm'), s.code, s.gelb);
+    el('f-ausgabe').className = 'konsole' + (s.meldungen ? ' fehler' : '');
+    el('f-ausgabe').textContent = s.meldungen ? s.meldungen.join(NL) : (s.ausgabe || '').replace(/\n$/, '');
+    el('f-satz').className = 'auskunft' + (s.meldungen ? ' fehler' : '');
+    el('f-satz').innerHTML = '<p><strong>' + (fehlerStufe + 1) + ' von 3: ' + esc(s.titel) + '</strong></p><p>' + saetze(s.satz) + '</p>';
+    el('f-weiter').disabled = fehlerStufe === 2;
+    el('f-zurueck').disabled = fehlerStufe === 0;
+    melde();
+  }
+  el('f-weiter').addEventListener('click', () => { if (fehlerStufe < 2) { fehlerStufe++; zeigeFehler(); } });
+  el('f-zurueck').addEventListener('click', () => { if (fehlerStufe > 0) { fehlerStufe--; zeigeFehler(); } });
+  el('f-vorn').addEventListener('click', () => { fehlerStufe = 0; zeigeFehler(); });
+  zeigeFehler();
+
+  // ---------- Reiter ----------
+  // Jede Stufe hat eine eigene Adresse, zum Beispiel …interaktiv.html#variablen
+  const ANKER = ['stand', 'worum', 'geruest', 'anweisungen', 'variablen', 'rechnen', 'bezeichner', 'fehler', 'quiz', 'ausprobieren', 'kurstext'];
+  let aktuell = 0;                                                     // Nummer der sichtbaren Stufe
+  function zeigeStufe(nummer, nachOben) {
+    const gewechselt = nummer !== aktuell;
+    aktuell = nummer;
+    if (gewechselt && angemeldet) Kurslotse.schrittGewechselt();       // die Antworten gehören zum Schritt davor
+    document.querySelectorAll('.stufe').forEach(s => s.classList.toggle('active', s.id === 'stufe-' + nummer));
+    document.querySelectorAll('.tab').forEach(k => k.classList.toggle('active', Number(k.dataset.stufe) === nummer));
+    if (nachOben) {
+      history.replaceState(null, '', '#' + ANKER[nummer]);
+      (function () { const r = document.querySelector('.tabs'); if (r && r.getBoundingClientRect().top < 0) r.scrollIntoView({ behavior: 'smooth', block: 'start' }); })();
+    }
+  }
+  const stufeAusAdresse = () => Math.max(0, ANKER.indexOf(location.hash.slice(1)));
+  window.addEventListener('hashchange', () => zeigeStufe(stufeAusAdresse(), false));
+  document.addEventListener('click', ev => {
+    const k = ev.target.closest('[data-stufe], [data-gehe]');
+    if (k) zeigeStufe(Number(k.dataset.stufe !== undefined ? k.dataset.stufe : k.dataset.gehe), true);
+  });
+
+  // ---------- Schritt 8: selbst ausprobieren ----------
+  // Was Go 1.26.10 meldet oder ausgibt.
+  const RECHTECK = (l, b) => PROG(['länge := ' + l, 'breite := ' + b, 'fläche := länge * breite', 'umfang := 2 * (länge + breite)', 'fmt.Println("Fläche:", fläche)', 'fmt.Println("Umfang:", umfang)']);
+  const probe = Ausprobieren.einrichten({
+    ziel: el('werkstatt'),
+    reiter: document.querySelector('.tab[data-stufe="9"]'),
+    fassungen: [
+      { name: 'Rechteck', code: RECHTECK('7', '4'), ergebnis: { ausgabe: 'Fläche: 28' + NL + 'Umfang: 22' + NL } },
+      { name: 'Rechteck mit Kommazahlen', code: RECHTECK('2.5', '4.0'), ergebnis: { ausgabe: 'Fläche: 10' + NL + 'Umfang: 13' + NL } },
+      { name: 'Einkauf', code: EINKAUF, ergebnis: { ausgabe: 'Gesamtpreis: 10' + NL } },
+      { name: 'Gemischte Typen', code: RECHTECK('2.5', '4'), ergebnis: { meldungen: ['.\\main.go:8:13: invalid operation: länge * breite (mismatched types float64 and int)', '.\\main.go:9:17: invalid operation: länge + breite (mismatched types float64 and int)'] } }
+    ],
+    beiAenderung: () => { if (aktuell === 9) melde(); }
+  });
+
+  // ---------- Schritt 7: Quiz ----------
+  // f: Frage, c: Code zur Frage, a: Antworten, r: Index der richtigen Antwort, l: Begründung
+  const FRAGEN = [
+    { f: 'Was gibt das Programm aus? Die Zeilen stehen im Rumpf von main.', c: 'x := 4' + NL + 'x = x + x*2' + NL + 'fmt.Println(x)', a: ['16', '12', '8', 'Go übersetzt das Programm nicht.'], r: 1,
+      l: 'Punkt vor Strich: Zuerst x*2 = 8 mit dem alten Wert 4, dann 4 + 8 = 12. Diesen Wert bekommt x.' },
+    { f: 'Welchen Typ bekommt n? Die Zeile steht im Rumpf von main.', c: 'n := 7.0', a: ['int', 'float64', 'string', 'Go übersetzt die Zeile nicht.'], r: 1,
+      l: 'Der Wert enthält einen Punkt. Go gibt n deshalb den Typ float64, auch wenn hinter dem Punkt nur eine Null steht.' },
+    { f: 'Was gibt diese Zeile aus?', c: 'fmt.Println("Tage:", 3*7, "Wochen:", 3)', a: ['Tage: 21 Wochen: 3', 'Tage:21Wochen:3', 'Tage: 3*7 Wochen: 3', 'Tage: 21, Wochen: 3'], r: 0,
+      l: 'fmt.Println gibt die vier Argumente in einer Zeile aus und setzt je ein Leerzeichen dazwischen. Den Ausdruck 3*7 wertet Go vorher aus, ausgegeben wird 21. Die Kommas trennen nur die Argumente und erscheinen nicht.' },
+    { f: 'Was macht Go mit diesem Programm? Die Zeilen stehen im Rumpf von main.', c: 'var a int = 2' + NL + 'fmt.Println("fertig")', a: ['Es gibt fertig aus.', 'Es gibt 2 aus.', 'Go meldet: declared and not used: a', 'Go meldet: "fmt" imported and not used'], r: 2,
+      l: 'Die Variable a ist deklariert, aber das Programm liest sie nie. Go übersetzt das Programm deshalb nicht. fmt dagegen verwendet das Programm, dazu kommt keine Meldung.' }
+  ];
+  const Q = { wahl: [] };
+  function zeichneQuiz() {
+    el('quiz').innerHTML = FRAGEN.map((q, i) => {
+      const w = Q.wahl[i];
+      return '<div class="qfrage"><h3>Frage ' + (i + 1) + ': ' + esc(q.f) + '</h3>' + (q.c ? '<pre>' + esc(q.c) + '</pre>' : '') + '<div class="qwahl">' +
+        q.a.map((t, k) => '<button type="button" data-frage="' + i + '" data-antwort="' + k + '" class="' + (w === undefined ? '' : k === q.r ? 'richtig' : k === w ? 'falsch' : '') + '"' + (w === undefined ? '' : ' disabled') + '>' + 'ABCD'[k] + ') ' + esc(t) + '</button>').join('') + '</div>' +
+        (w === undefined ? '' : '<div class="qloesung">' + (w === q.r ? 'Richtig. ' : 'Falsch, richtig ist ' + 'ABCD'[q.r] + '. ') + esc(q.l) + '</div>') + '</div>';
+    }).join('');
+  }
+  el('quiz').addEventListener('click', ev => {
+    const k = ev.target.closest('[data-frage]');
+    if (!k || Q.wahl[k.dataset.frage] !== undefined) return;
+    Q.wahl[k.dataset.frage] = Number(k.dataset.antwort);
+    zeichneQuiz();
+    melde();
+  });
+  function quizStand() {
+    const t = ['Der Schritt zeigt vier Fragen mit je vier Antworten. Nach einem Klick auf eine Antwort steht darunter, ob sie stimmt und warum. Eine Antwort lässt sich nicht ändern, bis die Seite neu geladen wird.'];
+    FRAGEN.forEach((q, i) => {
+      const w = Q.wahl[i];
+      t.push('Frage ' + (i + 1) + ': ' + q.f + (q.c ? ' Code: ' + q.c.split(NL).join(' ; ') : '') + ' Antworten: ' + q.a.map((x, k) => 'ABCD'[k] + ') ' + x).join(', ') + '. ' +
+        (w === undefined ? 'Noch nicht beantwortet. Die Lösung nennt die Leiste nicht, sie gibt einen Hinweis.' : 'Gewählt: ' + 'ABCD'[w] + ', ' + (w === q.r ? 'richtig.' : 'falsch, richtig ist ' + 'ABCD'[q.r] + '.') + ' Begründung auf der Seite: ' + q.l));
+    });
+    return t;
+  }
+  zeichneQuiz();
+
+  // ---------- Kurslotse ----------
+  // Der Dialog selbst steht in kurslotse.js. Hier steht, was nur diese Seite weiß.
+  const SCHRITTE = ['Wo wir stehen', 'Worum es geht', 'Schritt 1: Das Gerüst', 'Schritt 2: Anweisungen, Kommentare, Leerraum', 'Schritt 3: Variablen', 'Schritt 4: Rechnen und ausgeben', 'Schritt 5: Bezeichner', 'Schritt 6: Fehler finden', 'Schritt 7: Quiz', 'Schritt 8: Selbst ausprobieren', 'Schritt 9: Bezug zum Kurstext'];
+  const WAHL = { 2: W1, 3: W2, 4: W3, 6: W5 };
+
+  // Der Stand der Demo in Sätzen, wie ihn das Sprachmodell lesen soll
+  function stand() {
+    if (aktuell === 0) return ['Dieser Schritt hat keine Demo. Er stellt drei Fragen zum Vorwissen aus der Lektion „Wie ein Programm entsteht und läuft“, jede mit einer aufklappbaren Auflösung.'];
+    if (aktuell === 1) return ['Dieser Schritt hat keine Demo. Er zeigt das feste Programm zum Einkauf mit seiner Ausgabe Gesamtpreis: 10. In diesem Schritt lässt sich nichts ausprobieren.'];
+    if (WAHL[aktuell]) return standWahl(WAHL[aktuell]);
+    if (aktuell === 5) {
+      const a = AUSDRUECKE[ausdruck];
+      return ['Die Variablen haben die Werte hefte = 3, preis = 2, versand = 4. Gewählt ist für Zeile 10 der Ausdruck ' + a.ausdruck + ', ' + (ausdruck + 1) + ' von ' + AUSDRUECKE.length + '. Zur Wahl stehen: ' + AUSDRUECKE.map(x => x.ausdruck).join(' ; ') + '.',
+        'Sichtbar sind ' + (ausdruckSchritt + 1) + ' von ' + a.schritte.length + ' Schritten der Auswertung: ' + a.schritte.slice(0, ausdruckSchritt + 1).map(s => s[0] + ' (' + s[1] + ')').join(' → ') + '. Die neueste Zeile ist gelb.',
+        ausdruckFertig() ? 'Die Auswertung ist fertig. gesamt bekommt ' + a.wert + ', die Ausgabe zeigt Gesamtpreis: ' + a.wert + '. Die Seite sagt dazu: ' + a.ende : 'Die Ausgabe ist noch leer, sie erscheint nach dem letzten Schritt.',
+        'Handgriffe: einen der vier Ausdrücke wählen, „nächster Schritt“ und „von vorn“. Die Werte der Variablen lassen sich nicht ändern.'];
+    }
+    if (aktuell === 7) {
+      const f = FEHLER[fehler], s = f.stufen[fehlerStufe];
+      return ['Gewählt ist Programm ' + f.knopf + ', ' + (fehler + 1) + ' von 3. Zu sehen ist Stufe ' + (fehlerStufe + 1) + ' von 3: ' + s.titel + '.',
+        s.meldungen ? 'Go übersetzt dieses Programm nicht. Die Meldung des Compilers: ' + s.meldungen.join(' | ') : s.ausgabe ? 'Go übersetzt das korrigierte Programm. Die Ausgabe: ' + s.ausgabe.replace(/\n$/, '') : 'Noch ist nichts übersetzt, unter dem Programm steht keine Meldung. Der Student soll den Fehler selbst suchen. Die Leiste nennt ihn nicht, sie gibt einen Hinweis.',
+        'Die Seite sagt dazu: ' + ohneTags(s.satz),
+        'Handgriffe: eines der drei Programme wählen, „weiter“, „zurück“ und „von vorn“. Das Programm lässt sich hier nicht ändern.'];
+    }
+    if (aktuell === 8) return quizStand();
+    if (aktuell === 9) return probe.stand();
+    return ['Dieser Schritt hat keine Demo. Er ordnet die Schritte der Lektion dem Kurstext zu.'];
+  }
+  // Der Stand in einer Zeile, sie steht über dem Eingabefeld des Dialogs
+  function kurz() {
+    if (WAHL[aktuell]) { const W = WAHL[aktuell]; return W.liste[W.i].knopf + (W.gezeigt ? ', aufgedeckt' : ', verdeckt'); }
+    if (aktuell === 5) return AUSDRUECKE[ausdruck].ausdruck + ', Schritt ' + (ausdruckSchritt + 1) + ' von ' + AUSDRUECKE[ausdruck].schritte.length;
+    if (aktuell === 7) return 'Programm ' + FEHLER[fehler].knopf + ', ' + FEHLER[fehler].stufen[fehlerStufe].titel;
+    if (aktuell === 8) return Q.wahl.filter(w => w !== undefined).length + ' von ' + FRAGEN.length + ' Fragen beantwortet';
+    if (aktuell === 9) return probe.kurz();
+    return '';
+  }
+  // Die Programmzeilen des sichtbaren Schritts, mit Zeilennummern
+  function zeilen() {
+    if (aktuell === 1) return mitNummern(EINKAUF);
+    if (WAHL[aktuell]) { const x = WAHL[aktuell].liste[WAHL[aktuell].i]; return mitNummern(x.code, x.gelb); }
+    if (aktuell === 5) return mitNummern(einkauf(AUSDRUECKE[ausdruck].ausdruck), [10]);
+    if (aktuell === 7) { const s = FEHLER[fehler].stufen[fehlerStufe]; return mitNummern(s.code, s.gelb); }
+    if (aktuell === 9) return probe.zeilen();
+    return [];
+  }
+
+  zeigeStufe(stufeAusAdresse(), false);
+  Kurslotse.einrichten({
+    titel: 'Das erste eigene Programm in Go',
+    thema: 'Das erste eigene Programm: package main, import, func main, Anweisung, Kommentar, Leerraum, var, :=, Zuweisung, Punkt vor Strich, fmt.Println, Bezeichner, Meldung des Compilers',
+    bezug: 'Kurstext v3.0.6, Abschnitt 3.1, Seite 21, Abschnitt 3.2, Seiten 22–24, und Abschnitte 3.3 bis 3.3.7, Seiten 25–36',
+    beschreibung: '../kurslotse/kap3-einfuehrung/go_k3_erstes_programm_interaktiv.md',
+    reiter: () => ANKER[aktuell],
+    schritt: () => SCHRITTE[aktuell],
+    sichtbar: () => el('stufe-' + aktuell),
+    text: '.card > h3, .card > p:not(.legende), .card > ul, .frage, .hinweis, .auskunft:not([hidden]), table.text',
+    zeilen: zeilen,
+    zeilenTitel: 'Das Programm, das in diesem Schritt zu sehen ist, mit Zeilennummern:',
+    stand: stand,
+    kurz: kurz,
+    beispiel: 'Warum meldet Go hier „declared and not used“?'
+  });
+  angemeldet = true;
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,935 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="abschnitt" content="5.5.2">
+  <title>Die switch-Anweisung</title>
+  <link rel="stylesheet" href="../stil.css">
+  <style>
+    :root { --bg:#f7f9fc;--card:#fff;--text:#1f2937;--muted:#4b5563;--line:#e5e7eb;--accent:#0f766e;--an:#0f766e;--an-bg:#d1fae5;--neu:#1e40af;--neu-bg:#dbeafe;--rot:#dc2626;--highlight:#fef3c7;--aktiv:#fbbf24; }
+    .container { max-width:1200px; }
+    .hero p { opacity:.96; }
+    h3 { margin:18px 0 8px; }
+    code { color:inherit;font-family:Consolas,"Courier New",monospace;font-size:.92rem; }
+    pre { margin:10px 0;background:#1e293b;color:#e2e8f0;border-radius:8px;padding:14px;font-family:Consolas,monospace;font-size:.95rem;line-height:1.5;white-space:pre;overflow-x:auto; }
+    .hinweis { margin:12px 0; }
+    .frage { border-left:4px solid #1e40af;background:#eff6ff;border-radius:8px;padding:12px 14px;margin:12px 0; }
+    .frage ol { margin:6px 0 0; }
+    .frage li { margin:6px 0; }
+    button { border:1px solid var(--line);border-radius:8px;padding:9px 14px;font-weight:600;cursor:pointer;font-size:.95rem;background:#f3f4f6;color:#111827;font-family:inherit; }
+    button:hover { background:#e5e7eb; }
+    button.aktiv { background:var(--accent);color:#fff;border-color:var(--accent); }
+    button.wahl.gewaehlt { background:var(--an-bg);border-color:var(--an); }
+    button:disabled { opacity:.5;cursor:default; }
+    button.code { font-family:Consolas,monospace;white-space:pre;text-align:left; }
+    button:focus-visible,a:focus-visible { outline:2px solid var(--accent);outline-offset:2px; }
+    .zeile { display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0; }
+    .zeile .name { color:var(--muted);font-size:.95rem;min-width:7.5em; }
+    .tabellenrahmen { overflow-x:auto; }
+    table.text { margin:12px 0;font-size:.95rem; }
+    table.text th,table.text td { vertical-align:top; }
+    table.text th { font-weight:600; }
+    table.text td code { white-space:nowrap; }
+    .legende { color:var(--muted);font-size:.88rem;margin-top:8px; }
+    .konsole { background:#111827;color:#f9fafb;border-radius:8px;padding:10px 14px;font-family:Consolas,"Courier New",monospace;white-space:pre;overflow-x:auto;min-height:1.6em;margin:8px 0; }
+    .unterschrift { font-weight:600;margin:10px 0 0; }
+    .auskunft { border-left:4px solid var(--accent);background:#f0fdfa;border-radius:8px;padding:12px 14px;margin:12px 0; }
+    .auskunft p { margin:0 0 6px; } .auskunft p:last-child { margin-bottom:0; }
+    .feld { display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:12px 0;padding:12px 14px;background:#f8fafc;border:1px solid var(--line);border-radius:8px;font-size:.95rem; }
+    .feld .was { color:var(--muted); }
+    .feld .wie { font-family:Consolas,"Courier New",monospace;font-weight:600;white-space:pre-wrap;overflow-wrap:anywhere; }
+    .feld .wie.fehler { color:#b91c1c; }
+
+    /* Programm mit Zeilennummern. Grüner Strich: Die Zeile ist schon gelaufen. Gelb: Hier steht der Lauf. */
+    .programm { margin:12px 0;background:#1e293b;border-radius:8px;padding:10px 0;font-family:Consolas,"Courier New",monospace;font-size:1rem;line-height:1.7;list-style:none;overflow-x:auto; }
+    .programm li { margin:0;padding:1px 14px 1px 0;color:#e2e8f0;border-left:4px solid transparent;white-space:pre; }
+    .programm li .nr { display:inline-block;width:2.6em;padding-right:.9em;text-align:right;color:#64748b;user-select:none; }
+    .programm li.war { border-left-color:#34d399; }
+    .programm li.aktuell { background:#334155;border-left-color:var(--aktiv);font-weight:700; }
+    .programm .teil { background:var(--aktiv);color:#111827;border-radius:3px;padding:0 2px; }
+    .programm .marke { display:inline-block;margin-left:1.2em;padding:0 8px;border-radius:999px;font-size:.82rem;font-weight:700;line-height:1.6;font-family:"Segoe UI",Tahoma,sans-serif; }
+    .programm .marke.wahr { background:#bbf7d0;color:#14532d; }
+    .programm .marke.falsch { background:#fecaca;color:#7f1d1d; }
+    .programm .marke.offen { background:#475569;color:#e2e8f0; }
+
+    /* Die Variablen als Kästen. Gelb: im letzten Schritt geändert. Gestrichelt: ein Wert, den Go sich nur für diese Anweisung merkt. */
+    .speicher { display:flex;flex-wrap:wrap;gap:10px;margin:12px 0;min-height:2.6em; }
+    .speicher .kasten { min-width:110px;display:flex;justify-content:space-between;gap:14px;background:#fff;border:2px solid var(--neu);border-radius:8px;padding:8px 12px;font-family:Consolas,"Courier New",monospace;font-size:1.05rem; }
+    .speicher .kasten.neu { background:var(--highlight);border-color:var(--aktiv); }
+    .speicher .kasten.merk { border-style:dashed;border-color:var(--muted); }
+    .speicher .kasten.merk span { font-family:"Segoe UI",system-ui,sans-serif;font-size:.9rem;color:var(--muted); }
+    .speicher .kasten b { font-weight:700; }
+
+    /* Quiz */
+    .qfrage { border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:12px 0;background:#fff; }
+    .qfrage h3 { margin:0 0 8px;font-size:1rem; }
+    .qwahl { display:grid;gap:6px; }
+    .qwahl button { text-align:left;font-weight:400; }
+    .qwahl button.richtig { background:var(--an-bg);border-color:var(--an); }
+    .qwahl button.falsch { background:#fef2f2;border-color:var(--rot); }
+    .qloesung { margin-top:8px;padding:8px 12px;border-radius:8px;background:#f8fafc;border-left:4px solid var(--accent); }
+    @media (max-width:600px) {
+      table.text th,table.text td { padding:6px 6px; }
+      .feld { grid-template-columns:1fr;gap:2px; }
+      .feld .was { margin-top:6px; }
+      .programm { font-size:.92rem; }
+      .programm li .nr { width:2em;padding-right:.6em; }
+      .programm .marke { margin-left:.6em; }
+    }
+
+    /* Reiter und Stufen: sichtbar ist immer nur eine Stufe */
+    .tabs { display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px; }
+    .tab:hover { background:#ecfdf5; }
+    .tab.active { background:var(--accent);color:#fff;border-color:var(--accent); }
+    .stufe { display:none; }
+    .stufe.active { display:block; }
+    .nav { display:flex;justify-content:space-between;gap:10px;margin:6px 0 18px; }
+    .zurueck { display:inline-block;margin:4px 0 24px;color:var(--muted);font-size:.95rem; }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <div class="hero">
+    <h1>Die switch-Anweisung</h1>
+    <p>Diese Lektion zeigt, wie eine switch-Anweisung unter mehreren Fällen den ersten passenden auswählt. Am Ende berechnet dein Programm eine Note aus einer Punktzahl.</p>
+  </div>
+
+  <div class="tabs" id="tabs">
+    <button type="button" class="tab active" data-stufe="0">Wo wir stehen</button>
+    <button type="button" class="tab" data-stufe="1">Worum es geht</button>
+    <button type="button" class="tab" data-stufe="2">1 Form</button>
+    <button type="button" class="tab" data-stufe="3">2 Ablauf</button>
+    <button type="button" class="tab" data-stufe="4">3 Varianten</button>
+    <button type="button" class="tab" data-stufe="5">4 Fallstricke</button>
+    <button type="button" class="tab" data-stufe="6">5 Aus der Praxis</button>
+    <button type="button" class="tab" data-stufe="7">6 Quiz</button>
+    <button type="button" class="tab" data-stufe="8">7 Selbst ausprobieren</button>
+    <button type="button" class="tab" data-stufe="9">8 Bezug zum Kurstext</button>
+  </div>
+
+  <section class="stufe active" id="stufe-0">
+    <div class="card">
+      <h2>Wo wir stehen</h2>
+      <p>Diese Lektion baut auf der Lektion zur if-Anweisung und auf drei weiteren Lektionen auf. Beantworte die vier Fragen, bevor du weitergehst. Fällt dir eine Antwort nicht ein, führt dich der Hinweis zur passenden Lektion.</p>
+      <div class="frage"><strong>Was du schon kennst</strong>
+        <ol>
+          <li>Was gibt das Programm mit diesen Zeilen im Rumpf von <code>main</code> aus?
+            <pre>punkte := 65
+if punkte &gt;= 80 {
+    fmt.Println("gut")
+} else if punkte &gt;= 60 {
+    fmt.Println("solide")
+} else {
+    fmt.Println("knapp")
+}</pre>
+            <details><summary>Auflösung</summary><code>solide</code>. Die erste Bedingung <code>65 &gt;= 80</code> ergibt <code>false</code>, die zweite <code>65 &gt;= 60</code> ergibt <code>true</code>. Go führt deshalb den zweiten Zweig aus und überspringt den Rest. Das zeigt die Lektion <a href="go_k5_if_interaktiv.html#elseif">Die if-Anweisung</a>.</details></li>
+          <li><code>tag</code> hat den Wert 7. Welchen Wert hat <code>tag == 6 || tag == 7</code>?
+            <details><summary>Auflösung</summary><code>true</code>. Der linke Vergleich ergibt <code>false</code>, der rechte <code>true</code>. Für <code>||</code> genügt ein Operand mit dem Wert <code>true</code>. Das zeigt die Lektion <a href="../kap4-primitive-datentypen/go_k4_wahrheitswerte_interaktiv.html#verknuepfen">Wahrheitswerte</a> in Schritt 3.</details></li>
+          <li>Welchen Wert hat <code>"Ja" == "ja"</code>?
+            <details><summary>Auflösung</summary><code>false</code>. Zwei Strings sind nur gleich, wenn sie aus den gleichen Zeichen in der gleichen Reihenfolge bestehen. <code>J</code> und <code>j</code> sind verschiedene Zeichen. Das zeigt die Lektion <a href="../kap4-primitive-datentypen/go_k4_string_typ_interaktiv.html#verketten">Strings</a> in Schritt 4.</details></li>
+          <li>Was gibt <code>fmt.Println("[" + text + "]")</code> nach <code>var text string</code> aus?
+            <details><summary>Auflösung</summary><code>[]</code>. <code>text</code> hat den Null-Wert des Typs <code>string</code>, den leeren String. Zwischen den Klammern steht deshalb nichts. Das zeigt die Lektion <a href="go_k5_variablen_interaktiv.html#var">Variablen</a> in Schritt 1.</details></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" disabled>Zurück</button>
+      <button type="button" class="knopf aktiv" data-gehe="1">Weiter zu „Worum es geht“</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-1">
+    <div class="card">
+      <h2>Worum es geht</h2>
+      <p>Oft soll ein Programm unter mehr als zwei Fällen wählen: Platz 1 bekommt Gold, Platz 2 Silber, Platz 3 Bronze und jeder andere Platz keine Medaille. Eine solche Auswahl heißt <strong>Mehrfachverzweigung</strong>.</p>
+      <p>Mit <code>if</code>, <code>else if</code> und <code>else</code> kannst du sie schon schreiben. Vergleicht man dabei einen einzigen Wert mit mehreren festen Werten, wiederholt sich der Vergleich <code>platz ==</code> in jedem Zweig. Die <strong>switch-Anweisung</strong> nennt den Wert nur einmal und listet darunter die Fälle auf:</p>
+      <pre>switch platz {
+case 1:
+    medaille = "Gold"
+case 2:
+    medaille = "Silber"
+case 3:
+    medaille = "Bronze"
+default:
+    medaille = "keine"
+}</pre>
+      <p>Wie die if-Anweisung ist die switch-Anweisung eine Kontrollfluss-Anweisung: Sie steuert, welche Anweisungen als nächste ausgeführt werden. Am Ende schreibst du damit ein Programm, das aus einer Punktzahl eine Note berechnet.</p>
+
+      <h3>Wie die Lektion vorgeht</h3>
+      <p>Die Lektion hat sieben Schritte:</p>
+      <ul>
+        <li><strong>Schritt 1, Form:</strong> wie man eine switch-Anweisung schreibt und wie ihre Teile heißen.</li>
+        <li><strong>Schritt 2, Ablauf:</strong> was Go bei einer switch-Anweisung Zeile für Zeile tut.</li>
+        <li><strong>Schritt 3, Varianten:</strong> mehrere Werte in einem case-Abschnitt, die switch-Anweisung ohne switch-Ausdruck und mit Strings.</li>
+        <li><strong>Schritt 4, Fallstricke:</strong> fünf kurze Programme, die etwas Unerwartetes tun oder die Go nicht übersetzt.</li>
+        <li><strong>Schritt 5, Aus der Praxis:</strong> wann die switch-Anweisung besser passt als <code>else if</code> und worauf du beim Schreiben achtest.</li>
+        <li><strong>Schritt 6, Quiz:</strong> vier Fragen zu dieser Lektion.</li>
+        <li><strong>Schritt 7, Selbst ausprobieren:</strong> die Note aus einer Punktzahl und drei Varianten dazu.</li>
+      </ul>
+
+      <div class="hinweis">Auf dieser HTML-Seite läuft kein Go, der Browser rechnet. Die Programme und ihre Ausgaben sind mit Go 1.26 geprüft.</div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="0">Zurück zu „Wo wir stehen“</button>
+      <button type="button" class="knopf aktiv" data-gehe="2">Weiter zu Schritt 1</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-2">
+    <div class="card">
+      <h2>Schritt 1: Form</h2>
+      <p>Eine switch-Anweisung beginnt mit dem Schlüsselwort <code>switch</code>. Danach folgen ein Ausdruck und ein Block in geschweiften Klammern. Ihre Teile haben eigene Namen:</p>
+      <ul>
+        <li><strong>switch-Ausdruck:</strong> der Ausdruck hinter <code>switch</code>, zum Beispiel <code>platz</code>. Wie bei der if-Anweisung braucht er keine runden Klammern.</li>
+        <li><strong>case-Abschnitt:</strong> das Schlüsselwort <code>case</code>, ein oder mehrere Ausdrücke und ein Doppelpunkt, zum Beispiel <code>case 1:</code>.</li>
+        <li><strong>case-Ausdruck:</strong> ein Ausdruck in einem case-Abschnitt. Mehrere case-Ausdrücke trennt ein Komma. Jeder case-Ausdruck muss denselben Typ haben wie der switch-Ausdruck.</li>
+        <li><strong>Anweisungsteil:</strong> die Anweisungen nach dem Doppelpunkt. Er reicht bis zum nächsten <code>case</code>, bis <code>default</code> oder bis zur schließenden Klammer.</li>
+        <li><strong>default-case:</strong> ein Abschnitt, der mit <code>default:</code> beginnt. Er darf fehlen und an jeder Stelle zwischen den case-Abschnitten stehen. Üblicherweise steht er am Ende.</li>
+      </ul>
+      <p>Die Wörter <code>case</code> und <code>default</code> stehen so weit links wie <code>switch</code>. Nur die Anweisungsteile sind eingerückt. So formatiert Go den Code, und so erkennst du am linken Rand sofort, wo ein neuer Fall beginnt.</p>
+
+      <h3>Ausprobieren: die Teile benennen</h3>
+      <p>Die switch-Anweisung bestimmt anhand einer Ampelfarbe, was ein Autofahrer tun soll. Wähle einen Begriff. Was er bezeichnet, wird gelb hervorgehoben.</p>
+      <div class="zeile" id="f-knoepfe"></div>
+      <ol class="programm" id="f-programm"></ol>
+      <div class="auskunft" id="f-text"></div>
+
+      <div class="frage"><strong>Teste dich</strong>
+        <ol>
+          <li>Wie viele case-Abschnitte und wie viele case-Ausdrücke hat diese switch-Anweisung?
+            <pre>switch monat {
+case 12, 1, 2:
+    jahreszeit = "Winter"
+case 3, 4, 5:
+    jahreszeit = "Frühling"
+default:
+    jahreszeit = "Sommer oder Herbst"
+}</pre>
+            <details><summary>Auflösung</summary>Zwei case-Abschnitte mit zusammen sechs case-Ausdrücken. <code>default:</code> ist kein case-Abschnitt, sondern der default-case.</details></li>
+          <li>Was ist in der Zeile <code>switch punkte / 10 {</code> der switch-Ausdruck?
+            <details><summary>Auflösung</summary><code>punkte / 10</code>. Der switch-Ausdruck muss keine einzelne Variable sein. Jeder Ausdruck ist erlaubt, auch eine Rechnung.</details></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="1">Zurück zu „Worum es geht“</button>
+      <button type="button" class="knopf aktiv" data-gehe="3">Weiter zu Schritt 2</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-3">
+    <div class="card">
+      <h2>Schritt 2: Ablauf</h2>
+      <p>Go führt eine switch-Anweisung in vier Schritten aus:</p>
+      <ul>
+        <li><strong>Auswerten:</strong> Go wertet den switch-Ausdruck einmal aus und merkt sich den Wert.</li>
+        <li><strong>Vergleichen:</strong> Go vergleicht diesen Wert von oben nach unten mit den case-Ausdrücken.</li>
+        <li><strong>Ausführen:</strong> Beim ersten case-Ausdruck mit gleichem Wert führt Go dessen Anweisungsteil aus. Danach ist die switch-Anweisung zu Ende. Die Abschnitte darunter prüft Go nicht mehr.</li>
+        <li><strong>default:</strong> Stimmt kein case-Ausdruck überein, führt Go den Anweisungsteil des default-case aus. Fehlt der default-case, tut die switch-Anweisung nichts.</li>
+      </ul>
+      <p>In beiden Fällen läuft das Programm hinter der schließenden Klammer der switch-Anweisung weiter. Es führt also höchstens einen Anweisungsteil aus.</p>
+
+      <h3>Ausprobieren: Zeile für Zeile</h3>
+      <p>Das Programm ordnet einem Platz im Wettkampf eine Medaille zu. Wähle den Platz und klicke auf „Nächster Schritt“. Hinter jedem geprüften case-Abschnitt erscheint ein Schild.</p>
+      <div class="zeile" id="a-wahl"></div>
+      <ol class="programm" id="a-programm"></ol>
+      <div class="zeile">
+        <button type="button" class="aktiv" data-ablauf="a" data-tu="weiter" id="a-weiter">Nächster Schritt</button>
+        <button type="button" data-ablauf="a" data-tu="zurueck" id="a-zurueck">Einen Schritt zurück</button>
+        <button type="button" data-ablauf="a" data-tu="vorn">Von vorn</button>
+      </div>
+      <div class="speicher" id="a-speicher"></div>
+      <div class="auskunft" id="a-text"></div>
+      <p class="unterschrift">Ausgabe</p>
+      <div class="konsole" id="a-ausgabe"></div>
+      <p class="legende">Gelb markiert ist die Zeile, die gerade ausgeführt wird. Ein grüner Strich links zeigt: Diese Zeile wurde bereits ausgeführt. Ein gelb hinterlegter Kasten hat sich im letzten Schritt geändert. Der gestrichelte Kasten zeigt den Wert des switch-Ausdrucks, den Go sich für die Vergleiche merkt. Die Schilder hinter den case-Abschnitten zeigen grün „passt“ und rot „passt nicht“.</p>
+
+      <div class="frage"><strong>Teste dich</strong>
+        <ol>
+          <li><code>zahl</code> hat den Wert 20. Wie viele case-Abschnitte prüft Go, und was gibt das Programm aus?
+            <pre>switch zahl {
+case 10:
+    fmt.Println("zehn")
+case 20:
+    fmt.Println("zwanzig")
+case 30:
+    fmt.Println("dreißig")
+default:
+    fmt.Println("andere Zahl")
+}</pre>
+            <details><summary>Auflösung</summary>Go prüft zwei case-Abschnitte und gibt <code>zwanzig</code> aus. <code>20 == 10</code> ergibt <code>false</code>, <code>20 == 20</code> ergibt <code>true</code>. Danach ist die switch-Anweisung zu Ende. <code>case 30:</code> und den default-case prüft Go nicht mehr.</details></li>
+          <li><code>x</code> hat den Wert 1. Was gibt das Programm aus?
+            <pre>switch x {
+default:
+    fmt.Println("D")
+case 1:
+    fmt.Println("E")
+}</pre>
+            <details><summary>Auflösung</summary><code>E</code>. Der default-case kommt nur zum Zug, wenn kein case-Ausdruck passt, egal an welcher Stelle er steht. Hier passt <code>case 1:</code>.</details></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="2">Zurück zu Schritt 1</button>
+      <button type="button" class="knopf aktiv" data-gehe="4">Weiter zu Schritt 3</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-4">
+    <div class="card">
+      <h2>Schritt 3: Varianten</h2>
+      <h3>Mehrere Werte in einem case-Abschnitt</h3>
+      <p>Sollen mehrere Werte die gleichen Anweisungen auslösen, stehen sie durch Kommas getrennt in einem case-Abschnitt: <code>case 4, 6, 9, 11:</code>. Der Abschnitt passt, sobald einer seiner case-Ausdrücke passt. Go prüft sie von links nach rechts und hört beim ersten Treffer auf.</p>
+
+      <h3>Ohne switch-Ausdruck</h3>
+      <p>Der switch-Ausdruck darf fehlen. Dann setzt Go an seine Stelle den Wert <code>true</code>. Daraus folgt:</p>
+      <ul>
+        <li><strong>Jeder case-Ausdruck hat den Typ <code>bool</code>.</strong> Er ist eine Bedingung, zum Beispiel <code>t &lt; 0</code>.</li>
+        <li><strong>Go führt den ersten Abschnitt aus, dessen Bedingung <code>true</code> ergibt.</strong></li>
+      </ul>
+      <p>So lässt sich eine Mehrfachverzweigung nach beliebigen Bedingungen schreiben, nicht nur nach Gleichheit. Sie bewirkt das Gleiche wie eine Kette aus <code>if</code>, <code>else if</code> und <code>else</code>.</p>
+
+      <h3>Andere Typen</h3>
+      <p>Der switch-Ausdruck muss keine ganze Zahl sein. Er darf jeden Typ haben, zum Beispiel <code>string</code>. Die case-Ausdrücke müssen dann ebenfalls Strings sein. Auch sie dürfen beliebige Ausdrücke sein, nicht nur Literale.</p>
+
+      <h3>Ausprobieren: drei Varianten</h3>
+      <p>Wähle eine Variante und einen Wert. Hinter jedem case-Abschnitt steht das Ergebnis des Vergleichs. Gelb markiert ist der Anweisungsteil, den Go ausführt.</p>
+      <div class="zeile" id="v-varianten"></div>
+      <div class="zeile" id="v-werte"></div>
+      <ol class="programm" id="v-programm"></ol>
+      <div class="feld">
+        <span class="was">Ausgabe</span><span class="wie" id="v-ausgabe"></span>
+      </div>
+      <div class="auskunft" id="v-text"></div>
+      <p class="legende">Grün bedeutet: Der case-Abschnitt passt, bei Bedingungen steht dort <code>true</code>. Rot bedeutet: Er passt nicht. Grau bedeutet: Go hat den Abschnitt nicht mehr geprüft.</p>
+
+      <div class="frage"><strong>Teste dich</strong>
+        <ol>
+          <li><code>n</code> hat den Wert 7. Was gibt das Programm aus?
+            <pre>switch {
+case n%2 == 0:
+    fmt.Println("gerade")
+default:
+    fmt.Println("ungerade")
+}</pre>
+            <details><summary>Auflösung</summary><code>ungerade</code>. 7 % 2 ergibt 1, also ergibt <code>n%2 == 0</code> den Wert <code>false</code>. Kein case-Ausdruck ist <code>true</code>, deshalb führt Go den default-case aus.</details></li>
+          <li><code>note</code> hat den Wert 4. Was gibt das Programm aus?
+            <pre>switch note {
+case 1, 2:
+    fmt.Println("gut")
+case 3, 4:
+    fmt.Println("bestanden")
+default:
+    fmt.Println("nicht bestanden")
+}</pre>
+            <details><summary>Auflösung</summary><code>bestanden</code>. Im ersten Abschnitt passt keiner der zwei Werte. Im zweiten passt der Wert 4.</details></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="3">Zurück zu Schritt 2</button>
+      <button type="button" class="knopf aktiv" data-gehe="5">Weiter zu Schritt 4</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-5">
+    <div class="card">
+      <h2>Schritt 4: Fallstricke</h2>
+      <h3>Kein Durchfallen wie in C und Java</h3>
+      <p>In C, C++ und Java ist eine switch-Anweisung nach dem Anweisungsteil eines Abschnitts nicht zu Ende. Das Programm führt den Anweisungsteil des nächsten Abschnitts gleich mit aus. Es „fällt“ in den nächsten Abschnitt hinein, auf Englisch heißt das <strong>fallthrough</strong>. Wer das verhindern will, beendet dort jeden Anweisungsteil mit dem Schlüsselwort <code>break</code>.</p>
+      <p>Go fällt nicht durch. Nach dem Anweisungsteil ist die switch-Anweisung von selbst zu Ende, ein <code>break</code> ist nicht nötig. Wer an das Durchfallen gewöhnt ist, schreibt jedoch leicht einen leeren case-Abschnitt und erwartet fälschlich, dass der nächste mitläuft. Go kennt zwar das Schlüsselwort <code>fallthrough</code>, das am Ende eines Anweisungsteils in den nächsten Abschnitt weiterleitet. In diesem Kurs brauchst du es aber nicht.</p>
+
+      <h3>Weitere Fallstricke</h3>
+      <ul>
+        <li><strong>Doppelte Werte:</strong> Ein Wert darf nur in einem case-Abschnitt stehen.</li>
+        <li><strong>Falscher Typ:</strong> Die case-Ausdrücke müssen denselben Typ haben wie der switch-Ausdruck.</li>
+        <li><strong>Bedingung hinter <code>switch x</code>:</strong> Mit einem switch-Ausdruck gehört in den case-Abschnitt ein Wert, keine Bedingung.</li>
+        <li><strong>Reihenfolge der Bedingungen:</strong> Ohne switch-Ausdruck gewinnt die erste Bedingung, die <code>true</code> ergibt, auch wenn eine spätere genauer passen würde.</li>
+      </ul>
+
+      <h3>Ausprobieren: was Go dazu sagt</h3>
+      <p>Wähle ein Programm aus. Die Zeilen stehen im Rumpf von <code>main</code>. Überlege zuerst, was das Programm ausgibt oder meldet. Darunter stehen die Antwort von Go und eine Erklärung.</p>
+      <div class="zeile" id="s-knoepfe"></div>
+      <ol class="programm" id="s-programm"></ol>
+      <div class="feld">
+        <span class="was" id="s-art"></span><span class="wie" id="s-ergebnis"></span>
+      </div>
+      <div class="auskunft" id="s-text"></div>
+
+      <div class="frage"><strong>Teste dich</strong>
+        <ol>
+          <li>Übersetzt Go diese switch-Anweisung? <code>zahl</code> hat den Typ <code>int</code>.
+            <pre>switch zahl {
+case 5:
+    fmt.Println("fünf")
+case 2 + 3:
+    fmt.Println("auch fünf")
+}</pre>
+            <details><summary>Auflösung</summary>Nein. <code>2 + 3</code> hat den Wert 5, und der steht schon im ersten Abschnitt. Go meldet <code>duplicate case 2 + 3 (constant 5 of type int) in expression switch</code>.</details></li>
+          <li><code>t</code> hat den Wert 30. Was gibt das Programm aus?
+            <pre>switch {
+case t &gt; 10:
+    fmt.Println("mild")
+case t &gt; 25:
+    fmt.Println("heiß")
+}</pre>
+            <details><summary>Auflösung</summary><code>mild</code>. Schon die erste Bedingung <code>30 &gt; 10</code> ergibt <code>true</code>. Den zweiten Abschnitt prüft Go nicht mehr. Damit „heiß“ erscheint, muss <code>t &gt; 25</code> zuerst stehen.</details></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="4">Zurück zu Schritt 3</button>
+      <button type="button" class="knopf aktiv" data-gehe="6">Weiter zu Schritt 5</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-6">
+    <div class="card">
+      <h2>Schritt 5: Aus der Praxis</h2>
+      <p>Go übersetzt viele Schreibweisen, die nicht gleich gut sind. Diese Faustregeln haben sich bewährt:</p>
+      <ul>
+        <li><strong>switch statt einer langen Kette aus <code>else if</code>:</strong> Vergleicht ein Programm einen Wert mit mehreren festen Werten, ist die switch-Anweisung kürzer und übersichtlicher. Der Wert steht nur einmal im Code.</li>
+        <li><strong>Gleiche Fälle in einen case-Abschnitt:</strong> <code>case 6, 7:</code> statt zweier Abschnitte untereinander.</li>
+        <li><strong>An unerwartete Werte denken:</strong> Frage dich bei jeder switch-Anweisung, was mit einem Wert geschieht, der in keinem case-Abschnitt steht. Darf er nicht vorkommen, gibt der default-case eine Meldung aus. Ohne default-case läuft das Programm einfach weiter, und der Fehler fällt erst später auf.</li>
+        <li><strong>Die engste Bedingung zuerst:</strong> Ohne switch-Ausdruck entscheidet die Reihenfolge. Schließt eine Bedingung eine andere ein, steht die engere oben.</li>
+        <li><strong>Den Ausdruck nur einmal berechnen:</strong> Go wertet den switch-Ausdruck nur einmal aus. Bei <code>switch punkte / 10</code> rechnet Go die Division einmal. Eine Kette aus <code>else if</code> rechnet sie in jedem Vergleich neu.</li>
+      </ul>
+
+      <h3>Ausprobieren: welche Schreibweise?</h3>
+      <p>Wähle eine Aufgabe und dann eine der Möglichkeiten. Darunter siehst du den Code und wie die Faustregeln ihn beurteilen.</p>
+      <div class="zeile" id="p-aufgaben"></div>
+      <div class="zeile" id="p-moeglichkeiten"></div>
+      <pre id="p-code"></pre>
+      <div class="feld">
+        <span class="was">Übersetzt Go</span><span class="wie" id="p-go"></span>
+        <span class="was">Einschätzung</span><span class="wie" id="p-urteil"></span>
+      </div>
+      <div class="auskunft" id="p-text"></div>
+
+      <div class="frage"><strong>Teste dich</strong>
+        <ol>
+          <li>Wie schreibst du diese if-Anweisung als switch-Anweisung?
+            <pre>if wert == 1 || wert == 2 {
+    fmt.Println("wenig")
+} else if wert == 3 {
+    fmt.Println("genug")
+}</pre>
+            <details><summary>Auflösung</summary>Mit zwei case-Abschnitten, der erste mit zwei Werten:
+              <pre>switch wert {
+case 1, 2:
+    fmt.Println("wenig")
+case 3:
+    fmt.Println("genug")
+}</pre></details></li>
+          <li>Ohne switch-Ausdruck sollen die Bedingungen <code>x &gt; 1</code>, <code>x &gt; 100</code> und <code>x &gt; 10</code> geprüft werden. In welcher Reihenfolge gehören sie in die switch-Anweisung?
+            <details><summary>Auflösung</summary><code>x &gt; 100</code>, dann <code>x &gt; 10</code>, dann <code>x &gt; 1</code>. Jede dieser Bedingungen schließt die vorige ein. Stünde <code>x &gt; 1</code> oben, käme Go für jeden Wert über 1 nie zu den anderen.</details></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="5">Zurück zu Schritt 4</button>
+      <button type="button" class="knopf aktiv" data-gehe="7">Weiter zu Schritt 6</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-7">
+    <div class="card">
+      <h2>Schritt 6: Quiz</h2>
+      <p>Vier Fragen zu dieser Lektion. Wähle jeweils eine Antwort. Darunter erfährst du sofort, ob sie stimmt und warum.</p>
+      <div id="quiz"></div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="6">Zurück zu Schritt 5</button>
+      <button type="button" class="knopf aktiv" data-gehe="8">Weiter zu Schritt 7</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-8">
+    <div class="card">
+      <h2>Schritt 7: Selbst ausprobieren</h2>
+      <p>Hier findest du vier kleine Programme zu dieser Lektion. Wähle eines aus, überlege dir vorab die Ausgabe oder Fehlermeldung von Go und führe das Programm dann aus.</p>
+      <p>Das Programm „Note aus Punktzahl“ berechnet aus einer Punktzahl zwischen 0 und 100 eine Note. Es verwendet eine switch-Anweisung ohne switch-Ausdruck, weil jede Note für einen Bereich von Punkten steht. Das Programm „Note über Zehner“ kommt mit switch-Ausdruck aus: <code>punkte / 10</code> ergibt bei ganzen Zahlen die Zehnerstelle, aus 73 wird 7.</p>
+      <p>Vorschläge zum Ausprobieren:</p>
+      <ul>
+        <li><strong>Grenzen prüfen:</strong> Setze in „Note aus Punktzahl“ die Punkte auf 90, 89, 50 und 49. Gibt „Note über Zehner“ für die gleichen Punkte die gleiche Note aus?</li>
+        <li><strong>Eine Stufe mehr:</strong> Ergänze in „Note aus Punktzahl“ die Note „mit Auszeichnung“ ab 98 Punkten. An welcher Stelle muss der neue case-Abschnitt stehen?</li>
+        <li><strong>Reihenfolge reparieren:</strong> Das Programm „Reihenfolge vertauscht“ gibt für 95 Punkte eine falsche Note aus. Bringe die case-Abschnitte in die richtige Reihenfolge.</li>
+        <li><strong>Fehler beheben:</strong> Go übersetzt das Programm „Bedingung nach switch punkte“ nicht. Lies die Meldungen und ändere eine einzige Zeile so, dass das Programm wie „Note aus Punktzahl“ arbeitet.</li>
+      </ul>
+      <div id="werkstatt"></div>
+      <p>Die Lektion speichert deine Eingaben nicht. Wenn du die HTML-Seite neu lädst, erscheint wieder das ursprüngliche Programm.</p>
+
+      <h3>Nächste Schritte</h3>
+      <ul>
+        <li><strong>Nächste Lektion:</strong> <a href="go_k5_for_schleife_bedingung_interaktiv.html">Die for-Anweisung mit Bedingung</a>. Dort wiederholt ein Programm Anweisungen, solange eine Bedingung gilt.</li>
+        <li><strong>Vertiefung:</strong> Die Lektion <a href="go_k5_switch_interaktiv.html">switch-Anweisung in Go</a> führt ein Programm zu den Wochentagen Anweisung für Anweisung aus. Sie zeigt außerdem, warum ein Funktionsaufruf als switch-Ausdruck nur einmal ausgewertet wird, und spielt das Durchfallen in Java durch.</li>
+        <li><strong>Quiz:</strong> <a href="138_go_k5_switch_quiz.html">switch-Anweisung</a>.</li>
+      </ul>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="7">Zurück zu Schritt 6</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-9">
+    <div class="card">
+      <h2>Schritt 8: Bezug zum Kurstext</h2>
+      <p>Die Lektion folgt dem Abschnitt zur switch-Anweisung im Kurstext, ordnet ihn aber nach Form, Ablauf und Varianten und ergänzt Fallstricke und Faustregeln. Statt des Programms aus dem Kurstext verwendet sie eigene Beispiele. Die Tabelle nennt zu jedem Schritt den passenden Abschnitt und die Seiten zum Nachlesen. Zudem zeigt sie, was aus dem Kurstext stammt und was die Lektion ergänzt.</p>
+      <div class="tabellenrahmen">
+      <table class="text">
+        <tr><th>Schritt</th><th>Abschnitt im Kurstext</th><th>Was aus dem Kurstext stammt</th><th>Was nicht im Kurstext steht</th></tr>
+        <tr><td>Wo wir stehen und Worum es geht</td><td>5.5.1, Seiten 129–132: else if<br>4.5, Seite 93: Wahrheitstabellen<br>4.5.2, Seiten 96–98: Vergleichsoperatoren<br>5.1.1, Seiten 114–116: Null-Wert<br>5.5.2, Seite 133</td><td>Die Mehrfachverzweigung mit <code>else if</code>, die Operatoren <code>==</code> und <code>||</code>, der Vergleich von Strings, der Null-Wert und die switch-Anweisung als Kontrollfluss-Anweisung stammen aus dem Kurstext.</td><td>Die Fragen zum Vorwissen und das Beispiel mit den Medaillen ergänzt die Lektion.</td></tr>
+        <tr><td>1 Form</td><td>5.5.2, Seiten 133–134<br>5.5.3.1, Seite 139: Sprachvergleich 5.13, keine Klammern</td><td>Schlüsselwort, switch-Ausdruck, Block, case-Abschnitt, case-Ausdruck, Anweisungsteil, default-case, derselbe Typ für case- und switch-Ausdruck und die freie Stelle des default-case stammen aus dem Kurstext.</td><td>Die Ampel, die Demo und die Regel zur Einrückung ergänzt die Lektion.</td></tr>
+        <tr><td>2 Ablauf</td><td>5.5.2, Seite 134</td><td>Einmal auswerten, von oben nach unten vergleichen, beim ersten Treffer den Anweisungsteil ausführen und die switch-Anweisung beenden, sonst den default-case ausführen: Das stammt aus dem Kurstext.</td><td>Das Programm mit den Medaillen, die Demo im Einzelschritt und der Fall ohne default-case sind eigene Beispiele.</td></tr>
+        <tr><td>3 Varianten</td><td>5.5.2, Seite 134: mehrere case-Ausdrücke, beliebige Ausdrücke<br>5.5.2, Seite 135: tagless switch<br>Sprachvergleich 5.12, Seite 137: beliebiger Typ</td><td>Mehrere case-Ausdrücke in einem Abschnitt, die switch-Anweisung ohne switch-Ausdruck mit dem Wert <code>true</code> und Bedingungen vom Typ <code>bool</code> sowie der switch-Ausdruck beliebigen Typs stammen aus dem Kurstext.</td><td>Die drei Programme der Demo und das Prüfen von links nach rechts innerhalb eines Abschnitts ergänzt die Lektion.</td></tr>
+        <tr><td>4 Fallstricke</td><td>Sprachvergleich 5.12, Seite 137: Fallthrough und <code>break</code><br>5.5.2, Seite 134: gleicher Typ<br>3.3.4, Seite 32: Schlüsselwort <code>fallthrough</code></td><td>Das Durchfallen in C-basierten Sprachen, <code>break</code> dort und derselbe Typ für case- und switch-Ausdruck stammen aus dem Kurstext. <code>fallthrough</code> steht dort nur in der Liste der Schlüsselwörter.</td><td>Die fünf Programme, ihre Meldungen, der leere case-Abschnitt, doppelte Werte, die Bedingung hinter <code>switch x</code> und die Reihenfolge der Bedingungen ergänzt die Lektion.</td></tr>
+        <tr><td>5 Aus der Praxis</td><td>5.5.2, Seite 135: switch statt if<br>Expertenwissen 5.11, Seite 136: Ausdruck nur einmal auswerten</td><td>Die Empfehlung, bei einem Vergleich mit festen Werten die switch-Anweisung zu nehmen, und das einmalige Auswerten des switch-Ausdrucks stammen aus dem Kurstext.</td><td>Die Faustregeln zu gleichen Fällen, zum default-case und zur Reihenfolge sowie die Demo ergänzt die Lektion.</td></tr>
+        <tr><td>6 Quiz</td><td>5.5.2, Seiten 133–137</td><td>Ablauf, mehrere case-Ausdrücke und die switch-Anweisung ohne switch-Ausdruck stammen aus dem Kurstext.</td><td>Die vier Fragen sind eigene Beispiele.</td></tr>
+        <tr><td>7 Selbst ausprobieren</td><td>5.5.2, Seiten 133–135<br>4.3.7.1, Seiten 69–71: ganzzahlige Division</td><td>Die switch-Anweisung mit und ohne switch-Ausdruck und die ganzzahlige Division stammen aus dem Kurstext.</td><td>Die Note aus einer Punktzahl und die Varianten sind eigene Beispiele.</td></tr>
+      </table>
+      </div>
+
+      <h3>Wo das Thema im Kurstext noch vorkommt</h3>
+      <ul>
+        <li><strong>Abschnitt 2.1, Seiten 5–8, Imperative Programmierung und Strukturierte Programmierung:</strong> die Verzweigung ohne Go, als <code>IF</code>, <code>THEN</code> und <code>ELSE</code>. Lektion: <a href="../kap2-grundlagen/go_k2_imperative_programmierung_interaktiv.html#bausteine">Imperative Programmierung</a>.</li>
+        <li><strong>Abschnitt 3.3.4, Seiten 30–32, Bezeichner und Schlüsselwörter:</strong> <code>switch</code>, <code>case</code>, <code>default</code> und <code>fallthrough</code> sind reservierte Wörter. Lektion: <a href="../kap3-einfuehrung/go_k3_erstes_programm_interaktiv.html#bezeichner">Das erste eigene Programm</a>.</li>
+        <li><strong>Abschnitt 5.5.1, Seiten 129–132, Bedingte Anweisung und Verzweigung:</strong> die Mehrfachverzweigung mit <code>else if</code>. Lektion: <a href="go_k5_if_interaktiv.html#elseif">Die if-Anweisung</a>.</li>
+        <li><strong>Abschnitt 5.5.3.3, Seiten 146–148, break-Anweisung:</strong> <code>break</code> in einer switch-Anweisung verlässt sie sofort. Lektion: <a href="go_k5_break_anweisung_interaktiv.html">Die break-Anweisung</a>.</li>
+      </ul>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="8">Zurück zu Schritt 7</button>
+      <button type="button" class="knopf" data-gehe="0">Zum Anfang</button>
+    </div>
+  </section>
+
+  <a class="zurueck" href="../index.html">← Zurück zur Startseite</a>
+
+</div>
+
+<script src="../kurslotse.js"></script>
+<script src="../ausprobieren.js"></script>
+<script>
+(function () {
+  const el = id => document.getElementById(id);
+  const NL = String.fromCharCode(10);
+  const BS = String.fromCharCode(92);
+  const TAB = String.fromCharCode(9);
+  const E = '    ';                                                   // Einrückung der Anweisungsteile in den Demos
+  const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const q = v => typeof v === 'string' ? '"' + v + '"' : String(v);  // ein Wert, wie er in Go geschrieben wird
+  const MARKE = { 'passt': 'wahr', 'true': 'wahr', 'kein case passt': 'wahr', 'passt nicht': 'falsch', 'false': 'falsch', 'nicht geprüft': 'offen' };
+  // Eine Programmzeile mit Nummer. k: Klasse der Zeile, m: Schild hinter der Zeile, html: schon maskierter Inhalt
+  const li = (nr, text, k, m, html) => '<li' + (k ? ' class="' + k + '"' : '') + '><span class="nr">' + nr + '</span>' + (html !== undefined ? html : esc(text)) +
+    (m ? '<span class="marke ' + MARKE[m] + '">' + esc(m) + '</span>' : '') + '</li>';
+
+  // ---------- Schritt 1: die Teile benennen ----------
+  const FORM = ['switch farbe {', 'case "rot":', E + 'aktion = "halten"', 'case "gelb", "rotgelb":', E + 'aktion = "warten"', 'case "grün":', E + 'aktion = "fahren"', 'default:', E + 'aktion = "Ampel prüfen"', '}'];
+  // marken: [Zeile, Text in dieser Zeile], in der Reihenfolge von links nach rechts
+  const TEILE = [
+    { name: 'switch-Ausdruck', marken: [[1, 'farbe']],
+      text: 'Der switch-Ausdruck steht zwischen dem Schlüsselwort switch und der öffnenden Klammer. Hier ist es die Variable farbe vom Typ string. Go wertet ihn einmal aus.' },
+    { name: 'case-Abschnitt', marken: [[2, 'case "rot":'], [4, 'case "gelb", "rotgelb":'], [6, 'case "grün":']],
+      text: 'Ein case-Abschnitt besteht aus case, einem oder mehreren case-Ausdrücken und einem Doppelpunkt. Diese switch-Anweisung hat drei case-Abschnitte.' },
+    { name: 'case-Ausdruck', marken: [[2, '"rot"'], [4, '"gelb"'], [4, '"rotgelb"'], [6, '"grün"']],
+      text: 'Die switch-Anweisung hat vier case-Ausdrücke. Der zweite case-Abschnitt hat zwei davon, getrennt durch ein Komma. Alle haben den Typ string wie der switch-Ausdruck farbe.' },
+    { name: 'Anweisungsteil', marken: [[3, 'aktion = "halten"'], [5, 'aktion = "warten"'], [7, 'aktion = "fahren"'], [9, 'aktion = "Ampel prüfen"']],
+      text: 'Auf jeden case-Abschnitt und auf default: folgt ein Anweisungsteil. Hier besteht er jeweils aus einer Zuweisung. Er darf auch mehrere Anweisungen enthalten und reicht bis zum nächsten case, bis default oder bis zur schließenden Klammer.' },
+    { name: 'default-case', marken: [[8, 'default:'], [9, 'aktion = "Ampel prüfen"']],
+      text: 'Der default-case beginnt mit default und einem Doppelpunkt. Sein Anweisungsteil läuft nur, wenn kein case-Ausdruck passt, hier etwa bei der Farbe "blau". Der default-case darf fehlen.' },
+    { name: 'Block', marken: [[1, '{'], [10, '}']],
+      text: 'Die geschweiften Klammern umschließen den Block der switch-Anweisung. In ihm stehen alle case-Abschnitte und der default-case.' }
+  ];
+  let teilWahl = 0;
+  function markiere(zeile, stuecke) {
+    let rest = zeile, html = '';
+    stuecke.forEach(s => {
+      const i = rest.indexOf(s);
+      if (i < 0) return;
+      html += esc(rest.slice(0, i)) + '<span class="teil">' + esc(s) + '</span>';
+      rest = rest.slice(i + s.length);
+    });
+    return html + esc(rest);
+  }
+  function zeigeForm() {
+    const t = TEILE[teilWahl];
+    el('f-knoepfe').innerHTML = TEILE.map((x, i) => '<button type="button" class="wahl' + (i === teilWahl ? ' gewaehlt' : '') + '" data-teil="' + i + '">' + esc(x.name) + '</button>').join('');
+    el('f-programm').innerHTML = FORM.map((z, i) => li(i + 1, z, '', '', markiere(z, t.marken.filter(m => m[0] === i + 1).map(m => m[1])))).join('');
+    el('f-text').innerHTML = '<p><strong>' + esc(t.name) + ':</strong> ' + esc(t.text) + '</p>';
+  }
+
+  // ---------- Schritt 2: das Programm mit den Medaillen Zeile für Zeile ----------
+  // Ein Schritt: z Zeile, w Werte der Variablen nach dem Schritt, m gemerkter Wert des switch-Ausdrucks,
+  // neu: die Kästen, die sich geändert haben, marken: Schilder hinter den case-Abschnitten, a Ausgabe, t Text
+  const PLAETZE = [1, 2, 3, 7];
+  const MEDAILLEN = [[1, 'Gold'], [2, 'Silber'], [3, 'Bronze']];
+  const ablaufZeilen = p => ['platz := ' + p, 'var medaille string', 'switch platz {', 'case 1:', E + 'medaille = "Gold"', 'case 2:', E + 'medaille = "Silber"', 'case 3:', E + 'medaille = "Bronze"', 'default:', E + 'medaille = "keine"', '}', 'fmt.Println("Medaille:", medaille)'];
+  function ablaufSchritte(p) {
+    const s = [], marken = {};
+    let medaille = '';
+    const dazu = (z, t, extra) => s.push(Object.assign({ z: z, t: t, w: { platz: p, medaille: '"' + medaille + '"' }, marken: Object.assign({}, marken), neu: [] }, extra));
+    s.push({ z: 1, t: 'Die kurze Deklaration erzeugt die Variable platz mit dem Wert ' + p + '.', w: { platz: p }, marken: {}, neu: ['platz'] });
+    dazu(2, 'Die Deklaration mit var legt die Variable medaille ohne Wert an. Sie bekommt den Null-Wert des Typs string, den leeren String "".', { neu: ['medaille'] });
+    dazu(3, 'Die switch-Anweisung beginnt. Go wertet den switch-Ausdruck platz einmal aus und merkt sich den Wert ' + p + '. Mit diesem Wert vergleicht Go jetzt die case-Ausdrücke von oben nach unten.', { m: p, neu: ['merk'] });
+    let treffer = '', geprueft = 0;
+    for (let i = 0; i < MEDAILLEN.length && !treffer; i++) {
+      const k = MEDAILLEN[i][0], zeile = 4 + 2 * i, passt = p === k;
+      marken[zeile] = passt ? 'passt' : 'passt nicht';
+      geprueft++;
+      dazu(zeile, 'Go vergleicht den gemerkten Wert mit dem case-Ausdruck: ' + p + ' == ' + k + ' ergibt ' + passt + '. ' +
+        (passt ? 'Dieser case-Abschnitt passt.' : 'Dieser case-Abschnitt passt nicht, Go geht zum nächsten.'), { m: p });
+      if (passt) {
+        treffer = MEDAILLEN[i][1];
+        medaille = treffer;
+        dazu(zeile + 1, 'Go führt den Anweisungsteil dieses case-Abschnitts aus: medaille bekommt den Wert "' + treffer + '". Damit ist die switch-Anweisung zu Ende. ' +
+          (i < MEDAILLEN.length - 1 ? 'Die case-Abschnitte darunter und den default-case prüft Go nicht mehr.' : 'Den default-case darunter beachtet Go nicht mehr.'), { neu: ['medaille'] });
+      }
+    }
+    if (!treffer) {
+      marken[10] = 'kein case passt';
+      dazu(10, 'Kein case-Ausdruck hat den Wert ' + p + '. Deshalb kommt der default-case zum Zug.', { m: p });
+      treffer = 'keine';
+      medaille = treffer;
+      dazu(11, 'Go führt den Anweisungsteil des default-case aus: medaille bekommt den Wert "keine". Die switch-Anweisung ist zu Ende.', { neu: ['medaille'] });
+    }
+    dazu(13, 'Das Programm läuft hinter der schließenden Klammer in Zeile 12 weiter. fmt.Println gibt Medaille: ' + treffer + ' aus. Go hat ' + geprueft + ' von 3 case-Abschnitten geprüft.', { a: 'Medaille: ' + treffer });
+    return s;
+  }
+  const AB = { p: 2, k: 0 };
+  function zeigeAblauf() {
+    const schritte = ablaufSchritte(AB.p), s = schritte[AB.k];
+    const war = schritte.slice(0, AB.k).map(x => x.z);
+    el('a-wahl').innerHTML = '<span class="name">Wert von platz:</span>' + PLAETZE.map(p => '<button type="button" class="wahl code' + (p === AB.p ? ' gewaehlt' : '') + '" data-platz="' + p + '">' + p + '</button>').join('');
+    el('a-programm').innerHTML = ablaufZeilen(AB.p).map((t, i) => li(i + 1, t, i + 1 === s.z ? 'aktuell' : war.indexOf(i + 1) >= 0 ? 'war' : '', s.marken[i + 1])).join('');
+    el('a-speicher').innerHTML = Object.keys(s.w).map(n => '<div class="kasten' + (s.neu.indexOf(n) >= 0 ? ' neu' : '') + '"><span>' + n + '</span><b>' + esc(s.w[n]) + '</b></div>').join('') +
+      (s.m !== undefined ? '<div class="kasten merk' + (s.neu.indexOf('merk') >= 0 ? ' neu' : '') + '"><span>switch-Ausdruck</span><b>' + s.m + '</b></div>' : '');
+    el('a-text').innerHTML = '<p><strong>Zeile ' + s.z + ':</strong> ' + esc(s.t) + '</p>';
+    el('a-ausgabe').textContent = s.a || '';
+    el('a-weiter').disabled = AB.k === schritte.length - 1;
+    el('a-zurueck').disabled = AB.k === 0;
+  }
+  function tuAblauf(was) {
+    const n = ablaufSchritte(AB.p).length;
+    if (was === 'weiter' && AB.k < n - 1) AB.k++;
+    else if (was === 'zurueck' && AB.k > 0) AB.k--;
+    else if (was === 'vorn') AB.k = 0;
+    zeigeAblauf();
+  }
+  function ablaufStand() {
+    const schritte = ablaufSchritte(AB.p), s = schritte[AB.k], ende = schritte[schritte.length - 1];
+    const marken = Object.keys(s.marken).map(Number);
+    return ['Gewählt ist platz = ' + AB.p + '. Wählbar sind nur die Werte ' + PLAETZE.join(', ') + '. Ein Eingabefeld gibt es nicht.',
+      'Das Programm hat diese Zeilen im Rumpf von main: ' + ablaufZeilen(AB.p).map((t, i) => (i + 1) + ': ' + t.trim()).join(' | '),
+      'Der Lauf steht bei Zeile ' + s.z + ', auf der Seite gelb markiert. Das ist Schritt ' + (AB.k + 1) + ' von ' + schritte.length + '.',
+      'Zu diesem Schritt sagt die Seite: ' + s.t,
+      'Die Kästen zeigen: ' + Object.keys(s.w).map(n => n + ' = ' + s.w[n]).join(', ') + '.' + (s.m !== undefined ? ' Im gestrichelten Kasten „switch-Ausdruck“ steht der gemerkte Wert ' + s.m + '.' : ''),
+      marken.length ? 'Schilder hinter den Zeilen: ' + marken.map(z => 'Zeile ' + z + ' „' + s.marken[z] + '“').join(', ') + '.' : 'Noch kein case-Abschnitt ist geprüft.',
+      s.a ? 'Die Ausgabe zeigt: ' + s.a + '.' : 'Die Ausgabe ist noch leer.',
+      AB.k === schritte.length - 1 ? 'Der Lauf ist zu Ende.' : 'Der Lauf ist noch nicht zu Ende. Am Ende gibt das Programm ' + ende.a + ' aus.'];
+  }
+
+  // ---------- Schritt 3: drei Varianten ----------
+  // faelle: zeile des case-Abschnitts, werte (mit switch-Ausdruck) oder bed und test (ohne), ziel: Zeile des Anweisungsteils
+  const VARIANTEN = [
+    { name: 'mehrere Werte', var: 'monat', werte: [2, 4, 7, 11],
+      zeilen: v => ['monat := ' + v, 'tage := 31', 'switch monat {', 'case 4, 6, 9, 11:', E + 'tage = 30', 'case 2:', E + 'tage = 28', '}', 'fmt.Println("Tage:", tage)'],
+      faelle: [{ zeile: 4, werte: [4, 6, 9, 11], ziel: 5, aus: 'Tage: 30' }, { zeile: 6, werte: [2], ziel: 7, aus: 'Tage: 28' }],
+      ohneTreffer: 'Tage: 31',
+      extra: () => 'Diese switch-Anweisung hat keinen default-case. Die Variable tage beginnt mit 31, nur für die kürzeren Monate ändert die switch-Anweisung den Wert.' },
+    { name: 'ohne switch-Ausdruck', var: 't', werte: [-5, 12, 20, 31], ohneAusdruck: true,
+      zeilen: v => ['t := ' + v, 'switch {', 'case t < 0:', E + 'fmt.Println("Frost")', 'case t < 20:', E + 'fmt.Println("kühl")', 'default:', E + 'fmt.Println("warm")', '}'],
+      faelle: [{ zeile: 3, bed: 't < 0', test: v => v < 0, ziel: 4, aus: 'Frost' }, { zeile: 5, bed: 't < 20', test: v => v < 20, ziel: 6, aus: 'kühl' }],
+      standard: { zeile: 7, ziel: 8, aus: 'warm' },
+      extra: () => 'Hinter switch steht kein Ausdruck. Go setzt dafür true ein und sucht den ersten case-Ausdruck, der true ergibt.' },
+    { name: 'mit Strings', var: 'antwort', werte: ['j', 'nein', 'Ja', 'vielleicht'],
+      zeilen: v => ['antwort := ' + q(v), 'switch antwort {', 'case "ja", "j":', E + 'fmt.Println("Zusage")', 'case "nein", "n":', E + 'fmt.Println("Absage")', 'default:', E + 'fmt.Println("unklar")', '}'],
+      faelle: [{ zeile: 3, werte: ['ja', 'j'], ziel: 4, aus: 'Zusage' }, { zeile: 5, werte: ['nein', 'n'], ziel: 6, aus: 'Absage' }],
+      standard: { zeile: 7, ziel: 8, aus: 'unklar' },
+      extra: v => v === 'Ja' ? 'Go unterscheidet Groß- und Kleinbuchstaben. "Ja" ist ein anderer String als "ja". Soll auch "Ja" eine Zusage sein, muss es als eigener case-Ausdruck dastehen.' : 'switch-Ausdruck und case-Ausdrücke haben hier den Typ string.' }
+  ];
+  const VA = { v: 0, w: 1 };
+  function auswerten(V, v) {
+    const marken = {}, saetze = [];
+    let treffer = -2;                                                 // Index des passenden Abschnitts, -1: default-case, -2: nichts
+    for (let i = 0; i < V.faelle.length; i++) {
+      const f = V.faelle[i];
+      if (treffer !== -2) { marken[f.zeile] = 'nicht geprüft'; continue; }
+      if (V.ohneAusdruck) {
+        const b = f.test(v);
+        marken[f.zeile] = String(b);
+        saetze.push('Zeile ' + f.zeile + ': Mit ' + V.var + ' = ' + v + ' ergibt ' + f.bed + ' den Wert ' + b + '.');
+        if (b) treffer = i;
+      } else {
+        const teile = [];
+        for (let k = 0; k < f.werte.length; k++) {
+          const gleich = v === f.werte[k];
+          teile.push(q(v) + ' == ' + q(f.werte[k]) + ' ergibt ' + gleich);
+          if (gleich) { treffer = i; break; }
+        }
+        marken[f.zeile] = treffer === i ? 'passt' : 'passt nicht';
+        saetze.push('Zeile ' + f.zeile + ': ' + teile.join(', ') + '. ' + (treffer === i ? 'Der Abschnitt passt.' : 'Der Abschnitt passt nicht.'));
+      }
+    }
+    let ziel = 0, ausgabe;
+    if (treffer >= 0) {
+      ziel = V.faelle[treffer].ziel; ausgabe = V.faelle[treffer].aus;
+      saetze.push('Go führt den Anweisungsteil in Zeile ' + ziel + ' aus. Damit ist die switch-Anweisung zu Ende.');
+    } else if (V.standard) {
+      treffer = -1; ziel = V.standard.ziel; ausgabe = V.standard.aus;
+      marken[V.standard.zeile] = 'kein case passt';
+      saetze.push('Kein case-Abschnitt passt. Go führt den Anweisungsteil des default-case in Zeile ' + ziel + ' aus.');
+    } else {
+      ausgabe = V.ohneTreffer;
+      saetze.push('Kein case-Abschnitt passt, und es gibt keinen default-case. Die switch-Anweisung tut nichts, tage behält den Wert 31.');
+    }
+    saetze.push(V.extra(v));
+    return { marken: marken, ziel: ziel, ausgabe: ausgabe, saetze: saetze, treffer: treffer };
+  }
+  function zeigeVariante() {
+    const V = VARIANTEN[VA.v], v = V.werte[VA.w], r = auswerten(V, v);
+    el('v-varianten').innerHTML = '<span class="name">Variante:</span>' + VARIANTEN.map((x, i) => '<button type="button" class="wahl' + (i === VA.v ? ' gewaehlt' : '') + '" data-variante="' + i + '">' + esc(x.name) + '</button>').join('');
+    el('v-werte').innerHTML = '<span class="name">Wert von ' + V.var + ':</span>' + V.werte.map((x, i) => '<button type="button" class="wahl code' + (i === VA.w ? ' gewaehlt' : '') + '" data-vwert="' + i + '">' + esc(q(x)) + '</button>').join('');
+    el('v-programm').innerHTML = V.zeilen(v).map((t, i) => li(i + 1, t, i + 1 === r.ziel ? 'aktuell' : '', r.marken[i + 1])).join('');
+    el('v-ausgabe').textContent = r.ausgabe;
+    el('v-text').innerHTML = r.saetze.map(s => '<p>' + esc(s) + '</p>').join('');
+  }
+  function variantenStand() {
+    const V = VARIANTEN[VA.v], v = V.werte[VA.w], r = auswerten(V, v);
+    return ['Gewählt ist die Variante „' + V.name + '“ mit ' + V.var + ' = ' + q(v) + '. Wählbar sind nur die Varianten ' + VARIANTEN.map(x => '„' + x.name + '“ mit den Werten ' + x.werte.map(q).join(', ')).join('; ') + '. Ein Eingabefeld gibt es nicht.',
+      'Das Programm hat diese Zeilen im Rumpf von main: ' + V.zeilen(v).map((t, i) => (i + 1) + ': ' + t.trim()).join(' | '),
+      'Schilder hinter den Zeilen: ' + Object.keys(r.marken).map(z => 'Zeile ' + z + ' „' + r.marken[z] + '“').join(', ') + '.',
+      r.ziel ? 'Gelb markiert ist Zeile ' + r.ziel + ', der Anweisungsteil, den Go ausführt.' : 'Keine Zeile ist gelb markiert, weil kein Anweisungsteil läuft.',
+      'Die Ausgabe des Programms: ' + r.ausgabe].concat(r.saetze.map(s => 'Dazu sagt die Seite: ' + s));
+  }
+
+  // ---------- Schritt 4: Fallstricke ----------
+  // Die Meldungen stammen aus Läufen mit Go 1.26.10. Die Seite zeigt sie ohne Zeilen- und Spaltennummer.
+  const FALLEN = [
+    { name: 'Leerer case-Abschnitt', zeilen: ['tag := 6', 'art := "Werktag"', 'switch tag {', 'case 6:', 'case 7:', E + 'art = "Wochenende"', '}', 'fmt.Println(tag, art)'], ausgabe: '6 Werktag',
+      text: 'Gemeint war: 6 und 7 sind Wochenende. Bei tag gleich 6 passt aber schon case 6:. Sein Anweisungsteil ist leer, und damit ist die switch-Anweisung zu Ende. Anders als in C und Java fällt Go nicht in den nächsten Abschnitt. Richtig ist ein Abschnitt mit beiden Werten: case 6, 7:.' },
+    { name: 'Doppelter Wert', zeilen: ['note := 2', 'switch note {', 'case 1, 2:', E + 'fmt.Println("gut")', 'case 2, 3:', E + 'fmt.Println("mittel")', '}'], meldung: 'duplicate case 2 (constant of type int) in expression switch',
+      text: 'Der Wert 2 steht in zwei case-Abschnitten. Welcher soll gelten? Go lässt die Frage nicht offen und übersetzt das Programm nicht. Die Meldung nennt in einer zweiten Zeile auch die Stelle, an der die 2 zuerst steht (previous case).' },
+    { name: 'Falscher Typ', zeilen: ['stufe := 2', 'switch stufe {', 'case "eins":', E + 'fmt.Println("Anfang")', 'case 2:', E + 'fmt.Println("Mitte")', '}'], meldung: 'cannot convert "eins" (untyped string constant) to type int',
+      text: 'Der switch-Ausdruck stufe hat den Typ int. Go müsste den String "eins" in eine ganze Zahl umwandeln, um ihn zu vergleichen. Das geht nicht. Jeder case-Ausdruck muss den Typ des switch-Ausdrucks haben.' },
+    { name: 'Bedingung hinter switch x', zeilen: ['x := -4', 'switch x {', 'case x < 0:', E + 'fmt.Println("negativ")', 'default:', E + 'fmt.Println("nicht negativ")', '}'], meldung: 'cannot convert x < 0 (untyped bool value) to type int',
+      text: 'Mit switch-Ausdruck vergleicht Go den Wert von x mit jedem case-Ausdruck. x < 0 hat aber den Typ bool, x den Typ int. Für Bedingungen gehört kein Ausdruck hinter switch: Mit switch { statt switch x { gibt das Programm negativ aus.' },
+    { name: 'Weite Bedingung zuerst', zeilen: ['t := -5', 'switch {', 'case t < 25:', E + 'fmt.Println("angenehm")', 'case t < 15:', E + 'fmt.Println("kühl")', 'case t < 0:', E + 'fmt.Println("frostig")', '}'], ausgabe: 'angenehm',
+      text: 'Go nimmt den ersten case-Ausdruck, der true ergibt. Für jede Temperatur unter 25 ist das der erste. Die Abschnitte „kühl“ und „frostig“ erreicht das Programm nie. Go meldet nichts, der Fehler liegt in der Reihenfolge. Richtig ist die engste Bedingung zuerst: t < 0, dann t < 15, dann t < 25.' }
+  ];
+  let falleWahl = 0;
+  function zeigeFalle() {
+    const f = FALLEN[falleWahl];
+    el('s-knoepfe').innerHTML = FALLEN.map((x, i) => '<button type="button" class="wahl' + (i === falleWahl ? ' gewaehlt' : '') + '" data-falle="' + i + '">' + esc(x.name) + '</button>').join('');
+    el('s-programm').innerHTML = f.zeilen.map((t, i) => li(i + 1, t, '', '')).join('');
+    el('s-art').textContent = f.meldung ? 'Meldung des Compilers' : 'Ausgabe';
+    el('s-ergebnis').textContent = f.meldung || f.ausgabe;
+    el('s-ergebnis').classList.toggle('fehler', !!f.meldung);
+    el('s-text').innerHTML = '<p>' + esc(f.text) + '</p>';
+  }
+
+  // ---------- Schritt 5: welche Schreibweise? ----------
+  // Jede Möglichkeit ist mit Go 1.26.10 übersetzt, mit passend deklarierten Variablen davor.
+  const PRAXIS = [
+    { aufgabe: 'Eine Farbe mit festen Werten vergleichen', moeglich: [
+      { name: 'mit else if', code: ['if farbe == "rot" {', E + 'aktion = "halten"', '} else if farbe == "gelb" {', E + 'aktion = "warten"', '} else if farbe == "grün" {', E + 'aktion = "fahren"', '} else {', E + 'aktion = "Ampel prüfen"', '}'],
+        urteil: 'möglich, aber lang', text: 'Go übersetzt den Code. Der Vergleich farbe == steht dreimal da. Wer die Variable umbenennt oder sich vertippt, muss an drei Stellen suchen.' },
+      { name: 'mit switch', code: ['switch farbe {', 'case "rot":', E + 'aktion = "halten"', 'case "gelb":', E + 'aktion = "warten"', 'case "grün":', E + 'aktion = "fahren"', 'default:', E + 'aktion = "Ampel prüfen"', '}'],
+        urteil: 'empfohlen', text: 'farbe steht nur einmal da. In jedem case-Abschnitt steht nur der Wert, mit dem Go vergleicht.' }] },
+    { aufgabe: 'Zwei Werte, gleiche Anweisung', moeglich: [
+      { name: 'zwei Abschnitte', code: ['switch tag {', 'case 6:', 'case 7:', E + 'art = "Wochenende"', 'default:', E + 'art = "Werktag"', '}'],
+        urteil: 'falsch', text: 'Go übersetzt den Code, aber er tut etwas anderes als gedacht. Bei tag gleich 6 ist der Anweisungsteil leer, und art bleibt unverändert. Go fällt nicht in den nächsten Abschnitt.' },
+      { name: 'ein Abschnitt', code: ['switch tag {', 'case 6, 7:', E + 'art = "Wochenende"', 'default:', E + 'art = "Werktag"', '}'],
+        urteil: 'empfohlen', text: 'Beide Werte stehen in einem case-Abschnitt, durch ein Komma getrennt. Der Anweisungsteil steht nur einmal da.' }] },
+    { aufgabe: 'Einen unerwarteten Wert bemerken', moeglich: [
+      { name: 'ohne default', code: ['switch tag {', 'case 1, 2, 3, 4, 5:', E + 'art = "Werktag"', 'case 6, 7:', E + 'art = "Wochenende"', '}'],
+        urteil: 'riskant', text: 'Go übersetzt den Code. Hat tag den Wert 9, passt kein Abschnitt, und art bleibt der leere String. Das Programm läuft weiter, als wäre alles in Ordnung.' },
+      { name: 'mit default', code: ['switch tag {', 'case 1, 2, 3, 4, 5:', E + 'art = "Werktag"', 'case 6, 7:', E + 'art = "Wochenende"', 'default:', E + 'fmt.Println("unbekannter Tag:", tag)', '}'],
+        urteil: 'empfohlen', text: 'Der default-case meldet einen Wert, an den beim Schreiben niemand gedacht hat. Bei tag gleich 9 gibt das Programm unbekannter Tag: 9 aus.' }] },
+    { aufgabe: 'Einen Tarif nach dem Alter wählen', moeglich: [
+      { name: 'weite Bedingung zuerst', code: ['switch {', 'case alter < 18:', E + 'tarif = "ermäßigt"', 'case alter < 6:', E + 'tarif = "frei"', 'default:', E + 'tarif = "voll"', '}'],
+        urteil: 'falsch', text: 'Go übersetzt den Code. Ein Kind mit 4 Jahren bekommt aber den Tarif "ermäßigt", denn schon alter < 18 ergibt true. Den Abschnitt "frei" erreicht das Programm nie.' },
+      { name: 'engste Bedingung zuerst', code: ['switch {', 'case alter < 6:', E + 'tarif = "frei"', 'case alter < 18:', E + 'tarif = "ermäßigt"', 'default:', E + 'tarif = "voll"', '}'],
+        urteil: 'empfohlen', text: 'alter < 6 schließt nur einen Teil der Werte von alter < 18 ein und steht deshalb oben. Ein Kind mit 4 Jahren fährt frei.' },
+      { name: 'mit else if', code: ['if alter < 6 {', E + 'tarif = "frei"', '} else if alter < 18 {', E + 'tarif = "ermäßigt"', '} else {', E + 'tarif = "voll"', '}'],
+        urteil: 'auch gut', text: 'Die Kette aus else if tut das Gleiche. Bei Bedingungen ist es eine Frage des Geschmacks, ob du switch oder if schreibst. Auch hier steht die engste Bedingung zuerst.' }] }
+  ];
+  const PR = { aufgabe: 0, wahl: 0 };
+  function zeigePraxis() {
+    const a = PRAXIS[PR.aufgabe], m = a.moeglich[PR.wahl];
+    el('p-aufgaben').innerHTML = PRAXIS.map((x, i) => '<button type="button" class="wahl' + (i === PR.aufgabe ? ' gewaehlt' : '') + '" data-paufgabe="' + i + '">' + esc(x.aufgabe) + '</button>').join('');
+    el('p-moeglichkeiten').innerHTML = a.moeglich.map((x, i) => '<button type="button" class="wahl' + (i === PR.wahl ? ' gewaehlt' : '') + '" data-pwahl="' + i + '">' + esc(x.name) + '</button>').join('');
+    el('p-code').textContent = m.code.join(NL);
+    el('p-go').textContent = 'ja';
+    el('p-urteil').textContent = m.urteil;
+    el('p-urteil').classList.toggle('fehler', m.urteil === 'falsch' || m.urteil === 'riskant');
+    el('p-text').innerHTML = '<p>' + esc(m.text) + '</p>';
+  }
+
+  // ---------- Reiter ----------
+  // Jede Stufe hat eine eigene Adresse, zum Beispiel …interaktiv.html#varianten
+  const ANKER = ['stand', 'worum', 'form', 'ablauf', 'varianten', 'fallstricke', 'praxis', 'quiz', 'ausprobieren', 'kurstext'];
+  let aktuell = 0;                                                     // Nummer der sichtbaren Stufe
+  function zeigeStufe(nummer, nachOben) {
+    const gewechselt = nummer !== aktuell;
+    aktuell = nummer;
+    if (gewechselt) Kurslotse.schrittGewechselt();                     // die Antworten gehören zum Schritt davor
+    document.querySelectorAll('.stufe').forEach(s => s.classList.toggle('active', s.id === 'stufe-' + nummer));
+    document.querySelectorAll('.tab').forEach(k => k.classList.toggle('active', Number(k.dataset.stufe) === nummer));
+    if (nachOben) {
+      history.replaceState(null, '', '#' + ANKER[nummer]);
+      (function () { const r = document.querySelector('.tabs'); if (r && r.getBoundingClientRect().top < 0) r.scrollIntoView({ behavior: 'smooth', block: 'start' }); })();
+    }
+  }
+  const stufeAusAdresse = () => Math.max(0, ANKER.indexOf(location.hash.slice(1)));
+  window.addEventListener('hashchange', () => zeigeStufe(stufeAusAdresse(), false));
+
+  // ---------- Bedienung ----------
+  document.addEventListener('click', ev => {
+    const t = ev.target;
+    let k;
+    if ((k = t.closest('[data-stufe], [data-gehe]'))) {
+      zeigeStufe(Number(k.dataset.stufe !== undefined ? k.dataset.stufe : k.dataset.gehe), true);
+      return;
+    }
+    if ((k = t.closest('[data-teil]'))) { teilWahl = Number(k.dataset.teil); zeigeForm(); }
+    else if ((k = t.closest('[data-platz]'))) { AB.p = Number(k.dataset.platz); AB.k = 0; zeigeAblauf(); }
+    else if ((k = t.closest('[data-ablauf]'))) tuAblauf(k.dataset.tu);
+    else if ((k = t.closest('[data-variante]'))) { VA.v = Number(k.dataset.variante); VA.w = 0; zeigeVariante(); }
+    else if ((k = t.closest('[data-vwert]'))) { VA.w = Number(k.dataset.vwert); zeigeVariante(); }
+    else if ((k = t.closest('[data-falle]'))) { falleWahl = Number(k.dataset.falle); zeigeFalle(); }
+    else if ((k = t.closest('[data-paufgabe]'))) { PR.aufgabe = Number(k.dataset.paufgabe); PR.wahl = 0; zeigePraxis(); }
+    else if ((k = t.closest('[data-pwahl]'))) { PR.wahl = Number(k.dataset.pwahl); zeigePraxis(); }
+    else return;
+    Kurslotse.standGeaendert();
+  });
+
+  // ---------- Schritt 7: selbst ausprobieren ----------
+  // Eingerückt mit Tabulatoren wie im Editor. Was Go 1.26.10 meldet oder ausgibt.
+  const PROG = zeilen => 'package main' + NL + NL + 'import "fmt"' + NL + NL + 'func main() {' + NL + zeilen.map(z => TAB + z + NL).join('') + '}' + NL;
+  const T = TAB;
+  const probe = Ausprobieren.einrichten({
+    ziel: el('werkstatt'),
+    reiter: document.querySelector('.tab[data-stufe="8"]'),
+    fassungen: [
+      { name: 'Note aus Punktzahl', code: PROG(['punkte := 73', 'var note string', 'switch {', 'case punkte >= 90:', T + 'note = "sehr gut"', 'case punkte >= 80:', T + 'note = "gut"', 'case punkte >= 70:', T + 'note = "befriedigend"', 'case punkte >= 50:', T + 'note = "ausreichend"', 'default:', T + 'note = "nicht bestanden"', '}', 'fmt.Println(punkte, "Punkte:", note)']),
+        ergebnis: { ausgabe: '73 Punkte: befriedigend' + NL } },
+      { name: 'Note über Zehner', code: PROG(['punkte := 73', 'var note string', 'switch punkte / 10 {', 'case 10, 9:', T + 'note = "sehr gut"', 'case 8:', T + 'note = "gut"', 'case 7:', T + 'note = "befriedigend"', 'case 6, 5:', T + 'note = "ausreichend"', 'default:', T + 'note = "nicht bestanden"', '}', 'fmt.Println(punkte, "Punkte:", note)']),
+        ergebnis: { ausgabe: '73 Punkte: befriedigend' + NL } },
+      { name: 'Reihenfolge vertauscht', code: PROG(['punkte := 95', 'var note string', 'switch {', 'case punkte >= 50:', T + 'note = "ausreichend"', 'case punkte >= 70:', T + 'note = "befriedigend"', 'case punkte >= 80:', T + 'note = "gut"', 'case punkte >= 90:', T + 'note = "sehr gut"', 'default:', T + 'note = "nicht bestanden"', '}', 'fmt.Println(punkte, "Punkte:", note)']),
+        ergebnis: { ausgabe: '95 Punkte: ausreichend' + NL } },
+      { name: 'Bedingung nach switch punkte', code: PROG(['punkte := 73', 'var note string', 'switch punkte {', 'case punkte >= 90:', T + 'note = "sehr gut"', 'case punkte >= 80:', T + 'note = "gut"', 'case punkte >= 70:', T + 'note = "befriedigend"', 'case punkte >= 50:', T + 'note = "ausreichend"', 'default:', T + 'note = "nicht bestanden"', '}', 'fmt.Println(punkte, "Punkte:", note)']),
+        ergebnis: { meldungen: ['.' + BS + 'main.go:9:7: cannot convert punkte >= 90 (untyped bool value) to type int', '.' + BS + 'main.go:11:7: cannot convert punkte >= 80 (untyped bool value) to type int', '.' + BS + 'main.go:13:7: cannot convert punkte >= 70 (untyped bool value) to type int', '.' + BS + 'main.go:15:7: cannot convert punkte >= 50 (untyped bool value) to type int'] } }
+    ],
+    beiAenderung: () => { if (aktuell === 8) Kurslotse.standGeaendert(); }
+  });
+
+  // ---------- Schritt 6: Quiz ----------
+  // f: Frage, c: Code zur Frage, a: Antworten, r: Index der richtigen Antwort, l: Begründung
+  const FRAGEN = [
+    { f: 'Was gibt das Programm aus? Die Zeilen stehen im Rumpf von main.', c: ['n := 4', 'switch n {', 'case 1, 2:', E + 'fmt.Println("klein")', 'case 3, 4, 5:', E + 'fmt.Println("mittel")', 'default:', E + 'fmt.Println("groß")', '}'].join(NL),
+      a: ['klein', 'mittel', 'mittel und in der nächsten Zeile groß', 'groß'], r: 1,
+      l: 'Der Wert 4 steht im zweiten case-Abschnitt. Go führt dessen Anweisungsteil aus und beendet die switch-Anweisung. In den default-case fällt Go nicht hinein.' },
+    { f: 'Was gibt das Programm aus? Die Zeilen stehen im Rumpf von main.', c: ['t := 8', 'switch {', 'case t > 0:', E + 'fmt.Println("plus")', 'case t > 5:', E + 'fmt.Println("über 5")', 'default:', E + 'fmt.Println("sonst")', '}'].join(NL),
+      a: ['plus', 'über 5', 'plus und in der nächsten Zeile über 5', 'sonst'], r: 0,
+      l: 'Schon die erste Bedingung 8 > 0 ergibt true. Go führt ihren Anweisungsteil aus und prüft t > 5 nicht mehr, obwohl auch diese Bedingung true ergäbe.' },
+    { f: 'n hat den Typ int. Welche switch-Anweisung übersetzt Go nicht?',
+      a: ['switch n { case 1, 2: … case 3: … }', 'switch n { case 1, 2: … case 2, 3: … }', 'switch n { default: … case 1: … }', 'switch n { case 1: … case 2: … } ohne default-case'], r: 1,
+      l: 'Der Wert 2 steht in zwei case-Abschnitten. Go meldet: duplicate case 2 (constant of type int) in expression switch. Der default-case darf an jeder Stelle stehen und darf fehlen.' },
+    { f: 'Was gibt das Programm aus? Die Zeilen stehen im Rumpf von main.', c: ['farbe := "blau"', 'text := "?"', 'switch farbe {', 'case "rot":', E + 'text = "stop"', 'case "grün":', E + 'text = "los"', '}', 'fmt.Println(text)'].join(NL),
+      a: ['?', 'eine leere Zeile', 'los', 'Go übersetzt das Programm nicht.'], r: 0,
+      l: 'Kein case-Ausdruck passt zu "blau", und es gibt keinen default-case. Die switch-Anweisung tut nichts, text behält den Wert "?".' }
+  ];
+  const Q = { wahl: [] };
+  function zeichneQuiz() {
+    el('quiz').innerHTML = FRAGEN.map((qu, i) => {
+      const w = Q.wahl[i];
+      return '<div class="qfrage"><h3>Frage ' + (i + 1) + ': ' + esc(qu.f) + '</h3>' + (qu.c ? '<pre>' + esc(qu.c) + '</pre>' : '') + '<div class="qwahl">' +
+        qu.a.map((t, k) => '<button type="button" data-frage="' + i + '" data-antwort="' + k + '" class="' + (w === undefined ? '' : k === qu.r ? 'richtig' : k === w ? 'falsch' : '') + '"' + (w === undefined ? '' : ' disabled') + '>' + 'ABCD'[k] + ') ' + esc(t) + '</button>').join('') + '</div>' +
+        (w === undefined ? '' : '<div class="qloesung">' + (w === qu.r ? 'Richtig. ' : 'Falsch, richtig ist ' + 'ABCD'[qu.r] + '. ') + esc(qu.l) + '</div>') + '</div>';
+    }).join('');
+  }
+  el('quiz').addEventListener('click', ev => {
+    const k = ev.target.closest('[data-frage]');
+    if (!k || Q.wahl[k.dataset.frage] !== undefined) return;
+    Q.wahl[k.dataset.frage] = Number(k.dataset.antwort);
+    zeichneQuiz();
+    Kurslotse.standGeaendert();
+  });
+  function quizStand() {
+    const t = ['Der Schritt zeigt vier Fragen mit je vier Antworten. Nach einem Klick auf eine Antwort steht darunter, ob sie stimmt und warum. Eine Antwort lässt sich nicht ändern, bis die Seite neu geladen wird.'];
+    FRAGEN.forEach((qu, i) => {
+      const w = Q.wahl[i];
+      t.push('Frage ' + (i + 1) + ': ' + qu.f + (qu.c ? ' Code: ' + qu.c.split(NL).map(z => z.trim()).join(' ; ') : '') + ' Antworten: ' + qu.a.map((x, k) => 'ABCD'[k] + ') ' + x).join(', ') + '. ' +
+        (w === undefined ? 'Noch nicht beantwortet. Die Lösung nennt die Leiste nicht, sie gibt einen Hinweis.' : 'Gewählt: ' + 'ABCD'[w] + ', ' + (w === qu.r ? 'richtig.' : 'falsch, richtig ist ' + 'ABCD'[qu.r] + '.') + ' Begründung auf der Seite: ' + qu.l));
+    });
+    return t;
+  }
+  zeichneQuiz();
+
+  // ---------- Kurslotse ----------
+  // Der Dialog selbst steht in kurslotse.js. Hier steht, was nur diese Seite weiß.
+  const SCHRITTE = ['Wo wir stehen', 'Worum es geht', 'Schritt 1: Form', 'Schritt 2: Ablauf', 'Schritt 3: Varianten', 'Schritt 4: Fallstricke', 'Schritt 5: Aus der Praxis', 'Schritt 6: Quiz', 'Schritt 7: Selbst ausprobieren', 'Schritt 8: Bezug zum Kurstext'];
+
+  // Der Stand der Demo in Sätzen, wie ihn das Sprachmodell lesen soll
+  function stand() {
+    if (aktuell === 0) return ['Dieser Schritt hat keine Demo. Er stellt vier Fragen zum Vorwissen aus den Lektionen „Die if-Anweisung“, „Wahrheitswerte“, „Strings“ und „Variablen“, jede mit einer aufklappbaren Auflösung.'];
+    if (aktuell === 1) return ['Dieser Schritt hat keine Demo. In diesem Schritt lässt sich nichts ausprobieren.'];
+    if (aktuell === 2) {
+      const t = TEILE[teilWahl];
+      return ['Die Demo zeigt eine feste switch-Anweisung zur Ampel: ' + FORM.map((z, i) => (i + 1) + ': ' + z.trim()).join(' | '),
+        'Gewählt ist der Begriff „' + t.name + '“. Gelb markiert sind: ' + t.marken.map(m => 'in Zeile ' + m[0] + ' ' + m[1]).join(', ') + '.',
+        'Dazu sagt die Seite: ' + t.text,
+        'Wählbar sind nur die Begriffe ' + TEILE.map(x => '„' + x.name + '“').join(', ') + '.'];
+    }
+    if (aktuell === 3) return ablaufStand();
+    if (aktuell === 4) return variantenStand();
+    if (aktuell === 5) {
+      const f = FALLEN[falleWahl];
+      return ['Gewählt ist das Programm „' + f.name + '“ mit diesen Zeilen im Rumpf von main: ' + f.zeilen.map((t, i) => (i + 1) + ': ' + t.trim()).join(' | '),
+        f.meldung ? 'Go übersetzt das Programm nicht. Die Meldung des Compilers: ' + f.meldung : 'Go übersetzt das Programm. Die Ausgabe ist: ' + f.ausgabe,
+        'Dazu sagt die Seite: ' + f.text,
+        'Wählbar sind nur die Programme ' + FALLEN.map(x => '„' + x.name + '“').join(', ') + '. Ein Eingabefeld gibt es nicht.'];
+    }
+    if (aktuell === 6) {
+      const a = PRAXIS[PR.aufgabe], m = a.moeglich[PR.wahl];
+      return ['Gewählt ist die Aufgabe „' + a.aufgabe + '“ und die Möglichkeit „' + m.name + '“: ' + m.code.map(z => z.trim()).join(' ; '),
+        'Go übersetzt sie. Die Einschätzung der Seite nach den Faustregeln: ' + m.urteil + '.',
+        'Dazu sagt die Seite: ' + m.text,
+        'Die Aufgaben: ' + PRAXIS.map(x => '„' + x.aufgabe + '“ mit den Möglichkeiten ' + x.moeglich.map(y => '„' + y.name + '“ (' + y.urteil + ')').join(', ')).join('; ') + '.'];
+    }
+    if (aktuell === 7) return quizStand();
+    if (aktuell === 8) return probe.stand();
+    return ['Dieser Schritt hat keine Demo. Er ordnet die Schritte der Lektion dem Kurstext zu.'];
+  }
+  // Der Stand in einer Zeile, sie steht über dem Eingabefeld des Dialogs
+  function kurz() {
+    if (aktuell === 2) return 'Begriff: ' + TEILE[teilWahl].name;
+    if (aktuell === 3) return 'platz = ' + AB.p + ', Zeile ' + ablaufSchritte(AB.p)[AB.k].z;
+    if (aktuell === 4) return VARIANTEN[VA.v].name + ', ' + VARIANTEN[VA.v].var + ' = ' + q(VARIANTEN[VA.v].werte[VA.w]);
+    if (aktuell === 5) return FALLEN[falleWahl].name;
+    if (aktuell === 6) return PRAXIS[PR.aufgabe].aufgabe + ': ' + PRAXIS[PR.aufgabe].moeglich[PR.wahl].name;
+    if (aktuell === 7) return Q.wahl.filter(w => w !== undefined).length + ' von ' + FRAGEN.length + ' Fragen beantwortet';
+    if (aktuell === 8) return probe.kurz();
+    return '';
+  }
+
+  zeigeForm(); zeigeAblauf(); zeigeVariante(); zeigeFalle(); zeigePraxis();
+  zeigeStufe(stufeAusAdresse(), false);
+  Kurslotse.einrichten({
+    titel: 'Die switch-Anweisung',
+    thema: 'switch-Anweisung, Mehrfachverzweigung, switch-Ausdruck, case-Abschnitt, case-Ausdruck, Anweisungsteil, default-case, switch ohne switch-Ausdruck, kein Durchfallen, Note aus einer Punktzahl',
+    bezug: 'Kurstext v3.0.6, Abschnitt 5.5.2, Seiten 133–137',
+    beschreibung: '../kurslotse/kap5-anweisungen/go_k5_switch_anweisung_interaktiv.md',
+    reiter: () => ANKER[aktuell],
+    schritt: () => SCHRITTE[aktuell],
+    sichtbar: () => el('stufe-' + aktuell),
+    stand: stand,
+    kurz: kurz,
+    beispiel: 'Warum prüft Go die case-Abschnitte unter dem Treffer nicht mehr?'
+  });
+})();
+</script>
+</body>
+</html>

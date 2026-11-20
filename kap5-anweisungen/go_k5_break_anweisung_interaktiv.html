@@ -1,0 +1,877 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="abschnitt" content="5.5.3.3">
+  <title>Die break-Anweisung in Go</title>
+  <link rel="stylesheet" href="../stil.css">
+  <style>
+    :root { --bg:#f7f9fc;--card:#fff;--text:#1f2937;--muted:#4b5563;--line:#e5e7eb;--accent:#0f766e;--an:#0f766e;--an-bg:#d1fae5;--neu:#1e40af;--neu-bg:#dbeafe;--rot:#dc2626;--highlight:#fef3c7;--aktiv:#fbbf24; }
+    .container { max-width:1200px; }
+    .hero p { opacity:.96; }
+    h3 { margin:18px 0 8px; }
+    code { color:inherit;font-family:Consolas,"Courier New",monospace;font-size:.92rem; }
+    pre { margin:10px 0;background:#1e293b;color:#e2e8f0;border-radius:8px;padding:14px;font-family:Consolas,monospace;font-size:.95rem;line-height:1.5;white-space:pre;overflow-x:auto; }
+    .hinweis { margin:12px 0; }
+    .frage { border-left:4px solid #1e40af;background:#eff6ff;border-radius:8px;padding:12px 14px;margin:12px 0; }
+    .frage ol { margin:6px 0 0; }
+    .frage li { margin:6px 0; }
+    button { border:1px solid var(--line);border-radius:8px;padding:9px 14px;font-weight:600;cursor:pointer;font-size:.95rem;background:#f3f4f6;color:#111827;font-family:inherit; }
+    button:hover { background:#e5e7eb; }
+    button.aktiv { background:var(--accent);color:#fff;border-color:var(--accent); }
+    button.wahl.gewaehlt { background:var(--an-bg);border-color:var(--an); }
+    button:disabled { opacity:.5;cursor:default; }
+    button.code { font-family:Consolas,monospace;white-space:pre;text-align:left; }
+    button:focus-visible,a:focus-visible { outline:2px solid var(--accent);outline-offset:2px; }
+    .zeile { display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0; }
+    .zeile .name { color:var(--muted);font-size:.95rem;min-width:7.5em; }
+    .tabellenrahmen { overflow-x:auto; }
+    table.text { margin:12px 0;font-size:.95rem; }
+    table.text th,table.text td { vertical-align:top; }
+    table.text th { font-weight:600; }
+    table.text td code { white-space:nowrap; }
+    .legende { color:var(--muted);font-size:.88rem;margin-top:8px; }
+    .konsole { background:#111827;color:#f9fafb;border-radius:8px;padding:10px 14px;font-family:Consolas,"Courier New",monospace;white-space:pre;overflow-x:auto;min-height:1.6em;margin:8px 0; }
+    .unterschrift { font-weight:600;margin:10px 0 0; }
+    .auskunft { border-left:4px solid var(--accent);background:#f0fdfa;border-radius:8px;padding:12px 14px;margin:12px 0; }
+    .auskunft p { margin:0 0 6px; } .auskunft p:last-child { margin-bottom:0; }
+    .falle { border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:12px 0;background:#fff; }
+    .falle h3 { margin:0 0 6px; }
+    .feld { display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:12px 0;padding:12px 14px;background:#f8fafc;border:1px solid var(--line);border-radius:8px;font-size:.95rem; }
+    .feld .was { color:var(--muted); }
+    .feld .wie { font-family:Consolas,"Courier New",monospace;font-weight:600;white-space:pre-wrap;overflow-wrap:anywhere; }
+    .feld .wie.fehler { color:#b91c1c; }
+
+    /* Programm mit Zeilennummern. Grüner Strich: Die Zeile ist schon gelaufen. Gelb: Hier steht der Lauf. */
+    .programm { margin:12px 0;background:#1e293b;border-radius:8px;padding:10px 0;font-family:Consolas,"Courier New",monospace;font-size:1rem;line-height:1.7;list-style:none;overflow-x:auto; }
+    .programm li { margin:0;padding:1px 14px 1px 0;color:#e2e8f0;border-left:4px solid transparent;white-space:pre; }
+    .programm li .nr { display:inline-block;width:2.6em;padding-right:.9em;text-align:right;color:#64748b;user-select:none; }
+    .programm li.war { border-left-color:#34d399; }
+    .programm li.aktuell { background:#334155;border-left-color:var(--aktiv);font-weight:700; }
+
+    /* Die Variablen als Kästen. Gelb: im letzten Schritt geändert. */
+    .speicher { display:flex;flex-wrap:wrap;gap:10px;margin:12px 0;min-height:2.6em; }
+    .speicher .kasten { min-width:110px;display:flex;justify-content:space-between;gap:14px;background:#fff;border:2px solid var(--neu);border-radius:8px;padding:8px 12px;font-family:Consolas,"Courier New",monospace;font-size:1.05rem; }
+    .speicher .kasten.neu { background:var(--highlight);border-color:var(--aktiv); }
+    .speicher .kasten b { font-weight:700; }
+    .speicher .leer { color:var(--muted);font-size:.95rem;align-self:center; }
+
+    /* Quiz */
+    .qfrage { border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:12px 0;background:#fff; }
+    .qfrage h3 { margin:0 0 8px;font-size:1rem; }
+    .qwahl { display:grid;gap:6px; }
+    .qwahl button { text-align:left;font-weight:400; }
+    .qwahl button.richtig { background:var(--an-bg);border-color:var(--an); }
+    .qwahl button.falsch { background:#fef2f2;border-color:var(--rot); }
+    .qloesung { margin-top:8px;padding:8px 12px;border-radius:8px;background:#f8fafc;border-left:4px solid var(--accent); }
+    @media (max-width:600px) {
+      table.text th,table.text td { padding:6px 6px; }
+      .feld { grid-template-columns:1fr;gap:2px; }
+      .feld .was { margin-top:6px; }
+      .programm { font-size:.92rem; }
+      .programm li .nr { width:2em;padding-right:.6em; }
+    }
+
+    /* Reiter und Stufen: sichtbar ist immer nur eine Stufe */
+    .tabs { display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px; }
+    .tab:hover { background:#ecfdf5; }
+    .tab.active { background:var(--accent);color:#fff;border-color:var(--accent); }
+    .stufe { display:none; }
+    .stufe.active { display:block; }
+    .nav { display:flex;justify-content:space-between;gap:10px;margin:6px 0 18px; }
+    .zurueck { display:inline-block;margin:4px 0 24px;color:var(--muted);font-size:.95rem; }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <div class="hero">
+    <h1>Die break-Anweisung</h1>
+    <p>Die Lektion zeigt, wie die Anweisung <code>break</code> eine Schleife mitten im Schleifenrumpf verlässt, was sie in geschachtelten Schleifen sowie in einer switch-Anweisung bewirkt und wann eine Schleife besser ohne sie auskommt.</p>
+  </div>
+
+  <div class="tabs" id="tabs">
+    <button type="button" class="tab active" data-stufe="0">Wo wir stehen</button>
+    <button type="button" class="tab" data-stufe="1">Worum es geht</button>
+    <button type="button" class="tab" data-stufe="2">1 Form</button>
+    <button type="button" class="tab" data-stufe="3">2 Ablauf</button>
+    <button type="button" class="tab" data-stufe="4">3 Varianten</button>
+    <button type="button" class="tab" data-stufe="5">4 Fallstricke</button>
+    <button type="button" class="tab" data-stufe="6">5 Aus der Praxis</button>
+    <button type="button" class="tab" data-stufe="7">6 Quiz</button>
+    <button type="button" class="tab" data-stufe="8">7 Selbst ausprobieren</button>
+    <button type="button" class="tab" data-stufe="9">8 Bezug zum Kurstext</button>
+  </div>
+
+  <section class="stufe active" id="stufe-0">
+    <div class="card">
+      <h2>Wo wir stehen</h2>
+      <p>Diese Lektion baut auf den beiden Lektionen zur for-Anweisung, auf der Lektion zur switch-Anweisung und auf der Lektion zu den Ganzzahlen auf. Beantworte die vier Fragen, bevor du weitergehst. Fällt dir eine Antwort nicht ein, führt dich der Hinweis zur passenden Lektion. Die Zeilen stehen jeweils im Rumpf von <code>main</code>.</p>
+      <div class="frage"><strong>Was du schon kennst</strong>
+        <ol>
+          <li>Was gibt das Programm aus?
+            <pre>n := 2
+for n &lt; 50 {
+    n *= 3
+}
+fmt.Println(n)</pre>
+            <details><summary>Auflösung</summary>54. Vor jedem Schleifendurchlauf prüft Go die Schleifenbedingung <code>n &lt; 50</code>. <code>n</code> wächst von 2 über 6 und 18 auf 54. Erst dann ergibt die Bedingung <code>false</code>, und die Schleife endet. Das zeigt die Lektion <a href="go_k5_for_schleife_bedingung_interaktiv.html">for mit Bedingung</a>.</details></li>
+          <li>Welche Zahlen gibt das Programm aus, und wann endet die Schleife?
+            <pre>for i := 10; i &gt; 0; i -= 4 {
+    fmt.Println(i)
+}</pre>
+            <details><summary>Auflösung</summary>10, 6 und 2. Die Init-Anweisung <code>i := 10</code> läuft einmal am Anfang. Nach jedem Schleifendurchlauf läuft die Post-Anweisung <code>i -= 4</code>, danach prüft Go die Schleifenbedingung. Nach der 2 hat <code>i</code> den Wert −2, und <code>i &gt; 0</code> ergibt <code>false</code>. Das zeigt die Lektion <a href="go_k5_for_schleife_klausel_interaktiv.html">for mit for-Klausel</a>.</details></li>
+          <li>Was gibt das Programm aus? Läuft Go nach <code>case 2</code> im nächsten case-Abschnitt weiter?
+            <pre>note := 2
+switch note {
+case 1:
+    fmt.Println("sehr gut")
+case 2:
+    fmt.Println("gut")
+case 3:
+    fmt.Println("befriedigend")
+}</pre>
+            <details><summary>Auflösung</summary>Das Programm gibt <code>gut</code> aus. Go führt nur den passenden case-Abschnitt aus und verlässt danach die switch-Anweisung. Ein case-Abschnitt braucht dafür in Go kein <code>break</code>. Das zeigt die Lektion <a href="go_k5_switch_anweisung_interaktiv.html">Die switch-Anweisung</a>.</details></li>
+          <li>Das Programm kennst du aus der Lektion zu den Ganzzahlen. Es gibt <code>-128</code> aus, ohne zu warnen. Was könnte eine Schleife mit <code>break</code> daran verbessern?
+            <pre>var a int8 = 127
+a = a + 1
+fmt.Println(a)
+fmt.Printf("%d %b %x&#92;n", a, a, a)</pre>
+            <details><summary>Auflösung</summary>Go meldet einen Überlauf nicht, das Programm rechnet mit dem falschen Wert weiter. Mit einer Schleife kann ein Programm Schritt für Schritt rechnen und jedes Ergebnis prüfen. Passt ein Wert nicht mehr in den Typ, gibt es eine Warnung aus und verlässt die Schleife mit <code>break</code>. Genau das tut dein Programm in Schritt 7. Das Programm oben steht in der Lektion <a href="../kap4-primitive-datentypen/go_k4_ganzzahlen_typen_interaktiv.html#ausprobieren">Ganzzahlen: Typen, Vorzeichen, Überlauf</a> unter „Selbst ausprobieren“.</details></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" disabled>Zurück</button>
+      <button type="button" class="knopf aktiv" data-gehe="1">Weiter zu „Worum es geht“</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-1">
+    <div class="card">
+      <h2>Worum es geht</h2>
+      <p>Eine Schleife endet, wenn ihre Schleifenbedingung <code>false</code> ergibt. Go prüft diese Bedingung aber nur vor jedem Schleifendurchlauf. Manchmal stellt ein Programm erst mitten im Schleifenrumpf fest, dass weitere Schleifendurchläufe keinen Sinn haben. Dann soll die Schleife sofort enden.</p>
+      <p>Dafür gibt es die <strong>break-Anweisung</strong>. Sie verlässt die Schleife an der Stelle, an der sie steht. Am Ende berechnest du damit Fakultäten, bis das Ergebnis nicht mehr in den Typ passt, und brichst rechtzeitig ab.</p>
+
+      <h3>Wie die Lektion vorgeht</h3>
+      <p>Die Lektion hat sieben Schritte:</p>
+      <ul>
+        <li><strong>Schritt 1, Form:</strong> wie <code>break</code> geschrieben wird und wo es stehen darf.</li>
+        <li><strong>Schritt 2, Ablauf:</strong> was Go Zeile für Zeile tut, wenn es auf <code>break</code> trifft.</li>
+        <li><strong>Schritt 3, Varianten:</strong> <code>break</code> in einer for-Anweisung ohne Bedingung, in geschachtelten Schleifen und in einer switch-Anweisung.</li>
+        <li><strong>Schritt 4, Fallstricke:</strong> drei Programme, die anders laufen als erwartet.</li>
+        <li><strong>Schritt 5, Aus der Praxis:</strong> wann <code>break</code> passt und wann eine Schleife ohne <code>break</code> besser ist.</li>
+        <li><strong>Schritt 6, Quiz:</strong> vier Fragen zu dieser Lektion.</li>
+        <li><strong>Schritt 7, Selbst ausprobieren:</strong> Fakultäten berechnen, bis der Typ überläuft.</li>
+      </ul>
+
+      <div class="hinweis">Auf dieser HTML-Seite läuft kein Go, der Browser rechnet. Die Programme und ihre Ausgaben sind mit Go 1.26 geprüft.</div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="0">Zurück zu „Wo wir stehen“</button>
+      <button type="button" class="knopf aktiv" data-gehe="2">Weiter zu Schritt 1</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-2">
+    <div class="card">
+      <h2>Schritt 1: Form</h2>
+      <p>Die break-Anweisung besteht nur aus dem Schlüsselwort <code>break</code>. Meist steht sie im Block einer if-Anweisung im Schleifenrumpf:</p>
+      <pre>for i := 1; i &lt;= 5; i++ {
+    if i == 3 {
+        break
+    }
+    fmt.Println(i)
+}</pre>
+      <p>Für die Form gelten drei Regeln:</p>
+      <ul>
+        <li><strong>Allein:</strong> Hinter <code>break</code> steht nichts weiter, keine Zahl und keine Klammer.</li>
+        <li><strong>Kleingeschrieben:</strong> <code>break</code> ist ein Schlüsselwort. Go unterscheidet Groß- und Kleinschreibung.</li>
+        <li><strong>Nur in einer Schleife oder einer switch-Anweisung:</strong> Außerhalb übersetzt Go das Programm nicht. Eine if-Anweisung allein lässt sich mit <code>break</code> nicht verlassen.</li>
+      </ul>
+      <p>Trifft Go auf <code>break</code>, verlässt es die Schleife sofort. Was im Schleifenrumpf noch folgt, läuft nicht mehr. Im Beispiel oben gibt das Programm deshalb nur 1 und 2 aus.</p>
+
+      <h3>Ausprobieren: was in Zeile 3 stehen darf</h3>
+      <p>Die Zeilen 1, 2 und 4 bis 7 stehen fest. Wähle Zeile 3. Darunter steht, wie Go darauf reagiert.</p>
+      <div class="zeile" id="f-knoepfe">
+        <button type="button" class="wahl code" data-form="0">break</button>
+        <button type="button" class="wahl code" data-form="1">i = 5</button>
+        <button type="button" class="wahl code" data-form="2">break 3</button>
+        <button type="button" class="wahl code" data-form="3">Break</button>
+      </div>
+      <ol class="programm" id="f-programm"></ol>
+      <div class="feld">
+        <span class="was" id="f-art"></span><span class="wie" id="f-ergebnis"></span>
+      </div>
+      <div class="auskunft" id="f-text"></div>
+
+      <div class="frage"><strong>Teste dich</strong>
+        <ol>
+          <li>Was gibt das Programm aus?
+            <pre>for i := 1; i &lt;= 10; i++ {
+    if i == 4 {
+        break
+    }
+    fmt.Println(i * i)
+}</pre>
+            <details><summary>Auflösung</summary>1, 4 und 9, jede Zahl in einer eigenen Zeile. Bei <code>i</code> gleich 4 verlässt <code>break</code> die Schleife, bevor 16 ausgegeben wird.</details></li>
+          <li>Übersetzt Go dieses Programm?
+            <pre>x := 7
+if x &gt; 5 {
+    break
+}
+fmt.Println(x)</pre>
+            <details><summary>Auflösung</summary>Nein. Um das <code>break</code> herum gibt es keine Schleife und keine switch-Anweisung. Go meldet <code>break is not in a loop, switch, or select</code>. Die select-Anweisung gehört nicht zum Stoff des Kurses.</details></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="1">Zurück zu „Worum es geht“</button>
+      <button type="button" class="knopf aktiv" data-gehe="3">Weiter zu Schritt 2</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-3">
+    <div class="card">
+      <h2>Schritt 2: Ablauf</h2>
+      <p>Eine for-Anweisung mit for-Klausel läuft ohne <code>break</code> so ab: Init-Anweisung ausführen, Bedingung prüfen, Schleifenrumpf abarbeiten, Post-Anweisung ausführen, Bedingung erneut prüfen und so fort. Ergibt die Bedingung <code>false</code>, setzt Go hinter der for-Anweisung fort.</p>
+      <p>Trifft Go im Schleifenrumpf auf <code>break</code>, geschieht zweierlei:</p>
+      <ul>
+        <li><strong>Der Schleifenrumpf endet sofort.</strong> Die Anweisungen, die im Rumpf noch folgen, laufen in diesem Schleifendurchlauf nicht mehr.</li>
+        <li><strong>Die for-Anweisung endet sofort.</strong> Auch die Post-Anweisung läuft nicht mehr, und Go prüft die Schleifenbedingung nicht noch einmal.</li>
+      </ul>
+      <p>Go setzt dann mit der ersten Anweisung hinter der for-Anweisung fort. Die Laufvariable aus der Init-Anweisung gibt es dort nicht mehr; sie gehört zur for-Anweisung.</p>
+
+      <h3>Ausprobieren: Zeile für Zeile</h3>
+      <p>Wähle ein Programm und klicke auf „Nächster Schritt“. Die Kästen zeigen die Werte der Variablen nach jedem Schritt.</p>
+      <div class="zeile" id="a-wahl"></div>
+      <ol class="programm" id="a-programm"></ol>
+      <div class="zeile">
+        <button type="button" class="aktiv" data-ablauf="a" data-tu="weiter" id="a-weiter">Nächster Schritt</button>
+        <button type="button" data-ablauf="a" data-tu="zurueck" id="a-zurueck">Einen Schritt zurück</button>
+        <button type="button" data-ablauf="a" data-tu="vorn">Von vorn</button>
+      </div>
+      <div class="speicher" id="a-speicher"></div>
+      <div class="auskunft" id="a-text"></div>
+      <p class="unterschrift">Ausgabe</p>
+      <div class="konsole" id="a-ausgabe"></div>
+      <p class="legende">Gelb markiert ist die Zeile, die gerade ausgeführt wird. Ein grüner Strich links zeigt, dass diese Zeile bereits ausgeführt wurde. Ein gelb hinterlegter Kasten hat sich im letzten Schritt geändert. In der Zeile mit <code>for</code> fasst die Demo die Post-Anweisung und die Prüfung der Bedingung zu einem Schritt zusammen.</p>
+
+      <div class="frage"><strong>Teste dich</strong>
+        <ol>
+          <li>Was gibt das Programm aus, und wie oft hat Go die Post-Anweisung <code>i++</code> ausgeführt?
+            <pre>summe := 0
+for i := 1; i &lt;= 10; i++ {
+    summe += i
+    if summe &gt; 20 {
+        break
+    }
+}
+fmt.Println(summe)</pre>
+            <details><summary>Auflösung</summary>21. <code>summe</code> wächst auf 1, 3, 6, 10, 15 und 21. Bei <code>i</code> gleich 6 ergibt <code>summe &gt; 20</code> den Wert <code>true</code>, und <code>break</code> verlässt die Schleife. Die Post-Anweisung lief fünfmal, von 1 auf 2 bis von 5 auf 6. Nach dem <code>break</code> läuft sie nicht mehr.</details></li>
+          <li>Hier ist <code>k</code> vor der Schleife deklariert und bleibt danach erhalten. Was gibt das Programm aus?
+            <pre>k := 0
+for k = 1; k &lt;= 5; k++ {
+    if k == 3 {
+        break
+    }
+}
+fmt.Println(k)</pre>
+            <details><summary>Auflösung</summary>3. Bei <code>k</code> gleich 3 verlässt <code>break</code> die Schleife, und <code>k++</code> läuft nicht mehr. Ohne die if-Anweisung mit <code>break</code> gäbe das Programm 6 aus: Erst bei <code>k</code> gleich 6 ergibt <code>k &lt;= 5</code> den Wert <code>false</code>.</details></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="2">Zurück zu Schritt 1</button>
+      <button type="button" class="knopf aktiv" data-gehe="4">Weiter zu Schritt 3</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-4">
+    <div class="card">
+      <h2>Schritt 3: Varianten</h2>
+      <p><code>break</code> verlässt immer die innerste Schleife oder switch-Anweisung, in der es steht. Daraus ergeben sich drei Varianten:</p>
+      <ul>
+        <li><strong>In einer for-Anweisung ohne Bedingung:</strong> Ein <code>for {</code> ohne Schleifenbedingung läuft endlos, denn Go setzt als Bedingung <code>true</code> ein. Eine solche Schleife endet nur mit <code>break</code>. Sie eignet sich, wenn sich der Grund für das Ende erst im Rumpf ergibt.</li>
+        <li><strong>In einer inneren Schleife:</strong> Steht eine Schleife im Rumpf einer anderen, verlässt ein <code>break</code> in der inneren Schleife nur diese. Die äußere Schleife läuft weiter und startet die innere beim nächsten Schleifendurchlauf neu.</li>
+        <li><strong>In einer switch-Anweisung innerhalb einer Schleife:</strong> Hier verlässt <code>break</code> nur die switch-Anweisung, nicht aber die Schleife. Da Go nach einem case-Abschnitt ohnehin nicht in den nächsten übergeht, bewirkt ein solches <code>break</code> am Ende eines Abschnitts nichts.</li>
+      </ul>
+
+      <h3>Ausprobieren: was break verlässt</h3>
+      <p>Wähle ein Programm. Gelb markiert ist die Zeile mit <code>break</code>. Darunter steht, was <code>break</code> verlässt und was das Programm ausgibt.</p>
+      <div class="zeile" id="v-knoepfe">
+        <button type="button" class="wahl" data-var="0">for ohne Bedingung</button>
+        <button type="button" class="wahl" data-var="1">break in der inneren Schleife</button>
+        <button type="button" class="wahl" data-var="2">break in switch in einer Schleife</button>
+      </div>
+      <ol class="programm" id="v-programm"></ol>
+      <div class="feld">
+        <span class="was">break verlässt</span><span class="wie" id="v-verlaesst"></span>
+        <span class="was">Ausgabe</span><span class="wie" id="v-ausgabe"></span>
+      </div>
+      <div class="auskunft" id="v-text"></div>
+
+      <div class="frage"><strong>Teste dich</strong>
+        <ol>
+          <li>Was gibt das Programm aus?
+            <pre>x := 100
+for {
+    x = x / 2
+    if x &lt; 10 {
+        break
+    }
+}
+fmt.Println(x)</pre>
+            <details><summary>Auflösung</summary>6. <code>x</code> sinkt auf 50, 25, 12 und 6. Die Division ganzer Zahlen schneidet dabei die Nachkommastellen ab. Erst 6 ist kleiner als 10, dann verlässt <code>break</code> die Schleife.</details></li>
+          <li>Wie viele Zeilen gibt das Programm aus?
+            <pre>for i := 1; i &lt;= 2; i++ {
+    for j := 1; j &lt;= 5; j++ {
+        if j == 3 {
+            break
+        }
+        fmt.Println(i, j)
+    }
+}</pre>
+            <details><summary>Auflösung</summary>Vier Zeilen: <code>1 1</code>, <code>1 2</code>, <code>2 1</code> und <code>2 2</code>. <code>break</code> verlässt bei <code>j</code> gleich 3 nur die innere Schleife. Die äußere läuft für <code>i</code> gleich 2 noch einmal.</details></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="3">Zurück zu Schritt 2</button>
+      <button type="button" class="knopf aktiv" data-gehe="5">Weiter zu Schritt 4</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-5">
+    <div class="card">
+      <h2>Schritt 4: Fallstricke</h2>
+      <p>Go übersetzt alle drei Programme, aber keines tut, was gemeint war. Überlege zuerst, was sie ausgeben, und klappe dann die Auflösung auf. Die Zeilen stehen jeweils im Rumpf von <code>main</code>.</p>
+
+      <div class="falle">
+        <h3>break in einer switch-Anweisung</h3>
+        <p>Die Schleife soll bei 3 enden.</p>
+        <pre>for i := 1; i &lt;= 5; i++ {
+    switch {
+    case i == 3:
+        fmt.Println("Abbruch")
+        break
+    }
+    fmt.Println(i)
+}</pre>
+        <details><summary>Auflösung</summary><p>Das Programm gibt <code>1</code>, <code>2</code>, <code>Abbruch</code>, <code>3</code>, <code>4</code> und <code>5</code> aus, jedes in einer eigenen Zeile. Das <code>break</code> steht in der switch-Anweisung und verlässt nur diese. Die Schleife läuft weiter.</p>
+          <p>Soll die Schleife enden, gehört die Prüfung in eine if-Anweisung: <code>if i == 3 {</code> mit <code>fmt.Println("Abbruch")</code> und <code>break</code> im Block. Dann gibt das Programm <code>1</code>, <code>2</code> und <code>Abbruch</code> aus.</p></details>
+      </div>
+
+      <div class="falle">
+        <h3>Ein break, das nie an die Reihe kommt</h3>
+        <p>Die Schleife soll enden, sobald <code>n</code> den Wert 10 erreicht.</p>
+        <pre>n := 1
+for {
+    if n == 10 {
+        break
+    }
+    n += 2
+}
+fmt.Println(n)</pre>
+        <details><summary>Auflösung</summary><p>Das Programm gibt nichts aus und endet nicht von selbst. Da <code>n</code> nur ungerade Zahlen durchläuft (1, 3, 5, 7, 9, 11 und so weiter), ergibt die Bedingung <code>n == 10</code> nie <code>true</code>. Das <code>break</code> kommt daher nie an die Reihe, und die for-Anweisung ohne Bedingung läuft endlos.</p>
+          <p>Sicherer ist ein Vergleich, der auch beim Überspringen greift: Mit <code>n &gt;= 10</code> endet die Schleife bei 11, und das Programm gibt <code>11</code> aus.</p></details>
+      </div>
+
+      <div class="falle">
+        <h3>Code nach break</h3>
+        <p>Das Programm soll beim Abbruch melden, bei welchem <code>i</code> es abbricht.</p>
+        <pre>for i := 1; i &lt;= 3; i++ {
+    if i == 2 {
+        break
+        fmt.Println("Abbruch bei", i)
+    }
+    fmt.Println(i)
+}</pre>
+        <details><summary>Auflösung</summary><p>Das Programm gibt nur <code>1</code> aus. Die Meldung erscheint nie, denn <code>break</code> verlässt die Schleife, bevor die Zeile darunter an die Reihe kommt. Go übersetzt das Programm trotzdem ohne Meldung.</p>
+          <p>Was vor dem Verlassen noch geschehen soll, steht deshalb vor dem <code>break</code>.</p></details>
+      </div>
+
+      <div class="frage"><strong>Teste dich</strong>
+        <ol>
+          <li>Endet diese Schleife?
+            <pre>n := 0
+for {
+    n += 4
+    if n == 10 {
+        break
+    }
+}
+fmt.Println(n)</pre>
+            <details><summary>Auflösung</summary>Nein. <code>n</code> nimmt die Werte 4, 8, 12, 16 und so weiter an und trifft die 10 nie. Mit <code>n &gt;= 10</code> endete die Schleife bei 12.</details></li>
+          <li>Wie oft gibt das Programm <code>Stopp</code> aus?
+            <pre>for i := 1; i &lt;= 5; i++ {
+    if i == 3 {
+        break
+        fmt.Println("Stopp")
+    }
+}</pre>
+            <details><summary>Auflösung</summary>Nie. Die Zeile steht hinter <code>break</code> und kommt deshalb nie an die Reihe. Go übersetzt das Programm trotzdem, das Programm gibt nichts aus.</details></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="4">Zurück zu Schritt 3</button>
+      <button type="button" class="knopf aktiv" data-gehe="6">Weiter zu Schritt 5</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-6">
+    <div class="card">
+      <h2>Schritt 5: Aus der Praxis</h2>
+      <p>Eine Schleife mit <code>break</code> zu verlassen, gilt oft als schlechter Programmierstil. Ohne <code>break</code> entscheidet allein die Schleifenbedingung, wann die Schleife endet. Wer den Kopf der Schleife liest, weiß Bescheid. Mit <code>break</code> kann irgendwo im Rumpf ein weiterer Grund für das Ende stehen, und der Leser muss den ganzen Rumpf durchsuchen. Diese Faustregeln haben sich bewährt:</p>
+      <ul>
+        <li><strong>Möglichst ohne break:</strong> Lässt sich der Grund für das Ende in die Schleifenbedingung schreiben, gehört er dorthin.</li>
+        <li><strong>Mit Flag in der Bedingung:</strong> Ergibt sich der Grund erst im Rumpf, hält eine Variable vom Typ <code>bool</code> ihn fest. Die Schleifenbedingung fragt sie ab, etwa mit <code>!fertig</code>. Eine solche Variable heißt Flag.</li>
+        <li><strong>break, wenn danach noch Anweisungen folgen:</strong> Folgen nach dem Grund für den Abbruch noch Anweisungen im Rumpf, die nicht mehr laufen sollen, wäre der Code ohne <code>break</code> oft unübersichtlicher. Dann ist <code>break</code> in Ordnung.</li>
+        <li><strong>Mit Kommentar:</strong> Verwendet eine Schleife <code>break</code>, weist ein Kommentar am Anfang der Schleife darauf hin.</li>
+      </ul>
+
+      <h3>Ausprobieren: mit oder ohne break?</h3>
+      <p>Wähle eine Aufgabe und dann eine der Möglichkeiten. Darunter stehen die Ausgabe und die Einschätzung nach den Faustregeln.</p>
+      <div class="zeile" id="p-aufgaben"></div>
+      <div class="zeile" id="p-moeglichkeiten"></div>
+      <ol class="programm" id="p-programm"></ol>
+      <div class="feld">
+        <span class="was">Ausgabe</span><span class="wie" id="p-ausgabe"></span>
+        <span class="was">Einschätzung</span><span class="wie" id="p-urteil"></span>
+      </div>
+      <div class="auskunft" id="p-text"></div>
+
+      <div class="frage"><strong>Teste dich</strong>
+        <ol>
+          <li>Schreibe die Schleife ohne <code>break</code>. Welchen Wert gibt das Programm aus?
+            <pre>n := 1
+for {
+    if n*n &gt;= 40 {
+        break
+    }
+    n++
+}
+fmt.Println(n)</pre>
+            <details><summary>Auflösung</summary>Mit der umgekehrten Bedingung im Kopf: <code>for n*n &lt; 40 {</code> mit <code>n++</code> im Rumpf. Beide Programme geben 7 aus, denn 6 · 6 = 36 ist kleiner als 40 und 7 · 7 = 49 nicht.</details></li>
+          <li>Im Rumpf einer Schleife steht <code>break</code> im Block einer if-Anweisung, und nach der if-Anweisung endet der Rumpf. Was rät die Faustregel?
+            <details><summary>Auflösung</summary>Die Bedingung der if-Anweisung, umgekehrt, gehört in die Schleifenbedingung. Nach dem Grund für den Abbruch folgt nichts mehr, das <code>break</code> überspringen müsste. Die Schleife kommt deshalb gut ohne <code>break</code> aus.</details></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="5">Zurück zu Schritt 4</button>
+      <button type="button" class="knopf aktiv" data-gehe="7">Weiter zu Schritt 6</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-7">
+    <div class="card">
+      <h2>Schritt 6: Quiz</h2>
+      <p>Vier Fragen zu dieser Lektion. Wähle jeweils eine Antwort. Darunter erfährst du sofort, ob sie stimmt und warum.</p>
+      <div id="quiz"></div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="6">Zurück zu Schritt 5</button>
+      <button type="button" class="knopf aktiv" data-gehe="8">Weiter zu Schritt 7</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-8">
+    <div class="card">
+      <h2>Schritt 7: Selbst ausprobieren</h2>
+      <p>Hier findest du vier kleine Programme zu dieser Lektion. Wähle eines aus, überlege dir vorab die Ausgabe oder Fehlermeldung von Go und führe das Programm dann aus.</p>
+      <p>Das Programm „Fakultät mit int8“ berechnet die Fakultät n! = 1 · 2 · … · n für n = 1, 2, 3 und so weiter. Die Variable <code>fak</code> hat den Typ <code>int8</code> und fasst höchstens 127. Die Schleife hat keine Bedingung, denn wann das Ergebnis nicht mehr passt, zeigt sich erst im Rumpf:</p>
+      <ul>
+        <li><strong>Rechnen:</strong> <code>neu := fak * n</code> berechnet die nächste Fakultät. Läuft die Multiplikation über, steht in <code>neu</code> ein falscher Wert, und Go meldet nichts.</li>
+        <li><strong>Prüfen:</strong> Das Programm teilt <code>neu</code> wieder durch <code>n</code>. Ohne Überlauf ergibt das genau <code>fak</code>. Ergibt es etwas anderes, ist die Multiplikation übergelaufen.</li>
+        <li><strong>Anhalten:</strong> Dann gibt das Programm eine Warnung aus und verlässt die Schleife mit <code>break</code>.</li>
+      </ul>
+      <p>Das Programm „Fakultät mit int32“ prüft anders: Es nimmt einen Überlauf an, wenn das Produkt kleiner wird. Das Programm „Zählen bis zum Überlauf“ greift die Rechnung 127 + 1 aus der Lektion zu den Ganzzahlen wieder auf.</p>
+      <p>Vorschläge zum Ausprobieren:</p>
+      <ul>
+        <li><strong>Größere Typen:</strong> Ersetze im Programm „Fakultät mit int8“ jedes <code>int8</code> durch <code>int16</code> und danach durch <code>int64</code>. Bis zu welchem n rechnet das Programm jeweils richtig?</li>
+        <li><strong>Die bessere Prüfung:</strong> Im Programm „Fakultät mit int32“ ist eine der ausgegebenen Fakultäten falsch. Welche? Ersetze <code>neu &lt; fak</code> durch <code>neu/n != fak</code> und vergleiche.</li>
+        <li><strong>Nach unten zählen:</strong> Lass im Programm „Zählen bis zum Überlauf“ die Variable bei −126 beginnen und mit <code>a--</code> nach unten zählen. Wie muss die Prüfung dann lauten?</li>
+        <li><strong>Reparieren:</strong> Setze im Programm „break ohne Schleife“ die Rechnung und die Prüfung in eine for-Anweisung, damit Go das Programm übersetzt.</li>
+      </ul>
+      <div id="werkstatt"></div>
+      <p>Die Lektion speichert deine Eingaben nicht. Wenn du die HTML-Seite neu lädst, erscheint wieder das ursprüngliche Programm.</p>
+
+      <h3>Nächste Schritte</h3>
+      <ul>
+        <li><strong>Übung zu Kapitel 5:</strong> Die <a href="go_k5_zahlenraten_programmieruebung.html">Programmierübung Zahlenraten</a> verbindet Variablen, if-Anweisung, switch-Anweisung und Schleifen zu einem kleinen Spiel.</li>
+        <li><strong>Vertiefung:</strong> Die Lektion <a href="go_k5_break_interaktiv.html">break-Anweisung in Go</a> führt ein längeres Programm zur Fakultät mit Eingabe Anweisung für Anweisung aus und vergleicht es mit einer Fassung ohne <code>break</code>.</li>
+        <li><strong>Quiz:</strong> <a href="155_go_k5_break_anweisung_quiz.html">Die break-Anweisung</a>.</li>
+      </ul>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="7">Zurück zu Schritt 6</button>
+      <button type="button" class="knopf aktiv" data-gehe="9">Weiter zu Schritt 8</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-9">
+    <div class="card">
+      <h2>Schritt 8: Bezug zum Kurstext</h2>
+      <p>Die Lektion folgt dem Abschnitt zur break-Anweisung, verwendet aber eigene Beispiele und ergänzt Varianten und Fallstricke. Die Tabelle nennt zu jedem Schritt den passenden Abschnitt und die Seiten zum Nachlesen. Zudem zeigt sie, was aus dem Kurstext stammt und was die Lektion ergänzt.</p>
+      <div class="tabellenrahmen">
+      <table class="text">
+        <tr><th>Schritt</th><th>Abschnitt im Kurstext</th><th>Was aus dem Kurstext stammt</th><th>Was nicht im Kurstext steht</th></tr>
+        <tr><td>Wo wir stehen und Worum es geht</td><td>5.5.3.1, Seiten 138–142: for mit Bedingung<br>5.5.3.2, Seiten 142–146: for-Klausel<br>5.5.2, Seiten 133–137: switch<br>4.3.8, Seiten 78–84: Überlauf</td><td>Die Schleifenbedingung, die Init- und die Post-Anweisung, die switch-Anweisung ohne Durchfallen, der Überlauf ohne Meldung und der Grund für <code>break</code>, ein Abbruch mitten im Schleifenrumpf, stammen aus dem Kurstext.</td><td>Die Fragen zum Vorwissen und ihre Programme sind eigene Beispiele. Das Programm mit <code>int8</code> stammt aus der Lektion zu den Ganzzahlen.</td></tr>
+        <tr><td>1 Form</td><td>5.5.3.3, Seite 148</td><td>Das Schlüsselwort <code>break</code> und die Regel, dass es nur in einer Schleife oder einer switch-Anweisung stehen darf, stammen aus dem Kurstext.</td><td>Die Demo, der Vergleich mit <code>i = 5</code> und die Meldungen des Compilers ergänzt die Lektion.</td></tr>
+        <tr><td>2 Ablauf</td><td>5.5.3.3, Seite 148</td><td>Dass <code>break</code> den Schleifenrumpf sofort verlässt, die for-Anweisung beendet und die Post-Anweisung nicht mehr ausführt, stammt aus dem Kurstext.</td><td>Die Demo im Einzelschritt, die beiden Programme und der Hinweis, dass die Laufvariable danach nicht mehr existiert, ergänzt die Lektion.</td></tr>
+        <tr><td>3 Varianten</td><td>5.5.3.2, Seite 146: for ohne Bedingung<br>5.5.3.3, Seite 148: break in switch</td><td>Die for-Anweisung ohne Schleifenbedingung, die nur mit <code>break</code> endet, und das <code>break</code>, das eine switch-Anweisung verlässt, stammen aus dem Kurstext.</td><td>Dass <code>break</code> bei geschachtelten Schleifen nur die innere verlässt, und die drei Programme ergänzt die Lektion.</td></tr>
+        <tr><td>4 Fallstricke</td><td>5.5.3.3, Seite 148<br>5.5.2, Seite 137: Sprachvergleich 5.12</td><td>Dass <code>break</code> in einer switch-Anweisung nur diese verlässt und dass Go anders als C und Java kein <code>break</code> am Ende eines case-Abschnitts braucht, stammt aus dem Kurstext.</td><td>Die drei Programme, die Endlosschleife mit unerreichbarem <code>break</code> und der Code nach <code>break</code> ergänzt die Lektion.</td></tr>
+        <tr><td>5 Aus der Praxis</td><td>5.5.3.3, Seiten 148–149<br>5.5.3.1, Seiten 141–142: Flag in der Schleifenbedingung</td><td>Der schlechte Stil, die bessere Lösung mit einem Flag in der Schleifenbedingung, die Ausnahme bei weiteren Anweisungen nach dem Abbruchgrund und der Kommentar am Anfang der Schleife stammen aus dem Kurstext.</td><td>Die drei Aufgaben, ihre Programme und die Einschätzungen ergänzt die Lektion.</td></tr>
+        <tr><td>6 Quiz</td><td>5.5.3.3, Seiten 146–149</td><td>Wie <code>break</code> eine for-Anweisung und eine switch-Anweisung verlässt, stammt aus dem Kurstext.</td><td>Die vier Fragen sind eigene Beispiele.</td></tr>
+        <tr><td>7 Selbst ausprobieren</td><td>5.5.3.3, Seiten 146–148: Listing 5.7<br>4.3.8, Seiten 78–84: Überlauf</td><td>Die Fakultät, die eine Schleife Faktor für Faktor berechnet, die Prüfung auf einen Überlauf und das <code>break</code> danach stammen aus dem Kurstext. Listing 5.7 liest die Zahl ein, rechnet mit <code>int</code> und prüft vor jeder Multiplikation mit <code>math.MaxInt/fak &gt;= i</code>.</td><td>Die Programme mit <code>int8</code> und <code>int32</code>, die Prüfung danach durch Division, die unzuverlässige Prüfung „wird das Produkt kleiner?“ und das Zählen bis zum Überlauf sind eigene Beispiele.</td></tr>
+      </table>
+      </div>
+
+      <h3>Wo das Thema im Kurstext noch vorkommt</h3>
+      <ul>
+        <li><strong>Abschnitt 2.1, Seite 8, Strukturierte Programmierung:</strong> Eine Sprunganweisung aus einer Schleife heraus heißt oft BREAK-Befehl, noch ohne Bezug zu Go. Lektion: <a href="../kap2-grundlagen/go_k2_imperative_programmierung_interaktiv.html#bausteine">Imperative Programmierung</a>.</li>
+        <li><strong>Abschnitt 5.5.3.2, Seite 146, for-Anweisung mit for-Klausel:</strong> <code>for {</code> ohne Schleifenbedingung endet nur mit <code>break</code> oder mit dem Ende des Programms. Lektion: <a href="go_k5_for_schleife_klausel_interaktiv.html">for mit for-Klausel</a>.</li>
+        <li><strong>Abschnitt 5.5.2, Seite 137, Sprachvergleich 5.12:</strong> In C und Java braucht jeder case-Abschnitt ein <code>break</code>, in Go nicht. Lektion: <a href="go_k5_switch_anweisung_interaktiv.html">Die switch-Anweisung</a>.</li>
+        <li><strong>Abschnitt 4.3.8, Seiten 78–84, Arithmetischer Überlauf:</strong> warum die Fakultät geprüft werden muss. Lektion: <a href="../kap4-primitive-datentypen/go_k4_ganzzahlen_typen_interaktiv.html#ueberlauf">Ganzzahlen: Typen, Vorzeichen, Überlauf</a>.</li>
+      </ul>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="8">Zurück zu Schritt 7</button>
+      <button type="button" class="knopf" data-gehe="0">Zum Anfang</button>
+    </div>
+  </section>
+
+  <a class="zurueck" href="../index.html">← Zurück zur Startseite</a>
+
+</div>
+
+<script src="../kurslotse.js"></script>
+<script src="../ausprobieren.js"></script>
+<script>
+(function () {
+  const el = id => document.getElementById(id);
+  const NL = String.fromCharCode(10);
+  const BS = String.fromCharCode(92);
+  const TAB = String.fromCharCode(9);
+  const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const zeilenListe = (zeilen, markiert) => zeilen.map((t, i) => '<li class="' + (i + 1 === markiert ? 'aktuell' : '') + '"><span class="nr">' + (i + 1) + '</span>' + esc(t) + '</li>').join('');
+
+  // ---------- Schritt 1: was in Zeile 3 stehen darf ----------
+  // Die Meldungen stammen aus Läufen mit Go 1.26.10. Die Seite zeigt sie ohne Zeilen- und Spaltennummer.
+  const FORM_ZEILEN = w => ['for i := 1; i <= 5; i++ {', '    if i == 3 {', '        ' + w, '    }', '    fmt.Println(i)', '}', 'fmt.Println("Ende")'];
+  const FORM = [
+    { zeile: 'break', ausgabe: '1' + NL + '2' + NL + 'Ende',
+      text: 'Bei i gleich 3 verlässt break die Schleife. Die 3 gibt das Programm nicht mehr aus, und die Werte 4 und 5 kommen nicht mehr an die Reihe. Danach läuft Zeile 7.' },
+    { zeile: 'i = 5', ausgabe: '1' + NL + '2' + NL + '5' + NL + 'Ende',
+      text: 'Die Zuweisung beendet die Schleife nicht sofort. Der Rest des Schleifenrumpfs läuft weiter, deshalb gibt Zeile 5 den Wert 5 aus. Erst danach erhöht i++ den Wert auf 6, und die Schleifenbedingung ergibt false.' },
+    { zeile: 'break 3', meldung: 'syntax error: unexpected literal 3 at end of statement',
+      text: 'Hinter break erwartet Go das Ende der Anweisung. Eine Zahl, die etwa sagt, wie viele Schleifen verlassen werden sollen, gibt es in Go nicht.' },
+    { zeile: 'Break', meldung: 'undefined: Break',
+      text: 'Go unterscheidet Groß- und Kleinschreibung. Break ist kein Schlüsselwort, sondern für Go ein Bezeichner, den es nicht kennt.' }
+  ];
+  let formWahl = 0;
+  function zeigeForm() {
+    const f = FORM[formWahl];
+    el('f-programm').innerHTML = zeilenListe(FORM_ZEILEN(f.zeile), 3);
+    el('f-art').textContent = f.meldung ? 'Meldung des Compilers' : 'Ausgabe';
+    el('f-ergebnis').textContent = f.meldung || f.ausgabe;
+    el('f-ergebnis').classList.toggle('fehler', !!f.meldung);
+    el('f-text').innerHTML = '<p><strong>Zeile 3:</strong> ' + esc(f.text) + '</p>';
+    document.querySelectorAll('[data-form]').forEach(b => b.classList.toggle('gewaehlt', Number(b.dataset.form) === formWahl));
+  }
+
+  // ---------- Schritt 2: ein Programm Zeile für Zeile ----------
+  // Ein Schritt: z Zeile, w Werte der Variablen nach dem Schritt, neu: die Kästen, die sich geändert haben,
+  // a Ausgabe bis hier, t Text unter den Kästen.
+  const A1 = '1', A2 = '1' + NL + '2';
+  const ABLAUF = [
+    { name: 'break bei k == 3', zeilen: ['for k := 1; k <= 5; k++ {', '    if k == 3 {', '        break', '    }', '    fmt.Println(k)', '}', 'fmt.Println("Ende")'], schritte: [
+      { z: 1, w: { k: 1 }, neu: ['k'], t: 'Die Init-Anweisung k := 1 legt die Laufvariable k an. Die Schleifenbedingung k <= 5 ergibt true, der erste Schleifendurchlauf beginnt.' },
+      { z: 2, w: { k: 1 }, neu: [], t: 'k == 3 ergibt false. Go überspringt den Block mit break.' },
+      { z: 5, w: { k: 1 }, neu: [], a: A1, t: 'fmt.Println gibt 1 aus. Danach ist der Schleifenrumpf zu Ende.' },
+      { z: 1, w: { k: 2 }, neu: ['k'], a: A1, t: 'Die Post-Anweisung k++ erhöht k auf 2. Die Schleifenbedingung k <= 5 ergibt true.' },
+      { z: 2, w: { k: 2 }, neu: [], a: A1, t: 'k == 3 ergibt false.' },
+      { z: 5, w: { k: 2 }, neu: [], a: A2, t: 'fmt.Println gibt 2 aus.' },
+      { z: 1, w: { k: 3 }, neu: ['k'], a: A2, t: 'k++ erhöht k auf 3. k <= 5 ergibt true, der dritte Schleifendurchlauf beginnt.' },
+      { z: 2, w: { k: 3 }, neu: [], a: A2, t: 'k == 3 ergibt true. Go führt den Block der if-Anweisung aus.' },
+      { z: 3, w: { k: 3 }, neu: [], a: A2, t: 'break verlässt die for-Anweisung sofort. Zeile 5 läuft in diesem Schleifendurchlauf nicht mehr. Auch die Post-Anweisung k++ läuft nicht, und Go prüft die Schleifenbedingung nicht mehr.' },
+      { z: 7, w: {}, neu: [], a: A2 + NL + 'Ende', t: 'Go setzt hinter der for-Anweisung fort. Die Laufvariable k gibt es hier nicht mehr, sie gehört zur for-Anweisung. fmt.Println gibt Ende aus.' }] },
+    { name: 'Summe bis über 5', zeilen: ['summe := 0', 'for i := 1; i <= 10; i++ {', '    summe += i', '    if summe > 5 {', '        break', '    }', '}', 'fmt.Println(summe)'], schritte: [
+      { z: 1, w: { summe: 0 }, neu: ['summe'], t: 'Die Variable summe beginnt mit 0.' },
+      { z: 2, w: { summe: 0, i: 1 }, neu: ['i'], t: 'Die Init-Anweisung i := 1 legt die Laufvariable i an. i <= 10 ergibt true.' },
+      { z: 3, w: { summe: 1, i: 1 }, neu: ['summe'], t: 'summe += i erhöht summe um 1 auf 1.' },
+      { z: 4, w: { summe: 1, i: 1 }, neu: [], t: 'summe > 5 ergibt false, denn 1 ist nicht größer als 5. Go überspringt den Block mit break.' },
+      { z: 2, w: { summe: 1, i: 2 }, neu: ['i'], t: 'Der Schleifenrumpf ist zu Ende. Die Post-Anweisung i++ erhöht i auf 2. i <= 10 ergibt true.' },
+      { z: 3, w: { summe: 3, i: 2 }, neu: ['summe'], t: 'summe wächst um 2 auf 3.' },
+      { z: 4, w: { summe: 3, i: 2 }, neu: [], t: '3 > 5 ergibt false.' },
+      { z: 2, w: { summe: 3, i: 3 }, neu: ['i'], t: 'i++ erhöht i auf 3. i <= 10 ergibt true.' },
+      { z: 3, w: { summe: 6, i: 3 }, neu: ['summe'], t: 'summe wächst um 3 auf 6.' },
+      { z: 4, w: { summe: 6, i: 3 }, neu: [], t: '6 > 5 ergibt true. Go führt den Block der if-Anweisung aus.' },
+      { z: 5, w: { summe: 6, i: 3 }, neu: [], t: 'break verlässt die Schleife sofort. i behält den Wert 3, denn i++ läuft nicht mehr. Die Schleifenbedingung i <= 10 hätte noch true ergeben, Go prüft sie aber nicht mehr.' },
+      { z: 8, w: { summe: 6 }, neu: [], a: '6', t: 'Hinter der for-Anweisung gibt es i nicht mehr. fmt.Println gibt 6 aus. Ohne break liefe die Schleife bis i gleich 10, und summe hätte am Ende den Wert 55.' }] }
+  ];
+  function ablauf(praefix, programme) {
+    const A = { p: 0, k: 0 };
+    A.zeige = function () {
+      const f = programme[A.p], s = f.schritte[A.k];
+      const war = f.schritte.slice(0, A.k).map(x => x.z);
+      el(praefix + '-wahl').innerHTML = programme.map((q, i) => '<button type="button" class="wahl' + (i === A.p ? ' gewaehlt' : '') + '" data-ablauf="' + praefix + '" data-programm="' + i + '">' + esc(q.name) + '</button>').join('');
+      el(praefix + '-programm').innerHTML = f.zeilen.map((t, i) => '<li class="' + (i + 1 === s.z ? 'aktuell' : war.indexOf(i + 1) >= 0 ? 'war' : '') + '"><span class="nr">' + (i + 1) + '</span>' + esc(t) + '</li>').join('');
+      const namen = Object.keys(s.w);
+      el(praefix + '-speicher').innerHTML = namen.length ? namen.map(n => '<div class="kasten' + (s.neu.indexOf(n) >= 0 ? ' neu' : '') + '"><span>' + n + '</span><b>' + s.w[n] + '</b></div>').join('')
+        : '<span class="leer">keine Variable</span>';
+      el(praefix + '-text').innerHTML = '<p><strong>Zeile ' + s.z + ':</strong> ' + esc(s.t) + '</p>';
+      el(praefix + '-ausgabe').textContent = s.a || '';
+      el(praefix + '-weiter').disabled = A.k === f.schritte.length - 1;
+      el(praefix + '-zurueck').disabled = A.k === 0;
+    };
+    A.tu = function (was) {
+      const n = programme[A.p].schritte.length;
+      if (was === 'weiter' && A.k < n - 1) A.k++;
+      else if (was === 'zurueck' && A.k > 0) A.k--;
+      else if (was === 'vorn') A.k = 0;
+      A.zeige();
+    };
+    A.stand = function () {
+      const f = programme[A.p], s = f.schritte[A.k], ende = f.schritte[f.schritte.length - 1];
+      const namen = Object.keys(s.w);
+      return ['Gewählt ist das Programm „' + f.name + '“. Wählbar sind nur die Programme ' + programme.map(q => '„' + q.name + '“').join(' und ') + '.',
+        'Das Programm hat diese Zeilen im Rumpf von main: ' + f.zeilen.map((t, i) => (i + 1) + ': ' + t.trim()).join(' | '),
+        'Der Lauf steht bei Zeile ' + s.z + ', auf der Seite gelb markiert. Das ist Schritt ' + (A.k + 1) + ' von ' + f.schritte.length + ' dieses Programms.',
+        'Zu diesem Schritt sagt die Seite: ' + s.t,
+        namen.length ? 'Die Kästen zeigen: ' + namen.map(n => n + ' = ' + s.w[n]).join(', ') + '.' : 'Es gibt in diesem Schritt keine Variable, die Seite zeigt „keine Variable“.',
+        s.a ? 'Die Ausgabe zeigt: ' + s.a.split(NL).join(' ; ') + '.' : 'Die Ausgabe ist noch leer.',
+        A.k === f.schritte.length - 1 ? 'Der Lauf ist zu Ende.' : 'Der Lauf ist noch nicht zu Ende. Am Ende gibt das Programm ' + ende.a.split(NL).join(' ; ') + ' aus.'];
+    };
+    A.kurz = () => programme[A.p].name + ', Zeile ' + programme[A.p].schritte[A.k].z;
+    return A;
+  }
+  const ABL = { a: ablauf('a', ABLAUF) };
+
+  // ---------- Schritt 3: was break verlässt ----------
+  // Übernommen aus der Lektion go_k5_break_interaktiv.html, Schritt 4, ergänzt um for ohne Bedingung.
+  const VARIANTEN = [
+    { name: 'for ohne Bedingung', zeilen: ['n := 1', 'for {', '    n *= 3', '    if n > 100 {', '        break', '    }', '}', 'fmt.Println(n)'], marke: 5,
+      verlaesst: 'die for-Anweisung', ausgabe: '243',
+      text: 'Eine for-Anweisung ohne Schleifenbedingung läuft, bis break sie verlässt. n wächst von 1 über 3, 9, 27 und 81 auf 243. Erst 243 ist größer als 100, dann verlässt break die Schleife, und Zeile 8 gibt 243 aus.' },
+    { name: 'break in der inneren Schleife', zeilen: ['for i := 1; i <= 3; i++ {', '    for j := 1; j <= 3; j++ {', '        if j == 2 {', '            break', '        }', '        fmt.Println("i, j:", i, j)', '    }', '}'], marke: 4,
+      verlaesst: 'nur die innere for-Anweisung mit j', ausgabe: 'i, j: 1 1' + NL + 'i, j: 2 1' + NL + 'i, j: 3 1',
+      text: 'break steht in der inneren Schleife mit j und verlässt nur diese. Die äußere Schleife mit i läuft weiter und beginnt die innere jedes Mal neu. Deshalb erscheint für jedes i eine Zeile mit j gleich 1.' },
+    { name: 'break in switch in einer Schleife', zeilen: ['for i := 1; i <= 5; i++ {', '    switch i {', '    case 3:', '        break', '    }', '    fmt.Println(i)', '}'], marke: 4,
+      verlaesst: 'nur die switch-Anweisung', ausgabe: '1' + NL + '2' + NL + '3' + NL + '4' + NL + '5',
+      text: 'break steht in einer switch-Anweisung und verlässt nur diese. Die Schleife läuft weiter, auch die 3 erscheint in der Ausgabe. Das Programm verhält sich, als stünde das break nicht da, denn der case-Abschnitt endet in Go ohnehin.' }
+  ];
+  let varWahl = 0;
+  function zeigeVariante() {
+    const v = VARIANTEN[varWahl];
+    el('v-programm').innerHTML = zeilenListe(v.zeilen, v.marke);
+    el('v-verlaesst').textContent = v.verlaesst;
+    el('v-ausgabe').textContent = v.ausgabe;
+    el('v-text').innerHTML = '<p>' + esc(v.text) + '</p>';
+    document.querySelectorAll('[data-var]').forEach(b => b.classList.toggle('gewaehlt', Number(b.dataset.var) === varWahl));
+  }
+
+  // ---------- Schritt 5: mit oder ohne break? ----------
+  // Angeregt von Schritt 3 „Ohne break“ der Lektion go_k5_break_interaktiv.html. Jede Möglichkeit ist mit Go 1.26.10 gelaufen.
+  const PRAXIS = [
+    { aufgabe: 'Summe bis über 10', moeglich: [
+      { name: 'mit break', zeilen: ['summe := 0', 'for i := 1; i <= 10; i++ {', '    summe += i', '    if summe > 10 {', '        break', '    }', '}', 'fmt.Println(summe)'], ausgabe: '15', urteil: 'möglich',
+        text: 'Go übersetzt das Programm, es gibt 15 aus. Wann die Schleife endet, steht aber an zwei Stellen: im Kopf und im Rumpf. Nach dem break folgt im Rumpf nichts mehr.' },
+      { name: 'Bedingung im Kopf', zeilen: ['summe := 0', 'for i := 1; i <= 10 && summe <= 10; i++ {', '    summe += i', '}', 'fmt.Println(summe)'], ausgabe: '15', urteil: 'empfohlen',
+        text: 'Beide Gründe für das Ende stehen in der Schleifenbedingung, verknüpft mit &&. Wer den Kopf liest, weiß, wann die Schleife endet. Die Ausgabe ist ebenfalls 15.' },
+      { name: 'mit Flag', zeilen: ['summe := 0', 'fertig := false', 'for i := 1; i <= 10 && !fertig; i++ {', '    summe += i', '    if summe > 10 {', '        fertig = true', '    }', '}', 'fmt.Println(summe)'], ausgabe: '15', urteil: 'möglich, aber umständlich',
+        text: 'Die Flag-Variable fertig hält fest, dass die Summe groß genug ist, und die Schleifenbedingung fragt sie ab. Das ist der Weg ohne break, wenn sich der Grund erst im Rumpf ergibt. Hier genügt aber der einfache Vergleich summe <= 10 im Kopf.' }] },
+    { aufgabe: 'Erste durch 7 teilbare Zahl ab 50', moeglich: [
+      { name: 'for ohne Bedingung', zeilen: ['n := 50', 'for {', '    if n%7 == 0 {', '        break', '    }', '    n++', '}', 'fmt.Println(n)'], ausgabe: '56', urteil: 'möglich',
+        text: 'Die Schleife endet nur über break. Um das Ende zu finden, muss man den Rumpf lesen. Das Programm gibt 56 aus.' },
+      { name: 'for mit Bedingung', zeilen: ['n := 50', 'for n%7 != 0 {', '    n++', '}', 'fmt.Println(n)'], ausgabe: '56', urteil: 'empfohlen',
+        text: 'Die Bedingung n%7 != 0 sagt direkt, wie lange gesucht wird. Das Programm ist kürzer und gibt ebenfalls 56 aus.' }] },
+    { aufgabe: 'Raten abbuchen, solange das Konto reicht', moeglich: [
+      { name: 'mit break und Kommentar', zeilen: ['konto := 100', '// Die Schleife endet mit break, sobald das Konto nicht reicht.', 'for monat := 1; monat <= 6; monat++ {', '    if konto < 30 {', '        fmt.Println("Monat", monat, "keine Rate mehr")', '        break', '    }', '    konto -= 30', '    fmt.Println("Monat", monat, "Rest", konto)', '}'],
+        ausgabe: 'Monat 1 Rest 70' + NL + 'Monat 2 Rest 40' + NL + 'Monat 3 Rest 10' + NL + 'Monat 4 keine Rate mehr', urteil: 'gut',
+        text: 'Nach dem Grund für den Abbruch folgen im Rumpf noch zwei Anweisungen, die nicht mehr laufen sollen. break erspart hier einen else-Zweig, und der Kommentar am Anfang der Schleife weist auf das break hin.' },
+      { name: 'mit Flag', zeilen: ['konto := 100', 'leer := false', 'for monat := 1; monat <= 6 && !leer; monat++ {', '    if konto < 30 {', '        fmt.Println("Monat", monat, "keine Rate mehr")', '        leer = true', '    } else {', '        konto -= 30', '        fmt.Println("Monat", monat, "Rest", konto)', '    }', '}'],
+        ausgabe: 'Monat 1 Rest 70' + NL + 'Monat 2 Rest 40' + NL + 'Monat 3 Rest 10' + NL + 'Monat 4 keine Rate mehr', urteil: 'auch gut',
+        text: 'Ohne break braucht das Programm die Flag-Variable leer und einen else-Zweig. Die Ausgabe ist die gleiche. Bei einem längeren Rumpf kämen weitere Flags und if-Anweisungen dazu, dann wäre break übersichtlicher.' }] }
+  ];
+  const PR = { aufgabe: 0, wahl: 0 };
+  function zeigePraxis() {
+    const a = PRAXIS[PR.aufgabe], m = a.moeglich[PR.wahl];
+    el('p-aufgaben').innerHTML = PRAXIS.map((x, i) => '<button type="button" class="wahl' + (i === PR.aufgabe ? ' gewaehlt' : '') + '" data-paufgabe="' + i + '">' + esc(x.aufgabe) + '</button>').join('');
+    el('p-moeglichkeiten').innerHTML = a.moeglich.map((x, i) => '<button type="button" class="wahl' + (i === PR.wahl ? ' gewaehlt' : '') + '" data-pwahl="' + i + '">' + esc(x.name) + '</button>').join('');
+    el('p-programm').innerHTML = zeilenListe(m.zeilen, 0);
+    el('p-ausgabe').textContent = m.ausgabe;
+    el('p-urteil').textContent = m.urteil;
+    el('p-text').innerHTML = '<p>' + esc(m.text) + '</p>';
+  }
+
+  // ---------- Reiter ----------
+  // Jede Stufe hat eine eigene Adresse, zum Beispiel …interaktiv.html#varianten
+  const ANKER = ['stand', 'worum', 'form', 'ablauf', 'varianten', 'fallstricke', 'praxis', 'quiz', 'ausprobieren', 'kurstext'];
+  let aktuell = 0;                                                     // Nummer der sichtbaren Stufe
+  function zeigeStufe(nummer, nachOben) {
+    const gewechselt = nummer !== aktuell;
+    aktuell = nummer;
+    if (gewechselt) Kurslotse.schrittGewechselt();                     // die Antworten gehören zum Schritt davor
+    document.querySelectorAll('.stufe').forEach(s => s.classList.toggle('active', s.id === 'stufe-' + nummer));
+    document.querySelectorAll('.tab').forEach(k => k.classList.toggle('active', Number(k.dataset.stufe) === nummer));
+    if (nachOben) {
+      history.replaceState(null, '', '#' + ANKER[nummer]);
+      (function () { const r = document.querySelector('.tabs'); if (r && r.getBoundingClientRect().top < 0) r.scrollIntoView({ behavior: 'smooth', block: 'start' }); })();
+    }
+  }
+  const stufeAusAdresse = () => Math.max(0, ANKER.indexOf(location.hash.slice(1)));
+  window.addEventListener('hashchange', () => zeigeStufe(stufeAusAdresse(), false));
+
+  // ---------- Bedienung ----------
+  document.addEventListener('click', ev => {
+    const t = ev.target;
+    let k;
+    if ((k = t.closest('[data-stufe], [data-gehe]'))) {
+      zeigeStufe(Number(k.dataset.stufe !== undefined ? k.dataset.stufe : k.dataset.gehe), true);
+      return;
+    }
+    if ((k = t.closest('[data-ablauf]'))) {
+      const A = ABL[k.dataset.ablauf];
+      if (k.dataset.programm !== undefined) { A.p = Number(k.dataset.programm); A.k = 0; A.zeige(); }
+      else A.tu(k.dataset.tu);
+    }
+    else if ((k = t.closest('[data-form]'))) { formWahl = Number(k.dataset.form); zeigeForm(); }
+    else if ((k = t.closest('[data-var]'))) { varWahl = Number(k.dataset.var); zeigeVariante(); }
+    else if ((k = t.closest('[data-paufgabe]'))) { PR.aufgabe = Number(k.dataset.paufgabe); PR.wahl = 0; zeigePraxis(); }
+    else if ((k = t.closest('[data-pwahl]'))) { PR.wahl = Number(k.dataset.pwahl); zeigePraxis(); }
+    else return;
+    Kurslotse.standGeaendert();
+  });
+
+  // ---------- Schritt 7: selbst ausprobieren ----------
+  // Eingerückt mit Tabulatoren wie im Editor. Was Go 1.26.10 meldet oder ausgibt.
+  const PROG = zeilen => 'package main' + NL + NL + 'import "fmt"' + NL + NL + 'func main() {' + NL + zeilen.map(z => TAB + z + NL).join('') + '}' + NL;
+  const FAK = typ => ['var fak ' + typ + ' = 1', 'var n ' + typ + ' = 1', 'for {'];
+  const FAKZEILEN = (typ, pruefung) => FAK(typ).concat([TAB + 'neu := fak * n', TAB + 'if ' + pruefung + ' {', TAB + TAB + 'fmt.Println("Überlauf:", fak, "*", n, "ergibt in ' + typ + '", neu)', TAB + TAB + 'break', TAB + '}', TAB + 'fak = neu', TAB + 'fmt.Println("Fakultät von", n, "ist", fak)', TAB + 'n++', '}']);
+  const FAK_AUSGABE = bis => [1, 2, 6, 24, 120, 720, 5040, 40320, 362880, 3628800, 39916800, 479001600].slice(0, bis).map((w, i) => 'Fakultät von ' + (i + 1) + ' ist ' + w + NL).join('');
+  const probe = Ausprobieren.einrichten({
+    ziel: el('werkstatt'),
+    reiter: document.querySelector('.tab[data-stufe="8"]'),
+    fassungen: [
+      { name: 'Fakultät mit int8', code: PROG(FAKZEILEN('int8', 'neu/n != fak')),
+        ergebnis: { ausgabe: FAK_AUSGABE(5) + 'Überlauf: 120 * 6 ergibt in int8 -48' + NL } },
+      { name: 'Fakultät mit int32', code: PROG(FAKZEILEN('int32', 'neu < fak')),
+        ergebnis: { ausgabe: FAK_AUSGABE(12) + 'Fakultät von 13 ist 1932053504' + NL + 'Überlauf: 1932053504 * 14 ergibt in int32 1278945280' + NL } },
+      { name: 'Zählen bis zum Überlauf', code: PROG(['var a int8 = 125', 'for {', TAB + 'fmt.Println(a)', TAB + 'if a+1 < a {', TAB + TAB + 'fmt.Println("Überlauf:", a, "+ 1 ergibt", a+1)', TAB + TAB + 'break', TAB + '}', TAB + 'a++', '}']),
+        ergebnis: { ausgabe: '125' + NL + '126' + NL + '127' + NL + 'Überlauf: 127 + 1 ergibt -128' + NL } },
+      { name: 'break ohne Schleife', code: PROG(['var fak int8 = 120', 'var n int8 = 6', 'neu := fak * n', 'if neu/n != fak {', TAB + 'fmt.Println("Überlauf:", fak, "*", n, "ergibt in int8", neu)', TAB + 'break', '}', 'fmt.Println("Fakultät von", n, "ist", neu)']),
+        ergebnis: { meldungen: ['.' + BS + 'main.go:11:3: break is not in a loop, switch, or select'] } }
+    ],
+    beiAenderung: () => { if (aktuell === 8) Kurslotse.standGeaendert(); }
+  });
+
+  // ---------- Schritt 6: Quiz ----------
+  // f: Frage, c: Code zur Frage, a: Antworten, r: Index der richtigen Antwort, l: Begründung
+  const FRAGEN = [
+    { f: 'Was gibt das Programm aus? Die Zeilen stehen im Rumpf von main.', c: ['summe := 0', 'for i := 1; i <= 100; i++ {', '    if i*i > 30 {', '        break', '    }', '    summe += i', '}', 'fmt.Println(summe)'].join(NL), a: ['21', '15', '10', 'Go übersetzt das Programm nicht.'], r: 1,
+      l: 'Für i von 1 bis 5 ist i*i höchstens 25, und summe wächst auf 1 + 2 + 3 + 4 + 5 = 15. Bei i gleich 6 ergibt 6*6 = 36 > 30 den Wert true, und break verlässt die Schleife, bevor die 6 dazukommt.' },
+    { f: 'Wie viele Zeilen gibt das Programm aus?', c: ['for i := 1; i <= 3; i++ {', '    for j := 1; j <= 3; j++ {', '        if j > i {', '            break', '        }', '        fmt.Println(i, j)', '    }', '}'].join(NL), a: ['3', '6', '9', '1'], r: 1,
+      l: 'break verlässt nur die innere Schleife, sobald j größer als i ist. Für i gleich 1 entsteht eine Zeile, für 2 zwei und für 3 drei Zeilen. Zusammen sind das 6.' },
+    { f: 'Was gibt das Programm aus? Die Zeilen stehen im Rumpf von main.', c: ['n := 0', 'for i := 1; i <= 4; i++ {', '    switch i {', '    case 2:', '        break', '    }', '    n++', '}', 'fmt.Println(n)'].join(NL), a: ['1', '2', '4', 'Go übersetzt das Programm nicht.'], r: 2,
+      l: 'break steht in der switch-Anweisung und verlässt nur diese. n++ läuft in jedem der vier Schleifendurchläufe, also gibt das Programm 4 aus.' },
+    { f: 'Im Rumpf einer for-Anweisung mit for-Klausel führt Go break aus. Was geschieht dann?', a: ['Go führt die Post-Anweisung noch einmal aus und beendet dann die Schleife.', 'Go prüft die Schleifenbedingung ein letztes Mal.', 'Go setzt hinter der for-Anweisung fort, ohne Post-Anweisung und ohne neue Prüfung der Bedingung.', 'Go beendet das ganze Programm.'], r: 2,
+      l: 'break beendet die for-Anweisung sofort. Die Post-Anweisung und die Prüfung der Schleifenbedingung laufen nicht mehr. Das Programm läuft mit der ersten Anweisung hinter der for-Anweisung weiter.' }
+  ];
+  const Q = { wahl: [] };
+  function zeichneQuiz() {
+    el('quiz').innerHTML = FRAGEN.map((q, i) => {
+      const w = Q.wahl[i];
+      return '<div class="qfrage"><h3>Frage ' + (i + 1) + ': ' + esc(q.f) + '</h3>' + (q.c ? '<pre>' + esc(q.c) + '</pre>' : '') + '<div class="qwahl">' +
+        q.a.map((t, k) => '<button type="button" data-frage="' + i + '" data-antwort="' + k + '" class="' + (w === undefined ? '' : k === q.r ? 'richtig' : k === w ? 'falsch' : '') + '"' + (w === undefined ? '' : ' disabled') + '>' + 'ABCD'[k] + ') ' + esc(t) + '</button>').join('') + '</div>' +
+        (w === undefined ? '' : '<div class="qloesung">' + (w === q.r ? 'Richtig. ' : 'Falsch, richtig ist ' + 'ABCD'[q.r] + '. ') + esc(q.l) + '</div>') + '</div>';
+    }).join('');
+  }
+  el('quiz').addEventListener('click', ev => {
+    const k = ev.target.closest('[data-frage]');
+    if (!k || Q.wahl[k.dataset.frage] !== undefined) return;
+    Q.wahl[k.dataset.frage] = Number(k.dataset.antwort);
+    zeichneQuiz();
+    Kurslotse.standGeaendert();
+  });
+  function quizStand() {
+    const t = ['Der Schritt zeigt vier Fragen mit je vier Antworten. Nach einem Klick auf eine Antwort steht darunter, ob sie stimmt und warum. Eine Antwort lässt sich nicht ändern, bis die Seite neu geladen wird.'];
+    FRAGEN.forEach((q, i) => {
+      const w = Q.wahl[i];
+      t.push('Frage ' + (i + 1) + ': ' + q.f + (q.c ? ' Code: ' + q.c.split(NL).map(z => z.trim()).join(' ; ') : '') + ' Antworten: ' + q.a.map((x, k) => 'ABCD'[k] + ') ' + x).join(', ') + '. ' +
+        (w === undefined ? 'Noch nicht beantwortet. Die Lösung nennt die Leiste nicht, sie gibt einen Hinweis.' : 'Gewählt: ' + 'ABCD'[w] + ', ' + (w === q.r ? 'richtig.' : 'falsch, richtig ist ' + 'ABCD'[q.r] + '.') + ' Begründung auf der Seite: ' + q.l));
+    });
+    return t;
+  }
+  zeichneQuiz();
+
+  // ---------- Kurslotse ----------
+  // Der Dialog selbst steht in kurslotse.js. Hier steht, was nur diese Seite weiß.
+  const SCHRITTE = ['Wo wir stehen', 'Worum es geht', 'Schritt 1: Form', 'Schritt 2: Ablauf', 'Schritt 3: Varianten', 'Schritt 4: Fallstricke', 'Schritt 5: Aus der Praxis', 'Schritt 6: Quiz', 'Schritt 7: Selbst ausprobieren', 'Schritt 8: Bezug zum Kurstext'];
+
+  // Der Stand der Demo in Sätzen, wie ihn das Sprachmodell lesen soll
+  function stand() {
+    if (aktuell === 0) return ['Dieser Schritt hat keine Demo. Er stellt vier Fragen zum Vorwissen aus den Lektionen „for mit Bedingung“, „for mit for-Klausel“, „Die switch-Anweisung“ und „Ganzzahlen: Typen, Vorzeichen, Überlauf“, jede mit einer aufklappbaren Auflösung. Die vierte Frage zeigt das Programm mit var a int8 = 127 und a = a + 1, das -128 ausgibt, und fragt, was eine Schleife mit break daran verbessern könnte.'];
+    if (aktuell === 1) return ['Dieser Schritt hat keine Demo. In diesem Schritt lässt sich nichts ausprobieren.'];
+    if (aktuell === 2) {
+      const f = FORM[formWahl];
+      return ['Das Programm der Demo hat diese Zeilen im Rumpf von main: ' + FORM_ZEILEN(f.zeile).map((t, i) => (i + 1) + ': ' + t.trim()).join(' | '),
+        'Als Zeile 3 ist gewählt: ' + f.zeile,
+        f.meldung ? 'Go übersetzt das Programm nicht. Die Meldung des Compilers: ' + f.meldung : 'Go übersetzt das Programm. Die Ausgabe ist: ' + f.ausgabe.split(NL).join(' ; ') + '.',
+        'Dazu sagt die Seite: ' + f.text,
+        'Als Zeile 3 wählbar sind nur die Knöpfe: ' + FORM.map(x => x.zeile).join(' ; ') + '. Ein Eingabefeld gibt es nicht.'];
+    }
+    if (aktuell === 3) return ABL.a.stand();
+    if (aktuell === 4) {
+      const v = VARIANTEN[varWahl];
+      return ['Gewählt ist das Programm „' + v.name + '“. Gelb markiert ist Zeile ' + v.marke + ' mit break.',
+        'Das Programm hat diese Zeilen im Rumpf von main: ' + v.zeilen.map((t, i) => (i + 1) + ': ' + t.trim()).join(' | '),
+        'break verlässt hier: ' + v.verlaesst + '. Die Ausgabe ist: ' + v.ausgabe.split(NL).join(' ; ') + '.',
+        'Dazu sagt die Seite: ' + v.text,
+        'Wählbar sind nur die drei Programme: ' + VARIANTEN.map(x => '„' + x.name + '“').join(', ') + '. Einen Lauf Zeile für Zeile gibt es in diesem Schritt nicht.'];
+    }
+    if (aktuell === 5) return ['Dieser Schritt hat keine Demo. Er zeigt drei feste Programme, jedes mit einer aufklappbaren Auflösung: break in einer switch-Anweisung, ein break, das nie an die Reihe kommt, und Code nach break. Darunter steht der Kasten „Teste dich“ mit zwei Fragen.'];
+    if (aktuell === 6) {
+      const a = PRAXIS[PR.aufgabe], m = a.moeglich[PR.wahl];
+      return ['Gewählt ist die Aufgabe „' + a.aufgabe + '“ und die Möglichkeit „' + m.name + '“.',
+        'Das Programm hat diese Zeilen im Rumpf von main: ' + m.zeilen.map((t, i) => (i + 1) + ': ' + t.trim()).join(' | '),
+        'Go übersetzt es. Die Ausgabe ist: ' + m.ausgabe.split(NL).join(' ; ') + '. Die Einschätzung der Seite nach den Faustregeln: ' + m.urteil + '.',
+        'Dazu sagt die Seite: ' + m.text,
+        'Die Aufgaben: ' + PRAXIS.map(x => '„' + x.aufgabe + '“ mit den Möglichkeiten ' + x.moeglich.map(y => '„' + y.name + '“ (' + y.urteil + ')').join(', ')).join('; ') + '. Die Einschätzungen sind Faustregeln der Seite und keine Meldungen von Go.'];
+    }
+    if (aktuell === 7) return quizStand();
+    if (aktuell === 8) return probe.stand();
+    return ['Dieser Schritt hat keine Demo. Er ordnet die Schritte der Lektion dem Kurstext zu.'];
+  }
+  // Der Stand in einer Zeile, sie steht über dem Eingabefeld des Dialogs
+  function kurz() {
+    if (aktuell === 2) return 'Zeile 3: ' + FORM[formWahl].zeile;
+    if (aktuell === 3) return ABL.a.kurz();
+    if (aktuell === 4) return VARIANTEN[varWahl].name;
+    if (aktuell === 6) return PRAXIS[PR.aufgabe].aufgabe + ': ' + PRAXIS[PR.aufgabe].moeglich[PR.wahl].name;
+    if (aktuell === 7) return Q.wahl.filter(w => w !== undefined).length + ' von ' + FRAGEN.length + ' Fragen beantwortet';
+    if (aktuell === 8) return probe.kurz();
+    return '';
+  }
+
+  ABL.a.zeige(); zeigeForm(); zeigeVariante(); zeigePraxis();
+  zeigeStufe(stufeAusAdresse(), false);
+  Kurslotse.einrichten({
+    titel: 'Die break-Anweisung in Go',
+    thema: 'break-Anweisung, Schleife vorzeitig verlassen, for ohne Bedingung, geschachtelte Schleifen, break in switch, Endlosschleife, Flag in der Schleifenbedingung, Fakultät und Überlauf',
+    bezug: 'Kurstext v3.0.6, Abschnitt 5.5.3.3, Seiten 146–149',
+    beschreibung: '../kurslotse/kap5-anweisungen/go_k5_break_anweisung_interaktiv.md',
+    reiter: () => ANKER[aktuell],
+    schritt: () => SCHRITTE[aktuell],
+    sichtbar: () => el('stufe-' + aktuell),
+    stand: stand,
+    kurz: kurz,
+    beispiel: 'Warum verlässt break in einer switch-Anweisung nicht die Schleife?'
+  });
+})();
+</script>
+</body>
+</html>

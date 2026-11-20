@@ -1,0 +1,833 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="abschnitt" content="4.3.7.2">
+  <title>Bits verknüpfen und schieben in Go</title>
+  <link rel="stylesheet" href="../stil.css">
+  <style>
+    :root { --bg:#f7f9fc;--card:#fff;--text:#1f2937;--muted:#4b5563;--line:#e5e7eb;--accent:#0f766e;--an:#0f766e;--an-bg:#d1fae5;--erg:#1e40af;--erg-bg:#dbeafe;--neu:#1e40af;--neu-bg:#dbeafe;--rot:#dc2626;--highlight:#fef3c7; }
+    .container { max-width:1200px; }
+    .hero p { opacity:.96; }
+    .hero p + p { margin-top:8px;font-size:.95rem; }
+    h3 { margin:18px 0 8px; }
+    code { color:inherit;font-family:Consolas,"Courier New",monospace;font-size:.92rem; }
+    pre { margin:10px 0;background:#1e293b;color:#e2e8f0;border-radius:8px;padding:14px;font-family:Consolas,monospace;font-size:.95rem;line-height:1.5;white-space:pre;overflow-x:auto; }
+    .hinweis { margin:12px 0; }
+    .frage { border-left:4px solid #1e40af;background:#eff6ff;border-radius:8px;padding:12px 14px;margin:12px 0; }
+    .frage ol { margin:6px 0 0; }
+    button { border:1px solid var(--line);border-radius:8px;padding:9px 14px;font-weight:600;cursor:pointer;font-size:.95rem;background:#f3f4f6;color:#111827;font-family:inherit; }
+    button:hover { background:#e5e7eb; }
+    button.code:hover { background:#374151;color:#fff; }
+    button.aktiv { background:var(--accent);color:#fff;border-color:var(--accent); }
+    button:disabled { opacity:.5;cursor:default; }
+    button.code { font-family:Consolas,monospace; }
+    button:focus-visible,a:focus-visible,input:focus { outline:2px solid var(--accent);outline-offset:2px; }
+    input[type="number"] { border:1px solid var(--line);border-radius:8px;padding:9px 10px;font-size:1rem;font-family:Consolas,monospace;width:88px;background:#fff; }
+    .zeile { display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0; }
+    .zeile .name,.zeile label { color:var(--muted);font-size:.95rem; }
+    .zeile .abstand { width:14px; }
+    .zaehler { font-family:Consolas,monospace;font-size:1.3rem;font-weight:700;min-width:52px;text-align:center;padding:5px 10px;background:var(--neu-bg);border:2px solid var(--neu);border-radius:8px; }
+    .rund { min-width:42px;font-size:1.2rem;font-family:Consolas,monospace; }
+    .tabellenrahmen { overflow-x:auto; }
+    table.text { margin:12px 0;font-size:.95rem; }
+    table.text th,table.text td { vertical-align:top; }
+    table.text th { font-weight:600; }
+    table.text td.zahl { font-family:Consolas,monospace;white-space:nowrap;text-align:center; }
+    table.text th.zahl { text-align:center;white-space:nowrap; }
+    table.text tr.betont td { background:var(--highlight); }
+    .erklaerung { padding:12px 14px;border-radius:8px;border-left:4px solid var(--accent);background:#f0fdfa;margin:12px 0; }
+    .erklaerung p { margin:0 0 8px; } .erklaerung p:last-child { margin:0; }
+    .ueberlauf { color:var(--rot);font-weight:600; }
+
+    /* Bit-Tabellen */
+    .feld { padding:16px;background:#f8fafc;border:1px solid var(--line);border-radius:10px;margin:12px 0;overflow-x:auto; }
+    table.bits { width:auto;border-collapse:separate;border-spacing:5px;margin:0 auto;font-family:Consolas,monospace; }
+    table.bits th,table.bits td { border:0;background:none; }
+    table.bits th { padding:1px 10px 1px 1px;font-family:"Segoe UI",sans-serif;font-weight:600;font-size:.92rem;color:var(--muted);text-align:right;white-space:nowrap; }
+    table.bits th code { font-size:.95rem; }
+    table.bits td { text-align:center;padding:0; }
+    table.bits td.gewicht { font-size:.82rem;color:var(--muted); }
+    table.bits td.nummer { font-size:.82rem;color:var(--neu);font-weight:700; }
+    table.bits td.dez { text-align:left;padding-left:12px;font-size:1rem;white-space:nowrap; }
+    table.bits td.text { text-align:left;padding-left:12px;font-family:"Segoe UI",sans-serif;font-size:.95rem;color:var(--muted);white-space:normal;min-width:160px; }
+    table.bits td.luecke { width:14px; }
+    table.bits td.raus { min-width:70px;font-size:1.2rem;font-weight:700;color:var(--rot);letter-spacing:1px; }
+    table.bits td.raus.links { text-align:right;padding-right:6px; }
+    table.bits td.raus.rechts { text-align:left;padding-left:6px; }
+    .bit { display:flex;align-items:center;justify-content:center;width:40px;height:40px;font-size:1.4rem;font-weight:700;font-family:Consolas,monospace;background:#fff;color:#9ca3af;border:2px solid #cbd5e1;border-radius:8px;padding:0; }
+    .bit.an { background:var(--an-bg);border-color:var(--an);color:#111827; }
+    .bit.erg { background:#fff;border-color:#cbd5e1; }
+    .bit.erg.an { background:var(--erg-bg);border-color:var(--erg);color:#111827; }
+    .bit.neu { border-color:var(--neu);border-style:dashed;border-width:3px; }
+    button.bit { cursor:pointer; }
+    button.bit:hover { filter:brightness(.96); }
+    tr.strich td,tr.strich th { border-top:3px solid #111827;padding-top:5px; }
+    .legende { color:var(--muted);font-size:.88rem;text-align:center;margin-top:10px; }
+    .falle { border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:12px 0;background:#fff; }
+    .falle h3 { margin:0 0 6px; }
+    /* Quiz */
+    .qfrage { border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:12px 0;background:#fff; }
+    .qfrage h3 { margin:0 0 8px;font-size:1rem; }
+    .qwahl { display:grid;gap:6px; }
+    .qwahl button { text-align:left;font-weight:400; }
+    .qwahl button.richtig { background:var(--an-bg);border-color:var(--an); }
+    .qwahl button.falsch { background:#fef2f2;border-color:var(--rot); }
+    .qloesung { margin-top:8px;padding:8px 12px;border-radius:8px;background:#f8fafc;border-left:4px solid var(--accent); }
+    @media (max-width:600px) {
+      .feld { padding:10px 6px; }
+      .bit { width:26px;height:30px;font-size:1rem; }
+      table.bits { border-spacing:2px; }
+      table.bits td.gewicht,table.bits td.nummer { font-size:.7rem; }
+      table.bits td.luecke { width:6px; }
+      table.bits td.raus { min-width:0;font-size:.95rem; }
+      table.bits td.text { min-width:120px; }
+      table.text th,table.text td { padding:6px 6px; }
+    }
+
+    /* Reiter und Stufen: sichtbar ist immer nur eine Stufe */
+    .tabs { display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px; }
+    .tab:hover { background:#ecfdf5; }
+    .tab.active { background:var(--accent);color:#fff;border-color:var(--accent); }
+    .stufe { display:none; }
+    .stufe.active { display:block; }
+    .nav { display:flex;justify-content:space-between;gap:10px;margin:6px 0 18px; }
+    .zurueck { display:inline-block;margin:4px 0 24px;color:var(--muted);font-size:.95rem; }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <div class="hero">
+    <h1>Bits verknüpfen und schieben</h1>
+    <p>Eine Vertiefung zur Lektion „Bytes und Zeichen“. Sie zeigt, wie Go zwei Bytes Bit für Bit verknüpft, wie es die Bits eines Bytes nach links und rechts schiebt und wie du damit einzelne Bits setzt, löschst und prüfst.</p>
+  </div>
+
+  <div class="tabs" id="tabs">
+    <button type="button" class="tab active" data-stufe="0">Wo wir stehen</button>
+    <button type="button" class="tab" data-stufe="1">Worum es geht</button>
+    <button type="button" class="tab" data-stufe="2">1 Ein Bit verknüpfen</button>
+    <button type="button" class="tab" data-stufe="3">2 Zwei Bytes verknüpfen</button>
+    <button type="button" class="tab" data-stufe="4">3 Schieben</button>
+    <button type="button" class="tab" data-stufe="5">4 Verdoppeln und halbieren</button>
+    <button type="button" class="tab" data-stufe="6">5 Masken</button>
+    <button type="button" class="tab" data-stufe="7">6 Fallstricke</button>
+    <button type="button" class="tab" data-stufe="8">7 Quiz</button>
+    <button type="button" class="tab" data-stufe="9">8 Selbst ausprobieren</button>
+    <button type="button" class="tab" data-stufe="10">9 Bezug zum Kurstext</button>
+  </div>
+
+  <section class="stufe active" id="stufe-0">
+    <div class="card">
+      <h2>Wo wir stehen</h2>
+      <p>Diese Vertiefung baut auf der Lektion „Bytes und Zeichen“ auf. Beantworte die vier Fragen, bevor du weitergehst. Fällt dir eine Antwort nicht ein, führt dich der Link zum passenden Schritt.</p>
+      <div class="frage"><strong>Was du schon kennst</strong>
+        <ol>
+          <li>Welche Wertigkeit hat Bit 5 eines Bytes?
+            <details><summary>Auflösung</summary>32. Die Bits werden von rechts gezählt, Bit 0 hat die Wertigkeit 1, und jede Stelle nach links verdoppelt sie: 1, 2, 4, 8, 16, 32. Das zeigt <a href="go_k4_bytes_zeichen_interaktiv.html#bits">Schritt 1 „Acht Bits“</a>.</details></li>
+          <li>Welchen Wert hat das Literal <code>0b0001_0010</code>?
+            <details><summary>Auflösung</summary>18. Das Präfix <code>0b</code> leitet eine Binärzahl ein, der Unterstrich gliedert nur. Zwei Bits stehen auf 1, mit den Wertigkeiten 16 und 2. Das zeigt <a href="go_k4_bytes_zeichen_interaktiv.html#literale">Schritt 2 „Literale“</a>.</details></li>
+          <li><code>b</code> hat den Typ <code>byte</code> und den Wert 6. Was gibt <code>fmt.Printf("%08b", b)</code> aus?
+            <details><summary>Auflösung</summary><code>00000110</code>. <code>%b</code> gibt binär aus, <code>08</code> füllt mit Nullen auf acht Stellen auf. Das zeigt <a href="go_k4_bytes_zeichen_interaktiv.html#ausgabe">Schritt 6 „Ausgabe“</a>.</details></li>
+          <li>Wie unterscheiden sich die Nummern von <code>'A'</code> und <code>'a'</code>?
+            <details><summary>Auflösung</summary>Um 32: <code>'A'</code> hat die Nummer 65, <code>'a'</code> die Nummer 97. Die beiden Bitmuster unterscheiden sich nur im Bit mit der Wertigkeit 32. Das zeigt <a href="go_k4_bytes_zeichen_interaktiv.html#zeichen">Schritt 4 „Ein Byte als Zeichen“</a>.</details></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" disabled>Zurück</button>
+      <button type="button" class="knopf aktiv" data-gehe="1">Weiter zu „Worum es geht“</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-1">
+    <div class="card">
+      <h2>Worum es geht</h2>
+      <p>Bisher hast du ein Byte als Zahl gelesen: Der Wert ist die Summe der Wertigkeiten aller Bits, die auf 1 stehen. Manchmal zählt aber nicht die Zahl, sondern jedes einzelne Bit. Ein Byte kann zum Beispiel acht Schalter speichern, von denen jeder an oder aus ist. Dann soll ein Programm ein Bit einschalten, ohne die anderen zu verändern.</p>
+      <p>Dafür bietet Go Operatoren, die auf den Bits arbeiten. Die einen verknüpfen zwei Bytes Bit für Bit. Die anderen schieben die Bits eines Bytes nach links oder nach rechts. Sie gelten für alle Ganzzahl-Typen. Für ein Bitmuster nimmt man einen Typ ohne Vorzeichen, deshalb rechnet diese Lektion mit <code>byte</code>.</p>
+
+      <h3>Die Operatoren</h3>
+      <div class="tabellenrahmen">
+      <table class="text">
+        <thead><tr><th>Ausdruck</th><th>Name</th><th>Was er tut</th></tr></thead>
+        <tbody>
+          <tr><td><code>a &amp; b</code></td><td>AND</td><td>verknüpft zwei Bytes Bit für Bit</td></tr>
+          <tr><td><code>a | b</code></td><td>OR</td><td>verknüpft zwei Bytes Bit für Bit</td></tr>
+          <tr><td><code>a ^ b</code></td><td>XOR</td><td>verknüpft zwei Bytes Bit für Bit</td></tr>
+          <tr><td><code>a &amp;^ b</code></td><td>AND NOT, auch bit-clear</td><td>verknüpft zwei Bytes Bit für Bit</td></tr>
+          <tr><td><code>^a</code></td><td>NOT</td><td>dreht jedes Bit eines Bytes um</td></tr>
+          <tr><td><code>a &lt;&lt; n</code></td><td>Schieben nach links</td><td>rückt alle Bits um n Stellen nach links</td></tr>
+          <tr><td><code>a &gt;&gt; n</code></td><td>Schieben nach rechts</td><td>rückt alle Bits um n Stellen nach rechts</td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <h3>Wie die Lektion vorgeht</h3>
+      <ul>
+        <li><strong>Schritt 1, Ein Bit verknüpfen:</strong> die Regeln für AND, OR, XOR, AND NOT und NOT an zwei einzelnen Bits.</li>
+        <li><strong>Schritt 2, Zwei Bytes verknüpfen:</strong> dieselben Regeln auf allen acht Stellen zugleich.</li>
+        <li><strong>Schritt 3, Schieben:</strong> was <code>&lt;&lt;</code> und <code>&gt;&gt;</code> mit den Bits tun.</li>
+        <li><strong>Schritt 4, Verdoppeln und halbieren:</strong> was das Schieben mit dem Wert macht.</li>
+        <li><strong>Schritt 5, Masken:</strong> wie du ein einzelnes Bit setzt, löschst, umschaltest und prüfst.</li>
+        <li><strong>Schritt 6, Fallstricke:</strong> vier kurze Programme, die etwas Unerwartetes ausgeben.</li>
+        <li><strong>Schritt 7, Quiz:</strong> vier Fragen zu dieser Lektion.</li>
+        <li><strong>Schritt 8, Selbst ausprobieren:</strong> kleine Programme, die du änderst und ausführst.</li>
+      </ul>
+
+      <div class="hinweis">Auf dieser HTML-Seite läuft kein Go, der Browser rechnet. Die Programme und ihre Ausgaben sind mit Go 1.26 geprüft.</div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="0">Zurück zu „Wo wir stehen“</button>
+      <button type="button" class="knopf aktiv" data-gehe="2">Weiter zu Schritt 1</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-2">
+    <div class="card">
+      <h2>Schritt 1: Ein Bit verknüpfen</h2>
+      <p>Eine logische Verknüpfung nimmt zwei Bits <code>a</code> und <code>b</code> und liefert ein Bit. Go kennt vier solche Verknüpfungen:</p>
+      <ul>
+        <li><strong>AND</strong>, <code>a &amp; b</code>, ergibt 1, wenn beide Bits 1 sind.</li>
+        <li><strong>OR</strong>, <code>a | b</code>, ergibt 1, wenn mindestens ein Bit 1 ist.</li>
+        <li><strong>XOR</strong>, <code>a ^ b</code>, ergibt 1, wenn genau ein Bit 1 ist.</li>
+        <li><strong>AND NOT</strong>, <code>a &amp;^ b</code>, ergibt 1, wenn <code>a</code> gleich 1 und <code>b</code> gleich 0 ist.</li>
+      </ul>
+      <p>In allen anderen Fällen ergeben sie 0. Dazu kommt <strong>NOT</strong>, <code>^a</code>, mit nur einem Operanden: Es dreht das Bit um. Das Zeichen <code>^</code> hat also zwei Bedeutungen. Mit zwei Operanden steht es für XOR, mit einem für NOT.</p>
+      <p>Bei AND, OR und XOR darfst du die Operanden vertauschen, das Ergebnis bleibt gleich. Bei AND NOT gilt das nicht: <code>a &amp;^ b</code> übernimmt das Bit aus <code>a</code> nur, wenn <code>b</code> gleich 0 ist.</p>
+
+      <h3>Die Wahrheitstafel</h3>
+      <p>Für zwei Bits gibt es nur vier Fälle. Die Tabelle nennt für jeden Fall alle vier Ergebnisse. Die Zeile mit den Bits aus der Demo ist gelb hinterlegt.</p>
+      <div class="tabellenrahmen">
+      <table class="text">
+        <thead><tr><th class="zahl">a</th><th class="zahl">b</th><th class="zahl"><code>a &amp; b</code></th><th class="zahl"><code>a | b</code></th><th class="zahl"><code>a ^ b</code></th><th class="zahl"><code>a &amp;^ b</code></th></tr></thead>
+        <tbody id="tafel"></tbody>
+      </table>
+      </div>
+
+      <h3>Ausprobieren: zwei Bits</h3>
+      <div class="feld">
+        <table class="bits" id="tabG"></table>
+        <div class="legende">Ein Klick auf das Bit von a oder b schaltet es um. Grün sind auf 1 gesetzte Eingabebits, blau auf 1 gesetzte Ergebnisbits.</div>
+      </div>
+      <div class="frage"><strong>Teste dich</strong>
+        <ol>
+          <li>Bei welchen Bits <code>a</code> und <code>b</code> liefern <code>a | b</code> und <code>a ^ b</code> verschiedene Ergebnisse?
+            <details><summary>Auflösung</summary>Nur wenn beide Bits 1 sind. Dann ist <code>a | b</code> gleich 1, weil mindestens ein Bit 1 ist, und <code>a ^ b</code> gleich 0, weil nicht genau ein Bit 1 ist. In den drei anderen Fällen stimmen OR und XOR überein.</details></li>
+          <li><code>a</code> ist 1. Welche der vier Verknüpfungen liefern dann immer das Gegenteil von <code>b</code>?
+            <details><summary>Auflösung</summary><code>a ^ b</code> und <code>a &amp;^ b</code>. Ist <code>b</code> 0, ist genau ein Bit 1, und XOR ergibt 1. Ist <code>b</code> 1, ergibt XOR 0. AND NOT ergibt ebenfalls 1, wenn <code>b</code> 0 ist, und 0, wenn <code>b</code> 1 ist.</details></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="1">Zurück zu „Worum es geht“</button>
+      <button type="button" class="knopf aktiv" data-gehe="3">Weiter zu Schritt 2</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-3">
+    <div class="card">
+      <h2>Schritt 2: Zwei Bytes verknüpfen</h2>
+      <p>Bei zwei Bytes wendet Go die Regeln aus Schritt 1 auf jede der acht Stellen an. Jedes Bit des Ergebnisses hängt nur von den zwei Bits ab, die an derselben Stelle in <code>a</code> und <code>b</code> stehen. Einen Übertrag zur Nachbarstelle wie beim Addieren gibt es nicht.</p>
+      <p>Ein Beispiel mit <code>a</code> gleich 0000 1010 und <code>b</code> gleich 0000 1100:</p>
+      <pre>    0000 1010         0000 1010         0000 1010             0000 1010
+AND 0000 1100      OR 0000 1100     XOR 0000 1100     AND NOT 0000 1100
+    0000 1000         0000 1110         0000 0110             0000 0010</pre>
+      <p>NOT dreht alle acht Bits um: <code>^a</code> ist 1111 0101. Als Zahl gelesen ergibt das 255 − 10 = 245, denn <code>a</code> und <code>^a</code> ergänzen sich zu acht Einsen.</p>
+      <p>Das Ergebnis gibst du am besten mit <code>%08b</code> aus. Dann stehen alle Bitmuster mit acht Stellen bündig untereinander.</p>
+
+      <h3>Ausprobieren: zwei Bytes</h3>
+      <div class="zeile">
+        <label for="zba">a</label><input id="zba" type="number" min="0" max="255" data-zahl="ba">
+        <label for="zbb">b</label><input id="zbb" type="number" min="0" max="255" data-zahl="bb">
+        <span class="name">Beispiele:</span>
+        <button type="button" class="code" data-paar="10,12">10 und 12</button>
+        <button type="button" class="code" data-paar="240,60">240 und 60</button>
+        <button type="button" class="code" data-paar="65,32">'A' und 32</button>
+      </div>
+      <div class="feld">
+        <table class="bits" id="tabB"></table>
+        <div class="legende">Ein Klick auf ein Bit von a oder b schaltet es um. Für a und b sind Werte von 0 bis 255 erlaubt.</div>
+      </div>
+      <div id="codeB"></div>
+      <div class="frage"><strong>Teste dich</strong>
+        <ol>
+          <li><code>a</code> ist 0110 0101, <code>b</code> ist 0011 1100. Was ergeben <code>a &amp; b</code> und <code>a | b</code>?
+            <details><summary>Auflösung</summary><code>a &amp; b</code> ist 0010 0100, also 36: Nur an den Stellen mit den Wertigkeiten 32 und 4 stehen in beiden Bytes Einsen. <code>a | b</code> ist 0111 1101, also 125: Nur die Stellen mit den Wertigkeiten 128 und 2 sind in beiden Bytes 0.</details></li>
+          <li><code>b</code> hat den Wert 83, also 0101 0011. Welchen Wert hat <code>^b</code>?
+            <details><summary>Auflösung</summary>172. Jedes Bit wird umgedreht, es ergibt sich 1010 1100. Schneller rechnest du 255 − 83 = 172.</details></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="2">Zurück zu Schritt 1</button>
+      <button type="button" class="knopf aktiv" data-gehe="4">Weiter zu Schritt 3</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-4">
+    <div class="card">
+      <h2>Schritt 3: Schieben</h2>
+      <p>Der Ausdruck <code>a &lt;&lt; n</code> rückt alle Bits von <code>a</code> um <code>n</code> Stellen nach links. Die linken <code>n</code> Bits fallen dabei heraus, von rechts rücken <code>n</code> Nullen nach. Der Ausdruck <code>a &gt;&gt; n</code> rückt die Bits nach rechts: Rechts fallen <code>n</code> Bits heraus, links rücken Nullen nach.</p>
+      <p>Ein Beispiel: 13 ist 0000 1101. <code>13 &lt;&lt; 1</code> ergibt 0001 1010, also 26. <code>13 &gt;&gt; 1</code> ergibt 0000 0110, also 6. Die Eins ganz rechts fällt dabei heraus.</p>
+      <p>Das Byte bleibt acht Bits breit, und das Ergebnis hat den Typ von <code>a</code>. <code>n</code> darf nicht negativ sein. Weil bei <code>byte</code> links immer Nullen nachrücken, heißt das Schieben nach rechts logische Verschiebung. Bei einem Typ mit Vorzeichen rückt links das Vorzeichen-Bit nach. Das zeigt die Lektion <a href="go_k4_bitverschiebung_interaktiv.html#schieben">Bitverschiebung</a>.</p>
+
+      <h3>Ausprobieren: ein Bitmuster schieben</h3>
+      <div class="zeile">
+        <label for="za">a</label><input id="za" type="number" min="0" max="255">
+        <span class="abstand"></span>
+        <span class="name">n</span>
+        <button class="rund" type="button" data-n="-1" aria-label="n um 1 verkleinern">−</button>
+        <span class="zaehler" id="nwert"></span>
+        <button class="rund" type="button" data-n="1" aria-label="n um 1 vergrößern">+</button>
+      </div>
+      <div class="zeile">
+        <span class="name">Beispiele:</span>
+        <button type="button" class="code" data-fall="13,1">13 um 1 Stelle</button>
+        <button type="button" class="code" data-fall="13,4">13 um 4 Stellen</button>
+        <button type="button" class="code" data-fall="200,1">200 um 1 Stelle</button>
+      </div>
+      <div class="feld">
+        <table class="bits" id="tabS"></table>
+        <div class="legende">In der Mitte steht a, darüber a nach links geschoben, darunter a nach rechts geschoben. Ein Klick auf ein Bit von a schaltet es um. Blau gestrichelt umrandet sind nachgerückte Bits. Rot durchgestrichen stehen am Rand die Bits, die herausgefallen sind. n reicht von 0 bis 8.</div>
+      </div>
+      <div class="erklaerung" id="erklS"></div>
+      <div id="codeS"></div>
+      <div class="frage"><strong>Teste dich</strong>
+        <ol>
+          <li><code>b</code> ist 0010 0110. Was ergeben <code>b &lt;&lt; 2</code> und <code>b &gt;&gt; 3</code>?
+            <details><summary>Auflösung</summary><code>b &lt;&lt; 2</code> ist 1001 1000, also 152: Die zwei Nullen links fallen heraus, rechts rücken zwei Nullen nach. <code>b &gt;&gt; 3</code> ist 0000 0100, also 4: Die drei rechten Bits 110 fallen heraus.</details></li>
+          <li><code>b</code> ist 1100 0001. Welches Bit fällt bei <code>b &lt;&lt; 1</code> heraus, und welchen Wert hat das Ergebnis?
+            <details><summary>Auflösung</summary>Die Eins ganz links mit der Wertigkeit 128. Übrig bleibt 1000 0010, also 130. Go meldet dabei nichts.</details></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="3">Zurück zu Schritt 2</button>
+      <button type="button" class="knopf aktiv" data-gehe="5">Weiter zu Schritt 4</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-5">
+    <div class="card">
+      <h2>Schritt 4: Verdoppeln und halbieren</h2>
+      <p>Rückt ein Bit eine Stelle nach links, verdoppelt sich seine Wertigkeit. Deshalb verdoppelt <code>a &lt;&lt; 1</code> den Wert, und <code>a &lt;&lt; n</code> multipliziert ihn mit 2<sup>n</sup>. Nach rechts halbiert sich die Wertigkeit jedes Bits. <code>a &gt;&gt; n</code> teilt den Wert deshalb durch 2<sup>n</sup>. Bits, die rechts herausfallen, bilden den Rest, und das Ergebnis wird abgerundet.</p>
+      <p>Das Verdoppeln stimmt nur, solange das Ergebnis in acht Bits passt. Fällt links eine Eins heraus, läuft der Wert über. Ist <code>a</code> gleich 200, ergibt <code>a &lt;&lt; 1</code> deshalb 144 statt 400, genau wie <code>a + a</code>. Go meldet diesen Überlauf nicht.</p>
+
+      <h3>Ausprobieren: viermal schieben</h3>
+      <div class="zeile">
+        <span class="name">Beispiele:</span>
+        <button type="button" class="code" data-fall="13,1">a = 13</button>
+        <button type="button" class="code" data-fall="200,1">a = 200</button>
+        <button type="button" class="code" data-fall="255,1">a = 255</button>
+      </div>
+      <div class="feld">
+        <table class="bits" id="tabT"></table>
+        <div class="legende">In der Mitte steht a aus Schritt 3. Nach oben verdoppelt jede Zeile den Wert, nach unten halbiert ihn jede Zeile und rundet ab. Rot steht ein Ergebnis, das übergelaufen ist. Ein Klick auf ein Bit von a schaltet es um.</div>
+      </div>
+      <p id="doppelt"></p>
+      <div class="frage"><strong>Teste dich</strong>
+        <ol>
+          <li><code>b</code> hat den Wert 45. Was ergeben <code>b &lt;&lt; 2</code> und <code>b &gt;&gt; 2</code>?
+            <details><summary>Auflösung</summary>180 und 11. 45 · 4 = 180 passt noch in ein Byte. 45 / 4 = 11,25, abgerundet 11. Die zwei Bits, die rechts herausfallen, sind der Rest 1.</details></li>
+          <li><code>b</code> hat den Wert 100. Welchen Wert hat <code>b &lt;&lt; 2</code>?
+            <details><summary>Auflösung</summary>144. 100 ist 0110 0100. Nach zwei Stellen fallen links die Bits 01 heraus, übrig bleibt 1001 0000. 100 · 4 = 400 passt nicht in ein Byte, und 400 − 256 = 144.</details></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="4">Zurück zu Schritt 3</button>
+      <button type="button" class="knopf aktiv" data-gehe="6">Weiter zu Schritt 5</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-6">
+    <div class="card">
+      <h2>Schritt 5: Masken</h2>
+      <p>Der Ausdruck <code>1 &lt;&lt; i</code> schiebt eine einzelne Eins auf das Bit mit der Nummer <code>i</code>. Im Ergebnis ist genau dieses Bit gesetzt, und es hat den Wert 2<sup>i</sup>. <code>1 &lt;&lt; 5</code> ist also 0010 0000. Mit <code>|</code> fügst du mehrere solche Bitmuster zusammen: <code>1&lt;&lt;7 | 1&lt;&lt;0</code> ergibt 1000 0001.</p>
+      <p>Ein solches Bitmuster heißt Maske. Es legt fest, welche Bits eines Bytes eine Verknüpfung betrifft. Beim Setzen, Löschen und Umschalten bleiben die übrigen Bits unverändert.</p>
+      <div class="tabellenrahmen">
+      <table class="text">
+        <thead><tr><th>Absicht</th><th>Ausdruck</th><th>Warum es wirkt</th></tr></thead>
+        <tbody>
+          <tr><td>Bit setzen</td><td><code>b | maske</code></td><td>OR mit 1 ergibt immer 1, OR mit 0 lässt das Bit unverändert.</td></tr>
+          <tr><td>Bit löschen</td><td><code>b &amp;^ maske</code></td><td>AND NOT mit 1 ergibt immer 0, mit 0 lässt es das Bit unverändert.</td></tr>
+          <tr><td>Bit umschalten</td><td><code>b ^ maske</code></td><td>XOR mit 1 dreht das Bit um, XOR mit 0 lässt es unverändert.</td></tr>
+          <tr><td>Bit prüfen</td><td><code>b&amp;maske != 0</code></td><td>AND mit der Maske lässt nur dieses Bit stehen. Ist es 0, ist auch das Gesamtergebnis 0.</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p>Ein Beispiel aus „Bytes und Zeichen“: <code>'A'</code> und <code>'a'</code> unterscheiden sich nur in Bit 5. <code>'A' | 1&lt;&lt;5</code> ergibt deshalb <code>'a'</code>, und <code>'a' &amp;^ (1 &lt;&lt; 5)</code> ergibt <code>'A'</code>. Die Klammer beim Löschen ist nötig. Schritt 6 zeigt, warum.</p>
+
+      <h3>Ausprobieren: eine Maske anwenden</h3>
+      <div class="zeile">
+        <span class="name">Beispiele:</span>
+        <button type="button" class="code" data-maske="65,32">'A' und 1&lt;&lt;5</button>
+        <button type="button" class="code" data-maske="97,32">'a' und 1&lt;&lt;5</button>
+        <button type="button" class="code" data-maske="60,195">60 und 1&lt;&lt;7 | 1&lt;&lt;6 | 1&lt;&lt;1 | 1&lt;&lt;0</button>
+      </div>
+      <div class="feld">
+        <table class="bits" id="tabM"></table>
+        <div class="legende">Ein Klick auf ein Bit von b oder von maske schaltet es um. Rechts neben der Maske steht der Ausdruck mit <code>1 &lt;&lt; i</code>, der genau dieses Bitmuster erzeugt.</div>
+      </div>
+      <div id="codeM"></div>
+      <div class="frage"><strong>Teste dich</strong>
+        <ol>
+          <li><code>b</code> ist 0000 1111. Was ergeben <code>b | 1&lt;&lt;6</code> und <code>b &amp;^ (1 &lt;&lt; 2)</code>?
+            <details><summary>Auflösung</summary><code>b | 1&lt;&lt;6</code> ist 0100 1111, also 79: Bit 6 kommt dazu. <code>b &amp;^ (1 &lt;&lt; 2)</code> ist 0000 1011, also 11: Bit 2 mit der Wertigkeit 4 wird gelöscht.</details></li>
+          <li><code>b</code> hat den Wert 80, also 0101 0000. Was geben <code>b&amp;(1&lt;&lt;4) != 0</code> und <code>b&amp;(1&lt;&lt;3) != 0</code> aus?
+            <details><summary>Auflösung</summary><code>true</code> und <code>false</code>. Bit 4 mit der Wertigkeit 16 steht auf 1, also bleibt nach AND 16 übrig. Bit 3 steht auf 0, also bleibt 0.</details></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="5">Zurück zu Schritt 4</button>
+      <button type="button" class="knopf aktiv" data-gehe="7">Weiter zu Schritt 6</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-7">
+    <div class="card">
+      <h2>Schritt 6: Fallstricke</h2>
+      <p>Alle vier Programme übersetzt Go ohne Fehlermeldung. Überlege zuerst, was sie ausgeben, und klappe dann die Auflösung auf. Die Zeilen stehen jeweils im Rumpf von <code>main</code>.</p>
+
+      <div class="falle">
+        <h3><code>^</code> ist keine Potenz</h3>
+        <pre>fmt.Println(2 ^ 3)</pre>
+        <details><summary>Auflösung</summary><p>Ausgabe: <code>1</code>. In Go steht <code>^</code> für XOR, nicht für eine Potenz. 2 ist 10, 3 ist 11, und nur das rechte Bit unterscheidet sich in den beiden Bitmustern. Für 2<sup>3</sup> schreibst du <code>1 &lt;&lt; 3</code>.</p></details>
+      </div>
+
+      <div class="falle">
+        <h3>Löschen ohne Klammer</h3>
+        <pre>var b byte = 'a'
+fmt.Println(b &amp;^ 1&lt;&lt;5)
+fmt.Println(b &amp;^ (1 &lt;&lt; 5))</pre>
+        <details><summary>Auflösung</summary><p>Ausgabe: <code>0</code> und <code>65</code>. <code>&amp;^</code> und <code>&lt;&lt;</code> binden gleich stark, genau wie <code>*</code> und <code>/</code>. Go wertet den Ausdruck deshalb von links nach rechts aus: erst <code>b &amp;^ 1</code>, was 96 ergibt, und danach <code>96 &lt;&lt; 5</code>. Dabei fallen links alle Einsen heraus. Leerzeichen ändern an dieser Reihenfolge nichts. Erst die Klammer löscht Bit 5 gezielt und macht aus 97 die 65, also aus <code>'a'</code> das <code>'A'</code>. Bei <code>|</code> brauchst du keine Klammer, weil <code>|</code> schwächer bindet als <code>&lt;&lt;</code>.</p></details>
+      </div>
+
+      <div class="falle">
+        <h3>Prüfen liefert die Wertigkeit</h3>
+        <pre>var b byte = 0b0001_0100
+fmt.Println(b &amp; (1 &lt;&lt; 4))</pre>
+        <details><summary>Auflösung</summary><p>Ausgabe: <code>16</code>, nicht <code>1</code> und nicht <code>true</code>. AND lässt das Bit an seiner Stelle stehen, und Bit 4 hat die Wertigkeit 16. Einen Wahrheitswert liefert erst der Vergleich <code>b&amp;(1&lt;&lt;4) != 0</code>.</p></details>
+      </div>
+
+      <div class="falle">
+        <h3>Verdoppeln über den Rand</h3>
+        <pre>var b byte = 200
+fmt.Println(b &lt;&lt; 1)</pre>
+        <details><summary>Auflösung</summary><p>Ausgabe: <code>144</code>. 200 ist 1100 1000. Beim Schieben fällt links eine Eins heraus, und es bleibt 1001 0000 übrig. Das ist 400 − 256, derselbe Überlauf wie bei <code>b + b</code>. Go meldet nichts.</p></details>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="6">Zurück zu Schritt 5</button>
+      <button type="button" class="knopf aktiv" data-gehe="8">Weiter zu Schritt 7</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-8">
+    <div class="card">
+      <h2>Schritt 7: Quiz</h2>
+      <p>Vier Fragen zu dieser Lektion. Wähle jeweils eine Antwort. Direkt darunter erfährst du, ob sie stimmt und warum.</p>
+      <div id="quiz"></div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="7">Zurück zu Schritt 6</button>
+      <button type="button" class="knopf aktiv" data-gehe="9">Weiter zu Schritt 8</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-9">
+    <div class="card">
+      <h2>Schritt 8: Selbst ausprobieren</h2>
+      <p>Hier stehen vier kleine Programme zu dieser Lektion. Wähle ein Programm aus, überlege dir vorab die Ausgabe oder Fehlermeldung von Go und führe es dann aus.</p>
+      <p>Vorschläge zum Ausprobieren:</p>
+      <ul>
+        <li><strong>Anderes Byte:</strong> Ersetze im Programm „Bits verknüpfen“ das <code>^a</code> durch <code>^b</code>.</li>
+        <li><strong>Anderer Buchstabe:</strong> Setze im Programm „Groß und klein“ den Anfangswert auf <code>'q'</code>. Was gibt die zweite Zeile jetzt aus?</li>
+        <li><strong>Größere Zahl:</strong> Ersetze im Programm „Verdoppeln und halbieren“ die <code>13</code> durch <code>200</code>. Wann läuft die Verdopplung über?</li>
+        <li><strong>Eine Stelle weniger:</strong> Ersetze im Programm „Zu weit geschoben“ die <code>8</code> durch <code>7</code>.</li>
+      </ul>
+      <div id="werkstatt"></div>
+      <p>Die Lektion speichert deine Eingaben nicht. Lädst du die HTML-Seite neu, steht dort wieder das ursprüngliche Programm.</p>
+
+      <h3>Nächste Schritte</h3>
+      <ul>
+        <li><strong>Zurück:</strong> zur Lektion <a href="go_k4_bytes_zeichen_interaktiv.html">Bytes und Zeichen</a>, zu der diese Vertiefung gehört.</li>
+        <li><strong>Nächste Lektion:</strong> <a href="go_k4_ganzzahlen_typen_interaktiv.html">Ganzzahlen: Typen, Vorzeichen, Überlauf</a> über Ganzzahlen mit Vorzeichen und ihren Überlauf.</li>
+        <li><strong>Weitere Vertiefung:</strong> Wie ein Rechenwerk aus AND, OR und XOR zwei Bytes addiert, zeigt die Lektion <a href="go_k4_rechenwerk_interaktiv.html">Rechenwerk</a>. Das Schieben bei Typen mit Vorzeichen behandelt die Lektion <a href="go_k4_bitverschiebung_interaktiv.html">Bitverschiebung</a>.</li>
+        <li><strong>Quiz:</strong> <a href="go_k4_bitverschiebung_quiz.html">Selbsttest: Bitverschiebung</a>.</li>
+      </ul>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="8">Zurück zu Schritt 7</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-10">
+    <div class="card">
+      <h2>Schritt 9: Bezug zum Kurstext</h2>
+      <p>Die Lektion fasst zusammen, was der Kurstext zu Operatoren auf Bit-Ebene erklärt. Die Tabelle nennt zu jedem Schritt den passenden Abschnitt sowie die Seiten zum Nachlesen. Zudem zeigt sie, was aus dem Kurstext stammt und was die Lektion ergänzt.</p>
+      <div class="tabellenrahmen">
+      <table class="text">
+        <tr><th>Schritt</th><th>Abschnitt im Kurstext</th><th>Was aus dem Kurstext stammt</th><th>Was nicht im Kurstext steht</th></tr>
+        <tr><td>Wo wir stehen und Worum es geht</td><td>4.3.7.2, Seite 72: Operatoren auf Bit-Ebene<br>4.3.6, Seite 67: Bit-Masken</td><td>In Abschnitt 4.3.7.2 wird beschrieben, dass diese Operatoren ein Bitmuster verarbeiten und typischerweise für vorzeichenlose Typen verwendet werden. Abschnitt 4.3.6 nennt Bit-Masken als Einsatzzweck.</td><td>Die Fragen zum Vorwissen und die Übersicht der Operatoren ergänzt die Lektion.</td></tr>
+        <tr><td>1 Ein Bit verknüpfen</td><td>4.3.7.2.1, Seiten 72–73: bit-weise logische Operatoren<br>Expertenwissen 4.9 und 4.10</td><td>Die Operatoren <code>&amp;</code>, <code>|</code>, <code>^</code>, <code>&amp;^</code> und das einstellige <code>^</code>, die Regeln für AND, OR, XOR und AND NOT sowie der Hinweis, dass nur <code>&amp;^</code> nicht kommutativ ist, stammen aus dem Kurstext.</td><td>Der Kurstext beschreibt die Regeln in Worten. Die Wahrheitstafel und die anklickbaren Bits ergänzt die Lektion.</td></tr>
+        <tr><td>2 Zwei Bytes verknüpfen</td><td>4.3.7.2.1, Seiten 73–74<br>Expertenwissen 4.11, Seite 74</td><td>Das Beispiel mit 0000 1010 und 0000 1100, die Ausgabe mit <code>%08b</code> und die Empfehlung, für Bitmuster einen vorzeichenlosen Typ zu wählen, stammen aus dem Kurstext.</td><td>Der Kurstext rechnet mit <code>uint8</code>, die Lektion passend zu „Bytes und Zeichen“ mit <code>byte</code>. Die Demo und die Rechnung 255 − a für <code>^a</code> ergänzt die Lektion.</td></tr>
+        <tr><td>3 Schieben</td><td>4.3.7.2.2, Seite 75: Bit-Schiebe-Operatoren</td><td>Die Operatoren <code>&lt;&lt;</code> und <code>&gt;&gt;</code>, die nachgeschobenen Nullen, die logische Verschiebung und das Beispiel 13 stammen aus dem Kurstext.</td><td>Das anklickbare Bitmuster mit den nachgerückten und den herausgefallenen Bits ergänzt die Lektion. Die arithmetische Verschiebung bei <code>int8</code> lässt sie weg.</td></tr>
+        <tr><td>4 Verdoppeln und halbieren</td><td>4.3.7.2.2, Seiten 75–77: Tabelle 4.2, Fußnote 24<br>4.3.8, Seiten 78–84: Überlauf</td><td><code>a &lt;&lt; n</code> als a · 2<sup>n</sup>, <code>a &gt;&gt; n</code> als abgerundete Division durch 2<sup>n</sup>, die Werte für 13 und der Überlauf beim Schieben nach links stammen aus dem Kurstext.</td><td>Den Vergleich von <code>a &lt;&lt; 1</code> mit <code>a + a</code> ergänzt die Lektion.</td></tr>
+        <tr><td>5 Masken</td><td>4.3.7.2.2, Seite 78: Expertenwissen 4.13<br>4.3.7.2.1, Seite 73: bit-clear</td><td>Das Setzen eines Bits mit <code>1 &lt;&lt; i</code>, das Zusammenfügen mehrerer Bitmuster mit <code>|</code> und das Beispiel <code>1&lt;&lt;7 | 1&lt;&lt;6 | 1&lt;&lt;1 | 1&lt;&lt;0</code> stammen aus Expertenwissen 4.13. Dass <code>&amp;^</code> Bits löscht, steht in Abschnitt 4.3.7.2.1.</td><td>Das Wort Maske für das Bitmuster, das Umschalten mit <code>^</code>, das Prüfen mit <code>&amp;</code> und <code>!= 0</code> sowie das Beispiel mit <code>'A'</code> und <code>'a'</code> ergänzt die Lektion.</td></tr>
+        <tr><td>6 Fallstricke</td><td>4.1, Seiten 50–51: Bindungsstärke und Linksassoziativität<br>4.3.8, Seiten 78–84</td><td>Dass <code>&amp;</code>, <code>&amp;^</code>, <code>&lt;&lt;</code> und <code>&gt;&gt;</code> so stark binden wie <code>*</code>, dass <code>|</code> und <code>^</code> so stark binden wie <code>+</code> und dass gleich starke Operatoren von links nach rechts ausgewertet werden, stammt aus dem Kurstext. Ebenso der Überlauf ohne Fehlermeldung.</td><td>Dass <code>^</code> keine Potenz berechnet, wird im Kurstext nicht ausdrücklich erwähnt. Die vier Programme sind eigene Beispiele.</td></tr>
+        <tr><td>7 Quiz</td><td>4.3.7.2.1 und 4.3.7.2.2, Seiten 72–78</td><td>Die Operatoren und ihre Regeln stammen aus dem Kurstext.</td><td>Die vier Fragen sind eigene Beispiele.</td></tr>
+        <tr><td>8 Selbst ausprobieren</td><td>4.3.7.2.1 und 4.3.7.2.2, Seiten 72–78<br>4.3.8, Seiten 78–84</td><td>Die Meldung des Compilers zu <code>1 &lt;&lt; 8</code> entspricht der im Kurstext zu einer Konstanten, die nicht in den Typ passt.</td><td>Die vier Programme sind eigene Beispiele.</td></tr>
+      </table>
+      </div>
+
+      <h3>Wo das Thema im Kurstext noch vorkommt</h3>
+      <ul>
+        <li><strong>Abschnitt 4.3.5, Seiten 64–66, Zweierkomplement, und Abschnitt 4.3.7.2.2, Seiten 75–77, arithmetische Verschiebung:</strong> Wie <code>&gt;&gt;</code> bei <code>int8</code> das Vorzeichen-Bit nachschiebt. Lektion: <a href="go_k4_bitverschiebung_interaktiv.html">Bitverschiebung</a>.</li>
+        <li><strong>Abschnitt 2.3, Seiten 10–11, Ausdrücke und Zuweisungen:</strong> wie ein Rechner Operationen auf der binären Darstellung ausführt. Wie ein Rechenwerk aus den Verknüpfungen eine Addition aufbaut, zeigt die Lektion <a href="go_k4_rechenwerk_interaktiv.html">Rechenwerk</a>.</li>
+      </ul>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="9">Zurück zu Schritt 8</button>
+      <button type="button" class="knopf" data-gehe="0">Zum Anfang</button>
+    </div>
+  </section>
+
+  <a class="zurueck" href="../index.html">← Zurück zur Startseite</a>
+
+</div>
+
+<script src="../kurslotse.js"></script>
+<script src="../ausprobieren.js"></script>
+<script>
+(function () {
+  const el = id => document.getElementById(id);
+  const NL = String.fromCharCode(10);
+  const BS = String.fromCharCode(92);                                  // der Backslash, für \n im Go-Code
+  const esc = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const b8 = v => (v & 255).toString(2).padStart(8, '0');
+  const mitLuecke = v => b8(v).slice(0, 4) + ' ' + b8(v).slice(4);
+  const bit = (v, j) => (v >> j) & 1;
+  const hoch = n => '2<sup>' + n + '</sup>';
+  const stellen = n => n === 1 ? '1 Stelle' : n + ' Stellen';
+  const W = [128, 64, 32, 16, 8, 4, 2, 1];
+  const druck = (ausdruck, kommentar) => ('fmt.Printf("%08b' + BS + 'n", ' + ausdruck + ')').padEnd(28) + ' // ' + kommentar;
+
+  // Zustand: ga/gb einzelne Bits in Schritt 1, ba/bb Bytes in Schritt 2, a und n in Schritt 3 und 4, b und maske in Schritt 5
+  const Z = { ga: 1, gb: 0, ba: 10, bb: 12, a: 13, n: 1, b: 65, maske: 32 };
+
+  // ---------- Bausteine für die Bit-Tabellen ----------
+  function kopf(name, werte, klasse) {
+    return '<tr><th>' + name + '</th><td></td>' +
+      werte.map((g, i) => (i === 4 ? '<td class="luecke"></td>' : '') + '<td class="' + klasse + '">' + g + '</td>').join('') + '<td></td><td></td></tr>';
+  }
+  // o.v: Variable für anklickbare Bits, o.art: 'erg' für ein Ergebnis, o.neu(j): Bit j ist nachgerückt,
+  // o.rausL/o.rausR: herausgefallene Bits, o.dez: Text rechts, o.strich: Strich darüber
+  function reihe(name, w, o) {
+    o = o || {};
+    let s = '<tr' + (o.strich ? ' class="strich"' : '') + '><th>' + name + '</th><td class="raus links">' + (o.rausL ? '<s>' + o.rausL + '</s>' : '') + '</td>';
+    for (let j = 7; j >= 0; j--) {
+      if (j === 3) s += '<td class="luecke"></td>';
+      const b = bit(w, j), kl = 'bit' + (o.art ? ' ' + o.art : '') + (b ? ' an' : '') + (o.neu && o.neu(j) ? ' neu' : '');
+      s += '<td>' + (o.v
+        ? '<button type="button" class="' + kl + '" data-var="' + o.v + '" data-bit="' + j + '" aria-label="Bit ' + j + ' von ' + o.v.replace(/^b(a|b)$/, '$1') + ' umschalten, steht auf ' + b + '">' + b + '</button>'
+        : '<span class="' + kl + '">' + b + '</span>') + '</td>';
+    }
+    return s + '<td class="raus rechts">' + (o.rausR ? '<s>' + o.rausR + '</s>' : '') + '</td><td class="dez">' + (o.dez === undefined ? (w & 255) : o.dez) + '</td></tr>';
+  }
+  // Ein Byte als Zeichen, nur für die sichtbaren Zeichen aus ASCII
+  const alsZeichen = v => v > 32 && v < 127 ? ", als Zeichen '" + String.fromCharCode(v) + "'" : '';
+
+  // ---------- Schritt 1: ein Bit ----------
+  const VERKN = [
+    ['AND', 'a &amp; b', (a, b) => a & b, '1, wenn beide Bits 1 sind'],
+    ['OR', 'a | b', (a, b) => a | b, '1, wenn mindestens ein Bit 1 ist'],
+    ['XOR', 'a ^ b', (a, b) => a ^ b, '1, wenn genau ein Bit 1 ist'],
+    ['AND NOT', 'a &amp;^ b', (a, b) => a & (b ^ 1), '1, wenn a 1 ist und b 0']
+  ];
+  function zeige1() {
+    const a = Z.ga, b = Z.gb;
+    const zelle = w => '<span class="bit erg' + (w ? ' an' : '') + '">' + w + '</span>';
+    const eingabe = (name, v, w) => '<tr><th>' + name + '</th><td><button type="button" class="bit' + (w ? ' an' : '') + '" data-var="' + v + '" data-bit="0" aria-label="' + name + ' umschalten, steht auf ' + w + '">' + w + '</button></td><td class="text"></td></tr>';
+    const ergebnis = (name, w, text, strich) => '<tr' + (strich ? ' class="strich"' : '') + '><th>' + name + '</th><td>' + zelle(w) + '</td><td class="text">' + text + '</td></tr>';
+    el('tabG').innerHTML = eingabe('a', 'ga', a) + eingabe('b', 'gb', b) +
+      VERKN.map((q, i) => ergebnis(q[0] + ' &nbsp;<code>' + q[1] + '</code>', q[2](a, b), q[3], i === 0)).join('') +
+      ergebnis('NOT &nbsp;<code>^a</code>', a ^ 1, '1, wenn a 0 ist', true);
+    let t = '';
+    for (const x of [0, 1]) for (const y of [0, 1]) {
+      t += '<tr' + (x === a && y === b ? ' class="betont"' : '') + '><td class="zahl">' + x + '</td><td class="zahl">' + y + '</td>' +
+        VERKN.map(q => '<td class="zahl">' + q[2](x, y) + '</td>').join('') + '</tr>';
+    }
+    el('tafel').innerHTML = t;
+  }
+
+  // ---------- Schritt 2: zwei Bytes ----------
+  const BYTEOPS = [
+    ['a&b', '<code>a &amp; b</code>', (a, b) => a & b],
+    ['a|b', '<code>a | b</code>', (a, b) => a | b],
+    ['a^b', '<code>a ^ b</code>', (a, b) => a ^ b],
+    ['a&^b', '<code>a &amp;^ b</code>', (a, b) => a & ~b & 255],
+    ['^a', '<code>^a</code>', a => ~a & 255]
+  ];
+  function zeige2() {
+    const a = Z.ba, b = Z.bb;
+    el('tabB').innerHTML = kopf('Wertigkeit', W, 'gewicht') +
+      reihe('a', a, { v: 'ba' }) + reihe('b', b, { v: 'bb' }) +
+      BYTEOPS.map((q, i) => reihe(q[1], q[2](a, b), { art: 'erg', strich: i === 0 || i === 4 })).join('');
+    el('codeB').innerHTML = '<pre>' + esc('var a byte = 0b' + b8(a) + ' // ' + a + NL + 'var b byte = 0b' + b8(b) + ' // ' + b + NL +
+      BYTEOPS.map(q => druck(q[0], b8(q[2](a, b)))).join(NL)) + '</pre>';
+  }
+
+  // ---------- Schritt 3: schieben ----------
+  const links = (a, n) => (a << n) & 255;
+  const rechts = (a, n) => (a & 255) >>> n;
+  function zeige3() {
+    const a = Z.a, n = Z.n, l = links(a, n), r = rechts(a, n);
+    const rausL = b8(a).slice(0, n), rausR = b8(a).slice(8 - n);
+    el('tabS').innerHTML = kopf('Wertigkeit', W, 'gewicht') +
+      reihe('<code>a &lt;&lt; ' + n + '</code>', l, { rausL: rausL, neu: j => j < n }) +
+      reihe('<code>a</code>', a, { v: 'a', strich: true }) +
+      reihe('<code>a &gt;&gt; ' + n + '</code>', r, { strich: true, rausR: rausR, neu: j => j > 7 - n });
+    el('nwert').textContent = n;
+    document.querySelectorAll('[data-n]').forEach(k => { k.disabled = (Number(k.dataset.n) < 0 ? n === 0 : n === 8); });
+    const weg = t => (t.length === 1 ? 'fällt das Bit ' : 'fallen die Bits ') + '<code>' + t + '</code> heraus';
+    const nach = anz => anz === 1 ? 'rückt eine Null nach' : 'rücken ' + anz + ' Nullen nach';
+    let tl, tr;
+    if (n === 0) {
+      tl = tr = 'Bei n = 0 bleibt das Bitmuster stehen.';
+    } else {
+      const soll = a * Math.pow(2, n), genau = a / Math.pow(2, n);
+      tl = 'Alle Bits rücken ' + stellen(n) + ' nach links. Links ' + weg(rausL) + ', rechts ' + nach(n) + '. Rechnung: ' + a + ' · ' + hoch(n) + ' = ' + soll + '. ' +
+        (soll <= 255 ? 'Das Ergebnis ' + l + ' stimmt.' : '<span class="ueberlauf">Das passt nicht in ein Byte. Das Ergebnis ' + l + ' ist übergelaufen.</span>');
+      tr = 'Alle Bits rücken ' + stellen(n) + ' nach rechts. Rechts ' + weg(rausR) + ', links ' + nach(n) + '. Rechnung: ' + a + ' / ' + hoch(n) + ' = ' + String(genau).replace('.', ',') +
+        (Number.isInteger(genau) ? '.' : ', abgerundet ' + r + '.');
+    }
+    el('erklS').innerHTML = '<p><code>a &lt;&lt; ' + n + '</code>: ' + tl + '</p><p><code>a &gt;&gt; ' + n + '</code>: ' + tr + '</p>';
+    el('codeS').innerHTML = '<pre>' + esc('var a byte = ' + a + NL +
+      [['a<<' + n, l], ['a>>' + n, r]].map(q => ('fmt.Printf("%08b %d' + BS + 'n", ' + q[0] + ', ' + q[0] + ')').padEnd(36) + ' // ' + b8(q[1]) + ' ' + q[1]).join(NL)) + '</pre>';
+  }
+
+  // ---------- Schritt 4: verdoppeln und halbieren ----------
+  function zeige4() {
+    const a = Z.a;
+    let oben = '', unten = '';
+    for (let n = 1; n <= 4; n++) {
+      const p = Math.pow(2, n), l = links(a, n), r = rechts(a, n), soll = a * p;
+      const tl = soll <= 255 ? l + ' = ' + a + ' · ' + p : '<span class="ueberlauf">' + l + ', übergelaufen: ' + a + ' · ' + p + ' = ' + soll + '</span>';
+      const tr = r + ' = ' + a + ' / ' + p + (a % p === 0 ? '' : ', abgerundet');
+      oben = reihe('<code>a &lt;&lt; ' + n + '</code>', l, { rausL: b8(a).slice(0, n), neu: j => j < n, dez: tl }) + oben;
+      unten += reihe('<code>a &gt;&gt; ' + n + '</code>', r, { strich: n === 1, rausR: b8(a).slice(8 - n), neu: j => j > 7 - n, dez: tr });
+    }
+    el('tabT').innerHTML = kopf('Wertigkeit', W, 'gewicht') + oben + reihe('<code>a</code>', a, { v: 'a', strich: true }) + unten;
+    el('doppelt').innerHTML = 'Um eine Stelle nach links schieben und die Zahl zu sich selbst addieren ergibt dasselbe: <code>a &lt;&lt; 1</code> liefert ' + links(a, 1) +
+      ', und <code>a + a</code> liefert ' + ((a + a) & 255) + '. Das gilt für jeden Wert von <code>a</code>, auch beim Überlauf.';
+  }
+
+  // ---------- Schritt 5: Masken ----------
+  const ausdruck = m => { const t = []; for (let j = 7; j >= 0; j--) if (bit(m, j)) t.push('1<<' + j); return t.length ? t.join(' | ') : '0'; };
+  const MASKOPS = [
+    ['b | maske', 'setzen', (b, m) => b | m],
+    ['b &^ maske', 'löschen', (b, m) => b & ~m & 255],
+    ['b ^ maske', 'umschalten', (b, m) => b ^ m],
+    ['b & maske', 'prüfen', (b, m) => b & m]
+  ];
+  function zeige5() {
+    const b = Z.b, m = Z.maske;
+    el('tabM').innerHTML = kopf('Nummer des Bits', [7, 6, 5, 4, 3, 2, 1, 0], 'nummer') + kopf('Wertigkeit', W, 'gewicht') +
+      reihe('<code>b</code>', b, { v: 'b', dez: b + alsZeichen(b) }) +
+      reihe('<code>maske</code>', m, { v: 'maske', dez: '<code>' + esc(ausdruck(m)) + '</code>' }) +
+      MASKOPS.map((q, i) => { const w = q[2](b, m); return reihe('<code>' + esc(q[0]) + '</code>', w, { art: 'erg', strich: i === 0, dez: w + alsZeichen(w) + ' <span style="color:var(--muted);font-family:Segoe UI,sans-serif">(' + q[1] + ')</span>' }); }).join('');
+    el('codeM').innerHTML = '<pre>' + esc('var b byte = ' + b + NL + 'var maske byte = ' + ausdruck(m) + NL +
+      MASKOPS.map(q => druck(q[0].replace(/ /g, ''), b8(q[2](b, m)))).join(NL) + NL +
+      'fmt.Println(b&maske != 0)'.padEnd(28) + ' // ' + ((b & m) !== 0)) + '</pre>';
+  }
+
+  function zeigeAlles(ausser) {
+    zeige1(); zeige2(); zeige3(); zeige4(); zeige5();
+    if (el('zba') !== ausser) el('zba').value = Z.ba;
+    if (el('zbb') !== ausser) el('zbb').value = Z.bb;
+    if (el('za') !== ausser) el('za').value = Z.a;
+    Kurslotse.standGeaendert();
+  }
+
+  // ---------- Reiter ----------
+  // Jede Stufe hat eine eigene Adresse, zum Beispiel …interaktiv.html#masken
+  const ANKER = ['stand', 'worum', 'gatter', 'bytes', 'schieben', 'verdoppeln', 'masken', 'fallstricke', 'quiz', 'ausprobieren', 'kurstext'];
+  let aktuell = 0;                                                     // Nummer der sichtbaren Stufe
+  function zeigeStufe(nummer, nachOben) {
+    const gewechselt = nummer !== aktuell;
+    aktuell = nummer;
+    if (gewechselt) Kurslotse.schrittGewechselt();                     // die Antworten gehören zum Schritt davor
+    document.querySelectorAll('.stufe').forEach(s => s.classList.toggle('active', s.id === 'stufe-' + nummer));
+    document.querySelectorAll('.tab').forEach(k => k.classList.toggle('active', Number(k.dataset.stufe) === nummer));
+    if (nachOben) {
+      history.replaceState(null, '', '#' + ANKER[nummer]);
+      (function () { const r = document.querySelector('.tabs'); if (r && r.getBoundingClientRect().top < 0) r.scrollIntoView({ behavior: 'smooth', block: 'start' }); })();
+    }
+  }
+  const stufeAusAdresse = () => Math.max(0, ANKER.indexOf(location.hash.slice(1)));
+  window.addEventListener('hashchange', () => zeigeStufe(stufeAusAdresse(), false));
+
+  // ---------- Bedienung ----------
+  document.addEventListener('click', ev => {
+    const t = ev.target;
+    let k;
+    if ((k = t.closest('[data-stufe], [data-gehe]'))) {
+      zeigeStufe(Number(k.dataset.stufe !== undefined ? k.dataset.stufe : k.dataset.gehe), true);
+      return;
+    }
+    if ((k = t.closest('[data-var]'))) {
+      Z[k.dataset.var] ^= 1 << Number(k.dataset.bit);
+    } else if ((k = t.closest('[data-paar]'))) {
+      const f = k.dataset.paar.split(','); Z.ba = Number(f[0]); Z.bb = Number(f[1]);
+    } else if ((k = t.closest('[data-n]'))) {
+      Z.n = Math.max(0, Math.min(8, Z.n + Number(k.dataset.n)));
+    } else if ((k = t.closest('[data-fall]'))) {
+      const f = k.dataset.fall.split(','); Z.a = Number(f[0]); Z.n = Number(f[1]);
+    } else if ((k = t.closest('[data-maske]'))) {
+      const f = k.dataset.maske.split(','); Z.b = Number(f[0]); Z.maske = Number(f[1]);
+    } else return;
+    zeigeAlles();
+  });
+  ['zba', 'zbb', 'za'].forEach(id => el(id).addEventListener('input', () => {
+    const i = el(id), v = Number(i.value);
+    if (i.value === '' || !Number.isInteger(v) || v < 0 || v > 255) return;
+    Z[{ zba: 'ba', zbb: 'bb', za: 'a' }[id]] = v;
+    zeigeAlles(i);
+  }));
+
+  // ---------- Schritt 8: selbst ausprobieren ----------
+  // Eingerückt mit einem Tabulator wie im Editor. Was Go 1.26 meldet oder ausgibt.
+  const PROG = zeilen => 'package main' + NL + NL + 'import "fmt"' + NL + NL + 'func main() {' + NL + zeilen.map(z => '\t' + z + NL).join('') + '}' + NL;
+  const P8 = a => 'fmt.Printf("%08b' + BS + 'n", ' + a + ')';
+  const probe = Ausprobieren.einrichten({
+    ziel: el('werkstatt'),
+    reiter: document.querySelector('.tab[data-stufe="9"]'),
+    fassungen: [
+      { name: 'Bits verknüpfen', code: PROG(['var a byte = 0b1100_1010', 'var b byte = 0b0110_0110', P8('a&b'), P8('a|b'), P8('a^b'), P8('a&^b'), P8('^a')]),
+        ergebnis: { ausgabe: ['01000010', '11101110', '10101100', '10001000', '00110101'].join(NL) + NL } },
+      { name: 'Groß und klein', code: PROG(["var c byte = 'G'", 'var klein byte = c | 1<<5', 'var gross byte = klein &^ (1 << 5)', 'fmt.Printf("%c %c %c' + BS + 'n", c, klein, gross)', 'fmt.Println(c&(1<<5) != 0, klein&(1<<5) != 0)']),
+        ergebnis: { ausgabe: 'G g G' + NL + 'false true' + NL } },
+      { name: 'Verdoppeln und halbieren', code: PROG(['var b byte = 13', 'fmt.Println(b<<1, b<<2, b<<3, b<<4, b<<5)', 'fmt.Println(b>>1, b>>2, b>>3, b>>4)']),
+        ergebnis: { ausgabe: '26 52 104 208 160' + NL + '6 3 1 0' + NL } },
+      { name: 'Zu weit geschoben', code: PROG(['var b byte = 1 << 8', 'fmt.Println(b)']),
+        ergebnis: { meldungen: ['.' + BS + 'main.go:6:15: cannot use 1 << 8 (untyped int constant 256) as byte value in variable declaration (overflows)'] } }
+    ],
+    beiAenderung: () => { if (aktuell === 9) Kurslotse.standGeaendert(); }
+  });
+
+  // ---------- Schritt 7: Quiz ----------
+  // f: Frage, c: Code zur Frage, a: Antworten, r: Index der richtigen Antwort, l: Begründung
+  const FRAGEN = [
+    { f: 'a ist 0101 1100, b ist 0011 0110. Welchen Wert hat a & b?', a: ['0001 0100, also 20', '0111 1110, also 126', '0110 1010, also 106', '1010 0011, also 163'], r: 0,
+      l: 'Nur an den Stellen mit den Wertigkeiten 16 und 4 stehen in beiden Bytes Einsen: 16 + 4 = 20. 126 wäre a | b, 106 wäre a ^ b.' },
+    { f: 'Was gibt das Programm aus?', c: 'fmt.Println(5 ^ 2)', a: ['25', '7', '10', 'Go übersetzt das Programm nicht'], r: 1,
+      l: '^ ist in Go XOR, keine Potenz. 5 ist 101, 2 ist 010. Kein Bit ist in beiden gesetzt, also ergibt XOR 111, das ist 7.' },
+    { f: 'Was gibt das Programm aus?', c: 'var b byte = 0b1011_0000' + NL + 'fmt.Println(b >> 4)', a: ['176', '0', '11', '2816'], r: 2,
+      l: 'b ist 176. Nach vier Stellen nach rechts steht 0000 1011 da, das ist 11. Ebenso gilt 176 / 16 = 11.' },
+    { f: 'Welche Zeile löscht Bit 3 von b und lässt alle übrigen Bits, wie sie sind?', a: ['b = b & (1 << 3)', 'b = b | (1 << 3)', 'b = b ^ (1 << 3)', 'b = b &^ (1 << 3)'], r: 3,
+      l: 'AND NOT mit der Maske 0000 1000 setzt Bit 3 auf 0 und übernimmt alle anderen Bits. & würde alle anderen Bits löschen, | setzt Bit 3, und ^ schaltet es nur um.' }
+  ];
+  const Q = { wahl: [] };
+  function zeichneQuiz() {
+    el('quiz').innerHTML = FRAGEN.map((q, i) => {
+      const w = Q.wahl[i];
+      return '<div class="qfrage"><h3>Frage ' + (i + 1) + ': ' + esc(q.f) + '</h3>' + (q.c ? '<pre>' + esc(q.c) + '</pre>' : '') + '<div class="qwahl">' +
+        q.a.map((t, k) => '<button type="button" data-frage="' + i + '" data-antwort="' + k + '" class="' + (w === undefined ? '' : k === q.r ? 'richtig' : k === w ? 'falsch' : '') + '"' + (w === undefined ? '' : ' disabled') + '>' + 'ABCD'[k] + ') ' + esc(t) + '</button>').join('') + '</div>' +
+        (w === undefined ? '' : '<div class="qloesung">' + (w === q.r ? 'Richtig. ' : 'Falsch, richtig ist ' + 'ABCD'[q.r] + '. ') + esc(q.l) + '</div>') + '</div>';
+    }).join('');
+  }
+  el('quiz').addEventListener('click', ev => {
+    const k = ev.target.closest('[data-frage]');
+    if (!k || Q.wahl[k.dataset.frage] !== undefined) return;
+    Q.wahl[k.dataset.frage] = Number(k.dataset.antwort);
+    zeichneQuiz();
+    Kurslotse.standGeaendert();
+  });
+  function quizStand() {
+    const t = ['Der Schritt zeigt vier Fragen mit je vier Antworten. Nach einem Klick auf eine Antwort steht darunter, ob sie stimmt und warum. Eine Antwort lässt sich nicht ändern, bis die Seite neu geladen wird.'];
+    FRAGEN.forEach((q, i) => {
+      const w = Q.wahl[i];
+      t.push('Frage ' + (i + 1) + ': ' + q.f + (q.c ? ' Code: ' + q.c.split(NL).join(' ; ') : '') + ' Antworten: ' + q.a.map((x, k) => 'ABCD'[k] + ') ' + x).join(', ') + '. ' +
+        (w === undefined ? 'Noch nicht beantwortet. Die Lösung nennt die Leiste nicht, sie gibt einen Hinweis.' : 'Gewählt: ' + 'ABCD'[w] + ', ' + (w === q.r ? 'richtig.' : 'falsch, richtig ist ' + 'ABCD'[q.r] + '.') + ' Begründung auf der Seite: ' + q.l));
+    });
+    return t;
+  }
+  zeichneQuiz();
+
+  // ---------- Kurslotse ----------
+  // Der Dialog selbst steht in kurslotse.js. Hier steht, was nur diese Seite weiß.
+  const SCHRITTE = ['Wo wir stehen', 'Worum es geht', 'Schritt 1: Ein Bit verknüpfen', 'Schritt 2: Zwei Bytes verknüpfen', 'Schritt 3: Schieben', 'Schritt 4: Verdoppeln und halbieren', 'Schritt 5: Masken', 'Schritt 6: Fallstricke', 'Schritt 7: Quiz', 'Schritt 8: Selbst ausprobieren', 'Schritt 9: Bezug zum Kurstext'];
+  const als = v => mitLuecke(v) + ' = ' + v;
+
+  // Der Stand der Demo in Sätzen, wie ihn das Sprachmodell lesen soll
+  function stand() {
+    if (aktuell === 0) return ['Dieser Schritt hat keine Demo. Er stellt vier Fragen zum Vorwissen aus der Lektion „Bytes und Zeichen“, jede mit einer aufklappbaren Auflösung und einem Link auf den passenden Schritt dort.'];
+    if (aktuell === 1) return ['Dieser Schritt hat keine Demo. In diesem Schritt lässt sich nichts ausprobieren. Die Tabelle der Operatoren ist fest.'];
+    if (aktuell === 7) return ['Dieser Schritt hat keine Demo. Er zeigt vier feste Programme, jedes mit einer aufklappbaren Auflösung.'];
+    if (aktuell === 8) return quizStand();
+    if (aktuell === 9) return probe.stand();
+    if (aktuell === 10) return ['Dieser Schritt hat keine Demo. Er ordnet die Schritte der Lektion dem Kurstext zu.'];
+    if (aktuell === 2) {
+      const a = Z.ga, b = Z.gb;
+      return ['Das Bit a steht auf ' + a + ', das Bit b auf ' + b + '.',
+        'Die Ergebnisse: ' + VERKN.map(q => q[0] + ' (' + q[1].replace('&amp;', '&') + ') ergibt ' + q[2](a, b)).join(', ') + ', NOT (^a) ergibt ' + (a ^ 1) + '.',
+        'In der Wahrheitstafel darüber ist die Zeile a = ' + a + ', b = ' + b + ' gelb hinterlegt.'];
+    }
+    if (aktuell === 3) {
+      const a = Z.ba, b = Z.bb;
+      return ['a hat das Bitmuster ' + als(a) + ', b hat das Bitmuster ' + als(b) + '.',
+        'Die Ergebniszeilen: ' + BYTEOPS.map(q => q[0] + ' ergibt ' + als(q[2](a, b))).join(', ') + '.',
+        'Ergebnis-Bits auf 1 sind blau hinterlegt, Bits von a und b auf 1 grün.'];
+    }
+    if (aktuell === 4) {
+      const a = Z.a, n = Z.n, t = ['a hat den Typ byte, das Bitmuster ' + als(a) + ', n = ' + n + '.',
+        'Obere Zeile: a << ' + n + ' liefert ' + als(links(a, n)) + (a * Math.pow(2, n) > 255 ? ', übergelaufen, denn ' + a + ' · 2^' + n + ' = ' + a * Math.pow(2, n) + '.' : '.'),
+        'Untere Zeile: a >> ' + n + ' liefert ' + als(rechts(a, n)) + '.'];
+      if (n > 0) t.push('Rot durchgestrichen links neben der oberen Zeile: ' + b8(a).slice(0, n) + '. Rot durchgestrichen rechts neben der unteren Zeile: ' + b8(a).slice(8 - n) + '.',
+        'Blau gestrichelt umrandet sind in der oberen Zeile ' + (n === 1 ? 'das Bit' : 'die ' + n + ' Bits') + ' ganz rechts und in der unteren Zeile ' + (n === 1 ? 'das Bit' : 'die ' + n + ' Bits') + ' ganz links, ' + (n === 1 ? 'eine Null' : 'alles Nullen') + '.');
+      return t;
+    }
+    if (aktuell === 5) {
+      const a = Z.a, t = ['a hat den Typ byte, das Bitmuster ' + als(a) + '.'];
+      for (let n = 1; n <= 4; n++) t.push('a << ' + n + ' liefert ' + als(links(a, n)) + (a * Math.pow(2, n) > 255 ? ' (rot, übergelaufen)' : '') + ', a >> ' + n + ' liefert ' + als(rechts(a, n)) + '.');
+      t.push('Unter der Tabelle steht: a << 1 liefert ' + links(a, 1) + ', a + a liefert ' + ((a + a) & 255) + '.');
+      return t;
+    }
+    const b = Z.b, m = Z.maske;
+    return ['b hat das Bitmuster ' + als(b) + alsZeichen(b) + '.', 'maske hat das Bitmuster ' + als(m) + ', erzeugt mit ' + ausdruck(m) + '.',
+      'Die Ergebniszeilen: ' + MASKOPS.map(q => q[0] + ' (' + q[1] + ') ergibt ' + als(q[2](b, m)) + alsZeichen(q[2](b, m))).join(', ') + '.',
+      'Im Code darunter gibt fmt.Println(b&maske != 0) ' + ((b & m) !== 0) + ' aus.'];
+  }
+  // Der Stand in einer Zeile, sie steht über dem Eingabefeld des Dialogs
+  function kurz() {
+    if (aktuell === 9) return probe.kurz();
+    if (aktuell === 8) return Q.wahl.filter(w => w !== undefined).length + ' von ' + FRAGEN.length + ' Fragen beantwortet';
+    if (aktuell === 2) return 'a = ' + Z.ga + ', b = ' + Z.gb;
+    if (aktuell === 3) return 'a = ' + Z.ba + ', b = ' + Z.bb;
+    if (aktuell === 4) return 'a = ' + Z.a + ', n = ' + Z.n;
+    if (aktuell === 5) return 'a = ' + Z.a;
+    if (aktuell === 6) return 'b = ' + Z.b + ', maske = ' + ausdruck(Z.maske);
+    return '';
+  }
+
+  zeigeAlles();
+  zeigeStufe(stufeAusAdresse(), false);
+  Kurslotse.einrichten({
+    titel: 'Bits verknüpfen und schieben in Go',
+    thema: 'Bits verknüpfen und schieben',
+    bezug: 'Kurstext v3.0.6, Abschnitt 4.3.7.2.1, Seiten 72–74, und Abschnitt 4.3.7.2.2, Seiten 75–78',
+    beschreibung: '../kurslotse/kap4-primitive-datentypen/go_k4_bits_verknuepfen_interaktiv.md',
+    reiter: () => ANKER[aktuell],
+    schritt: () => SCHRITTE[aktuell],
+    sichtbar: () => el('stufe-' + aktuell),
+    stand: stand,
+    kurz: kurz,
+    beispiel: 'Warum ergibt a ^ b hier 0?'
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,846 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="abschnitt" content="4.7">
+  <title>Typkonvertierung in Go</title>
+  <link rel="stylesheet" href="../stil.css">
+  <style>
+    :root { --bg:#f7f9fc;--card:#fff;--text:#1f2937;--muted:#4b5563;--line:#e5e7eb;--accent:#0f766e;--an:#0f766e;--an-bg:#d1fae5;--ganz:#1e40af;--ganz-bg:#dbeafe;--gleit:#0f766e;--gleit-bg:#d1fae5;--rot:#dc2626;--highlight:#fef3c7; }
+    .container { max-width:1200px; }
+    .hero p { opacity:.96; }
+    h3 { margin:18px 0 8px; }
+    code { color:inherit;font-family:Consolas,"Courier New",monospace;font-size:.92rem; }
+    pre { margin:10px 0;background:#1e293b;color:#e2e8f0;border-radius:8px;padding:14px;font-family:Consolas,monospace;font-size:.95rem;line-height:1.5;white-space:pre;overflow-x:auto; }
+    .hinweis { margin:12px 0; }
+    .frage { border-left:4px solid #1e40af;background:#eff6ff;border-radius:8px;padding:12px 14px;margin:12px 0; }
+    .frage ol { margin:6px 0 0; }
+    button { border:1px solid var(--line);border-radius:8px;padding:9px 14px;font-weight:600;cursor:pointer;font-size:.95rem;background:#f3f4f6;color:#111827;font-family:inherit; }
+    button:hover { background:#e5e7eb; }
+    button.code:hover { background:#374151; }
+    button.aktiv { background:var(--accent);color:#fff;border-color:var(--accent); }
+    button.code.aktiv { background:var(--accent);border-color:var(--accent); }
+    button:disabled { opacity:.5;cursor:default; }
+    button.code { font-family:Consolas,monospace; }
+    button:focus-visible,a:focus-visible,input:focus { outline:2px solid var(--accent);outline-offset:2px; }
+    input[type="number"] { border:1px solid var(--line);border-radius:8px;padding:9px 10px;font-size:1rem;font-family:Consolas,monospace;width:96px;background:#fff; }
+    input[type="range"] { flex:1;min-width:160px;accent-color:var(--accent); }
+    .zeile { display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0; }
+    .zeile .name,.zeile label { color:var(--muted);font-size:.95rem; }
+    .tabellenrahmen { overflow-x:auto; }
+    table.text { margin:12px 0;font-size:.95rem; }
+    table.text th,table.text td { vertical-align:top; }
+    table.text th { font-weight:600; }
+    table.text td.zahl { font-family:Consolas,monospace;white-space:nowrap; }
+    table.text tr.anders td { background:#fef2f2; }
+    .feld { padding:16px;background:#f8fafc;border:1px solid var(--line);border-radius:10px;margin:12px 0;overflow-x:auto; }
+    .legende { color:var(--muted);font-size:.88rem;text-align:center;margin-top:8px; }
+    .fehler { color:var(--rot);font-weight:600; }
+    .meldung { padding:10px 14px;border-radius:8px;border-left:4px solid var(--accent);background:#f0fdfa;margin:10px 0;overflow-wrap:anywhere; }
+    .meldung.ueber { border-left-color:var(--rot);background:#fef2f2; }
+    .falle { border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:12px 0;background:#fff; }
+    .falle h3 { margin:0 0 6px; }
+
+    /* Schritt 1: ein Ausdruck, zerlegt in seine zwei Operanden */
+    .zerlegung { display:flex;justify-content:center;align-items:stretch;gap:12px;flex-wrap:wrap; }
+    .kasten { min-width:130px;padding:10px 14px;border-radius:10px;border:2px solid var(--line);background:#fff;text-align:center; }
+    .kasten .wert { font-family:Consolas,monospace;font-size:1.4rem;font-weight:700; }
+    .kasten .art { font-size:.88rem;color:var(--muted); }
+    .kasten.ganz { border-color:var(--ganz);background:var(--ganz-bg); }
+    .kasten.gleit { border-color:var(--gleit);background:var(--gleit-bg); }
+    .kasten.lit { border-style:dashed;border-color:#6b7280;background:#f9fafb; }
+    .zeichen { align-self:center;font-family:Consolas,monospace;font-size:1.6rem;font-weight:700;color:var(--muted); }
+
+    /* Schritt 3: Zahlenstrahl und Bits */
+    #strahl { display:block;width:100%;min-width:560px;height:auto; }
+    #strahl text { font-family:Consolas,monospace;font-size:13px;fill:#4b5563; }
+    #strahl text.marke { font-size:15px;font-weight:700; }
+    .bitzeile { text-align:center;font-family:Consolas,monospace;font-size:1.2rem;margin-top:6px;overflow-wrap:anywhere; }
+    .bitzeile .weg { color:#9ca3af;text-decoration:line-through; }
+    .bitzeile .bleibt { background:var(--an-bg);border-radius:4px;padding:0 4px;font-weight:700; }
+    .wertzeile { text-align:center;font-family:Consolas,monospace;font-size:1.15rem;margin-top:10px;overflow-wrap:anywhere; }
+    .wertzeile strong { color:var(--accent);font-size:1.4rem; }
+
+    /* Schritt 4: drei Rechnungen nebeneinander */
+    .rechnungen { display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:12px 0; }
+    .rechnung { padding:12px;border-radius:10px;border:2px solid var(--line);background:#fff; }
+    .rechnung.ganz { border-color:var(--ganz); }
+    .rechnung.gleit { border-color:var(--gleit); }
+    .rechnung.denkfehler { border-color:var(--rot); }
+    .rechnung h3 { margin:0 0 8px;font-family:Consolas,monospace;font-size:1.02rem; }
+    .rechnung ol { margin:0 0 8px 20px; }
+    .rechnung li { margin:4px 0; }
+    .rechnung .ende { font-family:Consolas,monospace;font-size:1.1rem;font-weight:700; }
+
+    /* Quiz in Schritt 7 */
+    .qfrage { border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:12px 0;background:#fff; }
+    .qfrage h3 { margin:0 0 8px;font-size:1rem; }
+    .qwahl { display:grid;gap:6px; }
+    .qwahl button { text-align:left;font-weight:400; }
+    .qwahl button.richtig { background:var(--an-bg);border-color:var(--an); }
+    .qwahl button.falsch { background:#fef2f2;border-color:var(--rot); }
+    .qloesung { margin-top:8px;padding:8px 12px;border-radius:8px;background:#f8fafc;border-left:4px solid var(--accent); }
+    @media (max-width:600px) {
+      .feld { padding:10px 6px; }
+      table.text th,table.text td { padding:6px 6px; }
+      .kasten { min-width:100px;padding:8px 10px; }
+      .kasten .wert { font-size:1.15rem; }
+      input[type="number"] { width:80px; }
+    }
+
+    /* Reiter und Stufen: sichtbar ist immer nur eine Stufe */
+    .tabs { display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px; }
+    .tab:hover { background:#ecfdf5; }
+    .tab.active { background:var(--accent);color:#fff;border-color:var(--accent); }
+    .stufe { display:none; }
+    .stufe.active { display:block; }
+    .nav { display:flex;justify-content:space-between;gap:10px;margin:6px 0 18px; }
+    .zurueck { display:inline-block;margin:4px 0 24px;color:var(--muted);font-size:.95rem; }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <div class="hero">
+    <h1>Typkonvertierung</h1>
+    <p>Go wandelt den Wert einer Variable nie von selbst in einen anderen Typ um. Die Lektion zeigt, wie du einen Wert ausdrücklich in einen anderen Typ umwandelst und was dabei verloren gehen kann.</p>
+  </div>
+
+  <div class="tabs" id="tabs">
+    <button type="button" class="tab active" data-stufe="0">Wo wir stehen</button>
+    <button type="button" class="tab" data-stufe="1">Worum es geht</button>
+    <button type="button" class="tab" data-stufe="2">1 Warum Go nicht mischt</button>
+    <button type="button" class="tab" data-stufe="3">2 Explizite Typkonvertierung</button>
+    <button type="button" class="tab" data-stufe="4">3 Abschneiden</button>
+    <button type="button" class="tab" data-stufe="5">4 Division</button>
+    <button type="button" class="tab" data-stufe="6">5 Zahl und Zeichen</button>
+    <button type="button" class="tab" data-stufe="7">6 Fallstricke</button>
+    <button type="button" class="tab" data-stufe="8">7 Quiz</button>
+    <button type="button" class="tab" data-stufe="9">8 Selbst ausprobieren</button>
+    <button type="button" class="tab" data-stufe="10">9 Bezug zum Kurstext</button>
+  </div>
+
+  <section class="stufe active" id="stufe-0">
+    <div class="card">
+      <h2>Wo wir stehen</h2>
+      <p>Diese Lektion baut auf den Lektionen zu den einzelnen Typen auf. Beantworte die vier Fragen, bevor du weitergehst. Fällt dir eine Antwort nicht ein, führt dich der Hinweis zur passenden Lektion.</p>
+      <div class="frage"><strong>Was du schon kennst</strong>
+        <ol>
+          <li><code>a</code> und <code>b</code> haben den Typ <code>int</code>, <code>a</code> den Wert 7 und <code>b</code> den Wert 2. Was gibt <code>fmt.Println(a / b)</code> aus?
+            <details><summary>Auflösung</summary><code>3</code>. Bei zwei Operanden vom Typ <code>int</code> teilt Go ganzzahlig, die Nachkommastellen fallen weg. Das zeigt die Lektion <a href="go_k4_ganzzahlen_rechnen_interaktiv.html">Rechnen mit Ganzzahlen</a>.</details></li>
+          <li>Welche Werte kann eine Variable vom Typ <code>int8</code> annehmen?
+            <details><summary>Auflösung</summary>Die ganzen Zahlen von −128 bis 127. Acht Bits ergeben 256 Bitmuster, die Hälfte davon steht für negative Zahlen. Das zeigt die Lektion <a href="go_k4_ganzzahlen_typen_interaktiv.html">Ganzzahlen: Typen, Vorzeichen, Überlauf</a>.</details></li>
+          <li>Welchen Typ gibst du einer Variable, die den Wert 2.5 speichern soll?
+            <details><summary>Auflösung</summary><code>float64</code>, einen Typ für Gleitkommazahlen. Ein Typ für ganze Zahlen wie <code>int</code> hat keine Nachkommastellen. Das zeigt die Lektion <a href="go_k4_gleitkommazahlen_interaktiv.html">Gleitkommazahlen</a>.</details></li>
+          <li>Welche Nummer hat der Buchstabe A?
+            <details><summary>Auflösung</summary>65. <code>'A'</code> steht im Quelltext für diese Nummer. Das zeigt die Lektion <a href="go_k4_bytes_zeichen_interaktiv.html#zeichen">Bytes und Zeichen</a> in Schritt 4.</details></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" disabled>Zurück</button>
+      <button type="button" class="knopf aktiv" data-gehe="1">Weiter zu „Worum es geht“</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-1">
+    <div class="card">
+      <h2>Worum es geht</h2>
+      <p>Ein Programm rechnet oft mit Werten verschiedener Typen. Die Summe von Noten ist eine ganze Zahl, ihr Durchschnitt eine Gleitkommazahl. Go wandelt aber den Wert einer Variable nie von selbst in einen anderen Typ um.</p>
+      <p>Eine Typkonvertierung macht aus einem Wert einen Wert eines anderen Typs. In Go schreibst du jede Typkonvertierung ausdrücklich ins Programm. So siehst du an jeder Stelle, wo ein Wert seinen Typ wechselt und wo dabei etwas verloren gehen kann.</p>
+
+      <h3>Wie die Lektion vorgeht</h3>
+      <p>Die Lektion hat acht Schritte:</p>
+      <ul>
+        <li><strong>Schritt 1, Warum Go nicht mischt:</strong> welche Ausdrücke Go übersetzt und welche nicht.</li>
+        <li><strong>Schritt 2, Explizite Typkonvertierung:</strong> wie du mit <code>T(x)</code> einen Wert umwandelst.</li>
+        <li><strong>Schritt 3, Abschneiden:</strong> was bei <code>float64</code> zu <code>int</code> und bei <code>int</code> zu <code>int8</code> verloren geht.</li>
+        <li><strong>Schritt 4, Division:</strong> wie du zwei ganze Zahlen mit Nachkommastellen teilst.</li>
+        <li><strong>Schritt 5, Zahl und Zeichen:</strong> wie aus einem Zeichen eine Zahl wird und aus einer Zahl ein String.</li>
+        <li><strong>Schritt 6, Fallstricke:</strong> fünf kurze Programme, die etwas Unerwartetes tun.</li>
+        <li><strong>Schritt 7, Quiz:</strong> vier Fragen zu dieser Lektion.</li>
+        <li><strong>Schritt 8, Selbst ausprobieren:</strong> kleine Programme, darunter der Durchschnitt aus drei ganzen Zahlen.</li>
+      </ul>
+
+      <div class="hinweis">Auf dieser HTML-Seite läuft kein Go, der Browser rechnet. Die Programme, ihre Ausgaben und die Meldungen des Compilers sind mit Go 1.26 geprüft.</div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="0">Zurück zu „Wo wir stehen“</button>
+      <button type="button" class="knopf aktiv" data-gehe="2">Weiter zu Schritt 1</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-2">
+    <div class="card">
+      <h2>Schritt 1: Warum Go nicht mischt</h2>
+      <p>Ein Operator wie <code>+</code> oder <code>*</code> verbindet zwei Operanden. In Go müssen beide Operanden denselben Typ haben. Auch einer Variable vom Typ <code>T</code> lässt sich nur ein Ausdruck vom Typ <code>T</code> zuweisen. Das gilt auch für zwei Typen für ganze Zahlen: <code>int</code> und <code>int8</code> sind zwei verschiedene Typen.</p>
+      <p>Go ist eine streng typisierte Programmiersprache. Manche Programmiersprachen wandeln Werte verschiedener Typen stillschweigend um. Das ergibt kurze Programme, aber auch Überraschungen und versteckte Fehler. Go verlangt dagegen, dass du jede Umwandlung bewusst ins Programm schreibst.</p>
+      <h3>Die Ausnahme: Literale</h3>
+      <p>Für konstante Ausdrücke wie ein Literal macht Go eine Ausnahme. Go passt den Typ des Literals an den anderen Operanden an, wenn der Wert des Literals in diesen Typ passt. In <code>f * 2</code> rechnet Go deshalb mit <code>2.0</code>. Den Typ einer Variable passt Go nie an.</p>
+
+      <h3>Ausprobieren: welche Zeile übersetzt Go?</h3>
+      <p>Im Programm stehen drei Variablen: <code>var a int = 7</code>, <code>var k int8 = 3</code> und <code>var f float64 = 0.5</code>. Wähle eine Zeile.</p>
+      <div class="zeile" id="zeilen1"></div>
+      <div class="feld">
+        <div class="zerlegung" id="zerlegung1"></div>
+        <div class="legende">Blau steht ein Operand mit einem Typ für ganze Zahlen, grün ein Operand vom Typ <code>float64</code>. Gestrichelt umrandet ist ein Literal, dessen Typ Go anpassen kann.</div>
+      </div>
+      <div class="meldung" id="urteil1"></div>
+
+      <div class="frage"><strong>Teste dich</strong>
+        <ol>
+          <li><code>x</code> hat den Typ <code>int16</code>, <code>y</code> den Typ <code>int</code>. Übersetzt Go den Ausdruck <code>x * y</code>?
+            <details><summary>Auflösung</summary>Nein. <code>int16</code> und <code>int</code> sind verschiedene Typen. Go meldet: <code>invalid operation: x * y (mismatched types int16 and int)</code>.</details></li>
+          <li><code>y</code> hat den Typ <code>int</code> und den Wert 5. Übersetzt Go den Ausdruck <code>y * 3</code>, und welchen Typ hat das Ergebnis?
+            <details><summary>Auflösung</summary>Ja. <code>3</code> ist ein Literal, Go gibt ihm den Typ <code>int</code>. Das Ergebnis 15 hat den Typ <code>int</code>.</details></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="1">Zurück zu „Worum es geht“</button>
+      <button type="button" class="knopf aktiv" data-gehe="3">Weiter zu Schritt 2</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-3">
+    <div class="card">
+      <h2>Schritt 2: Explizite Typkonvertierung</h2>
+      <p>Damit zwei Operanden denselben Typ haben, wandelst du einen von ihnen um. Dazu schreibst du den Namen des Zieltyps vor den Ausdruck und setzt den Ausdruck in runde Klammern:</p>
+      <pre>T(x)</pre>
+      <p>Diese Schreibweise heißt explizite Typkonvertierung. <code>float64(a)</code> liefert den Wert von <code>a</code> als Wert vom Typ <code>float64</code>. Hat <code>a</code> den Wert 7, liefert <code>float64(a)</code> den Wert 7.0.</p>
+      <p>Eine Typkonvertierung sieht aus wie ein Funktionsaufruf, ist aber keine Anweisung. Sie liefert einen Wert, mit dem das Programm weiterrechnet. Die Variable selbst ändert sie nicht. Nach <code>int(f)</code> hat <code>f</code> denselben Wert wie vorher.</p>
+      <h3>Wert und Typ ausgeben</h3>
+      <p><code>fmt.Println</code> gibt den Wert 7.0 vom Typ <code>float64</code> als <code>7</code> aus. Am Wert allein siehst du den Typ also nicht. Das Verb <code>%v</code> gibt einen Wert so aus wie <code>fmt.Println</code>, das Verb <code>%T</code> gibt seinen Typ aus:</p>
+      <pre>fmt.Printf("%v %T\n", float64(a), float64(a))   // 7 float64</pre>
+
+      <h3>Ausprobieren: vier Konvertierungen</h3>
+      <div class="zeile">
+        <label for="a2">a</label><input id="a2" type="number" data-wert="a" min="-99" max="99" step="1">
+        <label for="f2">f</label><input id="f2" type="number" data-wert="f" min="-9.9" max="9.9" step="0.1">
+      </div>
+      <div class="zeile"><span class="name">Beispiele:</span>
+        <button type="button" data-setze="a=7,f10=25">a = 7, f = 2.5</button>
+        <button type="button" data-setze="a=3,f10=11">a = 3, f = 1.1</button>
+        <button type="button" data-setze="a=-4,f10=-28">a = -4, f = -2.8</button>
+      </div>
+      <div class="tabellenrahmen">
+      <table class="text">
+        <thead><tr><th>Ausdruck</th><th>Was Go rechnet</th><th>%v</th><th>%T</th></tr></thead>
+        <tbody id="tab2"></tbody>
+      </table>
+      </div>
+      <div class="hinweis" id="hinweis2"></div>
+
+      <div class="frage"><strong>Teste dich</strong>
+        <ol>
+          <li><code>m</code> hat den Typ <code>int</code> und den Wert 4, <code>g</code> den Typ <code>float64</code> und den Wert 0.25. Was gibt <code>fmt.Printf("%v %T\n", float64(m)*g, float64(m)*g)</code> aus?
+            <details><summary>Auflösung</summary><code>1 float64</code>. Go rechnet 4.0 · 0.25 = 1.0. <code>%v</code> gibt diesen Wert ohne Nachkommastellen aus, erst <code>%T</code> zeigt den Typ.</details></li>
+          <li>Welchen Wert hat <code>m * int(g)</code>?
+            <details><summary>Auflösung</summary>0. <code>int(g)</code> liefert 0, denn die Nachkommastellen von 0.25 fallen weg. Das zeigt Schritt 3.</details></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="2">Zurück zu Schritt 1</button>
+      <button type="button" class="knopf aktiv" data-gehe="4">Weiter zu Schritt 3</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-4">
+    <div class="card">
+      <h2>Schritt 3: Abschneiden</h2>
+      <p>Passt ein Wert nicht vollständig in den Zieltyp, geht bei der Typkonvertierung etwas verloren. Go meldet das nicht.</p>
+      <ul>
+        <li><strong>Von <code>float64</code> zu <code>int</code>:</strong> Ein <code>int</code> hat keine Nachkommastellen. Go schneidet sie ab und rundet nicht. Aus 3.9 wird 3, aus −3.9 wird −3. Das Ergebnis rückt also zur 0 hin.</li>
+        <li><strong>Von <code>int</code> zu <code>int8</code>:</strong> Ein <code>int8</code> hat acht Bits. Go behält die rechten acht Bits und liest sie als <code>int8</code>, also im Zweierkomplement. Aus 300 wird 44, denn 300 = 256 + 44, und das Bit mit der Wertigkeit 256 fällt weg.</li>
+      </ul>
+      <p>Bei einem Literal prüft der Compiler schon beim Übersetzen. <code>int(3.7)</code> und <code>int8(300)</code> übersetzt Go nicht und meldet <code>cannot convert 3.7 (untyped float constant) to type int</code> und <code>constant 300 overflows int8</code>. Go schneidet nur Werte ab, die erst beim Ausführen des Programms feststehen, zum Beispiel den Wert einer Variable.</p>
+
+      <h3>Ausprobieren: <code>int(f)</code></h3>
+      <div class="zeile">
+        <label for="f3">f</label><input id="f3" type="number" data-wert="f" min="-9.9" max="9.9" step="0.1">
+        <input id="regler" type="range" min="-99" max="99" step="1" aria-label="f mit dem Regler einstellen">
+      </div>
+      <div class="zeile"><span class="name">Beispiele:</span>
+        <button type="button" data-setze="f10=39">f = 3.9</button>
+        <button type="button" data-setze="f10=-39">f = -3.9</button>
+        <button type="button" data-setze="f10=7">f = 0.7</button>
+        <button type="button" data-setze="f10=50">f = 5.0</button>
+      </div>
+      <div class="feld">
+        <svg id="strahl" viewBox="0 0 760 104" role="img" aria-label="Zahlenstrahl von −10 bis 10 mit f und int(f)"></svg>
+        <div class="legende">Der grüne Punkt ist <code>f</code>, der blaue Ring ist <code>int(f)</code>. Der Pfeil führt vom grünen Punkt zum blauen Ring, immer in Richtung 0.</div>
+      </div>
+      <div class="meldung" id="erkl3a"></div>
+
+      <h3>Ausprobieren: <code>int8(n)</code></h3>
+      <div class="zeile">
+        <label for="n3">n</label><input id="n3" type="number" data-wert="n" min="-999" max="999" step="1">
+        <span class="name">Beispiele:</span>
+        <button type="button" data-setze="n=100">n = 100</button>
+        <button type="button" data-setze="n=250">n = 250</button>
+        <button type="button" data-setze="n=300">n = 300</button>
+        <button type="button" data-setze="n=-129">n = -129</button>
+      </div>
+      <div class="feld">
+        <div class="bitzeile" id="bits3"></div>
+        <div class="wertzeile" id="wert3"></div>
+        <div class="legende">Die Zeile zeigt die rechten 16 Bits von <code>n</code>. Die Bits weiter links haben bei Werten von −999 bis 999 alle den gleichen Wert wie das linke der 16 Bits. Grün hinterlegt sind die acht Bits, die Go behält, durchgestrichen die Bits, die wegfallen.</div>
+      </div>
+      <div class="meldung" id="erkl3b"></div>
+
+      <div class="frage"><strong>Teste dich</strong>
+        <ol>
+          <li><code>f</code> hat den Typ <code>float64</code> und den Wert −0.5. Welchen Wert liefert <code>int(f)</code>?
+            <details><summary>Auflösung</summary>0. Go schneidet die Nachkommastellen ab, übrig bleibt 0. Abgerundet wäre es −1.</details></li>
+          <li><code>n</code> hat den Typ <code>int</code> und den Wert 129. Welchen Wert liefert <code>int8(n)</code>?
+            <details><summary>Auflösung</summary>−127. 129 hat die rechten acht Bits 1000 0001. Im Zweierkomplement steht das linke Bit für −128, also −128 + 1 = −127.</details></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="3">Zurück zu Schritt 2</button>
+      <button type="button" class="knopf aktiv" data-gehe="5">Weiter zu Schritt 4</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-5">
+    <div class="card">
+      <h2>Schritt 4: Division</h2>
+      <p>Der Operator <code>/</code> rechnet je nach Typ seiner Operanden verschieden. Bei zwei Operanden vom Typ <code>int</code> teilt Go ganzzahlig und liefert den Ganzzahlquotienten: <code>7 / 2</code> ergibt 3. Bei zwei Operanden vom Typ <code>float64</code> liefert Go den rationalen Quotienten: <code>7.0 / 2.0</code> ergibt 3.5.</p>
+      <p>Brauchst du den rationalen Quotienten zweier Variablen vom Typ <code>int</code>, konvertierst du beide Operanden, bevor du teilst: <code>float64(a) / float64(b)</code>. Eine einzelne Konvertierung genügt nicht. <code>float64(a) / b</code> übersetzt Go nicht, weil dann ein <code>float64</code> und ein <code>int</code> zusammentreffen.</p>
+      <p>Ein Denkfehler ist <code>float64(a / b)</code>. Go rechnet zuerst den Ausdruck in der Klammer aus und teilt dort ganzzahlig. Erst danach wandelt Go das Ergebnis um. Die Nachkommastellen sind dann schon verloren.</p>
+
+      <h3>Ausprobieren: drei Rechnungen</h3>
+      <div class="zeile">
+        <label for="a4">a</label><input id="a4" type="number" data-wert="a" min="-99" max="99" step="1">
+        <label for="b4">b</label><input id="b4" type="number" data-wert="b" min="-99" max="99" step="1">
+      </div>
+      <div class="zeile"><span class="name">Beispiele:</span>
+        <button type="button" data-setze="a=7,b=2">7 und 2</button>
+        <button type="button" data-setze="a=10,b=4">10 und 4</button>
+        <button type="button" data-setze="a=9,b=3">9 und 3</button>
+        <button type="button" data-setze="a=-7,b=2">-7 und 2</button>
+      </div>
+      <div class="rechnungen" id="rechnungen4"></div>
+      <div class="legende">Jede Rechnung setzt zuerst die Werte von <code>a</code> und <code>b</code> ein und rechnet dann von innen nach außen. Blau umrandet ist die ganzzahlige Division, grün der rationale Quotient, rot der Denkfehler.</div>
+      <div class="meldung" id="erkl4"></div>
+
+      <div class="frage"><strong>Teste dich</strong>
+        <ol>
+          <li><code>a</code> hat den Wert 5, <code>b</code> den Wert 4, beide vom Typ <code>int</code>. Was geben <code>fmt.Println(float64(a / b))</code> und <code>fmt.Println(float64(a) / float64(b))</code> aus?
+            <details><summary>Auflösung</summary><code>1</code> und <code>1.25</code>. In der ersten Zeile teilt Go zuerst ganzzahlig, 5 / 4 ergibt 1, und wandelt dann um. <code>fmt.Println</code> gibt 1.0 als <code>1</code> aus.</details></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="4">Zurück zu Schritt 3</button>
+      <button type="button" class="knopf aktiv" data-gehe="6">Weiter zu Schritt 5</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-6">
+    <div class="card">
+      <h2>Schritt 5: Zahl und Zeichen</h2>
+      <p>Ein Zeichen in einfachen Anführungszeichen wie <code>'A'</code> steht für seine Nummer im Zeichensatz Unicode, hier 65. Mit einer Typkonvertierung bekommt diese Nummer einen festen Typ: <code>byte('A')</code> liefert 65 vom Typ <code>byte</code>.</p>
+      <p>Für die Nummer eines Unicode-Zeichens hat Go den Typ <code>rune</code>. Er ist ein Alias für <code>int32</code>, so wie <code>byte</code> ein Alias für <code>uint8</code> ist. <code>%T</code> nennt deshalb <code>int32</code> und <code>uint8</code>.</p>
+      <h3>Von der Nummer zum String</h3>
+      <p>Den umgekehrten Weg geht <code>string(rune(n))</code>. Zuerst macht <code>rune(n)</code> aus der Zahl <code>n</code> eine Nummer vom Typ <code>rune</code>. Dann liefert <code>string(…)</code> den String, der aus dem Zeichen mit dieser Nummer besteht. <code>string(rune(65))</code> ergibt den String <code>"A"</code>, nicht <code>"65"</code>.</p>
+
+      <h3>Ausprobieren: eine Nummer, vier Ausdrücke</h3>
+      <div class="zeile">
+        <label for="z5">n</label><input id="z5" type="number" data-wert="z" min="0" max="255" step="1">
+        <span class="name">Beispiele:</span>
+        <button type="button" class="code" data-setze="z=65">65</button>
+        <button type="button" class="code" data-setze="z=90">90</button>
+        <button type="button" class="code" data-setze="z=48">48</button>
+        <button type="button" class="code" data-setze="z=32">32</button>
+        <button type="button" class="code" data-setze="z=252">252</button>
+      </div>
+      <p><code>n</code> hat den Typ <code>int</code> und einen Wert von 0 bis 255. Jede Zeile der Tabelle steht für <code>fmt.Printf("%v %T\n", x, x)</code> mit dem Ausdruck <code>x</code>.</p>
+      <div class="tabellenrahmen">
+      <table class="text">
+        <thead><tr><th>Ausdruck</th><th>%v</th><th>%T</th></tr></thead>
+        <tbody id="tab5"></tbody>
+      </table>
+      </div>
+      <div class="meldung" id="erkl5"></div>
+
+      <div class="frage"><strong>Teste dich</strong>
+        <ol>
+          <li>Welchen Wert liefert <code>byte('a')</code>?
+            <details><summary>Auflösung</summary>97. Der Kleinbuchstabe a hat die Nummer 97, 32 mehr als A.</details></li>
+          <li>Was gibt <code>fmt.Println(string(rune(100)))</code> aus?
+            <details><summary>Auflösung</summary><code>d</code>. 100 = 97 + 3, und d steht im Alphabet drei Buchstaben hinter a.</details></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="5">Zurück zu Schritt 4</button>
+      <button type="button" class="knopf aktiv" data-gehe="7">Weiter zu Schritt 6</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-7">
+    <div class="card">
+      <h2>Schritt 6: Fallstricke</h2>
+      <p>Überlege bei jedem Programm zuerst, was es ausgibt oder ob Go es übersetzt, und klappe dann die Auflösung auf. Die Zeilen stehen jeweils im Rumpf von <code>main</code>.</p>
+
+      <div class="falle">
+        <h3>Eine Zahl als String</h3>
+        <pre>fmt.Println(string(65))</pre>
+        <details><summary>Auflösung</summary><p>Ausgabe: <code>A</code>, nicht <code>65</code>. Go liest 65 als Nummer eines Zeichens. Der Compiler übersetzt die Zeile ohne Meldung. Schreibe besser <code>string(rune(65))</code>, wenn du das Zeichen meinst.</p></details>
+      </div>
+
+      <div class="falle">
+        <h3>Abschneiden bei einer negativen Zahl</h3>
+        <pre>var f float64 = -2.7
+fmt.Println(int(f))</pre>
+        <details><summary>Auflösung</summary><p>Ausgabe: <code>-2</code>. Go schneidet die Nachkommastellen ab; das Ergebnis rückt zur 0 hin. Gerundet oder abgerundet wäre es −3.</p></details>
+      </div>
+
+      <div class="falle">
+        <h3>Ein Wert, der nicht in <code>int8</code> passt</h3>
+        <pre>var n int = 200
+fmt.Println(int8(n))</pre>
+        <details><summary>Auflösung</summary><p>Ausgabe: <code>-56</code>. Die rechten acht Bits von 200 sind 1100 1000. Als <code>int8</code> gelesen ergibt das −128 + 72 = −56. Go meldet keinen Fehler.</p></details>
+      </div>
+
+      <div class="falle">
+        <h3>Ein Literal mit Nachkommastellen</h3>
+        <pre>fmt.Println(int(2.5))</pre>
+        <details><summary>Auflösung</summary><p>Go übersetzt das Programm nicht und meldet: <code>cannot convert 2.5 (untyped float constant) to type int</code>. Bei einem Literal schneidet Go die Nachkommastellen nicht ab, sondern meldet einen Fehler. Mit einer Variable vom Typ <code>float64</code> und dem Wert 2.5 liefert <code>int(f)</code> dagegen 2.</p></details>
+      </div>
+
+      <div class="falle">
+        <h3>Eine Gleitkommazahl ohne Punkt</h3>
+        <pre>var a int = 7
+var x float64 = float64(a)
+fmt.Println(x)</pre>
+        <details><summary>Auflösung</summary><p>Ausgabe: <code>7</code>. <code>x</code> hat trotzdem den Typ <code>float64</code>. <code>fmt.Println</code> gibt Werte ohne Nachkommastellen ohne Dezimalpunkt aus. Den Typ zeigt <code>fmt.Printf("%v %T\n", x, x)</code>: <code>7 float64</code>.</p></details>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="6">Zurück zu Schritt 5</button>
+      <button type="button" class="knopf aktiv" data-gehe="8">Weiter zu Schritt 7</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-8">
+    <div class="card">
+      <h2>Schritt 7: Quiz</h2>
+      <p>Vier Fragen zu dieser Lektion. Wähle eine Antwort. Darunter steht sofort, ob sie stimmt und warum.</p>
+      <div id="quiz"></div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="7">Zurück zu Schritt 6</button>
+      <button type="button" class="knopf aktiv" data-gehe="9">Weiter zu Schritt 8</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-9">
+    <div class="card">
+      <h2>Schritt 8: Selbst ausprobieren</h2>
+      <p>Hier stehen fünf kleine Programme zu dieser Lektion. Das erste berechnet den Durchschnitt aus drei ganzen Zahlen. Wähle ein Programm aus, überlege dir vorab die Ausgabe oder Fehlermeldung von Go und führe das Programm dann aus.</p>
+      <p>Vorschläge zum Ausprobieren:</p>
+      <ul>
+        <li><strong>Andere Noten:</strong> Ersetze im Programm „Durchschnitt“ die <code>8</code> durch <code>9</code>. Welche der drei Ausgaben ändern sich?</li>
+        <li><strong>Den Denkfehler beheben:</strong> Ändere im Programm „Denkfehler“ die letzte Zeile so, dass sie <code>6.333333333333333</code> ausgibt.</li>
+        <li><strong>Den Fehler beheben:</strong> Ändere im Programm „Gemischte Typen“ die letzte Zeile mit einer Typkonvertierung so, dass Go sie übersetzt. Was gibt das Programm dann aus?</li>
+        <li><strong>Klein statt groß:</strong> Ersetze im Programm „Zeichen aus Zahlen“ die <code>72</code> durch <code>104</code>.</li>
+      </ul>
+      <div id="werkstatt"></div>
+      <p>Die Lektion speichert deine Eingaben nicht. Wenn du die HTML-Seite neu lädst, steht dort wieder das ursprüngliche Programm.</p>
+
+      <h3>Nächste Schritte</h3>
+      <ul>
+        <li><strong>Nächste Lektion:</strong> Mit dieser Lektion ist Kapitel 4 abgeschlossen. Kapitel 5 beginnt mit der Lektion <a href="../kap5-anweisungen/go_k5_variablen_interaktiv.html">Variablen in Go</a>.</li>
+        <li><strong>Vertiefung:</strong> Die Lektion <a href="go_k4_typkonvertierung_interaktiv.html">Typkonvertierung: implizite Typanpassung und explizite Typkonvertierung</a> zerlegt jede Zeile in ihre Operanden und zeigt, wann Go den Typ eines Literals anpasst. Warum ein Literal zunächst keinen festen Typ hat, zeigt die Lektion <a href="../kap5-anweisungen/go_k5_konstanten_deklaration_interaktiv.html#typ">Konstanten in Go</a> in Schritt 2.</li>
+        <li><strong>Quiz:</strong> <a href="go_k4_typkonvertierung_selbsttest_quiz.html">Selbsttest: Typkonvertierung</a> und <a href="go_k4_typkonvertierung_quiz.html">Go Quiz K4: Typkonvertierung</a>.</li>
+      </ul>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="8">Zurück zu Schritt 7</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-10">
+    <div class="card">
+      <h2>Schritt 9: Bezug zum Kurstext</h2>
+      <p>Die Lektion folgt nicht der Reihenfolge des Kurstexts. Sie fasst zusammen, was der Kurstext an verschiedenen Stellen zur Typkonvertierung erklärt. Die Tabelle nennt zu jedem Schritt den passenden Abschnitt und die Seiten zum Nachlesen. Zudem zeigt sie, was aus dem Kurstext stammt und was die Lektion ergänzt.</p>
+      <div class="tabellenrahmen">
+      <table class="text">
+        <tr><th>Schritt</th><th>Abschnitt im Kurstext</th><th>Was aus dem Kurstext stammt</th><th>Was nicht im Kurstext steht</th></tr>
+        <tr><td>Wo wir stehen und Worum es geht</td><td>2.4, Seiten 11–12: Typen und Konversionen<br>4.7, Seiten 109–111: Typkonvertierung</td><td>Dass Go streng typisiert ist und Werte nicht von selbst umwandelt, stammt aus Abschnitt 2.4.</td><td>Die Fragen zum Vorwissen und das Beispiel mit den Noten ergänzt die Lektion.</td></tr>
+        <tr><td>1 Warum Go nicht mischt</td><td>2.4, Seiten 11–12<br>4.1, Seiten 45–47: derselbe Typ beider Operanden<br>4.7, Seite 109: implizite Typanpassung</td><td>Derselbe Typ beider Operanden, Zuweisung nur eines Ausdrucks desselben Typs, die Ausnahme für konstante Ausdrücke und die Begründung mit versteckten Fehlern stammen aus dem Kurstext.</td><td>Die Zeilen mit <code>a</code>, <code>k</code> und <code>f</code>, das Beispiel mit <code>int</code> und <code>int8</code> und die Meldungen des Compilers ergänzt die Lektion. Der Kurstext nennt die Anpassung eines Literals an einen Floating-Point-Typ und an <code>int</code>; die Anpassung an <code>int8</code> in <code>k * 2</code> ergänzt die Lektion.</td></tr>
+        <tr><td>2 Explizite Typkonvertierung</td><td>4.7, Seiten 109–110</td><td>Die Schreibweise <code>T(a)</code>, die Ähnlichkeit mit einem Funktionsaufruf, dass sie keine Anweisung ist und die Variable nicht ändert, stammen aus dem Kurstext.</td><td>Das Verb <code>%T</code>, die Tabelle und den Rundungsfehler bei 3 · 1.1 ergänzt die Lektion.</td></tr>
+        <tr><td>3 Abschneiden</td><td>4.7, Seite 110<br>4.3.5, Seiten 64–66: Zweierkomplement<br>4.3.7.2.2, Seiten 75–78: <code>uint8(c)</code></td><td>Dass Go bei <code>float64</code> zu <code>int</code> die Nachkommastellen abschneidet, stammt aus Abschnitt 4.7. Eine Konvertierung zwischen Typen für ganze Zahlen zeigt der Kurstext in Abschnitt 4.3.7.2.2 mit <code>uint8(c)</code>.</td><td>Dass Go bei <code>int</code> zu <code>int8</code> die rechten acht Bits behält, die Meldungen zu <code>int(3.7)</code> und <code>int8(300)</code>, der Zahlenstrahl und die Bitzeile ergänzt die Lektion.</td></tr>
+        <tr><td>4 Division</td><td>4.7, Seiten 110–111<br>4.3.7.1, Seiten 69–71: ganzzahlige Division</td><td>Ganzzahlquotient, rationaler Quotient mit <code>float64(a) / float64(b)</code> und der Denkfehler <code>float64(a / b)</code> stammen aus dem Kurstext.</td><td>Die Meldung zu <code>float64(a) / b</code> und die Rechnungen mit farbigen Rahmen ergänzt die Lektion.</td></tr>
+        <tr><td>5 Zahl und Zeichen</td><td>4.3.6, Seiten 66–68: <code>rune</code> als Alias für <code>int32</code><br>4.6, Seite 99: Unicode-Nummer<br>4.6.2.1, Seiten 105–107: ein Byte eines Strings</td><td>Unicode, <code>rune</code> als Alias für <code>int32</code> und <code>byte</code> als Alias für <code>uint8</code> stammen aus dem Kurstext. Abschnitt 4.6.2.1 zeigt, dass ein Byte eines Strings kein String ist.</td><td><code>byte('A')</code>, <code>string(rune(n))</code> und das Zeichen in einfachen Anführungszeichen ergänzt die Lektion.</td></tr>
+        <tr><td>6 Fallstricke</td><td>4.7, Seiten 109–111<br>4.3.8, Seiten 78–84: Überlauf</td><td>Das Abschneiden der Nachkommastellen stammt aus dem Kurstext.</td><td><code>string(65)</code>, <code>int8(200)</code>, die Meldung zu <code>int(2.5)</code> und die Ausgabe von 7.0 als <code>7</code> ergänzt die Lektion. Die fünf Programme sind eigene Beispiele.</td></tr>
+        <tr><td>7 Quiz</td><td>4.7, Seiten 109–111</td><td>Typkonvertierung, Abschneiden und rationaler Quotient stammen aus dem Kurstext.</td><td>Die vier Fragen sind eigene Beispiele.</td></tr>
+        <tr><td>8 Selbst ausprobieren</td><td>4.7, Seiten 109–111<br>4.2, Seiten 53–58: <code>%f</code> mit Genauigkeit</td><td>Die Division mit Konvertierung und das Verb <code>%f</code> mit Angabe der Nachkommastellen stammen aus dem Kurstext.</td><td>Die fünf Programme sind eigene Beispiele.</td></tr>
+      </table>
+      </div>
+
+      <h3>Wo das Thema im Kurstext noch vorkommt</h3>
+      <ul>
+        <li><strong>Abschnitt 4.4, Seiten 85–92, Gleitkommazahlen:</strong> warum <code>float64</code> manche Werte nicht genau speichert. Lektion: <a href="go_k4_gleitkommazahlen_interaktiv.html">Gleitkommazahlen</a>.</li>
+        <li><strong>Abschnitt 5.2, Seiten 124–126, Konstanten:</strong> warum ein Literal zunächst keinen festen Typ hat. Lektion: <a href="../kap5-anweisungen/go_k5_konstanten_deklaration_interaktiv.html#typ">Konstanten in Go</a>, Schritt 2.</li>
+      </ul>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="9">Zurück zu Schritt 8</button>
+      <button type="button" class="knopf" data-gehe="0">Zum Anfang</button>
+    </div>
+  </section>
+
+  <a class="zurueck" href="../index.html">← Zurück zur Startseite</a>
+
+</div>
+
+<script src="../kurslotse.js"></script>
+<script src="../ausprobieren.js"></script>
+<script>
+(function () {
+  const el = id => document.getElementById(id);
+  const NL = '\n';
+  const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const c = t => '<code>' + esc(t) + '</code>';
+  // Ein float64-Wert, wie %v und fmt.Println ihn ausgeben. Go zeigt auch die negative Null.
+  const aus = v => Object.is(v, -0) ? '-0' : String(v);
+  // Derselbe Wert mit Dezimalpunkt, damit man ihm den Typ float64 ansieht: 7 wird 7.0
+  const mitPunkt = v => Number.isInteger(v) ? (Object.is(v, -0) ? '-0.0' : v.toFixed(1)) : String(v);
+  const ganz = v => Math.trunc(v) || 0;                                // int(f): Nachkommastellen abschneiden
+  const alsInt8 = n => { const r = ((n % 256) + 256) % 256; return r >= 128 ? r - 256 : r; };
+  const bits = (n, stellen) => { const m = Math.pow(2, stellen); return (((n % m) + m) % m).toString(2).padStart(stellen, '0'); };
+  const vierer = s => s.replace(/(.{4})(?=.)/g, '$1 ');
+
+  // Zustand: a und b sind int, f ist float64 und steht hier in Zehnteln, n ist int (Schritt 3), z ist int (Schritt 5)
+  const Z = { zeile: 2, a: 7, b: 2, f10: 25, n: 300, z: 65 };
+  const f = () => Z.f10 / 10;
+
+  // ---------- Schritt 1 ----------
+  // l und r: Text, Art und Farbe der zwei Operanden. wert und typ, wenn Go die Zeile übersetzt, sonst fehler.
+  const VA = ['a', 'Variable vom Typ int', 'ganz'], VK = ['k', 'Variable vom Typ int8', 'ganz'], VF = ['f', 'Variable vom Typ float64', 'gleit'];
+  const ZEILEN = [
+    { code: 'a + a', l: VA, op: '+', r: VA, wert: '14', typ: 'int',
+      satz: 'Beide Operanden haben den Typ int. Go addiert und liefert 14 vom Typ int.' },
+    { code: 'a + k', l: VA, op: '+', r: VK, fehler: 'invalid operation: a + k (mismatched types int and int8)',
+      satz: 'Beide Operanden sind ganze Zahlen, aber int und int8 sind zwei verschiedene Typen. Go mischt sie nicht, obwohl der Wert 3 in beide Typen passt.' },
+    { code: 'a + f', l: VA, op: '+', r: VF, fehler: 'invalid operation: a + f (mismatched types int and float64)',
+      satz: 'Links steht eine ganze Zahl, rechts eine Gleitkommazahl. Go entscheidet nicht selbst, welcher Typ gelten soll.' },
+    { code: 'f * 2', l: VF, op: '*', r: ['2', 'Integer-Literal', 'lit'], wert: '1', typ: 'float64',
+      satz: 'Rechts steht ein Literal. Go passt seinen Typ an den Typ von f an und rechnet mit 2.0. Das Ergebnis 1.0 hat den Typ float64, fmt.Println gibt es als 1 aus.' },
+    { code: 'k * 2', l: VK, op: '*', r: ['2', 'Integer-Literal', 'lit'], wert: '6', typ: 'int8',
+      satz: 'Auch hier passt Go das Literal an, diesmal an den Typ int8. Das Ergebnis 6 hat den Typ int8.' },
+    { code: 'a * 2.5', l: VA, op: '*', r: ['2.5', 'Floating-Point-Literal', 'lit'], fehler: '2.5 (untyped float constant) truncated to int',
+      satz: 'Das Literal 2.5 müsste den Typ int bekommen. Dabei gingen die Nachkommastellen verloren, deshalb übersetzt Go die Zeile nicht. Das englische Wort truncated heißt abgeschnitten.' },
+    { code: 'var n int = f', l: ['n', 'Variable vom Typ int', 'ganz'], op: '=', r: VF, fehler: 'cannot use f (variable of type float64) as int value in variable declaration',
+      satz: 'Einer Variable vom Typ int lässt sich nur ein Ausdruck vom Typ int zuweisen. f ist eine Variable, ihren Typ passt Go nie an.' }
+  ];
+  const kasten = q => '<div class="kasten ' + q[2] + '"><div class="wert">' + esc(q[0]) + '</div><div class="art">' + esc(q[1]) + '</div></div>';
+  function zeigeSchritt1() {
+    const q = ZEILEN[Z.zeile];
+    el('zeilen1').innerHTML = ZEILEN.map((p, i) => '<button type="button" class="code' + (i === Z.zeile ? ' aktiv' : '') + '" data-zeile="' + i + '">' + esc(p.code) + '</button>').join('');
+    el('zerlegung1').innerHTML = kasten(q.l) + '<div class="zeichen">' + esc(q.op) + '</div>' + kasten(q.r);
+    el('urteil1').className = 'meldung' + (q.fehler ? ' ueber' : '');
+    el('urteil1').innerHTML = (q.fehler
+      ? '<p><span class="fehler">Go übersetzt die Zeile nicht.</span> Meldung des Compilers: ' + c(q.fehler) + '</p>'
+      : '<p>Go übersetzt die Zeile. Der Ausdruck hat den Wert ' + c(q.wert) + ' und den Typ ' + c(q.typ) + '.</p>') + '<p>' + esc(q.satz) + '</p>';
+  }
+
+  // ---------- Schritt 2 ----------
+  function zeigeSchritt2() {
+    const a = Z.a, fw = f(), n = ganz(fw), p = a * fw;
+    const reihe = (ausdruck, was, wert, typ) => '<tr><td>' + c(ausdruck) + '</td><td>' + was + '</td><td class="zahl">' + esc(wert) + '</td><td class="zahl">' + typ + '</td></tr>';
+    el('tab2').innerHTML =
+      reihe('float64(a)', 'den Wert ' + a + ' als ' + c(mitPunkt(a)), aus(a), 'float64') +
+      reihe('float64(a) * f', c(mitPunkt(a) + ' * ' + mitPunkt(fw)) + ', beide Operanden vom Typ <code>float64</code>', aus(p), 'float64') +
+      reihe('int(f)', 'den Wert ' + mitPunkt(fw) + ' ohne Nachkommastellen', String(n), 'int') +
+      reihe('a * int(f)', c(a + ' * ' + n) + ', beide Operanden vom Typ <code>int</code>', String(a * n), 'int');
+    const genau = Math.round(Z.f10 * a) / 10;                          // das Ergebnis, wie man es von Hand rechnet
+    el('hinweis2').innerHTML = (p !== genau
+      ? 'Von Hand gerechnet ergibt ' + mitPunkt(fw) + ' · ' + a + ' den Wert ' + aus(genau) + '. Go gibt ' + c(aus(p)) + ' aus. Das ist ein Rundungsfehler: Der Typ <code>float64</code> kann ' + mitPunkt(fw) + ' nicht genau speichern. Mehr dazu zeigt die Lektion <a href="go_k4_gleitkommazahlen_interaktiv.html">Gleitkommazahlen</a>. '
+      : p === a * n
+      ? 'Hier liefern ' + c('float64(a) * f') + ' und ' + c('a * int(f)') + ' den gleichen Zahlenwert, denn ' + (fw === n ? c('f') + ' hat keine Nachkommastellen. ' : c('a') + ' hat den Wert 0. ') + 'Bei anderen Werten unterscheiden sich die zwei Wege. '
+      : 'Die zwei Wege liefern verschiedene Werte: ' + c('float64(a) * f') + ' rechnet mit den Nachkommastellen von <code>f</code>, ' + c('a * int(f)') + ' schneidet sie vorher ab. Welcher Weg richtig ist, hängt von der Aufgabe ab. ') +
+      'Nach allen vier Ausdrücken hat <code>f</code> weiter den Wert ' + mitPunkt(fw) + '.';
+  }
+
+  // ---------- Schritt 3 ----------
+  function zeigeSchritt3() {
+    const fw = f(), n = ganz(fw), ab = Math.floor(fw);
+    const x = v => 30 + (v + 10) * 35, y = 52;
+    let s = '<defs><marker id="spitze" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#111827"/></marker></defs>' +
+      '<line x1="' + x(-10) + '" y1="' + y + '" x2="' + x(10) + '" y2="' + y + '" stroke="#9ca3af" stroke-width="2"/>';
+    for (let v = -10; v <= 10; v++) {
+      s += '<line x1="' + x(v) + '" y1="' + (y - (v === 0 ? 9 : 6)) + '" x2="' + x(v) + '" y2="' + (y + (v === 0 ? 9 : 6)) + '" stroke="' + (v === 0 ? '#111827' : '#9ca3af') + '" stroke-width="' + (v === 0 ? 3 : 2) + '"/>' +
+        '<text x="' + x(v) + '" y="' + (y + 24) + '" text-anchor="middle">' + v + '</text>';
+    }
+    if (fw !== n) s += '<line x1="' + x(fw) + '" y1="' + (y - 16) + '" x2="' + x(n) + '" y2="' + (y - 16) + '" stroke="#111827" stroke-width="2" marker-end="url(#spitze)"/>';
+    s += '<circle cx="' + x(n) + '" cy="' + y + '" r="10" fill="#fff" stroke="#1e40af" stroke-width="3"/>' +
+      '<circle cx="' + x(fw) + '" cy="' + y + '" r="5" fill="#0f766e"/>' +
+      '<text class="marke" x="' + x(fw) + '" y="' + (y - 26) + '" text-anchor="middle" style="fill:#0f766e">f = ' + mitPunkt(fw) + '</text>' +
+      '<text class="marke" x="' + x(n) + '" y="' + (y + 46) + '" text-anchor="middle" style="fill:#1e40af">int(f) = ' + n + '</text>';
+    el('strahl').innerHTML = s;
+    el('erkl3a').innerHTML = fw === n
+      ? '<p>' + c('f') + ' hat den Wert ' + c(mitPunkt(fw)) + ' und keine Nachkommastellen. ' + c('int(f)') + ' liefert ' + c(n) + ', hier fällt nichts weg.</p>'
+      : '<p>' + c('f') + ' hat den Wert ' + c(mitPunkt(fw)) + '. ' + c('int(f)') + ' schneidet die Nachkommastellen ab und liefert ' + c(n) + '. ' +
+        (fw < 0 ? 'Bei einer negativen Zahl ist das Ergebnis größer als <code>f</code>, der Pfeil zeigt nach rechts. Abgerundet wäre es ' + ab + '.' : 'Bei einer positiven Zahl ist das Ergebnis kleiner als <code>f</code>, der Pfeil zeigt nach links.') + '</p>';
+
+    const nv = Z.n, r = alsInt8(nv), b16 = bits(nv, 16);
+    el('bits3').innerHTML = '<span class="weg">' + vierer(b16.slice(0, 8)) + '</span> <span class="bleibt">' + vierer(b16.slice(8)) + '</span>';
+    el('wert3').innerHTML = 'n = ' + nv + ' &nbsp;→&nbsp; int8(n) = <strong>' + r + '</strong>';
+    el('erkl3b').className = 'meldung' + (r !== nv ? ' ueber' : '');
+    el('erkl3b').innerHTML = r === nv
+      ? '<p>' + nv + ' liegt im Wertebereich von <code>int8</code>, −128 bis 127. Die rechten acht Bits stellen denselben Wert dar, ' + c('int8(n)') + ' liefert ' + c(r) + '.</p>'
+      : '<p>' + nv + ' liegt nicht im Wertebereich von <code>int8</code>, −128 bis 127. Go behält die rechten acht Bits ' + vierer(b16.slice(8)) + ' und liest sie im Zweierkomplement: ' +
+        (r < 0 ? 'Das linke Bit steht für −128, also ' + c(r) + '.' : 'Das linke Bit ist 0, also ' + c(r) + '.') + ' Go meldet nichts.</p>';
+  }
+
+  // ---------- Schritt 4 ----------
+  function zeigeSchritt4() {
+    const a = Z.a, b = Z.b, g = ganz(a / b), q = a / b, geht = a % b === 0;
+    const rechnung = (klasse, kopf, schritte, ende) => '<div class="rechnung ' + klasse + '"><h3>' + esc(kopf) + '</h3><ol>' +
+      schritte.map(t => '<li>' + t + '</li>').join('') + '</ol><div class="ende">' + ende + '</div></div>';
+    el('rechnungen4').innerHTML =
+      rechnung('ganz', 'a / b', [
+        'Werte einsetzen: ' + c(a + ' / ' + b),
+        'Beide Operanden haben den Typ <code>int</code>. Go teilt ganzzahlig' + (geht ? ', die Division geht auf.' : ', die Nachkommastellen fallen weg.')
+      ], 'Wert ' + g + ', Typ int') +
+      rechnung('gleit', 'float64(a) / float64(b)', [
+        'Werte einsetzen: ' + c('float64(' + a + ') / float64(' + b + ')'),
+        'Beide Konvertierungen ausführen: ' + c(mitPunkt(a) + ' / ' + mitPunkt(b)),
+        'Beide Operanden haben den Typ <code>float64</code>. Go liefert den rationalen Quotienten.'
+      ], 'Wert ' + aus(q) + ', Typ float64') +
+      rechnung(geht ? 'gleit' : 'denkfehler', 'float64(a / b)', [
+        'Werte einsetzen: ' + c('float64(' + a + ' / ' + b + ')'),
+        'Zuerst die Klammer: zwei Operanden vom Typ <code>int</code>, Go teilt ganzzahlig: ' + c('float64(' + g + ')'),
+        'Erst jetzt konvertiert Go: aus ' + g + ' wird ' + mitPunkt(g) + '.'
+      ], 'Wert ' + mitPunkt(g) + ', Typ float64');
+    el('erkl4').className = 'meldung' + (geht ? '' : ' ueber');
+    el('erkl4').innerHTML = (geht
+      ? '<p>Bei ' + a + ' und ' + b + ' geht die Division auf. Alle drei Ausdrücke liefern den gleichen Zahlenwert, der Denkfehler fällt nicht auf.</p>'
+      : '<p>' + c('float64(a / b)') + ' liefert ' + mitPunkt(g) + ' und nicht ' + aus(q) + '. Für den rationalen Quotienten muss die Konvertierung vor der Division stehen.</p>') +
+      '<p><code>fmt.Println</code> gibt die drei Werte so aus: ' + c(String(g)) + ', ' + c(aus(q)) + ' und ' + c(aus(g)) + '.</p>';
+  }
+
+  // ---------- Schritt 5 ----------
+  // Welches Zeichen eine Nummer ist, in Worten und so, wie es erscheint
+  function zeichen(v) {
+    if (v === 32) return { wort: 'das Leerzeichen', zeigt: ' ', sichtbar: false, literal: "' '" };
+    if (v < 32 || v === 127) return { wort: 'ein Steuerzeichen, es erscheint nicht als Zeichen', zeigt: '', sichtbar: false };
+    if (v < 127) return { wort: 'das Zeichen ' + String.fromCharCode(v), zeigt: String.fromCharCode(v), sichtbar: true, literal: v === 39 ? "'\\''" : v === 92 ? "'\\\\'" : "'" + String.fromCharCode(v) + "'" };
+    if (v < 160) return { wort: 'ein Steuerzeichen aus Unicode, es erscheint nicht als Zeichen', zeigt: '', sichtbar: false };
+    if (v === 160 || v === 173) return { wort: 'ein unsichtbares Zeichen aus Unicode', zeigt: '', sichtbar: false };
+    return { wort: 'das Zeichen ' + String.fromCharCode(v) + ' aus Unicode, nicht aus ASCII', zeigt: String.fromCharCode(v), sichtbar: true, literal: "'" + String.fromCharCode(v) + "'" };
+  }
+  function zeigeSchritt5() {
+    const n = Z.z, z = zeichen(n), s = z.sichtbar ? z.zeigt : '(nicht sichtbar)';
+    el('tab5').innerHTML =
+      '<tr><td><code>n</code></td><td class="zahl">' + n + '</td><td class="zahl">int</td></tr>' +
+      '<tr><td><code>byte(n)</code></td><td class="zahl">' + n + '</td><td class="zahl">uint8</td></tr>' +
+      '<tr><td><code>rune(n)</code></td><td class="zahl">' + n + '</td><td class="zahl">int32</td></tr>' +
+      '<tr><td><code>string(rune(n))</code></td><td class="zahl">' + esc(s) + '</td><td class="zahl">string</td></tr>';
+    el('erkl5').innerHTML = '<p>Die Nummer ' + n + ' ist ' + esc(z.wort) + '. Die ersten drei Ausdrücke liefern den gleichen Zahlenwert, nur der Typ ist verschieden. Erst ' + c('string(rune(n))') + ' liefert ein Zeichen.</p>' +
+      (z.literal ? '<p>Im Quelltext lässt sich das Zeichen als ' + c(z.literal) + ' schreiben. ' + c('byte(' + z.literal + ')') + ' liefert dann ' + n + '.</p>' : '');
+  }
+
+  // ---------- Alles zeichnen ----------
+  function zeigeAlles(ausser) {
+    zeigeSchritt1(); zeigeSchritt2(); zeigeSchritt3(); zeigeSchritt4(); zeigeSchritt5();
+    document.querySelectorAll('input[data-wert]').forEach(i => {
+      if (i !== ausser) i.value = i.dataset.wert === 'f' ? f().toFixed(1) : Z[i.dataset.wert];
+    });
+    if (el('regler') !== ausser) el('regler').value = Z.f10;
+    Kurslotse.standGeaendert();
+  }
+
+  // ---------- Reiter ----------
+  // Jede Stufe hat eine eigene Adresse, zum Beispiel …interaktiv.html#division
+  const ANKER = ['stand', 'worum', 'mischen', 'konvertierung', 'abschneiden', 'division', 'zeichen', 'fallstricke', 'quiz', 'ausprobieren', 'kurstext'];
+  let aktuell = 0;                                                     // Nummer der sichtbaren Stufe
+  function zeigeStufe(nummer, nachOben) {
+    const gewechselt = nummer !== aktuell;
+    aktuell = nummer;
+    if (gewechselt) Kurslotse.schrittGewechselt();                     // die Antworten gehören zum Schritt davor
+    document.querySelectorAll('.stufe').forEach(s => s.classList.toggle('active', s.id === 'stufe-' + nummer));
+    document.querySelectorAll('.tab').forEach(k => k.classList.toggle('active', Number(k.dataset.stufe) === nummer));
+    if (nachOben) {
+      history.replaceState(null, '', '#' + ANKER[nummer]);
+      (function () { const r = document.querySelector('.tabs'); if (r && r.getBoundingClientRect().top < 0) r.scrollIntoView({ behavior: 'smooth', block: 'start' }); })();
+    }
+  }
+  const stufeAusAdresse = () => Math.max(0, ANKER.indexOf(location.hash.slice(1)));
+  window.addEventListener('hashchange', () => zeigeStufe(stufeAusAdresse(), false));
+
+  // ---------- Bedienung ----------
+  // a und b: ganze Zahlen von −99 bis 99, b ohne die 0. f: −9.9 bis 9.9 mit einer Nachkommastelle. n: −999 bis 999. z: 0 bis 255.
+  const GRENZEN = { a: [-99, 99], b: [-99, 99], n: [-999, 999], z: [0, 255] };
+  document.addEventListener('click', ev => {
+    const t = ev.target;
+    let k;
+    if ((k = t.closest('[data-stufe], [data-gehe]'))) {
+      zeigeStufe(Number(k.dataset.stufe !== undefined ? k.dataset.stufe : k.dataset.gehe), true);
+      return;
+    }
+    if ((k = t.closest('[data-zeile]'))) {
+      Z.zeile = Number(k.dataset.zeile);
+    } else if ((k = t.closest('[data-setze]'))) {
+      k.dataset.setze.split(',').forEach(p => { const q = p.split('='); Z[q[0]] = Number(q[1]); });
+    } else return;
+    zeigeAlles();
+  });
+  document.addEventListener('input', ev => {
+    const i = ev.target;
+    if (i.id === 'regler') { Z.f10 = Number(i.value) || 0; zeigeAlles(i); return; }
+    if (!i.dataset || !i.dataset.wert || i.value === '') return;
+    const name = i.dataset.wert, v = Number(i.value);
+    if (name === 'f') {
+      const zehntel = Math.round(v * 10);
+      if (Math.abs(v * 10 - zehntel) > 1e-9 || Math.abs(zehntel) > 99) return;
+      Z.f10 = zehntel || 0;
+    } else {
+      const g = GRENZEN[name];
+      if (!Number.isInteger(v) || v < g[0] || v > g[1] || (name === 'b' && v === 0)) return;
+      Z[name] = v || 0;
+    }
+    zeigeAlles(i);
+  });
+
+  // ---------- Schritt 8: selbst ausprobieren ----------
+  // Eingerückt mit einem Tabulator wie im Editor. Was Go 1.26 meldet oder ausgibt.
+  const PROG = zeilen => 'package main' + NL + NL + 'import "fmt"' + NL + NL + 'func main() {' + NL + zeilen.map(z => '\t' + z + NL).join('') + '}' + NL;
+  const probe = Ausprobieren.einrichten({
+    ziel: el('werkstatt'),
+    reiter: document.querySelector('.tab[data-stufe="9"]'),
+    fassungen: [
+      { name: 'Durchschnitt', code: PROG(['var a int = 4', 'var b int = 7', 'var c int = 8', 'var summe int = a + b + c', 'fmt.Println(summe / 3)', 'fmt.Println(float64(summe) / 3)', 'fmt.Printf("%.2f\\n", float64(summe)/3)']), ergebnis: { ausgabe: '6' + NL + '6.333333333333333' + NL + '6.33' + NL } },
+      { name: 'Denkfehler', code: PROG(['var a int = 4', 'var b int = 7', 'var c int = 8', 'var summe int = a + b + c', 'fmt.Println(float64(summe / 3))']), ergebnis: { ausgabe: '6' + NL } },
+      { name: 'Abschneiden', code: PROG(['var f float64 = 3.99', 'var g float64 = -3.99', 'fmt.Println(int(f), int(g))', 'var n int = 300', 'fmt.Println(int8(n))']), ergebnis: { ausgabe: '3 -3' + NL + '44' + NL } },
+      { name: 'Zeichen aus Zahlen', code: PROG(['var n int = 72', 'var m int = 105', 'fmt.Println(string(rune(n)) + string(rune(m)))']), ergebnis: { ausgabe: 'Hi' + NL } },
+      { name: 'Gemischte Typen', code: PROG(['var a int = 4', 'var f float64 = 0.5', 'fmt.Println(a * f)']), ergebnis: { meldungen: ['.\\main.go:8:14: invalid operation: a * f (mismatched types int and float64)'] } }
+    ],
+    beiAenderung: () => { if (aktuell === 9) Kurslotse.standGeaendert(); }
+  });
+
+  // ---------- Schritt 7: Quiz ----------
+  // f: Frage, c: Code zur Frage, a: Antworten, r: Index der richtigen Antwort, l: Begründung
+  const FRAGEN = [
+    { f: 'Was gibt das Programm aus?', c: 'var a int = 9' + NL + 'var b int = 4' + NL + 'fmt.Println(float64(a) / float64(b))', a: ['2', '2.25', '2.0', 'Go übersetzt das Programm nicht.'], r: 1,
+      l: 'Nach den beiden Konvertierungen haben beide Operanden den Typ float64. Go liefert den rationalen Quotienten 2.25.' },
+    { f: 'i hat den Typ int und den Wert 3, x den Typ float64 und den Wert 1.5. Welchen Ausdruck übersetzt Go nicht?', a: ['x * 2', 'float64(i) * x', 'i * x', 'i * int(x)'], r: 2,
+      l: 'In i * x haben die Operanden die Typen int und float64. Go meldet: invalid operation: i * x (mismatched types int and float64). x * 2 ergibt 3, float64(i) * x ergibt 4.5, i * int(x) ergibt 3.' },
+    { f: 'Was gibt das Programm aus?', c: 'var f float64 = 9.99' + NL + 'fmt.Println(int(f))', a: ['10', '9.99', '9', 'Go übersetzt das Programm nicht.'], r: 2,
+      l: 'int(f) schneidet die Nachkommastellen ab und rundet nicht. Aus 9.99 wird 9.' },
+    { f: 'Was gibt das Programm aus?', c: 'fmt.Println(string(rune(66)))', a: ['66', 'B', 'b', 'Go übersetzt das Programm nicht.'], r: 1,
+      l: 'string(rune(66)) liefert den String mit dem Zeichen, das die Nummer 66 hat. Das ist B, denn A hat die Nummer 65.' }
+  ];
+  const Q = { wahl: [] };
+  function zeichneQuiz() {
+    el('quiz').innerHTML = FRAGEN.map((q, i) => {
+      const w = Q.wahl[i];
+      return '<div class="qfrage"><h3>Frage ' + (i + 1) + ': ' + esc(q.f) + '</h3>' + (q.c ? '<pre>' + esc(q.c) + '</pre>' : '') + '<div class="qwahl">' +
+        q.a.map((t, k) => '<button type="button" data-frage="' + i + '" data-antwort="' + k + '" class="' + (w === undefined ? '' : k === q.r ? 'richtig' : k === w ? 'falsch' : '') + '"' + (w === undefined ? '' : ' disabled') + '>' + 'ABCD'[k] + ') ' + esc(t) + '</button>').join('') + '</div>' +
+        (w === undefined ? '' : '<div class="qloesung">' + (w === q.r ? 'Richtig. ' : 'Falsch, richtig ist ' + 'ABCD'[q.r] + '. ') + esc(q.l) + '</div>') + '</div>';
+    }).join('');
+  }
+  el('quiz').addEventListener('click', ev => {
+    const k = ev.target.closest('[data-frage]');
+    if (!k || Q.wahl[k.dataset.frage] !== undefined) return;
+    Q.wahl[k.dataset.frage] = Number(k.dataset.antwort);
+    zeichneQuiz();
+    Kurslotse.standGeaendert();
+  });
+  function quizStand() {
+    const t = ['Der Schritt zeigt vier Fragen mit je vier Antworten. Nach einem Klick auf eine Antwort steht darunter, ob sie stimmt und warum. Eine Antwort lässt sich nicht ändern, bis die Seite neu geladen wird.'];
+    FRAGEN.forEach((q, i) => {
+      const w = Q.wahl[i];
+      t.push('Frage ' + (i + 1) + ': ' + q.f + (q.c ? ' Code: ' + q.c.split(NL).join(' ; ') : '') + ' Antworten: ' + q.a.map((x, k) => 'ABCD'[k] + ') ' + x).join(', ') + '. ' +
+        (w === undefined ? 'Noch nicht beantwortet. Die Lösung nennt die Leiste nicht, sie gibt einen Hinweis.' : 'Gewählt: ' + 'ABCD'[w] + ', ' + (w === q.r ? 'richtig.' : 'falsch, richtig ist ' + 'ABCD'[q.r] + '.') + ' Begründung auf der Seite: ' + q.l));
+    });
+    return t;
+  }
+  zeichneQuiz();
+
+  // ---------- Kurslotse ----------
+  // Der Dialog selbst steht in kurslotse.js. Hier steht, was nur diese Seite weiß.
+  const SCHRITTE = ['Wo wir stehen', 'Worum es geht', 'Schritt 1: Warum Go nicht mischt', 'Schritt 2: Explizite Typkonvertierung', 'Schritt 3: Abschneiden', 'Schritt 4: Division', 'Schritt 5: Zahl und Zeichen', 'Schritt 6: Fallstricke', 'Schritt 7: Quiz', 'Schritt 8: Selbst ausprobieren', 'Schritt 9: Bezug zum Kurstext'];
+
+  // Der Stand der Demo in Sätzen, wie ihn das Sprachmodell lesen soll
+  function stand() {
+    if (aktuell === 0) return ['Dieser Schritt hat keine Demo. Er stellt vier Fragen zum Vorwissen aus den Lektionen „Rechnen mit Ganzzahlen“, „Ganzzahlen: Typen, Vorzeichen, Überlauf“, „Gleitkommazahlen“ und „Bytes und Zeichen“, jede mit einer aufklappbaren Auflösung.'];
+    if (aktuell === 1) return ['Dieser Schritt hat keine Demo. In diesem Schritt lässt sich nichts ausprobieren.'];
+    if (aktuell === 7) return ['Dieser Schritt hat keine Demo. Er zeigt fünf feste Programme, jedes mit einer aufklappbaren Auflösung.'];
+    if (aktuell === 8) return quizStand();
+    if (aktuell === 9) return probe.stand();
+    if (aktuell === 10) return ['Dieser Schritt hat keine Demo. Er ordnet die Schritte der Lektion dem Kurstext zu.'];
+    const a = Z.a, b = Z.b, fw = f();
+    if (aktuell === 2) {
+      const q = ZEILEN[Z.zeile];
+      return ['Im Programm stehen var a int = 7, var k int8 = 3 und var f float64 = 0.5.',
+        'Gewählt ist die Zeile ' + q.code + '. Linker Kasten: ' + q.l[0] + ', ' + q.l[1] + '. Rechter Kasten: ' + q.r[0] + ', ' + q.r[1] + '. Dazwischen steht ' + q.op + '.',
+        q.fehler ? 'Go übersetzt die Zeile nicht. Meldung des Compilers, mit Go 1.26 geprüft: ' + q.fehler : 'Go übersetzt die Zeile. Der Ausdruck hat den Wert ' + q.wert + ' und den Typ ' + q.typ + '.',
+        'Die Seite sagt dazu: ' + q.satz];
+    }
+    if (aktuell === 3) {
+      const n = ganz(fw);
+      return ['a hat den Typ int und den Wert ' + a + '. f hat den Typ float64 und den Wert ' + mitPunkt(fw) + '.',
+        'Die Tabelle zeigt: float64(a) gibt mit %v ' + aus(a) + ' aus, Typ float64. float64(a) * f gibt ' + aus(a * fw) + ' aus, Typ float64. int(f) gibt ' + n + ' aus, Typ int. a * int(f) gibt ' + a * n + ' aus, Typ int.',
+        'Die Seite sagt darunter: ' + el('hinweis2').textContent];
+    }
+    if (aktuell === 4) {
+      const n = ganz(fw), r = alsInt8(Z.n);
+      return ['Erste Demo: f hat den Typ float64 und den Wert ' + mitPunkt(fw) + '. int(f) liefert ' + n + '.',
+        fw === n ? 'Auf dem Zahlenstrahl liegt der grüne Punkt im blauen Ring, es gibt keinen Pfeil.' : 'Auf dem Zahlenstrahl zeigt der Pfeil vom grünen Punkt bei ' + mitPunkt(fw) + ' nach ' + (fw > 0 ? 'links' : 'rechts') + ' zum blauen Ring bei ' + n + '. Abgerundet wäre es ' + Math.floor(fw) + '.',
+        'Zweite Demo: n hat den Typ int und den Wert ' + Z.n + '. Die rechten 16 Bits von n sind ' + vierer(bits(Z.n, 16)) + '. Durchgestrichen sind die linken acht davon, grün hinterlegt die rechten acht: ' + vierer(bits(Z.n, 8)) + '.',
+        'int8(n) liefert ' + r + '.' + (r === Z.n ? ' Der Wert liegt im Wertebereich von int8.' : ' Der Wert liegt nicht im Wertebereich von int8, −128 bis 127, Go meldet nichts.')];
+    }
+    if (aktuell === 5) {
+      const g = ganz(a / b);
+      return ['a und b haben den Typ int. a hat den Wert ' + a + ', b hat den Wert ' + b + '.',
+        'Linke Rechnung, blau: a / b liefert ' + g + ' vom Typ int.',
+        'Mittlere Rechnung, grün: float64(a) / float64(b) liefert ' + aus(a / b) + ' vom Typ float64.',
+        'Rechte Rechnung, ' + (a % b === 0 ? 'grün' : 'rot') + ': float64(a / b) liefert ' + mitPunkt(g) + ' vom Typ float64, fmt.Println gibt ' + aus(g) + ' aus.',
+        a % b === 0 ? 'Die Division geht auf, alle drei Ausdrücke liefern den gleichen Zahlenwert.' : 'Die Division geht nicht auf.'];
+    }
+    if (aktuell === 6) {
+      const z = zeichen(Z.z);
+      return ['n hat den Typ int und den Wert ' + Z.z + '. Das ist ' + z.wort + '.',
+        'Die Tabelle zeigt mit %v und %T: n ergibt ' + Z.z + ' int, byte(n) ergibt ' + Z.z + ' uint8, rune(n) ergibt ' + Z.z + ' int32, string(rune(n)) ergibt ' + (z.sichtbar ? z.zeigt : 'nichts Sichtbares') + ' string.'];
+    }
+    return [];
+  }
+  // Der Stand in einer Zeile, sie steht über dem Eingabefeld des Dialogs
+  function kurz() {
+    if (aktuell === 9) return probe.kurz();
+    if (aktuell === 8) return Q.wahl.filter(w => w !== undefined).length + ' von ' + FRAGEN.length + ' Fragen beantwortet';
+    if (aktuell === 2) return 'Zeile: ' + ZEILEN[Z.zeile].code;
+    if (aktuell === 3) return 'a = ' + Z.a + ', f = ' + mitPunkt(f());
+    if (aktuell === 4) return 'f = ' + mitPunkt(f()) + ', n = ' + Z.n;
+    if (aktuell === 5) return 'a = ' + Z.a + ', b = ' + Z.b;
+    if (aktuell === 6) return 'n = ' + Z.z;
+    return '';
+  }
+
+  zeigeAlles();
+  zeigeStufe(stufeAusAdresse(), false);
+  Kurslotse.einrichten({
+    titel: 'Typkonvertierung in Go',
+    thema: 'Typkonvertierung',
+    bezug: 'Kurstext v3.0.6, Abschnitt 2.4, Seiten 11–12, und Abschnitt 4.7, Seiten 109–111',
+    beschreibung: '../kurslotse/kap4-primitive-datentypen/go_k4_konvertierung_interaktiv.md',
+    reiter: () => ANKER[aktuell],
+    schritt: () => SCHRITTE[aktuell],
+    sichtbar: () => el('stufe-' + aktuell),
+    text: '.card > p:not(.quelle), .card > ul, .legende, .hinweis, .meldung, table.text',
+    stand: stand,
+    kurz: kurz,
+    beispiel: 'Warum liefert float64(a / b) hier 3 und nicht 3.5?'
+  });
+})();
+</script>
+</body>
+</html>

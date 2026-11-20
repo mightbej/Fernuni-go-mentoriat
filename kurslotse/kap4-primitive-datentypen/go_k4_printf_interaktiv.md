@@ -22,7 +22,6 @@ Reiter: worum
 ### Aufbau der Darstellung
 
 - Das Programm mit Zeilennummern und die Angabe: ein Programm dieser Lektion, `kreisflaechen.go`.
-- Ein Hinweis: Im Kurstext zeigt Listing 4.1 auf Seite 53 das gleiche Problem an vier Temperaturen. Aus Urheberrechtsgründen zeigt die Lektion ein eigenes Programm, der Stoff ist der gleiche.
 - Darunter die vier Zeilen seiner Ausgabe, zum Beispiel `Radius 0.5 m ergibt 0.7853981633974483 m²`.
 - Zwei Mängel der Ausgabe: Die Zahlen stehen nicht am Punkt untereinander, und die Zahl der Nachkommastellen ist uneinheitlich, bei den Radien keine oder eine, bei den Flächen zwölf bis sechzehn.
 - `fmt.Println` gibt jede Zahl im Standardformat aus, `fmt.Printf` lässt das Format bestimmen.
@@ -139,7 +138,8 @@ Reiter: kurstext
 ### Aufbau der Darstellung
 
 - Eine Tabelle nennt je Schritt der Lektion den Abschnitt, was aus dem Kurstext stammt und was nicht im Kurstext steht.
-- „Wo das Thema im Kurstext noch vorkommt“: 3.2, 4.4 und 4.6.1, je mit Lektion.
+- In der Tabelle steht bei „Worum es geht“: Der Kurstext zeigt die zwei Mängel an Listing 4.1 auf Seite 53 mit vier Temperaturen, die Lektion zeigt aus Urheberrechtsgründen ein eigenes Programm mit dem gleichen Stoff.
+- „Wo das Thema im Kurstext noch vorkommt“: 3.2 mit der Lektion „Das erste eigene Programm“, Schritt 1; 4.4 mit der Lektion „Gleitkommazahlen“, Schritt 3; 4.6.1 mit der Lektion „Strings“, Schritt 1.
 
 ### Handgriffe
 

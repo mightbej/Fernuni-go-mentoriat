@@ -1,0 +1,898 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="abschnitt" content="5.2">
+  <title>Konstanten in Go</title>
+  <link rel="stylesheet" href="../stil.css">
+  <style>
+    :root { --bg:#f7f9fc;--card:#fff;--text:#1f2937;--muted:#4b5563;--line:#e5e7eb;--accent:#0f766e;--an:#0f766e;--an-bg:#d1fae5;--rot:#dc2626;--highlight:#fef3c7;--aktiv:#fbbf24;--aktiv-bg:#fef3c7; }
+    .container { max-width:1200px; }
+    .hero p { opacity:.96; }
+    h3 { margin:18px 0 8px; }
+    code { color:inherit;font-family:Consolas,"Courier New",monospace;font-size:.92rem; }
+    pre { margin:10px 0;background:#1e293b;color:#e2e8f0;border-radius:8px;padding:14px;font-family:Consolas,monospace;font-size:.95rem;line-height:1.5;white-space:pre;overflow-x:auto;tab-size:4; }
+    .hinweis { margin:12px 0; }
+    .frage { border-left:4px solid #1e40af;background:#eff6ff;border-radius:8px;padding:12px 14px;margin:12px 0; }
+    .frage ol { margin:6px 0 0; }
+    button { border:1px solid var(--line);border-radius:8px;padding:9px 14px;font-weight:600;cursor:pointer;font-size:.95rem;background:#f3f4f6;color:#111827;font-family:inherit; }
+    button:hover { background:#e5e7eb; }
+    button.code:hover { background:#374151; }
+    button.aktiv { background:var(--accent);color:#fff;border-color:var(--accent); }
+    button.gewaehlt { outline:3px solid var(--an);outline-offset:1px; }
+    button:disabled { opacity:.5;cursor:default; }
+    button.code { font-family:Consolas,monospace; }
+    button:focus-visible,a:focus-visible { outline:2px solid var(--accent);outline-offset:2px; }
+    .zeile { display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0; }
+    .zeile .name { color:var(--muted);font-size:.95rem; }
+    .tabellenrahmen { overflow-x:auto; }
+    table.text { margin:12px 0;font-size:.95rem; }
+    table.text th,table.text td { vertical-align:top; }
+    table.text th { font-weight:600; }
+    .anzeige { display:grid;grid-template-columns:auto 1fr;gap:6px 16px;background:#f8fafc;border:1px solid var(--line);border-radius:8px;padding:14px;font-family:Consolas,monospace;font-size:1.02rem;margin:10px 0;overflow-wrap:anywhere; }
+    .anzeige .name { color:var(--muted);font-family:"Segoe UI",sans-serif;font-size:.95rem; }
+    .anzeige .wert { white-space:pre-wrap; }
+    .meldung { padding:10px 14px;border-radius:8px;border-left:4px solid var(--accent);background:#f0fdfa;margin:10px 0;overflow-wrap:anywhere; }
+    .meldung.ueber { border-left-color:var(--rot);background:#fef2f2; }
+    .meldung p { margin:0 0 6px; } .meldung p:last-child { margin-bottom:0; }
+    .falle { border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:12px 0;background:#fff; }
+    .falle h3 { margin:0 0 6px; }
+    .falle code { overflow-wrap:anywhere; }
+
+    /* Schritt 5: Programm mit Zeilennummern, jede Zahl 12 ist ein Knopf */
+    .programm { margin:12px 0;background:#1e293b;border-radius:8px;padding:10px 0;font-family:Consolas,"Courier New",monospace;font-size:1rem;line-height:1.7;list-style:none;overflow-x:auto; }
+    .programm li { margin:0;padding:1px 14px 1px 0;color:#e2e8f0;white-space:pre; }
+    .programm li .nr { display:inline-block;width:2.6em;padding-right:.9em;text-align:right;color:#94a3b8;user-select:none; }
+    .programm button.zahl { font-family:inherit;font-size:inherit;line-height:1.2;padding:0 6px;background:#334155;color:#fff;border-color:#64748b; }
+    .programm button.zahl:hover { background:#475569; }
+    .programm button.zahl.geaendert { border-color:#f87171;color:#fecaca; }
+    .programm .treffer, .programm button.zahl.treffer { background:var(--aktiv-bg);color:#111827;border-color:var(--aktiv);box-shadow:0 0 0 2px var(--aktiv);border-radius:6px; }
+    .programm span.treffer { padding:0 3px; }
+
+    /* Quiz */
+    .qfrage { border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:12px 0;background:#fff; }
+    .qfrage h3 { margin:0 0 8px;font-size:1rem; }
+    .qwahl { display:grid;gap:6px; }
+    .qwahl button { text-align:left;font-weight:400; }
+    .qwahl.mono button { font-family:Consolas,monospace; }
+    .qwahl button.richtig { background:var(--an-bg);border-color:var(--an); }
+    .qwahl button.falsch { background:#fef2f2;border-color:var(--rot); }
+    .qloesung { margin-top:8px;padding:8px 12px;border-radius:8px;background:#f8fafc;border-left:4px solid var(--accent); }
+    @media (max-width:600px) {
+      table.text th,table.text td { padding:6px 6px; }
+      .programm { font-size:.9rem; }
+      .programm li .nr { width:2em;padding-right:.6em; }
+    }
+
+    /* Reiter und Stufen: sichtbar ist immer nur eine Stufe */
+    .tabs { display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px; }
+    .tab:hover { background:#ecfdf5; }
+    .tab.active { background:var(--accent);color:#fff;border-color:var(--accent); }
+    .stufe { display:none; }
+    .stufe.active { display:block; }
+    .nav { display:flex;justify-content:space-between;gap:10px;margin:6px 0 18px; }
+    .zurueck { display:inline-block;margin:4px 0 24px;color:var(--muted);font-size:.95rem; }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <div class="hero">
+    <h1>Konstanten</h1>
+    <p>Eine Konstante ist ein Name für einen festen Wert.<br>
+    Die Lektion zeigt, wie du eine Konstante deklarierst, welchen Typ sie hat und was der Compiler mit ihr schon beim Übersetzen ausrechnet.</p>
+  </div>
+
+  <div class="tabs" id="tabs">
+    <button type="button" class="tab active" data-stufe="0">Wo wir stehen</button>
+    <button type="button" class="tab" data-stufe="1">Worum es geht</button>
+    <button type="button" class="tab" data-stufe="2">1 Die Deklaration</button>
+    <button type="button" class="tab" data-stufe="3">2 Mit und ohne Typ</button>
+    <button type="button" class="tab" data-stufe="4">3 Konstante Ausdrücke</button>
+    <button type="button" class="tab" data-stufe="5">4 Fallstricke</button>
+    <button type="button" class="tab" data-stufe="6">5 Aus der Praxis</button>
+    <button type="button" class="tab" data-stufe="7">6 Quiz</button>
+    <button type="button" class="tab" data-stufe="8">7 Selbst ausprobieren</button>
+    <button type="button" class="tab" data-stufe="9">8 Bezug zum Kurstext</button>
+  </div>
+
+  <section class="stufe active" id="stufe-0">
+    <div class="card">
+      <h2>Wo wir stehen</h2>
+      <p>Diese Lektion baut auf vier früheren auf.<br>
+      Beantworte die vier Fragen, bevor du weitergehst.<br>
+      Wenn dir eine Antwort nicht einfällt, führt dich der Hinweis zur passenden Lektion.</p>
+      <div class="frage"><strong>Was du schon kennst</strong>
+        <ol>
+          <li>Welchen Wert hat <code>n</code> nach <code>var n int</code>?
+            <details><summary>Auflösung</summary>0, den Null-Wert des Typs <code>int</code>.<br>
+            Eine Variable darf ohne Anfangswert deklariert werden.<br>
+            Das zeigt die Lektion <a href="go_k5_variablen_interaktiv.html#var">Variablen</a>.</details></li>
+          <li>In der Lektion „Gleitkommazahlen“ legt ein Programm die Kreiszahl mit <code>const pi = 3.14159</code> fest.<br>
+          Was gibt <code>fmt.Printf("%.3f\n", pi)</code> aus?
+            <details><summary>Auflösung</summary><code>3.142</code>.<br>
+            Die Genauigkeit <code>.3</code> verlangt drei Nachkommastellen, und die letzte Stelle wird gerundet.<br>
+            Das zeigt Schritt 8 der Lektion <a href="../kap4-primitive-datentypen/go_k4_gleitkommazahlen_interaktiv.html#ausgabe">Gleitkommazahlen</a>.</details></li>
+          <li>Warum übersetzt Go die Zeile <code>var b int8 = 100 + 100</code> nicht?
+            <details><summary>Auflösung</summary><code>100 + 100</code> besteht nur aus Literalen.<br>
+            Der Compiler rechnet den Wert 200 schon beim Übersetzen aus und sieht, dass er nicht in <code>int8</code> passt.<br>
+            Das zeigt Schritt 4 der Lektion <a href="../kap4-primitive-datentypen/go_k4_ganzzahlen_typen_interaktiv.html#fallstricke">Ganzzahlen: Typen, Vorzeichen, Überlauf</a>.</details></li>
+          <li><code>f</code> hat den Typ <code>float64</code>.<br>
+          Warum übersetzt Go den Ausdruck <code>f * 2</code>, obwohl <code>2</code> eine ganze Zahl ist?
+            <details><summary>Auflösung</summary><code>2</code> ist ein Literal.<br>
+            Go passt seinen Typ an den anderen Operanden an und rechnet mit <code>2.0</code>.<br>
+            Den Typ einer Variable passt Go nie an.<br>
+            Das zeigt Schritt 1 der Lektion <a href="../kap4-primitive-datentypen/go_k4_konvertierung_interaktiv.html#mischen">Typkonvertierung</a>.</details></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" disabled>Zurück</button>
+      <button type="button" class="knopf aktiv" data-gehe="1">Weiter zu „Worum es geht“</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-1">
+    <div class="card">
+      <h2>Worum es geht</h2>
+      <p>Manche Werte ändern sich in einem Programm nie: die 24 Stunden eines Tages, der Steuersatz von 19 Prozent oder die Kreiszahl π.<br>
+      Für solche Werte gibt es in Go Konstanten.<br>
+      Eine Konstante verbindet einen Namen mit einem festen Wert.<br>
+      Anders als eine Variable lässt sie sich nach der Deklaration nicht mehr ändern.</p>
+      <p>Den Wert einer Konstante kennt der Compiler schon beim Übersetzen.<br>
+      Er rechnet deshalb Ausdrücke aus Konstanten selbst aus und findet manche Fehler, bevor das Programm läuft.</p>
+
+      <h3>Wie die Lektion vorgeht</h3>
+      <p>Die Lektion hat sieben Schritte:</p>
+      <ul>
+        <li><strong>Schritt 1, Die Deklaration:</strong> wie du eine Konstante mit <code>const</code> deklarierst, mit und ohne Typ.</li>
+        <li><strong>Schritt 2, Mit und ohne Typ:</strong> welchen Typ eine Konstante ohne Typangabe hat.</li>
+        <li><strong>Schritt 3, Konstante Ausdrücke:</strong> was der Compiler beim Übersetzen ausrechnet.</li>
+        <li><strong>Schritt 4, Fallstricke:</strong> vier kurze Programme, die Go nicht übersetzt.</li>
+        <li><strong>Schritt 5, Aus der Praxis:</strong> wozu eine Konstante dient und wie du sie benennst.</li>
+        <li><strong>Schritt 6, Quiz:</strong> vier Fragen zu dieser Lektion.</li>
+        <li><strong>Schritt 7, Selbst ausprobieren:</strong> ein Programm, das aus einem Nettopreis den Bruttopreis berechnet, und drei weitere kleine Programme.</li>
+      </ul>
+
+      <div class="hinweis">Auf dieser HTML-Seite läuft kein Go.<br>
+      Die Programme und ihre Ausgaben sind mit Go 1.26 geprüft.</div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="0">Zurück zu „Wo wir stehen“</button>
+      <button type="button" class="knopf aktiv" data-gehe="2">Weiter zu Schritt 1</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-2">
+    <div class="card">
+      <h2>Schritt 1: Die Deklaration</h2>
+      <p>Eine Konstante wird fast so deklariert wie eine Variable mit <code>var</code>.<br>
+      In <code>const stundenProTag int = 24</code> leitet das Schlüsselwort <code>const</code> die Deklaration ein.<br>
+      <code>stundenProTag</code> ist der Name, <code>int</code> der Typ und <code>24</code> der Wert.</p>
+      <ul>
+        <li><strong>Ohne Typ:</strong> <code>const stundenProTag = 24</code>.<br>
+        Der Typ darf fehlen, wie bei einer Variable.<br>
+        Welchen Typ die Konstante dann hat, zeigt Schritt 2.</li>
+        <li><strong>Der Wert ist Pflicht:</strong> Eine Konstante behält ihren Wert, solange das Programm läuft.<br>
+        Deshalb muss er schon in der Deklaration stehen.</li>
+        <li><strong>In einer Klammer:</strong> Mehrere Konstanten, die zusammengehören, fasst eine Klammer hinter <code>const</code> zusammen.<br>
+        Jede Konstante steht dann in einer eigenen Zeile.</li>
+      </ul>
+
+      <h3>Konstante und Variable</h3>
+      <div class="tabellenrahmen">
+      <table class="text">
+        <thead><tr><th>Eigenschaft</th><th>Konstante</th><th>Variable</th></tr></thead>
+        <tbody>
+          <tr><td>Schlüsselwort</td><td><code>const</code></td><td><code>var</code> oder <code>:=</code> in der kurzen Deklaration</td></tr>
+          <tr><td>Wert in der Deklaration</td><td>Der Wert muss angegeben werden.</td><td>Der Wert darf fehlen. Die Variable bekommt dann den Null-Wert ihres Typs.</td></tr>
+          <tr><td>Typ in der Deklaration</td><td>Der Typ darf fehlen.</td><td>Der Typ darf fehlen, wenn ein Wert angegeben ist.</td></tr>
+          <tr><td>Zuweisung nach der Deklaration</td><td>Go übersetzt das Programm nicht.</td><td>Die Zuweisung überschreibt den Wert.</td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <h3>Ausprobieren: vier Deklarationen</h3>
+      <p>Jeder Knopf zeigt eine Deklaration.<br>
+      Die Zeilen stehen im Rumpf von <code>main</code>.<br>
+      Darunter steht, was Go daraus macht.</p>
+      <div class="zeile"><span class="name">Deklaration:</span>
+        <button type="button" data-dekl="0">mit Typ</button>
+        <button type="button" data-dekl="1">ohne Typ</button>
+        <button type="button" data-dekl="2">in einer Klammer</button>
+        <button type="button" data-dekl="3">ohne Wert</button>
+      </div>
+      <pre id="d-code"></pre>
+      <div class="meldung" id="d-erg"></div>
+
+      <div class="frage"><strong>Teste dich</strong>
+        <ol>
+          <li>Welche der vier Zeilen übersetzt Go nicht: <code>const tage = 7</code>, <code>const tage int = 7</code>, <code>const tage int</code> oder <code>var tage int</code>?
+            <details><summary>Auflösung</summary><code>const tage int</code>.<br>
+            Der Konstante fehlt der Wert.<br>
+            <code>var tage int</code> ist erlaubt, die Variable bekommt den Null-Wert 0.</details></li>
+          <li>Was gibt <code>fmt.Println(tageProJahr)</code> nach dieser Deklaration aus?
+<pre>const (
+	tageProWoche = 7
+	tageProJahr  = 52 * tageProWoche
+)</pre>
+            <details><summary>Auflösung</summary><code>364</code>.<br>
+            Eine Konstante darf eine andere verwenden, die vor ihr deklariert ist: 52 · 7 = 364.</details></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="1">Zurück zu „Worum es geht“</button>
+      <button type="button" class="knopf aktiv" data-gehe="3">Weiter zu Schritt 2</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-3">
+    <div class="card">
+      <h2>Schritt 2: Mit und ohne Typ</h2>
+      <p>Auch ein Literal wie <code>3</code> oder <code>2.5</code> hat einen festen Wert.<br>
+      In Go heißt deshalb jeder Ausdruck mit festem Wert Konstante, nicht nur eine benannte Konstante wie <code>stundenProTag</code>.</p>
+      <h3>Konstanten ohne Typ</h3>
+      <p>Ein Literal hat noch keinen der Typen, die eine Variable haben kann.<br>
+      Es heißt nicht-typisierte Konstante, englisch untyped constant.<br>
+      Ein Literal für eine ganze Zahl wie <code>3</code> hat den Typ untyped integer, ein Literal mit Punkt wie <code>2.5</code> den Typ untyped float.</p>
+      <p>Eine nicht-typisierte Konstante nimmt den Typ an, den die Stelle verlangt, an der sie steht.<br>
+      Verlangt die Stelle keinen bestimmten Typ, bekommt sie ihren Standardtyp: <code>int</code> für eine ganze Zahl, <code>float64</code> für eine Zahl mit Punkt.<br>
+      Das kennst du vom Literal <code>2</code> in <code>f * 2</code>.</p>
+      <h3>Benannte Konstanten</h3>
+      <ul>
+        <li><strong>Ohne Typangabe:</strong> <code>const faktor = 3</code> ist wie das Literal <code>3</code> nicht typisiert.<br>
+        Die Konstante passt sich bei jeder Verwendung an.</li>
+        <li><strong>Mit Typangabe:</strong> <code>const faktor int = 3</code> hat den Typ <code>int</code> und behält ihn.<br>
+        Mit einer Variable vom Typ <code>int8</code> oder <code>float64</code> mischt Go sie deshalb nicht.</li>
+      </ul>
+      <p>Den Typ eines Werts gibt <code>fmt.Printf</code> mit dem Verb <code>%T</code> aus.<br>
+      Das zeigt Schritt 2 der Lektion <a href="../kap4-primitive-datentypen/go_k4_konvertierung_interaktiv.html#konvertierung">Typkonvertierung</a>.</p>
+
+      <h3>Ausprobieren: eine Konstante, drei Verwendungen</h3>
+      <div class="zeile"><span class="name">Konstante:</span>
+        <button type="button" class="code" data-konst="0">const faktor = 3</button>
+        <button type="button" class="code" data-konst="1">const faktor int = 3</button>
+      </div>
+      <div class="zeile"><span class="name">Verwendung:</span>
+        <button type="button" data-verw="0">mit int8</button>
+        <button type="button" data-verw="1">mit float64</button>
+        <button type="button" data-verw="2">allein</button>
+      </div>
+      <pre id="y-code"></pre>
+      <div class="meldung" id="y-erg"></div>
+
+      <div class="frage"><strong>Teste dich</strong>
+        <ol>
+          <li>Welchen Wert und welchen Typ hat <code>x</code>?
+<pre>const anzahl = 4
+var preis float64 = 2.5
+x := preis * anzahl</pre>
+            <details><summary>Auflösung</summary>Den Wert 10 und den Typ <code>float64</code>.<br>
+            <code>anzahl</code> hat keinen Typ und nimmt neben <code>preis</code> den Typ <code>float64</code> an: 2,5 · 4 = 10.<br>
+            <code>fmt.Printf("%v %T\n", x, x)</code> gibt <code>10 float64</code> aus.</details></li>
+          <li>Übersetzt Go das Programm, wenn die erste Zeile <code>const anzahl uint8 = 4</code> lautet?
+            <details><summary>Auflösung</summary>Nein.<br>
+            <code>anzahl</code> hat jetzt den Typ <code>uint8</code>, <code>preis</code> den Typ <code>float64</code>.<br>
+            Go meldet: <code>invalid operation: preis * anzahl (mismatched types float64 and uint8)</code>.</details></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="2">Zurück zu Schritt 1</button>
+      <button type="button" class="knopf aktiv" data-gehe="4">Weiter zu Schritt 3</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-4">
+    <div class="card">
+      <h2>Schritt 3: Konstante Ausdrücke</h2>
+      <p>Ein Ausdruck, der nur aus Literalen und Konstanten besteht, heißt konstanter Ausdruck.<br>
+      Sein Wert steht schon beim Übersetzen fest.<br>
+      Der Compiler rechnet ihn deshalb selbst aus und schreibt nur das Ergebnis ins Programm.<br>
+      So ist <code>24 * 60 * 60</code> ein konstanter Ausdruck mit dem Wert 86400.</p>
+      <ul>
+        <li><strong>Wert einer Konstante:</strong> Rechts vom Gleichheitszeichen einer Konstante steht ein konstanter Ausdruck.<br>
+        Er darf andere Konstanten enthalten, aber keine Variablen.</li>
+        <li><strong>Fehler beim Übersetzen:</strong> Einen Fehler in einem konstanten Ausdruck findet schon der Compiler, zum Beispiel eine Division durch 0.<br>
+        Das Programm startet dann gar nicht erst.</li>
+        <li><strong>Genau rechnen:</strong> Mit nicht-typisierten Konstanten rechnet der Compiler auf mindestens 256 Bit genau.<br>
+        Ein Zwischenergebnis darf deshalb größer sein als der größte Wert von <code>int64</code>.<br>
+        Erst wenn der Wert verwendet wird, muss er in den Typ an dieser Stelle passen.</li>
+        <li><strong>Ganze Zahlen bleiben ganze Zahlen:</strong> <code>1 / 2</code> besteht aus zwei Literalen für ganze Zahlen.<br>
+        Der Compiler rechnet eine Division ganzer Zahlen und erhält 0.</li>
+      </ul>
+      <div class="hinweis">Zwei Folgen dieser Regeln kennst du schon: Go übersetzt <code>var b int8 = 100 + 100</code> nicht, und mit Literalen ergibt <code>0.1 + 0.2 == 0.3</code> den Wert <code>true</code>.<br>
+      Das zeigen die Lektionen <a href="../kap4-primitive-datentypen/go_k4_ganzzahlen_typen_interaktiv.html#fallstricke">Ganzzahlen: Typen, Vorzeichen, Überlauf</a> und <a href="../kap4-primitive-datentypen/go_k4_gleitkommazahlen_interaktiv.html#grenzen">Gleitkommazahlen</a>.</div>
+
+      <h3>Ausprobieren: was der Compiler ausrechnet</h3>
+      <div class="zeile"><span class="name">Ausdruck:</span>
+        <button type="button" data-ausdr="0">aus Konstanten</button>
+        <button type="button" class="code" data-ausdr="1">1 / 2</button>
+        <button type="button" class="code" data-ausdr="2">1.0 / 2</button>
+        <button type="button" data-ausdr="3">sehr groß, geteilt</button>
+        <button type="button" data-ausdr="4">sehr groß, ausgegeben</button>
+        <button type="button" data-ausdr="5">durch 0</button>
+      </div>
+      <pre id="e-code"></pre>
+      <div class="meldung" id="e-erg"></div>
+
+      <div class="frage"><strong>Teste dich</strong>
+        <ol>
+          <li>Welchen Wert hat <code>minutenProWoche</code> nach <code>const minutenProWoche = 7 * 24 * 60</code>?
+            <details><summary>Auflösung</summary>10080.<br>
+            Der Compiler rechnet 7 · 24 · 60 beim Übersetzen aus.</details></li>
+          <li>Was gibt <code>fmt.Println(drittel)</code> nach <code>const drittel = 2 / 3</code> aus, und was nach <code>const drittel = 2.0 / 3</code>?
+            <details><summary>Auflösung</summary><code>0</code> und <code>0.6666666666666666</code>.<br>
+            Bei <code>2 / 3</code> rechnet der Compiler eine Division ganzer Zahlen.<br>
+            Mit <code>2.0</code> rechnet er mit Nachkommastellen, und die Ausgabe hat den Standardtyp <code>float64</code>.</details></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="3">Zurück zu Schritt 2</button>
+      <button type="button" class="knopf aktiv" data-gehe="5">Weiter zu Schritt 4</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-5">
+    <div class="card">
+      <h2>Schritt 4: Fallstricke</h2>
+      <p>Alle vier Programme übersetzt Go nicht.<br>
+      Überlege zuerst, wo der Fehler liegt, und klappe dann die Auflösung auf.<br>
+      Die Zeilen stehen jeweils im Rumpf von <code>main</code>.</p>
+
+      <div class="falle">
+        <h3>Ein neuer Wert für die Konstante</h3>
+        <pre>const grenze = 100
+grenze = 120
+fmt.Println(grenze)</pre>
+        <details><summary>Auflösung</summary><p>Go meldet: <code>cannot assign to grenze (neither addressable nor a map index expression)</code>.<br>
+        Der erste Teil bedeutet: <code>grenze</code> lässt sich nichts zuweisen.<br>
+        Eine Konstante behält den Wert aus ihrer Deklaration.<br>
+        Soll sich der Wert ändern, brauchst du eine Variable.</p></details>
+      </div>
+
+      <div class="falle">
+        <h3>Ein Wert, der erst beim Lauf feststeht</h3>
+        <pre>var preis float64 = 20
+const doppelt = 2 * preis
+fmt.Println(doppelt)</pre>
+        <details><summary>Auflösung</summary><p>Go meldet: <code>2 * preis (value of type float64) is not constant</code>.<br>
+        <code>preis</code> ist eine Variable; ihren Wert kennt erst das laufende Programm.<br>
+        Der Ausdruck <code>2 * preis</code> ist deshalb nicht konstant.<br>
+        Mit <code>var doppelt float64 = 2 * preis</code> übersetzt Go das Programm und gibt <code>40</code> aus.</p></details>
+      </div>
+
+      <div class="falle">
+        <h3>Eine Konstante mit Typ läuft über</h3>
+        <pre>const hoechstens int8 = 127
+fmt.Println(hoechstens + 1)</pre>
+        <details><summary>Auflösung</summary><p>Go meldet: <code>hoechstens + 1 (constant 128 of type int8) overflows int8</code>.<br>
+        <code>hoechstens + 1</code> ist ein konstanter Ausdruck vom Typ <code>int8</code> mit dem Wert 128.<br>
+        Er liegt außerhalb des Wertebereichs von −128 bis 127.</p>
+          <p>Ohne Typangabe, also mit <code>const hoechstens = 127</code>, gibt das Programm <code>128</code> aus.<br>
+          Mit einer Variable vom Typ <code>int8</code> liefe die Rechnung dagegen ohne Meldung über und ergäbe <code>-128</code>.</p></details>
+      </div>
+
+      <div class="falle">
+        <h3>Ein Bruchteil für eine ganze Zahl</h3>
+        <pre>const rabatt = 0.5
+var stueck int = 10
+fmt.Println(stueck * rabatt)</pre>
+        <details><summary>Auflösung</summary><p>Go meldet: <code>rabatt (untyped float constant 0.5) truncated to int</code>.<br>
+        <code>rabatt</code> hat keinen Typ und soll neben <code>stueck</code> den Typ <code>int</code> annehmen.<br>
+        Dazu müsste Go die Nachkommastellen abschneiden (englisch: truncate).<br>
+        Das tut Go bei einer Konstante nicht, sondern meldet einen Fehler.</p></details>
+      </div>
+
+      <div class="frage"><strong>Teste dich</strong>
+        <ol>
+          <li>Übersetzt Go die Zeile <code>var b byte = groesste + 1</code> nach <code>const groesste = 255</code>?
+            <details><summary>Auflösung</summary>Nein.<br>
+            <code>groesste + 1</code> ist ein konstanter Ausdruck mit dem Wert 256, und der passt nicht in <code>byte</code>.<br>
+            Go meldet: <code>cannot use groesste + 1 (untyped int constant 256) as byte value in variable declaration (overflows)</code>.</details></li>
+          <li><code>x</code> ist eine Variable vom Typ <code>int</code>.<br>
+          Übersetzt Go die Zeile <code>const b = x * 3</code>?
+            <details><summary>Auflösung</summary>Nein.<br>
+            <code>x * 3</code> enthält eine Variable und ist kein konstanter Ausdruck.<br>
+            Go meldet: <code>x * 3 (value of type int) is not constant</code>.</details></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="4">Zurück zu Schritt 3</button>
+      <button type="button" class="knopf aktiv" data-gehe="6">Weiter zu Schritt 5</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-6">
+    <div class="card">
+      <h2>Schritt 5: Aus der Praxis</h2>
+      <p>Eine Konstante lohnt sich aus mehreren Gründen:</p>
+      <ul>
+        <li><strong>Verständlich:</strong> Ein Name wie <code>stundenProTag</code> sagt mehr als die Zahl 24.</li>
+        <li><strong>Eine Stelle zum Ändern:</strong> Ändert sich ein Wert wie ein Steuersatz, genügt eine Änderung in der Deklaration.<br>
+        Steht die Zahl dagegen an vielen Stellen, wird leicht eine davon vergessen.</li>
+        <li><strong>Bedeutung:</strong> Auch ein Wert, der sich nie ändert, verdient eine Konstante.<br>
+        Eine 12 kann für die Monate im Jahr stehen oder für die Stunden auf dem Zifferblatt.<br>
+        Mit <code>monateImJahr</code> findest du später genau die Stellen, an denen die Monate gemeint sind.</li>
+        <li><strong>Einmal rechnen:</strong> Steht rechts in der Deklaration ein konstanter Ausdruck, rechnet ihn der Compiler einmal aus.<br>
+        Das laufende Programm berechnet ihn nicht bei jeder Verwendung neu.</li>
+      </ul>
+
+      <h3>Faustregeln</h3>
+      <div class="hinweis">Die Faustregeln stammen vom Mentor, nicht aus dem Kurstext.</div>
+      <ul>
+        <li><strong>Der Name nennt die Bedeutung:</strong> <code>monateImJahr</code>, nicht <code>zwoelf</code>.</li>
+        <li><strong>Zusammengehörige Konstanten stehen in einer Klammer:</strong> zum Beispiel die beiden Steuersätze eines Programms, <code>regelsatz</code> und <code>ermaessigt</code>.</li>
+        <li><strong>Der Typ fehlt, solange ihn keine Stelle verlangt:</strong> <code>const faktor = 3</code> passt zu <code>int8</code> ebenso wie zu <code>float64</code>.<br>
+        Das zeigt Schritt 2.</li>
+        <li><strong>Was sich ändert, ist eine Variable:</strong> Ein Kontostand oder ein Zähler ist keine Konstante, auch wenn er am Anfang einen festen Wert hat.</li>
+      </ul>
+
+      <h3>Ausprobieren: die Zahl 12 suchen</h3>
+      <p>Angenommen, ein Jahr hätte 13 Monate.<br>
+      An welchen Stellen muss sich das Programm ändern?<br>
+      Es rechnet drei Werte aus: das Jahresgehalt aus 12 Monatsgehältern, den Monatsbeitrag aus einem Jahresbeitrag und die Stunde auf der Uhr.<br>
+      Aus 15 Uhr wird dort 3 Uhr, denn das Zifferblatt hat 12 Stunden.</p>
+      <div class="zeile"><span class="name">Programm:</span>
+        <button type="button" data-fassung="literal">mit Literal 12</button>
+        <button type="button" data-fassung="konstante">mit Konstante monateImJahr</button>
+      </div>
+      <div class="zeile"><span class="name">Suche:</span>
+        <button type="button" data-suche="12">nach 12 suchen</button>
+        <button type="button" data-suche="monateImJahr">nach monateImJahr suchen</button>
+        <button type="button" data-suche="">Suche aufheben</button>
+        <button type="button" data-vonvorn="1">von vorn</button>
+      </div>
+      <p>Jede Zahl 12 im Programm ist ein Knopf: Ein Klick macht aus ihr eine 13, ein zweiter Klick wieder eine 12.</p>
+      <ol class="programm" id="s-programm"></ol>
+      <div class="anzeige">
+        <span class="name">Treffer der Suche</span><span class="wert" id="s-treffer"></span>
+        <span class="name">Ausgabe</span><span class="wert" id="s-ausgabe"></span>
+      </div>
+      <div class="meldung" id="s-text"></div>
+
+      <div class="frage"><strong>Teste dich</strong>
+        <ol>
+          <li>In einem Programm steht die Zahl 60 an vier Stellen: zweimal für die Minuten einer Stunde, zweimal für die Sekunden einer Minute.<br>
+          Das Programm verwendet dafür die Konstanten <code>minutenProStunde</code> und <code>sekundenProMinute</code>.<br>
+          Wie viele Stellen änderst du, wenn eine Minute 100 Sekunden hätte?
+            <details><summary>Auflösung</summary>Eine, die Deklaration von <code>sekundenProMinute</code>.<br>
+            Ohne Konstanten müsstest du bei jeder der vier Stellen entscheiden, welche 60 gemeint ist.</details></li>
+          <li>Welcher Name passt am besten zu einer Konstante mit dem Wert 1.60934, der Länge einer Meile in Kilometern: <code>zahl</code>, <code>einsKommaSechs</code> oder <code>kmProMeile</code>?
+            <details><summary>Auflösung</summary><code>kmProMeile</code>, denn der Name nennt die Bedeutung.<br>
+            <code>einsKommaSechs</code> wiederholt nur die Ziffern, und <code>zahl</code> sagt gar nichts.</details></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="5">Zurück zu Schritt 4</button>
+      <button type="button" class="knopf aktiv" data-gehe="7">Weiter zu Schritt 6</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-7">
+    <div class="card">
+      <h2>Schritt 6: Quiz</h2>
+      <p>Vier Fragen zu dieser Lektion.<br>
+      Wähle jeweils eine Antwort.<br>
+      Darunter steht sofort, ob sie stimmt und warum.</p>
+      <div id="quiz"></div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="6">Zurück zu Schritt 5</button>
+      <button type="button" class="knopf aktiv" data-gehe="8">Weiter zu Schritt 7</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-8">
+    <div class="card">
+      <h2>Schritt 7: Selbst ausprobieren</h2>
+      <p>Hier stehen vier kleine Programme zu dieser Lektion.<br>
+      Das erste berechnet aus einem Nettopreis von 49,90 Euro die Mehrwertsteuer und den Bruttopreis.<br>
+      Der Steuersatz von 19 Prozent steht darin als Konstante <code>mwstSatz</code>.<br>
+      Wähle ein Programm aus, überlege dir vorab die Ausgabe oder Fehlermeldung von Go und führe das Programm dann aus.</p>
+      <p>Vorschläge zum Ausprobieren:</p>
+      <ul>
+        <li><strong>Anderer Preis:</strong> Setze im Programm „Bruttopreis“ den Nettopreis auf <code>100</code>.</li>
+        <li><strong>Ermäßigter Satz:</strong> Setze im Programm „Bruttopreis“ den Steuersatz auf <code>0.07</code>.<br>
+        An wie vielen Stellen musst du dafür etwas ändern?</li>
+        <li><strong>Preis in Cent:</strong> Ersetze im Programm „Preis in Cent“ die dritte Zeile im Rumpf durch <code>var steuerCent float64 = float64(nettoCent) * mwstSatz</code>.</li>
+      </ul>
+      <div id="werkstatt"></div>
+      <p>Die Lektion speichert deine Eingaben nicht.<br>
+      Wenn du die HTML-Seite neu lädst, steht dort wieder das ursprüngliche Programm.</p>
+
+      <h3>Nächste Schritte</h3>
+      <ul>
+        <li><strong>Nächste Lektion:</strong> <a href="go_k5_zuweisung_interaktiv.html">Zuweisungen</a>, wie eine Variable einen neuen Wert bekommt.</li>
+        <li><strong>Vertiefung:</strong> Die Lektion <a href="go_k5_konstanten_interaktiv.html">Konstanten in Go: ein fester Wert mit Namen</a> zeigt die Konstanten des Pakets <code>math</code> und die Suche nach der Zahl 12 an einem längeren Programm.</li>
+        <li><strong>Quiz:</strong> <a href="127_go_k5_konstanten_quiz.html">Konstanten in Go</a>.</li>
+      </ul>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="7">Zurück zu Schritt 6</button>
+      <button type="button" class="knopf aktiv" data-gehe="9">Weiter zu Schritt 8</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-9">
+    <div class="card">
+      <h2>Schritt 8: Bezug zum Kurstext</h2>
+      <p>Die Lektion folgt Abschnitt 5.2 des Kurstexts und greift Stoff aus früheren Abschnitten auf.<br>
+      Die Tabelle nennt zu jedem Schritt den passenden Abschnitt und die Seiten zum Nachlesen.<br>
+      Zudem zeigt sie, was aus dem Kurstext stammt und was die Lektion ergänzt.</p>
+      <div class="tabellenrahmen">
+      <table class="text">
+        <tr><th>Schritt</th><th>Abschnitt im Kurstext</th><th>Was aus dem Kurstext stammt</th><th>Was nicht im Kurstext steht</th></tr>
+        <tr><td>Wo wir stehen und Worum es geht</td><td>2.2, Seite 9: Konstante und Literal<br>3.3.3, Seite 30: die erste Konstante</td><td>Eine Konstante verbindet einen Namen mit einem festen Wert, der sich nicht ändern lässt. Abschnitt 3.3.3 zeigt das an <code>const nullpunkt float64 = -273.15</code>.</td><td>Die Fragen zum Vorwissen und die Beispiele Stunden, Steuersatz und π ergänzt die Lektion.</td></tr>
+        <tr><td>1 Die Deklaration</td><td>5.2, Seite 124<br>3.3.4, Seite 32: Schlüsselwort <code>const</code></td><td>Die Deklaration mit <code>const</code>, mit und ohne Typ, der Wert als Pflicht und mehrere Konstanten in einer Klammer. Der Kurstext zeigt die Klammer an den Konstanten des Pakets <code>math</code>.</td><td>Die Konstanten <code>stundenProTag</code>, <code>minutenProStunde</code> und <code>sekundenProMinute</code>, die Meldung des Compilers zum fehlenden Wert und die Tabelle „Konstante und Variable“ ergänzt die Lektion.</td></tr>
+        <tr><td>2 Mit und ohne Typ</td><td>5.2, Seiten 125–126: Expertenwissen 5.6<br>5.1, Seite 114: Standardtyp<br>4.7, Seiten 109–111: implizite Typanpassung</td><td>Jeder Ausdruck mit festem Wert heißt Konstante. Ein Literal hat den Typ untyped integer, passt sich dem Typ der Umgebung an und hat sonst den Standardtyp <code>int</code>. Dazu das Verb <code>%T</code>. Der Standardtyp <code>float64</code> für ein Literal mit Punkt steht in Abschnitt 5.1.</td><td>Die Konstante <code>faktor</code> mit und ohne Typangabe, ihre drei Verwendungen und die Meldungen bei einer Typangabe ergänzt die Lektion. Der Kurstext zeigt die Anpassung am Literal <code>88</code>.</td></tr>
+        <tr><td>3 Konstante Ausdrücke</td><td>4.1.2, Seite 52: konstante Ausdrücke<br>5.2, Seiten 124–126</td><td>Ein konstanter Ausdruck besteht aus Literalen und Konstanten. Der Compiler rechnet ihn beim Übersetzen aus und meldet eine Division durch 0. Mit nicht-typisierten Konstanten rechnet er auf mindestens 256 Bit genau. Dazu kommt <code>Log10E = 1 / Ln10</code> aus dem Paket <code>math</code>.</td><td>Die Beispiele <code>24 * 60 * 60</code>, <code>1 / 2</code> und <code>1.0 / 2</code>, die Konstante <code>riesig</code> und die Meldungen des Compilers ergänzt die Lektion.</td></tr>
+        <tr><td>4 Fallstricke</td><td>5.2, Seite 124: der Wert ist unveränderlich<br>4.3.8, Seiten 78–79: Fehler beim Kompilieren</td><td>Eine Konstante lässt sich nicht überschreiben. Ein zu großer konstanter Wert führt zu einem Fehler beim Übersetzen.</td><td>Die vier Programme und ihre Meldungen ergänzt die Lektion.</td></tr>
+        <tr><td>5 Aus der Praxis</td><td>5.2, Seiten 124–125</td><td>Die Gründe für eine Konstante: verständlicher Name wie <code>math.Pi</code>, einmal rechnen wie bei <code>math.Log10E</code>, eine Stelle zum Ändern wie bei <code>maxAnzahl</code> und die Bedeutung wie bei <code>monateImJahr</code>, mit der 12 auf der Uhr als Gegenbeispiel.</td><td>Die Faustregeln stammen vom Mentor. Das Programm zur Suche nach der Zahl 12 ist ein eigenes Beispiel.</td></tr>
+        <tr><td>6 Quiz</td><td>5.2, 4.1.2</td><td>Deklaration, Typ einer Konstante und konstante Ausdrücke.</td><td>Die vier Fragen sind eigene Beispiele.</td></tr>
+        <tr><td>7 Selbst ausprobieren</td><td>5.2, Seiten 124–126<br>4.2.1, Seiten 54–57: <code>%7.2f</code></td><td>Eine Konstante als Name für einen Wert mit Bedeutung, dazu die Ausgabe mit Mindestbreite und Genauigkeit.</td><td>Die vier Programme sind eigene Beispiele, ebenso der Bruttopreis mit der Mehrwertsteuer.</td></tr>
+      </table>
+      </div>
+
+      <h3>Wo das Thema im Kurstext noch vorkommt</h3>
+      <ul>
+        <li><strong>Abschnitt 3.3.4, Seiten 30–32, Bezeichner und Schlüsselwörter:</strong> Dort steht <code>iota</code> unter den vorgegebenen Bezeichnern für Konstanten.<br>
+        Was <code>iota</code> bedeutet, erklärt der Kurstext nicht.</li>
+        <li><strong>Abschnitt 4.7, Seiten 109–111, implizite Typanpassung:</strong> Lektion <a href="../kap4-primitive-datentypen/go_k4_konvertierung_interaktiv.html">Typkonvertierung</a>.</li>
+        <li><strong>Abschnitt 5.3, Seiten 126–129, Zuweisung:</strong> Lektion <a href="go_k5_zuweisung_interaktiv.html">Zuweisungen</a>.</li>
+      </ul>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="8">Zurück zu Schritt 7</button>
+      <button type="button" class="knopf" data-gehe="0">Zum Anfang</button>
+    </div>
+  </section>
+
+  <a class="zurueck" href="../index.html">← Zurück zur Startseite</a>
+
+</div>
+
+<script src="../kurslotse.js"></script>
+<script src="../ausprobieren.js"></script>
+<script>
+(function () {
+  const el = id => document.getElementById(id);
+  const NL = '\n';
+  const TAB = '\t';
+  const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  // Ein ganzes Programm aus den Zeilen im Rumpf von main, eingerückt mit einem Tabulator wie im Editor
+  const PROG = zeilen => 'package main' + NL + NL + 'import "fmt"' + NL + NL + 'func main() {' + NL + zeilen.map(z => TAB + z + NL).join('') + '}' + NL;
+
+  // ---------- Reiter ----------
+  // Jede Stufe hat eine eigene Adresse, zum Beispiel …interaktiv.html#ausdruecke
+  const ANKER = ['stand', 'worum', 'deklaration', 'typ', 'ausdruecke', 'fallstricke', 'praxis', 'quiz', 'ausprobieren', 'kurstext'];
+  let aktuell = 0;                                                     // Nummer der sichtbaren Stufe
+  let angemeldet = false;                                              // der Kurslotse kennt die Seite erst nach Kurslotse.einrichten
+  const geaendert = () => { if (angemeldet) Kurslotse.standGeaendert(); };
+  function zeigeStufe(nummer, nachOben) {
+    const gewechselt = nummer !== aktuell;
+    aktuell = nummer;
+    if (gewechselt && angemeldet) Kurslotse.schrittGewechselt();      // die Antworten gehören zum Schritt davor
+    document.querySelectorAll('.stufe').forEach(s => s.classList.toggle('active', s.id === 'stufe-' + nummer));
+    document.querySelectorAll('.tab').forEach(k => k.classList.toggle('active', Number(k.dataset.stufe) === nummer));
+    if (nachOben) {
+      history.replaceState(null, '', '#' + ANKER[nummer]);
+      (function () { const r = document.querySelector('.tabs'); if (r && r.getBoundingClientRect().top < 0) r.scrollIntoView({ behavior: 'smooth', block: 'start' }); })();
+    }
+  }
+  const stufeAusAdresse = () => Math.max(0, ANKER.indexOf(location.hash.slice(1)));
+  window.addEventListener('hashchange', () => zeigeStufe(stufeAusAdresse(), false));
+
+  // Ergebnis eines Programms als Kasten: Ausgabe oder Meldung des Compilers, darunter die Erklärung
+  function ergebnis(id, p) {
+    el(id).className = 'meldung' + (p.meldung ? ' ueber' : '');
+    el(id).innerHTML = '<p>' + (p.meldung ? 'Go übersetzt das Programm nicht und meldet:<br><code>' + esc(p.meldung) + '</code>' : 'Go gibt <code>' + esc(p.aus) + '</code> aus.') + '</p><p>' + p.satz + '</p>';
+  }
+  const ohneMarken = t => t.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>');
+
+  // ---------- Schritt 1: vier Deklarationen ----------
+  // Ausgaben und Meldungen aus Läufen mit Go 1.26.10, jeweils als ganzes Programm mit PROG
+  const DEKL = [
+    { name: 'mit Typ', zeilen: ['const stundenProTag int = 24', 'fmt.Println(stundenProTag)'], aus: '24',
+      satz: 'Hinter dem Namen steht der Typ <code>int</code>, hinter <code>=</code> der Wert.' },
+    { name: 'ohne Typ', zeilen: ['const stundenProTag = 24', 'fmt.Println(stundenProTag)'], aus: '24',
+      satz: 'Der Typ fehlt, das ist erlaubt. Welchen Typ <code>stundenProTag</code> jetzt hat, zeigt Schritt 2.' },
+    { name: 'in einer Klammer', zeilen: ['const (', TAB + 'minutenProStunde  = 60', TAB + 'sekundenProMinute = 60', ')', 'fmt.Println(minutenProStunde * sekundenProMinute)'], aus: '3600',
+      satz: 'Die Klammer fasst zwei Konstanten zusammen, jede steht in einer eigenen Zeile. Die Leerzeichen vor dem ersten Gleichheitszeichen richten die Werte untereinander aus und ändern nichts an der Bedeutung.' },
+    { name: 'ohne Wert', zeilen: ['const stundenProTag int', 'fmt.Println(stundenProTag)'], meldung: '.\\main.go:6:8: missing init expr for stundenProTag',
+      satz: 'Der Wert fehlt. Die Meldung heißt auf Deutsch: Für <code>stundenProTag</code> fehlt der Ausdruck, der den Wert liefert. Bei einer Variable wäre <code>var stundenProTag int</code> erlaubt, sie bekäme den Null-Wert 0.' }
+  ];
+  let DN = 0;
+  function zeigeDekl() {
+    const d = DEKL[DN];
+    el('d-code').textContent = d.zeilen.join(NL);
+    ergebnis('d-erg', d);
+    document.querySelectorAll('[data-dekl]').forEach(k => k.classList.toggle('gewaehlt', Number(k.dataset.dekl) === DN));
+  }
+
+  // ---------- Schritt 2: eine Konstante, drei Verwendungen ----------
+  const KONST = ['const faktor = 3', 'const faktor int = 3'];
+  const VERW = [
+    { name: 'mit int8', zeilen: ['var a int8 = 5', 'x := a * faktor'] },
+    { name: 'mit float64', zeilen: ['var b float64 = 2.5', 'x := b * faktor'] },
+    { name: 'allein', zeilen: ['x := faktor'] }
+  ];
+  const TYPWAHL = [
+    [ { aus: '15 int8', satz: 'Die Konstante hat keinen Typ. Neben <code>a</code> nimmt sie den Typ <code>int8</code> an, und das Produkt <code>x</code> hat ebenfalls den Typ <code>int8</code>.' },
+      { aus: '7.5 float64', satz: 'Dieselbe Konstante nimmt neben <code>b</code> den Typ <code>float64</code> an. Go rechnet 2,5 · 3 = 7,5.' },
+      { aus: '3 int', satz: 'Hier verlangt keine Stelle einen bestimmten Typ. <code>x</code> bekommt deshalb den Standardtyp <code>int</code>.' } ],
+    [ { meldung: '.\\main.go:8:7: invalid operation: a * faktor (mismatched types int8 and int)', satz: 'Die Konstante hat den Typ <code>int</code>, <code>a</code> den Typ <code>int8</code>. Go mischt zwei verschiedene Typen nicht, auch nicht bei einer Konstante.' },
+      { meldung: '.\\main.go:8:7: invalid operation: b * faktor (mismatched types float64 and int)', satz: 'Die Konstante hat den Typ <code>int</code>, <code>b</code> den Typ <code>float64</code>. Ohne Typangabe wäre die Rechnung erlaubt.' },
+      { aus: '3 int', satz: 'Die Konstante hat den Typ <code>int</code>, und <code>x</code> übernimmt ihn. Die Ausgabe ist die gleiche wie ohne Typangabe.' } ]
+  ];
+  let KN = 0, VN = 0;
+  const typZeilen = (k, v) => [KONST[k]].concat(VERW[v].zeilen, ['fmt.Printf("%v %T\\n", x, x)']);
+  function zeigeTyp() {
+    el('y-code').textContent = typZeilen(KN, VN).join(NL);
+    ergebnis('y-erg', TYPWAHL[KN][VN]);
+    document.querySelectorAll('[data-konst]').forEach(k => k.classList.toggle('gewaehlt', Number(k.dataset.konst) === KN));
+    document.querySelectorAll('[data-verw]').forEach(k => k.classList.toggle('gewaehlt', Number(k.dataset.verw) === VN));
+  }
+
+  // ---------- Schritt 3: konstante Ausdrücke ----------
+  const AUSDR = [
+    { name: 'aus Konstanten', zeilen: ['const sekundenProMinute = 60', 'const sekundenProTag = 24 * 60 * sekundenProMinute', 'fmt.Println(sekundenProTag)'], aus: '86400',
+      satz: 'Der Compiler rechnet 24 · 60 · 60 = 86400 aus. Der Ausdruck enthält die Konstante <code>sekundenProMinute</code> und ist trotzdem konstant.' },
+    { name: '1 / 2', zeilen: ['const halb = 1 / 2', 'fmt.Println(halb)'], aus: '0',
+      satz: 'Beide Literale stehen für ganze Zahlen. Der Compiler rechnet 1 / 2 als Division ganzer Zahlen, der Rest fällt weg.' },
+    { name: '1.0 / 2', zeilen: ['const halb = 1.0 / 2', 'fmt.Println(halb)'], aus: '0.5',
+      satz: '<code>1.0</code> ist ein Literal mit Punkt. Der Compiler rechnet mit Nachkommastellen. Bei der Ausgabe bekommt die Konstante den Standardtyp <code>float64</code>.' },
+    { name: 'sehr groß, geteilt', zeilen: ['const riesig = 1000000 * 1000000 * 1000000 * 1000000', 'fmt.Println(riesig / 1000000 / 1000000 / 1000000)'], aus: '1000000',
+      satz: '<code>riesig</code> hat den Wert 10<sup>24</sup>. Das ist mehr als der größte Wert von <code>int64</code>, etwa 9,2 · 10<sup>18</sup>. Der Compiler rechnet trotzdem genau. Ausgegeben wird erst das Ergebnis der drei Divisionen, 10<sup>6</sup>, und das passt in <code>int</code>.' },
+    { name: 'sehr groß, ausgegeben', zeilen: ['const riesig = 1000000 * 1000000 * 1000000 * 1000000', 'fmt.Println(riesig)'], meldung: '.\\main.go:7:14: cannot use riesig (untyped int constant 1000000000000000000000000) as int value in argument to fmt.Println (overflows)',
+      satz: 'Jetzt soll <code>fmt.Println</code> den Wert 10<sup>24</sup> selbst ausgeben. Dafür bekommt er den Standardtyp <code>int</code>, und dort passt er nicht hinein.' },
+    { name: 'durch 0', zeilen: ['const teiler = 3*5 - 15', 'fmt.Println(100 / teiler)'], meldung: '.\\main.go:7:20: invalid operation: division by zero',
+      satz: '<code>3*5 - 15</code> ergibt 0. Der Compiler kennt den Wert von <code>teiler</code> und meldet die Division durch 0 schon beim Übersetzen.' }
+  ];
+  let AN = 0;
+  function zeigeAusdruck() {
+    const a = AUSDR[AN];
+    el('e-code').textContent = a.zeilen.join(NL);
+    ergebnis('e-erg', a);
+    document.querySelectorAll('[data-ausdr]').forEach(k => k.classList.toggle('gewaehlt', Number(k.dataset.ausdr) === AN));
+  }
+
+  // ---------- Schritt 5: die Zahl 12 suchen ----------
+  // Ein Teil einer Zeile ist Text, eine Zahl mit Schlüssel (ein Knopf) oder der Name monateImJahr.
+  const Z = schluessel => ({ zahl: schluessel });
+  const NAME = { name: 'monateImJahr' };
+  const EIN = '    ';                                                  // Einrückung in der Anzeige
+  const KOPF = [['package main'], [''], ['import "fmt"'], [''], ['func main() {']];
+  const ZEILEN = {
+    literal: KOPF.concat([
+      [EIN + 'monatsgehalt := 3000.0'],
+      [EIN + 'jahresgehalt := monatsgehalt * ', Z('gehalt')],
+      [EIN + 'monatsbeitrag := 1560.0 / ', Z('beitrag')],
+      [EIN + 'stunde := 15 % ', Z('uhr')],
+      [EIN + 'fmt.Println(jahresgehalt, monatsbeitrag, stunde)'],
+      [EIN + 'fmt.Println("Monate im Jahr:", ', Z('ausgabe'), ')'],
+      ['}']
+    ]),
+    konstante: KOPF.concat([
+      [EIN + 'const ', NAME, ' = ', Z('dekl')],
+      [EIN + 'monatsgehalt := 3000.0'],
+      [EIN + 'jahresgehalt := monatsgehalt * ', NAME],
+      [EIN + 'monatsbeitrag := 1560.0 / ', NAME],
+      [EIN + 'stunde := 15 % ', Z('uhr')],
+      [EIN + 'fmt.Println(jahresgehalt, monatsbeitrag, stunde)'],
+      [EIN + 'fmt.Println("Monate im Jahr:", ', NAME, ')'],
+      ['}']
+    ])
+  };
+  const MONATE = { literal: ['gehalt', 'beitrag', 'ausgabe'], konstante: ['dekl'] };   // hier bedeutet die Zahl die Monate im Jahr
+  const FASSUNG = { literal: 'Programm mit Literal 12', konstante: 'Programm mit Konstante monateImJahr' };
+  let fassung = 'literal', wert, suche;
+  function vonVorn() {
+    wert = { literal: { gehalt: 12, beitrag: 12, uhr: 12, ausgabe: 12 }, konstante: { dekl: 12, uhr: 12 } };
+    suche = '';
+  }
+  const teilText = teil => typeof teil === 'string' ? teil : teil.name ? teil.name : String(wert[fassung][teil.zahl]);
+  const istTreffer = teil => !!suche && typeof teil !== 'string' && (teil.name ? suche === teil.name : suche === String(wert[fassung][teil.zahl]));
+  const nummern = l => l.length < 2 ? String(l[0]) : l.slice(0, -1).join(', ') + ' und ' + l[l.length - 1];
+  function zeilenMit(pruefe) {
+    const liste = [];
+    ZEILEN[fassung].forEach((zeile, i) => { if (zeile.some(t => typeof t !== 'string' && pruefe(t))) liste.push(i + 1); });
+    return liste;
+  }
+  const zeileVon = s => zeilenMit(t => t.zahl === s)[0];
+  const programmZeilen = () => ZEILEN[fassung].map((zeile, i) => (i + 1 < 10 ? ' ' : '') + (i + 1) + '  ' + zeile.map(teilText).join(''));
+  // Was das Programm mit den eingestellten Zahlen ausgibt. Alle Ergebnisse sind ganze Zahlen, Go gibt sie ohne Punkt aus.
+  function ausgabe() {
+    const w = wert[fassung], m = fassung === 'literal' ? w : { gehalt: w.dekl, beitrag: w.dekl, ausgabe: w.dekl };
+    return (3000 * m.gehalt) + ' ' + (1560 / m.beitrag) + ' ' + (15 % w.uhr) + NL + 'Monate im Jahr: ' + m.ausgabe;
+  }
+  function trefferSatz() {
+    if (!suche) return 'Es läuft keine Suche.';
+    const z = zeilenMit(istTreffer);
+    if (!z.length) return 'Die Suche nach ' + suche + ' findet in diesem Programm keine Stelle.';
+    return 'Die Suche nach ' + suche + ' findet ' + (z.length === 1 ? 'eine Stelle, in Zeile ' : z.length + ' Stellen, in den Zeilen ') + nummern(z) + '.';
+  }
+  // Wie weit die Aufgabe „13 Monate“ gelöst ist, in Sätzen
+  function bewertung() {
+    const w = wert[fassung], monate = MONATE[fassung];
+    const k = monate.filter(s => w[s] === 13).length, uhr = w.uhr === 13;
+    const saetze = [];
+    if (k === 0 && !uhr) return ['Das Programm rechnet überall mit 12. Die Aufgabe: Ein Jahr soll 13 Monate haben, die Uhr behält ihre 12 Stunden.'];
+    if (fassung === 'konstante') {
+      if (k) saetze.push('Die Deklaration in Zeile ' + zeileVon('dekl') + ' nennt jetzt den Wert 13. Diese eine Änderung wirkt an allen drei Stellen, die monateImJahr verwenden: in den Zeilen ' + nummern(zeilenMit(t => !!t.name).slice(1)) + '.');
+    } else if (k === monate.length) {
+      saetze.push('Alle drei Stellen, an denen die 12 für die Monate stand, sind geändert: die Zeilen ' + nummern(monate.map(zeileVon)) + '.');
+    } else if (k) {
+      saetze.push('Erst ' + (k === 1 ? 'eine' : k) + ' von drei Stellen mit den Monaten ' + (k === 1 ? 'ist' : 'sind') + ' geändert. Das Programm rechnet jetzt an einer Stelle mit 13 Monaten und an einer anderen mit 12.');
+    }
+    if (uhr) saetze.push('Die Uhr ist verstellt: In Zeile ' + zeileVon('uhr') + ' steht jetzt 13, dort sind aber die Stunden auf dem Zifferblatt gemeint. Aus 15 Uhr wird jetzt 2 Uhr statt 3 Uhr.');
+    else if (k === monate.length) saetze.push(fassung === 'literal' ? 'Die Aufgabe ist gelöst. Dafür war bei vier Stellen mit 12 einzeln zu entscheiden, was die Zahl bedeutet.' : 'Die Aufgabe ist gelöst. Dafür genügte eine Änderung.');
+    return saetze;
+  }
+  function zeigeSuche() {
+    el('s-programm').innerHTML = ZEILEN[fassung].map((zeile, i) => '<li><span class="nr">' + (i + 1) + '</span>' + zeile.map(teil => {
+      const treffer = istTreffer(teil) ? ' treffer' : '';
+      if (typeof teil === 'string') return esc(teil);
+      if (teil.name) return '<span class="name' + treffer + '">' + teil.name + '</span>';
+      const z = wert[fassung][teil.zahl];
+      return '<button type="button" class="zahl' + treffer + (z === 13 ? ' geaendert' : '') + '" data-zahl="' + teil.zahl + '" aria-label="Zahl ' + z + ' in Zeile ' + (i + 1) + ', ändern">' + z + '</button>';
+    }).join('') + '</li>').join('');
+    const n = zeilenMit(istTreffer).length;
+    el('s-treffer').textContent = suche ? (n === 1 ? 'eine Stelle' : n + ' Stellen') + ' mit ' + suche : 'keine Suche';
+    el('s-ausgabe').textContent = ausgabe();
+    el('s-text').innerHTML = [trefferSatz()].concat(bewertung()).map(s => '<p>' + esc(s) + '</p>').join('');
+    document.querySelectorAll('[data-fassung]').forEach(k => k.classList.toggle('gewaehlt', k.dataset.fassung === fassung));
+  }
+
+  // ---------- Bedienung ----------
+  document.addEventListener('click', ev => {
+    const k = ev.target.closest('[data-stufe], [data-gehe], [data-dekl], [data-konst], [data-verw], [data-ausdr], [data-fassung], [data-suche], [data-zahl], [data-vonvorn]');
+    if (!k) return;
+    const d = k.dataset;
+    if (d.stufe !== undefined || d.gehe !== undefined) { zeigeStufe(Number(d.stufe !== undefined ? d.stufe : d.gehe), true); return; }
+    if (d.dekl !== undefined) { DN = Number(d.dekl); zeigeDekl(); }
+    else if (d.konst !== undefined) { KN = Number(d.konst); zeigeTyp(); }
+    else if (d.verw !== undefined) { VN = Number(d.verw); zeigeTyp(); }
+    else if (d.ausdr !== undefined) { AN = Number(d.ausdr); zeigeAusdruck(); }
+    else if (d.fassung !== undefined) { fassung = d.fassung; zeigeSuche(); }
+    else if (d.suche !== undefined) { suche = d.suche; zeigeSuche(); }
+    else if (d.zahl !== undefined) { wert[fassung][d.zahl] = wert[fassung][d.zahl] === 12 ? 13 : 12; zeigeSuche(); }
+    else if (d.vonvorn !== undefined) { vonVorn(); zeigeSuche(); }
+    geaendert();
+  });
+
+  // ---------- Schritt 7: selbst ausprobieren ----------
+  // Was Go 1.26.10 meldet oder ausgibt
+  const probe = Ausprobieren.einrichten({
+    ziel: el('werkstatt'),
+    reiter: document.querySelector('.tab[data-stufe="8"]'),
+    fassungen: [
+      { name: 'Bruttopreis', code: PROG(['const mwstSatz = 0.19', 'var netto float64 = 49.90', 'var steuer float64 = netto * mwstSatz', 'var brutto float64 = netto + steuer', 'fmt.Printf("Netto:  %7.2f Euro\\n", netto)', 'fmt.Printf("Steuer: %7.2f Euro\\n", steuer)', 'fmt.Printf("Brutto: %7.2f Euro\\n", brutto)']),
+        ergebnis: { ausgabe: 'Netto:    49.90 Euro' + NL + 'Steuer:    9.48 Euro' + NL + 'Brutto:   59.38 Euro' + NL } },
+      { name: 'Zwei Steuersätze', code: PROG(['const (', TAB + 'regelsatz  = 0.19', TAB + 'ermaessigt = 0.07', ')', 'var kabel float64 = 15.00', 'var buch float64 = 20.00', 'fmt.Printf("Kabel: %6.2f Euro\\n", kabel*(1+regelsatz))', 'fmt.Printf("Buch:  %6.2f Euro\\n", buch*(1+ermaessigt))']),
+        ergebnis: { ausgabe: 'Kabel:  17.85 Euro' + NL + 'Buch:   21.40 Euro' + NL } },
+      { name: 'Satz ändern', code: PROG(['const mwstSatz = 0.19', 'mwstSatz = 0.16', 'var netto float64 = 49.90', 'fmt.Printf("Brutto: %7.2f Euro\\n", netto*(1+mwstSatz))']),
+        ergebnis: { meldungen: ['.\\main.go:7:2: cannot assign to mwstSatz (neither addressable nor a map index expression)'] } },
+      { name: 'Preis in Cent', code: PROG(['const mwstSatz = 0.19', 'var nettoCent int = 4990', 'var steuerCent int = nettoCent * mwstSatz', 'fmt.Println(nettoCent, steuerCent)']),
+        ergebnis: { meldungen: ['.\\main.go:8:35: mwstSatz (untyped float constant 0.19) truncated to int'] } }
+    ],
+    beiAenderung: () => { if (aktuell === 8) geaendert(); }
+  });
+
+  // ---------- Schritt 6: Quiz ----------
+  // f: Frage, c: Code zur Frage, a: Antworten, r: Index der richtigen Antwort, l: Begründung, mono: Antworten in Schrift für Code
+  const FRAGEN = [
+    { f: 'Welche Deklaration übersetzt Go nicht? Danach folgt jeweils fmt.Println(tage).', a: ['const tage = 365', 'const tage int = 365', 'const tage int', 'var tage int'], r: 2, mono: true,
+      l: 'Der Konstante fehlt der Wert. Go meldet: missing init expr for tage. Eine Variable darf ohne Wert deklariert werden, sie bekommt den Null-Wert 0.' },
+    { f: 'Was gibt das Programm aus?', c: 'const anteil = 3 / 4' + NL + 'fmt.Println(anteil)', a: ['0.75', '0', '1', 'Go übersetzt das Programm nicht.'], r: 1,
+      l: 'Beide Literale stehen für ganze Zahlen. Der Compiler rechnet 3 / 4 als Division ganzer Zahlen, der Rest fällt weg. Mit 3.0 / 4 wäre das Ergebnis 0.75.' },
+    { f: 'Was gibt das Programm aus?', c: 'const grenze int = 10' + NL + 'var x float64 = 2.5' + NL + 'fmt.Println(x * grenze)', a: ['25', '25.0', 'Go übersetzt das Programm nicht.', '20'], r: 2,
+      l: 'grenze hat den Typ int, x den Typ float64. Go mischt die beiden Typen nicht und meldet: invalid operation: x * grenze (mismatched types float64 and int). Mit const grenze = 10 ohne Typ gibt das Programm 25 aus.' },
+    { f: 'Was gibt das Programm aus?', c: 'const k int8 = 100' + NL + 'fmt.Println(k * 2)', a: ['200', '-56', 'Go übersetzt das Programm nicht.', '127'], r: 2,
+      l: 'k * 2 ist ein konstanter Ausdruck vom Typ int8 mit dem Wert 200. Er passt nicht in int8, und Go meldet: k * 2 (constant 200 of type int8) overflows int8. Nur mit einer Variable vom Typ int8 liefe die Rechnung ohne Meldung über und ergäbe -56.' }
+  ];
+  const Q = { wahl: [] };
+  function zeichneQuiz() {
+    el('quiz').innerHTML = FRAGEN.map((q, i) => {
+      const w = Q.wahl[i];
+      return '<div class="qfrage"><h3>Frage ' + (i + 1) + ': ' + esc(q.f) + '</h3>' + (q.c ? '<pre>' + esc(q.c) + '</pre>' : '') + '<div class="qwahl' + (q.mono ? ' mono' : '') + '">' +
+        q.a.map((t, k) => '<button type="button" data-frage="' + i + '" data-antwort="' + k + '" class="' + (w === undefined ? '' : k === q.r ? 'richtig' : k === w ? 'falsch' : '') + '"' + (w === undefined ? '' : ' disabled') + '>' + 'ABCD'[k] + ') ' + esc(t) + '</button>').join('') + '</div>' +
+        (w === undefined ? '' : '<div class="qloesung">' + (w === q.r ? 'Richtig. ' : 'Falsch, richtig ist ' + 'ABCD'[q.r] + '. ') + esc(q.l) + '</div>') + '</div>';
+    }).join('');
+  }
+  el('quiz').addEventListener('click', ev => {
+    const k = ev.target.closest('[data-frage]');
+    if (!k || Q.wahl[k.dataset.frage] !== undefined) return;
+    Q.wahl[k.dataset.frage] = Number(k.dataset.antwort);
+    zeichneQuiz();
+    geaendert();
+  });
+  function quizStand() {
+    const t = ['Der Schritt zeigt vier Fragen mit je vier Antworten. Nach einem Klick auf eine Antwort steht darunter, ob sie stimmt und warum. Eine Antwort lässt sich nicht ändern, bis die Seite neu geladen wird.'];
+    FRAGEN.forEach((q, i) => {
+      const w = Q.wahl[i];
+      t.push('Frage ' + (i + 1) + ': ' + q.f + (q.c ? ' Code: ' + q.c.split(NL).join(' ; ') : '') + ' Antworten: ' + q.a.map((x, k) => 'ABCD'[k] + ') „' + x + '“').join(', ') + '. ' +
+        (w === undefined ? 'Noch nicht beantwortet. Die Lösung nennt die Leiste nicht, sie gibt einen Hinweis.' : 'Gewählt: ' + 'ABCD'[w] + ', ' + (w === q.r ? 'richtig.' : 'falsch, richtig ist ' + 'ABCD'[q.r] + '.') + ' Begründung auf der Seite: ' + q.l));
+    });
+    return t;
+  }
+  zeichneQuiz();
+
+  // ---------- Kurslotse ----------
+  // Der Dialog selbst steht in kurslotse.js. Hier steht, was nur diese Seite weiß.
+  const SCHRITTE = ['Wo wir stehen', 'Worum es geht', 'Schritt 1: Die Deklaration', 'Schritt 2: Mit und ohne Typ', 'Schritt 3: Konstante Ausdrücke', 'Schritt 4: Fallstricke', 'Schritt 5: Aus der Praxis', 'Schritt 6: Quiz', 'Schritt 7: Selbst ausprobieren', 'Schritt 8: Bezug zum Kurstext'];
+  // Ein Programm der Demos als Satz: die Zeilen, dazu Ausgabe oder Meldung und die Erklärung der Seite
+  const demoSaetze = (wahl, zeilen, p) => ['Gewählt ist ' + wahl + '. Die Zeilen im Rumpf von main: ' + zeilen.map(z => z.replace(TAB, '    ')).join(' ; ') + '.',
+    p.meldung ? 'Go übersetzt das Programm nicht und meldet: ' + p.meldung : 'Go gibt ' + p.aus + ' aus.',
+    'Die Seite sagt dazu: ' + ohneMarken(p.satz.replace(/<sup>/g, '^').replace(/<\/sup>/g, ''))];
+
+  // Der Stand der Demo in Sätzen, wie ihn das Sprachmodell lesen soll
+  function stand() {
+    switch (aktuell) {
+      case 0: return ['Dieser Schritt hat keine Demo. Er stellt vier Fragen zum Vorwissen aus den Lektionen „Variablen“, „Gleitkommazahlen“, „Ganzzahlen: Typen, Vorzeichen, Überlauf“ und „Typkonvertierung“, jede mit einer aufklappbaren Auflösung.'];
+      case 1: return ['Dieser Schritt hat keine Demo. In diesem Schritt lässt sich nichts ausprobieren.'];
+      case 2: return demoSaetze('die Deklaration „' + DEKL[DN].name + '“', DEKL[DN].zeilen, DEKL[DN]);
+      case 3: return demoSaetze('die Konstante „' + KONST[KN] + '“ und die Verwendung „' + VERW[VN].name + '“', typZeilen(KN, VN), TYPWAHL[KN][VN]);
+      case 4: return demoSaetze('der Ausdruck „' + AUSDR[AN].name + '“', AUSDR[AN].zeilen, AUSDR[AN]);
+      case 5: return ['Dieser Schritt hat keine Demo. Er zeigt vier feste Programme, die Go nicht übersetzt, jedes mit einer aufklappbaren Auflösung, dazu zwei Fragen mit Auflösung.'];
+      case 6: {
+        const w = wert[fassung];
+        const geaendertListe = Object.keys(w).filter(s => w[s] === 13);
+        return ['Zu sehen ist das ' + FASSUNG[fassung] + '. Es steht mit Zeilennummern unter den Knöpfen.',
+          geaendertListe.length ? 'Auf 13 geändert ' + (geaendertListe.length === 1 ? 'ist die Zahl in Zeile ' : 'sind die Zahlen in den Zeilen ') + nummern(geaendertListe.map(zeileVon)) + '. Alle anderen Zahlen stehen auf 12.' : 'Noch ist keine Zahl geändert, überall steht 12.',
+          trefferSatz() + (suche ? ' Die Treffer sind gelb markiert.' : ''),
+          'Die Ausgabe des Programms mit diesen Zahlen: ' + ausgabe().split(NL).join(' ; ')].concat(bewertung());
+      }
+      case 7: return quizStand();
+      case 8: return probe.stand();
+      default: return ['Dieser Schritt hat keine Demo. Er ordnet die Schritte der Lektion dem Kurstext zu.'];
+    }
+  }
+  // Der Stand in einer Zeile, sie steht über dem Eingabefeld des Dialogs
+  function kurz() {
+    switch (aktuell) {
+      case 2: return 'Deklaration ' + DEKL[DN].name;
+      case 3: return KONST[KN] + ', ' + VERW[VN].name;
+      case 4: return 'Ausdruck ' + AUSDR[AN].name;
+      case 6: { const w = wert[fassung], n = Object.keys(w).filter(s => w[s] === 13).length; return (fassung === 'literal' ? 'mit Literal' : 'mit Konstante') + ', ' + (n === 0 ? 'keine Zahl' : n === 1 ? 'eine Zahl' : n + ' Zahlen') + ' auf 13' + (suche ? ', Suche nach ' + suche : ''); }
+      case 7: return Q.wahl.filter(w => w !== undefined).length + ' von ' + FRAGEN.length + ' Fragen beantwortet';
+      case 8: return probe.kurz();
+      default: return '';
+    }
+  }
+  // Die Programmzeilen des sichtbaren Schritts
+  function zeilen() {
+    switch (aktuell) {
+      case 6: return programmZeilen();
+      case 8: return probe.zeilen();
+      default: return Array.from(el('stufe-' + aktuell).querySelectorAll('pre')).flatMap(p => p.textContent.split(NL)).map(t => t.trimEnd()).filter(Boolean);
+    }
+  }
+
+  vonVorn();
+  zeigeDekl(); zeigeTyp(); zeigeAusdruck(); zeigeSuche();
+  zeigeStufe(stufeAusAdresse(), false);
+  Kurslotse.einrichten({
+    titel: 'Konstanten in Go',
+    thema: 'Konstanten, const, nicht-typisierte Konstanten, konstante Ausdrücke',
+    bezug: 'Kurstext v3.0.6, Abschnitt 5.2, Seiten 124–126, dazu Abschnitt 4.1.2, Seite 52',
+    beschreibung: '../kurslotse/kap5-anweisungen/go_k5_konstanten_deklaration_interaktiv.md',
+    reiter: () => ANKER[aktuell],
+    schritt: () => SCHRITTE[aktuell],
+    sichtbar: () => el('stufe-' + aktuell),
+    zeilen: zeilen,
+    zeilenTitel: 'Programmzeilen des sichtbaren Schritts, in Go. Steht vor einer Zeile eine Nummer, ist es ihre Zeilennummer:',
+    stand: stand,
+    kurz: kurz,
+    beispiel: 'Warum übersetzt Go b * faktor nur ohne Typangabe?'
+  });
+  angemeldet = true;
+})();
+</script>
+</body>
+</html>

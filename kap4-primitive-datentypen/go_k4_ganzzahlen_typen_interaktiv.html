@@ -1,0 +1,825 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="abschnitt" content="4.3.4">
+  <title>Ganzzahlen in Go: Typen, Vorzeichen, Überlauf</title>
+  <link rel="stylesheet" href="../stil.css">
+  <style>
+    :root { --bg:#f7f9fc;--card:#fff;--text:#1f2937;--muted:#4b5563;--line:#e5e7eb;--accent:#0f766e;--an:#0f766e;--an-bg:#d1fae5;--neu:#1e40af;--neu-bg:#dbeafe;--rot:#dc2626;--highlight:#fef3c7; }
+    .container { max-width:1200px; }
+    .hero p { opacity:.96; }
+    h3 { margin:18px 0 8px; }
+    code { color:inherit;font-family:Consolas,"Courier New",monospace;font-size:.92rem; }
+    pre { margin:10px 0;background:#1e293b;color:#e2e8f0;border-radius:8px;padding:14px;font-family:Consolas,monospace;font-size:.95rem;line-height:1.5;white-space:pre;overflow-x:auto; }
+    .hinweis { margin:12px 0; }
+    .frage { border-left:4px solid #1e40af;background:#eff6ff;border-radius:8px;padding:12px 14px;margin:12px 0; }
+    .frage ol { margin:6px 0 0; }
+    button { border:1px solid var(--line);border-radius:8px;padding:9px 14px;font-weight:600;cursor:pointer;font-size:.95rem;background:#f3f4f6;color:#111827;font-family:inherit; }
+    button:hover { background:#e5e7eb; }
+    button.code:hover { background:#374151; }
+    button.aktiv { background:var(--accent);color:#fff;border-color:var(--accent); }
+    button:disabled { opacity:.5;cursor:default; }
+    button.code { font-family:Consolas,monospace; }
+    button:focus-visible,a:focus-visible,input:focus-visible { outline:2px solid var(--accent);outline-offset:2px; }
+    .zeile { display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0; }
+    .zeile .name { color:var(--muted);font-size:.95rem; }
+    .zeile input { font-family:Consolas,monospace;font-size:1rem;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;width:14em;max-width:100%; }
+    .tabellenrahmen { overflow-x:auto; }
+    table.text { margin:12px 0;font-size:.95rem; }
+    table.text th,table.text td { vertical-align:top; }
+    table.text th { font-weight:600; }
+    table.text td.zahl { font-family:Consolas,monospace;white-space:nowrap; }
+    table.text tr.betont td { background:var(--highlight); }
+    table.text tr.passt td { background:var(--an-bg); }
+    table.text tr.passtnicht td { color:#9ca3af; }
+
+    /* Das Byte: acht Bits mit Wertigkeit */
+    .feld { padding:16px;background:#f8fafc;border:1px solid var(--line);border-radius:10px;margin:12px 0;overflow-x:auto; }
+    table.bits { width:auto;border-collapse:separate;border-spacing:5px;margin:0 auto;font-family:Consolas,monospace; }
+    table.bits th,table.bits td { border:0; }
+    table.bits td { text-align:center;padding:0; }
+    table.bits td.gewicht { font-size:.82rem;color:var(--muted); }
+    table.bits td.gewicht.neg { color:var(--neu);font-weight:700; }
+    .bit { display:flex;align-items:center;justify-content:center;width:40px;height:40px;font-size:1.4rem;font-weight:700;font-family:Consolas,monospace;background:#fff;color:#9ca3af;border:2px solid #cbd5e1;border-radius:8px;padding:0; }
+    .bit.an { background:var(--an-bg);border-color:var(--an);color:#111827; }
+    button.bit { cursor:pointer; }
+    button.bit:hover { filter:brightness(.96); }
+    .wertzeile { text-align:center;font-family:Consolas,monospace;font-size:1.15rem;margin-top:10px;overflow-wrap:anywhere; }
+    .wertzeile strong { color:var(--accent);font-size:1.4rem; }
+    .legende { color:var(--muted);font-size:.88rem;text-align:center;margin-top:8px; }
+    .anzeige { display:grid;grid-template-columns:auto 1fr;gap:6px 16px;background:#f8fafc;border:1px solid var(--line);border-radius:8px;padding:14px;font-family:Consolas,monospace;font-size:1.02rem;margin:10px 0;overflow-wrap:anywhere; }
+    .anzeige .name { color:var(--muted);font-family:"Segoe UI",sans-serif;font-size:.95rem; }
+    .meldung { padding:10px 14px;border-radius:8px;border-left:4px solid var(--accent);background:#f0fdfa;margin:10px 0; }
+    .meldung.ueber { border-left-color:var(--rot);background:#fef2f2; }
+    .falle { border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:12px 0;background:#fff; }
+    .falle h3 { margin:0 0 6px; }
+    /* Der Zahlenkreis in Schritt 3, ein Modell */
+    .kreisfeld { display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:center; }
+    svg.kreis { width:260px;max-width:100%;height:auto; }
+    svg.kreis .bahn { fill:none;stroke:#cbd5e1;stroke-width:10; }
+    svg.kreis .strich { stroke:#94a3b8;stroke-width:1.5; }
+    svg.kreis .beschrift { font-family:Consolas,monospace;font-size:11px;fill:#374151; }
+    svg.kreis .naht { stroke:var(--rot);stroke-width:4; }
+    svg.kreis .nahttext { font-family:"Segoe UI",sans-serif;font-size:11px;fill:var(--rot);font-weight:700; }
+    svg.kreis .zeiger { stroke:var(--accent);stroke-width:3; }
+    svg.kreis .punkt { fill:var(--accent); }
+    /* Quiz in Schritt 6 */
+    .qfrage { border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:12px 0;background:#fff; }
+    .qfrage h3 { margin:0 0 8px;font-size:1rem; }
+    .qwahl { display:grid;gap:6px; }
+    .qwahl button { text-align:left;font-weight:400; }
+    .qwahl button.richtig { background:var(--an-bg);border-color:var(--an); }
+    .qwahl button.falsch { background:#fef2f2;border-color:var(--rot); }
+    .qloesung { margin-top:8px;padding:8px 12px;border-radius:8px;background:#f8fafc;border-left:4px solid var(--accent); }
+    @media (max-width:600px) {
+      .feld { padding:10px 6px; }
+      .bit { width:28px;height:30px;font-size:1rem; }
+      table.bits { border-spacing:2px; }
+      table.bits td.gewicht { font-size:.68rem; }
+      table.text th,table.text td { padding:6px 6px; }
+      .zeile input { width:100%; }
+    }
+
+    /* Reiter und Stufen: sichtbar ist immer nur eine Stufe */
+    .tabs { display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px; }
+    .tab:hover { background:#ecfdf5; }
+    .tab.active { background:var(--accent);color:#fff;border-color:var(--accent); }
+    .stufe { display:none; }
+    .stufe.active { display:block; }
+    .nav { display:flex;justify-content:space-between;gap:10px;margin:6px 0 18px; }
+    .zurueck { display:inline-block;margin:4px 0 24px;color:var(--muted);font-size:.95rem; }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <div class="hero">
+    <h1>Ganzzahlen: Typen, Vorzeichen, Überlauf</h1>
+    <p>Go kennt mehrere Typen für ganze Zahlen. Die Lektion zeigt, wie sie sich unterscheiden, welchen du wofür nimmst, wie eine negative Zahl im Speicher steht und was geschieht, wenn ein Ergebnis nicht in seinen Typ passt.</p>
+  </div>
+
+  <div class="tabs" id="tabs">
+    <button type="button" class="tab active" data-stufe="0">Wo wir stehen</button>
+    <button type="button" class="tab" data-stufe="1">Worum es geht</button>
+    <button type="button" class="tab" data-stufe="2">1 Typen und Wertebereiche</button>
+    <button type="button" class="tab" data-stufe="3">2 Vorzeichen</button>
+    <button type="button" class="tab" data-stufe="4">3 Überlauf</button>
+    <button type="button" class="tab" data-stufe="5">4 Fallstricke</button>
+    <button type="button" class="tab" data-stufe="6">5 Ausgabe</button>
+    <button type="button" class="tab" data-stufe="7">6 Quiz</button>
+    <button type="button" class="tab" data-stufe="8">7 Selbst ausprobieren</button>
+    <button type="button" class="tab" data-stufe="9">8 Bezug zum Kurstext</button>
+  </div>
+
+  <section class="stufe active" id="stufe-0">
+    <div class="card">
+      <h2>Wo wir stehen</h2>
+      <p>Diese Lektion baut auf der Lektion <a href="go_k4_bytes_zeichen_interaktiv.html">Bytes und Zeichen</a> auf. Beantworte die drei Fragen, bevor du weitergehst. Fällt dir eine Antwort nicht ein, führt dich der Hinweis zum passenden Schritt.</p>
+      <div class="frage"><strong>Was du schon kennst</strong>
+        <ol>
+          <li>Welchen Wert hat das Byte 1000 0001?
+            <details><summary>Auflösung</summary>129. Das linke Bit hat die Wertigkeit 128, das rechte die Wertigkeit 1: 128 + 1 = 129. Das zeigt Schritt 1 der Lektion <a href="go_k4_bytes_zeichen_interaktiv.html#bits">Bytes und Zeichen</a>.</details></li>
+          <li>Welche Werte kann eine Variable vom Typ <code>byte</code> annehmen?
+            <details><summary>Auflösung</summary>Die Werte von 0 bis 255. Acht Bits ergeben 2<sup>8</sup> = 256 Bitmuster. Das zeigt Schritt 3 der Lektion <a href="go_k4_bytes_zeichen_interaktiv.html#wertebereich">Bytes und Zeichen</a>.</details></li>
+          <li><code>b</code> hat den Typ <code>byte</code> und den Wert 255. Welchen Wert hat <code>b</code> nach <code>b = b + 1</code>?
+            <details><summary>Auflösung</summary>0. Die Summe 256 braucht neun Bits, das neunte Bit fällt weg. Go meldet nichts. Auch das zeigt Schritt 3 der Lektion <a href="go_k4_bytes_zeichen_interaktiv.html#wertebereich">Bytes und Zeichen</a>.</details></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" disabled>Zurück</button>
+      <button type="button" class="knopf aktiv" data-gehe="1">Weiter zu „Worum es geht“</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-1">
+    <div class="card">
+      <h2>Worum es geht</h2>
+      <p>Der Typ <code>byte</code> ist nur einer von mehreren Typen für ganze Zahlen. Go kennt Ganzzahl-Typen mit 8, 16, 32 und 64 Bit, jeweils mit und ohne Vorzeichen. Die Typen unterscheiden sich darin, wie viele Werte sie fassen und ob darunter negative Zahlen sind.</p>
+      <p>Für jede Variable entscheidest du, welcher Typ passt. Dazu musst du wissen, wie weit ein Typ reicht und was geschieht, wenn eine Rechnung diesen Bereich überschreitet.</p>
+
+      <h3>Wie die Lektion vorgeht</h3>
+      <p>Die Lektion hat sieben Schritte:</p>
+      <ul>
+        <li><strong>Schritt 1, Typen und Wertebereiche:</strong> welche Ganzzahl-Typen es gibt und welchen du wofür nimmst.</li>
+        <li><strong>Schritt 2, Vorzeichen:</strong> wie eine negative Zahl als Bitmuster im Speicher steht.</li>
+        <li><strong>Schritt 3, Überlauf:</strong> was geschieht, wenn ein Ergebnis nicht in seinen Typ passt.</li>
+        <li><strong>Schritt 4, Fallstricke:</strong> vier kurze Programme, die nicht tun, was man erwartet.</li>
+        <li><strong>Schritt 5, Ausgabe:</strong> wie <code>fmt.Printf</code> eine negative Zahl ausgibt.</li>
+        <li><strong>Schritt 6, Quiz:</strong> vier Fragen zu dieser Lektion.</li>
+        <li><strong>Schritt 7, Selbst ausprobieren:</strong> kleine Programme, die du änderst und ausführst.</li>
+      </ul>
+      <p>Die Schritte 2, 3 und 5 zeigen immer dieselbe Variable <code>a</code> mit acht Bits. Was du in einem Schritt einstellst, siehst du auch im nächsten.</p>
+
+      <div class="hinweis">Auf dieser HTML-Seite läuft kein Go, der Browser rechnet. Die Programme und ihre Ausgaben sind mit Go 1.26 geprüft.</div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="0">Zurück zu „Wo wir stehen“</button>
+      <button type="button" class="knopf aktiv" data-gehe="2">Weiter zu Schritt 1</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-2">
+    <div class="card">
+      <h2>Schritt 1: Typen und Wertebereiche</h2>
+      <p>Ein Typ mit n Bit hat 2<sup>n</sup> Bitmuster und kann deshalb 2<sup>n</sup> verschiedene Werte darstellen. Ein Typ ohne Vorzeichen beginnt bei 0. Ein Typ mit Vorzeichen teilt seine Bitmuster auf: Die eine Hälfte steht für negative Werte, die andere für 0 und die positiven Werte.</p>
+      <div class="tabellenrahmen">
+      <table class="text">
+        <thead><tr><th>mit Vorzeichen</th><th>ohne Vorzeichen</th><th>Bits</th><th>Wertebereich mit Vorzeichen</th><th>Wertebereich ohne Vorzeichen</th></tr></thead>
+        <tbody>
+          <tr><td><code>int8</code></td><td><code>uint8</code></td><td>8</td><td class="zahl">−128 bis 127</td><td class="zahl">0 bis 255</td></tr>
+          <tr><td><code>int16</code></td><td><code>uint16</code></td><td>16</td><td class="zahl">−32.768 bis 32.767</td><td class="zahl">0 bis 65.535</td></tr>
+          <tr><td><code>int32</code></td><td><code>uint32</code></td><td>32</td><td class="zahl">rund ± 2,1 Milliarden</td><td class="zahl">0 bis rund 4,3 Milliarden</td></tr>
+          <tr><td><code>int64</code></td><td><code>uint64</code></td><td>64</td><td class="zahl">rund ± 9,2 · 10<sup>18</sup></td><td class="zahl">0 bis rund 1,8 · 10<sup>19</sup></td></tr>
+          <tr><td><code>int</code></td><td><code>uint</code></td><td>32 oder 64</td><td colspan="2">je nach Compiler und Rechner, <code>int</code> und <code>uint</code> haben gleich viele Bits</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p>Allgemein reicht ein Typ ohne Vorzeichen von 0 bis 2<sup>n</sup> − 1, ein Typ mit Vorzeichen von −2<sup>n−1</sup> bis 2<sup>n−1</sup> − 1. Dazu kommen zwei andere Namen für vorhandene Typen: <code>byte</code> für <code>uint8</code> und <code>rune</code> für <code>int32</code>. Ein solcher Name heißt Alias.</p>
+
+      <h3>Welchen Typ du wofür nimmst</h3>
+      <ul>
+        <li><strong>Im Normalfall <code>int</code>:</strong> Für Anzahlen und Rechnungen mit ganzen Zahlen nimmst du <code>int</code>. Er hat mindestens 32 Bit und reicht damit sicher bis rund ± 2 Milliarden.</li>
+        <li><strong>Eine feste Bitzahl nur mit Grund:</strong> zum Beispiel <code>int64</code>, wenn der Wert größer werden kann als 2 Milliarden, oder <code>int8</code>, wenn sehr viele Werte wenig Speicher belegen sollen.</li>
+        <li><strong>Ohne Vorzeichen nur für Bitmuster:</strong> <code>byte</code> und die anderen Typen ohne Vorzeichen nimmst du, wenn ein Wert als Folge von Bits gemeint ist, etwa ein Byte aus einer Datei. Ein Wert, der nur positiv sein kann, ist kein Grund dafür. Warum das so ist, zeigt Schritt 4.</li>
+      </ul>
+      <p><code>int</code> und <code>int64</code> sind zwei verschiedene Typen, auch wenn <code>int</code> auf deinem Rechner 64 Bit hat. Auch das zeigt Schritt 4.</p>
+
+      <h3>Ausprobieren: Passt der Wert in den Typ?</h3>
+      <div class="zeile"><span class="name">Beispiele:</span>
+        <button type="button" data-w1="42">42, ein Alter</button>
+        <button type="button" data-w1="-40">−40, eine Temperatur</button>
+        <button type="button" data-w1="200">200, ein Byte</button>
+        <button type="button" data-w1="83000000">rund 83.000.000, Einwohner Deutschlands</button>
+        <button type="button" data-w1="8200000000">rund 8.200.000.000, Einwohner der Erde</button>
+      </div>
+      <div class="zeile">
+        <label class="name" for="w1">Eigener Wert:</label>
+        <input type="text" id="w1" inputmode="numeric" value="42" aria-describedby="w1fehler">
+      </div>
+      <div class="meldung ueber" id="w1fehler" hidden></div>
+      <div class="tabellenrahmen">
+      <table class="text">
+        <thead><tr><th>Typ</th><th>Bits</th><th>Wertebereich</th><th>passt?</th></tr></thead>
+        <tbody id="passt1"></tbody>
+      </table>
+      </div>
+      <div class="meldung" id="rat1"></div>
+      <div class="legende">Grün hinterlegt sind die Typen, in die der Wert passt. Die Zeilen <code>int</code> und <code>uint</code> unterscheiden, ob der Wert schon mit 32 Bit passt oder erst mit 64 Bit.</div>
+
+      <div class="frage"><strong>Teste dich</strong>
+        <ol>
+          <li>In welchen der Typen <code>int8</code>, <code>uint8</code> und <code>int16</code> passt der Wert 300?
+            <details><summary>Auflösung</summary>Nur in <code>int16</code>. <code>int8</code> reicht bis 127, <code>uint8</code> bis 255, <code>int16</code> bis 32.767.</details></li>
+          <li>Eine Variable soll die Zahl der Sterne in der Milchstraße aufnehmen, rund 200 Milliarden. Welchen Typ nimmst du?
+            <details><summary>Auflösung</summary><code>int64</code>. <code>int32</code> reicht nur bis rund 2,1 Milliarden. <code>int</code> hat auf manchen Rechnern nur 32 Bit, deshalb legst du die 64 Bit hier ausdrücklich fest.</details></li>
+          <li>Ein Programm zählt die Seiten eines Buchs. Die Zahl ist nie negativ. Nimmst du <code>uint</code>?
+            <details><summary>Auflösung</summary>Nein, <code>int</code>. Ergibt eine fehlerhafte Rechnung doch einmal einen negativen Wert, macht <code>uint</code> daraus ohne Meldung eine sehr große positive Zahl. Mit <code>int</code> bleibt der Fehler als negativer Wert sichtbar.</details></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="1">Zurück zu „Worum es geht“</button>
+      <button type="button" class="knopf aktiv" data-gehe="3">Weiter zu Schritt 2</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-3">
+    <div class="card">
+      <h2>Schritt 2: Vorzeichen</h2>
+      <p>Im Speicher steht nur ein Bitmuster, ein Minuszeichen gibt es dort nicht. Für negative Zahlen verwendet Go deshalb eine Vereinbarung: das <strong>Zweierkomplement</strong>. Es besteht aus einer einzigen Änderung: Bei einem Typ mit Vorzeichen hat das linke Bit eine negative Wertigkeit. Bei <code>int8</code> ist sie −128 statt 128. Alle anderen Bits behalten ihre Wertigkeit.</p>
+      <ul>
+        <li><strong>Das linke Bit verrät das Vorzeichen:</strong> Steht es auf 0, liegt der Wert zwischen 0 und 127. Steht es auf 1, ist der Wert negativ, denn die sieben rechten Bits ergeben zusammen höchstens 127.</li>
+        <li><strong>Das linke Bit ist kein Minuszeichen:</strong> Es zählt wie jedes andere Bit mit. 0000 1001 ist 9, aber 1000 1001 ist −128 + 9 = −119 und nicht −9.</li>
+        <li><strong>Ein Bitmuster, zwei Werte:</strong> Dasselbe Bitmuster bedeutet als <code>uint8</code> und als <code>int8</code> verschiedene Werte, sobald das linke Bit auf 1 steht. Der Typ legt fest, wie die Bits gelesen werden.</li>
+      </ul>
+
+      <h3>Eine Zahl negieren</h3>
+      <p>Aus einer Zahl wird ihr Negatives in zwei Handgriffen: alle Bits umkehren, dann 1 addieren. Aus 9, also 0000 1001, wird so 1111 0110 und nach dem Addieren 1111 0111. Das ist −128 + 119 = −9.</p>
+      <p>Zu −128 gibt es kein Gegenstück. <code>int8</code> hat 128 negative Werte, aber nur 127 positive.</p>
+
+      <h3>Ausprobieren: ein Bitmuster, zwei Werte</h3>
+      <div class="zeile"><span class="name">Beispiele:</span>
+        <button type="button" class="code" data-wert="9">0000 1001</button>
+        <button type="button" class="code" data-wert="137">1000 1001</button>
+        <button type="button" class="code" data-wert="127">0111 1111</button>
+        <button type="button" class="code" data-wert="128">1000 0000</button>
+        <button type="button" class="code" data-wert="255">1111 1111</button>
+      </div>
+      <div class="feld">
+        <table class="bits" data-byte="int8"></table>
+        <div class="legende">Über jedem Bit steht seine Wertigkeit bei <code>int8</code>. Ein Klick auf ein Bit schaltet es um.</div>
+      </div>
+      <div class="anzeige" id="lesart2"></div>
+      <div class="zeile">
+        <button type="button" data-neg="1">negieren: alle Bits umkehren, 1 addieren</button>
+      </div>
+      <div class="meldung" id="neg2"></div>
+
+      <div class="frage"><strong>Teste dich</strong>
+        <ol>
+          <li>Welchen Wert hat das Bitmuster 1111 1100 als <code>int8</code>?
+            <details><summary>Auflösung</summary>−4. Das linke Bit zählt −128, die übrigen Einsen zählen 64 + 32 + 16 + 8 + 4 = 124. −128 + 124 = −4.</details></li>
+          <li>Welches Bitmuster hat −3 als <code>int8</code>?
+            <details><summary>Auflösung</summary>1111 1101. Die 3 ist 0000 0011. Alle Bits umkehren ergibt 1111 1100, plus 1 ergibt 1111 1101. Probe: −128 + 125 = −3.</details></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="2">Zurück zu Schritt 1</button>
+      <button type="button" class="knopf aktiv" data-gehe="4">Weiter zu Schritt 3</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-4">
+    <div class="card">
+      <h2>Schritt 3: Überlauf</h2>
+      <p>Passt das Ergebnis einer Rechnung nicht in den Typ, behält Go nur so viele Bits, wie der Typ hat, und verwirft die übrigen. Das nennt man einen arithmetischen <strong>Überlauf</strong>. Go meldet ihn nicht, das Programm rechnet mit dem falschen Wert weiter.</p>
+      <p>Bei <code>int8</code> kann dabei das Vorzeichen wechseln. 127 + 1 ergibt das Bitmuster 1000 0000, und das liest <code>int8</code> als −128. Umgekehrt ergibt −128 − 1 den Wert 127. Wie es bei <code>byte</code> mit 255 + 1 aussieht, zeigt die Lektion <a href="go_k4_bytes_zeichen_interaktiv.html#wertebereich">Bytes und Zeichen</a>.</p>
+
+      <h3>Der Zahlenkreis, ein Modell</h3>
+      <p>Im Modell stehen die 256 Bitmuster eines Bytes auf einem Kreis, in der Reihenfolge, in der man beim Zählen an ihnen vorbeikommt. Einen solchen Kreis gibt es im Rechner nicht, er veranschaulicht nur die Reihenfolge. Addieren heißt, im Uhrzeigersinn weiterzugehen, Subtrahieren, gegen den Uhrzeigersinn zu gehen.</p>
+      <p>An einer Stelle liegt der größte Wert neben dem kleinsten: an der <strong>Naht</strong>. Bei <code>int8</code> liegt sie zwischen 127 und −128, bei <code>uint8</code> zwischen 255 und 0. Läuft eine Rechnung über die Naht, ist das ein Überlauf.</p>
+      <p>Ein unerwartetes Minus ist ein Zeichen für einen Überlauf. Ein fehlendes Minus beweist aber nicht, dass keiner stattgefunden hat. Mehr Beispiele dazu zeigt die Lektion <a href="go_k4_overflow_interaktiv.html#int8">Überlauf bei Ganzzahlen</a>.</p>
+
+      <h3>Ausprobieren: über die Naht</h3>
+      <div class="zeile"><span class="name">Typ von <code>a</code>:</span>
+        <button type="button" class="code" data-typ="int8">int8</button>
+        <button type="button" class="code" data-typ="uint8">uint8</button>
+        <span class="name">Startwert:</span>
+        <button type="button" data-rand="max">größter Wert</button>
+        <button type="button" data-rand="min">kleinster Wert</button>
+      </div>
+      <div class="zeile">
+        <button type="button" class="code" data-plus="1">a = a + 1</button>
+        <button type="button" class="code" data-plus="-1">a = a - 1</button>
+        <button type="button" class="code" data-plus="10">a = a + 10</button>
+        <button type="button" class="code" data-plus="-10">a = a - 10</button>
+      </div>
+      <div class="feld">
+        <div class="kreisfeld">
+          <svg class="kreis" id="kreis3" viewBox="0 0 260 260" role="img" aria-label="Zahlenkreis mit Zeiger auf dem Wert von a"></svg>
+          <div>
+            <table class="bits" data-byte="typ"></table>
+            <div class="wertzeile" id="wert3"></div>
+          </div>
+        </div>
+        <div class="legende">Der Zeiger zeigt auf den Wert von <code>a</code>. Die rote Linie ist die Naht. Ein Klick auf ein Bit schaltet es um.</div>
+      </div>
+      <div class="meldung" id="ueber3"></div>
+
+      <div class="frage"><strong>Teste dich</strong>
+        <ol>
+          <li><code>a</code> hat den Typ <code>int8</code> und den Wert 120. Welchen Wert hat <code>a</code> nach <code>a = a + 10</code>?
+            <details><summary>Auflösung</summary>−126. Die Summe 130 passt nicht in <code>int8</code>, die Rechnung läuft über die Naht. Von 130 sind 256 abzuziehen: 130 − 256 = −126.</details></li>
+          <li><code>a</code> hat den Typ <code>int8</code> und den Wert −100. Welchen Wert hat <code>a</code> nach <code>a = a - 50</code>?
+            <details><summary>Auflösung</summary>106. −150 liegt unter −128. Die Rechnung läuft rückwärts über die Naht: −150 + 256 = 106. Aus einer negativen Zahl ist eine positive geworden.</details></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="3">Zurück zu Schritt 2</button>
+      <button type="button" class="knopf aktiv" data-gehe="5">Weiter zu Schritt 4</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-5">
+    <div class="card">
+      <h2>Schritt 4: Fallstricke</h2>
+      <p>Überlege zuerst, ob Go das Programm übersetzt und was es ausgibt. Klappe dann die Auflösung auf. Die Zeilen stehen jeweils im Rumpf von <code>main</code>.</p>
+
+      <div class="falle">
+        <h3>Eine Konstante läuft nicht über</h3>
+        <pre>var b int8 = 100 + 100
+fmt.Println(b)</pre>
+        <details><summary>Auflösung</summary><p>Go übersetzt das Programm nicht und meldet:</p>
+          <pre>cannot use 100 + 100 (untyped int constant 200) as int8 value in variable declaration (overflows)</pre>
+          <p><code>100 + 100</code> besteht nur aus Literalen. Ein solcher Ausdruck ist konstant: Sein Wert steht schon beim Übersetzen fest. Der Compiler rechnet 200 aus und sieht, dass der Wert nicht in <code>int8</code> passt. Das Wort „overflows“ bedeutet hier nur, dass die Konstante nicht in den Typ passt.</p>
+          <p>Mit einer Variable sieht es anders aus. Bei <code>var a int8 = 100</code> und <code>fmt.Println(a + 100)</code> rechnet erst das laufende Programm. Es gibt ohne Meldung <code>-56</code> aus.</p></details>
+      </div>
+
+      <div class="falle">
+        <h3>Ein Wert, der nur positiv sein kann</h3>
+        <pre>var laenge uint = 3
+laenge = laenge - 4
+fmt.Println(laenge)</pre>
+        <details><summary>Auflösung</summary><p>Ausgabe auf einem Rechner mit 64 Bit: <code>18446744073709551615</code>, ohne Meldung. Einen negativen Wert kann <code>uint</code> nicht darstellen, aus −1 wird der größte Wert des Typs, 2<sup>64</sup> − 1. Mit <code>int</code> stünde dort <code>-1</code>, und der Fehler in der Rechnung bliebe sichtbar. Deshalb nimmst du <code>uint</code> nicht für Werte, die nur positiv sein sollen.</p></details>
+      </div>
+
+      <div class="falle">
+        <h3>Gleich groß, aber nicht derselbe Typ</h3>
+        <pre>var a int = 5
+var b int64 = a
+fmt.Println(b)</pre>
+        <details><summary>Auflösung</summary><p>Go übersetzt das Programm nicht und meldet:</p>
+          <pre>cannot use a (variable of type int) as int64 value in variable declaration</pre>
+          <p><code>int</code> und <code>int64</code> sind zwei verschiedene Typen, auch wenn <code>int</code> auf deinem Rechner 64 Bit hat. Den Wert einer Variable weist Go nur einer Variable desselben Typs zu. Wie man den Typ ausdrücklich umwandelt, zeigt die Lektion <a href="go_k4_konvertierung_interaktiv.html">Typkonvertierung</a>. Anders bei einem Alias: <code>byte</code> und <code>uint8</code> sind derselbe Typ.</p></details>
+      </div>
+
+      <div class="falle">
+        <h3>Das Negative von −128</h3>
+        <pre>var m int8 = -128
+m = -m
+fmt.Println(m)</pre>
+        <details><summary>Auflösung</summary><p>Ausgabe: <code>-128</code>, ohne Meldung. +128 passt nicht in <code>int8</code>. Alle Bits von 1000 0000 umzukehren ergibt 0111 1111, plus 1 ergibt wieder 1000 0000. Das zeigt Schritt 2.</p></details>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="4">Zurück zu Schritt 3</button>
+      <button type="button" class="knopf aktiv" data-gehe="6">Weiter zu Schritt 5</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-6">
+    <div class="card">
+      <h2>Schritt 5: Ausgabe</h2>
+      <p><code>fmt.Println</code> gibt eine ganze Zahl dezimal aus, eine negative Zahl mit Minus. Für eine andere Darstellung nimmst du <code>fmt.Printf</code> mit einem Verb, wie bei <code>byte</code>.</p>
+      <p>Bei einer negativen Zahl geben die Verben der Tabelle unten den Betrag mit einem vorangestellten Minus aus. <code>%b</code> zeigt für −9 also <code>-1001</code> und nicht das Bitmuster 1111 0111, das im Speicher steht. Bei <code>%08b</code> zählt das Minus zu den acht Stellen.</p>
+
+      <h3>Literal und Bitmuster</h3>
+      <p>Im Quelltext gilt das Gleiche. Eine negative Zahl schreibst du als Betrag mit einem Minus davor, binär also <code>-0b1001</code> für −9. Das Literal <code>0b11110111</code> steht dagegen für 247 und passt nicht in <code>int8</code>. Das Zweierkomplement ist Sache des Compilers, im Quelltext kommt es nicht vor. Wie man das Bitmuster im Speicher trotzdem ausgibt, zeigt Schritt 3 der Lektion <a href="go_k4_zweierkomplement_interaktiv.html#literal">Zweierkomplement</a>.</p>
+
+      <h3>Ausprobieren: eine Variable, acht Verben</h3>
+      <div class="zeile"><span class="name">Typ von <code>a</code>:</span>
+        <button type="button" class="code" data-typ="int8">int8</button>
+        <button type="button" class="code" data-typ="uint8">uint8</button>
+      </div>
+      <div class="feld">
+        <table class="bits" data-byte="typ"></table>
+        <div class="wertzeile" id="wert5"></div>
+        <div class="legende">Dieselbe Variable wie in Schritt 2 und 3. Ein Klick auf ein Bit schaltet es um, die Tabelle rechnet mit.</div>
+      </div>
+      <div class="tabellenrahmen">
+      <table class="text">
+        <thead><tr><th>Verb</th><th>Was das Verb ausgibt</th><th>Ausgabe für a</th></tr></thead>
+        <tbody id="verben"></tbody>
+      </table>
+      </div>
+      <p>Alle Verben mit Mindestbreite und Genauigkeit zeigt die Lektion <a href="go_k4_printf_interaktiv.html">Formatierte Ausgabe mit fmt.Printf</a>.</p>
+      <div class="frage"><strong>Teste dich</strong>
+        <ol>
+          <li><code>t</code> hat den Typ <code>int8</code> und den Wert −6. Was gibt <code>fmt.Printf("%b", t)</code> aus?
+            <details><summary>Auflösung</summary><code>-110</code>, den Betrag 6 binär mit einem Minus davor. Das Bitmuster im Speicher wäre 1111 1010.</details></li>
+          <li><code>t</code> hat den Typ <code>int8</code> und den Wert −20. Was gibt <code>fmt.Printf("%x", t)</code> aus?
+            <details><summary>Auflösung</summary><code>-14</code>. 20 ist hexadezimal 14, also 1 · 16 + 4, davor steht das Minus.</details></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="5">Zurück zu Schritt 4</button>
+      <button type="button" class="knopf aktiv" data-gehe="7">Weiter zu Schritt 6</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-7">
+    <div class="card">
+      <h2>Schritt 6: Quiz</h2>
+      <p>Vier Fragen zu dieser Lektion. Wähle eine Antwort. Darunter steht sofort, ob sie stimmt und warum.</p>
+      <div id="quiz"></div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="6">Zurück zu Schritt 5</button>
+      <button type="button" class="knopf aktiv" data-gehe="8">Weiter zu Schritt 7</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-8">
+    <div class="card">
+      <h2>Schritt 7: Selbst ausprobieren</h2>
+      <p>Hier stehen vier kleine Programme zu dieser Lektion. Wähle eines aus, überlege dir vorab die Ausgabe oder Fehlermeldung von Go und führe das Programm dann aus.</p>
+      <p>Vorschläge zum Ausprobieren:</p>
+      <ul>
+        <li><strong>Zu wenig Bits:</strong> Ersetze im Programm „Welcher Typ passt?“ den Typ <code>int64</code> durch <code>int32</code>. Was meldet Go?</li>
+        <li><strong>Mehr Bits:</strong> Ersetze im Programm „127 + 1 mit int8“ den Typ <code>int8</code> durch <code>int16</code>. Läuft die Rechnung jetzt noch über?</li>
+        <li><strong>Mit Vorzeichen:</strong> Ersetze im Programm „Plätze ohne Vorzeichen“ den Typ <code>uint8</code> durch <code>int</code>. Was gibt das Programm jetzt aus?</li>
+      </ul>
+      <div id="werkstatt"></div>
+      <p>Die Lektion speichert deine Eingaben nicht. Wenn du die HTML-Seite neu lädst, steht dort wieder das ursprüngliche Programm.</p>
+
+      <h3>Nächste Schritte</h3>
+      <ul>
+        <li><strong>Nächste Lektion:</strong> <a href="go_k4_ganzzahlen_rechnen_interaktiv.html">Rechnen mit Ganzzahlen</a>, mit den Operatoren, der Division und dem Rest.</li>
+        <li><strong>In Kapitel 5:</strong> In der Lektion <a href="../kap5-anweisungen/go_k5_break_anweisung_interaktiv.html">Die break-Anweisung</a> rechnet eine Schleife die Fakultät aus, bis der Typ überläuft. Dann hält <code>break</code> die Schleife an.</li>
+        <li><strong>Vertiefung:</strong> Die Lektionen <a href="go_k4_zahlenkreis_interaktiv.html">Zahlenkreis</a>, <a href="go_k4_zweierkomplement_interaktiv.html">Zweierkomplement</a> und <a href="go_k4_overflow_interaktiv.html">Überlauf bei Ganzzahlen</a> gehen ausführlicher auf die drei Themen dieser Lektion ein.</li>
+        <li><strong>Exkurs:</strong> Wie der Rechner Bits addiert und mit dem Zweierkomplement subtrahiert, zeigt die Lektion <a href="go_k4_rechenwerk_interaktiv.html#stelle">Rechenwerk</a> ab Schritt 3.</li>
+        <li><strong>Quiz:</strong> <a href="go_k4_integer_wertebereiche_quiz.html">Ganzzahl-Typen und Wertebereiche</a> und <a href="go_k4_zweierkomplement_quiz.html">Selbsttest: Zweierkomplement</a>.</li>
+      </ul>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="7">Zurück zu Schritt 6</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-9">
+    <div class="card">
+      <h2>Schritt 8: Bezug zum Kurstext</h2>
+      <p>Die Lektion folgt nicht der Reihenfolge des Kurstexts. Sie fasst zusammen, was der Kurstext zu Ganzzahl-Typen, zum Vorzeichen und zum Überlauf erklärt. Die Tabelle nennt zu jedem Schritt den passenden Abschnitt und die Seiten zum Nachlesen. Zudem zeigt sie, was aus dem Kurstext stammt und was die Lektion ergänzt.</p>
+      <div class="tabellenrahmen">
+      <table class="text">
+        <tr><th>Schritt</th><th>Abschnitt im Kurstext</th><th>Was aus dem Kurstext stammt</th><th>Was nicht im Kurstext steht</th></tr>
+        <tr><td>Wo wir stehen und Worum es geht</td><td>4.3.4, Seite 63: Integer-Datentypen</td><td>Dass Go mehrere Ganzzahl-Typen mit fester Bitzahl kennt, mit und ohne Vorzeichen, steht in Abschnitt 4.3.4.</td><td>Die Fragen zum Vorwissen ergänzt die Lektion.</td></tr>
+        <tr><td>1 Typen und Wertebereiche</td><td>4.3.4, Seite 63: Tabelle der Typen<br>4.3.6, Seiten 66–68: Einsatzzwecke, Hinweis 4.7</td><td>Die Typen mit ihren Wertebereichen, <code>int</code> als Normalfall, feste Bitzahlen nur mit Grund, Typen ohne Vorzeichen nur für Bitmuster, der Alias und dass <code>int</code> und <code>int64</code> verschiedene Typen sind, stammen aus dem Kurstext.</td><td>Die Demo, die Beispiele Alter, Temperatur und Einwohnerzahl und die Empfehlung unter der Tabelle ergänzt die Lektion.</td></tr>
+        <tr><td>2 Vorzeichen</td><td>4.3.5, Seiten 64–66: Zweierkomplement</td><td>Das Zweierkomplement mit der Wertigkeit −128 des linken Bits, das Vorzeichen am linken Bit und der Wertebereich von −2<sup>n−1</sup> bis 2<sup>n−1</sup> − 1 stammen aus dem Kurstext.</td><td>Das Negieren mit zwei Handgriffen, das Beispiel −119 und das fehlende Gegenstück zu −128 ergänzt die Lektion. Im Kurstext steht nur, dass die Negation technisch einfach ist.</td></tr>
+        <tr><td>3 Überlauf</td><td>4.3.8, Seiten 78–81: Überlauf mit und ohne Vorzeichen</td><td>Aus dem Kurstext stammt, dass Go nur die Bits des Typs behält und nichts meldet, ebenso der Vorzeichenwechsel bei 127 + 1 und −128 − 1 und dass man einen Überlauf nicht immer am Vorzeichen erkennt.</td><td>Die Lektion ergänzt den Zahlenkreis als Modell, die Naht und die Knöpfe zum Rechnen.</td></tr>
+        <tr><td>4 Fallstricke</td><td>4.3.8, Seiten 78–79: Fehler beim Kompilieren<br>4.3.6, Seiten 66–68: Hinweis 4.7, <code>int</code> und <code>int64</code></td><td>Aus dem Kurstext stammen die Meldung des Compilers bei einem konstanten Ausdruck, die Warnung vor vorzeichenlosen Typen für positive Werte und die Typen <code>int</code> und <code>int64</code>.</td><td>Die vier Programme sind eigene Beispiele. Der Kurstext behandelt das Negative von −128 nicht.</td></tr>
+        <tr><td>5 Ausgabe</td><td>4.3.2, Seiten 62–63: Verben<br>4.3.5, Seite 66: Literal und Bitmuster<br>4.3.7.2.1, Seiten 72–74: <code>%08b</code><br>4.3.7.2.2, Seite 77: Expertenwissen 4.12<br>4.2, Seiten 53–58: <code>fmt.Printf</code></td><td>Aus dem Kurstext stammen die Verben <code>%d</code>, <code>%b</code>, <code>%o</code>, <code>%O</code>, <code>%x</code>, <code>%X</code> und <code>%v</code>, <code>%08b</code> sowie <code>-0b1001</code> als Literal für −9. Dass <code>%b</code> eine negative Zahl als Betrag mit Minus ausgibt, steht im Expertenwissen 4.12.</td><td>Die Lektion ergänzt, dass die übrigen Verben der Tabelle eine negative Zahl ebenso ausgeben und das Minus bei <code>%08b</code> mitzählt.</td></tr>
+        <tr><td>6 Quiz</td><td>4.3.4 bis 4.3.8</td><td>Wertebereiche, Zweierkomplement und Überlauf stammen aus dem Kurstext.</td><td>Die vier Fragen sind eigene Beispiele.</td></tr>
+        <tr><td>7 Selbst ausprobieren</td><td>4.3.4 bis 4.3.8</td><td>Die Meldung des Compilers zu <code>127 + 1</code> entspricht der im Kurstext zu <code>200 + 80</code>.</td><td>Die vier Programme sind eigene Beispiele.</td></tr>
+      </table>
+      </div>
+
+      <h3>Wo das Thema im Kurstext noch vorkommt</h3>
+      <ul>
+        <li><strong>Abschnitt 2.2, Seiten 8–10, Speicherelemente:</strong> Wie eine Folge von Nullen und Einsen als Wert gelesen wird, hängt vom Typ ab. Lektion: <a href="go_k4_speichermodell_interaktiv.html">Speichermodell</a>.</li>
+        <li><strong>Abschnitt 2.3, Seiten 10–11, Wertebereich:</strong> Ein Zwischenergebnis kann zu groß für den Wertebereich sein. Lektion: <a href="go_k4_overflow_interaktiv.html#teilausdruecke">Überlauf bei Ganzzahlen</a>, Schritt 4.</li>
+        <li><strong>Abschnitt 3.3.3, Seiten 29–30, Variablen und Datentypen:</strong> Dort kommt der Typ <code>int</code> zum ersten Mal vor.</li>
+        <li><strong>Abschnitt 4.3.7.2, Seiten 72–78, Bit-Operatoren:</strong> Der Operator <code>^</code> kehrt alle Bits um. Lektionen <a href="go_k4_rechenwerk_interaktiv.html">Rechenwerk</a> und <a href="go_k4_bitverschiebung_interaktiv.html">Bitverschiebung</a>.</li>
+      </ul>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="8">Zurück zu Schritt 7</button>
+      <button type="button" class="knopf" data-gehe="0">Zum Anfang</button>
+    </div>
+  </section>
+
+  <a class="zurueck" href="../index.html">← Zurück zur Startseite</a>
+
+</div>
+
+<script src="../kurslotse.js"></script>
+<script src="../ausprobieren.js"></script>
+<script>
+(function () {
+  const el = id => document.getElementById(id);
+  const NL = '\n';
+  const MINUS = '−';                                              // typografisches Minus für den Text
+  const b8 = v => v.toString(2).padStart(8, '0');
+  const mitLuecke = v => b8(v).slice(0, 4) + ' ' + b8(v).slice(4);
+  const zahl = v => (v < 0 ? MINUS : '') + Math.abs(v);               // −5 statt -5 im Text
+
+  // ---------- Die Variable a, in Schritt 2, 3 und 5 dieselbe ----------
+  let B = 127;                                                         // das Bitmuster, 0 bis 255
+  let T = 'int8';                                                      // der Typ von a in Schritt 3 und 5
+  let letzte = null;                                                   // die letzte Rechnung in Schritt 3
+  let negiert = null;                                                  // das letzte Negieren in Schritt 2
+  const alsInt8 = v => v >= 128 ? v - 256 : v;
+  const wert = () => T === 'int8' ? alsInt8(B) : B;
+  const GRENZE = { int8: [-128, 127], uint8: [0, 255] };
+
+  // Wertigkeit von Bit j: bei int8 zählt Bit 7 −128
+  const wertigkeit = (j, typ) => (j === 7 && typ === 'int8') ? -128 : (1 << j);
+  function zeichneByte() {
+    document.querySelectorAll('table[data-byte]').forEach(t => {
+      const typ = t.dataset.byte === 'typ' ? T : t.dataset.byte;
+      let s = '<tr>';
+      for (let j = 7; j >= 0; j--) {
+        const w = wertigkeit(j, typ);
+        s += '<td class="gewicht' + (w < 0 ? ' neg' : '') + '">' + zahl(w) + '</td>';
+      }
+      s += '</tr><tr>';
+      for (let j = 7; j >= 0; j--) {
+        const an = (B >> j) & 1;
+        s += '<td><button type="button" class="bit' + (an ? ' an' : '') + '" data-bit="' + j + '" aria-label="Bit ' + j + ', Wertigkeit ' + wertigkeit(j, typ) + ', steht auf ' + an + '">' + an + '</button></td>';
+      }
+      t.innerHTML = s + '</tr>';
+    });
+  }
+  // Die Summe der Wertigkeiten aller Bits, die auf 1 stehen, als Text
+  function summe(typ) {
+    const teile = [];
+    for (let j = 7; j >= 0; j--) if ((B >> j) & 1) teile.push(wertigkeit(j, typ));
+    const v = typ === 'int8' ? alsInt8(B) : B;
+    if (!teile.length) return 'kein Bit steht auf 1, also 0';
+    return teile.map(zahl).join(' + ') + ' = ' + zahl(v);
+  }
+
+  // ---------- Schritt 1: passt der Wert in den Typ? ----------
+  const TYPEN = [
+    ['int8', '8', -(2n ** 7n), 2n ** 7n - 1n],
+    ['int16', '16', -(2n ** 15n), 2n ** 15n - 1n],
+    ['int32', '32', -(2n ** 31n), 2n ** 31n - 1n],
+    ['int64', '64', -(2n ** 63n), 2n ** 63n - 1n],
+    ['uint8', '8', 0n, 2n ** 8n - 1n],
+    ['uint16', '16', 0n, 2n ** 16n - 1n],
+    ['uint32', '32', 0n, 2n ** 32n - 1n],
+    ['uint64', '64', 0n, 2n ** 64n - 1n]
+  ];
+  const tausender = n => { const s = (n < 0n ? -n : n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.'); return (n < 0n ? MINUS : '') + s; };
+  const passt = (w, name) => { const t = TYPEN.find(x => x[0] === name); return w >= t[2] && w <= t[3]; };
+  let W1 = 42n, W1text = '42', W1fehler = '';
+  function liesW1(text) {
+    // Punkte nur als Trenner zwischen Dreiergruppen, Unterstriche wie in Go nur zwischen Ziffern
+    const s = text.trim().replace(/−/g, '-').replace(/\s/g, '');
+    if (!/^-?(\d+|\d{1,3}(\.\d{3})+|\d+(_\d+)+)$/.test(s)) return null;
+    return BigInt(s.replace(/[._]/g, ''));
+  }
+  function urteil1(w) {
+    if (passt(w, 'int32')) return 'Der Wert passt in int32. Im Normalfall nimmst du deshalb int, denn int hat mindestens 32 Bit.';
+    if (passt(w, 'int64')) return 'Der Wert passt nicht in 32 Bit, aber in int64. Du nimmst int64, denn int hat auf manchen Rechnern nur 32 Bit.';
+    if (passt(w, 'uint64')) return 'Der Wert passt nur in uint64. Für eine Zahl, mit der gerechnet wird, reicht kein Ganzzahl-Typ mit Vorzeichen.';
+    return 'Kein Ganzzahl-Typ von Go fasst diesen Wert.';
+  }
+  function intZeile(w, name, k32, k64) {
+    const p32 = passt(w, k32), p64 = passt(w, k64);
+    const ja = p32 ? 'ja' : p64 ? 'nur mit 64 Bit' : 'nein';
+    return '<tr class="' + (p32 ? 'passt' : p64 ? 'betont' : 'passtnicht') + '"><td><code>' + name + '</code></td><td>32 oder 64</td><td>wie <code>' + k32 + '</code> oder <code>' + k64 + '</code></td><td>' + ja + '</td></tr>';
+  }
+  function zeigeSchritt1() {
+    el('w1fehler').hidden = !W1fehler;
+    el('w1fehler').textContent = W1fehler;
+    el('passt1').innerHTML = TYPEN.map(t => {
+      const p = W1 >= t[2] && W1 <= t[3];
+      return '<tr class="' + (p ? 'passt' : 'passtnicht') + '"><td><code>' + t[0] + '</code></td><td>' + t[1] + '</td><td class="zahl">' + tausender(t[2]) + ' bis ' + tausender(t[3]) + '</td><td>' + (p ? 'ja' : 'nein') + '</td></tr>';
+    }).join('') + intZeile(W1, 'int', 'int32', 'int64') + intZeile(W1, 'uint', 'uint32', 'uint64');
+    el('rat1').textContent = 'Wert ' + tausender(W1) + ': ' + urteil1(W1);
+  }
+
+  // ---------- Schritt 3: der Zahlenkreis ----------
+  const C = 130, R = 92;
+  const winkel = p => (-90 + p * 360 / 256) * Math.PI / 180;
+  const pkt = (p, r) => [C + r * Math.cos(winkel(p)), C + r * Math.sin(winkel(p))];
+  const lese = p => T === 'int8' ? alsInt8(((p % 256) + 256) % 256) : ((p % 256) + 256) % 256;
+  function zeichneKreis() {
+    const naht = T === 'int8' ? 127.5 : 255.5;                          // zwischen 127 und 128 oder zwischen 255 und 0
+    let s = '<circle class="bahn" cx="' + C + '" cy="' + C + '" r="' + R + '"/>';
+    for (let p = 0; p < 256; p += 16) {
+      const a = pkt(p, R - 9), b = pkt(p, R + 9);
+      s += '<line class="strich" x1="' + a[0].toFixed(1) + '" y1="' + a[1].toFixed(1) + '" x2="' + b[0].toFixed(1) + '" y2="' + b[1].toFixed(1) + '"/>';
+    }
+    const beschrifte = (p, text) => {
+      const q = pkt(p, R + 22);
+      const anker = q[0] < C - 6 ? 'end' : q[0] > C + 6 ? 'start' : 'middle';
+      return '<text class="beschrift" x="' + q[0].toFixed(1) + '" y="' + (q[1] + 4).toFixed(1) + '" text-anchor="' + anker + '">' + text + '</text>';
+    };
+    const nahtP = T === 'int8' ? 128 : 0;
+    for (let p = 0; p < 256; p += 32) if (p !== nahtP) s += beschrifte(p, zahl(lese(p)));
+    s += beschrifte(naht - 5, zahl(lese(Math.floor(naht)))) + beschrifte(naht + 5, zahl(lese(Math.ceil(naht))));
+    const n1 = pkt(naht, R - 14), n2 = pkt(naht, R + 14);
+    s += '<line class="naht" x1="' + n1[0].toFixed(1) + '" y1="' + n1[1].toFixed(1) + '" x2="' + n2[0].toFixed(1) + '" y2="' + n2[1].toFixed(1) + '"/>';
+    const z = pkt(B, R - 16), d = pkt(B, R);
+    s += '<line class="zeiger" x1="' + C + '" y1="' + C + '" x2="' + z[0].toFixed(1) + '" y2="' + z[1].toFixed(1) + '"/>';
+    s += '<circle class="punkt" cx="' + d[0].toFixed(1) + '" cy="' + d[1].toFixed(1) + '" r="6"/>';
+    s += '<circle cx="' + C + '" cy="' + C + '" r="4" fill="#111827"/>';
+    s += '<text class="beschrift" x="' + C + '" y="' + (C + 22) + '" text-anchor="middle">a = ' + zahl(wert()) + '</text>';
+    el('kreis3').innerHTML = s;
+  }
+
+  // ---------- Schritt 5: die Verben ----------
+  const betrag = v => Math.abs(v);
+  const vz = v => v < 0 ? '-' : '';
+  const VERBEN = [
+    ['%d', 'dezimal', v => String(v)],
+    ['%b', 'binär, Betrag mit Minus davor', v => vz(v) + betrag(v).toString(2)],
+    ['%08b', 'binär auf acht Stellen, das Minus zählt mit', v => v < 0 ? '-' + betrag(v).toString(2).padStart(7, '0') : v.toString(2).padStart(8, '0')],
+    ['%o', 'oktal, ohne Präfix', v => vz(v) + betrag(v).toString(8)],
+    ['%O', 'oktal, mit Präfix 0o', v => vz(v) + '0o' + betrag(v).toString(8)],
+    ['%x', 'hexadezimal mit kleinen Buchstaben', v => vz(v) + betrag(v).toString(16)],
+    ['%X', 'hexadezimal mit großen Buchstaben', v => vz(v) + betrag(v).toString(16).toUpperCase()],
+    ['%v', 'im Standardformat des Typs, bei ganzen Zahlen dezimal', v => String(v)]
+  ];
+
+  function zeigeAlles() {
+    zeichneByte();
+    zeigeSchritt1();
+    el('lesart2').innerHTML = '<span class="name">Bitmuster</span><span>' + mitLuecke(B) + '</span>' +
+      '<span class="name">als uint8 gelesen</span><span>' + summe('uint8') + '</span>' +
+      '<span class="name">als int8 gelesen</span><span>' + summe('int8') + '</span>';
+    el('neg2').textContent = negiert ? negiert : 'Der Knopf „negieren“ kehrt alle Bits um und addiert 1. Hier steht dann, was dabei herausgekommen ist.';
+    document.querySelectorAll('[data-typ]').forEach(k => k.classList.toggle('aktiv', k.dataset.typ === T));
+    zeichneKreis();
+    el('wert3').innerHTML = 'a = <strong>' + zahl(wert()) + '</strong>';
+    el('ueber3').className = 'meldung' + (letzte && letzte.ueber ? ' ueber' : '');
+    el('ueber3').textContent = letzte ? letzte.satz : 'Wähle eine Rechnung. Hier steht dann, was sie ergeben hat.';
+    el('wert5').innerHTML = 'var a ' + T + ' = <strong>' + zahl(wert()) + '</strong>';
+    el('verben').innerHTML = VERBEN.map(v => '<tr><td><code>' + v[0] + '</code></td><td>' + v[1] + '</td><td class="zahl">' + v[2](wert()) + '</td></tr>').join('');
+    Kurslotse.standGeaendert();
+  }
+
+  // ---------- Reiter ----------
+  // Jede Stufe hat eine eigene Adresse, zum Beispiel …interaktiv.html#ueberlauf
+  const ANKER = ['stand', 'worum', 'typen', 'vorzeichen', 'ueberlauf', 'fallstricke', 'ausgabe', 'quiz', 'ausprobieren', 'kurstext'];
+  let aktuell = 0;                                                     // Nummer der sichtbaren Stufe
+  function zeigeStufe(nummer, nachOben) {
+    const gewechselt = nummer !== aktuell;
+    aktuell = nummer;
+    if (gewechselt) Kurslotse.schrittGewechselt();                     // die Antworten gehören zum Schritt davor
+    document.querySelectorAll('.stufe').forEach(s => s.classList.toggle('active', s.id === 'stufe-' + nummer));
+    document.querySelectorAll('.tab').forEach(k => k.classList.toggle('active', Number(k.dataset.stufe) === nummer));
+    if (nachOben) {
+      history.replaceState(null, '', '#' + ANKER[nummer]);
+      (function () { const r = document.querySelector('.tabs'); if (r && r.getBoundingClientRect().top < 0) r.scrollIntoView({ behavior: 'smooth', block: 'start' }); })();
+    }
+  }
+  const stufeAusAdresse = () => Math.max(0, ANKER.indexOf(location.hash.slice(1)));
+  window.addEventListener('hashchange', () => zeigeStufe(stufeAusAdresse(), false));
+
+  // ---------- Bedienung ----------
+  document.addEventListener('click', ev => {
+    const t = ev.target;
+    let k;
+    if ((k = t.closest('[data-stufe], [data-gehe]'))) {
+      zeigeStufe(Number(k.dataset.stufe !== undefined ? k.dataset.stufe : k.dataset.gehe), true);
+      return;
+    }
+    if ((k = t.closest('[data-w1]'))) {
+      W1text = k.dataset.w1; W1 = BigInt(W1text); W1fehler = '';
+      el('w1').value = W1text;
+    } else if ((k = t.closest('[data-bit]'))) {
+      B ^= 1 << Number(k.dataset.bit); letzte = null; negiert = null;
+    } else if ((k = t.closest('[data-wert]'))) {
+      B = Number(k.dataset.wert); letzte = null; negiert = null;
+    } else if ((k = t.closest('[data-typ]'))) {
+      T = k.dataset.typ; letzte = null;
+    } else if ((k = t.closest('[data-rand]'))) {
+      B = T === 'int8' ? (k.dataset.rand === 'max' ? 127 : 128) : (k.dataset.rand === 'max' ? 255 : 0);
+      letzte = null; negiert = null;
+    } else if ((k = t.closest('[data-neg]'))) {
+      const alt = alsInt8(B), umgekehrt = (~B) & 255;
+      B = (umgekehrt + 1) & 255;
+      const neu = alsInt8(B);
+      negiert = 'Aus ' + zahl(alt) + ', also ' + mitLuecke((alt + 256) % 256) + ', wird durch Umkehren ' + mitLuecke(umgekehrt) + '. ' +
+        (umgekehrt === 255 ? 'Plus 1 ergibt 1 0000 0000. Die vordere 1 hat in acht Bit keinen Platz und fällt weg, es bleibt 0000 0000. ' : 'Plus 1 ergibt ' + mitLuecke(B) + '. ') +
+        'Als int8 gelesen ist das ' + zahl(neu) + '.' + (alt === -128 ? ' Das ist wieder −128: +128 passt nicht in int8, zu −128 gibt es kein Gegenstück.' : '');
+      letzte = null;
+    } else if ((k = t.closest('[data-plus]'))) {
+      const d = Number(k.dataset.plus), alt = wert(), roh = alt + d;
+      B = (((B + d) % 256) + 256) % 256;
+      const neu = wert(), g = GRENZE[T], ueber = roh !== neu;
+      const rechnung = zahl(alt) + (d > 0 ? ' + ' : ' ' + MINUS + ' ') + Math.abs(d) + ' = ' + zahl(roh);
+      letzte = { ueber: ueber, satz: ueber
+        ? rechnung + ' passt nicht in ' + T + ', der Typ reicht von ' + zahl(g[0]) + ' bis ' + zahl(g[1]) + '. Die Rechnung läuft über die Naht. Es bleiben die acht rechten Bits ' + mitLuecke(B) + ', und die liest ' + T + ' als ' + zahl(neu) + '. Go meldet nichts.'
+        : rechnung + '. Das Ergebnis passt in ' + T + '.' };
+    } else return;
+    zeigeAlles();
+  });
+  el('w1').addEventListener('input', () => {
+    W1text = el('w1').value;
+    const w = liesW1(W1text);
+    if (w === null) { W1fehler = 'Gib eine ganze Zahl ein, zum Beispiel 300 oder -40. Punkte zwischen den Tausendern sind erlaubt.'; }
+    else { W1 = w; W1fehler = ''; }
+    zeigeSchritt1();
+    Kurslotse.standGeaendert();
+  });
+
+  // ---------- Schritt 7: selbst ausprobieren ----------
+  // Eingerückt mit einem Tabulator wie im Editor. Was Go 1.26 meldet oder ausgibt.
+  const PROG = zeilen => 'package main' + NL + NL + 'import "fmt"' + NL + NL + 'func main() {' + NL + zeilen.map(z => '\t' + z + NL).join('') + '}' + NL;
+  const probe = Ausprobieren.einrichten({
+    ziel: el('werkstatt'),
+    reiter: document.querySelector('.tab[data-stufe="8"]'),
+    fassungen: [
+      { name: 'Welcher Typ passt?', code: PROG(['var alter int = 42', 'var einwohner int64 = 8_200_000_000', 'var b byte = 200', 'fmt.Println(alter, einwohner, b)']), ergebnis: { ausgabe: '42 8200000000 200' + NL } },
+      { name: '127 + 1 mit int8', code: PROG(['var a int8 = 127', 'a = a + 1', 'fmt.Println(a)', 'fmt.Printf("%d %b %x\\n", a, a, a)']), ergebnis: { ausgabe: '-128' + NL + '-128 -10000000 -80' + NL } },
+      { name: 'Zu großer Wert', code: PROG(['var a int8 = 127 + 1', 'fmt.Println(a)']), ergebnis: { meldungen: ['.\\main.go:6:15: cannot use 127 + 1 (untyped int constant 128) as int8 value in variable declaration (overflows)'] } },
+      { name: 'Plätze ohne Vorzeichen', code: PROG(['var plaetze uint8 = 5', 'plaetze = plaetze - 7', 'fmt.Println(plaetze)']), ergebnis: { ausgabe: '254' + NL } }
+    ],
+    beiAenderung: () => { if (aktuell === 8) Kurslotse.standGeaendert(); }
+  });
+
+  // ---------- Schritt 6: Quiz ----------
+  // f: Frage, c: Code zur Frage, a: Antworten, r: Index der richtigen Antwort, l: Begründung
+  const FRAGEN = [
+    { f: 'Welchen Wertebereich hat der Typ int16?', a: ['−32.768 bis 32.767', '0 bis 65.535', '−32.767 bis 32.767', '−65.536 bis 65.535'], r: 0,
+      l: 'int16 hat 16 Bit und ein Vorzeichen: von −2^15 = −32.768 bis 2^15 − 1 = 32.767. 0 bis 65.535 ist der Wertebereich von uint16.' },
+    { f: 'Welchen Wert hat das Bitmuster 1000 0010 als int8?', a: ['130', '−2', '−126', '−130'], r: 2,
+      l: 'Das linke Bit zählt bei int8 −128, das Bit mit der Wertigkeit 2 zählt 2. −128 + 2 = −126. 130 wäre der Wert als uint8.' },
+    { f: 'Was gibt das Programm aus?', c: 'var t int8 = -100' + NL + 't = t - 30' + NL + 'fmt.Println(t)', a: ['-130', '126', '-128', 'Go übersetzt das Programm nicht.'], r: 1,
+      l: '−130 liegt unter dem kleinsten Wert von int8, −128. Die Rechnung läuft rückwärts über die Naht: −130 + 256 = 126. Go meldet nichts, denn die Rechnung findet erst beim Lauf statt.' },
+    { f: 'Welche Zeile übersetzt Go nicht? Die Zeile steht im Rumpf von main, danach folgt fmt.Println(a).', a: ['var a int8 = -128', 'var a int8 = 0x7f', 'var a uint8 = -1', 'var a int16 = 200'], r: 2,
+      l: 'uint8 hat kein Vorzeichen und kann −1 nicht darstellen. Go meldet: cannot use -1 (untyped int constant) as uint8 value in variable declaration (overflows). −128 und 0x7f, also 127, passen in int8, 200 passt in int16.' }
+  ];
+  const Q = { wahl: [] };
+  const escQ = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  function zeichneQuiz() {
+    el('quiz').innerHTML = FRAGEN.map((q, i) => {
+      const w = Q.wahl[i];
+      return '<div class="qfrage"><h3>Frage ' + (i + 1) + ': ' + escQ(q.f) + '</h3>' + (q.c ? '<pre>' + escQ(q.c) + '</pre>' : '') + '<div class="qwahl">' +
+        q.a.map((t, k) => '<button type="button" data-frage="' + i + '" data-antwort="' + k + '" class="' + (w === undefined ? '' : k === q.r ? 'richtig' : k === w ? 'falsch' : '') + '"' + (w === undefined ? '' : ' disabled') + '>' + 'ABCD'[k] + ') ' + escQ(t) + '</button>').join('') + '</div>' +
+        (w === undefined ? '' : '<div class="qloesung">' + (w === q.r ? 'Richtig. ' : 'Falsch, richtig ist ' + 'ABCD'[q.r] + '. ') + escQ(q.l) + '</div>') + '</div>';
+    }).join('');
+  }
+  el('quiz').addEventListener('click', ev => {
+    const k = ev.target.closest('[data-frage]');
+    if (!k || Q.wahl[k.dataset.frage] !== undefined) return;
+    Q.wahl[k.dataset.frage] = Number(k.dataset.antwort);
+    zeichneQuiz();
+    Kurslotse.standGeaendert();
+  });
+  function quizStand() {
+    const t = ['Der Schritt zeigt vier Fragen mit je vier Antworten. Nach einem Klick auf eine Antwort steht darunter, ob sie stimmt und warum. Eine Antwort lässt sich nicht ändern, bis die Seite neu geladen wird.'];
+    FRAGEN.forEach((q, i) => {
+      const w = Q.wahl[i];
+      t.push('Frage ' + (i + 1) + ': ' + q.f + (q.c ? ' Code: ' + q.c.split(NL).join(' ; ') : '') + ' Antworten: ' + q.a.map((x, k) => 'ABCD'[k] + ') ' + x).join(', ') + '. ' +
+        (w === undefined ? 'Noch nicht beantwortet. Die Lösung nennt die Leiste nicht, sie gibt einen Hinweis.' : 'Gewählt: ' + 'ABCD'[w] + ', ' + (w === q.r ? 'richtig.' : 'falsch, richtig ist ' + 'ABCD'[q.r] + '.') + ' Begründung auf der Seite: ' + q.l));
+    });
+    return t;
+  }
+  zeichneQuiz();
+
+  // ---------- Kurslotse ----------
+  // Der Dialog selbst steht in kurslotse.js. Hier steht, was nur diese Seite weiß.
+  const SCHRITTE = ['Wo wir stehen', 'Worum es geht', 'Schritt 1: Typen und Wertebereiche', 'Schritt 2: Vorzeichen', 'Schritt 3: Überlauf', 'Schritt 4: Fallstricke', 'Schritt 5: Ausgabe', 'Schritt 6: Quiz', 'Schritt 7: Selbst ausprobieren', 'Schritt 8: Bezug zum Kurstext'];
+
+  // Der Stand der Demo in Sätzen, wie ihn das Sprachmodell lesen soll
+  function stand() {
+    if (aktuell === 0) return ['Dieser Schritt hat keine Demo. Er stellt drei Fragen zum Vorwissen aus der Lektion „Bytes und Zeichen“, jede mit einer aufklappbaren Auflösung.'];
+    if (aktuell === 1) return ['Dieser Schritt hat keine Demo. In diesem Schritt lässt sich nichts ausprobieren.'];
+    if (aktuell === 5) return ['Dieser Schritt hat keine Demo. Er zeigt vier feste Programme, jedes mit einer aufklappbaren Auflösung.'];
+    if (aktuell === 7) return quizStand();
+    if (aktuell === 8) return probe.stand();
+    if (aktuell === 9) return ['Dieser Schritt hat keine Demo. Er ordnet die Schritte der Lektion dem Kurstext zu.'];
+    if (aktuell === 2) {
+      const t = ['Im Feld „Eigener Wert“ steht: ' + W1text + '.'];
+      if (W1fehler) t.push('Die Seite sagt dazu: ' + W1fehler + ' Die Tabelle zeigt noch den letzten gültigen Wert ' + W1.toString() + '.');
+      t.push('Die Tabelle prüft den Wert ' + W1.toString() + '. Er passt in: ' + (TYPEN.filter(x => W1 >= x[2] && W1 <= x[3]).map(x => x[0]).join(', ') || 'keinen der Typen mit fester Bitzahl') + '. Diese Zeilen sind grün hinterlegt, die übrigen grau.');
+      t.push('Zeile int: ' + (passt(W1, 'int32') ? 'ja' : passt(W1, 'int64') ? 'nur mit 64 Bit, gelb hinterlegt' : 'nein') + '. Zeile uint: ' + (passt(W1, 'uint32') ? 'ja' : passt(W1, 'uint64') ? 'nur mit 64 Bit, gelb hinterlegt' : 'nein') + '.');
+      t.push('Unter der Tabelle sagt die Seite: ' + urteil1(W1));
+      return t;
+    }
+    const t = ['Die Variable a hat das Bitmuster ' + mitLuecke(B) + '. Als uint8 gelesen ist das ' + B + ', als int8 gelesen ' + alsInt8(B) + '.'];
+    if (aktuell === 3) {
+      t.push('Über den Bits stehen die Wertigkeiten bei int8: -128, 64, 32, 16, 8, 4, 2, 1. Grün hinterlegt sind die Bits, die auf 1 stehen.');
+      t.push('Der Kasten zeigt: als uint8 gelesen ' + summe('uint8').replace(/−/g, '-') + '; als int8 gelesen ' + summe('int8').replace(/−/g, '-') + '.');
+      t.push(negiert ? 'Das letzte Negieren: ' + negiert.replace(/−/g, '-') : 'Der Student hat in diesem Schritt noch nicht negiert.');
+    }
+    if (aktuell === 4) {
+      t.push('Gewählter Typ von a: ' + T + '. a hat damit den Wert ' + wert() + '. Der Typ reicht von ' + GRENZE[T][0] + ' bis ' + GRENZE[T][1] + '.');
+      t.push('Der Zahlenkreis, ein Modell, zeigt mit dem Zeiger auf ' + wert() + '. Die rote Naht liegt ' + (T === 'int8' ? 'unten, zwischen 127 und -128' : 'oben, zwischen 255 und 0') + '.');
+      t.push(letzte ? 'Die letzte Rechnung: ' + letzte.satz.replace(/−/g, '-') : 'Der Student hat in diesem Schritt noch nicht gerechnet.');
+    }
+    if (aktuell === 6) {
+      t.push('Gewählter Typ von a: ' + T + ', Wert ' + wert() + '.');
+      t.push('Die Tabelle der Verben zeigt für a: ' + VERBEN.map(v => v[0] + ' ergibt ' + v[2](wert())).join(', ') + '.');
+    }
+    return t;
+  }
+  // Der Stand in einer Zeile, sie steht über dem Eingabefeld des Dialogs
+  function kurz() {
+    if (aktuell === 8) return probe.kurz();
+    if (aktuell === 7) return Q.wahl.filter(w => w !== undefined).length + ' von ' + FRAGEN.length + ' Fragen beantwortet';
+    if (aktuell === 2) return 'Wert ' + W1.toString();
+    if (aktuell === 3) return 'a = ' + mitLuecke(B) + ', als int8 ' + alsInt8(B) + ', als uint8 ' + B;
+    if (aktuell === 4 || aktuell === 6) return 'a ist ' + T + ', a = ' + wert() + ' = ' + mitLuecke(B);
+    return '';
+  }
+
+  zeigeAlles();
+  zeigeStufe(stufeAusAdresse(), false);
+  Kurslotse.einrichten({
+    titel: 'Ganzzahlen in Go: Typen, Vorzeichen, Überlauf',
+    thema: 'Ganzzahl-Typen, Zweierkomplement und Überlauf',
+    bezug: 'Kurstext v3.0.6, Abschnitt 4.3.4, Seite 63, Abschnitt 4.3.5, Seiten 64–66, Abschnitt 4.3.6, Seiten 66–68, und Abschnitt 4.3.8, Seiten 78–84',
+    beschreibung: '../kurslotse/kap4-primitive-datentypen/go_k4_ganzzahlen_typen_interaktiv.md',
+    reiter: () => ANKER[aktuell],
+    schritt: () => SCHRITTE[aktuell],
+    sichtbar: () => el('stufe-' + aktuell),
+    stand: stand,
+    kurz: kurz,
+    beispiel: 'Warum wird aus 127 + 1 hier −128?'
+  });
+})();
+</script>
+</body>
+</html>

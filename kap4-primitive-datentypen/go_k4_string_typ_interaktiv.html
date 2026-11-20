@@ -1,0 +1,1018 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="abschnitt" content="4.6">
+  <title>Strings in Go</title>
+  <link rel="stylesheet" href="../stil.css">
+  <style>
+    :root { --bg:#f7f9fc;--card:#fff;--text:#1f2937;--muted:#4b5563;--line:#e5e7eb;--accent:#0f766e;--ein:#0f766e;--ein-bg:#d1fae5;--mehr:#b45309;--mehr-bg:#ffedd5;--wahl:#1e40af;--wahl-bg:#dbeafe;--rot:#dc2626;--highlight:#fef3c7;--aktiv:#fbbf24;--aktiv-bg:#fef3c7; }
+    .container { max-width:1200px; }
+    .hero p { opacity:.96; }
+    h3 { margin:18px 0 8px; }
+    code { color:inherit;font-family:Consolas,"Courier New",monospace;font-size:.92rem; }
+    pre { margin:10px 0;background:#1e293b;color:#e2e8f0;border-radius:8px;padding:14px;font-family:Consolas,monospace;font-size:.95rem;line-height:1.5;white-space:pre;overflow-x:auto; }
+    .hinweis { margin:12px 0; }
+    .frage { border-left:4px solid #1e40af;background:#eff6ff;border-radius:8px;padding:12px 14px;margin:12px 0; }
+    .frage ol { margin:6px 0 0; }
+    button { border:1px solid var(--line);border-radius:8px;padding:9px 14px;font-weight:600;cursor:pointer;font-size:.95rem;background:#f3f4f6;color:#111827;font-family:inherit; }
+    button:hover { background:#e5e7eb; }
+    button.code:hover { background:#374151; }
+    button.aktiv { background:var(--accent);color:#fff;border-color:var(--accent); }
+    button:disabled { opacity:.5;cursor:default; }
+    button.code { font-family:Consolas,monospace; }
+    button:focus-visible,a:focus-visible,input:focus-visible { outline:2px solid var(--accent);outline-offset:2px; }
+    input[type=text] { border:1px solid #9ca3af;border-radius:8px;padding:8px 10px;font-family:Consolas,"Courier New",monospace;font-size:1.02rem;width:100%;max-width:22em;background:#fff; }
+    input.kurz { max-width:11em; }
+    .zeile { display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0; }
+    .zeile .name { color:var(--muted);font-size:.95rem; }
+    .rahmen { display:flex;align-items:center;gap:4px;flex:1 1 16em;max-width:30em;font-family:Consolas,"Courier New",monospace;font-size:1.3rem;font-weight:700; }
+    .tabellenrahmen { overflow-x:auto; }
+    table.text { margin:12px 0;font-size:.95rem; }
+    table.text th,table.text td { vertical-align:top; }
+    table.text th { font-weight:600; }
+    table.text td.zahl { font-family:Consolas,monospace;white-space:nowrap; }
+    table.text td.aus { font-family:Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere; }
+    .anzeige { display:grid;grid-template-columns:auto 1fr;gap:6px 16px;background:#f8fafc;border:1px solid var(--line);border-radius:8px;padding:14px;font-family:Consolas,monospace;font-size:1.02rem;margin:10px 0;overflow-wrap:anywhere; }
+    .anzeige .name { color:var(--muted);font-size:.95rem; }
+    .meldung { padding:10px 14px;border-radius:8px;border-left:4px solid var(--accent);background:#f0fdfa;margin:10px 0; }
+    .meldung.fehler { border-left-color:var(--rot);background:#fef2f2; }
+    .konsole { background:#111827;color:#f9fafb;border-radius:8px;padding:10px 14px;font-family:Consolas,"Courier New",monospace;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:8;min-height:1.6em;margin:8px 0; }
+    .konsole .steuer { color:#fbbf24; }
+    .legende { color:var(--muted);font-size:.88rem;text-align:center;margin-top:8px; }
+
+    /* Schritt 2, 3: der String als Reihe von Bytes */
+    .feld { padding:16px;background:#f8fafc;border:1px solid var(--line);border-radius:10px;margin:12px 0;overflow-x:auto; }
+    .reihe { display:grid;gap:6px;width:max-content;margin:0 auto;align-items:stretch; }
+    .zeilenname { color:var(--muted);font-size:.85rem;display:flex;align-items:center;justify-content:flex-end;padding-right:8px;white-space:nowrap; }
+    button.zeichen { border-radius:8px;padding:4px 2px;text-align:center;border:2px solid var(--ein);background:var(--ein-bg);font-weight:400;display:flex;flex-direction:column;align-items:center; }
+    button.zeichen.mehr { border-color:var(--mehr);background:var(--mehr-bg); }
+    button.zeichen.wahl { box-shadow:0 0 0 3px var(--wahl); }
+    .zeichen .glyphe { font-size:1.5rem;line-height:1.2;font-weight:700;font-family:Consolas,monospace; }
+    .zeichen .nummer { font-family:Consolas,monospace;font-size:.72rem;color:var(--muted); }
+    button.byte { display:flex;flex-direction:column;align-items:center;justify-content:center;width:54px;padding:6px 0;font-family:Consolas,monospace;background:#fff;border:2px solid #cbd5e1;border-radius:8px; }
+    button.byte .dez { font-size:1.2rem;font-weight:700; }
+    button.byte .hex { font-size:.75rem;color:var(--muted); }
+    button.byte.wahl { background:var(--wahl-bg);border-color:var(--wahl); }
+    .index { text-align:center;font-family:Consolas,monospace;font-size:1rem;font-weight:700;color:var(--muted); }
+    .index.wahl { color:var(--wahl); }
+    .farbe { display:inline-block;width:12px;height:12px;border-radius:3px;margin:0 4px 0 12px;vertical-align:-1px; }
+
+    /* Schritt 4: zwei Strings Zeichen für Zeichen */
+    table.vergleich { width:auto;border-collapse:separate;border-spacing:4px;margin:10px auto;font-family:Consolas,monospace; }
+    table.vergleich th,table.vergleich td { border:0;text-align:center;padding:4px 6px;background:#fff;border-radius:6px; }
+    table.vergleich th { color:var(--muted);font-weight:400;background:none;text-align:right; }
+    table.vergleich td.z { font-size:1.2rem;font-weight:700;border:1px solid var(--line); }
+    table.vergleich td.nr { font-size:.75rem;color:var(--muted); }
+    table.vergleich td.gleich { background:#f1f5f9; }
+    table.vergleich td.entscheidet { background:var(--highlight);border-color:var(--aktiv); }
+
+    /* Schritt 5: Programm mit Zeilennummern und die Variablen als Kästen */
+    .programm { margin:12px 0;background:#1e293b;border-radius:8px;padding:10px 0;font-family:Consolas,"Courier New",monospace;font-size:1rem;line-height:1.7;list-style:none;overflow-x:auto; }
+    .programm li { margin:0;padding:1px 14px 1px 0;color:#e2e8f0;border-left:4px solid transparent;white-space:pre; }
+    .programm li .nr { display:inline-block;width:2.6em;padding-right:.9em;text-align:right;color:#64748b;user-select:none; }
+    .programm li.war { border-left-color:#34d399; }
+    .programm li.aktuell { background:#334155;border-left-color:var(--aktiv);font-weight:700; }
+    .speicher { display:flex;flex-wrap:wrap;gap:10px;margin:12px 0; }
+    .speicher .kasten { min-width:170px;display:flex;justify-content:space-between;gap:14px;background:#fff;border:2px solid var(--wahl);border-radius:8px;padding:8px 12px;font-family:Consolas,"Courier New",monospace;font-size:1.05rem; }
+    .speicher .kasten.neu { background:var(--aktiv-bg);border-color:var(--aktiv); }
+    .speicher .kasten.leer { border-style:dashed;border-color:#9ca3af;color:var(--muted); }
+
+    /* Quiz in Schritt 7 */
+    .qfrage { border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:12px 0;background:#fff; }
+    .qfrage h3 { margin:0 0 8px;font-size:1rem; }
+    .qwahl { display:grid;gap:6px; }
+    .qwahl button { text-align:left;font-weight:400; }
+    .qwahl button.richtig { background:var(--ein-bg);border-color:var(--ein); }
+    .qwahl button.falsch { background:#fef2f2;border-color:var(--rot); }
+    .qloesung { margin-top:8px;padding:8px 12px;border-radius:8px;background:#f8fafc;border-left:4px solid var(--accent); }
+    @media (max-width:600px) {
+      .feld { padding:10px 6px; }
+      button.byte { width:44px; }
+      button.byte .dez { font-size:1rem; }
+      .zeichen .glyphe { font-size:1.2rem; }
+      table.text th,table.text td { padding:6px 6px; }
+      .rahmen { font-size:1.1rem; }
+      .anzeige { grid-template-columns:1fr;gap:2px; }
+      .anzeige .name { margin-top:6px; }
+    }
+
+    /* Reiter und Stufen: sichtbar ist immer nur eine Stufe */
+    .tabs { display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px; }
+    .tab:hover { background:#ecfdf5; }
+    .tab.active { background:var(--accent);color:#fff;border-color:var(--accent); }
+    .stufe { display:none; }
+    .stufe.active { display:block; }
+    .nav { display:flex;justify-content:space-between;gap:10px;margin:6px 0 18px; }
+    .zurueck { display:inline-block;margin:4px 0 24px;color:var(--muted);font-size:.95rem; }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <div class="hero">
+    <h1>Strings</h1>
+    <p>Ein String ist eine Folge von Zeichen. Diese Lektion zeigt, wie du einen String im Quelltext schreibst, wie er als Reihe von Bytes im Speicher liegt und wie du Strings verkettest, vergleichst und ausgibst.</p>
+  </div>
+
+  <div class="tabs" id="tabs">
+    <button type="button" class="tab active" data-stufe="0">Wo wir stehen</button>
+    <button type="button" class="tab" data-stufe="1">Worum es geht</button>
+    <button type="button" class="tab" data-stufe="2">1 Literale</button>
+    <button type="button" class="tab" data-stufe="3">2 Eine Reihe von Bytes</button>
+    <button type="button" class="tab" data-stufe="4">3 UTF-8</button>
+    <button type="button" class="tab" data-stufe="5">4 Verketten und vergleichen</button>
+    <button type="button" class="tab" data-stufe="6">5 Unveränderbar</button>
+    <button type="button" class="tab" data-stufe="7">6 Ausgabe</button>
+    <button type="button" class="tab" data-stufe="8">7 Quiz</button>
+    <button type="button" class="tab" data-stufe="9">8 Selbst ausprobieren</button>
+    <button type="button" class="tab" data-stufe="10">9 Bezug zum Kurstext</button>
+  </div>
+
+  <section class="stufe active" id="stufe-0">
+    <div class="card">
+      <h2>Wo wir stehen</h2>
+      <p>Diese Lektion baut auf zwei früheren Lektionen auf. Beantworte die drei Fragen, bevor du weitergehst. Fällt dir eine Antwort nicht ein, führt dich der Hinweis zur passenden Lektion.</p>
+      <div class="frage"><strong>Was du schon kennst</strong>
+        <ol>
+          <li>Welche Nummer hat der Buchstabe A in ASCII?
+            <details><summary>Auflösung</summary>65. Die Großbuchstaben A bis Z haben die Nummern 65 bis 90, die Kleinbuchstaben liegen 32 darüber. Das zeigt die Lektion <a href="go_k4_bytes_zeichen_interaktiv.html#zeichen">Bytes und Zeichen</a> in Schritt 4.</details></li>
+          <li><code>b</code> hat den Typ <code>byte</code> und den Wert 66. Was gibt <code>fmt.Printf("%c", b)</code> aus?
+            <details><summary>Auflösung</summary><code>B</code>. Das Verb <code>%c</code> gibt das Zeichen mit dieser Nummer aus, <code>fmt.Println(b)</code> dagegen die Zahl 66. Auch das zeigt die Lektion <a href="go_k4_bytes_zeichen_interaktiv.html#ausgabe">Bytes und Zeichen</a>.</details></li>
+          <li>Welchen Typ und welchen Wert hat der Ausdruck <code>7 &lt; 3</code>?
+            <details><summary>Auflösung</summary>Den Typ <code>bool</code> und den Wert <code>false</code>. Jeder Vergleich liefert einen Wahrheitswert. Das zeigt die Lektion <a href="go_k4_wahrheitswerte_interaktiv.html">Wahrheitswerte</a>.</details></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" disabled>Zurück</button>
+      <button type="button" class="knopf aktiv" data-gehe="1">Weiter zu „Worum es geht“</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-1">
+    <div class="card">
+      <h2>Worum es geht</h2>
+      <p>Ein Wert vom Typ <code>string</code> ist eine Folge von Zeichen beliebiger Länge, zum Beispiel <code>Guten Morgen</code>. Im Speicher liegt er als Reihe von Bytes. Anders als bei <code>byte</code> oder <code>int</code> ist die Größe eines Strings nicht fest. Sie hängt vom Text ab.</p>
+
+      <h3>Wie die Lektion vorgeht</h3>
+      <p>Die Lektion hat acht Schritte:</p>
+      <ul>
+        <li><strong>Schritt 1, Literale:</strong> wie du einen String im Quelltext schreibst und was der Backslash darin bewirkt.</li>
+        <li><strong>Schritt 2, Eine Reihe von Bytes:</strong> wie ein String im Speicher liegt, was <code>len</code> zählt und was <code>s[i]</code> liefert.</li>
+        <li><strong>Schritt 3, UTF-8:</strong> warum <code>"Tür"</code> drei Zeichen, aber vier Bytes hat.</li>
+        <li><strong>Schritt 4, Verketten und vergleichen:</strong> die Operatoren <code>+</code>, <code>==</code>, <code>&lt;</code> und ihre Verwandten.</li>
+        <li><strong>Schritt 5, Unveränderbar:</strong> warum sich ein String nicht ändern lässt.</li>
+        <li><strong>Schritt 6, Ausgabe:</strong> wie <code>fmt.Printf</code> einen String ausgibt.</li>
+        <li><strong>Schritt 7, Quiz:</strong> vier Fragen zu dieser Lektion.</li>
+        <li><strong>Schritt 8, Selbst ausprobieren:</strong> kleine Programme, die du änderst und ausführst.</li>
+      </ul>
+      <p>Die Schritte 2, 3 und 6 zeigen immer denselben String. Was du in einem dieser Schritte einstellst, siehst du auch in den anderen.</p>
+
+      <div class="hinweis">Auf dieser HTML-Seite läuft kein Go, der Browser rechnet. Die Programme und ihre Ausgaben sind mit Go 1.26 geprüft.</div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="0">Zurück zu „Wo wir stehen“</button>
+      <button type="button" class="knopf aktiv" data-gehe="2">Weiter zu Schritt 1</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-2">
+    <div class="card">
+      <h2>Schritt 1: Literale</h2>
+      <p>Ein String-Literal ist ein String, der direkt im Quelltext steht. Go kennt dafür zwei Formen.</p>
+
+      <h3>Das interpretierte String-Literal</h3>
+      <p>Es steht zwischen doppelten Anführungszeichen, zum Beispiel <code>"Guten Morgen"</code>. Darin hat der Backslash <code>\</code> eine besondere Bedeutung: Er ist das Escape-Zeichen. Zusammen mit dem folgenden Zeichen bildet er eine Escape-Sequenz, die im Wert für ein einziges Zeichen steht.</p>
+      <div class="tabellenrahmen">
+      <table class="text">
+        <thead><tr><th>Escape-Sequenz</th><th>Zeichen im Wert</th></tr></thead>
+        <tbody>
+          <tr><td class="zahl">\n</td><td>Zeilenumbruch</td></tr>
+          <tr><td class="zahl">\t</td><td>Tabulator</td></tr>
+          <tr><td class="zahl">\\</td><td>ein Backslash</td></tr>
+          <tr><td class="zahl">\"</td><td>ein doppeltes Anführungszeichen</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p>Seltene Steuerzeichen schreibt man mit <code>\a</code>, <code>\b</code>, <code>\f</code>, <code>\r</code> und <code>\v</code>.</p>
+
+      <h3>Zeichen über ihre Nummer</h3>
+      <p>Jedes Zeichen hat im Zeichensatz Unicode eine Nummer. Schritt 3 erklärt diesen Zeichensatz genauer. In einem interpretierten String-Literal schreibst du diese Nummer hexadezimal mit vier Ziffern hinter <code>\u</code> oder mit acht Ziffern hinter <code>\U</code>. Eine kürzere Nummer füllst du vorn mit Nullen auf. Das ü hat die Nummer fc, deshalb ist <code>"T\u00fcr"</code> derselbe String wie <code>"Tür"</code>. Der Smiley 😀 hat die fünfstellige Nummer 1f600 und braucht deshalb <code>\U</code>: <code>"\U0001f600"</code>.</p>
+      <p>Daneben kennt Go zwei Escape-Sequenzen, die ein einzelnes Byte über seine Nummer angeben: <code>\x</code> mit zwei Hexadezimalziffern und <code>\</code> mit drei Oktalziffern. <code>"\x41"</code> und <code>"\101"</code> ergeben beide den String <code>"A"</code>. Der Kurstext zeigt diese beiden Formen nicht, und die Demo unten liest sie nicht.</p>
+      <p>Mit manchen Zeichen beginnt keine Escape-Sequenz, zum Beispiel mit d. Folgt ein solches Zeichen auf den Backslash, übersetzt Go das Programm nicht. Bei <code>"C:\daten"</code> meldet der Compiler <code>unknown escape</code>.</p>
+
+      <h3>Das rohe String-Literal</h3>
+      <p>Es steht zwischen zwei Backquotes, zum Beispiel <code>`Guten Morgen`</code>. Darin gibt es keine Escape-Sequenzen: Jedes Zeichen kommt genau so in den Wert, wie es dasteht, auch <code>\</code> und <code>"</code>. Nur der Backquote selbst kann darin nicht vorkommen, weil er das Literal beendet. Ein rohes Literal darf auch über mehrere Zeilen gehen.</p>
+      <div class="hinweis">Der Backquote <code>`</code> ist das Akzentzeichen über dem è, nicht der Apostroph. Auf einer deutschen Tastatur drückst du die Umschalttaste und die Akzenttaste zusammen, danach die Leertaste.</div>
+      <p>Beide Formen sind nur Schreibweisen. Im Speicher steht der Wert, und ihm sieht man nicht mehr an, aus welchem Literal er stammt. Das kennst du von Zahlen: <code>65</code> und <code>0x41</code> sind zwei Literale mit demselben Wert.</p>
+
+      <h3>Ausprobieren: vom Literal zum Wert</h3>
+      <div class="zeile"><span class="name">Form:</span>
+        <button type="button" data-art="i">interpretiert "…"</button>
+        <button type="button" data-art="r">roh `…`</button>
+      </div>
+      <div class="zeile">
+        <span class="rahmen"><span id="auf1">"</span><input type="text" id="lit" maxlength="40" spellcheck="false" autocomplete="off" aria-label="Inhalt des Literals"><span id="zu1">"</span></span>
+        <button type="button" class="knopf aktiv" id="lesen">lesen</button>
+      </div>
+      <div class="zeile" id="lit-bsp"><span class="name">Beispiele:</span></div>
+      <div class="meldung" id="urteil1"></div>
+      <div id="ergebnis1">
+        <p>So gibt <code>fmt.Println(s)</code> den Wert aus:</p>
+        <div class="konsole" id="konsole1"></div>
+        <div class="anzeige" id="anz1"></div>
+      </div>
+
+      <div class="frage"><strong>Teste dich</strong>
+        <ol>
+          <li>Wie viele Bytes hat der Wert des Literals <code>"x\\ny"</code>?
+            <details><summary>Auflösung</summary>4: x, ein Backslash, n und y. <code>\\</code> steht für einen einzigen Backslash. Das <code>n</code> dahinter ist ein gewöhnlicher Buchstabe, denn der Backslash davor ist schon verbraucht.</details></li>
+          <li>Wie schreibst du den Wert <code>Pfad: "D:\daten"</code> als rohes String-Literal?
+            <details><summary>Auflösung</summary><code>`Pfad: "D:\daten"`</code>. Im rohen Literal stehen Anführungszeichen und Backslash so da, wie sie im Wert stehen sollen. Als interpretiertes Literal hieße es <code>"Pfad: \"D:\\daten\""</code>.</details></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="1">Zurück zu „Worum es geht“</button>
+      <button type="button" class="knopf aktiv" data-gehe="3">Weiter zu Schritt 2</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-3">
+    <div class="card">
+      <h2>Schritt 2: Eine Reihe von Bytes</h2>
+      <p>Im Speicher ist ein String eine Reihe von Bytes. Besteht er nur aus ASCII-Zeichen, belegt jedes Zeichen ein Byte, und das Byte enthält die Nummer des Zeichens. <code>"Abo"</code> besteht so aus den drei Bytes 65, 98 und 111. Der leere String <code>""</code> enthält kein einziges Byte.</p>
+
+      <h3>Die Länge mit len</h3>
+      <p>Die eingebaute Funktion <code>len</code> liefert die Länge eines Strings in Bytes als Wert vom Typ <code>int</code>. <code>len("Abo")</code> ergibt 3.</p>
+
+      <h3>Ein Byte mit dem Index-Ausdruck</h3>
+      <p>Mit <code>s[i]</code> greifst du auf ein einzelnes Byte zu. Die Zahl in den eckigen Klammern heißt Index. Das erste Byte hat den Index 0, bei n Bytes hat das letzte den Index n − 1. Der Wert von <code>s[i]</code> hat den Typ <code>byte</code>. Er ist also eine Zahl und kein String:</p>
+      <pre>var s string = "Abo"
+fmt.Println(len(s))        // 3
+fmt.Println(s[0], s[2])    // 65 111
+fmt.Printf("%c\n", s[0])   // A</pre>
+      <p>Weil <code>s[0]</code> ein Byte ist, übersetzt Go <code>var x string = s[0]</code> nicht und meldet <code>cannot use s[0] (value of type byte) as string value in variable declaration</code>. Einen Index hinter dem letzten Byte, etwa <code>s[3]</code>, übersetzt Go zwar. Das Programm bricht beim Ausführen aber ab: <code>panic: runtime error: index out of range [3] with length 3</code>.</p>
+
+      <h3>Ausprobieren: Bytes auswählen</h3>
+      <div class="zeile">
+        <input type="text" id="eingabe2" class="kurz" maxlength="16" spellcheck="false" autocomplete="off" aria-label="String s">
+        <button type="button" class="knopf aktiv" data-uebernehmen="eingabe2">anzeigen</button>
+      </div>
+      <div class="zeile" id="bsp2"><span class="name">Beispiele:</span></div>
+      <div class="feld">
+        <div class="reihe" data-reihe></div>
+        <div class="legende">Ein Klick auf ein Byte wählt es aus. Über jedem Byte steht das Zeichen, zu dem es gehört, darunter sein Index.</div>
+      </div>
+      <div class="anzeige" id="anz2"></div>
+      <div id="meldung2"></div>
+
+      <div class="frage"><strong>Teste dich</strong>
+        <ol>
+          <li>Der String <code>s</code> ist <code>"Kino"</code>. Welchen Wert hat <code>len(s)</code>, welchen Index hat das letzte Byte, und welchen Wert hat <code>s[0]</code>?
+            <details><summary>Auflösung</summary><code>len(s)</code> ist 4, das letzte Byte hat den Index 3. <code>s[0]</code> ist das K mit der Nummer 75, denn K ist der elfte Buchstabe: 65 + 10 = 75.</details></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="2">Zurück zu Schritt 1</button>
+      <button type="button" class="knopf aktiv" data-gehe="4">Weiter zu Schritt 3</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-4">
+    <div class="card">
+      <h2>Schritt 3: UTF-8</h2>
+      <p>Für ein ü reicht ASCII nicht aus. Go arbeitet deshalb mit dem Zeichensatz Unicode. Er ordnet über 120.000 Zeichen eine Nummer zu, und seine ersten 128 Nummern stimmen mit ASCII überein. In Go heißt die Nummer eines Zeichens auch <em>rune</em>.</p>
+      <div class="tabellenrahmen">
+      <table class="text">
+        <thead><tr><th>Zeichen</th><th>Nummer</th><th>hexadezimal</th><th>Bytes in UTF-8</th></tr></thead>
+        <tbody>
+          <tr><td><code>A</code></td><td class="zahl">65</td><td class="zahl">41</td><td>1</td></tr>
+          <tr><td><code>ü</code></td><td class="zahl">252</td><td class="zahl">fc</td><td>2</td></tr>
+          <tr><td><code>ß</code></td><td class="zahl">223</td><td class="zahl">df</td><td>2</td></tr>
+          <tr><td><code>€</code></td><td class="zahl">8364</td><td class="zahl">20ac</td><td>3</td></tr>
+          <tr><td><code>😀</code></td><td class="zahl">128512</td><td class="zahl">1f600</td><td>4</td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <h3>Wie die Nummer in den String kommt</h3>
+      <p>Wie die Nummer eines Zeichens als Bytes im String steht, legt das Format UTF-8 fest. Ein ASCII-Zeichen belegt ein Byte, jedes andere Zeichen zwei bis vier Bytes. Das spart Platz, denn die meisten Zeichen eines Textes stammen aus ASCII. Daraus folgt: <code>len("Tür")</code> ergibt 4, obwohl <code>"Tür"</code> nur drei Zeichen hat. Das ü belegt die zwei Bytes 195 und 188. Keines davon ist die Nummer 252.</p>
+      <p>Die Zahl der Zeichen liefert die Funktion <code>utf8.RuneCountInString</code> aus dem Paket <code>unicode/utf8</code>. Für <code>"Tür"</code> ergibt sie 3.</p>
+
+      <h3>Der Typ rune</h3>
+      <p>Für die Nummer eines Zeichens gibt es den Typ <code>rune</code>, einen anderen Namen für <code>int32</code>. Ein Zeichen in einfachen Anführungszeichen steht für seine Nummer:</p>
+      <pre>var r rune = 'ü'
+fmt.Println(r)                // 252
+fmt.Printf("%c %x\n", r, r)   // ü fc</pre>
+      <p>Ein Wert vom Typ <code>rune</code> fasst jede Unicode-Nummer, ein <code>byte</code> dagegen nur Nummern bis 255. Bei <code>var b byte = '€'</code> meldet der Compiler <code>cannot use '€' (untyped rune constant 8364) as byte value in variable declaration (overflows)</code>.</p>
+
+      <h3>Ausprobieren: Zeichen und Bytes</h3>
+      <div class="zeile">
+        <input type="text" id="eingabe3" class="kurz" maxlength="16" spellcheck="false" autocomplete="off" aria-label="String s">
+        <button type="button" class="knopf aktiv" data-uebernehmen="eingabe3">anzeigen</button>
+      </div>
+      <div class="zeile" id="bsp3"><span class="name">Beispiele:</span></div>
+      <div class="feld">
+        <div class="reihe" data-reihe></div>
+        <div class="legende"><span class="farbe" style="background:var(--ein-bg);border:2px solid var(--ein)"></span>Zeichen mit 1 Byte<span class="farbe" style="background:var(--mehr-bg);border:2px solid var(--mehr)"></span>Zeichen mit mehreren Bytes</div>
+        <div class="legende">Ein Klick auf ein Zeichen wählt es aus. Unter jedem Zeichen steht seine Unicode-Nummer, hexadezimal mit U+ davor.</div>
+      </div>
+      <div class="anzeige" id="anz3"></div>
+
+      <div class="frage"><strong>Teste dich</strong>
+        <ol>
+          <li>Welchen Wert liefert <code>len("Öl")</code>?
+            <details><summary>Auflösung</summary>3. Das Ö gehört nicht zu ASCII und belegt zwei Bytes, das l eines.</details></li>
+          <li>Welchen Wert liefert <code>len("Preis: 5 €")</code>?
+            <details><summary>Auflösung</summary>12. Die neun Zeichen vor dem € stammen aus ASCII, die zwei Leerzeichen eingeschlossen, und belegen je ein Byte. Das € belegt drei: 9 + 3 = 12.</details></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="3">Zurück zu Schritt 2</button>
+      <button type="button" class="knopf aktiv" data-gehe="5">Weiter zu Schritt 4</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-5">
+    <div class="card">
+      <h2>Schritt 4: Verketten und vergleichen</h2>
+      <h3>Verketten mit +</h3>
+      <p>Der Operator <code>+</code> hängt den rechten String an den linken und liefert einen neuen String. Er heißt Verkettungsoperator oder Konkatenationsoperator. Go fügt dabei nichts ein, auch kein Leerzeichen: <code>"Sonnen" + "schein"</code> ergibt <code>"Sonnenschein"</code>, und <code>"3" + "4"</code> ergibt <code>"34"</code>.</p>
+      <p>Beide Operanden müssen Strings sein, denn Go wandelt eine Zahl nicht von selbst in einen String um. Bei <code>"Alter: " + 25</code> meldet der Compiler <code>invalid operation: "Alter: " + 25 (mismatched types untyped string and untyped int)</code>.</p>
+
+      <h3>Vergleichen</h3>
+      <p>Die Vergleichsoperatoren <code>==</code>, <code>!=</code>, <code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code> und <code>&gt;=</code> gibt es auch für Strings. Wie bei Zahlen liefert jeder Vergleich einen Wert vom Typ <code>bool</code>. <code>==</code> ergibt <code>true</code>, wenn beide Strings aus den gleichen Zeichen in der gleichen Reihenfolge bestehen.</p>
+      <p>Bei <code>&lt;</code> und <code>&gt;</code> vergleicht Go die Strings lexikographisch, also nach der Ordnung eines Wörterbuchs:</p>
+      <ol>
+        <li>Go vergleicht die zwei Strings Zeichen für Zeichen von links.</li>
+        <li>Das erste Paar verschiedener Zeichen entscheidet. Größer ist der String, dessen Zeichen an dieser Stelle die größere Nummer hat.</li>
+        <li>Endet ein String, bevor ein Unterschied auftritt, ist der längere String der größere.</li>
+      </ol>
+      <p>Weil die Nummern entscheiden, weicht die Ordnung vom Wörterbuch ab: Ziffern sind kleiner als Großbuchstaben und Großbuchstaben kleiner als Kleinbuchstaben. <code>"Haus" &lt; "haus"</code> ergibt <code>true</code>, und Umlaute stehen hinter dem z.</p>
+
+      <h3>Ausprobieren: zwei Strings</h3>
+      <div class="zeile">
+        <label class="name" for="q">q:</label><input type="text" class="kurz" id="q" maxlength="14" spellcheck="false" autocomplete="off">
+        <label class="name" for="r">r:</label><input type="text" class="kurz" id="r" maxlength="14" spellcheck="false" autocomplete="off">
+        <button type="button" class="knopf aktiv" id="vergleichen">vergleichen</button>
+      </div>
+      <div class="zeile" id="bsp4"><span class="name">Beispiele:</span></div>
+      <pre id="code4"></pre>
+      <div class="feld"><table class="vergleich" id="tab4" aria-label="Die zwei Strings Zeichen für Zeichen"></table></div>
+      <div class="meldung" id="urteil4"></div>
+
+      <div class="frage"><strong>Teste dich</strong>
+        <ol>
+          <li>Welchen Wert hat <code>"Bern" &lt; "Berlin"</code>?
+            <details><summary>Auflösung</summary><code>false</code>. Die ersten drei Zeichen sind gleich. An der vierten Stelle steht n mit der Nummer 110 gegen l mit der Nummer 108. Also ist <code>"Bern"</code> der größere String, obwohl er kürzer ist.</details></li>
+          <li>Welchen String liefert <code>"Tag" + "es" + "zeit"</code>?
+            <details><summary>Auflösung</summary><code>"Tageszeit"</code>. Go verkettet von links: erst <code>"Tages"</code>, dann <code>"Tageszeit"</code>.</details></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="4">Zurück zu Schritt 3</button>
+      <button type="button" class="knopf aktiv" data-gehe="6">Weiter zu Schritt 5</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-6">
+    <div class="card">
+      <h2>Schritt 5: Unveränderbar</h2>
+      <p>Ein String lässt sich nicht ändern. Er ist unveränderbar, auf Englisch <em>immutable</em>. Ein Index-Ausdruck wie <code>s[0]</code> darf deshalb nie links vom Gleichheitszeichen einer Zuweisung stehen:</p>
+      <pre>var s string = "Hand"
+s[0] = 'L'    // Go übersetzt diese Zeile nicht</pre>
+      <p>Der Compiler meldet <code>cannot assign to s[0] (neither addressable nor a map index expression)</code>. Veränderbar ist dagegen die Variable <code>s</code>: Du kannst ihr einen anderen String zuweisen, zum Beispiel mit <code>s = "Land"</code>.</p>
+      <p>Auch der Operator <code>+</code> ändert keinen String. Er baut aus zwei vorhandenen Strings einen neuen.</p>
+
+      <h3>Ausprobieren: ein neuer String entsteht</h3>
+      <p>Führe das Programm Zeile für Zeile aus. Die Kästen darunter sind ein Modell: Sie zeigen nur, welchen Wert jede Variable gerade hat. Getrennte Kästen gibt es im Speicher so nicht. Zwei Variablen mit dem gleichen String dürfen sich dort dieselben Bytes teilen, gerade weil sich kein String ändern kann.</p>
+      <ol class="programm" id="programm"></ol>
+      <div class="zeile">
+        <button type="button" class="knopf aktiv" id="weiter5">nächste Zeile ausführen</button>
+        <button type="button" class="knopf" id="zurueck5">eine Zeile zurück</button>
+        <button type="button" class="knopf" id="vorn5">von vorn</button>
+      </div>
+      <div class="speicher" id="speicher"></div>
+      <p>Ausgabe des Programms:</p>
+      <div class="konsole" id="ausgabe5"></div>
+      <div class="meldung" id="urteil5"></div>
+
+      <div class="frage"><strong>Teste dich</strong>
+        <ol>
+          <li>Was gibt dieses Programm aus?
+            <pre>var x string = "Rad"
+var y string = x
+x = "Rat"
+fmt.Println(y)</pre>
+            <details><summary>Auflösung</summary><code>Rad</code>. Die Zuweisung <code>y = x</code> gibt <code>y</code> den Wert <code>"Rad"</code>. Danach bekommt <code>x</code> einen anderen String. Den String <code>"Rad"</code> ändert das nicht, und <code>y</code> behält ihn.</details></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="5">Zurück zu Schritt 4</button>
+      <button type="button" class="knopf aktiv" data-gehe="7">Weiter zu Schritt 6</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-7">
+    <div class="card">
+      <h2>Schritt 6: Ausgabe</h2>
+      <p><code>fmt.Println</code> gibt einen String so aus, wie er ist, ohne Anführungszeichen. Mit <code>fmt.Printf</code> wählst du die Form über das Verb:</p>
+      <ul>
+        <li><strong><code>%s</code></strong> gibt den String selbst aus.</li>
+        <li><strong><code>%v</code></strong> gibt einen Wert im Standardformat seines Typs aus. Bei einem String ist das dasselbe wie bei <code>%s</code>.</li>
+        <li><strong><code>%q</code></strong> gibt den String als interpretiertes String-Literal aus, also in Anführungszeichen. Steuerzeichen, Anführungszeichen und Backslashes im Wert schreibt es als Escape-Sequenz.</li>
+        <li><strong><code>%x</code></strong> und <strong><code>%X</code></strong> geben jedes Byte als zwei Hexadezimalziffern aus, mit kleinen oder großen Buchstaben.</li>
+      </ul>
+      <pre>var s string = "Tür"
+fmt.Printf("%s %q %x\n", s, s, s)   // Tür "Tür" 54c3bc72</pre>
+      <p>Mit <code>%x</code> siehst du die Bytes aus Schritt 3: <code>54</code> für das T, <code>c3 bc</code> für das ü und <code>72</code> für das r.</p>
+
+      <h3>Ausprobieren: ein String, fünf Verben</h3>
+      <div class="zeile" id="bsp6"><span class="name">Beispiele:</span></div>
+      <div class="legende">Derselbe String wie in Schritt 2 und 3. Die Tabelle rechnet mit.</div>
+      <div class="tabellenrahmen">
+      <table class="text">
+        <thead><tr><th>Aufruf</th><th>Was ausgegeben wird</th><th>Ausgabe für s</th></tr></thead>
+        <tbody id="verben"></tbody>
+      </table>
+      </div>
+      <p>Alle Verben mit Mindestbreite und Genauigkeit zeigt die Lektion <a href="go_k4_printf_interaktiv.html">Formatierte Ausgabe mit fmt.Printf</a>.</p>
+
+      <div class="frage"><strong>Teste dich</strong>
+        <ol>
+          <li>Was gibt <code>fmt.Printf("%q", "a\tb")</code> aus?
+            <details><summary>Auflösung</summary><code>"a\tb"</code>, mit Anführungszeichen. Den Tabulator im Wert schreibt <code>%q</code> wieder als Escape-Sequenz.</details></li>
+          <li>Was gibt <code>fmt.Printf("%x", "Hi")</code> aus?
+            <details><summary>Auflösung</summary><code>4869</code>. H hat die Nummer 72, hexadezimal 48, i die Nummer 105, hexadezimal 69.</details></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="6">Zurück zu Schritt 5</button>
+      <button type="button" class="knopf aktiv" data-gehe="8">Weiter zu Schritt 7</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-8">
+    <div class="card">
+      <h2>Schritt 7: Quiz</h2>
+      <p>Vier Fragen zu dieser Lektion. Wähle eine Antwort. Darunter steht sofort, ob sie stimmt und warum.</p>
+      <div id="quiz"></div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="7">Zurück zu Schritt 6</button>
+      <button type="button" class="knopf aktiv" data-gehe="9">Weiter zu Schritt 8</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-9">
+    <div class="card">
+      <h2>Schritt 8: Selbst ausprobieren</h2>
+      <p>Hier stehen vier kleine Programme zu dieser Lektion. Wähle eines aus, überlege dir vorab die Ausgabe oder Fehlermeldung von Go und führe das Programm dann aus.</p>
+      <p>Vorschläge zum Ausprobieren:</p>
+      <ul>
+        <li><strong>Dein Name:</strong> Setze im Programm „Initialen“ deinen eigenen Vor- und Nachnamen ein. Enthält dein Name einen Umlaut, ist die Länge in Bytes größer als die Zahl der Zeichen.</li>
+        <li><strong>Ein Umlaut vorn:</strong> Setze im Programm „Initialen“ den Vornamen auf <code>"Özlem"</code>. Was wird aus der ersten Initiale, und warum?</li>
+        <li><strong>Länger ist größer:</strong> Setze im Programm „Vergleichen“ <code>a</code> auf <code>"Apfelbaum"</code> und <code>b</code> auf <code>"Apfel"</code>. Welche Vergleiche ändern ihr Ergebnis, und warum?</li>
+      </ul>
+      <div id="werkstatt"></div>
+      <p>Die Lektion speichert deine Eingaben nicht. Wenn du die HTML-Seite neu lädst, steht dort wieder das ursprüngliche Programm.</p>
+
+      <h3>Nächste Schritte</h3>
+      <ul>
+        <li><strong>Nächste Lektion:</strong> <a href="go_k4_konvertierung_interaktiv.html#zeichen">Typkonvertierung</a>. Dort wird aus der Nummer 65 mit <code>string(rune(65))</code> der String <code>"A"</code>.</li>
+        <li><strong>Vertiefung:</strong> Wie du Teile eines Strings herausschneidest und Zeichen statt Bytes zählst, zeigt die Lektion <a href="go_k4_stringbytes_interaktiv.html">Strings: Bytes und Zeichen</a>. Weitere Literale und eine Demo zu Unicode-Nummern zeigt die Lektion <a href="go_k4_strings_interaktiv.html">Strings in Go: Literale, Verkettung und Unveränderbarkeit</a>.</li>
+        <li><strong>Quiz:</strong> <a href="go_k4_string_typ_quiz.html">Quiz zum Typ string</a> und <a href="go_k4_strings_selbsttest_quiz.html">Selbsttest zu den Strings</a>.</li>
+      </ul>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="8">Zurück zu Schritt 7</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-10">
+    <div class="card">
+      <h2>Schritt 9: Bezug zum Kurstext</h2>
+      <p>Die Lektion folgt nicht der Reihenfolge des Kurstexts. Sie fasst zusammen, was der Kurstext zum Typ <code>string</code> erklärt, und nimmt den Vergleich von Strings aus dem Abschnitt zum Typ <code>bool</code> hinzu. Die Tabelle nennt zu jedem Schritt den passenden Abschnitt und die Seiten zum Nachlesen. Zudem zeigt sie, was aus dem Kurstext stammt und was die Lektion ergänzt.</p>
+      <div class="tabellenrahmen">
+      <table class="text">
+        <tr><th>Schritt</th><th>Abschnitt im Kurstext</th><th>Was aus dem Kurstext stammt</th><th>Was nicht im Kurstext steht</th></tr>
+        <tr><td>Wo wir stehen und Worum es geht</td><td>4.6.2, Seiten 102–105: der Typ <code>string</code></td><td>Dass jede Zeichenfolge beliebiger Länge ein Wert vom Typ <code>string</code> ist und dass seine Größe nicht fest vorgegeben ist, stammt aus dem Kurstext.</td><td>Die Fragen zum Vorwissen ergänzt die Lektion.</td></tr>
+        <tr><td>1 Literale</td><td>4.6.1, Seiten 99–102: String-Literale</td><td>Interpretiertes und rohes String-Literal, Escape-Zeichen und Escape-Sequenzen, <code>\u</code> und <code>\U</code> mit dem Smiley 😀, der Backquote und dass man dem Wert sein Literal nicht ansieht, stammen aus dem Kurstext.</td><td>Das Beispiel <code>"T\u00fcr"</code>, die Escape-Sequenzen mit <code>\x</code> und Oktalziffern, die Meldung <code>unknown escape</code>, die Demo und ihre Beispiele ergänzt die Lektion.</td></tr>
+        <tr><td>2 Eine Reihe von Bytes</td><td>4.6.2, Seiten 102–105: Folge von Bytes, <code>len</code><br>4.6.2.1, Seiten 105–107: Index-Ausdruck</td><td>Der String als Folge von Bytes, <code>len</code> mit der Länge in Bytes, der Index von 0 bis n − 1, der Typ <code>byte</code> von <code>s[0]</code>, die Werte 65, 98 und 111 für <code>"Abo"</code> und die Beispiele <code>"anrufen"</code> und <code>"Hallo Welt"</code> stammen aus dem Kurstext.</td><td>Die Meldung des Compilers zu <code>var x string = s[0]</code>, der Abbruch bei <code>s[3]</code> und <code>%c</code> ergänzt die Lektion.</td></tr>
+        <tr><td>3 UTF-8</td><td>4.6.1, Seite 99: Unicode und <em>rune</em><br>4.6.2, Seiten 102–105: UTF-8<br>4.3.4, Seite 63, und 4.3.6, Seiten 66–68: <code>rune</code> als Alias für <code>int32</code></td><td>Unicode, die Nummer als <em>rune</em>, UTF-8 mit einem bis vier Bytes, <code>len("Tür")</code> gleich 4, <code>utf8.RuneCountInString</code> und die Beispiele Tür, Maßstab, ∞ und 😀 stammen aus dem Kurstext.</td><td>Die Variable vom Typ <code>rune</code> mit <code>'ü'</code>, die Bytes 195 und 188, die Meldung zu <code>'€'</code> und die Demo ergänzt die Lektion.</td></tr>
+        <tr><td>4 Verketten und vergleichen</td><td>4.6.2.2, Seite 107: Verkettung<br>4.5.2, Seiten 96–98: Vergleichsoperatoren</td><td>Der Operator <code>+</code>, das Verbot von String und Zahl in einer Verkettung, der lexikographische Vergleich mit dem Ergebnis vom Typ <code>bool</code>, die Ordnung von Ziffern, Groß- und Kleinbuchstaben und vier der sieben Beispiele der Demo stammen aus dem Kurstext.</td><td>Die Meldung des Compilers, die Regel in drei Punkten und die Demo ergänzt die Lektion.</td></tr>
+        <tr><td>5 Unveränderbar</td><td>4.6.2.2, Seiten 107–108: unveränderbar, Expertenwissen 4.19</td><td>Dass Strings unveränderbar sind, dass <code>s[0]</code> nie links in einer Zuweisung stehen kann und dass Kopien sich den Speicher teilen dürfen, stammt aus dem Kurstext.</td><td>Die Meldung des Compilers und das Programm mit <code>"Haus"</code> und <code>"tür"</code> ergänzt die Lektion.</td></tr>
+        <tr><td>6 Ausgabe</td><td>4.2, Seiten 53–58: <code>fmt.Printf</code>, <code>%v</code><br>4.6.2, Seiten 102–105: <code>%q</code></td><td>Das Verb <code>%v</code> für das Standardformat und das Verb <code>%q</code> für einen String als Literal stammen aus dem Kurstext.</td><td>Die Verben <code>%s</code>, <code>%x</code> und <code>%X</code> für einen ganzen String ergänzt die Lektion.</td></tr>
+        <tr><td>7 Quiz</td><td>4.5.2, 4.6</td><td>Länge, Index, Verkettung und Vergleich stammen aus dem Kurstext.</td><td>Die vier Fragen sind eigene Beispiele.</td></tr>
+        <tr><td>8 Selbst ausprobieren</td><td>4.6</td><td><code>len</code>, <code>utf8.RuneCountInString</code> und <code>%q</code> stammen aus dem Kurstext.</td><td>Die vier Programme sind eigene Beispiele.</td></tr>
+      </table>
+      </div>
+
+      <h3>Wo das Thema im Kurstext noch vorkommt</h3>
+      <ul>
+        <li><strong>Abschnitt 2.2, Seiten 8–10, Zeichenketten:</strong> Variablen können auch Zeichenketten sein, mit eigenen Operationen wie dem Aneinanderhängen. Lektion: <a href="../kap2-grundlagen/go_k2_variablen_typen_speicher_interaktiv.html">Variablen, Typen und Speicher</a>.</li>
+        <li><strong>Abschnitt 3.2, Seiten 22–24, und Abschnitt 3.3.7, Seite 36:</strong> das erste String-Literal und die erste Verkettung mit <code>+</code>.</li>
+        <li><strong>Kapitel 6, Arrays:</strong> Auf Kapitel 6 verweist der Kurstext für Index-Ausdrücke und Slice-Ausdrücke. Den Slice-Ausdruck <code>s[low:high]</code> bei Strings zeigt die Lektion <a href="go_k4_stringbytes_interaktiv.html">Strings: Bytes und Zeichen</a>.</li>
+      </ul>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="9">Zurück zu Schritt 8</button>
+      <button type="button" class="knopf" data-gehe="0">Zum Anfang</button>
+    </div>
+  </section>
+
+  <a class="zurueck" href="../index.html">← Zurück zur Startseite</a>
+
+</div>
+
+<script src="../kurslotse.js"></script>
+<script src="../ausprobieren.js"></script>
+<script>
+(function () {
+  const el = id => document.getElementById(id);
+  const NL = '\n';
+  const BS = '\\';
+  const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const enc = new TextEncoder();
+  const bytesVon = s => Array.from(enc.encode(s));
+  const hex2 = b => b.toString(16).padStart(2, '0');
+  const hexVon = s => bytesVon(s).map(hex2).join('');
+  const ESC = { 7: 'a', 8: 'b', 9: 't', 10: 'n', 11: 'v', 12: 'f', 13: 'r' };
+
+  // Wie das Verb %q in Go: in Anführungszeichen, Steuerzeichen und unsichtbare Zeichen als Escape-Sequenz
+  function quote(s) {
+    let aus = '"';
+    for (const z of s) {
+      const n = z.codePointAt(0);
+      if (z === '"') aus += BS + '"';
+      else if (z === BS) aus += BS + BS;
+      else if (ESC[n]) aus += BS + ESC[n];
+      else if (n < 32 || n === 127) aus += BS + 'x' + hex2(n);
+      else if (z !== ' ' && /[\p{C}\p{Z}]/u.test(z)) aus += n < 0x10000 ? BS + 'u' + n.toString(16).padStart(4, '0') : BS + 'U' + n.toString(16).padStart(8, '0');
+      else aus += z;
+    }
+    return aus + '"';
+  }
+  // Was %c für die Nummer n ausgibt
+  function alsZeichen(n) {
+    if (n === 32) return { sichtbar: false, wort: 'das Leerzeichen' };
+    if (n === 10) return { sichtbar: false, wort: 'der Zeilenumbruch' };
+    if (n === 9) return { sichtbar: false, wort: 'der Tabulator' };
+    if (n < 32 || (n >= 127 && n < 160)) return { sichtbar: false, wort: 'ein Steuerzeichen, es erscheint nicht als Zeichen' };
+    return { sichtbar: true, zeigt: String.fromCodePoint(n) };
+  }
+  // Ein Zeichen für die Anzeige: Steuerzeichen als Escape-Sequenz, das Leerzeichen als ␣
+  const zeige = z => z === ' ' ? '␣' : z.codePointAt(0) < 32 ? (ESC[z.codePointAt(0)] ? BS + ESC[z.codePointAt(0)] : BS + 'x' + hex2(z.codePointAt(0))) : z;
+  // Zerlegt einen String in Zeichen mit ihren Bytes
+  function zerlege(s) {
+    const zs = []; let start = 0;
+    for (const ch of s) { const n = enc.encode(ch).length; zs.push({ ch: ch, start: start, n: n, nr: ch.codePointAt(0) }); start += n; }
+    return zs;
+  }
+  const uPlus = n => 'U+' + n.toString(16).toUpperCase().padStart(4, '0');
+
+  // ---------- Schritt 1: ein Literal lesen, wie Go es liest ----------
+  const EINFACH = { n: [NL, 'Zeilenumbruch'], t: ['\t', 'Tabulator'], a: ['\x07', 'Klingel'], b: ['\b', 'Rückschritt'], f: ['\f', 'Seitenvorschub'], r: ['\r', 'Wagenrücklauf'], v: ['\v', 'vertikaler Tabulator'] };
+  EINFACH[BS] = [BS, 'Backslash'];
+  EINFACH['"'] = ['"', 'Anführungszeichen'];
+  // Liefert { ok, wert, sequenzen } oder { ok: false, grund, meldung }
+  function liesInterpretiert(t) {
+    let wert = '';
+    const sequenzen = [];
+    for (let i = 0; i < t.length; i++) {
+      const z = t[i];
+      if (z === '"') return { ok: false, grund: 'Das Anführungszeichen an Stelle ' + (i + 1) + ' beendet das Literal. Was danach kommt, gehört für Go nicht mehr dazu. Soll ein Anführungszeichen im Wert stehen, schreibe ' + BS + '".' };
+      if (z !== BS) { wert += z; continue; }
+      const f = t[i + 1];
+      if (f === undefined) return { ok: false, grund: 'Das Literal endet mit einem einzelnen Backslash. Go liest ihn zusammen mit dem schließenden Anführungszeichen als ' + BS + '" und findet kein Ende des Literals. Soll ein Backslash im Wert stehen, schreibe ihn doppelt.' };
+      if (EINFACH[f]) { wert += EINFACH[f][0]; sequenzen.push(BS + f + ' wird zu: ' + EINFACH[f][1]); i++; continue; }
+      if (f === 'u' || f === 'U') {
+        const n = f === 'u' ? 4 : 8, ziffern = t.slice(i + 2, i + 2 + n);
+        if (ziffern.length < n || !/^[0-9a-fA-F]+$/.test(ziffern)) return { ok: false, grund: 'Nach ' + BS + f + ' müssen genau ' + n + ' Hexadezimalziffern stehen. Eine kürzere Nummer wird vorn mit Nullen aufgefüllt.' };
+        const nr = parseInt(ziffern, 16);
+        if (nr > 0x10FFFF || (nr >= 0xD800 && nr <= 0xDFFF)) return { ok: false, grund: 'Die Nummer ' + ziffern.toUpperCase() + ' gehört zu keinem Unicode-Zeichen.' };
+        const ch = String.fromCodePoint(nr);
+        wert += ch; sequenzen.push(BS + f + ziffern + ' wird zu: ' + zeige(ch)); i += 1 + n; continue;
+      }
+      if (f === 'x' || /[0-7]/.test(f)) return { ok: false, grund: 'Die Escape-Sequenz ' + BS + f + '… gibt es in Go. Sie gibt ein einzelnes Byte über seine Nummer an. Der Kurstext zeigt sie nicht, deshalb liest die HTML-Seite sie nicht.', unbekannt: true };
+      return { ok: false, grund: 'Die Escape-Sequenz ' + BS + f + ' gibt es in Go nicht. Soll ein Backslash im Wert stehen, schreibe ihn doppelt.', meldung: 'unknown escape' };
+    }
+    return { ok: true, wert: wert, sequenzen: sequenzen };
+  }
+  function liesRoh(t) {
+    const k = t.indexOf('`');
+    if (k >= 0) return { ok: false, grund: 'Der Backquote an Stelle ' + (k + 1) + ' beendet das rohe Literal. Ein Backquote kann in einem rohen Literal nicht vorkommen.' };
+    return { ok: true, wert: t, sequenzen: [] };
+  }
+  const LIT = [
+    { art: 'i', t: 'Zeile 1' + BS + 'nZeile 2' },
+    { art: 'i', t: 'Name' + BS + 'tOrt' },
+    { art: 'i', t: 'Er sagte ' + BS + '"Hallo' + BS + '"' },
+    { art: 'i', t: 'T' + BS + 'u00fcr' },
+    { art: 'i', t: 'C:' + BS + BS + 'neu' + BS + BS + 'tabelle.txt' },
+    { art: 'i', t: 'C:' + BS + 'neu' + BS + 'tabelle.txt' },
+    { art: 'r', t: 'C:' + BS + 'neu' + BS + 'tabelle.txt' }
+  ];
+  const begrenzer = art => art === 'r' ? '`' : '"';
+  const L = { art: 'i', text: '', gelesen: null };
+  const SCHILD = { 7: 'Klingel', 8: 'Rückschritt', 12: 'Seitenvorschub', 13: 'Wagenrücklauf', 11: 'vertikaler Tabulator' };
+  const alsKonsole = w => Array.from(w).map(z => SCHILD[z.codePointAt(0)] ? '<span class="steuer">‹' + SCHILD[z.codePointAt(0)] + '›</span>' : esc(z)).join('');
+  const sichtbarGemacht = w => Array.from(w).map(z => z === NL ? '[Zeilenumbruch]' : z === '\t' ? '[Tabulator]' : SCHILD[z.codePointAt(0)] ? '[' + SCHILD[z.codePointAt(0)] + ']' : z).join('');
+  function lies() {
+    const g = L.gelesen = L.art === 'r' ? liesRoh(L.text) : liesInterpretiert(L.text);
+    el('lit').value = L.text;
+    el('auf1').textContent = el('zu1').textContent = begrenzer(L.art);
+    document.querySelectorAll('[data-art]').forEach(k => k.classList.toggle('aktiv', k.dataset.art === L.art));
+    const literal = begrenzer(L.art) + L.text + begrenzer(L.art);
+    el('ergebnis1').hidden = !g.ok;
+    el('urteil1').className = 'meldung' + (g.ok || g.unbekannt ? '' : ' fehler');
+    if (g.unbekannt) {
+      el('urteil1').innerHTML = 'Go übersetzt <code>var s string = ' + esc(literal) + '</code>. Die Demo liest diese Escape-Sequenz nicht.<br>' + esc(g.grund);
+      return;
+    }
+    if (!g.ok) {
+      el('urteil1').innerHTML = 'Go übersetzt <code>var s string = ' + esc(literal) + '</code> nicht.' + (g.meldung ? ' Der Compiler meldet: <code>' + esc(g.meldung) + '</code>.' : '') + '<br>' + esc(g.grund);
+      return;
+    }
+    el('urteil1').innerHTML = (L.art === 'r' ? 'Ein rohes Literal kennt keine Escape-Sequenzen. Der Wert besteht aus genau den Zeichen zwischen den Backquotes.'
+      : g.sequenzen.length ? 'Das Literal enthält ' + (g.sequenzen.length === 1 ? 'eine Escape-Sequenz' : g.sequenzen.length + ' Escape-Sequenzen') + '. Jede steht im Wert für ein einziges Zeichen.'
+      : 'Das Literal enthält keine Escape-Sequenz. Der Wert besteht aus den Zeichen zwischen den Anführungszeichen.');
+    el('konsole1').innerHTML = alsKonsole(g.wert);
+    el('anz1').innerHTML =
+      '<span class="name">Zeichen im Literal, ohne Begrenzer</span><span>' + Array.from(L.text).length + '</span>' +
+      '<span class="name">Zeichen im Wert</span><span>' + Array.from(g.wert).length + '</span>' +
+      '<span class="name">len(s)</span><span>' + bytesVon(g.wert).length + '</span>' +
+      (g.sequenzen.length ? '<span class="name">Escape-Sequenzen</span><span>' + g.sequenzen.map(esc).join('<br>') + '</span>' : '');
+  }
+
+  // ---------- Der String s, in Schritt 2, 3 und 6 derselbe ----------
+  let S = 'Abo';
+  let I = 0;                                                          // das gewählte Byte
+  const BSP = {
+    2: ['Abo', 'anrufen', 'Hallo Welt', 'Go!'],
+    3: ['Tür', 'Maßstab', 'Grüße', '∞', '€', '😀'],
+    6: ['Tür', 'eins' + NL + 'zwei', 'Er sagte "Hallo"', 'Name\tOrt']
+  };
+  function setzeS(s) { S = s; I = 0; }
+  const zeichenZu = (zs, i) => zs.find(z => i >= z.start && i < z.start + z.n);
+
+  function zeichneReihe() {
+    const bytes = bytesVon(S), zs = zerlege(S), N = bytes.length;
+    const gew = N ? zeichenZu(zs, I) : null;
+    document.querySelectorAll('[data-reihe]').forEach(r => {
+      if (!N) { r.style.gridTemplateColumns = 'auto'; r.innerHTML = '<div class="zeilenname">Der leere String hat kein Byte.</div>'; return; }
+      r.style.gridTemplateColumns = 'auto repeat(' + N + ', auto)';
+      let h = '<div class="zeilenname" style="grid-row:1;grid-column:1">Zeichen</div><div class="zeilenname" style="grid-row:2;grid-column:1">Byte</div><div class="zeilenname" style="grid-row:3;grid-column:1">Index</div>';
+      zs.forEach((z, k) => {
+        h += '<button type="button" class="zeichen' + (z.n > 1 ? ' mehr' : '') + (z === gew ? ' wahl' : '') + '" data-zeichen="' + k + '" style="grid-row:1;grid-column:' + (z.start + 2) + ' / span ' + z.n + '" aria-label="Zeichen ' + esc(zeige(z.ch)) + ', Nummer ' + z.nr + ', ' + z.n + (z.n === 1 ? ' Byte' : ' Bytes') + '">' +
+          '<span class="glyphe">' + esc(zeige(z.ch)) + '</span><span class="nummer">' + uPlus(z.nr) + '</span></button>';
+      });
+      bytes.forEach((b, i) => {
+        h += '<button type="button" class="byte' + (i === I ? ' wahl' : '') + '" data-index="' + i + '" style="grid-row:2;grid-column:' + (i + 2) + '" aria-label="Byte mit Index ' + i + ', Wert ' + b + '"><span class="dez">' + b + '</span><span class="hex">0x' + hex2(b) + '</span></button>' +
+          '<div class="index' + (i === I ? ' wahl' : '') + '" style="grid-row:3;grid-column:' + (i + 2) + '">' + i + '</div>';
+      });
+      r.innerHTML = h;
+    });
+  }
+
+  // Schritt 2: das gewählte Byte
+  function info2() {
+    const bytes = bytesVon(S), zs = zerlege(S), N = bytes.length;
+    if (!N) return { zeilen: [['len(s)', '0']], satz: 'Der leere String hat kein Byte. Jeder Index-Ausdruck bricht beim Lauf ab.' };
+    const b = bytes[I], z = zeichenZu(zs, I), c = alsZeichen(b);
+    const zeilen = [['len(s)', String(N)], ['s[' + I + ']', b + ', hexadezimal 0x' + hex2(b) + ', Typ byte'], ['fmt.Printf("%c", s[' + I + '])', c.sichtbar ? c.zeigt : '(' + c.wort + ')']];
+    let satz = 'Das Byte mit Index ' + I + ' ist ' + (z.n === 1 ? 'das Zeichen ' + (z.ch === ' ' ? 'Leerzeichen' : zeige(z.ch)) + ' mit der Nummer ' + b + '.' : 'Byte ' + (I - z.start + 1) + ' von ' + z.n + ' des Zeichens ' + z.ch + '. %c macht daraus nicht ' + z.ch + ', sondern ' + (c.sichtbar ? 'das Zeichen mit der Nummer ' + b + ': ' + c.zeigt : c.wort) + '. Warum, zeigt Schritt 3.');
+    satz += ' Der größte Index ist ' + (N - 1) + '. Mit s[' + N + '] bräche das Programm beim Lauf ab.';
+    return { zeilen: zeilen, satz: satz };
+  }
+  // Schritt 3: das gewählte Zeichen
+  function info3() {
+    const bytes = bytesVon(S), zs = zerlege(S), N = bytes.length;
+    const zeilen = [['len(s)', N + (N === 1 ? ' Byte' : ' Bytes')], ['utf8.RuneCountInString(s)', zs.length + ' Zeichen']];
+    if (!N) return zeilen;
+    const z = zeichenZu(zs, I), n = z.nr;
+    const lit = "'" + (z.ch === "'" ? BS + "'" : z.ch === BS ? BS + BS : n < 32 ? zeige(z.ch) : z.ch) + "'";
+    const c = alsZeichen(n);
+    zeilen.push(['gewähltes Zeichen', esc(zeige(z.ch))],
+      ['Unicode-Nummer', n + ', hexadezimal ' + n.toString(16) + ', ' + uPlus(n)],
+      ['Bytes in UTF-8', (z.n === 1 ? 'ein Byte: ' : z.n + ' Bytes: ') + bytes.slice(z.start, z.start + z.n).join(', ')],
+      ['var r rune = ' + lit, ''],
+      ['fmt.Println(r)', String(n)],
+      ['fmt.Printf("%c", r)', c.sichtbar ? esc(c.zeigt) : '(' + c.wort + ')']);
+    return zeilen;
+  }
+  // Schritt 6: die Verben
+  const VERBEN = [
+    ['fmt.Println(s)', 'den String, danach einen Zeilenumbruch', s => s],
+    ['fmt.Printf("%s", s)', 'den String selbst', s => s],
+    ['fmt.Printf("%v", s)', 'das Standardformat, beim String wie %s', s => s],
+    ['fmt.Printf("%q", s)', 'den String als interpretiertes Literal', s => quote(s)],
+    ['fmt.Printf("%x", s)', 'jedes Byte hexadezimal, kleine Buchstaben', s => hexVon(s)],
+    ['fmt.Printf("%X", s)', 'jedes Byte hexadezimal, große Buchstaben', s => hexVon(s).toUpperCase()]
+  ];
+
+  function zeigeS() {
+    zeichneReihe();
+    el('eingabe2').value = el('eingabe3').value = S.replace(/\n/g, ' ').replace(/\t/g, ' ');
+    const a2 = info2();
+    el('anz2').innerHTML = a2.zeilen.map(z => '<span class="name">' + esc(z[0]) + '</span><span>' + esc(z[1]) + '</span>').join('');
+    el('meldung2').innerHTML = '<div class="meldung">' + esc(a2.satz) + '</div>';
+    el('anz3').innerHTML = info3().map(z => '<span class="name">' + esc(z[0]) + '</span><span>' + z[1] + '</span>').join('');
+    el('verben').innerHTML = VERBEN.map(v => '<tr><td><code>' + esc(v[0]) + '</code></td><td>' + esc(v[1]) + '</td><td class="aus">' + alsKonsole(v[2](S)) + '</td></tr>').join('');
+    document.querySelectorAll('[data-s]').forEach(k => { const t = k.dataset.s.split(':'); k.classList.toggle('aktiv', BSP[t[0]][Number(t[1])] === S); });
+  }
+
+  // ---------- Schritt 4: verketten und vergleichen ----------
+  const VGL = [['Maus', 'Katze'], ['Katzen', 'Katze'], ['affe', 'Ziege'], ['56', '199'], ['Haus', 'haus'], ['Öl', 'Zoo'], ['Go', 'Go']];
+  const V = { q: 'Maus', r: 'Katze' };
+  // Vergleicht wie Go Byte für Byte. Bei UTF-8 ergibt das die gleiche Ordnung wie die Nummern der Zeichen.
+  function vergleiche(q, r) {
+    const a = bytesVon(q), b = bytesVon(r);
+    for (let i = 0; i < Math.min(a.length, b.length); i++) if (a[i] !== b[i]) return a[i] < b[i] ? -1 : 1;
+    return a.length === b.length ? 0 : a.length < b.length ? -1 : 1;
+  }
+  const gleichSatz = k => k === 0 ? '' : k === 1 ? 'Das erste Zeichen ist gleich. ' : 'Die ersten ' + k + ' Zeichen sind gleich. ';
+  function info4() {
+    const zq = Array.from(V.q), zr = Array.from(V.r), v = vergleiche(V.q, V.r);
+    let k = 0;
+    while (k < zq.length && k < zr.length && zq[k] === zr[k]) k++;
+    let satz;
+    if (v === 0) satz = 'Beide Strings bestehen aus den gleichen Zeichen in der gleichen Reihenfolge. q == r ergibt true, q < r und q > r ergeben false.';
+    else if (k < zq.length && k < zr.length) {
+      const nq = zq[k].codePointAt(0), nr = zr[k].codePointAt(0);
+      satz = gleichSatz(k) + 'An Stelle ' + (k + 1) + ' steht in q ' + zeige(zq[k]) + ' mit der Nummer ' + nq + ', in r ' + zeige(zr[k]) + ' mit der Nummer ' + nr + '. Dieses Paar entscheidet: ' + (v > 0 ? 'q ist der größere String, q > r ergibt true.' : 'q ist der kleinere String, q < r ergibt true.');
+    } else satz = (k === 0 ? (zq.length ? 'r' : 'q') + ' ist leer. ' : gleichSatz(k) + 'Dann endet ' + (zq.length < zr.length ? 'q' : 'r') + '. ') + 'Der längere String ist der größere: ' + (v > 0 ? 'q > r ergibt true.' : 'q < r ergibt true.');
+    return { zq: zq, zr: zr, k: v === 0 ? -1 : k, v: v, satz: satz };
+  }
+  function zeige4() {
+    el('q').value = V.q; el('r').value = V.r;
+    const f = info4(), q = V.q, r = V.r;
+    const zeilen = [['var q string = ' + quote(q), ''], ['var r string = ' + quote(r), ''], ['fmt.Println(q + r)', q + r], ['fmt.Println(q == r)', String(f.v === 0)], ['fmt.Println(q != r)', String(f.v !== 0)], ['fmt.Println(q < r)', String(f.v < 0)], ['fmt.Println(q > r)', String(f.v > 0)]];
+    const breite = Math.max.apply(null, zeilen.slice(2).map(z => z[0].length));
+    el('code4').textContent = zeilen.map(z => z[1] === '' ? z[0] : z[0].padEnd(breite) + '   // ' + z[1]).join(NL);
+    const spalten = Math.max(f.zq.length, f.zr.length);
+    const zelle = (zs, i) => i < zs.length ? '<td class="z' + (i === f.k ? ' entscheidet' : i < f.k || f.k < 0 ? ' gleich' : '') + '">' + esc(zeige(zs[i])) + '</td>' : '<td></td>';
+    const nummer = (zs, i) => i < zs.length ? '<td class="nr">' + zs[i].codePointAt(0) + '</td>' : '<td></td>';
+    let h = '<tr><th>Stelle</th>';
+    for (let i = 0; i < spalten; i++) h += '<td class="nr">' + (i + 1) + '</td>';
+    h += '</tr><tr><th>q</th>';
+    for (let i = 0; i < spalten; i++) h += zelle(f.zq, i);
+    h += '</tr><tr><th>Nummer</th>';
+    for (let i = 0; i < spalten; i++) h += nummer(f.zq, i);
+    h += '</tr><tr><th>r</th>';
+    for (let i = 0; i < spalten; i++) h += zelle(f.zr, i);
+    h += '</tr><tr><th>Nummer</th>';
+    for (let i = 0; i < spalten; i++) h += nummer(f.zr, i);
+    el('tab4').innerHTML = h + '</tr>';
+    el('urteil4').textContent = f.satz;
+    document.querySelectorAll('[data-vgl]').forEach(k => { const p = VGL[Number(k.dataset.vgl)]; k.classList.toggle('aktiv', p[0] === V.q && p[1] === V.r); });
+  }
+
+  // ---------- Schritt 5: das Programm mit "Haus", Zeile für Zeile ----------
+  const PROGRAMM = [
+    { code: 'var a string = "Haus"', a: 'Haus', b: null, neu: 'a', aus: [], sagt: 'Go legt die Variable a an. Sie bekommt den String "Haus".' },
+    { code: 'var b string = a', a: 'Haus', b: 'Haus', neu: 'b', aus: [], sagt: 'Go legt die Variable b an und weist ihr den Wert von a zu. Jetzt haben a und b den gleichen Wert.' },
+    { code: 'a = a + "tür"', a: 'Haustür', b: 'Haus', neu: 'a', aus: [], sagt: 'Go bildet aus "Haus" und "tür" den neuen String "Haustür" und weist ihn a zu. Der String "Haus" selbst ändert sich nicht, b behält ihn.' },
+    { code: 'fmt.Println(a)', a: 'Haustür', b: 'Haus', neu: null, aus: ['Haustür'], sagt: 'a hat den neuen Wert.' },
+    { code: 'fmt.Println(b)', a: 'Haustür', b: 'Haus', neu: null, aus: ['Haustür', 'Haus'], sagt: 'b hat weiter den Wert "Haus". Die Zuweisung an a hat b nicht berührt.' }
+  ];
+  let lauf5 = 0;                                                      // so viele Zeilen sind ausgeführt
+  const LEER5 = { a: null, b: null, neu: null, aus: [], sagt: 'Noch ist keine Zeile ausgeführt. Die Variablen a und b gibt es noch nicht.' };
+  function zeige5() {
+    el('programm').innerHTML = PROGRAMM.map((z, i) => '<li class="' + (i === lauf5 - 1 ? 'aktuell' : i < lauf5 - 1 ? 'war' : '') + '"><span class="nr">' + (i + 1) + '</span>' + esc(z.code) + '</li>').join('');
+    const z = lauf5 ? PROGRAMM[lauf5 - 1] : LEER5;
+    const kasten = (name, w) => '<div class="kasten' + (w === null ? ' leer' : '') + (z.neu === name ? ' neu' : '') + '"><span>' + name + '</span><b>' + (w === null ? 'noch nicht deklariert' : esc('"' + w + '"')) + '</b></div>';
+    el('speicher').innerHTML = kasten('a', z.a) + kasten('b', z.b);
+    el('ausgabe5').textContent = z.aus.join(NL);
+    el('urteil5').textContent = z.sagt;
+    el('weiter5').disabled = lauf5 >= PROGRAMM.length;
+    el('zurueck5').disabled = lauf5 === 0;
+  }
+
+  function zeigeAlles() {
+    lies();
+    zeigeS();
+    zeige4();
+    zeige5();
+    Kurslotse.standGeaendert();
+  }
+
+  // ---------- Knöpfe mit Beispielen ----------
+  el('lit-bsp').insertAdjacentHTML('beforeend', LIT.map((l, i) => '<button type="button" class="code" data-lit="' + i + '">' + esc(begrenzer(l.art) + l.t + begrenzer(l.art)) + '</button>').join(''));
+  [2, 3, 6].forEach(st => el('bsp' + st).insertAdjacentHTML('beforeend', BSP[st].map((s, i) => '<button type="button" class="code" data-s="' + st + ':' + i + '">' + esc(st === 6 ? quote(s) : s) + '</button>').join('')));
+  el('bsp4').insertAdjacentHTML('beforeend', VGL.map((p, i) => '<button type="button" class="code" data-vgl="' + i + '">' + esc(p[0] + ', ' + p[1]) + '</button>').join(''));
+
+  // ---------- Reiter ----------
+  // Jede Stufe hat eine eigene Adresse, zum Beispiel …interaktiv.html#utf8
+  const ANKER = ['stand', 'worum', 'literale', 'bytes', 'utf8', 'verketten', 'unveraenderbar', 'ausgabe', 'quiz', 'ausprobieren', 'kurstext'];
+  let aktuell = 0;                                                     // Nummer der sichtbaren Stufe
+  function zeigeStufe(nummer, nachOben) {
+    const gewechselt = nummer !== aktuell;
+    aktuell = nummer;
+    if (gewechselt) Kurslotse.schrittGewechselt();                     // die Antworten gehören zum Schritt davor
+    document.querySelectorAll('.stufe').forEach(s => s.classList.toggle('active', s.id === 'stufe-' + nummer));
+    document.querySelectorAll('.tab').forEach(k => k.classList.toggle('active', Number(k.dataset.stufe) === nummer));
+    if (nachOben) {
+      history.replaceState(null, '', '#' + ANKER[nummer]);
+      (function () { const r = document.querySelector('.tabs'); if (r && r.getBoundingClientRect().top < 0) r.scrollIntoView({ behavior: 'smooth', block: 'start' }); })();
+    }
+  }
+  const stufeAusAdresse = () => Math.max(0, ANKER.indexOf(location.hash.slice(1)));
+  window.addEventListener('hashchange', () => zeigeStufe(stufeAusAdresse(), false));
+
+  // ---------- Bedienung ----------
+  document.addEventListener('click', ev => {
+    const t = ev.target;
+    let k;
+    if ((k = t.closest('[data-stufe], [data-gehe]'))) {
+      zeigeStufe(Number(k.dataset.stufe !== undefined ? k.dataset.stufe : k.dataset.gehe), true);
+      return;
+    }
+    if ((k = t.closest('[data-art]'))) { L.art = k.dataset.art; L.text = el('lit').value; }
+    else if ((k = t.closest('#lesen'))) { L.text = el('lit').value; }
+    else if ((k = t.closest('[data-lit]'))) { const l = LIT[Number(k.dataset.lit)]; L.art = l.art; L.text = l.t; }
+    else if ((k = t.closest('[data-uebernehmen]'))) { setzeS(el(k.dataset.uebernehmen).value); }
+    else if ((k = t.closest('[data-s]'))) { const p = k.dataset.s.split(':'); setzeS(BSP[p[0]][Number(p[1])]); }
+    else if ((k = t.closest('[data-index]'))) { I = Number(k.dataset.index); }
+    else if ((k = t.closest('[data-zeichen]'))) { I = zerlege(S)[Number(k.dataset.zeichen)].start; }
+    else if ((k = t.closest('#vergleichen'))) { V.q = el('q').value; V.r = el('r').value; }
+    else if ((k = t.closest('[data-vgl]'))) { const p = VGL[Number(k.dataset.vgl)]; V.q = p[0]; V.r = p[1]; }
+    else if ((k = t.closest('#weiter5'))) { if (lauf5 < PROGRAMM.length) lauf5++; }
+    else if ((k = t.closest('#zurueck5'))) { if (lauf5 > 0) lauf5--; }
+    else if ((k = t.closest('#vorn5'))) { lauf5 = 0; }
+    else return;
+    zeigeAlles();
+  });
+  // Die Eingabetaste wirkt wie der Knopf daneben
+  const mitEingabe = (feld, knopf) => el(feld).addEventListener('keydown', e => { if (e.key === 'Enter') knopf().click(); });
+  mitEingabe('lit', () => el('lesen'));
+  mitEingabe('eingabe2', () => document.querySelector('[data-uebernehmen="eingabe2"]'));
+  mitEingabe('eingabe3', () => document.querySelector('[data-uebernehmen="eingabe3"]'));
+  mitEingabe('q', () => el('vergleichen'));
+  mitEingabe('r', () => el('vergleichen'));
+
+  // ---------- Schritt 8: selbst ausprobieren ----------
+  // Eingerückt mit einem Tabulator wie im Editor. Was Go 1.26 meldet oder ausgibt.
+  const PROG = zeilen => 'package main' + NL + NL + 'import "fmt"' + NL + NL + 'func main() {' + NL + zeilen.map(z => '\t' + z + NL).join('') + '}' + NL;
+  const probe = Ausprobieren.einrichten({
+    ziel: el('werkstatt'),
+    reiter: document.querySelector('.tab[data-stufe="9"]'),
+    fassungen: [
+      { name: 'Initialen', code: PROG(['var vorname string = "Grace"', 'var nachname string = "Hopper"', 'var name string = vorname + " " + nachname', 'fmt.Println(name)', 'fmt.Printf("Initialen: %c%c\\n", vorname[0], nachname[0])', 'fmt.Println("Länge in Bytes:", len(name))']),
+        ergebnis: { ausgabe: 'Grace Hopper' + NL + 'Initialen: GH' + NL + 'Länge in Bytes: 12' + NL } },
+      { name: 'Bytes und Zeichen', code: 'package main' + NL + NL + 'import (' + NL + '\t"fmt"' + NL + '\t"unicode/utf8"' + NL + ')' + NL + NL + 'func main() {' + NL +
+          ['var s string = "Grüße"', 'fmt.Println(len(s))', 'fmt.Println(utf8.RuneCountInString(s))', 'fmt.Println(s[2], s[3])', 'fmt.Printf("%q %x\\n", s, s)'].map(z => '\t' + z + NL).join('') + '}' + NL,
+        ergebnis: { ausgabe: '7' + NL + '5' + NL + '195 188' + NL + '"Grüße" 4772c3bcc39f65' + NL } },
+      { name: 'Vergleichen', code: PROG(['var a string = "Apfel"', 'var b string = "apfel"', 'fmt.Println(a == b, a < b)', 'fmt.Println(a + b)', 'var gleich bool = a == "Apfel"', 'fmt.Println(gleich)']),
+        ergebnis: { ausgabe: 'false true' + NL + 'Apfelapfel' + NL + 'true' + NL } },
+      { name: 'Ein Zeichen ändern', code: PROG(['var s string = "Hand"', "s[0] = 'L'", 'fmt.Println(s)']),
+        ergebnis: { meldungen: ['.\\main.go:7:2: cannot assign to s[0] (neither addressable nor a map index expression)'] } }
+    ],
+    beiAenderung: () => { if (aktuell === 9) Kurslotse.standGeaendert(); }
+  });
+
+  // ---------- Schritt 7: Quiz ----------
+  // f: Frage, c: Code zur Frage, a: Antworten, r: Index der richtigen Antwort, l: Begründung
+  const FRAGEN = [
+    { f: 'Welchen Wert liefert len("Glück")?', a: ['5', '4', '10', '6'], r: 3,
+      l: 'G, l, c und k belegen je ein Byte, das ü belegt zwei: 4 + 2 = 6. len zählt Bytes, nicht Zeichen.' },
+    { f: 'Was gibt das Programm aus?', c: 'var s string = "Go"' + NL + 'fmt.Println(s[1])', a: ['o', '111', '1', 'Go übersetzt das Programm nicht.'], r: 1,
+      l: 's[1] ist das zweite Byte, das o. Ein Index-Ausdruck liefert ein byte, und fmt.Println gibt ein Byte als Zahl aus: 111.' },
+    { f: 'Welche Zeile übersetzt Go nicht? Die Zeile steht im Rumpf von main, danach folgt fmt.Println(s).', a: ['var s string = "a" + "b"', 'var s bool = "a" < "b"', 'var s string = "Nr. " + 7', 'var s string = `C:' + BS + 'neu`'], r: 2,
+      l: 'Go verkettet keinen String mit einer Zahl und meldet: invalid operation: "Nr. " + 7 (mismatched types untyped string and untyped int). Der Vergleich in B liefert einen bool, und im rohen Literal in D ist der Backslash ein gewöhnliches Zeichen.' },
+    { f: 'Was gibt das Programm aus?', c: 'fmt.Println("Zebra" < "affe")', a: ['true', 'false', 'Zebra', 'Go übersetzt das Programm nicht.'], r: 0,
+      l: 'Das erste Zeichen entscheidet: Z hat die Nummer 90, a die Nummer 97. Jeder Großbuchstabe ist kleiner als jeder Kleinbuchstabe. Der Vergleich liefert den Wert true vom Typ bool.' }
+  ];
+  const Q = { wahl: [] };
+  const escQ = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  function zeichneQuiz() {
+    el('quiz').innerHTML = FRAGEN.map((q, i) => {
+      const w = Q.wahl[i];
+      return '<div class="qfrage"><h3>Frage ' + (i + 1) + ': ' + escQ(q.f) + '</h3>' + (q.c ? '<pre>' + escQ(q.c) + '</pre>' : '') + '<div class="qwahl">' +
+        q.a.map((t, k) => '<button type="button" data-frage="' + i + '" data-antwort="' + k + '" class="' + (w === undefined ? '' : k === q.r ? 'richtig' : k === w ? 'falsch' : '') + '"' + (w === undefined ? '' : ' disabled') + '>' + 'ABCD'[k] + ') ' + escQ(t) + '</button>').join('') + '</div>' +
+        (w === undefined ? '' : '<div class="qloesung">' + (w === q.r ? 'Richtig. ' : 'Falsch, richtig ist ' + 'ABCD'[q.r] + '. ') + escQ(q.l) + '</div>') + '</div>';
+    }).join('');
+  }
+  el('quiz').addEventListener('click', ev => {
+    const k = ev.target.closest('[data-frage]');
+    if (!k || Q.wahl[k.dataset.frage] !== undefined) return;
+    Q.wahl[k.dataset.frage] = Number(k.dataset.antwort);
+    zeichneQuiz();
+    Kurslotse.standGeaendert();
+  });
+  function quizStand() {
+    const t = ['Der Schritt zeigt vier Fragen mit je vier Antworten. Nach einem Klick auf eine Antwort steht darunter, ob sie stimmt und warum. Eine Antwort lässt sich nicht ändern, bis die Seite neu geladen wird.'];
+    FRAGEN.forEach((q, i) => {
+      const w = Q.wahl[i];
+      t.push('Frage ' + (i + 1) + ': ' + q.f + (q.c ? ' Code: ' + q.c.split(NL).join(' ; ') : '') + ' Antworten: ' + q.a.map((x, k) => 'ABCD'[k] + ') ' + x).join(', ') + '. ' +
+        (w === undefined ? 'Noch nicht beantwortet. Die Lösung nennt die Leiste nicht, sie gibt einen Hinweis.' : 'Gewählt: ' + 'ABCD'[w] + ', ' + (w === q.r ? 'richtig.' : 'falsch, richtig ist ' + 'ABCD'[q.r] + '.') + ' Begründung auf der Seite: ' + q.l));
+    });
+    return t;
+  }
+  zeichneQuiz();
+
+  // ---------- Kurslotse ----------
+  // Der Dialog selbst steht in kurslotse.js. Hier steht, was nur diese Seite weiß.
+  const SCHRITTE = ['Wo wir stehen', 'Worum es geht', 'Schritt 1: Literale', 'Schritt 2: Eine Reihe von Bytes', 'Schritt 3: UTF-8', 'Schritt 4: Verketten und vergleichen', 'Schritt 5: Unveränderbar', 'Schritt 6: Ausgabe', 'Schritt 7: Quiz', 'Schritt 8: Selbst ausprobieren', 'Schritt 9: Bezug zum Kurstext'];
+  const alsText = h => { const d = document.createElement('div'); d.innerHTML = String(h).replace(/<br>/g, ' '); return d.textContent; };
+
+  // Der String s in Worten: Zeichen mit ihren Bytes
+  function sInWorten() {
+    const bytes = bytesVon(S), zs = zerlege(S);
+    return ['Der String s ist ' + quote(S) + '. Er hat ' + bytes.length + (bytes.length === 1 ? ' Byte' : ' Bytes') + ' und ' + zs.length + ' Zeichen.',
+      zs.length ? 'Die Zeichen mit ihren Bytes, von links nach rechts: ' + zs.map(z => (z.ch === ' ' ? 'Leerzeichen' : zeige(z.ch)) + ' (Unicode-Nummer ' + z.nr + ', ' + uPlus(z.nr) + ') belegt ' +
+        (z.n === 1 ? 'das Byte mit Index ' + z.start : 'die Bytes mit Index ' + z.start + ' bis ' + (z.start + z.n - 1)) + ', Werte ' + bytes.slice(z.start, z.start + z.n).join(', ')).join(' ; ') + '.' : 'Der String ist leer.'];
+  }
+  // Der Stand der Demo in Sätzen, wie ihn das Sprachmodell lesen soll
+  function stand() {
+    if (aktuell === 0) return ['Dieser Schritt hat keine Demo. Er stellt drei Fragen zum Vorwissen aus den Lektionen „Bytes und Zeichen“ und „Wahrheitswerte“, jede mit einer aufklappbaren Auflösung.'];
+    if (aktuell === 1) return ['Dieser Schritt hat keine Demo. In diesem Schritt lässt sich nichts ausprobieren.'];
+    if (aktuell === 2) {
+      const g = L.gelesen, literal = begrenzer(L.art) + L.text + begrenzer(L.art);
+      const griffe = 'Handgriffe: die Form wählen, interpretiert mit doppelten Anführungszeichen oder roh mit Backquotes; zwischen die festen Begrenzer einen Text mit höchstens 40 Zeichen eintragen und „lesen“ wählen; oder einen der sieben Knöpfe mit Beispielen wählen.';
+      if (g.unbekannt) return ['Gewählt ist das ' + (L.art === 'r' ? 'rohe' : 'interpretierte') + ' String-Literal ' + literal + '.', 'Go übersetzt es. Die Demo liest diese Escape-Sequenz nicht und zeigt deshalb keinen Wert.', 'Die Seite sagt dazu: ' + g.grund, griffe];
+      if (!g.ok) return ['Gewählt ist das ' + (L.art === 'r' ? 'rohe' : 'interpretierte') + ' String-Literal ' + literal + '.', 'Go übersetzt es nicht.' + (g.meldung ? ' Der Compiler meldet: ' + g.meldung : ' Die Seite zeigt dazu keine Meldung des Compilers, nur ihr eigenes Urteil.'), 'Die Seite sagt dazu: ' + g.grund, griffe];
+      return ['Gewählt ist das ' + (L.art === 'r' ? 'rohe' : 'interpretierte') + ' String-Literal ' + literal + '.',
+        'Der Wert, den Go daraus macht und den fmt.Println(s) ausgibt: ' + sichtbarGemacht(g.wert),
+        'Das Literal hat ohne Begrenzer ' + Array.from(L.text).length + ' Zeichen. Der Wert hat ' + Array.from(g.wert).length + ' Zeichen, len(s) ist ' + bytesVon(g.wert).length + '.',
+        g.sequenzen.length ? 'Die Escape-Sequenzen im Literal: ' + g.sequenzen.map(sichtbarGemacht).join(' ; ') + '.' : 'Das Literal enthält keine Escape-Sequenz.',
+        'Die Seite sagt dazu: ' + el('urteil1').textContent,
+        griffe];
+    }
+    if (aktuell === 3) {
+      const a = info2();
+      return sInWorten().concat(bytesVon(S).length ? ['Gewählt und blau markiert ist das Byte mit Index ' + I + '.'] : [],
+        ['Unter der Reihe steht: ' + a.zeilen.map(z => z[0] + ' zeigt ' + z[1]).join(' ; ') + '.', 'Die Seite sagt dazu: ' + a.satz,
+         'Handgriffe: einen String mit höchstens 16 Zeichen eintragen und „anzeigen“ wählen, einen der Knöpfe Abo, anrufen, Hallo Welt und Go! wählen oder ein Byte anklicken.']);
+    }
+    if (aktuell === 4) {
+      const a = info3();
+      return sInWorten().concat(['Grün umrandet sind Zeichen mit einem Byte, orange Zeichen mit mehreren Bytes. Blau markiert ist das gewählte Zeichen.',
+        'Unter der Reihe steht: ' + a.map(z => z[0] + (z[1] ? ' zeigt ' + alsText(z[1]) : '')).join(' ; ') + '.',
+        'Handgriffe: einen String mit höchstens 16 Zeichen eintragen und „anzeigen“ wählen, einen der Knöpfe Tür, Maßstab, Grüße, ∞, € und 😀 wählen, ein Zeichen oder ein Byte anklicken.']);
+    }
+    if (aktuell === 5) {
+      const f = info4();
+      return ['Die Demo vergleicht q = ' + quote(V.q) + ' und r = ' + quote(V.r) + '.',
+        'Ergebnisse: q + r ergibt ' + quote(V.q + V.r) + ', q == r ergibt ' + (f.v === 0) + ', q != r ergibt ' + (f.v !== 0) + ', q < r ergibt ' + (f.v < 0) + ', q > r ergibt ' + (f.v > 0) + '.',
+        'Die Tabelle zeigt beide Strings Zeichen für Zeichen mit ihren Nummern. ' + (f.k >= 0 ? 'Gelb markiert ist Stelle ' + (f.k + 1) + ', das entscheidende Paar oder die Stelle, an der ein String endet.' : 'Kein Paar ist markiert, die Strings sind gleich.'),
+        'Die Seite sagt dazu: ' + f.satz,
+        'Die Seite vergleicht wie Go Byte für Byte. Bei UTF-8 ergibt das die gleiche Ordnung wie der Vergleich der Unicode-Nummern.',
+        'Handgriffe: in q und r je einen Text mit höchstens 14 Zeichen eintragen und „vergleichen“ wählen, oder einen der sieben Knöpfe mit Beispielen wählen.'];
+    }
+    if (aktuell === 6) {
+      const z = lauf5 ? PROGRAMM[lauf5 - 1] : null;
+      return [z ? 'Ausgeführt sind ' + lauf5 + ' von 5 Zeilen. Zuletzt ausgeführt wurde Zeile ' + lauf5 + ': ' + z.code : 'Noch ist keine Zeile ausgeführt.',
+        lauf5 < PROGRAMM.length ? 'Als nächste Zeile folgt Zeile ' + (lauf5 + 1) + ': ' + PROGRAMM[lauf5].code : 'Das Programm ist zu Ende.',
+        'Die Kästen im Modell: a ' + (z && z.a !== null ? 'hat den Wert "' + z.a + '"' : 'ist noch nicht deklariert') + ', b ' + (z && z.b !== null ? 'hat den Wert "' + z.b + '"' : 'ist noch nicht deklariert') + '.',
+        'Bisherige Ausgabe des Programms: ' + (z && z.aus.length ? z.aus.join(' ; ') : 'noch keine') + '.',
+        'Die Seite sagt dazu: ' + (z ? z.sagt : LEER5.sagt),
+        'Handgriffe: „nächste Zeile ausführen“, „eine Zeile zurück“, „von vorn“. Das Programm lässt sich nicht ändern.'];
+    }
+    if (aktuell === 7) return ['Der String s ist ' + quote(S) + ', derselbe wie in Schritt 2 und 3.',
+      'Die Tabelle zeigt für s: ' + VERBEN.map(v => v[0] + ' gibt ' + sichtbarGemacht(v[2](S)) + ' aus').join(' ; ') + '.',
+      'Handgriffe: einen der vier Knöpfe mit Beispielen wählen. Einen eigenen String stellt man in Schritt 2 oder 3 ein.'];
+    if (aktuell === 8) return quizStand();
+    if (aktuell === 9) return probe.stand();
+    return ['Dieser Schritt hat keine Demo. Er ordnet die Schritte der Lektion dem Kurstext zu.'];
+  }
+  // Der Stand in einer Zeile, sie steht über dem Eingabefeld des Dialogs
+  function kurz() {
+    if (aktuell === 2) return begrenzer(L.art) + L.text + begrenzer(L.art);
+    if (aktuell === 3) return bytesVon(S).length ? 's = ' + quote(S) + ', s[' + I + '] = ' + bytesVon(S)[I] : 's = ""';
+    if (aktuell === 4) return 's = ' + quote(S) + ', len(s) = ' + bytesVon(S).length;
+    if (aktuell === 5) return 'q = ' + quote(V.q) + ', r = ' + quote(V.r);
+    if (aktuell === 6) return lauf5 ? 'Zeile ' + lauf5 + ': ' + PROGRAMM[lauf5 - 1].code : 'keine Zeile ausgeführt';
+    if (aktuell === 7) return 's = ' + quote(S);
+    if (aktuell === 8) return Q.wahl.filter(w => w !== undefined).length + ' von ' + FRAGEN.length + ' Fragen beantwortet';
+    if (aktuell === 9) return probe.kurz();
+    return '';
+  }
+
+  L.text = LIT[0].t;
+  zeigeAlles();
+  zeigeStufe(stufeAusAdresse(), false);
+  Kurslotse.einrichten({
+    titel: 'Strings in Go',
+    thema: 'Strings',
+    bezug: 'Kurstext v3.0.6, Abschnitt 4.6 mit 4.6.1 bis 4.6.2.2, Seiten 99–108, und Abschnitt 4.5.2, Seiten 96–98',
+    beschreibung: '../kurslotse/kap4-primitive-datentypen/go_k4_string_typ_interaktiv.md',
+    reiter: () => ANKER[aktuell],
+    schritt: () => SCHRITTE[aktuell],
+    sichtbar: () => el('stufe-' + aktuell),
+    stand: stand,
+    kurz: kurz,
+    beispiel: 'Warum hat „Tür“ die Länge 4?'
+  });
+})();
+</script>
+</body>
+</html>

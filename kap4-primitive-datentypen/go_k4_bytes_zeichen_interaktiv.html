@@ -1,0 +1,691 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="abschnitt" content="4.3.1">
+  <title>Bytes und Zeichen in Go</title>
+  <link rel="stylesheet" href="../stil.css">
+  <style>
+    :root { --bg:#f7f9fc;--card:#fff;--text:#1f2937;--muted:#4b5563;--line:#e5e7eb;--accent:#0f766e;--an:#0f766e;--an-bg:#d1fae5;--neu:#1e40af;--neu-bg:#dbeafe;--rot:#dc2626;--highlight:#fef3c7; }
+    .container { max-width:1200px; }
+    .hero p { opacity:.96; }
+    .hero p + p { margin-top:8px;font-size:.95rem; }
+    h3 { margin:18px 0 8px; }
+    code { color:inherit;font-family:Consolas,"Courier New",monospace;font-size:.92rem; }
+    pre { margin:10px 0;background:#1e293b;color:#e2e8f0;border-radius:8px;padding:14px;font-family:Consolas,monospace;font-size:.95rem;line-height:1.5;white-space:pre;overflow-x:auto; }
+    .hinweis { margin:12px 0; }
+    .frage { border-left:4px solid #1e40af;background:#eff6ff;border-radius:8px;padding:12px 14px;margin:12px 0; }
+    .frage ol { margin:6px 0 0; }
+    button { border:1px solid var(--line);border-radius:8px;padding:9px 14px;font-weight:600;cursor:pointer;font-size:.95rem;background:#f3f4f6;color:#111827;font-family:inherit; }
+    button:hover { background:#e5e7eb; }
+    button.code:hover { background:#374151; }
+    button.aktiv { background:var(--accent);color:#fff;border-color:var(--accent); }
+    button:disabled { opacity:.5;cursor:default; }
+    button.code { font-family:Consolas,monospace; }
+    button:focus-visible,a:focus-visible { outline:2px solid var(--accent);outline-offset:2px; }
+    .zeile { display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0; }
+    .zeile .name { color:var(--muted);font-size:.95rem; }
+    .tabellenrahmen { overflow-x:auto; }
+    table.text { margin:12px 0;font-size:.95rem; }
+    table.text th,table.text td { vertical-align:top; }
+    table.text th { font-weight:600; }
+    table.text td.zahl { font-family:Consolas,monospace;white-space:nowrap; }
+    table.text tr.betont td { background:var(--highlight); }
+
+    /* Das Byte: acht Bits mit Wertigkeit */
+    .feld { padding:16px;background:#f8fafc;border:1px solid var(--line);border-radius:10px;margin:12px 0;overflow-x:auto; }
+    table.bits { width:auto;border-collapse:separate;border-spacing:5px;margin:0 auto;font-family:Consolas,monospace; }
+    table.bits th,table.bits td { border:0; }
+    table.bits td { text-align:center;padding:0; }
+    table.bits td.gewicht { font-size:.82rem;color:var(--muted); }
+    .bit { display:flex;align-items:center;justify-content:center;width:40px;height:40px;font-size:1.4rem;font-weight:700;font-family:Consolas,monospace;background:#fff;color:#9ca3af;border:2px solid #cbd5e1;border-radius:8px;padding:0; }
+    .bit.an { background:var(--an-bg);border-color:var(--an);color:#111827; }
+    button.bit { cursor:pointer; }
+    button.bit:hover { filter:brightness(.96); }
+    .wertzeile { text-align:center;font-family:Consolas,monospace;font-size:1.25rem;margin-top:12px;overflow-wrap:anywhere; }
+    .wertzeile strong { color:var(--accent);font-size:1.6rem; }
+    .legende { color:var(--muted);font-size:.88rem;text-align:center;margin-top:8px; }
+    /* Vorrechnung wie bei der schriftlichen Addition: je Bit eine Zeile, die Zahlen rechtsbündig */
+    table.vorrechnung { width:auto;border-collapse:collapse;margin:14px auto 0;font-family:Consolas,monospace;font-size:1.05rem; }
+    table.vorrechnung td { border:0;background:none;padding:1px 5px;text-align:right;white-space:nowrap; }
+    table.vorrechnung tr.null td { color:#9ca3af; }
+    table.vorrechnung tr.summe td { border-top:2px solid #111827;padding-top:4px;font-weight:700; }
+    table.vorrechnung tr.summe td.wert { color:var(--accent);font-size:1.25rem; }
+    .anzeige { display:grid;grid-template-columns:auto 1fr;gap:6px 16px;background:#f8fafc;border:1px solid var(--line);border-radius:8px;padding:14px;font-family:Consolas,monospace;font-size:1.02rem;margin:10px 0;overflow-wrap:anywhere; }
+    .anzeige .name { color:var(--muted);font-family:"Segoe UI",sans-serif;font-size:.95rem; }
+    .meldung { padding:10px 14px;border-radius:8px;border-left:4px solid var(--accent);background:#f0fdfa;margin:10px 0; }
+    .meldung.ueber { border-left-color:var(--rot);background:#fef2f2; }
+    .falle { border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:12px 0;background:#fff; }
+    .falle h3 { margin:0 0 6px; }
+    /* Quiz in Schritt 7 */
+    .qfrage { border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:12px 0;background:#fff; }
+    .qfrage h3 { margin:0 0 8px;font-size:1rem; }
+    .qwahl { display:grid;gap:6px; }
+    .qwahl button { text-align:left;font-weight:400; }
+    .qwahl button.richtig { background:var(--an-bg);border-color:var(--an); }
+    .qwahl button.falsch { background:#fef2f2;border-color:var(--rot); }
+    .qloesung { margin-top:8px;padding:8px 12px;border-radius:8px;background:#f8fafc;border-left:4px solid var(--accent); }
+    @media (max-width:600px) {
+      .feld { padding:10px 6px; }
+      .bit { width:28px;height:30px;font-size:1rem; }
+      table.bits { border-spacing:2px; }
+      table.bits td.gewicht { font-size:.72rem; }
+      table.text th,table.text td { padding:6px 6px; }
+    }
+
+    /* Reiter und Stufen: sichtbar ist immer nur eine Stufe */
+    .tabs { display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px; }
+    .tab:hover { background:#ecfdf5; }
+    .tab.active { background:var(--accent);color:#fff;border-color:var(--accent); }
+    .stufe { display:none; }
+    .stufe.active { display:block; }
+    .nav { display:flex;justify-content:space-between;gap:10px;margin:6px 0 18px; }
+    .zurueck { display:inline-block;margin:4px 0 24px;color:var(--muted);font-size:.95rem; }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <div class="hero">
+    <h1>Bytes und Zeichen</h1>
+    <p>Ein Byte besteht aus acht Bits. Die Lektion zeigt, wie ein Byte im Speicher liegt, wie du es im Quelltext schreibst und ausgibst und wie aus einem Byte ein Buchstabe wird.</p>
+  </div>
+
+  <div class="tabs" id="tabs">
+    <button type="button" class="tab active" data-stufe="0">Wo wir stehen</button>
+    <button type="button" class="tab" data-stufe="1">Worum es geht</button>
+    <button type="button" class="tab" data-stufe="2">1 Acht Bits</button>
+    <button type="button" class="tab" data-stufe="3">2 Literale</button>
+    <button type="button" class="tab" data-stufe="4">3 Wertebereich</button>
+    <button type="button" class="tab" data-stufe="5">4 Ein Byte als Zeichen</button>
+    <button type="button" class="tab" data-stufe="6">5 Fallstricke</button>
+    <button type="button" class="tab" data-stufe="7">6 Ausgabe</button>
+    <button type="button" class="tab" data-stufe="8">7 Quiz</button>
+    <button type="button" class="tab" data-stufe="9">8 Selbst ausprobieren</button>
+    <button type="button" class="tab" data-stufe="10">9 Bezug zum Kurstext</button>
+  </div>
+
+  <section class="stufe active" id="stufe-0">
+    <div class="card">
+      <h2>Wo wir stehen</h2>
+      <p>Diese Lektion baut auf zwei früheren auf. Beantworte die drei Fragen, bevor du weitergehst. Fällt dir eine Antwort nicht ein, führt dich der Hinweis zur passenden Lektion.</p>
+      <div class="frage"><strong>Was du schon kennst</strong>
+        <ol>
+          <li>Wie viele Bits fasst eine Zelle im Modell des Hauptspeichers?
+            <details><summary>Auflösung</summary>8 Bit, also 1 Byte. Das zeigt Schritt 1 der Lektion <a href="go_k4_speichermodell_interaktiv.html#speicher">Speichermodell: Name, Typ und Adresse</a>.</details></li>
+          <li>Was legt der Typ einer Variable fest?
+            <details><summary>Auflösung</summary>Wie viele Zellen zur Variable gehören und wie ihre Bits zu lesen sind. Auch das zeigt die Lektion <a href="go_k4_speichermodell_interaktiv.html">Speichermodell: Name, Typ und Adresse</a>.</details></li>
+          <li><code>a</code> hat den Wert 65. Was gibt <code>fmt.Println(a)</code> aus?
+            <details><summary>Auflösung</summary><code>65</code>. <code>fmt.Println</code> gibt eine ganze Zahl dezimal aus. Das zeigt die Lektion „Das erste Go-Programm“. Sie stammt aus Moodle und liegt im Editorlotsen.</details></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" disabled>Zurück</button>
+      <button type="button" class="knopf aktiv" data-gehe="1">Weiter zu „Worum es geht“</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-1">
+    <div class="card">
+      <h2>Worum es geht</h2>
+      <p>Ein Byte besteht aus acht Bits. In Go heißt der Typ dafür <code>byte</code>. Er ist ein Alias für den Typ <code>uint8</code>. Beide Namen bezeichnen denselben Typ.</p>
+      <p>Im Quelltext schreibt man <code>byte</code>, wenn ein Wert als Bitmuster gemeint ist, und <code>uint8</code>, wenn es um die Zahl geht. Go unterscheidet hier nicht, der Name dient nur dem Leser.</p>
+
+      <h3>Wie die Lektion vorgeht</h3>
+      <p>Die Lektion hat acht Schritte:</p>
+      <ul>
+        <li><strong>Schritt 1, Acht Bits:</strong> wie ein Byte im Speicher liegt und welchen Wert es hat.</li>
+        <li><strong>Schritt 2, Literale:</strong> wie du ein Byte im Quelltext schreibst.</li>
+        <li><strong>Schritt 3, Wertebereich:</strong> welche Werte ein Byte annehmen kann und was darüber hinaus geschieht.</li>
+        <li><strong>Schritt 4, Ein Byte als Zeichen:</strong> wie aus der Zahl 65 der Buchstabe A wird.</li>
+        <li><strong>Schritt 5, Fallstricke:</strong> vier kurze Programme, die etwas Unerwartetes ausgeben.</li>
+        <li><strong>Schritt 6, Ausgabe:</strong> wie <code>fmt.Printf</code> ein Byte dezimal, binär, oktal, hexadezimal und als Zeichen ausgibt.</li>
+        <li><strong>Schritt 7, Quiz:</strong> vier Fragen zu dieser Lektion.</li>
+        <li><strong>Schritt 8, Selbst ausprobieren:</strong> ein kleines Programm, das du änderst und ausführst.</li>
+      </ul>
+      <p>Die Schritte 1 bis 4 und 6 zeigen immer dasselbe Byte. Was du in einem Schritt einstellst, siehst du auch im nächsten.</p>
+
+      <div class="hinweis">Auf dieser HTML-Seite läuft kein Go, der Browser rechnet. Die Programme und ihre Ausgaben sind mit Go 1.26 geprüft.</div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="0">Zurück zu „Wo wir stehen“</button>
+      <button type="button" class="knopf aktiv" data-gehe="2">Weiter zu Schritt 1</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-2">
+    <div class="card">
+      <h2>Schritt 1: Acht Bits</h2>
+      <p>Die Bits eines Bytes werden von rechts gezählt. Das rechte Bit ist Bit 0, das linke Bit 7. Jedes Bit hat eine Wertigkeit, die doppelt so groß ist wie die des rechten Nachbarn: 1, 2, 4 und so weiter bis 128. Das entspricht den Stellenwerten im Binärsystem.</p>
+      <p>Der Wert des Bytes ist die Summe der Wertigkeiten aller Bits, die auf 1 stehen.</p>
+
+      <h3>Ausprobieren: ein Byte</h3>
+      <div class="zeile"><span class="name">Beispiele:</span>
+        <button type="button" class="code" data-wert="0">0000 0000</button>
+        <button type="button" class="code" data-wert="65">0100 0001</button>
+        <button type="button" class="code" data-wert="127">0111 1111</button>
+        <button type="button" class="code" data-wert="128">1000 0000</button>
+        <button type="button" class="code" data-wert="255">1111 1111</button>
+      </div>
+      <div class="feld">
+        <table class="bits" data-byte></table>
+        <div class="wertzeile" id="summe1"></div>
+        <div class="legende">Ein Klick auf ein Bit schaltet es um. Über jedem Bit steht seine Wertigkeit.</div>
+        <table class="vorrechnung" id="vor1" aria-label="Vorrechnung"></table>
+        <div class="legende">Die Vorrechnung hat für jedes Bit eine Zeile, vom rechten Bit an: Bit mal Wertigkeit. Die Summe unter dem Strich ist der Wert des Bytes.</div>
+      </div>
+      <p>Wie ein solches Byte in einer Zelle des Hauptspeichers liegt, zeigt Schritt 3 der Lektion <a href="go_k4_speichermodell_interaktiv.html#typen">Speichermodell</a>.</p>
+      <div class="frage"><strong>Teste dich</strong>
+        <ol>
+          <li>Welchen Wert hat das Byte 0010 1100?
+            <details><summary>Auflösung</summary>44. Drei Bits stehen auf 1, sie haben die Wertigkeiten 32, 8 und 4: 32 + 8 + 4 = 44.</details></li>
+          <li>Welches Bitmuster hat der Wert 129?
+            <details><summary>Auflösung</summary>1000 0001. 129 = 128 + 1, also stehen das linke und das rechte Bit auf 1.</details></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="1">Zurück zu „Worum es geht“</button>
+      <button type="button" class="knopf aktiv" data-gehe="3">Weiter zu Schritt 2</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-3">
+    <div class="card">
+      <h2>Schritt 2: Literale</h2>
+      <p>Ein Literal ist ein Wert, der direkt im Quelltext steht. Eine ganze Zahl lässt sich in vier Zahlensystemen schreiben. Ein Präfix vor den Ziffern bestimmt das Zahlensystem: <code>0b</code> für binär, <code>0o</code> für oktal, <code>0x</code> für hexadezimal. Ein Literal ohne Präfix ist dezimal.</p>
+      <p>Ein Unterstrich darf lange Ziffernfolgen gliedern, zum Beispiel <code>0b0100_0001</code>. Am Wert ändert er nichts.</p>
+      <h3>Schreibweise und Wert</h3>
+      <p>Ein Literal lässt sich auf zwei Ebenen betrachten. Syntaktisch ist es eine Folge von Zeichen im Quelltext, semantisch der Wert, den diese Zeichen darstellen. <code>123</code> und <code>0x7b</code> sind zwei verschiedene Literale mit demselben Wert.</p>
+      <p>Der Compiler rechnet jedes Literal in ein Bitmuster um. Im Speicher steht nur dieses Bitmuster. Wie das Byte im Quelltext notiert war, merkt sich Go nicht.</p>
+      <h3>Ausprobieren: ein Byte, vier Literale</h3>
+      <div class="feld">
+        <table class="bits" data-byte></table>
+        <div class="legende">Dasselbe Byte wie in Schritt 1. Ein Klick auf ein Bit schaltet es um, die Literale darunter passen sich an.</div>
+      </div>
+      <div class="tabellenrahmen">
+      <table class="text">
+        <thead><tr><th>Zahlensystem</th><th>Präfix</th><th>Basis</th><th>Literal für das eingestellte Byte</th></tr></thead>
+        <tbody id="literale"></tbody>
+      </table>
+      </div>
+      <div class="frage"><strong>Teste dich</strong>
+        <ol>
+          <li>Welche der vier Zeilen gibt <code>b</code> <em>nicht</em> den Wert 66: <code>var b byte = 0x42</code>, <code>var b byte = 0o102</code>, <code>var b byte = 0x66</code> oder <code>var b byte = 0b01000010</code>?
+            <details><summary>Auflösung</summary><code>0x66</code>. Das ist 6 · 16 + 6 = 102. Die anderen drei sind Schreibweisen für 66: 4 · 16 + 2, 1 · 64 + 0 · 8 + 2 und 64 + 2.</details></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="2">Zurück zu Schritt 1</button>
+      <button type="button" class="knopf aktiv" data-gehe="4">Weiter zu Schritt 3</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-4">
+    <div class="card">
+      <h2>Schritt 3: Wertebereich</h2>
+      <p>Acht Bits ergeben 2<sup>8</sup> = 256 verschiedene Bitmuster. Ein Byte hat kein Vorzeichen und reicht deshalb von 0 bis 255:</p>
+      <div class="tabellenrahmen">
+      <table class="text">
+        <thead><tr><th>Typ</th><th>Bits</th><th>kleinster Wert</th><th>größter Wert</th></tr></thead>
+        <tbody>
+          <tr><td><code>byte</code>, <code>uint8</code></td><td>8</td><td>0000 0000, also 0</td><td>1111 1111, also 255</td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <h3>Überlauf</h3>
+      <p>Passt das Ergebnis einer Rechnung nicht in acht Bits, bleiben nur die acht rechten Bits übrig. Aus 255 + 1 = 256 wird so 0, aus 0 − 1 wird 255. Das nennt man Überlauf. Go meldet ihn nicht, das Programm rechnet einfach weiter.</p>
+      <p>Anders bei einem Literal: Bei <code>var b byte = 256</code> bricht Go das Übersetzen ab und meldet:</p>
+      <pre>cannot use 256 (untyped int constant) as byte value in variable declaration (overflows)</pre>
+      <p>Ein Literal prüft der Compiler bereits beim Übersetzen. Eine Rechnung mit einer Variable findet erst statt, wenn das Programm läuft.</p>
+
+      <h3>Ausprobieren: über den Rand hinaus</h3>
+      <div class="zeile">
+        <button type="button" class="code" data-plus="1">b = b + 1</button>
+        <button type="button" class="code" data-plus="-1">b = b - 1</button>
+        <span class="name">Beispiele:</span>
+        <button type="button" class="code" data-wert="254">254</button>
+        <button type="button" class="code" data-wert="1">1</button>
+      </div>
+      <div class="feld">
+        <table class="bits" data-byte></table>
+        <div class="wertzeile" id="wert3"></div>
+      </div>
+      <div class="meldung" id="ueber3"></div>
+
+      <div class="frage"><strong>Teste dich</strong>
+        <ol>
+          <li><code>b</code> hat den Typ <code>byte</code> und den Wert 254. Welchen Wert hat <code>b</code> nach <code>b = b + 3</code>?
+            <details><summary>Auflösung</summary>1. Die Summe 257 passt nicht in acht Bits. Das neunte Bit mit der Wertigkeit 256 fällt weg, übrig bleibt 257 − 256 = 1. Go meldet nichts.</details></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="3">Zurück zu Schritt 2</button>
+      <button type="button" class="knopf aktiv" data-gehe="5">Weiter zu Schritt 4</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-5">
+    <div class="card">
+      <h2>Schritt 4: Ein Byte als Zeichen</h2>
+      <p>Auch Text speichert ein Rechner als Zahlen. Eine Tabelle ordnet jedem Zeichen eine Nummer zu. Die älteste verbreitete Tabelle heißt ASCII. Sie umfasst 128 Zeichen mit den Nummern 0 bis 127. Go verwendet den größeren Zeichensatz Unicode, dessen erste 128 Nummern mit ASCII übereinstimmen.</p>
+      <div class="tabellenrahmen">
+      <table class="text">
+        <thead><tr><th>Zeichen</th><th>Nummer</th><th>Bitmuster</th></tr></thead>
+        <tbody>
+          <tr><td>Leerzeichen</td><td class="zahl">32</td><td class="zahl">0010 0000</td></tr>
+          <tr><td><code>0</code></td><td class="zahl">48</td><td class="zahl">0011 0000</td></tr>
+          <tr><td><code>A</code></td><td class="zahl">65</td><td class="zahl">0100 0001</td></tr>
+          <tr><td><code>Z</code></td><td class="zahl">90</td><td class="zahl">0101 1010</td></tr>
+          <tr><td><code>a</code></td><td class="zahl">97</td><td class="zahl">0110 0001</td></tr>
+          <tr><td><code>z</code></td><td class="zahl">122</td><td class="zahl">0111 1010</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p>Zwischen einem Großbuchstaben und dem zugehörigen Kleinbuchstaben liegt immer eine Differenz von 32. Das entspricht genau einem Bit, nämlich dem mit der Wertigkeit 32.</p>
+
+      <h3>Das Zeichen im Quelltext</h3>
+      <p>Ein Zeichen in einfachen Anführungszeichen, zum Beispiel <code>'A'</code>, steht für seine Nummer. <code>var b byte = 'A'</code> weist <code>b</code> deshalb den Wert 65 zu. Im Kurstext begegnet dir dieses Byte bei einem String: In <code>"Abo"</code> hat das erste Byte den Wert 65.</p>
+      <p><code>fmt.Println(b)</code> gibt dann die Zahl 65 aus. Das Zeichen gibt <code>fmt.Printf</code> mit dem Verb <code>%c</code> aus.</p>
+
+      <h3>Ausprobieren: welches Zeichen</h3>
+      <div class="zeile"><span class="name">Beispiele:</span>
+        <button type="button" class="code" data-wert="65">'A'</button>
+        <button type="button" class="code" data-wert="66">'B'</button>
+        <button type="button" class="code" data-wert="90">'Z'</button>
+        <button type="button" class="code" data-wert="97">'a'</button>
+        <button type="button" class="code" data-wert="48">'0'</button>
+        <button type="button" class="code" data-wert="32">' '</button>
+      </div>
+      <div class="feld">
+        <table class="bits" data-byte></table>
+      </div>
+      <div class="anzeige" id="zeichen4"></div>
+      <div class="frage"><strong>Teste dich</strong>
+        <ol>
+          <li>Welche Nummer hat der Buchstabe g?
+            <details><summary>Auflösung</summary>103. Die Kleinbuchstaben folgen in der Reihenfolge des Alphabets, a hat die Nummer 97, und g ist der siebte Buchstabe: 97 + 6 = 103. Ebenso kommst du von G aus hin: G hat die Nummer 65 + 6 = 71, der Kleinbuchstabe liegt 32 darüber, 71 + 32 = 103.</details></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="4">Zurück zu Schritt 3</button>
+      <button type="button" class="knopf aktiv" data-gehe="6">Weiter zu Schritt 5</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-6">
+    <div class="card">
+      <h2>Schritt 5: Fallstricke</h2>
+      <p>Alle vier Programme übersetzt Go ohne Fehlermeldung. Überlege zuerst, was sie ausgeben, und klappe dann die Auflösung auf. Die Zeilen stehen jeweils im Rumpf von <code>main</code>.</p>
+
+      <div class="falle">
+        <h3>Eine führende Null</h3>
+        <pre>var b byte = 010
+fmt.Println(b)</pre>
+        <details><summary>Auflösung</summary><p>Ausgabe: <code>8</code>. Eine Ziffernfolge, die mit <code>0</code> beginnt, liest Go als Oktalzahl, und <code>010</code> entspricht 1 · 8 + 0 = 8. Der Kurstext warnt ausdrücklich davor. Schreibe eine Oktalzahl deshalb besser mit <code>0o</code>.</p></details>
+      </div>
+
+      <div class="falle">
+        <h3>Ein Überlauf ohne Meldung</h3>
+        <pre>var b byte = 255
+b = b + 1
+fmt.Println(b)</pre>
+        <details><summary>Auflösung</summary><p>Ausgabe: <code>0</code>. Die Summe 256 braucht neun Bits. Das neunte Bit fällt weg, und Go meldet keinen Fehler. Das zeigt Schritt 3.</p></details>
+      </div>
+
+      <div class="falle">
+        <h3>Eine Zahl statt eines Zeichens</h3>
+        <pre>var b byte = 'A'
+fmt.Println(b)</pre>
+        <details><summary>Auflösung</summary><p>Ausgabe: <code>65</code>. Die Variable <code>b</code> enthält die Nummer des Zeichens, und <code>fmt.Println</code> gibt ein Byte als Zahl aus. Das Zeichen selbst liefert erst <code>fmt.Printf</code> mit <code>%c</code>.</p></details>
+      </div>
+
+      <div class="falle">
+        <h3>Über das Alphabet hinaus</h3>
+        <pre>var b byte = 'Z'
+fmt.Printf("%c\n", b+3)</pre>
+        <details><summary>Auflösung</summary><p>Ausgabe: <code>]</code>. Nach Z folgen in ASCII die Zeichen <code>[</code>, <code>\</code> und <code>]</code>. Erst der Rest einer Division führt von Z wieder zu A zurück; siehe dazu die Lektion <a href="go_k4_division_rest_interaktiv.html">Rechnen mit Ganzzahlen: Division und Rest</a>.</p></details>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="5">Zurück zu Schritt 4</button>
+      <button type="button" class="knopf aktiv" data-gehe="7">Weiter zu Schritt 6</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-7">
+    <div class="card">
+      <h2>Schritt 6: Ausgabe</h2>
+      <p><code>fmt.Println</code> gibt ein Byte immer dezimal aus. Für eine andere Darstellung nimmst du <code>fmt.Printf</code> und ein Verb. Ein Verb beginnt mit <code>%</code> und bestimmt, in welchem Format der Wert erscheint.</p>
+      <h3>Ausprobieren: ein Byte, acht Verben</h3>
+      <div class="feld">
+        <table class="bits" data-byte></table>
+        <div class="legende">Dasselbe Byte wie in den vorherigen Schritten. Die Tabelle rechnet mit.</div>
+      </div>
+      <div class="tabellenrahmen">
+      <table class="text">
+        <thead><tr><th>Verb</th><th>Was das Verb ausgibt</th><th>Ausgabe für b</th></tr></thead>
+        <tbody id="verben"></tbody>
+      </table>
+      </div>
+      <p>Alle Verben mit Mindestbreite und Genauigkeit zeigt die Lektion <a href="go_k4_printf_interaktiv.html">Formatierte Ausgabe mit fmt.Printf</a>.</p>
+      <div class="frage"><strong>Teste dich</strong>
+        <ol>
+          <li><code>b</code> hat den Wert 5. Was gibt <code>fmt.Printf("%b", b)</code> aus?
+            <details><summary>Auflösung</summary><code>101</code>, ohne Nullen davor. Mit <code>%08b</code> sind es acht Stellen: <code>00000101</code>.</details></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="6">Zurück zu Schritt 5</button>
+      <button type="button" class="knopf aktiv" data-gehe="8">Weiter zu Schritt 7</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-8">
+    <div class="card">
+      <h2>Schritt 7: Quiz</h2>
+      <p>Vier Fragen zu dieser Lektion. Wähle eine Antwort. Darunter steht sofort, ob sie stimmt und warum.</p>
+      <div id="quiz"></div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="7">Zurück zu Schritt 6</button>
+      <button type="button" class="knopf aktiv" data-gehe="9">Weiter zu Schritt 8</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-9">
+    <div class="card">
+      <h2>Schritt 8: Selbst ausprobieren</h2>
+      <p>Hier stehen vier kleine Programme zu dieser Lektion. Wähle eines aus, überlege dir vorab die Ausgabe oder Fehlermeldung von Go und führe das Programm dann aus.</p>
+      <p>Vorschläge zum Ausprobieren:</p>
+      <ul>
+        <li><strong>Andere Schreibweise:</strong> Ersetze im Programm „Vier Schreibweisen“ die <code>71</code> durch <code>0x7f</code> oder durch <code>255</code>.</li>
+        <li><strong>Groß und klein:</strong> Verschiebe im Programm „Buchstabe verschieben“ um 32 statt um 3. Was wird aus <code>G</code>?</li>
+        <li><strong>Von klein zu groß:</strong> Setze im Programm „Buchstabe verschieben“ den Anfangswert auf <code>'g'</code> und ersetze <code>b + 3</code> durch <code>b - 32</code>. Welcher Buchstabe kommt heraus?</li>
+      </ul>
+      <div id="werkstatt"></div>
+      <p>Die Lektion speichert deine Eingaben nicht. Wenn du die HTML-Seite neu lädst, steht dort wieder das ursprüngliche Programm.</p>
+
+      <h3>Nächste Schritte</h3>
+      <ul>
+        <li><strong>Nächste Lektion:</strong> <a href="go_k4_ganzzahlen_typen_interaktiv.html">Ganzzahlen: Typen, Vorzeichen, Überlauf</a>, mit Ganzzahlen mit Vorzeichen und ihrem Überlauf. Ausführlicher zeigen das die Lektionen <a href="go_k4_zahlenkreis_interaktiv.html">Zahlenkreis</a> und <a href="go_k4_zweierkomplement_interaktiv.html">Zweierkomplement</a>.</li>
+        <li><strong>Vertiefung:</strong> Wie du die Bits eines Bytes mit <code>&amp;</code>, <code>|</code> und <code>^</code> verknüpfst und mit <code>&lt;&lt;</code> und <code>&gt;&gt;</code> schiebst, zeigt die Lektion <a href="go_k4_bits_verknuepfen_interaktiv.html">Bits verknüpfen und schieben</a>.</li>
+        <li><strong>Quiz:</strong> <a href="go_k4_integer_literale_quiz.html">Integer-Literale und Zahlensysteme</a> und <a href="go_k4_zahlensysteme_quiz.html">Zahlensysteme umrechnen</a>.</li>
+      </ul>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="8">Zurück zu Schritt 7</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-10">
+    <div class="card">
+      <h2>Schritt 9: Bezug zum Kurstext</h2>
+      <p>Die Lektion folgt nicht der Reihenfolge des Kurstexts. Sie fasst zusammen, was der Kurstext zum Byte erklärt. Die Tabelle nennt zu jedem Schritt den passenden Abschnitt und die Seiten zum Nachlesen. Zudem zeigt sie, was aus dem Kurstext stammt und was die Lektion ergänzt.</p>
+      <div class="tabellenrahmen">
+      <table class="text">
+        <tr><th>Schritt</th><th>Abschnitt im Kurstext</th><th>Was aus dem Kurstext stammt</th><th>Was nicht im Kurstext steht</th></tr>
+        <tr><td>Wo wir stehen und Worum es geht</td><td>2.2, Seiten 8–10: Speicherelemente<br>4.3.6, Seiten 66–68: <code>byte</code> und <code>uint8</code></td><td>Dass man im Quelltext <code>byte</code> schreibt, wenn ein Wert als Bitmuster gemeint ist, steht in Abschnitt 4.3.6.</td><td>Die Fragen zum Vorwissen gibt die Lektion dazu.</td></tr>
+        <tr><td>1 Acht Bits</td><td>2.2, Seiten 8–10: Speicherelemente<br>4.3.1, Seiten 59–61: Stellenwert</td><td>Dass ein Wert im Speicher als Folge von 0 und 1 steht und dass der Wert einer Ziffer von ihrer Stelle abhängt, stammt aus dem Kurstext.</td><td>Das anklickbare Byte mit den Wertigkeiten ergänzt die Lektion.</td></tr>
+        <tr><td>2 Literale</td><td>4.3.1, Seiten 59–61: Integer-Literale<br>4.3.3, Seite 63: syntaktisch und semantisch</td><td>Die Präfixe <code>0b</code>, <code>0o</code> und <code>0x</code>, der Unterstrich und die zwei Ebenen mit <code>123</code> und <code>0x7b</code> stammen aus dem Kurstext.</td><td>Die vier Literale für das Byte 65 sind ein eigenes Beispiel.</td></tr>
+        <tr><td>3 Wertebereich</td><td>4.3.4, Seite 63: <code>uint8</code> und <code>byte</code><br>4.3.6, Seiten 66–68: Alias<br>4.3.8, Seiten 78–84: Überlauf</td><td>Der Wertebereich von 0 bis 255, <code>byte</code> als Alias für <code>uint8</code>, das Ergebnis 0 bei 255 + 1 ohne Meldung sowie die Meldung des Compilers bei einem zu großen konstanten Wert stammen aus dem Kurstext.</td><td>Die Knöpfe zum Erhöhen und Vermindern ergänzt die Lektion.</td></tr>
+        <tr><td>4 Ein Byte als Zeichen</td><td>4.6, Seite 99: ASCII und Unicode<br>4.6.2.1, Seiten 105–107: ein Byte eines Strings</td><td>ASCII mit 128 Zeichen, Unicode und das Byte 65 für den Buchstaben A im String <code>"Abo"</code> stammen aus dem Kurstext.</td><td>Das Zeichen in einfachen Anführungszeichen wie <code>'A'</code>, das Verb <code>%c</code> und die Tabelle der Nummern ergänzt die Lektion.</td></tr>
+        <tr><td>5 Fallstricke</td><td>4.3.1, Seiten 59–61: Hinweis 4.6<br>4.3.8, Seiten 78–84</td><td>Die führende Null und der Überlauf ohne Meldung stammen aus dem Kurstext.</td><td>Die vier Programme sind eigene Beispiele.</td></tr>
+        <tr><td>6 Ausgabe</td><td>4.3.2, Seiten 62–63<br>4.3.7.2.1, Seiten 72–74: <code>%08b</code><br>4.2, Seiten 53–58: <code>fmt.Printf</code></td><td>Die Verben <code>%d</code>, <code>%b</code>, <code>%o</code>, <code>%x</code>, <code>%X</code> und das Flag <code>#</code> stammen aus Abschnitt 4.3.2, <code>%08b</code> mit Mindestbreite und Füllnullen aus Abschnitt 4.3.7.2.1.</td><td>Das Verb <code>%c</code> ergänzt die Lektion.</td></tr>
+        <tr><td>7 Quiz</td><td>4.3.1 bis 4.3.8</td><td>Literale, Wertebereich und Überlauf stammen aus dem Kurstext.</td><td>Die vier Fragen sind eigene Beispiele.</td></tr>
+        <tr><td>8 Selbst ausprobieren</td><td>4.3.1 bis 4.3.8</td><td>Die Meldung des Compilers zu <code>256</code> entspricht der im Kurstext zu <code>200 + 80</code>.</td><td>Die vier Programme sind eigene Beispiele.</td></tr>
+      </table>
+      </div>
+
+      <h3>Wo das Thema im Kurstext noch vorkommt</h3>
+      <ul>
+        <li><strong>Abschnitt 4.3.5, Seiten 64–66, Zweierkomplement:</strong> Wie ein Byte mit Vorzeichen gelesen wird. Lektion: <a href="go_k4_zweierkomplement_interaktiv.html">Zweierkomplement</a>.</li>
+        <li><strong>Abschnitt 4.3.7.2, Seiten 72–78, Bit-Operatoren:</strong> Vertiefung <a href="go_k4_bits_verknuepfen_interaktiv.html">Bits verknüpfen und schieben</a>, dazu die Lektionen <a href="go_k4_rechenwerk_interaktiv.html">Rechenwerk</a> und <a href="go_k4_bitverschiebung_interaktiv.html">Bitverschiebung</a>.</li>
+        <li><strong>Abschnitt 4.6.2, Seiten 102–107, Strings als Bytes:</strong> Lektion <a href="go_k4_stringbytes_interaktiv.html">Strings: Bytes und Zeichen</a>.</li>
+      </ul>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="9">Zurück zu Schritt 8</button>
+      <button type="button" class="knopf" data-gehe="0">Zum Anfang</button>
+    </div>
+  </section>
+
+  <a class="zurueck" href="../index.html">← Zurück zur Startseite</a>
+
+</div>
+
+<script src="../kurslotse.js"></script>
+<script src="../ausprobieren.js"></script>
+<script>
+(function () {
+  const el = id => document.getElementById(id);
+  const NL = '\n';
+  const b8 = v => v.toString(2).padStart(8, '0');
+  const mitLuecke = v => b8(v).slice(0, 4) + ' ' + b8(v).slice(4);
+  const W = [128, 64, 32, 16, 8, 4, 2, 1];
+
+  // ---------- Das Byte, in allen Schritten dasselbe ----------
+  let B = 65;
+  let letzte = null;                                                   // die letzte Rechnung in Schritt 3
+
+  // Welches Zeichen das Byte mit %c ist, in Worten und so, wie es erscheint
+  function zeichen(v) {
+    if (v === 32) return { wort: 'das Leerzeichen', zeigt: ' ', sichtbar: false };
+    if (v === 10) return { wort: 'der Zeilenumbruch, im Quelltext \\n', zeigt: '', sichtbar: false };
+    if (v === 9) return { wort: 'der Tabulator, im Quelltext \\t', zeigt: '', sichtbar: false };
+    if (v < 32 || v === 127) return { wort: 'ein Steuerzeichen aus ASCII, es erscheint nicht als Zeichen', zeigt: '', sichtbar: false };
+    if (v < 127) return { wort: 'das Zeichen ' + String.fromCharCode(v) + ' aus ASCII', zeigt: String.fromCharCode(v), sichtbar: true };
+    if (v < 160) return { wort: 'ein Steuerzeichen aus Unicode, es erscheint nicht als Zeichen', zeigt: '', sichtbar: false };
+    if (v === 160 || v === 173) return { wort: 'ein unsichtbares Zeichen aus Unicode', zeigt: '', sichtbar: false };
+    return { wort: 'das Zeichen ' + String.fromCharCode(v) + ' aus Unicode, nicht aus ASCII', zeigt: String.fromCharCode(v), sichtbar: true };
+  }
+
+  function zeichneByte() {
+    document.querySelectorAll('table[data-byte]').forEach(t => {
+      let s = '<tr>' + W.map(w => '<td class="gewicht">' + w + '</td>').join('') + '</tr><tr>';
+      for (let j = 7; j >= 0; j--) {
+        const an = (B >> j) & 1;
+        s += '<td><button type="button" class="bit' + (an ? ' an' : '') + '" data-bit="' + j + '" aria-label="Bit ' + j + ', Wertigkeit ' + (1 << j) + ', steht auf ' + an + '">' + an + '</button></td>';
+      }
+      t.innerHTML = s + '</tr>';
+    });
+  }
+  const summand = v => W.filter(w => v & w);
+  // Die Vorrechnung: Bit · 2^Stelle = Produkt, vom rechten Bit an, darunter die Summe
+  function vorrechnung(v) {
+    let s = '';
+    for (let j = 0; j < 8; j++) {
+      const bit = (v >> j) & 1;
+      s += '<tr' + (bit ? '' : ' class="null"') + '><td>' + (j ? '+' : '') + '</td><td>' + bit + '</td><td>·</td><td>2<sup>' + j + '</sup></td><td>=</td><td>' + bit * (1 << j) + '</td></tr>';
+    }
+    return s + '<tr class="summe"><td></td><td></td><td></td><td></td><td></td><td class="wert">' + v + '</td></tr>';
+  }
+  const summe = v => summand(v).length === 0 ? 'Kein Bit steht auf 1, der Wert ist <strong>0</strong>' : summand(v).join(' + ') + ' = <strong>' + v + '</strong>';
+
+  const LITERALE = [
+    ['Dezimalsystem', 'kein Präfix', 10, v => String(v)],
+    ['Binärsystem', '0b', 2, v => '0b' + b8(v)],
+    ['Oktalsystem', '0o', 8, v => '0o' + v.toString(8)],
+    ['Hexadezimalsystem', '0x', 16, v => '0x' + v.toString(16)]
+  ];
+  const VERBEN = [
+    ['%d', 'dezimal', v => String(v)],
+    ['%b', 'binär, ohne Nullen davor', v => v.toString(2)],
+    ['%08b', 'binär, mit Nullen auf acht Stellen aufgefüllt', v => b8(v)],
+    ['%o', 'oktal, ohne Präfix', v => v.toString(8)],
+    ['%x', 'hexadezimal mit kleinen Buchstaben', v => v.toString(16)],
+    ['%X', 'hexadezimal mit großen Buchstaben', v => v.toString(16).toUpperCase()],
+    ['%#x', 'hexadezimal mit Präfix', v => '0x' + v.toString(16)],
+    ['%c', 'das Zeichen mit dieser Nummer', v => zeichen(v).sichtbar ? zeichen(v).zeigt : '(' + zeichen(v).wort.split(',')[0] + ')']
+  ];
+
+  function zeigeAlles() {
+    zeichneByte();
+    el('summe1').innerHTML = summe(B);
+    el('vor1').innerHTML = vorrechnung(B);
+    el('literale').innerHTML = LITERALE.map(l => '<tr><td>' + l[0] + '</td><td><code>' + l[1] + '</code></td><td>' + l[2] + '</td><td><code>var b byte = ' + l[3](B) + '</code></td></tr>').join('');
+    el('wert3').innerHTML = 'b = <strong>' + B + '</strong>';
+    el('ueber3').className = 'meldung' + (letzte && letzte.ueber ? ' ueber' : '');
+    el('ueber3').textContent = letzte ? letzte.satz : 'Wähle b = b + 1 oder b = b - 1. Hier steht dann, was die Rechnung ergeben hat.';
+    const z = zeichen(B);
+    el('zeichen4').innerHTML = '<span class="name">Nummer</span><span>' + B + '</span>' +
+      '<span class="name">Zeichen</span><span>' + z.wort + '</span>' +
+      '<span class="name">fmt.Println(b)</span><span>' + B + '</span>' +
+      '<span class="name">fmt.Printf("%c", b)</span><span>' + (z.sichtbar ? z.zeigt : '(nicht sichtbar)') + '</span>';
+    el('verben').innerHTML = VERBEN.map(v => '<tr><td><code>' + v[0] + '</code>' + '</td><td>' + v[1] + '</td><td class="zahl">' + v[2](B) + '</td></tr>').join('');
+    Kurslotse.standGeaendert();
+  }
+
+  // ---------- Reiter ----------
+  // Jede Stufe hat eine eigene Adresse, zum Beispiel …interaktiv.html#zeichen
+  const ANKER = ['stand', 'worum', 'bits', 'literale', 'wertebereich', 'zeichen', 'fallstricke', 'ausgabe', 'quiz', 'ausprobieren', 'kurstext'];
+  let aktuell = 0;                                                     // Nummer der sichtbaren Stufe
+  function zeigeStufe(nummer, nachOben) {
+    const gewechselt = nummer !== aktuell;
+    aktuell = nummer;
+    if (gewechselt) Kurslotse.schrittGewechselt();                     // die Antworten gehören zum Schritt davor
+    document.querySelectorAll('.stufe').forEach(s => s.classList.toggle('active', s.id === 'stufe-' + nummer));
+    document.querySelectorAll('.tab').forEach(k => k.classList.toggle('active', Number(k.dataset.stufe) === nummer));
+    if (nachOben) {
+      history.replaceState(null, '', '#' + ANKER[nummer]);
+      (function () { const r = document.querySelector('.tabs'); if (r && r.getBoundingClientRect().top < 0) r.scrollIntoView({ behavior: 'smooth', block: 'start' }); })();
+    }
+  }
+  const stufeAusAdresse = () => Math.max(0, ANKER.indexOf(location.hash.slice(1)));
+  window.addEventListener('hashchange', () => zeigeStufe(stufeAusAdresse(), false));
+
+  // ---------- Bedienung ----------
+  document.addEventListener('click', ev => {
+    const t = ev.target;
+    let k;
+    if ((k = t.closest('[data-stufe], [data-gehe]'))) {
+      zeigeStufe(Number(k.dataset.stufe !== undefined ? k.dataset.stufe : k.dataset.gehe), true);
+      return;
+    }
+    if ((k = t.closest('[data-bit]'))) {
+      B ^= 1 << Number(k.dataset.bit); letzte = null;
+    } else if ((k = t.closest('[data-wert]'))) {
+      B = Number(k.dataset.wert); letzte = null;
+    } else if ((k = t.closest('[data-plus]'))) {
+      const d = Number(k.dataset.plus), alt = B, roh = alt + d;
+      B = (roh + 256) % 256;
+      const ueber = roh < 0 || roh > 255;
+      letzte = { ueber: ueber, satz: ueber
+        ? (d > 0 ? alt + ' + 1 = 256 braucht neun Bits: 1 0000 0000. Das neunte Bit fällt weg, übrig bleibt 0000 0000. b ist jetzt 0. Go meldet nichts.'
+                 : '0 − 1 = −1 gibt es bei byte nicht. Die Rechnung läuft am unteren Rand über und landet am oberen: b ist jetzt 255, alle acht Bits stehen auf 1. Go meldet nichts.')
+        : alt + (d > 0 ? ' + 1 = ' : ' − 1 = ') + B + '. Das Ergebnis passt in acht Bits.' };
+    } else return;
+    zeigeAlles();
+  });
+
+  // ---------- Schritt 7: selbst ausprobieren ----------
+  // Eingerückt mit einem Tabulator wie im Editor. Was Go 1.26 meldet oder ausgibt.
+  const PROG = zeilen => 'package main' + NL + NL + 'import "fmt"' + NL + NL + 'func main() {' + NL + zeilen.map(z => '\t' + z + NL).join('') + '}' + NL;
+  const probe = Ausprobieren.einrichten({
+    ziel: el('werkstatt'),
+    reiter: document.querySelector('.tab[data-stufe="9"]'),
+    fassungen: [
+      { name: 'Vier Schreibweisen', code: PROG(['var b byte = 71', 'fmt.Println(b)', 'fmt.Printf("%d %08b %o %x\\n", b, b, b, b)']), ergebnis: { ausgabe: '71' + NL + '71 01000111 107 47' + NL } },
+      { name: 'Buchstabe verschieben', code: PROG(["var b byte = 'G'", 'var c byte = b + 3', 'fmt.Println(b, c)', 'fmt.Printf("%c wird zu %c\\n", b, c)']), ergebnis: { ausgabe: '71 74' + NL + 'G wird zu J' + NL } },
+      { name: 'Überlauf', code: PROG(['var b byte = 255', 'b = b + 1', 'fmt.Println(b)']), ergebnis: { ausgabe: '0' + NL } },
+      { name: 'Zu großes Literal', code: PROG(['var b byte = 256', 'fmt.Println(b)']), ergebnis: { meldungen: ['.\\main.go:6:15: cannot use 256 (untyped int constant) as byte value in variable declaration (overflows)'] } }
+    ],
+    beiAenderung: () => { if (aktuell === 9) Kurslotse.standGeaendert(); }
+  });
+
+  // ---------- Schritt 7: Quiz ----------
+  // f: Frage, c: Code zur Frage, a: Antworten, r: Index der richtigen Antwort, l: Begründung
+  const FRAGEN = [
+    { f: 'Welchen Wert hat das Byte 0010 0100?', a: ['36', '18', '24', '72'], r: 0,
+      l: 'Zwei Bits stehen auf 1, sie haben die Wertigkeiten 32 und 4. 32 + 4 = 36.' },
+    { f: 'Welche Zeile übersetzt Go nicht? Die Zeile steht im Rumpf von main, danach folgt fmt.Println(b).', a: ['var b byte = 0xff', 'var b byte = 0b1_0000_0000', 'var b byte = 0o377', "var b byte = 'z'"], r: 1,
+      l: '0b1_0000_0000 ist 256 und passt nicht in ein Byte. Go meldet: cannot use 0b1_0000_0000 (untyped int constant 256) as byte value in variable declaration (overflows). 0xff und 0o377 sind 255, \'z\' ist 122.' },
+    { f: 'Was gibt das Programm aus?', c: 'var b byte = 0' + NL + 'b = b - 1' + NL + 'fmt.Println(b)', a: ['-1', '0', '255', 'Go übersetzt das Programm nicht.'], r: 2,
+      l: '0 − 1 läuft am unteren Rand über und landet am oberen: 255. Go meldet nichts, denn die Rechnung findet erst beim Lauf statt.' },
+    { f: 'Was gibt das Programm aus?', c: "var b byte = 'a'" + NL + 'fmt.Printf("%c\\n", b-32)', a: ['a', '65', 'Go übersetzt das Programm nicht.', 'A'], r: 3,
+      l: "'a' hat die Nummer 97. 97 − 32 = 65, und %c gibt das Zeichen mit der Nummer 65 aus: A. Zwischen großem und kleinem Buchstaben liegen immer 32." }
+  ];
+  const Q = { wahl: [] };
+  const escQ = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  function zeichneQuiz() {
+    el('quiz').innerHTML = FRAGEN.map((q, i) => {
+      const w = Q.wahl[i];
+      return '<div class="qfrage"><h3>Frage ' + (i + 1) + ': ' + escQ(q.f) + '</h3>' + (q.c ? '<pre>' + escQ(q.c) + '</pre>' : '') + '<div class="qwahl">' +
+        q.a.map((t, k) => '<button type="button" data-frage="' + i + '" data-antwort="' + k + '" class="' + (w === undefined ? '' : k === q.r ? 'richtig' : k === w ? 'falsch' : '') + '"' + (w === undefined ? '' : ' disabled') + '>' + 'ABCD'[k] + ') ' + escQ(t) + '</button>').join('') + '</div>' +
+        (w === undefined ? '' : '<div class="qloesung">' + (w === q.r ? 'Richtig. ' : 'Falsch, richtig ist ' + 'ABCD'[q.r] + '. ') + escQ(q.l) + '</div>') + '</div>';
+    }).join('');
+  }
+  el('quiz').addEventListener('click', ev => {
+    const k = ev.target.closest('[data-frage]');
+    if (!k || Q.wahl[k.dataset.frage] !== undefined) return;
+    Q.wahl[k.dataset.frage] = Number(k.dataset.antwort);
+    zeichneQuiz();
+    Kurslotse.standGeaendert();
+  });
+  function quizStand() {
+    const t = ['Der Schritt zeigt vier Fragen mit je vier Antworten. Nach einem Klick auf eine Antwort steht darunter, ob sie stimmt und warum. Eine Antwort lässt sich nicht ändern, bis die Seite neu geladen wird.'];
+    FRAGEN.forEach((q, i) => {
+      const w = Q.wahl[i];
+      t.push('Frage ' + (i + 1) + ': ' + q.f + (q.c ? ' Code: ' + q.c.split(NL).join(' ; ') : '') + ' Antworten: ' + q.a.map((x, k) => 'ABCD'[k] + ') ' + x).join(', ') + '. ' +
+        (w === undefined ? 'Noch nicht beantwortet. Die Lösung nennt die Leiste nicht, sie gibt einen Hinweis.' : 'Gewählt: ' + 'ABCD'[w] + ', ' + (w === q.r ? 'richtig.' : 'falsch, richtig ist ' + 'ABCD'[q.r] + '.') + ' Begründung auf der Seite: ' + q.l));
+    });
+    return t;
+  }
+  zeichneQuiz();
+
+  // ---------- Kurslotse ----------
+  // Der Dialog selbst steht in kurslotse.js. Hier steht, was nur diese Seite weiß.
+  const SCHRITTE = ['Wo wir stehen', 'Worum es geht', 'Schritt 1: Acht Bits', 'Schritt 2: Literale', 'Schritt 3: Wertebereich', 'Schritt 4: Ein Byte als Zeichen', 'Schritt 5: Fallstricke', 'Schritt 6: Ausgabe', 'Schritt 7: Quiz', 'Schritt 8: Selbst ausprobieren', 'Schritt 9: Bezug zum Kurstext'];
+
+  // Der Stand der Demo in Sätzen, wie ihn das Sprachmodell lesen soll
+  function stand() {
+    if (aktuell === 0) return ['Dieser Schritt hat keine Demo. Er stellt drei Fragen zum Vorwissen aus den Lektionen „Speichermodell“ und „Das erste Go-Programm“, jede mit einer aufklappbaren Auflösung.'];
+    if (aktuell === 1) return ['Dieser Schritt hat keine Demo. In diesem Schritt lässt sich nichts ausprobieren.'];
+    if (aktuell === 8) return quizStand();
+    if (aktuell === 6) return ['Dieser Schritt hat keine Demo. Er zeigt vier feste Programme, jedes mit einer aufklappbaren Auflösung.'];
+    if (aktuell === 9) return probe.stand();
+    if (aktuell === 10) return ['Dieser Schritt hat keine Demo. Er ordnet die Schritte der Lektion dem Kurstext zu.'];
+    const an = summand(B);
+    const t = ['Das Byte b hat das Bitmuster ' + mitLuecke(B) + ' und den Wert ' + B + '.',
+      an.length ? 'Grün hinterlegt sind die Bits mit den Wertigkeiten ' + an.join(', ') + '. Die übrigen Bits stehen auf 0 und sind weiß.' : 'Kein Bit steht auf 1, kein Bit ist grün hinterlegt.'];
+    if (aktuell === 2) t.push('Unter dem Byte steht: ' + (an.length ? an.join(' + ') + ' = ' + B : 'Kein Bit steht auf 1, der Wert ist 0') + '.',
+      'Darunter steht die Vorrechnung, eine Zeile je Bit vom rechten Bit an: ' + [0, 1, 2, 3, 4, 5, 6, 7].map(j => ((B >> j) & 1) + ' · 2^' + j + ' = ' + (((B >> j) & 1) * (1 << j))).join('; ') + '. Ab der zweiten Zeile steht vorn ein Pluszeichen. Unter dem Summenstrich steht ' + B + '. Zeilen mit einem Bit auf 0 sind grau.');
+    if (aktuell === 3) t.push('Die Tabelle zeigt die vier Literale für dieses Byte: ' + LITERALE.map(l => l[3](B)).join(', ') + '.');
+    if (aktuell === 4) t.push(letzte ? 'Die letzte Rechnung: ' + letzte.satz : 'Der Student hat in diesem Schritt noch nicht gerechnet.');
+    if (aktuell === 5) t.push('Als Zeichen ist das Byte ' + zeichen(B).wort + '.', 'fmt.Println(b) gibt ' + B + ' aus. fmt.Printf("%c", b) gibt ' + (zeichen(B).sichtbar ? zeichen(B).zeigt : 'nichts Sichtbares') + ' aus.');
+    if (aktuell === 7) t.push('Die Tabelle der Verben zeigt für dieses Byte: ' + VERBEN.map(v => v[0] + ' ergibt ' + v[2](B)).join(', ') + '.');
+    return t;
+  }
+  // Der Stand in einer Zeile, sie steht über dem Eingabefeld des Dialogs
+  function kurz() {
+    if (aktuell === 9) return probe.kurz();
+    if (aktuell === 8) return Q.wahl.filter(w => w !== undefined).length + ' von ' + FRAGEN.length + ' Fragen beantwortet';
+    if (aktuell <= 1 || aktuell === 6 || aktuell === 10) return '';
+    return 'b = ' + B + ' = ' + mitLuecke(B);
+  }
+
+  zeigeAlles();
+  zeigeStufe(stufeAusAdresse(), false);
+  Kurslotse.einrichten({
+    titel: 'Bytes und Zeichen in Go',
+    thema: 'Bytes und Zeichen',
+    bezug: 'Kurstext v3.0.6, Abschnitte 4.3.1 bis 4.3.3, Seiten 59–63, Abschnitt 4.3.6, Seiten 66–68, und Abschnitt 4.3.8, Seiten 78–84',
+    beschreibung: '../kurslotse/kap4-primitive-datentypen/go_k4_bytes_zeichen_interaktiv.md',
+    reiter: () => ANKER[aktuell],
+    schritt: () => SCHRITTE[aktuell],
+    sichtbar: () => el('stufe-' + aktuell),
+    stand: stand,
+    kurz: kurz,
+    beispiel: 'Warum wird aus 255 + 1 hier 0?'
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,874 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="abschnitt" content="4.3.7">
+  <title>Rechnen mit Ganzzahlen in Go</title>
+  <link rel="stylesheet" href="../stil.css">
+  <style>
+    :root { --bg:#f7f9fc;--card:#fff;--text:#1f2937;--muted:#4b5563;--line:#e5e7eb;--accent:#0f766e;--an:#0f766e;--an-bg:#d1fae5;--neu:#1e40af;--neu-bg:#dbeafe;--rot:#dc2626;--highlight:#fef3c7;--aktiv:#fbbf24; }
+    .container { max-width:1200px; }
+    .hero p { opacity:.96; }
+    h3 { margin:18px 0 8px; }
+    code { color:inherit;font-family:Consolas,"Courier New",monospace;font-size:.92rem; }
+    pre { margin:10px 0;background:#1e293b;color:#e2e8f0;border-radius:8px;padding:14px;font-family:Consolas,monospace;font-size:.95rem;line-height:1.5;white-space:pre;overflow-x:auto; }
+    .hinweis { margin:12px 0; }
+    .frage { border-left:4px solid #1e40af;background:#eff6ff;border-radius:8px;padding:12px 14px;margin:12px 0; }
+    .frage ol { margin:6px 0 0; }
+    button { border:1px solid var(--line);border-radius:8px;padding:9px 14px;font-weight:600;cursor:pointer;font-size:.95rem;background:#f3f4f6;color:#111827;font-family:inherit; }
+    button:hover { background:#e5e7eb; }
+    button.code:hover { background:#374151; }
+    button.aktiv { background:var(--accent);color:#fff;border-color:var(--accent); }
+    button.code.gewaehlt { box-shadow:0 0 0 3px var(--aktiv); }
+    button.wahl.gewaehlt { background:var(--an-bg);border-color:var(--an); }
+    button:disabled { opacity:.5;cursor:default; }
+    button.code { font-family:Consolas,monospace; }
+    button:focus-visible,a:focus-visible,input:focus-visible { outline:2px solid var(--accent);outline-offset:2px; }
+    .zeile { display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0; }
+    .zeile .name { color:var(--muted);font-size:.95rem;min-width:7.5em; }
+    .tabellenrahmen { overflow-x:auto; }
+    table.text { margin:12px 0;font-size:.95rem; }
+    table.text th,table.text td { vertical-align:top; }
+    table.text th { font-weight:600; }
+    table.text td.zahl { font-family:Consolas,monospace;white-space:nowrap; }
+    .feld { padding:16px;background:#f8fafc;border:1px solid var(--line);border-radius:10px;margin:12px 0;overflow-x:auto; }
+    .legende { color:var(--muted);font-size:.88rem;margin-top:8px; }
+    .konsole { background:#111827;color:#f9fafb;border-radius:8px;padding:10px 14px;font-family:Consolas,"Courier New",monospace;white-space:pre;overflow-x:auto;min-height:1.6em;margin:8px 0; }
+    .konsole .platz { background:#475569;border-radius:2px; }
+    .unterschrift { font-weight:600;margin:10px 0 0; }
+    .meldung { padding:10px 14px;border-radius:8px;border-left:4px solid var(--accent);background:#f0fdfa;margin:10px 0; }
+    .meldung.fehler { border-left-color:var(--rot);background:#fef2f2; }
+    .meldung p { margin:0 0 6px; } .meldung p:last-child { margin-bottom:0; }
+    .falle { border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:12px 0;background:#fff; }
+    .falle h3 { margin:0 0 6px; }
+    label.eingabe { display:flex;flex-direction:column;gap:4px;font-size:.95rem;color:var(--muted); }
+    label.eingabe input { width:110px;padding:8px;border:1px solid #94a3b8;border-radius:6px;font:inherit;color:var(--text); }
+    label.eingabe input[aria-invalid=true] { border-color:var(--rot); }
+    .fehlertext { color:#b91c1c;margin:6px 0;min-height:1em; }
+
+    /* Schritt 2: der Rechenweg, Zeile für Zeile. Gelb: wird als Nächstes ausgerechnet. Grün: gerade ausgerechnet. */
+    .rechenweg { margin:12px 0;background:#1e293b;color:#e2e8f0;border-radius:8px;padding:12px 14px;font-family:Consolas,"Courier New",monospace;font-size:1.05rem;overflow-x:auto; }
+    .rechenweg .rz { display:flex;gap:16px;align-items:baseline;padding:3px 0;white-space:nowrap; }
+    .rechenweg .rz .lhs { min-width:1.2em;color:#94a3b8; }
+    .rechenweg .rz .warum { font-family:"Segoe UI",system-ui,sans-serif;font-size:.85rem;color:#94a3b8; }
+    .rechenweg .rz.letzte .warum { color:#fde68a; }
+    .rechenweg mark { background:var(--aktiv);color:#111827;border-radius:4px;padding:0 3px;font-weight:700; }
+    .rechenweg .wert { color:#86efac;font-weight:700; }
+
+    /* Schritt 3: Schachteln für a ≥ 0 und b > 0, sonst eine Zahlengerade */
+    .schachteln { display:flex;gap:10px;flex-wrap:wrap;margin:12px 0; }
+    .schachtel,.uebrig { padding:8px;border:2px solid var(--neu);border-radius:8px;background:#fff;max-width:150px;font-size:.9rem; }
+    .uebrig { border-color:#c2410c; }
+    .punkte { display:flex;gap:5px;flex-wrap:wrap;max-width:130px;margin-top:6px;min-height:14px; }
+    .punkt { width:14px;height:14px;border-radius:50%;background:var(--neu); }
+    .uebrig .punkt { background:#c2410c; }
+    #gerade { display:block;width:100%;max-width:720px;height:auto;background:#fff;border:1px solid var(--line);border-radius:8px;margin:10px 0; }
+    #gerade text { font-size:15px;font-family:Consolas,monospace; }
+    .rechnung { display:grid;grid-template-columns:auto 1fr;gap:6px 16px;background:#f8fafc;border:1px solid var(--line);border-radius:8px;padding:14px;font-family:Consolas,monospace;font-size:1rem;margin:10px 0;overflow-wrap:anywhere; }
+    .rechnung .name { color:var(--muted);font-family:"Segoe UI",sans-serif;font-size:.95rem; }
+
+    /* Quiz in Schritt 6 */
+    .qfrage { border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:12px 0;background:#fff; }
+    .qfrage h3 { margin:0 0 8px;font-size:1rem; }
+    .qwahl { display:grid;gap:6px; }
+    .qwahl button { text-align:left;font-weight:400; }
+    .qwahl button.richtig { background:var(--an-bg);border-color:var(--an); }
+    .qwahl button.falsch { background:#fef2f2;border-color:var(--rot); }
+    .qloesung { margin-top:8px;padding:8px 12px;border-radius:8px;background:#f8fafc;border-left:4px solid var(--accent); }
+    @media (max-width:600px) {
+      .feld { padding:10px 6px; }
+      table.text th,table.text td { padding:6px 6px; }
+      .rechenweg { font-size:.95rem;padding:10px; }
+      .rechenweg .rz { flex-wrap:wrap;gap:4px 12px; }
+      .rechenweg .rz .warum { flex-basis:100%;white-space:normal;padding-left:1.2em; }
+      .rechnung { grid-template-columns:1fr;gap:2px; }
+      .rechnung .name { margin-top:6px; }
+      #gerade text { font-size:22px; }
+    }
+
+    /* Reiter und Stufen: sichtbar ist immer nur eine Stufe */
+    .tabs { display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px; }
+    .tab:hover { background:#ecfdf5; }
+    .tab.active { background:var(--accent);color:#fff;border-color:var(--accent); }
+    .stufe { display:none; }
+    .stufe.active { display:block; }
+    .nav { display:flex;justify-content:space-between;gap:10px;margin:6px 0 18px; }
+    .zurueck { display:inline-block;margin:4px 0 24px;color:var(--muted);font-size:.95rem; }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <div class="hero">
+    <h1>Rechnen mit Ganzzahlen</h1>
+    <p>Die Lektion zeigt, wie Go mit ganzen Zahlen rechnet, in welcher Reihenfolge es einen Ausdruck auswertet und warum 7 / 2 in Go 3 ergibt.</p>
+  </div>
+
+  <div class="tabs" id="tabs">
+    <button type="button" class="tab active" data-stufe="0">Wo wir stehen</button>
+    <button type="button" class="tab" data-stufe="1">Worum es geht</button>
+    <button type="button" class="tab" data-stufe="2">1 Operatoren</button>
+    <button type="button" class="tab" data-stufe="3">2 Ausdrücke auswerten</button>
+    <button type="button" class="tab" data-stufe="4">3 Division und Rest</button>
+    <button type="button" class="tab" data-stufe="5">4 Fallstricke</button>
+    <button type="button" class="tab" data-stufe="6">5 Ausgabe</button>
+    <button type="button" class="tab" data-stufe="7">6 Quiz</button>
+    <button type="button" class="tab" data-stufe="8">7 Selbst ausprobieren</button>
+    <button type="button" class="tab" data-stufe="9">8 Bezug zum Kurstext</button>
+  </div>
+
+  <section class="stufe active" id="stufe-0">
+    <div class="card">
+      <h2>Wo wir stehen</h2>
+      <p>Diese Lektion baut auf drei früheren auf. Beantworte die drei Fragen, bevor du weitergehst. Fällt dir eine Antwort nicht ein, führt dich der Hinweis zur passenden Lektion.</p>
+      <div class="frage"><strong>Was du schon kennst</strong>
+        <ol>
+          <li>Welchen Wert hat der Ausdruck <code>10 - 2 * 3</code>?
+            <details><summary>Auflösung</summary>4. Punkt vor Strich: Zuerst wird <code>2 * 3</code> ausgerechnet, dann <code>10 - 6</code>. Das zeigt die Lektion <a href="../kap3-einfuehrung/go_k3_erstes_programm_interaktiv.html">Das erste eigene Programm</a>.</details></li>
+          <li>Welche Werte kann eine Variable vom Typ <code>int8</code> annehmen?
+            <details><summary>Auflösung</summary>Die ganzen Zahlen von −128 bis 127. Das zeigt die Lektion <a href="go_k4_ganzzahlen_typen_interaktiv.html">Ganzzahlen: Typen, Vorzeichen, Überlauf</a>.</details></li>
+          <li><code>b</code> hat den Typ <code>byte</code> und den Wert 250. Welchen Wert hat <code>b</code> nach <code>b = b + 10</code>?
+            <details><summary>Auflösung</summary>4. Die Summe 260 passt nicht in acht Bits, übrig bleibt 260 − 256 = 4. Go meldet nichts. Das zeigt die Lektion <a href="go_k4_bytes_zeichen_interaktiv.html#wertebereich">Bytes und Zeichen</a> in Schritt 3.</details></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" disabled>Zurück</button>
+      <button type="button" class="knopf aktiv" data-gehe="1">Weiter zu „Worum es geht“</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-1">
+    <div class="card">
+      <h2>Worum es geht</h2>
+      <p>Die vorige Lektion hat gezeigt, welche Typen es für ganze Zahlen gibt und welche Werte sie fassen. Diese Lektion zeigt, wie Go mit ihnen rechnet.</p>
+      <p>Das meiste kennst du aus der Schule. Eine Besonderheit hat die Division: Teilt Go eine ganze Zahl durch eine ganze Zahl, ist auch das Ergebnis eine ganze Zahl. Was dabei übrig bleibt, liefert ein eigener Operator. Mit beiden zusammen rechnest du am Ende eine Anzahl von Sekunden in Stunden, Minuten und Sekunden um.</p>
+
+      <h3>Wie die Lektion vorgeht</h3>
+      <p>Die Lektion hat sieben Schritte:</p>
+      <ul>
+        <li><strong>Schritt 1, Operatoren:</strong> welche Rechenoperatoren es für Ganzzahlen gibt.</li>
+        <li><strong>Schritt 2, Ausdrücke auswerten:</strong> woraus ein Ausdruck besteht und in welcher Reihenfolge Go ihn ausrechnet.</li>
+        <li><strong>Schritt 3, Division und Rest:</strong> was <code>/</code> und <code>%</code> liefern, auch bei negativen Zahlen.</li>
+        <li><strong>Schritt 4, Fallstricke:</strong> fünf kurze Programme, die etwas Unerwartetes ausgeben oder melden.</li>
+        <li><strong>Schritt 5, Ausgabe:</strong> wie <code>fmt.Printf</code> Ganzzahlen rechtsbündig untereinander schreibt.</li>
+        <li><strong>Schritt 6, Quiz:</strong> vier Fragen zu dieser Lektion.</li>
+        <li><strong>Schritt 7, Selbst ausprobieren:</strong> kleine Programme, die du änderst und ausführst, darunter die Umrechnung der Sekunden.</li>
+      </ul>
+
+      <div class="hinweis">Auf dieser HTML-Seite läuft kein Go, der Browser rechnet. Die Programme und ihre Ausgaben sind mit Go 1.26 geprüft.</div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="0">Zurück zu „Wo wir stehen“</button>
+      <button type="button" class="knopf aktiv" data-gehe="2">Weiter zu Schritt 1</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-2">
+    <div class="card">
+      <h2>Schritt 1: Operatoren</h2>
+      <p>Ein Operator steht für eine Rechenoperation. Die Werte, mit denen er rechnet, heißen seine Operanden. Für Ganzzahlen gibt es fünf <strong>binäre Operatoren</strong> zum Rechnen. Ein binärer Operator hat zwei Operanden und steht zwischen ihnen:</p>
+      <ul>
+        <li><code>+</code> addiert, <code>-</code> subtrahiert, <code>*</code> multipliziert.</li>
+        <li><code>/</code> dividiert und liefert den <strong>Ganzzahlquotienten</strong>, eine ganze Zahl.</li>
+        <li><code>%</code> liefert den <strong>Rest</strong> dieser Division.</li>
+      </ul>
+      <p>Dazu kommt der <strong>unäre Operator</strong> <code>-</code>. Er hat nur einen Operanden, steht davor und negiert dessen Wert: <code>-a</code> ist dasselbe wie <code>0 - a</code>. Ebenso gibt es das unäre <code>+</code>, das den Wert unverändert lässt.</p>
+      <p>Die beiden Operanden eines binären Operators haben denselben Typ, und das Ergebnis hat wieder diesen Typ. Zwei Werte vom Typ <code>int</code> ergeben einen Wert vom Typ <code>int</code>, auch bei der Division. Addition, Subtraktion und Multiplikation rechnen wie in der Mathematik, solange das Ergebnis in den Wertebereich des Typs passt.</p>
+
+      <h3>Ausprobieren: zwei Variablen, sechs Rechnungen</h3>
+      <div class="zeile"><span class="name">Wert von a:</span>
+        <button type="button" class="code" data-a="17">17</button>
+        <button type="button" class="code" data-a="8">8</button>
+        <button type="button" class="code" data-a="-17">-17</button>
+        <button type="button" class="code" data-a="0">0</button>
+      </div>
+      <div class="zeile"><span class="name">Wert von b:</span>
+        <button type="button" class="code" data-b="5">5</button>
+        <button type="button" class="code" data-b="3">3</button>
+        <button type="button" class="code" data-b="2">2</button>
+        <button type="button" class="code" data-b="-5">-5</button>
+      </div>
+      <pre id="code1"></pre>
+      <p class="unterschrift">Ausgabe</p>
+      <div class="konsole" id="aus1"></div>
+      <div class="tabellenrahmen">
+      <table class="text">
+        <thead><tr><th>Ausdruck</th><th>Operator</th><th>Wert</th></tr></thead>
+        <tbody id="tab1"></tbody>
+      </table>
+      </div>
+      <div class="frage"><strong>Teste dich</strong>
+        <ol>
+          <li><code>a</code> hat den Wert 23, <code>b</code> den Wert 4. Welche Werte haben <code>a / b</code> und <code>a % b</code>?
+            <details><summary>Auflösung</summary>5 und 3. Die 4 passt fünfmal ganz in die 23, das sind 20. Übrig bleiben 23 − 20 = 3.</details></li>
+          <li><code>a</code> hat den Wert −12. Welchen Wert hat <code>-a</code>?
+            <details><summary>Auflösung</summary>12. <code>-a</code> ist <code>0 - a</code>, also 0 − (−12) = 12.</details></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="1">Zurück zu „Worum es geht“</button>
+      <button type="button" class="knopf aktiv" data-gehe="3">Weiter zu Schritt 2</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-3">
+    <div class="card">
+      <h2>Schritt 2: Ausdrücke auswerten</h2>
+      <p>Ein <strong>Ausdruck</strong> ist alles, was einen Wert hat. Ein Literal wie <code>17</code> und der Name einer Variable wie <code>a</code> sind <strong>elementare Ausdrücke</strong>, sie lassen sich nicht weiter zerlegen. Ein Operator verbindet Ausdrücke zu einem <strong>kombinierten Ausdruck</strong>, zum Beispiel <code>a + 17</code>. Die Ausdrücke links und rechts des Operators sind seine Operanden. Sie heißen auch Teilausdrücke.</p>
+      <p>Go rechnet einen Ausdruck Teil für Teil aus. Das nennt man <strong>Auswertung</strong>. Welcher Teil zuerst an der Reihe ist, bestimmen drei Regeln:</p>
+      <ul>
+        <li><strong>Bindungsstärke:</strong> Das unäre <code>-</code> bindet am stärksten. Danach kommen <code>*</code>, <code>/</code> und <code>%</code>, zuletzt <code>+</code> und <code>-</code>. Das entspricht Punkt vor Strich, und <code>%</code> zählt zu den Punktrechnungen.</li>
+        <li><strong>Linksassoziativität:</strong> Binden zwei Operatoren gleich stark, rechnet Go von links nach rechts.</li>
+        <li><strong>Klammern:</strong> Einen Teilausdruck in Klammern rechnet Go zuerst aus.</li>
+      </ul>
+      <p>Enthält ein Ausdruck eine Variable, steht sein Wert erst fest, wenn das Programm läuft. Go rechnet ihn jedes Mal mit dem Wert aus, den die Variable gerade hat.</p>
+
+      <h3>Ausprobieren: der Rechenweg</h3>
+      <p>Wähle einen Ausdruck und klicke auf „Nächster Rechenschritt“. Jede Zeile zeigt den Ausdruck nach einem Rechenschritt. Gelb ist der Teil, den Go als Nächstes ausrechnet, grün das Ergebnis des letzten Schritts. Rechts steht, warum dieser Teil an der Reihe war.</p>
+      <div class="zeile" id="aWahl"></div>
+      <div class="rechenweg" id="weg"></div>
+      <div class="zeile">
+        <button type="button" class="aktiv" id="aWeiter">Nächster Rechenschritt</button>
+        <button type="button" id="aZurueck">Einen Schritt zurück</button>
+        <button type="button" id="aVorn">Von vorn</button>
+      </div>
+
+      <div class="frage"><strong>Teste dich</strong>
+        <ol>
+          <li>Welchen Wert hat <code>17 - 10 / 4 * 4</code>?
+            <details><summary>Auflösung</summary>9. <code>/</code> und <code>*</code> binden stärker als <code>-</code> und gleich stark untereinander, also rechnet Go zuerst von links: <code>10 / 4</code> ergibt 2, <code>2 * 4</code> ergibt 8. Zum Schluss <code>17 - 8</code> = 9.</details></li>
+          <li>Setze in <code>2 + 6 * 3 - 1</code> Klammern so, dass der Ausdruck den Wert 23 hat.
+            <details><summary>Auflösung</summary><code>(2 + 6) * 3 - 1</code>: 8 · 3 = 24, 24 − 1 = 23. Ohne Klammern ergibt sich 2 + 18 − 1 = 19.</details></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="2">Zurück zu Schritt 1</button>
+      <button type="button" class="knopf aktiv" data-gehe="4">Weiter zu Schritt 3</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-4">
+    <div class="card">
+      <h2>Schritt 3: Division und Rest</h2>
+      <p>In <code>a / b</code> heißt <code>a</code> der <strong>Dividend</strong> und <code>b</code> der <strong>Divisor</strong>. Sind beide ganze Zahlen, ist auch der Quotient eine ganze Zahl. Go berechnet dazu den gewöhnlichen Quotienten und schneidet die Nachkommastellen ab: Aus 17 / 5 = 3,4 wird 3.</p>
+      <p>Bei einem negativen Quotienten bedeutet Abschneiden, in Richtung null zu gehen: Aus −17 / 5 = −3,4 wird −3. Abrunden ergäbe −4; das tut Go nicht.</p>
+
+      <h3>Der Rest</h3>
+      <p>Der Operator <code>%</code> liefert den Rest dieser Division. Nennt man den Ganzzahlquotienten <em>q</em> und den Rest <em>r</em>, setzen beide den Dividenden wieder zusammen:</p>
+      <pre>a = q * b + r</pre>
+      <p>Hier steht das Gleichheitszeichen der Mathematik, keine Zuweisung in Go. Dazu gelten zwei Regeln:</p>
+      <ul>
+        <li>Der Betrag des Rests ist kleiner als der Betrag des Divisors.</li>
+        <li>Ein Rest ungleich 0 hat immer das Vorzeichen des Dividenden. Das folgt daraus, dass Go den Quotienten in Richtung null abschneidet. Das Vorzeichen des Divisors spielt keine Rolle.</li>
+      </ul>
+      <p>Der Divisor darf nicht 0 sein, weder bei <code>/</code> noch bei <code>%</code>.</p>
+
+      <h3>Ausprobieren: Quotient und Rest</h3>
+      <div class="zeile">
+        <label class="eingabe">Dividend a (−20 bis 20)<input id="dA" type="number" min="-20" max="20" step="1" value="17"></label>
+        <label class="eingabe">Divisor b (−10 bis 10)<input id="dB" type="number" min="-10" max="10" step="1" value="5"></label>
+      </div>
+      <p class="fehlertext" id="dFehler" role="status"></p>
+      <div class="zeile"><span class="name">Beispiele:</span>
+        <button type="button" class="code" data-div="17,5">17, 5</button>
+        <button type="button" class="code" data-div="-17,5">-17, 5</button>
+        <button type="button" class="code" data-div="17,-5">17, -5</button>
+        <button type="button" class="code" data-div="-17,-5">-17, -5</button>
+        <button type="button" class="code" data-div="-2,5">-2, 5</button>
+      </div>
+      <pre id="code3"></pre>
+      <p class="unterschrift">Ausgabe</p>
+      <div class="konsole" id="aus3"></div>
+      <div class="rechnung" id="rechnung3"></div>
+      <div id="bild3"></div>
+
+      <div class="frage"><strong>Teste dich</strong>
+        <ol>
+          <li>Welche Werte haben <code>-23 / 4</code> und <code>-23 % 4</code>?
+            <details><summary>Auflösung</summary>−5 und −3. Der Quotient −5,75 wird in Richtung null zu −5 abgeschnitten. Dann ist (−5) · 4 = −20, und zu −23 fehlt noch −3.</details></li>
+          <li>Welchen Wert hat <code>23 % -4</code>?
+            <details><summary>Auflösung</summary>3. Der Rest hat das Vorzeichen des Dividenden 23. Zur Probe: 23 / −4 ergibt −5, und (−5) · (−4) + 3 = 23.</details></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="3">Zurück zu Schritt 2</button>
+      <button type="button" class="knopf aktiv" data-gehe="5">Weiter zu Schritt 4</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-5">
+    <div class="card">
+      <h2>Schritt 4: Fallstricke</h2>
+      <p>Vier der fünf Programme übersetzt Go ohne Fehlermeldung. Überlege zuerst, was sie ausgeben oder melden, und klappe dann die Auflösung auf. Die Zeilen stehen jeweils im Rumpf von <code>main</code>.</p>
+
+      <div class="falle">
+        <h3>Die Hälfte von 7</h3>
+        <pre>var kuchen int = 7
+fmt.Println(kuchen / 2)</pre>
+        <details><summary>Auflösung</summary><p>Ausgabe: <code>3</code>. <code>kuchen</code> und das Literal <code>2</code> sind ganze Zahlen, also ist auch der Quotient eine ganze Zahl. Die Nachkommastelle von 3,5 fällt weg. Wie man 3.5 erhält, zeigen die Lektionen <a href="go_k4_gleitkommazahlen_interaktiv.html">Gleitkommazahlen</a> und <a href="go_k4_konvertierung_interaktiv.html">Typkonvertierung</a>.</p></details>
+      </div>
+
+      <div class="falle">
+        <h3>Kürzen geht nicht</h3>
+        <pre>fmt.Println(7 / 2 * 2)</pre>
+        <details><summary>Auflösung</summary><p>Ausgabe: <code>6</code>, nicht 7. <code>/</code> und <code>*</code> binden gleich stark, also rechnet Go von links: <code>7 / 2</code> ergibt 3, und <code>3 * 2</code> ergibt 6. Die abgeschnittene Hälfte holt die Multiplikation nicht zurück.</p></details>
+      </div>
+
+      <div class="falle">
+        <h3>Ein negativer Rest</h3>
+        <pre>var a int = -7
+fmt.Println(a / 3, a % 3)</pre>
+        <details><summary>Auflösung</summary><p>Ausgabe: <code>-2 -1</code>. Der Quotient −2,33… wird in Richtung null zu −2 abgeschnitten, und −7 = (−2) · 3 + (−1). Der Rest hat das Vorzeichen des Dividenden. In der Mathematik nimmt man oft den Rest 2, mit −7 = (−3) · 3 + 2. Go rechnet anders.</p></details>
+      </div>
+
+      <div class="falle">
+        <h3>Zwei Ganzzahltypen</h3>
+        <pre>var a int = 100
+var b int8 = 20
+fmt.Println(a + b)</pre>
+        <details><summary>Auflösung</summary><p>Go übersetzt das Programm nicht und meldet:</p>
+          <pre>invalid operation: a + b (mismatched types int and int8)</pre>
+          <p>Beide Variablen enthalten ganze Zahlen, haben aber verschiedene Typen. Die Operanden eines binären Operators müssen denselben Typ haben. Ein Literal passt sich dagegen an: <code>b + 100</code> ergibt 120 vom Typ <code>int8</code>.</p></details>
+      </div>
+
+      <div class="falle">
+        <h3>Null als Divisor</h3>
+        <pre>var b int = 0
+fmt.Println(10 % b)</pre>
+        <details><summary>Auflösung</summary><p>Go übersetzt das Programm. Beim Ausführen bricht es ab und meldet <code>panic: runtime error: integer divide by zero</code>. Den Wert von <code>b</code> prüft der Compiler nicht, denn eine Variable bekommt ihren Wert erst beim Ausführen. Steht dagegen die Konstante <code>0</code> im Ausdruck, wie in <code>10 % 0</code>, übersetzt Go das Programm nicht und meldet <code>invalid operation: division by zero</code>. Beides gilt für <code>/</code> und für <code>%</code>.</p></details>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="4">Zurück zu Schritt 3</button>
+      <button type="button" class="knopf aktiv" data-gehe="6">Weiter zu Schritt 5</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-6">
+    <div class="card">
+      <h2>Schritt 5: Ausgabe</h2>
+      <p><code>fmt.Println</code> gibt eine Ganzzahl dezimal aus und trennt mehrere Werte durch ein Leerzeichen. Gibst du mehrere Zahlen untereinander aus, stehen sie linksbündig. Die Einer stehen dann nicht untereinander. Mit <code>fmt.Printf</code> bestimmst du das Format selbst. Die Verben <code>%d</code> und <code>%v</code> geben eine Ganzzahl dezimal aus.</p>
+      <h3>Mindestbreite und das Flag 0</h3>
+      <ul>
+        <li><strong>Mindestbreite:</strong> Eine Zahl direkt nach <code>%</code> legt fest, wie viele Zeichen die Ausgabe mindestens belegt. Ein Minuszeichen zählt mit. Bei <code>%5d</code> stehen links von einer kürzeren Zahl Leerzeichen, die Zahl ist also rechtsbündig. Eine längere Zahl gibt Go vollständig aus; es schneidet nichts ab.</li>
+        <li><strong>Flag 0:</strong> Eine <code>0</code> direkt nach <code>%</code> füllt mit Nullen statt mit Leerzeichen auf, zum Beispiel <code>%05d</code>. Bei einer negativen Zahl steht das Minuszeichen vor den Nullen. So formatiert man Uhrzeiten mit zwei Stellen.</li>
+      </ul>
+
+      <h3>Ausprobieren: fünf Zahlen untereinander</h3>
+      <div class="zeile"><span class="name">Mindestbreite:</span>
+        <button type="button" class="wahl" data-breite="0">ohne</button>
+        <button type="button" class="wahl" data-breite="2">2</button>
+        <button type="button" class="wahl" data-breite="4">4</button>
+        <button type="button" class="wahl" data-breite="6">6</button>
+        <button type="button" class="wahl" data-breite="8">8</button>
+      </div>
+      <div class="zeile"><span class="name">Auffüllen mit:</span>
+        <button type="button" class="wahl" data-null="0">Leerzeichen</button>
+        <button type="button" class="wahl" data-null="1" id="mitNullen">Nullen, Flag 0</button>
+      </div>
+      <pre id="code5"></pre>
+      <p class="unterschrift">Ausgabe</p>
+      <div class="konsole" id="aus5"></div>
+      <p class="legende">Grau hinterlegt ist der Platz, den ein Wert belegt.</p>
+      <div class="meldung" id="satz5"></div>
+
+      <div class="frage"><strong>Teste dich</strong>
+        <ol>
+          <li>Was gibt <code>fmt.Printf("%3d\n", 5)</code> aus?
+            <details><summary>Auflösung</summary>Zwei Leerzeichen und dann <code>5</code>, zusammen drei Zeichen.</details></li>
+          <li>Was gibt <code>fmt.Printf("%02d:%02d\n", 9, 5)</code> aus?
+            <details><summary>Auflösung</summary><code>09:05</code>. Jede Zahl belegt zwei Zeichen, aufgefüllt mit Nullen. Der Doppelpunkt steht im Format-String und erscheint unverändert.</details></li>
+          <li>Was gibt <code>fmt.Printf("%2d\n", 2026)</code> aus?
+            <details><summary>Auflösung</summary><code>2026</code>. Die Mindestbreite ist nur eine Untergrenze. Go schneidet nichts ab.</details></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="5">Zurück zu Schritt 4</button>
+      <button type="button" class="knopf aktiv" data-gehe="7">Weiter zu Schritt 6</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-7">
+    <div class="card">
+      <h2>Schritt 6: Quiz</h2>
+      <p>Vier Fragen zu dieser Lektion. Wähle jeweils eine Antwort. Darunter erfährst du sofort, ob sie stimmt und warum.</p>
+      <div id="quiz"></div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="6">Zurück zu Schritt 5</button>
+      <button type="button" class="knopf aktiv" data-gehe="8">Weiter zu Schritt 7</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-8">
+    <div class="card">
+      <h2>Schritt 7: Selbst ausprobieren</h2>
+      <p>Hier findest du fünf kleine Programme zu dieser Lektion. Wähle eines aus, überlege dir vorab die Ausgabe oder Fehlermeldung von Go und führe das Programm dann aus.</p>
+      <p>Das Programm „Sekunden umrechnen“ zerlegt eine Anzahl von Sekunden in Stunden, Minuten und Sekunden. Eine Stunde hat 3600 Sekunden. <code>sekunden / 3600</code> zählt deshalb die vollen Stunden, und <code>sekunden % 3600</code> ergibt die Sekunden, die danach übrig bleiben. Aus ihnen berechnet <code>/ 60</code> die vollen Minuten.</p>
+      <p>Vorschläge zum Ausprobieren:</p>
+      <ul>
+        <li><strong>Kurz vor Mitternacht:</strong> Setze im Programm „Sekunden umrechnen“ den Anfangswert auf <code>86399</code>.</li>
+        <li><strong>Mehr als ein Tag:</strong> Setze den Anfangswert auf <code>100000</code> und ergänze eine Variable <code>tage</code> mit <code>sekunden / 86400</code>. Was musst du dann bei <code>stunden</code> ändern?</li>
+        <li><strong>Anderes Vorzeichen:</strong> Setze im Programm „Quotient und Rest“ <code>b</code> auf <code>-5</code>. Welcher der beiden Werte ändert sich?</li>
+        <li><strong>Typen angleichen:</strong> Ändere im Programm „Typen mischen“ die Deklaration von <code>b</code> so, dass Go das Programm übersetzt.</li>
+      </ul>
+      <div id="werkstatt"></div>
+      <p>Die Lektion speichert deine Eingaben nicht. Wenn du die HTML-Seite neu lädst, erscheint wieder das ursprüngliche Programm.</p>
+
+      <h3>Nächste Schritte</h3>
+      <ul>
+        <li><strong>Nächste Lektion:</strong> <a href="go_k4_gleitkommazahlen_interaktiv.html">Gleitkommazahlen</a>, Zahlen mit Nachkommastellen.</li>
+        <li><strong>In Kapitel 5:</strong> In der Lektion <a href="../kap5-anweisungen/go_k5_for_schleife_bedingung_interaktiv.html">Die for-Anweisung mit Bedingung</a> zerlegt eine Schleife eine Zahl mit <code>/ 10</code> und <code>% 10</code> in ihre Ziffern. Dein Programm zu den Sekunden zerlegt genauso mit <code>/</code> und <code>%</code>.</li>
+        <li><strong>Vertiefung:</strong> Alle Operatoren und ihre Bindungsstärken zeigt die Lektion <a href="go_k4_ausdruecke_interaktiv.html">Operatoren und Ausdrücke</a>, Division und Rest mit Schachteln und Zahlengerade die Lektion <a href="go_k4_division_rest_interaktiv.html">Rechnen mit Ganzzahlen: Division und Rest in Go</a>.</li>
+        <li><strong>Exkurs:</strong> Wie das Rechenwerk mit Bits addiert und subtrahiert, zeigt die Lektion <a href="go_k4_rechenwerk_interaktiv.html">Rechenwerk</a> ab Schritt 3.</li>
+        <li><strong>Quiz:</strong> <a href="go_k4_integer_division_modulo_quiz.html">Ganzzahl-Division und Modulo</a> und <a href="go_k4_ausdruecke_quiz.html">Selbsttest: Operatoren und Ausdrücke</a>.</li>
+      </ul>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="7">Zurück zu Schritt 6</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-9">
+    <div class="card">
+      <h2>Schritt 8: Bezug zum Kurstext</h2>
+      <p>Die Lektion folgt nicht der Reihenfolge des Kurstexts, sondern fasst zusammen, was er zum Rechnen mit Ganzzahlen erklärt. Die Tabelle nennt zu jedem Schritt den passenden Abschnitt und die Seiten zum Nachlesen. Zudem zeigt sie, was aus dem Kurstext stammt und was die Lektion ergänzt.</p>
+      <div class="tabellenrahmen">
+      <table class="text">
+        <tr><th>Schritt</th><th>Abschnitt im Kurstext</th><th>Was aus dem Kurstext stammt</th><th>Was nicht im Kurstext steht</th></tr>
+        <tr><td>Wo wir stehen und Worum es geht</td><td>3.3.6, Seiten 35–36: Bindungsstärken<br>4.3.4, Seite 63: <code>int8</code><br>4.3.8, Seiten 78–84: Überlauf</td><td>Punkt vor Strich, der Wertebereich von <code>int8</code> und der Überlauf stammen aus dem Kurstext.</td><td>Die Fragen zum Vorwissen ergänzt die Lektion.</td></tr>
+        <tr><td>1 Operatoren</td><td>4.1, Seiten 45–47: unär und binär, derselbe Typ, Ergebnistyp<br>4.3.7, Seite 69<br>4.3.7.1, Seiten 69–71</td><td>Die vier Grundrechenarten, <code>%</code>, das unäre <code>-</code> als <code>0 - x</code> und das unäre <code>+</code>, die Regel vom selben Typ und der Ergebnistyp stammen aus dem Kurstext.</td><td>Die Demo mit zwei Variablen und die Werte sind eigene Beispiele.</td></tr>
+        <tr><td>2 Ausdrücke auswerten</td><td>4.1.1, Seiten 47–49: Aufbau von Ausdrücken<br>4.1.2, Seiten 50–52: Auswertung</td><td>Elementare und kombinierte Ausdrücke, Bindungsstärke, Linksassoziativität, Klammerung, die Ausdrücke <code>5 + 2 * 3</code>, <code>(5 + 2) * 3</code>, <code>8 / 4 * 5</code> und <code>-2 + 5</code> und die Auswertung zur Laufzeit stammen aus dem Kurstext.</td><td>Den schrittweisen Rechenweg mit Begründung und die Ausdrücke mit <code>%</code> ergänzt die Lektion.</td></tr>
+        <tr><td>3 Division und Rest</td><td>4.3.7.1, Seiten 69–71</td><td>Der Ganzzahlquotient durch Abschneiden in Richtung null, der Rest, <em>a</em> = <em>q</em> · <em>b</em> + <em>r</em>, die Regel zum Betrag, das Vorzeichen des Rests und die Fehlermeldung bei Divisor 0 stammen aus dem Kurstext.</td><td>Die Schachteln, die Zahlengerade und die Beispiele mit 17 und 5 ergänzt die Lektion.</td></tr>
+        <tr><td>4 Fallstricke</td><td>4.1.2, Seite 52: Division durch 0 im konstanten Ausdruck<br>4.3.7, Seite 69: derselbe Typ<br>4.3.7.1, Seiten 69–71: Hinweis 4.8</td><td><code>7 / 2 * 2</code>, der übersehene Ganzzahlquotient bei Variablen, das Vorzeichen des Rests, das Verbot verschiedener Integer-Typen, die Anpassung eines Literals und die Meldung <code>division by zero</code> des Compilers bei der Konstante 0 stammen aus dem Kurstext.</td><td>Die Meldung <code>mismatched types</code> und den Abbruch mit <code>panic</code> bei einer Variable mit dem Wert 0 ergänzt die Lektion. Die Programme sind eigene Beispiele.</td></tr>
+        <tr><td>5 Ausgabe</td><td>4.2.1, Seiten 54–57: Mindestbreite<br>4.3.2, Seiten 62–63: <code>%d</code><br>4.3.7.2.1, Seiten 72–74: Flag 0<br>4.3.7.2.2, Seiten 75–78: <code>%3v</code></td><td>Die Verben <code>%d</code> und <code>%v</code>, die Mindestbreite mit Leerzeichen links und das Flag 0 stammen aus dem Kurstext.</td><td>Dass Go eine zu lange Zahl nicht abschneidet und das Minuszeichen vor die Nullen setzt, ergänzt die Lektion.</td></tr>
+        <tr><td>6 Quiz</td><td>4.1.2 und 4.3.7.1</td><td>Bindungsstärke, Ganzzahlquotient, Rest und die Regel vom selben Typ stammen aus dem Kurstext.</td><td>Die vier Fragen sind eigene Beispiele.</td></tr>
+        <tr><td>7 Selbst ausprobieren</td><td>4.3.7.1, Seiten 69–71</td><td>Die Operatoren <code>/</code> und <code>%</code> stammen aus dem Kurstext.</td><td>Die Umrechnung der Sekunden und die übrigen Programme sind eigene Beispiele.</td></tr>
+      </table>
+      </div>
+
+      <h3>Wo das Thema im Kurstext noch vorkommt</h3>
+      <ul>
+        <li><strong>Abschnitt 2.3, Seiten 10–11, Ausdrücke und Zuweisungen:</strong> Ein Ausdruck verknüpft Werte zu einem neuen Wert. Lektion: <a href="go_k4_exkurs_von_neumann_interaktiv.html">Exkurs: Speichern und Rechnen im Rechner</a>.</li>
+        <li><strong>Abschnitte 3.3.5 und 3.3.6, Seiten 33–36, Zuweisungen, Ausdrücke und Bindungsstärken:</strong> die erste kurze Einführung. Lektion: <a href="../kap3-einfuehrung/go_k3_erstes_programm_interaktiv.html">Das erste eigene Programm</a>.</li>
+        <li><strong>Abschnitt 4.3.8, Seiten 78–84, Arithmetischer Überlauf:</strong> was geschieht, wenn ein Ergebnis nicht in den Typ passt. Lektion: <a href="go_k4_ganzzahlen_typen_interaktiv.html">Ganzzahlen: Typen, Vorzeichen, Überlauf</a>.</li>
+        <li><strong>Abschnitt 4.7, Seiten 109–111, Typkonvertierung:</strong> wie man <code>int8</code> und <code>int</code> doch zusammenbringt und wie eine Division Nachkommastellen behält. Lektion: <a href="go_k4_konvertierung_interaktiv.html">Typkonvertierung</a>.</li>
+      </ul>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="8">Zurück zu Schritt 7</button>
+      <button type="button" class="knopf" data-gehe="0">Zum Anfang</button>
+    </div>
+  </section>
+
+  <a class="zurueck" href="../index.html">← Zurück zur Startseite</a>
+
+</div>
+
+<script src="../kurslotse.js"></script>
+<script src="../ausprobieren.js"></script>
+<script>
+(function () {
+  const el = id => document.getElementById(id);
+  const NL = '\n';
+  const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  // Ganzzahlige Division und Rest wie in Go: Abschneiden in Richtung null, der Rest hat das Vorzeichen des Dividenden.
+  // Alle Werte der Seite sind klein und in JavaScript genau darstellbar. „|| 0“ macht aus −0 eine 0.
+  const quot = (x, y) => Math.trunc(x / y) || 0;
+  const rest = (x, y) => (x % y) || 0;
+  const klammer = n => n < 0 ? '(' + n + ')' : String(n);
+  // Ein Quotient mit höchstens drei Nachkommastellen, abgeschnitten; „…“ zeigt, dass weitere folgen.
+  const dezimal = v => { const k = Math.trunc(v * 1000) / 1000; return (String(k) + (k !== v ? '…' : '')).replace('.', ',').replace('-', '−'); };
+  const minus = n => String(n).replace('-', '−');
+
+  // ---------- Schritt 1: zwei Variablen, sechs Rechnungen ----------
+  const O = { a: 17, b: 5 };
+  const RECHNUNGEN = [
+    ['a + b', 'binär, Addition', (a, b) => a + b],
+    ['a - b', 'binär, Subtraktion', (a, b) => a - b],
+    ['a * b', 'binär, Multiplikation', (a, b) => a * b],
+    ['a / b', 'binär, Ganzzahlquotient', (a, b) => quot(a, b)],
+    ['a % b', 'binär, Rest', (a, b) => rest(a, b)],
+    ['-a', 'unär, Negation', a => -a || 0]
+  ];
+  const code1 = () => ['var a int = ' + O.a, 'var b int = ' + O.b, 'fmt.Println(a + b, a - b, a * b)', 'fmt.Println(a / b, a % b, -a)'];
+  const werte1 = () => RECHNUNGEN.map(r => r[2](O.a, O.b));
+  function zeigeOperatoren() {
+    const w = werte1();
+    el('code1').textContent = code1().join(NL);
+    el('aus1').textContent = w.slice(0, 3).join(' ') + NL + w.slice(3).join(' ');
+    el('tab1').innerHTML = RECHNUNGEN.map((r, i) => '<tr><td><code>' + r[0] + '</code></td><td>' + r[1] + '</td><td class="zahl">' + w[i] + '</td></tr>').join('');
+    document.querySelectorAll('[data-a]').forEach(k => k.classList.toggle('gewaehlt', Number(k.dataset.a) === O.a));
+    document.querySelectorAll('[data-b]').forEach(k => k.classList.toggle('gewaehlt', Number(k.dataset.b) === O.b));
+  }
+
+  // ---------- Schritt 2: der Rechenweg ----------
+  // Ein kleiner Zerleger für Ganzzahlen, + - * / %, Klammern und das unäre Minus.
+  // Knoten: art 'zahl', 'un', 'bin', 'klammer'; kinder; p ist der Knoten darüber.
+  const STUFE = { '+': 4, '-': 4, '*': 5, '/': 5, '%': 5 };
+  function zerlege(text) {
+    const toks = text.match(/\d+|[-+*\/%()]/g);
+    let p = 0;
+    function primaer() {
+      const t = toks[p++];
+      if (t === '(') { const innen = ausdruck(0); p++; return { art: 'klammer', kinder: [innen] }; }
+      if (t === '-') return { art: 'un', op: '-', kinder: [primaer()] };
+      return { art: 'zahl', wert: Number(t) };
+    }
+    function ausdruck(min) {
+      let links = primaer();
+      while (p < toks.length && STUFE[toks[p]] && STUFE[toks[p]] > min) {
+        const op = toks[p++];
+        links = { art: 'bin', op: op, kinder: [links, ausdruck(STUFE[op])] };
+      }
+      return links;
+    }
+    const baum = ausdruck(0);
+    (function verknuepfe(n, oben) { n.p = oben; (n.kinder || []).forEach(k => verknuepfe(k, n)); })(baum, null);
+    return baum;
+  }
+  // Warum ein Knoten gerade jetzt an der Reihe ist
+  function warum(n) {
+    if (n.art === 'un') return 'das unäre Minus bindet am stärksten';
+    const oben = n.p;
+    if (!oben) return 'zum Schluss ' + n.op;
+    if (oben.art === 'klammer') return 'Klammer zuerst';
+    if (oben.art === 'bin') {
+      if (STUFE[n.op] > STUFE[oben.op]) return n.op + ' bindet stärker als ' + oben.op + ', Punkt vor Strich';
+      if (STUFE[n.op] === STUFE[oben.op] && oben.kinder[0] === n) return n.op + ' und ' + oben.op + ' binden gleich stark, links zuerst';
+    }
+    return 'die Operanden sind ausgerechnet';
+  }
+  // Die Rechenschritte in der Reihenfolge, in der Go sie ausführt
+  function rechne(baum) {
+    const liste = [];
+    function auswerten(n) {
+      if (n.art === 'zahl') return n.wert;
+      if (n.art === 'klammer') return auswerten(n.kinder[0]);
+      let v, satz;
+      if (n.art === 'un') { const a = auswerten(n.kinder[0]); v = -a || 0; satz = '0 - ' + klammer(a) + ' = ' + v + (v < 0 && n.p ? ', die Klammern zeigen den fertigen Wert' : ''); }
+      else {
+        const l = auswerten(n.kinder[0]), r = auswerten(n.kinder[1]);
+        v = n.op === '+' ? l + r : n.op === '-' ? l - r : n.op === '*' ? l * r : n.op === '/' ? quot(l, r) : rest(l, r);
+        satz = l + ' ' + n.op + ' ' + klammer(r) + ' = ' + v + (n.op === '/' && l % r !== 0 ? ', die Nachkommastellen fallen weg' : '') + (n.op === '%' ? ', der Rest von ' + l + ' / ' + klammer(r) : '');
+      }
+      liste.push({ knoten: n, wert: v, satz: satz, warum: warum(n) });
+      return v;
+    }
+    auswerten(baum);
+    return liste;
+  }
+  // Der Ausdruck nach k Rechenschritten. werte: die schon ausgerechneten Knoten. mark: gelb. neu: grün.
+  function alsText(n, werte, mark, neu, html) {
+    if (werte.has(n)) {
+      // Ein negativer Zwischenwert steht in Klammern, sonst sähe -2 + 5 nach dem unären Minus aus wie vorher.
+      const v = klammer(werte.get(n));
+      return html && n === neu ? '<span class="wert">' + v + '</span>' : v;
+    }
+    let t;
+    if (n.art === 'zahl') t = String(n.wert);
+    else if (n.art === 'klammer') {
+      const innen = n.kinder[0];
+      if (werte.has(innen)) return alsText(innen, werte, mark, neu, html);
+      t = '(' + alsText(innen, werte, mark, neu, html) + ')';
+    } else if (n.art === 'un') t = '-' + alsText(n.kinder[0], werte, mark, neu, html);
+    else t = alsText(n.kinder[0], werte, mark, neu, html) + ' ' + n.op + ' ' + alsText(n.kinder[1], werte, mark, neu, html);
+    if (n === mark) t = html ? '<mark>' + t + '</mark>' : '[' + t + ']';
+    return t;
+  }
+  const AUSDRUECKE = ['5 + 2 * 3', '(5 + 2) * 3', '8 / 4 * 5', '-2 + 5', '20 - 7 % 4 * 3', '100 / (3 + 7) % 4'];
+  const A = { i: 0, k: 0 };
+  function zeilenWeg(html) {
+    const liste = A.liste, n = liste.length, zeilen = [];
+    for (let j = 0; j <= A.k; j++) {
+      const werte = new Map(liste.slice(0, j).map(s => [s.knoten, s.wert]));
+      const mark = j < n && j === A.k ? liste[j].knoten : null;
+      const neu = j > 0 ? liste[j - 1].knoten : null;
+      zeilen.push({ text: j === n ? (html ? '<span class="wert">' + liste[n - 1].wert + '</span>' : String(liste[n - 1].wert)) : alsText(A.baum, werte, mark, neu, html),
+        kommentar: j === 0 ? (A.k === 0 ? 'Gelb: ' + liste[0].warum : 'Ausgangsausdruck') : liste[j - 1].satz + ' · ' + liste[j - 1].warum });
+    }
+    return zeilen;
+  }
+  function zeigeWeg() {
+    A.baum = zerlege(AUSDRUECKE[A.i]);
+    A.liste = rechne(A.baum);
+    const n = A.liste.length;
+    el('aWahl').innerHTML = AUSDRUECKE.map((t, k) => '<button type="button" class="code' + (k === A.i ? ' gewaehlt' : '') + '" data-ausdruck="' + k + '">' + esc(t) + '</button>').join('');
+    let html = zeilenWeg(true).map((z, j) => '<div class="rz' + (j === A.k ? ' letzte' : '') + '"><span class="lhs">' + (j ? '=' : '') + '</span><span>' + z.text + '</span><span class="warum">' + esc(z.kommentar) + '</span></div>').join('');
+    if (A.k === n) html += '<div class="rz letzte"><span class="lhs"></span><span class="warum">Fertig: Der Ausdruck hat den Wert ' + A.liste[n - 1].wert + '.</span></div>';
+    el('weg').innerHTML = html;
+    el('aWeiter').disabled = A.k === n;
+    el('aZurueck').disabled = A.k === 0;
+  }
+
+  // ---------- Schritt 3: Quotient und Rest ----------
+  const D = { a: 17, b: 5 };
+  function geradeSvg(a, b) {
+    const v = a / b, q = quot(a, b), f = Math.floor(v);
+    const lo = Math.min(Math.floor(v), 0) - 1, hi = Math.max(Math.ceil(v), 0) + 1;
+    const breite = 720, rand = 40, px = t => rand + (t - lo) * (breite - 2 * rand) / (hi - lo);
+    const viele = hi - lo > 12;
+    let s = '<line x1="' + rand + '" y1="100" x2="' + (breite - rand) + '" y2="100" stroke="#64748b" stroke-width="2"/>';
+    for (let t = lo; t <= hi; t++) {
+      s += '<line x1="' + px(t) + '" y1="93" x2="' + px(t) + '" y2="107" stroke="#64748b"/>';
+      if (!viele || t === 0 || t === q || t === f || t === lo || t === hi) s += '<text x="' + px(t) + '" y="128" text-anchor="middle">' + t + '</text>';
+    }
+    if (v !== q) s += '<line x1="' + px(v) + '" y1="70" x2="' + px(q) + '" y2="70" stroke="#1e40af" stroke-width="3" marker-end="url(#pfeil)"/>';
+    s += '<rect x="' + (px(f) - 8) + '" y="92" width="16" height="16" fill="none" stroke="#b91c1c" stroke-width="3"/>';
+    s += '<circle cx="' + px(q) + '" cy="100" r="12" fill="none" stroke="#1e40af" stroke-width="3"/><circle cx="' + px(v) + '" cy="100" r="5" fill="#0f766e"/>';
+    s += '<text x="' + px(v) + '" y="45" text-anchor="middle" fill="#0f766e">' + dezimal(v) + '</text>';
+    return '<svg id="gerade" viewBox="0 0 720 150" role="img" aria-label="Zahlengerade: Quotient ' + dezimal(v) + ', Go-Ergebnis ' + q + ', Abrunden ' + f + '">' +
+      '<defs><marker id="pfeil" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1e40af"/></marker></defs>' + s + '</svg>' +
+      '<p class="legende">Grüner Punkt: der gewöhnliche Quotient ' + dezimal(v) + '. Blauer Ring: das Ergebnis von Go, ' + minus(q) + '. Rotes Quadrat: Abrunden ergäbe ' + minus(f) + '.' + (v !== q ? ' Der Pfeil zeigt in Richtung null.' : ' Die Division geht auf, alles liegt übereinander.') + '</p>';
+  }
+  function schachtelnHtml(a, b) {
+    const q = quot(a, b), r = rest(a, b), punkt = '<span class="punkt"></span>';
+    let s = '';
+    for (let i = 0; i < q; i++) s += '<div class="schachtel"><strong>Schachtel ' + (i + 1) + '</strong><div class="punkte">' + punkt.repeat(b) + '</div></div>';
+    s += '<div class="uebrig"><strong>Übrig: ' + r + '</strong><div class="punkte">' + punkt.repeat(r) + '</div></div>';
+    return '<div class="schachteln" role="img" aria-label="' + q + ' volle Schachteln mit je ' + b + ' Plätzen, ' + r + ' übrig">' + s + '</div>' +
+      '<p class="legende">' + a + ' Gegenstände in Schachteln mit je ' + b + (b === 1 ? ' Platz' : ' Plätzen') + ': Blau umrandet sind die vollen Schachteln, ihre Anzahl ' + q + ' ist der Ganzzahlquotient. Orange umrandet sind die übrigen Gegenstände, ihre Anzahl ' + r + ' ist der Rest.</p>';
+  }
+  function zeigeDivision() {
+    const a = D.a, b = D.b;
+    el('code3').textContent = ['var a int = ' + a, 'var b int = ' + b, 'fmt.Println(a / b, a % b)'].join(NL);
+    if (b === 0) {
+      el('aus3').textContent = 'panic: runtime error: integer divide by zero';
+      el('rechnung3').innerHTML = '<span class="name">Divisor</span><span>b ist 0. Es gibt weder einen Ganzzahlquotienten noch einen Rest. Go übersetzt das Programm, denn b ist eine Variable. Beim Ausführen bricht es ab.</span>';
+      el('bild3').innerHTML = '';
+      return;
+    }
+    const q = quot(a, b), r = rest(a, b);
+    el('aus3').textContent = q + ' ' + r;
+    el('rechnung3').innerHTML =
+      '<span class="name">gewöhnlicher Quotient</span><span>' + minus(a) + ' ÷ ' + minus(b) + ' = ' + dezimal(a / b) + '</span>' +
+      '<span class="name">a / b in Go</span><span>' + minus(q) + (a / b !== q ? ', die Nachkommastellen sind abgeschnitten' : ', die Division geht auf') + '</span>' +
+      '<span class="name">a % b in Go</span><span>' + minus(r) + (r !== 0 ? ', mit dem Vorzeichen von a' : '') + '</span>' +
+      '<span class="name">Probe</span><span>' + minus(klammer(q)) + ' · ' + minus(klammer(b)) + ' + ' + minus(klammer(r)) + ' = ' + minus(a) + '</span>';
+    el('bild3').innerHTML = (a >= 0 && b > 0) ? schachtelnHtml(a, b) : '<p class="legende">Bei negativen Zahlen passt das Bild mit Schachteln nicht. Die Zahlengerade zeigt, wohin Go den Quotienten abschneidet.</p>' + geradeSvg(a, b);
+  }
+  function standDivision() {
+    const a = D.a, b = D.b;
+    const t = ['Dividend a = ' + a + ', Divisor b = ' + b + ', beide vom Typ int. Das Programm über der Ausgabe lautet: var a int = ' + a + ' | var b int = ' + b + ' | fmt.Println(a / b, a % b).'];
+    if (el('dFehler').textContent) t.push('Unter den Eingabefeldern steht: ' + el('dFehler').textContent);
+    if (b === 0) return t.concat(['Die Ausgabe zeigt: panic: runtime error: integer divide by zero. Die Seite sagt dazu: b ist 0. Es gibt weder einen Ganzzahlquotienten noch einen Rest. Go übersetzt das Programm, denn b ist eine Variable. Beim Ausführen bricht es ab.']);
+    const q = quot(a, b), r = rest(a, b), v = a / b;
+    t.push('Die Ausgabe zeigt: ' + q + ' ' + r + '.',
+      'Die Rechnung darunter: gewöhnlicher Quotient ' + a + ' ÷ ' + b + ' = ' + dezimal(v) + '. a / b in Go: ' + q + '. a % b in Go: ' + r + '. Probe: ' + klammer(q) + ' · ' + klammer(b) + ' + ' + klammer(r) + ' = ' + a + '.');
+    if (a >= 0 && b > 0) t.push('Darunter stehen ' + q + ' blau umrandete volle Schachteln mit je ' + b + (b === 1 ? ' Punkt' : ' Punkten') + ' und ein orange umrandetes Feld „Übrig“ mit ' + r + ' Punkten. Ein Punkt steht für einen Gegenstand. Die Schachteln sind ein Bild für die Division, Go kennt sie nicht.');
+    else t.push('Darunter steht eine Zahlengerade von ' + (Math.min(Math.floor(v), 0) - 1) + ' bis ' + (Math.max(Math.ceil(v), 0) + 1) + '. Der grüne Punkt liegt beim gewöhnlichen Quotienten ' + dezimal(v) + ', der blaue Ring beim Ergebnis von Go ' + q + ', das rote Quadrat beim abgerundeten Wert ' + Math.floor(v) + '.' + (v !== q ? ' Ein blauer Pfeil zeigt vom grünen Punkt zum blauen Ring, in Richtung null.' : ' Die Division geht auf, alle drei Zeichen liegen übereinander, es gibt keinen Pfeil.'));
+    return t;
+  }
+
+  // ---------- Schritt 5: Mindestbreite ----------
+  const P = { breite: 4, mitNull: false };
+  const ZAHLEN = [7, 42, -42, 3600, 123456];
+  const format5 = () => '%' + (P.mitNull && P.breite ? '0' : '') + (P.breite || '') + 'd';
+  // So füllt Go auf: Leerzeichen links, mit dem Flag 0 Nullen zwischen Minuszeichen und Ziffern
+  function fuelle(n) {
+    const s = String(n);
+    if (!P.breite || s.length >= P.breite) return { vorn: '', zahl: s };
+    if (!P.mitNull) return { vorn: ' '.repeat(P.breite - s.length), zahl: s };
+    const zeichen = n < 0 ? '-' : '', ziffern = String(Math.abs(n));
+    return { vorn: '', zahl: zeichen + '0'.repeat(P.breite - s.length) + ziffern };
+  }
+  function zeigeAusgabe() {
+    if (!P.breite) P.mitNull = false;
+    el('code5').textContent = ZAHLEN.map(n => 'fmt.Printf("' + format5() + '\\n", ' + n + ')').join(NL);
+    el('aus5').innerHTML = ZAHLEN.map(n => { const f = fuelle(n); return '<span class="platz">' + esc(f.vorn + f.zahl) + '</span>'; }).join(NL);
+    document.querySelectorAll('[data-breite]').forEach(k => k.classList.toggle('gewaehlt', Number(k.dataset.breite) === P.breite));
+    document.querySelectorAll('[data-null]').forEach(k => k.classList.toggle('gewaehlt', (k.dataset.null === '1') === P.mitNull));
+    el('mitNullen').disabled = !P.breite;
+    el('satz5').textContent = satz5();
+  }
+  function satz5() {
+    if (!P.breite) return 'Ohne Mindestbreite belegt jede Zahl genau so viele Zeichen, wie sie braucht. Die Zahlen stehen linksbündig, die Einer stehen nicht untereinander. Das Flag 0 wirkt nur zusammen mit einer Mindestbreite.';
+    const lang = ZAHLEN.filter(n => String(n).length > P.breite);
+    return 'Jede Zahl belegt mindestens ' + P.breite + ' Zeichen, ' + (P.mitNull ? 'aufgefüllt mit Nullen.' + (P.breite > 3 ? ' Bei -42 steht das Minuszeichen vor den Nullen.' : '') : 'aufgefüllt mit Leerzeichen links, die Zahl steht rechtsbündig.') +
+      (lang.length ? ' Länger als ' + P.breite + ' Zeichen ' + (lang.length === 1 ? 'ist ' : 'sind ') + lang.join(', ') + '. Go gibt ' + (lang.length === 1 ? 'diese Zahl' : 'diese Zahlen') + ' vollständig aus, die Einer stehen dann nicht mehr untereinander.' : ' Alle fünf Zahlen passen hinein, die Einer stehen untereinander.');
+  }
+
+  // ---------- Reiter ----------
+  // Jede Stufe hat eine eigene Adresse, zum Beispiel …interaktiv.html#division
+  const ANKER = ['stand', 'worum', 'operatoren', 'auswertung', 'division', 'fallstricke', 'ausgabe', 'quiz', 'ausprobieren', 'kurstext'];
+  let aktuell = 0;                                                     // Nummer der sichtbaren Stufe
+  function zeigeStufe(nummer, nachOben) {
+    const gewechselt = nummer !== aktuell;
+    aktuell = nummer;
+    if (gewechselt) Kurslotse.schrittGewechselt();                     // die Antworten gehören zum Schritt davor
+    document.querySelectorAll('.stufe').forEach(s => s.classList.toggle('active', s.id === 'stufe-' + nummer));
+    document.querySelectorAll('.tab').forEach(k => k.classList.toggle('active', Number(k.dataset.stufe) === nummer));
+    if (nachOben) {
+      history.replaceState(null, '', '#' + ANKER[nummer]);
+      (function () { const r = document.querySelector('.tabs'); if (r && r.getBoundingClientRect().top < 0) r.scrollIntoView({ behavior: 'smooth', block: 'start' }); })();
+    }
+  }
+  const stufeAusAdresse = () => Math.max(0, ANKER.indexOf(location.hash.slice(1)));
+  window.addEventListener('hashchange', () => zeigeStufe(stufeAusAdresse(), false));
+
+  // ---------- Bedienung ----------
+  document.addEventListener('click', ev => {
+    const t = ev.target;
+    let k;
+    if ((k = t.closest('[data-stufe], [data-gehe]'))) {
+      zeigeStufe(Number(k.dataset.stufe !== undefined ? k.dataset.stufe : k.dataset.gehe), true);
+      return;
+    }
+    if ((k = t.closest('[data-a]'))) { O.a = Number(k.dataset.a); zeigeOperatoren(); }
+    else if ((k = t.closest('[data-b]'))) { O.b = Number(k.dataset.b); zeigeOperatoren(); }
+    else if ((k = t.closest('[data-ausdruck]'))) { A.i = Number(k.dataset.ausdruck); A.k = 0; zeigeWeg(); }
+    else if (t.closest('#aWeiter')) { if (A.k < A.liste.length) A.k++; zeigeWeg(); }
+    else if (t.closest('#aZurueck')) { if (A.k > 0) A.k--; zeigeWeg(); }
+    else if (t.closest('#aVorn')) { A.k = 0; zeigeWeg(); }
+    else if ((k = t.closest('[data-div]'))) {
+      [D.a, D.b] = k.dataset.div.split(',').map(Number);
+      el('dA').value = D.a; el('dB').value = D.b;
+      ['dA', 'dB'].forEach(id => el(id).removeAttribute('aria-invalid'));
+      el('dFehler').textContent = '';
+      zeigeDivision();
+    }
+    else if ((k = t.closest('[data-breite]'))) { P.breite = Number(k.dataset.breite); zeigeAusgabe(); }
+    else if ((k = t.closest('[data-null]'))) { P.mitNull = k.dataset.null === '1'; zeigeAusgabe(); }
+    else return;
+    Kurslotse.standGeaendert();
+  });
+  document.addEventListener('input', ev => {
+    const i = ev.target;
+    if (i.id !== 'dA' && i.id !== 'dB') return;
+    const gueltig = x => x.value !== '' && x.checkValidity();
+    if (!gueltig(i)) {
+      i.setAttribute('aria-invalid', 'true');
+      el('dFehler').textContent = 'Bitte eine ganze Zahl im angegebenen Bereich eintragen. Die Demo zeigt weiter die zuletzt gültigen Werte.';
+      Kurslotse.standGeaendert();
+      return;
+    }
+    i.removeAttribute('aria-invalid');
+    if (!gueltig(el('dA')) || !gueltig(el('dB'))) return;
+    el('dFehler').textContent = '';
+    D.a = Number(el('dA').value); D.b = Number(el('dB').value);
+    zeigeDivision();
+    Kurslotse.standGeaendert();
+  });
+
+  // ---------- Schritt 7: selbst ausprobieren ----------
+  // Eingerückt mit einem Tabulator wie im Editor. Was Go 1.26.10 meldet oder ausgibt.
+  const PROG = zeilen => 'package main' + NL + NL + 'import "fmt"' + NL + NL + 'func main() {' + NL + zeilen.map(z => '\t' + z + NL).join('') + '}' + NL;
+  const probe = Ausprobieren.einrichten({
+    ziel: el('werkstatt'),
+    reiter: document.querySelector('.tab[data-stufe="8"]'),
+    fassungen: [
+      { name: 'Sekunden umrechnen', code: PROG(['var sekunden int = 7384', 'var stunden int = sekunden / 3600', 'var minuten int = sekunden % 3600 / 60', 'var rest int = sekunden % 60', 'fmt.Println(stunden, minuten, rest)', 'fmt.Printf("%d:%02d:%02d\\n", stunden, minuten, rest)']), ergebnis: { ausgabe: '2 3 4' + NL + '2:03:04' + NL } },
+      { name: 'Quotient und Rest', code: PROG(['var a int = -17', 'var b int = 5', 'fmt.Println(a / b, a % b)', 'fmt.Println(a / b * b + a % b)']), ergebnis: { ausgabe: '-3 -2' + NL + '-17' + NL } },
+      { name: 'Ausrichten', code: PROG(['fmt.Printf("%6d\\n", 7)', 'fmt.Printf("%6d\\n", 365)', 'fmt.Printf("%6d\\n", -86400)', 'fmt.Printf("%06d\\n", 365)']), ergebnis: { ausgabe: '     7' + NL + '   365' + NL + '-86400' + NL + '000365' + NL } },
+      { name: 'Typen mischen', code: PROG(['var a int = 100', 'var b int8 = 20', 'fmt.Println(a + b)']), ergebnis: { meldungen: ['.\\main.go:8:14: invalid operation: a + b (mismatched types int and int8)'] } },
+      { name: 'Null als Divisor', code: PROG(['var b int = 0', 'fmt.Println(10 % b)']), ergebnis: { meldungen: ['panic: runtime error: integer divide by zero'] } }
+    ],
+    beiAenderung: () => { if (aktuell === 8) Kurslotse.standGeaendert(); }
+  });
+
+  // ---------- Schritt 6: Quiz ----------
+  // f: Frage, c: Code zur Frage, a: Antworten, r: Index der richtigen Antwort, l: Begründung
+  const FRAGEN = [
+    { f: 'Was gibt das Programm aus?', c: 'fmt.Println(19 / 4, 19 % 4)', a: ['4 3', '4.75 3', '5 -1', '4 0.75'], r: 0,
+      l: 'Beide Operanden sind ganze Zahlen. 19 / 4 ergibt den Ganzzahlquotienten 4, die Nachkommastellen fallen weg. 4 · 4 = 16, also bleibt der Rest 19 − 16 = 3.' },
+    { f: 'Welchen Wert hat der Ausdruck 2 + 10 % 4 * 3?', a: ['12', '0', '8', '6'], r: 2,
+      l: '% und * binden stärker als + und untereinander gleich stark, also rechnet Go zuerst von links: 10 % 4 ergibt 2, 2 * 3 ergibt 6. Zum Schluss 2 + 6 = 8.' },
+    { f: 'Was gibt das Programm aus?', c: 'var a int = -20' + NL + 'fmt.Println(a % 6)', a: ['2', '-2', '4', 'Go übersetzt das Programm nicht.'], r: 1,
+      l: '−20 / 6 = −3,33… wird in Richtung null zu −3 abgeschnitten. (−3) · 6 = −18, und zu −20 fehlt −2. Der Rest hat das Vorzeichen des Dividenden.' },
+    { f: 'x hat den Typ int und den Wert 5, y den Typ int16 und den Wert 3. Welchen der vier Ausdrücke übersetzt Go?', a: ['x + y', 'y * 2', 'x % y', 'y - x'], r: 1,
+      l: 'Im Ausdruck y * 2 nimmt das Literal 2 den Typ int16 von y an. Das Ergebnis ist 6 vom Typ int16. In den drei anderen Ausdrücken treffen int und int16 aufeinander, Go meldet dann zum Beispiel: invalid operation: x + y (mismatched types int and int16).' }
+  ];
+  const Q = { wahl: [] };
+  function zeichneQuiz() {
+    el('quiz').innerHTML = FRAGEN.map((q, i) => {
+      const w = Q.wahl[i];
+      return '<div class="qfrage"><h3>Frage ' + (i + 1) + ': ' + esc(q.f) + '</h3>' + (q.c ? '<pre>' + esc(q.c) + '</pre>' : '') + '<div class="qwahl">' +
+        q.a.map((t, k) => '<button type="button" data-frage="' + i + '" data-antwort="' + k + '" class="' + (w === undefined ? '' : k === q.r ? 'richtig' : k === w ? 'falsch' : '') + '"' + (w === undefined ? '' : ' disabled') + '>' + 'ABCD'[k] + ') ' + esc(t) + '</button>').join('') + '</div>' +
+        (w === undefined ? '' : '<div class="qloesung">' + (w === q.r ? 'Richtig. ' : 'Falsch, richtig ist ' + 'ABCD'[q.r] + '. ') + esc(q.l) + '</div>') + '</div>';
+    }).join('');
+  }
+  el('quiz').addEventListener('click', ev => {
+    const k = ev.target.closest('[data-frage]');
+    if (!k || Q.wahl[k.dataset.frage] !== undefined) return;
+    Q.wahl[k.dataset.frage] = Number(k.dataset.antwort);
+    zeichneQuiz();
+    Kurslotse.standGeaendert();
+  });
+  function quizStand() {
+    const t = ['Der Schritt zeigt vier Fragen mit je vier Antworten. Nach einem Klick auf eine Antwort steht darunter, ob sie stimmt und warum. Eine Antwort lässt sich nicht ändern, bis die Seite neu geladen wird.'];
+    FRAGEN.forEach((q, i) => {
+      const w = Q.wahl[i];
+      t.push('Frage ' + (i + 1) + ': ' + q.f + (q.c ? ' Code: ' + q.c.split(NL).join(' ; ') : '') + ' Antworten: ' + q.a.map((x, k) => 'ABCD'[k] + ') ' + x).join(', ') + '. ' +
+        (w === undefined ? 'Noch nicht beantwortet. Die Lösung nennt die Leiste nicht, sie gibt einen Hinweis.' : 'Gewählt: ' + 'ABCD'[w] + ', ' + (w === q.r ? 'richtig.' : 'falsch, richtig ist ' + 'ABCD'[q.r] + '.') + ' Begründung auf der Seite: ' + q.l));
+    });
+    return t;
+  }
+  zeichneQuiz();
+
+  // ---------- Kurslotse ----------
+  // Der Dialog selbst steht in kurslotse.js. Hier steht, was nur diese Seite weiß.
+  const SCHRITTE = ['Wo wir stehen', 'Worum es geht', 'Schritt 1: Operatoren', 'Schritt 2: Ausdrücke auswerten', 'Schritt 3: Division und Rest', 'Schritt 4: Fallstricke', 'Schritt 5: Ausgabe', 'Schritt 6: Quiz', 'Schritt 7: Selbst ausprobieren', 'Schritt 8: Bezug zum Kurstext'];
+
+  // Der Stand der Demo in Sätzen, wie ihn das Sprachmodell lesen soll
+  function stand() {
+    if (aktuell === 0) return ['Dieser Schritt hat keine Demo. Er stellt drei Fragen zum Vorwissen aus den Lektionen „Das erste eigene Programm“, „Ganzzahlen: Typen, Vorzeichen, Überlauf“ und „Bytes und Zeichen“, jede mit einer aufklappbaren Auflösung.'];
+    if (aktuell === 1) return ['Dieser Schritt hat keine Demo. In diesem Schritt lässt sich nichts ausprobieren.'];
+    if (aktuell === 2) {
+      const w = werte1();
+      return ['Gewählt sind a = ' + O.a + ' und b = ' + O.b + ', beide vom Typ int.',
+        'Das Programm über der Ausgabe lautet: ' + code1().join(' | '),
+        'Die Ausgabe zeigt: ' + w.slice(0, 3).join(' ') + ' in der ersten Zeile und ' + w.slice(3).join(' ') + ' in der zweiten.',
+        'Die Tabelle darunter: ' + RECHNUNGEN.map((r, i) => r[0] + ' (' + r[1] + ') = ' + w[i]).join('; ') + '.'];
+    }
+    if (aktuell === 3) {
+      const n = A.liste.length;
+      return ['Gewählt ist der Ausdruck ' + (A.i + 1) + ' von ' + AUSDRUECKE.length + ': ' + AUSDRUECKE[A.i] + '. Alle Werte haben den Typ int.',
+        'Die Demo zeigt den Rechenweg Zeile für Zeile, ' + A.k + ' von ' + n + ' Rechenschritten sind gemacht. In eckigen Klammern steht der Teil, den Go als Nächstes ausrechnet, auf der Seite gelb hinterlegt:',
+        zeilenWeg(false).map((z, j) => (j ? '= ' : '') + z.text + '   (' + z.kommentar + ')').join(NL),
+        A.k === n ? 'Der Ausdruck ist ausgerechnet, sein Wert ist ' + A.liste[n - 1].wert + '.' : ''].filter(Boolean);
+    }
+    if (aktuell === 4) return standDivision();
+    if (aktuell === 5) return ['Dieser Schritt hat keine Demo. Er zeigt fünf feste Programme, jedes mit einer aufklappbaren Auflösung.'];
+    if (aktuell === 6) return ['Gewählt: ' + (P.breite ? 'Mindestbreite ' + P.breite : 'keine Mindestbreite') + ', aufgefüllt mit ' + (P.mitNull ? 'Nullen (Flag 0)' : 'Leerzeichen') + '. Das Format ist ' + format5() + '.',
+      'Das Programm: ' + ZAHLEN.map(n => 'fmt.Printf("' + format5() + '\\n", ' + n + ')').join(' | '),
+      'Die Ausgabe, je Zahl eine Zeile, in Anführungszeichen, damit die Leerzeichen sichtbar sind: ' + ZAHLEN.map(n => { const f = fuelle(n); return '"' + f.vorn + f.zahl + '"'; }).join(', ') + '.',
+      'Die Seite sagt dazu: ' + satz5()];
+    if (aktuell === 7) return quizStand();
+    if (aktuell === 8) return probe.stand();
+    return ['Dieser Schritt hat keine Demo. Er ordnet die Schritte der Lektion dem Kurstext zu.'];
+  }
+  // Der Stand in einer Zeile, sie steht über dem Eingabefeld des Dialogs
+  function kurz() {
+    if (aktuell === 2) return 'a = ' + O.a + ', b = ' + O.b;
+    if (aktuell === 3) return AUSDRUECKE[A.i] + ' · ' + A.k + ' von ' + A.liste.length + ' Rechenschritten';
+    if (aktuell === 4) return 'a = ' + D.a + ', b = ' + D.b;
+    if (aktuell === 6) return 'Format ' + format5();
+    if (aktuell === 7) return Q.wahl.filter(w => w !== undefined).length + ' von ' + FRAGEN.length + ' Fragen beantwortet';
+    if (aktuell === 8) return probe.kurz();
+    return '';
+  }
+
+  zeigeOperatoren(); zeigeWeg(); zeigeDivision(); zeigeAusgabe();
+  zeigeStufe(stufeAusAdresse(), false);
+  Kurslotse.einrichten({
+    titel: 'Rechnen mit Ganzzahlen in Go',
+    thema: 'Rechnen mit Ganzzahlen',
+    bezug: 'Kurstext v3.0.6, Abschnitt 4.1 bis 4.1.2, Seiten 45–52, und Abschnitt 4.3.7.1, Seiten 69–71',
+    beschreibung: '../kurslotse/kap4-primitive-datentypen/go_k4_ganzzahlen_rechnen_interaktiv.md',
+    reiter: () => ANKER[aktuell],
+    schritt: () => SCHRITTE[aktuell],
+    sichtbar: () => el('stufe-' + aktuell),
+    stand: stand,
+    kurz: kurz,
+    beispiel: 'Warum ergibt -17 % 5 hier -2?'
+  });
+})();
+</script>
+</body>
+</html>
