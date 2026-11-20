@@ -109,7 +109,7 @@ Reiter: reparatur
 - Die Antwort ist verdeckt, bis der Student auf „Antwort aufdecken“ klickt. Erst dann geht ihr Text mit dem Text der Seite mit. Sie lautet: Bei PHP wird kein Programm neu übersetzt, auf jedem der 12 Server wird der Interpreter ausgetauscht. Bei Go übersetzt der Entwickler die 4 Programme neu, danach laden die 500 Studenten die neuen Programmdateien herunter, bis dahin arbeitet jeder mit der fehlerhaften.
 - Darunter steht, dass der Student in Abschnitt 3.2 sein erstes Go-Programm mit `go run` übersetzt.
 - Am Ende des Schritts steht „Nächste Schritte“:
-  - Nächste Lektion: In Kapitel 3 übersetzt du dein erstes Go-Programm. Die Lektion „Das erste Go-Programm: Hello, World!“ öffnest du im Editorlotsen.
+  - Nächste Lektion: In Kapitel 3 schreibst und übersetzt du dein erstes Go-Programm. Dazu gibt es die Lektion „Das erste eigene Programm“ (kap3-einfuehrung/go_k3_erstes_programm_interaktiv.html).
   - Zum Nachlesen: Beide Wege, mit Compiler und mit Interpreter, zeigt Schritt 2 der Lektion „Höhere und niedrigere Programmiersprachen“.
 
 ### Handgriffe

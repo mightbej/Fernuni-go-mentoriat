@@ -151,7 +151,7 @@ Reiter: fehler
 - Unter der Demo steht eine Liste „So geht es in Go weiter“ mit Links zu Kapitel 3 und Kapitel 5.
 - Am Ende des Schritts steht „Nächste Schritte“:
   - Nächste Lektion: „Exkurs: Warum Moodle am 21. Oktober 2026 nicht erreichbar war“.
-  - Danach: In Kapitel 3 übersetzt du dein erstes Go-Programm. Die Lektion „Das erste Go-Programm: Hello, World!“ öffnest du im Editorlotsen.
+  - Danach: In Kapitel 3 schreibst und übersetzt du dein erstes Go-Programm. Dazu gibt es die Lektion „Das erste eigene Programm“ (kap3-einfuehrung/go_k3_erstes_programm_interaktiv.html).
 
 ### Handgriffe
 

@@ -26,7 +26,7 @@ Reiter: stand
 - Ein blauer Kasten „Was du schon kennst“ mit drei Fragen, jede mit aufklappbarer Auflösung:
   - Wie viele Bits fasst eine Zelle im Modell des Hauptspeichers? 8 Bit, also 1 Byte. Link auf Schritt 1 der Lektion „Speichermodell: Name, Typ und Adresse“.
   - Was legt der Typ einer Variable fest? Wie viele Zellen zur Variable gehören und wie ihre Bits zu lesen sind. Link auf dieselbe Lektion.
-  - `a` hat den Wert 65, was gibt `fmt.Println(a)` aus? `65`. Hinweis auf die Lektion „Das erste Go-Programm“ aus Moodle im Editorlotsen, ohne Link.
+  - `a` hat den Wert 65, was gibt `fmt.Println(a)` aus? `65`. Hinweis auf Schritt 4 der Lektion „Das erste eigene Programm“, mit Link.
 
 ### Handgriffe
 

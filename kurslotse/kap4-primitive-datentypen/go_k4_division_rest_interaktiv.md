@@ -11,7 +11,7 @@ Reiter: worum
 - Der Einstieg knüpft an Ausdrücke aus Abschnitt 2.3 und an Zuweisung und Auswertungsreihenfolge aus 3.3.5 und 3.3.6 an.
 - 17 Gegenstände ergeben bei je 5 Plätzen 3 volle Schachteln und 2 übrige Gegenstände. Die Anzahl voller Schachteln wird als Ganzzahlquotient, die übrige Anzahl als Rest eingeführt.
 - Der feste Go-Code verwendet anzahl und plaetze vom Typ int. Die zwei Println-Aufrufe geben 3 und 2 in getrennten Zeilen aus. Die Schachtelvorstellung gilt zunächst nur für nichtnegative Anzahlen und positive Gruppengrößen.
-- Der Link „Operatoren und Ausdrücke“ führt zur allgemeinen Lektion. „Zuweisen, rechnen, ausgeben“ wird mit Namen und Ort Editorlotse genannt, ohne Link auf eine lokale Moodle-Lektion.
+- Der Link „Operatoren und Ausdrücke“ führt zur allgemeinen Lektion. Für die Grundlagen aus Kapitel 3 verweist die Lektion auf Schritt 4 von „Das erste eigene Programm“, mit Link.
 
 ### Handgriffe
 
@@ -162,7 +162,7 @@ Reiter: kurstext
 
 - Tabelle je Lernschritt mit den Spalten Schritt, Abschnitt im Kurstext, was aus dem Kurstext stammt, was nicht im Kurstext steht.
 - Der Schachtelvergleich, die Zahlengerade, Aufgaben, Programme und genaue Meldungen sind eigene Ergänzungen. Die Rechenregeln stammen aus 4.3.7.1; der seltene Überlauf-Sonderfall aus der Go-Sprachspezifikation. In 4.3.7.1 stehen mehrere Zahlenbeispiele, etwa 9/5, 6/5, -6/5, -9/5, 7/2*2 und Vorzeichenkombinationen mit 5 und 3. Die eigenen Schachteln und der Sonderfall am kleinsten vorzeichenbehafteten Wert sind davon zu unterscheiden.
-- Kapitel 2 und 3 werden als Vorwissen genannt, einschließlich „Zuweisen, rechnen, ausgeben“ im Editorlotsen, mit einem Link auf den Exkurs „Speichern und Rechnen im Rechner“.
+- Kapitel 2 und 3 werden als Vorwissen genannt, einschließlich Schritt 4 von „Das erste eigene Programm“, mit einem Link auf den Exkurs „Speichern und Rechnen im Rechner“.
 
 ### Handgriffe
 
