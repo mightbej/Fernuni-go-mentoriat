@@ -11,7 +11,7 @@ Für alle Schritte gilt:
 - Bindungsstärke von stark nach schwach, wie im Kurstext in Abschnitt 4.1.2: einstellige Operatoren wie `!` und das Minus vor einer Zahl; `*`, `/` und `%`; `+` und `-`; die sechs Vergleichsoperatoren; `&&`; `||`. Operatoren mit gleicher Bindungsstärke wertet Go von links nach rechts aus.
 - Die Kurzschluss-Auswertung zeigt die Lektion ohne Funktionsaufruf. Funktionen kommen erst in Kapitel 7. Listing 4.2 mit der Funktion `f` steht in der Lektion „Wahrheitswerte und Kurzschluss-Auswertung“.
 - Grün hinterlegt heißt auf der Seite `true`, rot hinterlegt `false`.
-- Jeder Schritt 1 bis 6 außer Schritt 5 hat drei Teile: zuerst die Unterweisung, dann „Ausprobieren“ mit der Demo, zuletzt den blauen Kasten „Teste dich“ mit Fragen und aufklappbarer Auflösung. Schritt 5 besteht aus vier Programmen mit Auflösung.
+- Jeder Schritt 1 bis 6 außer Schritt 5 hat drei Teile: seit dem Umbau vom 2026-12-09 zuerst „Ausprobieren“ mit der Demo und einer kurzen Einleitung, dann die Unterweisung, zuletzt den blauen Kasten „Teste dich“ mit Fragen und aufklappbarer Auflösung. Schritt 5 besteht aus vier Programmen mit Auflösung.
 - Der Kurstext nennt für `fmt.Printf` das Verb `%v` für das Standardformat. Das Verb `%t` für Wahrheitswerte zeigt die Lektion nicht, es steht nicht im Kurstext.
 - Auf der Seite läuft kein Go. Der Browser rechnet. Alle Programme, Ausgaben und Meldungen sind mit Go 1.26 nachgeprüft.
 - Welche Aufgaben die Klausur stellt, ist nicht bekannt. Verbindlich sind der Kurstext und Moodle der FernUniversität.
@@ -46,7 +46,7 @@ Reiter: worum
 
 - Zu sehen ist eine Karte mit Text. Eine Demo gibt es hier nicht.
 - Der Text nennt Fragen, die ein Programm mit wahr oder falsch beantwortet: volljährig, Öffnungszeit, Schaltjahr. Für diese Werte hat Go den Typ `bool`, ein Wert dieses Typs heißt Wahrheitswert.
-- Eine Liste nennt die acht Schritte der Lektion.
+- Unter „Wie die Lektion vorgeht“ sagt ein Satz, dass in jedem Schritt mit Demo zuerst ausprobiert wird, danach erklärt der Text, was der Student gesehen hat, und „Teste dich“ fragt es ab. Darunter nennt eine Liste die acht Schritte der Lektion.
 - Ein gelber Kasten sagt, dass auf der Seite kein Go läuft.
 
 ### Handgriffe
@@ -64,9 +64,9 @@ Reiter: bool
 
 ### Aufbau der Darstellung
 
-- Der Text erklärt die zwei Werte `true` und `false`, klein und ohne Anführungszeichen. Ein festes Programm zeigt `var regen bool = true`, `sonne := false` und `fmt.Println(regen, sonne)` mit der Ausgabe `true false`.
+- Zuerst, gleich unter der Überschrift des Schritts, „Ausprobieren: eine Variable vom Typ bool“ mit einer kurzen Einleitung. Darin stehen vier Knöpfe für den Wert in der ersten Zeile: `true`, `false`, `0` und `"true"`. Darunter steht das Programm `var licht bool = …` und `fmt.Println(licht)`, darunter ein Kasten mit der Ausgabe oder der Meldung des Compilers. Bei `0` und `"true"` übersetzt Go das Programm nicht, der Kasten ist dann rot umrandet.
+- Nach der Demo unter „Der Typ bool“: Der Text erklärt die zwei Werte `true` und `false`, klein und ohne Anführungszeichen. Ein festes Programm zeigt `var regen bool = true`, `sonne := false` und `fmt.Println(regen, sonne)` mit der Ausgabe `true false`.
 - Ein Satz sagt: Einer Variable vom Typ `bool` lässt sich nur `true` oder `false` zuweisen, keine Zahl und kein Text.
-- Unter „Ausprobieren: eine Variable vom Typ bool“ stehen vier Knöpfe für den Wert in der ersten Zeile: `true`, `false`, `0` und `"true"`. Darunter steht das Programm `var licht bool = …` und `fmt.Println(licht)`, darunter ein Kasten mit der Ausgabe oder der Meldung des Compilers. Bei `0` und `"true"` übersetzt Go das Programm nicht, der Kasten ist dann rot umrandet.
 - Am Ende steht der blaue Kasten „Teste dich“ mit zwei Fragen: was `var a bool = true`, `a = false`, `fmt.Println(a)` ausgibt, und welchen Typ `fertig` nach `fertig := false` hat.
 
 ### Handgriffe
@@ -84,10 +84,10 @@ Reiter: vergleichen
 
 ### Aufbau der Darstellung
 
-- Eine Tabelle nennt die sechs Vergleichsoperatoren `==`, `!=`, `<`, `<=`, `>` und `>=` und wann der Vergleich `true` ist.
+- Zuerst, gleich unter der Überschrift des Schritts, „Ausprobieren: zwei Zahlen, sechs Vergleiche“ mit einer kurzen Einleitung. Darin stehen Knöpfe `a - 1`, `a + 1`, `b - 1`, `b + 1` und drei Beispiele. Darunter stehen die Werte von a und b und eine Tabelle mit den sechs Vergleichen, eingesetzt und mit ihrem Wert, grün für `true`, rot für `false`.
+- Nach der Demo unter „Die Vergleichsoperatoren“: Eine Tabelle nennt die sechs Vergleichsoperatoren `==`, `!=`, `<`, `<=`, `>` und `>=` und wann der Vergleich `true` ist.
 - Ein festes Programm zeigt `alter := 17`, `volljaehrig := alter >= 18`, `fmt.Println(volljaehrig)` mit der Ausgabe `false`.
 - Ein Satz sagt: Die Vergleichsoperatoren binden schwächer als die Rechenoperatoren, `10*5 == 70-20` ist `true`.
-- Unter „Ausprobieren: zwei Zahlen, sechs Vergleiche“ stehen Knöpfe `a - 1`, `a + 1`, `b - 1`, `b + 1` und drei Beispiele. Darunter stehen die Werte von a und b und eine Tabelle mit den sechs Vergleichen, eingesetzt und mit ihrem Wert, grün für `true`, rot für `false`.
 - Am Ende steht der blaue Kasten „Teste dich“ mit zwei Fragen: der Wert von `x*2 >= 15` bei x gleich 7, und mit welchem Operator man „höchstens 100“ prüft.
 
 ### Handgriffe
@@ -106,12 +106,12 @@ Reiter: verknuepfen
 
 ### Aufbau der Darstellung
 
-- Eine Liste erklärt `!` als Negation, `&&` als Konjunktion oder AND-Verknüpfung, `||` als Disjunktion oder OR-Verknüpfung.
+- Zuerst, gleich unter der Überschrift des Schritts, „Ausprobieren: Liegt x im Bereich?“ mit einer kurzen Einleitung. Darin stehen fünf Knöpfe für x und vier Knöpfe für den Ausdruck: `x >= 0 && x <= 9`, `x < 0 || x > 9`, `!(x >= 0 && x <= 9)` und `0 <= x <= 9`. Darunter steht das Programm, darunter in Kästen der linke und der rechte Vergleich mit ihren Werten und bei `!` die Umkehrung. Ein Kasten darunter sagt den Wert in Worten. Bei `0 <= x <= 9` steht dort die Meldung des Compilers, der Kasten ist rot umrandet.
+- Die Demo zeigt die Werte beider Vergleiche. Ein Satz unter der Demo sagt, dass Go den rechten Vergleich nicht immer auswertet: Steht das Ergebnis nach dem linken schon fest, lässt Go den rechten weg. Das zeigt Schritt 4.
+- Nach der Demo unter „Die logischen Operatoren“: Eine Liste erklärt `!` als Negation, `&&` als Konjunktion oder AND-Verknüpfung, `||` als Disjunktion oder OR-Verknüpfung.
 - Eine Wahrheitstabelle zeigt für alle vier Belegungen von a und b die Werte von `!a`, `a && b` und `a || b`.
 - Ein Satz zeigt die Bereichsprüfung `x >= 0 && x <= 9` und ihr Gegenteil `x < 0 || x > 9`.
 - Der Teil „Was zuerst ausgewertet wird“ nennt die Bindungsstärken in einer nummerierten Liste und erklärt, warum `!(x >= 0 && x <= 9)` die Klammer braucht.
-- Unter „Ausprobieren: Liegt x im Bereich?“ stehen fünf Knöpfe für x und vier Knöpfe für den Ausdruck: `x >= 0 && x <= 9`, `x < 0 || x > 9`, `!(x >= 0 && x <= 9)` und `0 <= x <= 9`. Darunter steht das Programm, darunter in Kästen der linke und der rechte Vergleich mit ihren Werten und bei `!` die Umkehrung. Ein Kasten darunter sagt den Wert in Worten. Bei `0 <= x <= 9` steht dort die Meldung des Compilers, der Kasten ist rot umrandet.
-- Die Demo zeigt die Werte beider Vergleiche. Ein Satz unter der Demo sagt, dass Go den rechten Vergleich nicht immer auswertet: Steht das Ergebnis nach dem linken schon fest, lässt Go den rechten weg. Das zeigt Schritt 4.
 - Am Ende steht der blaue Kasten „Teste dich“ mit zwei Fragen zu x gleich 15 und zu einem Tag außerhalb von 1 bis 31.
 
 ### Handgriffe
@@ -129,10 +129,10 @@ Reiter: kurzschluss
 
 ### Aufbau der Darstellung
 
-- Der Text erklärt: Bei `&&` und `||` wertet Go zuerst den linken Operanden aus und den rechten nur, wenn das Ergebnis noch nicht feststeht. Bei `&&` mit linkem `false` und bei `||` mit linkem `true` lässt Go den rechten aus. Am Wert ändert das nichts, es spart Rechenzeit, und der linke Teil kann den rechten schützen.
-- Unter „Ausprobieren: x wählen und die Reihenfolge tauschen“ stehen vier Knöpfe für x und zwei Knöpfe für die Reihenfolge: `x != 0 && 100/x > 10` wie im Kurstext, oder `100/x > 10 && x != 0`.
+- Zuerst, gleich unter der Überschrift des Schritts, „Ausprobieren: x wählen und die Reihenfolge tauschen“ mit einer kurzen Einleitung. Darin stehen vier Knöpfe für x und zwei Knöpfe für die Reihenfolge: `x != 0 && 100/x > 10` wie im Kurstext, oder `100/x > 10 && x != 0`.
 - Darunter steht der Ausdruck mit farbigen Teilen und darunter die Auswertung in zwei Zeilen „Zuerst“ und „Danach“ und das Ergebnis. Grün heißt wahr, rot falsch, grau und durchgestrichen heißt, Go wertet den Teil nicht aus, schwarz heißt, bei diesem Teil bricht das Programm ab.
 - Darunter steht das Programm mit der Ausgabe als Kommentar. Steht die Division links und ist x gleich 0, bricht das Programm mit `panic: runtime error: integer divide by zero` ab.
+- Nach der Demo unter „Der linke Operand zuerst“: Der Text erklärt: Bei `&&` und `||` wertet Go zuerst den linken Operanden aus und den rechten nur, wenn das Ergebnis noch nicht feststeht. Bei `&&` mit linkem `false` und bei `||` mit linkem `true` lässt Go den rechten aus. Am Wert ändert das nichts, es spart Rechenzeit, und der linke Teil kann den rechten schützen.
 - Am Ende steht der blaue Kasten „Teste dich“ mit zwei Fragen: x gleich 4 mit `x != 0 && 100/x > 10`, und x gleich 0 mit `x == 0 || 100/x > 10`.
 
 ### Handgriffe
@@ -172,9 +172,9 @@ Reiter: ausgabe
 
 ### Aufbau der Darstellung
 
-- Der Text erklärt: `fmt.Println` gibt einen Wahrheitswert als Wort `true` oder `false` aus, `fmt.Printf` mit `%v` genauso. Ein Verb für Zahlen wie `%d` passt nicht, Go übersetzt das Programm trotzdem, und die Ausgabe zeigt einen Hinweis, der mit `%!` beginnt.
-- Unter „Ausprobieren: ein Wahrheitswert, fünf Ausgaben“ stehen zwei Knöpfe für b, `true` und `false`. Eine Tabelle zeigt fünf Anweisungen und ihre Ausgabe: `fmt.Println(b)`, `fmt.Println("b ist", b)`, `fmt.Printf("%v\n", b)`, `fmt.Printf("b = %v\n", b)` und `fmt.Printf("%d\n", b)`. Die letzte gibt `%!d(bool=true)` oder `%!d(bool=false)` aus.
+- Zuerst, gleich unter der Überschrift des Schritts, „Ausprobieren: ein Wahrheitswert, fünf Ausgaben“ mit einer kurzen Einleitung. Darin stehen zwei Knöpfe für b, `true` und `false`. Eine Tabelle zeigt fünf Anweisungen und ihre Ausgabe: `fmt.Println(b)`, `fmt.Println("b ist", b)`, `fmt.Printf("%v\n", b)`, `fmt.Printf("b = %v\n", b)` und `fmt.Printf("%d\n", b)`. Die letzte gibt `%!d(bool=true)` oder `%!d(bool=false)` aus.
 - Ein Link führt zur Lektion „Formatierte Ausgabe mit fmt.Printf“.
+- Nach der Demo unter „Println und Printf“: Der Text erklärt: `fmt.Println` gibt einen Wahrheitswert als Wort `true` oder `false` aus, `fmt.Printf` mit `%v` genauso. Ein Verb für Zahlen wie `%d` passt nicht, Go übersetzt das Programm trotzdem, und die Ausgabe zeigt einen Hinweis, der mit `%!` beginnt.
 - Am Ende steht der blaue Kasten „Teste dich“ mit einer Frage zu `fmt.Printf("%v und %v\n", 2 > 3, !false)`.
 
 ### Handgriffe

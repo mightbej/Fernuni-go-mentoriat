@@ -10,7 +10,7 @@ Für alle Schritte gilt:
 - Go wertet die Bedingung aus, wenn das Programm die if-Anweisung erreicht. Ergibt sie `true`, läuft der if-Zweig, sonst überspringt das Programm ihn. Danach geht es hinter der schließenden Klammer weiter.
 - Mit `else` führt das Programm genau einen von zwei Zweigen aus, ohne `else` höchstens einen. In einer Kette mit `else if` wertet Go die Bedingungen von oben nach unten aus. Es führt den Zweig der ersten Bedingung aus, die `true` ergibt, und wertet die übrigen Bedingungen nicht mehr aus.
 - Vor der Bedingung darf eine einfache Anweisung stehen, getrennt durch ein Semikolon, zum Beispiel `if rest := zahl % 5; rest == 0 {`. Eine Variable aus dieser Anweisung gilt in der ganzen if-Anweisung, auch im else-Zweig, aber nicht dahinter. Eine Deklaration mit `var` ist dort nicht erlaubt. Der Kurstext behandelt diese Form in Abschnitt 5.5.1 nicht, er nennt nur in 5.4 die einfachen Anweisungen und zeigt in 5.5.3.2 die Init-Anweisung der for-Klausel.
-- Jeder Schritt 1 bis 5 und 7 hat drei Teile: zuerst die Unterweisung, dann „Ausprobieren“ mit der Demo, zuletzt der blaue Kasten „Teste dich“ mit zwei Fragen und aufklappbarer Auflösung. Die Fragen nehmen andere Werte als Unterweisung und Demo. Schritt 6 Fallstricke besteht aus fünf Programmen mit Auflösung und hat keinen eigenen Kasten.
+- Jeder Schritt 1 bis 5 und 7 hat drei Teile: seit dem Umbau vom 2026-12-09 zuerst „Ausprobieren“ mit der Demo und einer kurzen Einleitung, dann die Unterweisung, zuletzt der blaue Kasten „Teste dich“ mit zwei Fragen und aufklappbarer Auflösung. Die Fragen nehmen andere Werte als Unterweisung und Demo. Schritt 6 Fallstricke besteht aus fünf Programmen mit Auflösung und hat keinen eigenen Kasten.
 - Die Programme der Lektion verwenden keine Schleife und lesen keine Eingabe. Die Werte stehen fest im Programm.
 - Auf der Seite läuft kein Go. Der Browser rechnet. Alle Programme, Ausgaben und Meldungen sind mit Go 1.26 nachgeprüft. Die Demos zeigen Meldungen des Compilers ohne Zeilen- und Spaltennummer.
 - Welche Aufgaben die Klausur stellt, ist nicht bekannt. Verbindlich sind der Kurstext und Moodle der FernUniversität.
@@ -49,7 +49,7 @@ Reiter: worum
 
 - Zu sehen ist eine Karte mit Text. Eine Demo gibt es hier nicht.
 - Der Text sagt: Bisher führt ein Programm jede Anweisung der Reihe nach aus. Viele Aufgaben verlangen eine Entscheidung, etwa eine Meldung nur bei einem Kontostand im Minus. Die bedingte Anweisung, in Go die if-Anweisung, führt einen Teil des Programms nur aus, wenn eine Bedingung erfüllt ist. Ob sie erfüllt ist, entscheidet sich erst zur Laufzeit. Die if-Anweisung ist eine Kontrollfluss-Anweisung.
-- Eine Liste nennt die neun Schritte der Lektion, darunter Schritt 8 „Quiz“.
+- Unter „Wie die Lektion vorgeht“ sagt ein Satz, dass in jedem Schritt mit Demo zuerst ausprobiert wird, danach erklärt der Text, was der Student gesehen hat, und „Teste dich“ fragt es ab. Darunter nennt eine Liste die neun Schritte der Lektion, darunter Schritt 8 „Quiz“.
 - Ein gelber Kasten sagt, dass auf der Seite kein Go läuft.
 
 ### Handgriffe
@@ -67,10 +67,10 @@ Reiter: form
 
 ### Aufbau der Darstellung
 
-- Eine Liste nennt die drei Teile: Schlüsselwort `if`, Bedingung vom Typ `bool` (boolescher Ausdruck), Block als if-Zweig. Ein Codeblock zeigt `if alter < 18 {` mit `fmt.Println("Du bist minderjährig.")`.
+- Zuerst, gleich unter der Überschrift des Schritts, „Ausprobieren: was Go bei der Schreibweise verlangt“ mit einer kurzen Einleitung. Darin fünf Knöpfe: „wie üblich“, „ohne Block“, „{ in der nächsten Zeile“, „mit runden Klammern“, „Zahl als Bedingung“. Jedes Programm beginnt mit `alter := 16`. Darunter steht die Ausgabe `Du bist minderjährig.` oder die Meldung des Compilers: zweimal `syntax error: unexpected newline, expected { after if clause`, bei der Zahl `non-boolean condition in if statement`. Ein Kasten erklärt das Ergebnis.
+- Nach der Demo unter „Die drei Teile“: Eine Liste nennt die drei Teile: Schlüsselwort `if`, Bedingung vom Typ `bool` (boolescher Ausdruck), Block als if-Zweig. Ein Codeblock zeigt `if alter < 18 {` mit `fmt.Println("Du bist minderjährig.")`.
 - Eine Liste nennt drei Vorgaben: Der Block ist Pflicht. Die Klammer `{` steht in der Zeile der Bedingung, weil Go am Zeilenende ein Semikolon setzt, wie bei `func main() {`. Die Bedingung hat den Typ `bool`, eine Zahl gilt nicht als wahr oder falsch. Dazu: Runde Klammern braucht Go nicht, in Java sind sie Pflicht.
 - Der Teil „Warum Go den Block verlangt“ beschreibt den Fehler aus Java und Pascal: Eine zweite eingerückte Anweisung ohne Klammern gehört nicht zum if-Zweig und läuft immer.
-- Unter „Ausprobieren: was Go bei der Schreibweise verlangt“ fünf Knöpfe: „wie üblich“, „ohne Block“, „{ in der nächsten Zeile“, „mit runden Klammern“, „Zahl als Bedingung“. Jedes Programm beginnt mit `alter := 16`. Darunter steht die Ausgabe `Du bist minderjährig.` oder die Meldung des Compilers: zweimal `syntax error: unexpected newline, expected { after if clause`, bei der Zahl `non-boolean condition in if statement`. Ein Kasten erklärt das Ergebnis.
 - Am Ende des Schritts steht der blaue Kasten „Teste dich“ mit zwei Fragen: Übersetzt Go `if temperatur > 30 { fmt.Println("heiß") }` in einer Zeile? Ja, üblich sind aber drei Zeilen, so ordnet `gofmt` sie an. Übersetzt Go `if alter < 14 fmt.Println("Kind")`? Nein, Meldung `syntax error: unexpected name fmt, expected {`.
 
 ### Handgriffe
@@ -88,9 +88,9 @@ Reiter: ablauf
 
 ### Aufbau der Darstellung
 
-- Eine Liste nennt die zwei Schritte: erst die Bedingung mit den aktuellen Werten auswerten, dann den if-Zweig ausführen oder überspringen. In beiden Fällen geht es hinter `}` weiter. Bei zwei if-Anweisungen hintereinander wertet Go jede Bedingung für sich aus.
-- Unter „Ausprobieren: Zeile für Zeile“ drei Knöpfe für drei Programme: „alter := 16“ (Bedingung `alter < 18` ergibt `true`, Ausgabe `Du bist minderjährig.` und `Fertig.`), „alter := 18“ (Bedingung ergibt `false`, Zeile 3 übersprungen, Ausgabe `Fertig.`) und „zwei if-Anweisungen“ mit `temperatur := 25`, `if temperatur > 20` und `if temperatur > 30` (Ausgabe `warm` und `Ende`).
+- Zuerst, gleich unter der Überschrift des Schritts, „Ausprobieren: Zeile für Zeile“ mit einer kurzen Einleitung. Darin drei Knöpfe für drei Programme: „alter := 16“ (Bedingung `alter < 18` ergibt `true`, Ausgabe `Du bist minderjährig.` und `Fertig.`), „alter := 18“ (Bedingung ergibt `false`, Zeile 3 übersprungen, Ausgabe `Fertig.`) und „zwei if-Anweisungen“ mit `temperatur := 25`, `if temperatur > 20` und `if temperatur > 30` (Ausgabe `warm` und `Ende`).
 - Darunter das Programm mit Zeilennummern, die Knöpfe „Nächster Schritt“, „Einen Schritt zurück“ und „Von vorn“, die Variablen als blaue Kästen, ein Kasten mit dem Text zum Schritt und die Ausgabe. Bei einer Bedingung zeigt ein gestrichelter Kasten „Bedingung“ ihren Wert, und hinter der Zeile steht `true` oder `false`. Die laufende Zeile ist gelb markiert, gelaufene Zeilen haben links einen grünen Strich, übersprungene Zeilen sind blass.
+- Nach der Demo unter „Erst prüfen, dann ausführen“: Eine Liste nennt die zwei Schritte: erst die Bedingung mit den aktuellen Werten auswerten, dann den if-Zweig ausführen oder überspringen. In beiden Fällen geht es hinter `}` weiter. Bei zwei if-Anweisungen hintereinander wertet Go jede Bedingung für sich aus.
 - Am Ende des Schritts steht der blaue Kasten „Teste dich“ mit zwei Fragen: `konto := -20` mit `if konto < 0`, Ausgabe? `im Minus` und `Stand: -20`. `n := 12` mit zwei gleichen if-Anweisungen, die `n` halbieren, wenn `n` gerade ist? `3`, denn die zweite Bedingung rechnet mit dem neuen Wert 6.
 
 ### Handgriffe
@@ -108,9 +108,9 @@ Reiter: else
 
 ### Aufbau der Darstellung
 
-- Der Text erklärt den else-Zweig mit einem Codeblock `if alter >= 18 {` … `} else {` … `}`: Bei `true` läuft der if-Zweig, bei `false` der else-Zweig. Das Programm verzweigt sich. `else` steht in der Zeile der schließenden Klammer, der Grund steht in Schritt 6.
+- Zuerst, gleich unter der Überschrift des Schritts, „Ausprobieren: mit und ohne else“ mit einer kurzen Einleitung. Darin die Knöpfe „mit else“ und „ohne else“, dazu − und + für `alter` von 0 bis 120 und die Knöpfe 17 und 18. Am Anfang ist `alter` 17. Darunter das Programm mit dem Wert der Bedingung hinter Zeile 2, ein Feld mit Bedingung, ausgeführten Zweigen und Ausgabe sowie ein Kasten mit der Erklärung.
+- Nach der Demo unter „Der else-Zweig“: Der Text erklärt den else-Zweig mit einem Codeblock `if alter >= 18 {` … `} else {` … `}`: Bei `true` läuft der if-Zweig, bei `false` der else-Zweig. Das Programm verzweigt sich. `else` steht in der Zeile der schließenden Klammer, der Grund steht in Schritt 6.
 - Der Teil „Genau ein Zweig oder höchstens ein Zweig“: mit `else` genau einer, ohne `else` höchstens einer.
-- Unter „Ausprobieren: mit und ohne else“ die Knöpfe „mit else“ und „ohne else“, dazu − und + für `alter` von 0 bis 120 und die Knöpfe 17 und 18. Am Anfang ist `alter` 17. Darunter das Programm mit dem Wert der Bedingung hinter Zeile 2, ein Feld mit Bedingung, ausgeführten Zweigen und Ausgabe sowie ein Kasten mit der Erklärung.
 - Am Ende des Schritts steht der blaue Kasten „Teste dich“ mit zwei Fragen: `punkte := 50` mit `if punkte > 50`, Ausgabe? `nicht bestanden`. `temperatur := 12` mit `if temperatur > 20` und else, danach `fmt.Println("Ende")`? `kühl` und `Ende`.
 
 ### Handgriffe
@@ -127,10 +127,10 @@ Reiter: elseif
 
 ### Aufbau der Darstellung
 
-- Der Text erklärt den else-if-Zweig und die Kette mit drei Regeln: Reihenfolge von oben nach unten, erster Treffer, kein Treffer. Eine Kette führt höchstens einen Zweig aus, mit else-Zweig am Ende genau einen.
-- Unter „Ausprobieren: aus Punkten wird eine Note“ die Knöpfe −10, −1, +1 und +10 für `punkte` von 0 bis 100, am Anfang 85. Zwei Knöpfe wählen die Reihenfolge der Bedingungen: „von oben 90, 75, 60, 50“ und „von oben 50, 60, 75, 90“. Die Noten: ab 90 Sehr gut, ab 75 Gut, ab 60 Befriedigend, ab 50 Ausreichend, sonst Nicht bestanden.
+- Zuerst, gleich unter der Überschrift des Schritts, „Ausprobieren: aus Punkten wird eine Note“ mit einer kurzen Einleitung. Darin die Knöpfe −10, −1, +1 und +10 für `punkte` von 0 bis 100, am Anfang 85. Zwei Knöpfe wählen die Reihenfolge der Bedingungen: „von oben 90, 75, 60, 50“ und „von oben 50, 60, 75, 90“. Die Noten: ab 90 Sehr gut, ab 75 Gut, ab 60 Befriedigend, ab 50 Ausreichend, sonst Nicht bestanden.
 - Das Programm hat zwölf Zeilen: Zeile 1 `punkte := …`, die Bedingungen in den Zeilen 2, 4, 6 und 8, ihre Zweige in 3, 5, 7 und 9, der else-Zweig in Zeile 11. Hinter jeder Bedingung steht `true`, `false` oder „nicht geprüft“. Darunter die Ausgabe und ein Kasten mit Sätzen zur Kette.
-- Ein Absatz sagt: In der umgekehrten Reihenfolge gibt das Programm für jede Punktzahl ab 50 „Note: Ausreichend“ aus. Die engere Bedingung muss vor der weiteren stehen. Ein weiterer Absatz nennt die switch-Anweisung der nächsten Lektion.
+- Nach der Demo unter „Die Kette“: Der Text erklärt den else-if-Zweig und die Kette mit drei Regeln: Reihenfolge von oben nach unten, erster Treffer, kein Treffer. Eine Kette führt höchstens einen Zweig aus, mit else-Zweig am Ende genau einen.
+- Am Ende der Unterweisung: Ein Absatz sagt: In der umgekehrten Reihenfolge gibt das Programm für jede Punktzahl ab 50 „Note: Ausreichend“ aus. Die engere Bedingung muss vor der weiteren stehen. Ein weiterer Absatz nennt die switch-Anweisung der nächsten Lektion.
 - Am Ende des Schritts steht der blaue Kasten „Teste dich“ mit zwei Fragen: Welche Note gibt die Demo in der richtigen Reihenfolge für genau 75 Punkte? `Note: Gut`. `temperatur := 28` mit einer Kette `> 30`, `> 20`, `> 10`, else: Ausgabe und Zahl der ausgewerteten Bedingungen? `warm`, zwei Bedingungen.
 
 ### Handgriffe
@@ -147,10 +147,10 @@ Reiter: init
 
 ### Aufbau der Darstellung
 
-- Ein Codeblock zeigt `if rest := zahl % 5; rest == 0 {` mit if-Zweig `fmt.Println(zahl, "ist durch 5 teilbar")` und else-Zweig `fmt.Println(zahl, "lässt den Rest", rest)`.
+- Zuerst, gleich unter der Überschrift des Schritts, „Ausprobieren: wo rest gilt“ mit einer kurzen Einleitung. Darin fünf Knöpfe: „zahl := 17“ (Ausgabe `17 lässt den Rest 2`), „zahl := 20“ (Ausgabe `20 ist durch 5 teilbar`), „rest nach der if-Anweisung“ (Meldung `undefined: rest`), „var statt :=“ (Meldung `syntax error: var declaration not allowed in if initializer`), „rest vor der if-Anweisung“ (eigene Zeile `rest := zahl % 5` vor `if rest == 0 {`, Ausgabe `17 lässt den Rest 2` und `2`). Darunter das Programm mit gelb markierten Zeilen, die Ausgabe oder Meldung und ein Kasten mit der Erklärung.
+- Nach der Demo unter „Eine Variable für die Bedingung“: Ein Codeblock zeigt `if rest := zahl % 5; rest == 0 {` mit if-Zweig `fmt.Println(zahl, "ist durch 5 teilbar")` und else-Zweig `fmt.Println(zahl, "lässt den Rest", rest)`.
 - Der Text sagt: Go führt zuerst die einfache Anweisung aus, dann wertet es die Bedingung aus. Erlaubt ist nur eine einfache Anweisung, `var` nicht. Link auf Schritt 5 der Lektion „Zuweisungen“.
 - Der Teil „Wo die Variable gilt“: in der Bedingung, im if-Zweig und in allen else-if- und else-Zweigen, aber nicht hinter der letzten schließenden Klammer.
-- Unter „Ausprobieren: wo rest gilt“ fünf Knöpfe: „zahl := 17“ (Ausgabe `17 lässt den Rest 2`), „zahl := 20“ (Ausgabe `20 ist durch 5 teilbar`), „rest nach der if-Anweisung“ (Meldung `undefined: rest`), „var statt :=“ (Meldung `syntax error: var declaration not allowed in if initializer`), „rest vor der if-Anweisung“ (eigene Zeile `rest := zahl % 5` vor `if rest == 0 {`, Ausgabe `17 lässt den Rest 2` und `2`). Darunter das Programm mit gelb markierten Zeilen, die Ausgabe oder Meldung und ein Kasten mit der Erklärung.
 - Am Ende des Schritts steht der blaue Kasten „Teste dich“ mit zwei Fragen: `if d := 30 - 12; d > 15 {` mit else, Ausgabe? `weit 18`. `x := 3`, `if x++; x > 3 {` mit `fmt.Println("größer", x)`, danach `fmt.Println(x)`? `größer 4` und `4`.
 
 ### Handgriffe
@@ -193,14 +193,14 @@ Reiter: praxis
 
 ### Aufbau der Darstellung
 
-- Eine Liste nennt fünf Faustregeln: Die Ausnahme steht vor der Regel; eine boolesche Variable braucht keinen Vergleich, für das Gegenteil `!`; eine lange Bedingung bekommt einen Namen; kein if im if, wenn `&&` genügt; ein Wert nur für die Entscheidung gehört vor die Bedingung, wird er danach gebraucht, vor die if-Anweisung.
-- Unter „Ausprobieren: welche Schreibweise?“ fünf Knöpfe für Aufgaben und darunter Knöpfe für die Möglichkeiten. Die Möglichkeiten zeigen nur den Anfang der if-Anweisung:
+- Zuerst, gleich unter der Überschrift des Schritts, „Ausprobieren: welche Schreibweise?“ mit einer kurzen Einleitung. Darin fünf Knöpfe für Aufgaben und darunter Knöpfe für die Möglichkeiten. Die Möglichkeiten zeigen nur den Anfang der if-Anweisung:
   - „Einen Wahrheitswert prüfen“: `if schaltjahr == true {` (möglich, aber umständlich), `if schaltjahr {` (empfohlen), `if !schaltjahr {` (empfohlen für das Gegenteil).
   - „Eine lange Bedingung“: die Schaltjahr-Bedingung direkt hinter `if` (möglich), mit der Variable `schaltjahr` davor (empfohlen).
   - „Zwei Bedingungen zugleich“: verschachteltes `if alter >= 18 {` und `if hatAusweis {` (möglich, aber verschachtelt), `if alter >= 18 && hatAusweis {` (empfohlen).
   - „Noten vergeben“: erst `punkte >= 50`, dann `punkte >= 90` (falsch, der Zweig für 90 läuft nie), umgekehrt (empfohlen).
   - „Ein Wert nur für die Entscheidung“: `rest := zahl % 3` vor `if rest == 0 {` (möglich), `if rest := zahl % 3; rest == 0 {` (empfohlen, wenn ein Zweig rest braucht), `if zahl%3 == 0 {` (auch gut).
 - Darunter stehen „Übersetzt Go: ja“, die Einschätzung und eine Erklärung. Go übersetzt alle Möglichkeiten, wenn ein Block folgt. Die Einschätzung ist eine Faustregel der Seite, keine Meldung von Go.
+- Nach der Demo unter „Faustregeln“: Eine Liste nennt fünf Faustregeln: Die Ausnahme steht vor der Regel; eine boolesche Variable braucht keinen Vergleich, für das Gegenteil `!`; eine lange Bedingung bekommt einen Namen; kein if im if, wenn `&&` genügt; ein Wert nur für die Entscheidung gehört vor die Bedingung, wird er danach gebraucht, vor die if-Anweisung.
 - Am Ende des Schritts steht der blaue Kasten „Teste dich“ mit zwei Fragen: Wie schreibt man `if fertig == false {`? `if !fertig {`. Welche Bedingung steht oben, wenn ab 38 Grad „Fieber“ und ab 39 Grad „hohes Fieber“ ausgegeben werden soll? `temperatur >= 39`.
 
 ### Handgriffe

@@ -9,7 +9,7 @@ Für alle Schritte gilt:
 - Eine Konstante verbindet einen Namen mit einem festen Wert. Sie wird mit `const` deklariert, der Typ darf fehlen, der Wert ist Pflicht. Eine Zuweisung an eine Konstante übersetzt Go nicht.
 - In Go heißt jeder Ausdruck mit festem Wert Konstante, auch ein Literal. Ein Literal und eine benannte Konstante ohne Typangabe sind nicht typisiert, englisch untyped constant: untyped integer für ganze Zahlen, untyped float für Zahlen mit Punkt. Sie nehmen den Typ an, den die Stelle verlangt. Sonst bekommen sie den Standardtyp, `int` oder `float64`. Eine Konstante mit Typangabe behält ihren Typ und wird mit keinem anderen Typ gemischt.
 - Ein konstanter Ausdruck besteht nur aus Literalen und Konstanten. Der Compiler rechnet ihn beim Übersetzen aus, mit nicht-typisierten Konstanten auf mindestens 256 Bit genau. Fehler wie eine Division durch 0 oder ein Wert, der nicht in den Typ passt, meldet er beim Übersetzen.
-- Jeder Schritt 1 bis 5 hat drei Teile: zuerst die Unterweisung, dann „Ausprobieren“ mit der Demo, zuletzt der blaue Kasten „Teste dich“ mit zwei Fragen und aufklappbarer Auflösung. In Schritt 4 sind die vier Programme mit Auflösung die Demo. Die Fragen in „Teste dich“ nehmen andere Werte als Unterweisung und Demo.
+- Jeder Schritt 1 bis 5 hat drei Teile: seit dem Umbau vom 2026-12-09 zuerst „Ausprobieren“ mit der Demo und einer kurzen Einleitung, dann die Unterweisung, zuletzt der blaue Kasten „Teste dich“ mit zwei Fragen und aufklappbarer Auflösung. In Schritt 4 sind die vier Programme mit Auflösung die Demo. Die Fragen in „Teste dich“ nehmen andere Werte als Unterweisung und Demo.
 - Abschnitte des Kurstexts nennt die Seite nur im Reiter „Bezug zum Kurstext“. Die Beispiele sind eigene, keine Listings.
 - Die Seite verwendet das Paket `math` nicht. `iota` behandelt sie nicht, Abschnitt 5.2 nennt es nicht.
 - Die Programme kommen ohne `if` und ohne Schleife aus.
@@ -50,7 +50,7 @@ Reiter: worum
 
 - Zu sehen ist eine Karte mit Text. Eine Demo gibt es hier nicht.
 - Der Text nennt Werte, die sich nie ändern: 24 Stunden am Tag, ein Steuersatz von 19 Prozent, die Kreiszahl π. Eine Konstante verbindet einen Namen mit einem festen Wert und lässt sich nicht ändern. Den Wert kennt der Compiler schon beim Übersetzen.
-- Eine Liste nennt die sieben Schritte der Lektion.
+- Unter „Wie die Lektion vorgeht“ sagt ein Satz, dass in jedem Schritt mit Demo zuerst ausprobiert wird, danach erklärt der Text, was der Student gesehen hat, und „Teste dich“ fragt es ab. Darunter nennt eine Liste die sieben Schritte der Lektion.
 - Ein gelber Kasten sagt, dass auf der Seite kein Go läuft.
 
 ### Handgriffe
@@ -70,14 +70,14 @@ Reiter: deklaration
 
 ### Aufbau der Darstellung
 
-- Der Text erklärt `const stundenProTag int = 24`: Schlüsselwort, Name, Typ, Wert. Eine Liste nennt: ohne Typ erlaubt, der Wert ist Pflicht, mehrere Konstanten in einer Klammer.
-- Eine Tabelle „Konstante und Variable“ vergleicht Schlüsselwort, Wert in der Deklaration, Typ in der Deklaration und Zuweisung nach der Deklaration.
-- Unter „Ausprobieren: vier Deklarationen“ stehen vier Knöpfe: „mit Typ“, „ohne Typ“, „in einer Klammer“, „ohne Wert“. Der gewählte Knopf ist grün umrandet.
+- Zuerst, gleich unter der Überschrift des Schritts, „Ausprobieren: vier Deklarationen“ mit einer kurzen Einleitung. Darin stehen vier Knöpfe: „mit Typ“, „ohne Typ“, „in einer Klammer“, „ohne Wert“. Der gewählte Knopf ist grün umrandet.
 - Darunter stehen die Zeilen im Rumpf von `main` auf dunklem Grund und ein Kasten mit dem Ergebnis. Er ist grün umrandet, wenn Go eine Ausgabe liefert, und rot bei einer Meldung des Compilers. Darunter steht eine Erklärung.
   - mit Typ: `const stundenProTag int = 24`, Ausgabe 24.
   - ohne Typ: `const stundenProTag = 24`, Ausgabe 24.
   - in einer Klammer: `minutenProStunde` und `sekundenProMinute`, je 60, ausgegeben wird ihr Produkt 3600.
   - ohne Wert: `const stundenProTag int`, Meldung `missing init expr for stundenProTag`.
+- Nach der Demo unter „Das Schlüsselwort const“: Der Text erklärt `const stundenProTag int = 24`: Schlüsselwort, Name, Typ, Wert. Eine Liste nennt: ohne Typ erlaubt, der Wert ist Pflicht, mehrere Konstanten in einer Klammer.
+- Eine Tabelle „Konstante und Variable“ vergleicht Schlüsselwort, Wert in der Deklaration, Typ in der Deklaration und Zuweisung nach der Deklaration.
 - Am Ende des Schritts steht der blaue Kasten „Teste dich“ mit zwei Fragen: Welche der Zeilen `const tage = 7`, `const tage int = 7`, `const tage int`, `var tage int` übersetzt Go nicht? Die Auflösung: `const tage int`. Und: Was gibt `fmt.Println(tageProJahr)` aus nach einer Klammer mit `tageProWoche = 7` und `tageProJahr = 52 * tageProWoche`? Die Auflösung: 364.
 
 ### Handgriffe
@@ -96,9 +96,9 @@ Reiter: typ
 
 ### Aufbau der Darstellung
 
-- Der Text erklärt: Jeder Ausdruck mit festem Wert heißt Konstante. Ein Literal ist nicht typisiert, untyped integer oder untyped float. Es nimmt den Typ an, den die Stelle verlangt, sonst den Standardtyp `int` oder `float64`. Eine benannte Konstante ohne Typangabe verhält sich wie ihr Literal, eine mit Typangabe behält den Typ. Das Verb `%T` gibt den Typ aus, mit Link auf die Lektion „Typkonvertierung“.
-- Unter „Ausprobieren: eine Konstante, drei Verwendungen“ stehen zwei Reihen Knöpfe. Erste Reihe „Konstante“: `const faktor = 3` und `const faktor int = 3`. Zweite Reihe „Verwendung“: „mit int8“ (`var a int8 = 5`, `x := a * faktor`), „mit float64“ (`var b float64 = 2.5`, `x := b * faktor`), „allein“ (`x := faktor`). Am Ende steht immer `fmt.Printf("%v %T\n", x, x)`.
+- Zuerst, gleich unter der Überschrift des Schritts, „Ausprobieren: eine Konstante, drei Verwendungen“ mit einer kurzen Einleitung. Darin stehen zwei Reihen Knöpfe. Erste Reihe „Konstante“: `const faktor = 3` und `const faktor int = 3`. Zweite Reihe „Verwendung“: „mit int8“ (`var a int8 = 5`, `x := a * faktor`), „mit float64“ (`var b float64 = 2.5`, `x := b * faktor`), „allein“ (`x := faktor`). Am Ende steht immer `fmt.Printf("%v %T\n", x, x)`.
 - Darunter Programm und Ergebniskasten wie in Schritt 1. Ohne Typangabe: `15 int8`, `7.5 float64`, `3 int`. Mit Typangabe `int`: zweimal die Meldung `mismatched types int8 and int` bzw. `float64 and int`, und allein `3 int`.
+- Nach der Demo unter „Literale als Konstanten“: Der Text erklärt: Jeder Ausdruck mit festem Wert heißt Konstante. Ein Literal ist nicht typisiert, untyped integer oder untyped float. Es nimmt den Typ an, den die Stelle verlangt, sonst den Standardtyp `int` oder `float64`. Eine benannte Konstante ohne Typangabe verhält sich wie ihr Literal, eine mit Typangabe behält den Typ. Das Verb `%T` gibt den Typ aus, mit Link auf die Lektion „Typkonvertierung“.
 - Am Ende des Schritts steht der blaue Kasten „Teste dich“ mit zwei Fragen zu `const anzahl = 4`, `var preis float64 = 2.5`, `x := preis * anzahl`: Wert und Typ von `x`? Die Auflösung: 10 und `float64`. Und mit `const anzahl uint8 = 4`? Die Auflösung: Go übersetzt das Programm nicht, `mismatched types float64 and uint8`.
 
 ### Handgriffe
@@ -117,10 +117,10 @@ Reiter: ausdruecke
 
 ### Aufbau der Darstellung
 
-- Der Text erklärt den konstanten Ausdruck aus Literalen und Konstanten, Beispiel `24 * 60 * 60` mit dem Wert 86400. Eine Liste: rechts in einer Konstantendeklaration steht ein konstanter Ausdruck ohne Variable; Fehler findet der Compiler beim Übersetzen; mit nicht-typisierten Konstanten rechnet er auf mindestens 256 Bit genau; `1 / 2` ergibt 0.
-- Ein gelber Kasten erinnert an `var b int8 = 100 + 100` und an `0.1 + 0.2 == 0.3` mit Literalen, mit Links auf die Lektionen „Ganzzahlen: Typen, Vorzeichen, Überlauf“ und „Gleitkommazahlen“.
-- Unter „Ausprobieren: was der Compiler ausrechnet“ stehen sechs Knöpfe: „aus Konstanten“ (86400), `1 / 2` (0), `1.0 / 2` (0.5), „sehr groß, geteilt“ (`riesig` hat den Wert 10^24, geteilt durch dreimal 1000000 ergibt 1000000), „sehr groß, ausgegeben“ (Meldung `cannot use riesig (untyped int constant 1000000000000000000000000) as int value in argument to fmt.Println (overflows)`), „durch 0“ (Meldung `invalid operation: division by zero`).
+- Zuerst, gleich unter der Überschrift des Schritts, „Ausprobieren: was der Compiler ausrechnet“ mit einer kurzen Einleitung. Darin stehen sechs Knöpfe: „aus Konstanten“ (86400), `1 / 2` (0), `1.0 / 2` (0.5), „sehr groß, geteilt“ (`riesig` hat den Wert 10^24, geteilt durch dreimal 1000000 ergibt 1000000), „sehr groß, ausgegeben“ (Meldung `cannot use riesig (untyped int constant 1000000000000000000000000) as int value in argument to fmt.Println (overflows)`), „durch 0“ (Meldung `invalid operation: division by zero`).
 - Darunter Programm und Ergebniskasten wie in Schritt 1.
+- Nach der Demo unter „Rechnen beim Übersetzen“: Der Text erklärt den konstanten Ausdruck aus Literalen und Konstanten, Beispiel `24 * 60 * 60` mit dem Wert 86400. Eine Liste: rechts in einer Konstantendeklaration steht ein konstanter Ausdruck ohne Variable; Fehler findet der Compiler beim Übersetzen; mit nicht-typisierten Konstanten rechnet er auf mindestens 256 Bit genau; `1 / 2` ergibt 0.
+- Ein gelber Kasten erinnert an `var b int8 = 100 + 100` und an `0.1 + 0.2 == 0.3` mit Literalen, mit Links auf die Lektionen „Ganzzahlen: Typen, Vorzeichen, Überlauf“ und „Gleitkommazahlen“.
 - Am Ende des Schritts steht der blaue Kasten „Teste dich“ mit zwei Fragen: Wert von `const minutenProWoche = 7 * 24 * 60`? Die Auflösung: 10080. Ausgabe von `const drittel = 2 / 3` und von `2.0 / 3`? Die Auflösung: `0` und `0.6666666666666666`.
 
 ### Handgriffe
@@ -161,13 +161,13 @@ Reiter: praxis
 
 ### Aufbau der Darstellung
 
-- Eine Liste nennt vier Gründe für eine Konstante: verständlicher Name, eine Stelle zum Ändern, die Bedeutung erkennbar machen, einmal rechnen. Die Gründe stammen aus Abschnitt 5.2, die HTML-Seite nennt den Abschnitt hier nicht.
-- Unter „Faustregeln“ sagt ein gelber Kasten, dass die Faustregeln vom Mentor stammen und nicht aus dem Kurstext. Die vier Faustregeln: Der Name nennt die Bedeutung; zusammengehörige Konstanten stehen in einer Klammer; der Typ fehlt, solange ihn keine Stelle verlangt; was sich ändert, ist eine Variable.
-- Unter „Ausprobieren: die Zahl 12 suchen“ steht die Aufgabe: Ein Jahr hätte 13 Monate, welche Stellen ändern sich? Das Programm rechnet Jahresgehalt (3000.0 mal 12), Monatsbeitrag (1560.0 durch 12) und die Stunde auf der Uhr (15 % 12 ergibt 3).
+- Zuerst, gleich unter der Überschrift des Schritts, „Ausprobieren: die Zahl 12 suchen“ mit einer kurzen Einleitung. Darin steht die Aufgabe: Ein Jahr hätte 13 Monate, welche Stellen ändern sich? Das Programm rechnet Jahresgehalt (3000.0 mal 12), Monatsbeitrag (1560.0 durch 12) und die Stunde auf der Uhr (15 % 12 ergibt 3).
 - Zwei Knöpfe wählen das Programm: „mit Literal 12“ (vier Zahlen 12, drei für die Monate in den Zeilen 7, 8 und 11, eine für die Uhr in Zeile 9) oder „mit Konstante monateImJahr“ (die 12 steht nur in der Deklaration in Zeile 6 und bei der Uhr in Zeile 10).
 - Vier Knöpfe zur Suche: „nach 12 suchen“, „nach monateImJahr suchen“, „Suche aufheben“, „von vorn“. Treffer sind gelb markiert.
 - Das Programm steht mit Zeilennummern auf dunklem Grund. Jede Zahl 12 ist ein Knopf, ein Klick macht 13 daraus, ein zweiter wieder 12. Eine geänderte Zahl hat einen roten Rand.
 - Darunter ein Kasten mit „Treffer der Suche“ und der Ausgabe des Programms, darunter ein Kasten mit Sätzen zum Stand der Aufgabe.
+- Nach der Demo unter „Wozu Konstanten“: Eine Liste nennt vier Gründe für eine Konstante: verständlicher Name, eine Stelle zum Ändern, die Bedeutung erkennbar machen, einmal rechnen. Die Gründe stammen aus Abschnitt 5.2, die HTML-Seite nennt den Abschnitt hier nicht.
+- Unter „Faustregeln“ sagt ein gelber Kasten, dass die Faustregeln vom Mentor stammen und nicht aus dem Kurstext. Die vier Faustregeln: Der Name nennt die Bedeutung; zusammengehörige Konstanten stehen in einer Klammer; der Typ fehlt, solange ihn keine Stelle verlangt; was sich ändert, ist eine Variable.
 - Am Ende des Schritts steht der blaue Kasten „Teste dich“ mit zwei Fragen: Wie viele Stellen ändern sich mit den Konstanten `minutenProStunde` und `sekundenProMinute`, wenn eine Minute 100 Sekunden hätte? Die Auflösung: eine. Welcher Name passt zu 1.60934: `zahl`, `einsKommaSechs` oder `kmProMeile`? Die Auflösung: `kmProMeile`.
 
 ### Handgriffe

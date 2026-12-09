@@ -11,7 +11,7 @@ Für alle Schritte gilt:
 - `x++` und `x--` sind in Go Anweisungen und keine Ausdrücke. Sie haben keinen Wert und dürfen nicht rechts von `=` oder in einem Funktionsaufruf stehen. `++x` gibt es in Go nicht.
 - Eine Tupel-Zuweisung wertet erst alle Ausdrücke rechts aus und weist dann zu. Deshalb vertauscht `a, b = b, a` zwei Werte.
 - Die Seite nennt die Operatoren wie `+=` „kombinierte Operatoren“, wie der Kurstext.
-- Jeder Schritt 1 bis 5 und 7 hat drei Teile: zuerst die Unterweisung, dann „Ausprobieren“ mit der Demo, zuletzt der blaue Kasten „Teste dich“ mit zwei Fragen und aufklappbarer Auflösung. Die Fragen nehmen andere Werte als Unterweisung und Demo. Schritt 6 Fallstricke besteht aus fünf Programmen mit Auflösung und hat keinen eigenen Kasten.
+- Jeder Schritt 1 bis 5 und 7 hat drei Teile: seit dem Umbau vom 2026-12-09 zuerst „Ausprobieren“ mit der Demo und einer kurzen Einleitung, dann die Unterweisung, zuletzt der blaue Kasten „Teste dich“ mit zwei Fragen und aufklappbarer Auflösung. Die Fragen nehmen andere Werte als Unterweisung und Demo. Schritt 6 Fallstricke besteht aus fünf Programmen mit Auflösung und hat keinen eigenen Kasten.
 - Die Programme der Lektion kommen ohne `if` und ohne Schleife aus. Nur Schritt 5 zeigt als Vorgriff eine for-Anweisung und eine if-Anweisung, um den Begriff der einfachen Anweisung zu erklären.
 - Auf der Seite läuft kein Go. Der Browser rechnet. Alle Programme, Ausgaben und Meldungen sind mit Go 1.26 nachgeprüft. Die Demos zeigen Meldungen des Compilers ohne Zeilen- und Spaltennummer.
 - Welche Aufgaben die Klausur stellt, ist nicht bekannt. Verbindlich sind der Kurstext und Moodle der FernUniversität.
@@ -50,7 +50,7 @@ Reiter: worum
 
 - Zu sehen ist eine Karte mit Text. Eine Demo gibt es hier nicht.
 - Der Text sagt: Eine Variable behält ihren Wert, bis eine Zuweisung ihr einen neuen gibt. Ein imperatives Programm ändert so Schritt für Schritt die Werte seiner Variablen. Oft hängt der neue Wert vom bisherigen ab, zum Beispiel bei einem Kontostand oder einem Zähler. Dafür hat Go kürzere Schreibweisen. Am Ende vertauscht der Student zwei Werte und schreibt einen Kontostand fort.
-- Eine Liste nennt die neun Schritte der Lektion, darunter Schritt 8 „Quiz“.
+- Unter „Wie die Lektion vorgeht“ sagt ein Satz, dass in jedem Schritt mit Demo zuerst ausprobiert wird, danach erklärt der Text, was der Student gesehen hat, und „Teste dich“ fragt es ab. Darunter nennt eine Liste die neun Schritte der Lektion, darunter Schritt 8 „Quiz“.
 - Ein gelber Kasten sagt, dass auf der Seite kein Go läuft.
 
 ### Handgriffe
@@ -69,12 +69,12 @@ Reiter: zuweisung
 
 ### Aufbau der Darstellung
 
-- Der Text erinnert in einem Satz an die Lektion „Das erste eigene Programm“: links eine Variable, rechts ein Ausdruck mit passendem Typ. Dann nennt er die zwei Schritte bei `x = x + 5`: „Erst auswerten“ mit dem aktuellen Wert von `x`, „Dann zuweisen“, der alte Wert ist überschrieben und verloren.
-- Ein Satz sagt: Auf dieser Reihenfolge bauen die kombinierten Operatoren in Schritt 2 und die Tupel-Zuweisung in Schritt 4 auf.
-- Ein Absatz sagt: Bei `x = y` kopiert Go den Wert. `x` und `y` bleiben zwei getrennte Variablen.
-- Unter „Ausprobieren: Zeile für Zeile“ drei Knöpfe für drei Programme: „x = x + 5“ (Ausgabe `15 3`), „x = y, dann y = 7“ (Ausgabe `3 7`) und „x = y * x, dann y = x - y“ (Ausgabe `30 27`). Alle beginnen mit `x := 10` und `y := 3` und enden mit `fmt.Println(x, y)`.
+- Zuerst, gleich unter der Überschrift des Schritts, „Ausprobieren: Zeile für Zeile“ mit einer kurzen Einleitung. Darin drei Knöpfe für drei Programme: „x = x + 5“ (Ausgabe `15 3`), „x = y, dann y = 7“ (Ausgabe `3 7`) und „x = y * x, dann y = x - y“ (Ausgabe `30 27`). Alle beginnen mit `x := 10` und `y := 3` und enden mit `fmt.Println(x, y)`.
 - Darunter das Programm mit Zeilennummern, die Knöpfe „Nächster Schritt“, „Einen Schritt zurück“ und „Von vorn“, die Variablen als blaue Kästen, ein Kasten mit dem Text zum Schritt und die Ausgabe des Programms.
 - Jede Zuweisung braucht zwei Schritte: Im ersten erscheint ein gestrichelter Kasten „rechte Seite“ mit dem Wert der rechten Seite, im zweiten bekommt die Variable diesen Wert. Ein gelb hinterlegter Kasten hat sich im letzten Schritt geändert. Die laufende Zeile ist gelb markiert, gelaufene Zeilen haben links einen grünen Strich.
+- Nach der Demo unter „Erst rechts, dann links“: Der Text erinnert in einem Satz an die Lektion „Das erste eigene Programm“: links eine Variable, rechts ein Ausdruck mit passendem Typ. Dann nennt er die zwei Schritte bei `x = x + 5`: „Erst auswerten“ mit dem aktuellen Wert von `x`, „Dann zuweisen“, der alte Wert ist überschrieben und verloren.
+- Ein Satz sagt: Auf dieser Reihenfolge bauen die kombinierten Operatoren in Schritt 2 und die Tupel-Zuweisung in Schritt 4 auf.
+- Ein Absatz sagt: Bei `x = y` kopiert Go den Wert. `x` und `y` bleiben zwei getrennte Variablen.
 - Am Ende des Schritts steht der blaue Kasten „Teste dich“ mit zwei Fragen: `a := 4`, `b := 9`, `a = b - a`, Ausgabe? `5 9`. `n := 6`, `m := n`, `n = n * 2`, Ausgabe? `12 6`.
 
 ### Handgriffe
@@ -94,11 +94,11 @@ Reiter: kombiniert
 
 ### Aufbau der Darstellung
 
-- Ein Codeblock zeigt `konto += 50`, `punkte *= 3` und `rest -= 4 + 1` mit der langen Schreibweise als Kommentar.
+- Zuerst, gleich unter der Überschrift des Schritts, „Ausprobieren: kurz und lang“ mit einer kurzen Einleitung. Darin drei Reihen Knöpfe: Wert von x vorher 20, 7 oder -9; Operator `+=`, `-=`, `*=`, `/=`, `%=`; rechte Seite 3, 4 oder 2 + 3. Darunter stehen kurze und lange Schreibweise, die Rechnung und der Wert von x danach, dazu ein Kasten mit Sätzen zur Rechnung. Bei 2 + 3 sagt er, welcher Wert sich ohne Klammern ergäbe.
+- Nach der Demo unter „Die kurze Schreibweise“: Ein Codeblock zeigt `konto += 50`, `punkte *= 3` und `rest -= 4 + 1` mit der langen Schreibweise als Kommentar.
 - Der Text erklärt, dass `+=` den Zuweisungsoperator mit dem Additionsoperator verbindet. Eine Tabelle zeigt `+=`, `-=`, `*=`, `/=` und `%=` mit langer Schreibweise und Wirkung.
 - Ein Absatz erklärt, dass `rest -= 4 + 1` dem Ausdruck `rest = rest - (4 + 1)` mit Klammern entspricht.
 - Ein Absatz nennt kombinierte Operatoren für die Bit-Operatoren, etwa `<<=`, und `+=` für Strings: `wetter += "schauer"` macht aus `"Regen"` den Wert `"Regenschauer"`.
-- Unter „Ausprobieren: kurz und lang“ drei Reihen Knöpfe: Wert von x vorher 20, 7 oder -9; Operator `+=`, `-=`, `*=`, `/=`, `%=`; rechte Seite 3, 4 oder 2 + 3. Darunter stehen kurze und lange Schreibweise, die Rechnung und der Wert von x danach, dazu ein Kasten mit Sätzen zur Rechnung. Bei 2 + 3 sagt er, welcher Wert sich ohne Klammern ergäbe.
 - Am Ende des Schritts steht der blaue Kasten „Teste dich“ mit zwei Fragen: `x` ist 17, Wert nach `x %= 5`? 2. `k` ist 10, Wert nach `k *= 2 + 1`? 30, ohne Klammern gerechnet wären es 21.
 
 ### Handgriffe
@@ -116,10 +116,10 @@ Reiter: inkrement
 
 ### Aufbau der Darstellung
 
-- Der Text erklärt die Inkrementierungs-Anweisung `x++` und die Dekrementierungs-Anweisung `x--`, gleichwertig mit `x += 1` und `x -= 1`.
-- Der Teil „Eine Anweisung, kein Ausdruck“ erklärt: `+` und `-` sind Operatoren, `x++` ist eine Anweisung ohne Wert. In Java ist `x++` zugleich ein Ausdruck, und es gibt `++x`. In Go schreibt man `y = x` und danach `x++`.
-- Unter „Ausprobieren: was Go annimmt“ fünf Knöpfe für Zeile 3: `x++`, `x--`, `y = x++`, `y = 5 + x++` und `++x`. Zeile 1 `x := 10`, Zeile 2 `y := 0` und Zeile 4 `fmt.Println(x, y)` stehen fest.
+- Zuerst, gleich unter der Überschrift des Schritts, „Ausprobieren: was Go annimmt“ mit einer kurzen Einleitung. Darin fünf Knöpfe für Zeile 3: `x++`, `x--`, `y = x++`, `y = 5 + x++` und `++x`. Zeile 1 `x := 10`, Zeile 2 `y := 0` und Zeile 4 `fmt.Println(x, y)` stehen fest.
 - Darunter das Programm, die Ausgabe oder die Meldung des Compilers und ein Kasten mit der Erklärung. Ausgaben: `11 0` und `9 0`. Meldungen: zweimal `syntax error: unexpected ++ at end of statement`, bei `++x` `syntax error: unexpected ++, expected }`.
+- Nach der Demo unter „Um 1 ändern“: Der Text erklärt die Inkrementierungs-Anweisung `x++` und die Dekrementierungs-Anweisung `x--`, gleichwertig mit `x += 1` und `x -= 1`.
+- Der Teil „Eine Anweisung, kein Ausdruck“ erklärt: `+` und `-` sind Operatoren, `x++` ist eine Anweisung ohne Wert. In Java ist `x++` zugleich ein Ausdruck, und es gibt `++x`. In Go schreibt man `y = x` und danach `x++`.
 - Am Ende des Schritts steht der blaue Kasten „Teste dich“ mit zwei Fragen: `n` ist 7, nach `n++`, `n++`, `n--`? 8. Übersetzt Go `fmt.Println(n++)`? Nein, Meldung `syntax error: unexpected ++ in argument list; possibly missing comma or )`.
 
 ### Handgriffe
@@ -136,11 +136,11 @@ Reiter: tupel
 
 ### Aufbau der Darstellung
 
-- Ein Codeblock zeigt `x, y := 0, 0` als Deklaration und `x, y = 4, 7` als Tupel-Zuweisung.
+- Zuerst, gleich unter der Überschrift des Schritts, „Ausprobieren: zwei Werte vertauschen“ mit einer kurzen Einleitung. Darin drei Programme, alle mit `a, b := 3, 8` am Anfang und `fmt.Println(a, b)` am Ende: „mit Tupel-Zuweisung“ (Ausgabe `8 3`), „mit Hilfsvariable tmp“ (Ausgabe `8 3`) und „ohne Hilfsvariable“ mit `a = b` und `b = a` (Ausgabe `8 8`, vertauscht nicht).
+- Darunter wie in Schritt 1 das Programm mit Zeilennummern, die drei Knöpfe für den Ablauf, die Kästen der Variablen, ein Text zum Schritt und die Ausgabe. Bei der Tupel-Zuweisung zeigt ein gestrichelter Kasten „gemerkt“ die Werte 8, 3.
+- Nach der Demo unter „Mehrere Variablen auf einmal“: Ein Codeblock zeigt `x, y := 0, 0` als Deklaration und `x, y = 4, 7` als Tupel-Zuweisung.
 - Der Text sagt: Links und rechts stehen gleich viele Einträge. Zu `x, y = 22, 33, 44` meldet der Compiler `assignment mismatch: 2 variables but 3 values`.
 - Der Teil „Erst alle auswerten, dann alle zuweisen“ erklärt die zwei Schritte und den Tausch mit `a, b = b, a`. Ohne Tupel-Zuweisung braucht der Tausch drei Anweisungen und eine Hilfsvariable.
-- Unter „Ausprobieren: zwei Werte vertauschen“ drei Programme, alle mit `a, b := 3, 8` am Anfang und `fmt.Println(a, b)` am Ende: „mit Tupel-Zuweisung“ (Ausgabe `8 3`), „mit Hilfsvariable tmp“ (Ausgabe `8 3`) und „ohne Hilfsvariable“ mit `a = b` und `b = a` (Ausgabe `8 8`, vertauscht nicht).
-- Darunter wie in Schritt 1 das Programm mit Zeilennummern, die drei Knöpfe für den Ablauf, die Kästen der Variablen, ein Text zum Schritt und die Ausgabe. Bei der Tupel-Zuweisung zeigt ein gestrichelter Kasten „gemerkt“ die Werte 8, 3.
 - Am Ende des Schritts steht der blaue Kasten „Teste dich“ mit zwei Fragen: `p` ist 5, `q` ist 2, nach `p, q = q, p+q`? 2 und 7. Nach `x, y, z := 1, 2, 3` und `x, y, z = z, x, y`? 3, 1 und 2.
 
 ### Handgriffe
@@ -157,10 +157,10 @@ Reiter: einfach
 
 ### Aufbau der Darstellung
 
-- Eine Liste nennt die fünf Arten einfacher Anweisungen: kurze Variablendeklaration, Zuweisung (auch mit kombiniertem Operator und als Tupel-Zuweisung), Inkrementierungs- und Dekrementierungs-Anweisung, Funktionsaufruf wie `fmt.Println(x)`, leere Anweisung.
+- Zuerst, gleich unter der Überschrift des Schritts, „Ausprobieren: einfach oder nicht“ mit einer kurzen Einleitung. Darin acht Knöpfe: `zahl := 20`, `x = 3 * y`, `x += 5`, `a, b = b, a`, `i++`, `fmt.Println(x)`, `var zahl int = 20`, `if x > 0 { x-- }`. Darunter steht „Einfache Anweisung: ja/nein“, die Art der Anweisung und eine Erklärung. Zu `var` nennt die Erklärung die Meldung `syntax error: var declaration not allowed in for initializer`. Das ist eine Einordnung der Seite, die Demo führt nichts aus.
+- Nach der Demo unter „Fünf Arten“: Eine Liste nennt die fünf Arten einfacher Anweisungen: kurze Variablendeklaration, Zuweisung (auch mit kombiniertem Operator und als Tupel-Zuweisung), Inkrementierungs- und Dekrementierungs-Anweisung, Funktionsaufruf wie `fmt.Println(x)`, leere Anweisung.
 - Ein Absatz sagt: Nicht dazu gehören die Deklaration mit `var`, die Deklaration einer Konstante mit `const` und die Kontrollfluss-Anweisungen wie `if` und `for`.
 - Der Teil „Wozu man den Begriff braucht“ zeigt als Vorgriff `for i := 1; i <= 3; i++ {` mit `fmt.Println(i)`. An den Stellen von `i := 1` und `i++` muss eine einfache Anweisung stehen. Mit `var i int = 1` übersetzt Go die Schleife nicht.
-- Unter „Ausprobieren: einfach oder nicht“ acht Knöpfe: `zahl := 20`, `x = 3 * y`, `x += 5`, `a, b = b, a`, `i++`, `fmt.Println(x)`, `var zahl int = 20`, `if x > 0 { x-- }`. Darunter steht „Einfache Anweisung: ja/nein“, die Art der Anweisung und eine Erklärung. Zu `var` nennt die Erklärung die Meldung `syntax error: var declaration not allowed in for initializer`. Das ist eine Einordnung der Seite, die Demo führt nichts aus.
 - Am Ende des Schritts steht der blaue Kasten „Teste dich“ mit zwei Fragen: Ist `preis, menge := 4, 3` eine einfache Anweisung? Ja. Ist `const mwst = 19` eine? Nein.
 
 ### Handgriffe
@@ -202,14 +202,14 @@ Reiter: praxis
 
 ### Aufbau der Darstellung
 
-- Eine Liste nennt fünf Faustregeln: kurz schreiben, wenn eine Variable von ihrem eigenen Wert abhängt; um 1 zählen mit `++` und `--`; Tupel-Zuweisung nur für Zusammengehöriges mit einfachen Ausdrücken, sonst eine Zuweisung je Zeile; zum Tauschen die Tupel-Zuweisung; den alten Wert vorher in eine eigene Variable kopieren.
-- Unter „Ausprobieren: welche Schreibweise?“ fünf Knöpfe für Aufgaben und darunter Knöpfe für die Möglichkeiten:
+- Zuerst, gleich unter der Überschrift des Schritts, „Ausprobieren: welche Schreibweise?“ mit einer kurzen Einleitung. Darin fünf Knöpfe für Aufgaben und darunter Knöpfe für die Möglichkeiten:
   - „Einen Zähler um 1 erhöhen“: `anzahl = anzahl + 1` (möglich, aber lang), `anzahl += 1` (möglich), `anzahl++` (empfohlen).
   - „Eine Einzahlung buchen“: `konto = konto + einzahlung` (möglich, aber lang), `konto += einzahlung` (empfohlen), `konto = einzahlung` (falsch, der alte Kontostand ist überschrieben).
   - „Einen Punkt setzen“: `x, y = 4, 7` (empfohlen), zwei Zeilen `x = 4` und `y = 7` (auch gut).
   - „Name, Alter und Kontostand setzen“: `name, alter, konto = "Ada", 36, 120` (unpassend), drei Zeilen (empfohlen).
   - „Den alten Kontostand behalten“: `konto += 50` (falsch, wenn der alte Wert noch gebraucht wird), `vorher := konto` und `konto += 50` (empfohlen).
 - Darunter stehen „Übersetzt Go: ja“, die Einschätzung und eine Erklärung. Go übersetzt alle Möglichkeiten. Die Einschätzung ist eine Faustregel der Seite, keine Meldung von Go.
+- Nach der Demo unter „Faustregeln“: Eine Liste nennt fünf Faustregeln: kurz schreiben, wenn eine Variable von ihrem eigenen Wert abhängt; um 1 zählen mit `++` und `--`; Tupel-Zuweisung nur für Zusammengehöriges mit einfachen Ausdrücken, sonst eine Zuweisung je Zeile; zum Tauschen die Tupel-Zuweisung; den alten Wert vorher in eine eigene Variable kopieren.
 - Am Ende des Schritts steht der blaue Kasten „Teste dich“ mit zwei Fragen: Wie schreibt man `punkte = punkte - 1`? `punkte--`. Welche Zeile passt zur Tupel-Zuweisung, `breite, hoehe = 30, 20` oder `preis, name = 4, "Tee"`? Die erste.
 
 ### Handgriffe

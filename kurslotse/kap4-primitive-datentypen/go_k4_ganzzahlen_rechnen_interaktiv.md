@@ -6,6 +6,7 @@ Die Seite hat zehn Reiter: Wo wir stehen, Worum es geht, die Schritte 1 bis 7 un
 
 Für alle Schritte gilt:
 
+- Jeder Schritt mit Demo hat seit dem Umbau vom 2026-12-09 drei Teile: zuerst „Ausprobieren“ mit der Demo und einer kurzen Einleitung, dann die Unterweisung, zuletzt den blauen Kasten „Teste dich“.
 - Die beiden Operanden eines binären Operators müssen denselben Typ haben, das Ergebnis hat wieder diesen Typ. Ein Integer-Literal nimmt den Typ des anderen Operanden an. Das steht in den Abschnitten 4.1 und 4.3.7.
 - Der Ganzzahlquotient entsteht in Go durch Abschneiden der Nachkommastellen, also in Richtung null, nicht durch Abrunden. Der Rest hat das Vorzeichen des Dividenden, und es gilt a = q * b + r mit |r| < |b|. Das steht in Abschnitt 4.3.7.1.
 - Der Kurstext sagt in Abschnitt 4.3.7.1, dass der Divisor 0 zu einer Fehlermeldung führt, und zeigt in Abschnitt 4.1.2 auf Seite 52 die Meldung `division by zero` des Compilers bei einem konstanten Ausdruck. Go 1.26 meldet bei der Konstante 0 `invalid operation: division by zero`. Dass das Programm bei einer Variable mit dem Wert 0 beim Lauf mit `panic: runtime error: integer divide by zero` abbricht, ergänzt die Lektion. Die Meldungen sind mit Go nachgeprüft.
@@ -46,7 +47,7 @@ Reiter: worum
 
 - Zu sehen ist eine Karte mit Text. Eine Demo gibt es hier nicht.
 - Der Text sagt: Die vorige Lektion zeigte die Typen für ganze Zahlen, diese zeigt, wie Go mit ihnen rechnet. Die Division zweier ganzer Zahlen liefert eine ganze Zahl, den Rest liefert ein eigener Operator. Am Ende rechnet der Student Sekunden in Stunden, Minuten und Sekunden um.
-- Eine Liste nennt die sieben Schritte der Lektion.
+- Unter „Wie die Lektion vorgeht“ sagt ein Satz, dass in jedem Schritt mit Demo zuerst ausprobiert wird, danach erklärt der Text, was der Student gesehen hat, und „Teste dich“ fragt es ab. Darunter nennt eine Liste die sieben Schritte der Lektion.
 - Ein gelber Kasten sagt, dass auf der Seite kein Go läuft.
 
 ### Handgriffe
@@ -64,10 +65,10 @@ Reiter: operatoren
 
 ### Aufbau der Darstellung
 
-- Der Text erklärt Operator und Operand, die fünf binären Operatoren `+`, `-`, `*`, `/` (Ganzzahlquotient) und `%` (Rest), das unäre `-` als `0 - a` und das unäre `+`. Die Operanden haben denselben Typ, das Ergebnis hat wieder diesen Typ, auch bei der Division.
-- Unter „Ausprobieren: zwei Variablen, sechs Rechnungen“ zwei Reihen mit Knöpfen: Wert von a (17, 8, -17, 0) und Wert von b (5, 3, 2, -5). Der gewählte Knopf ist gelb umrandet.
+- Zuerst, gleich unter der Überschrift des Schritts, „Ausprobieren: zwei Variablen, sechs Rechnungen“ mit einer kurzen Einleitung. Darin zwei Reihen mit Knöpfen: Wert von a (17, 8, -17, 0) und Wert von b (5, 3, 2, -5). Der gewählte Knopf ist gelb umrandet.
 - Darunter ein Programm mit `var a int = …`, `var b int = …`, `fmt.Println(a + b, a - b, a * b)` und `fmt.Println(a / b, a % b, -a)`, darunter die Ausgabe in zwei Zeilen.
 - Eine Tabelle mit den Spalten Ausdruck, Operator und Wert zeigt die sechs Rechnungen einzeln.
+- Nach der Demo unter „Die Operatoren“: Der Text erklärt Operator und Operand, die fünf binären Operatoren `+`, `-`, `*`, `/` (Ganzzahlquotient) und `%` (Rest), das unäre `-` als `0 - a` und das unäre `+`. Die Operanden haben denselben Typ, das Ergebnis hat wieder diesen Typ, auch bei der Division.
 - Am Ende des Schritts steht der blaue Kasten „Teste dich“ mit zwei Fragen: Welche Werte haben `a / b` und `a % b` bei 23 und 4? Welchen Wert hat `-a` bei a = −12? Die Auflösungen: 5 und 3; 12.
 
 ### Handgriffe
@@ -86,10 +87,10 @@ Reiter: auswertung
 
 ### Aufbau der Darstellung
 
-- Der Text erklärt Ausdruck, elementaren Ausdruck (Literal, Name einer Variable), kombinierten Ausdruck und Teilausdruck, dann die Auswertung mit drei Regeln: Bindungsstärke (unäres `-` am stärksten, dann `*`, `/`, `%`, zuletzt `+` und `-`; `%` zählt zu den Punktrechnungen), Linksassoziativität und Klammern. Ein Satz sagt, dass Go einen Ausdruck mit einer Variable jedes Mal mit ihrem aktuellen Wert ausrechnet.
-- Unter „Ausprobieren: der Rechenweg“ sechs Knöpfe mit festen Ausdrücken: `5 + 2 * 3`, `(5 + 2) * 3`, `8 / 4 * 5`, `-2 + 5`, `20 - 7 % 4 * 3` und `100 / (3 + 7) % 4`. Alle Werte haben den Typ `int`.
+- Zuerst, gleich unter der Überschrift des Schritts, „Ausprobieren: der Rechenweg“ mit einer kurzen Einleitung. Darin sechs Knöpfe mit festen Ausdrücken: `5 + 2 * 3`, `(5 + 2) * 3`, `8 / 4 * 5`, `-2 + 5`, `20 - 7 % 4 * 3` und `100 / (3 + 7) % 4`. Alle Werte haben den Typ `int`.
 - Darunter ein dunkler Kasten mit dem Rechenweg: je Rechenschritt eine Zeile mit dem Ausdruck danach. Gelb hinterlegt ist der Teil, den Go als Nächstes ausrechnet, grün das Ergebnis des letzten Schritts. Rechts steht die Rechnung und warum dieser Teil an der Reihe war, zum Beispiel „* bindet stärker als +, Punkt vor Strich“ oder „/ und * binden gleich stark, links zuerst“. Ein negativer Zwischenwert steht in Klammern: Bei `-2 + 5` lautet die Zeile nach dem unären Minus `(-2) + 5`, rechts steht „0 - 2 = -2, die Klammern zeigen den fertigen Wert“.
 - Darunter die Knöpfe „Nächster Rechenschritt“, „Einen Schritt zurück“ und „Von vorn“.
+- Nach der Demo unter „Die Auswertung“: Der Text erklärt Ausdruck, elementaren Ausdruck (Literal, Name einer Variable), kombinierten Ausdruck und Teilausdruck, dann die Auswertung mit drei Regeln: Bindungsstärke (unäres `-` am stärksten, dann `*`, `/`, `%`, zuletzt `+` und `-`; `%` zählt zu den Punktrechnungen), Linksassoziativität und Klammern. Ein Satz sagt, dass Go einen Ausdruck mit einer Variable jedes Mal mit ihrem aktuellen Wert ausrechnet.
 - Am Ende des Schritts steht der blaue Kasten „Teste dich“ mit zwei Fragen: Welchen Wert hat `17 - 10 / 4 * 4`? Wo setzt man in `2 + 6 * 3 - 1` Klammern, damit der Wert 23 ist? Die Auflösungen: 9; `(2 + 6) * 3 - 1`.
 
 ### Handgriffe
@@ -107,12 +108,12 @@ Reiter: division
 
 ### Aufbau der Darstellung
 
-- Der Text erklärt Dividend und Divisor, den Ganzzahlquotienten durch Abschneiden in Richtung null (17 / 5 = 3,4 wird 3, −17 / 5 = −3,4 wird −3, nicht −4), den Rest mit `a = q * b + r` als mathematische Gleichung, die Regel zum Betrag des Rests und das Vorzeichen des Rests, das aus dem Abschneiden in Richtung null folgt. Ein Satz sagt, dass der Divisor bei `/` und `%` nicht 0 sein darf. Was dann geschieht, erklärt erst der fünfte Fallstrick in Schritt 4.
-- Unter „Ausprobieren: Quotient und Rest“ zwei Eingabefelder: Dividend a von −20 bis 20 und Divisor b von −10 bis 10. Dazu fünf Knöpfe mit Beispielen: 17 und 5, −17 und 5, 17 und −5, −17 und −5, −2 und 5.
+- Zuerst, gleich unter der Überschrift des Schritts, „Ausprobieren: Quotient und Rest“ mit einer kurzen Einleitung. Darin zwei Eingabefelder: Dividend a von −20 bis 20 und Divisor b von −10 bis 10. Dazu fünf Knöpfe mit Beispielen: 17 und 5, −17 und 5, 17 und −5, −17 und −5, −2 und 5.
 - Darunter ein Programm mit `var a int = …`, `var b int = …` und `fmt.Println(a / b, a % b)` und darunter die Ausgabe.
 - Ein Kasten „Rechnung“ zeigt den gewöhnlichen Quotienten mit Komma, `a / b` und `a % b` in Go und die Probe q · b + r = a.
 - Bei a ≥ 0 und b > 0 zeigt ein Bild Schachteln: blau umrandet die vollen Schachteln mit je b Punkten, orange umrandet das Feld „Übrig“ mit den übrigen Punkten. Sonst zeigt eine Zahlengerade den gewöhnlichen Quotienten als grünen Punkt, das Ergebnis von Go als blauen Ring und den abgerundeten Wert als rotes Quadrat, dazu einen blauen Pfeil in Richtung null.
 - Trägt der Student b = 0 ein, zeigt die Ausgabe `panic: runtime error: integer divide by zero`, und der Kasten erklärt, dass Go das Programm übersetzt und es beim Lauf abbricht. Ein Knopf dafür fehlt, damit der fünfte Fallstrick in Schritt 4 nicht vorweggenommen wird.
+- Nach der Demo unter „Die Division“: Der Text erklärt Dividend und Divisor, den Ganzzahlquotienten durch Abschneiden in Richtung null (17 / 5 = 3,4 wird 3, −17 / 5 = −3,4 wird −3, nicht −4), den Rest mit `a = q * b + r` als mathematische Gleichung, die Regel zum Betrag des Rests und das Vorzeichen des Rests, das aus dem Abschneiden in Richtung null folgt. Ein Satz sagt, dass der Divisor bei `/` und `%` nicht 0 sein darf. Was dann geschieht, erklärt erst der fünfte Fallstrick in Schritt 4.
 - Am Ende des Schritts steht der blaue Kasten „Teste dich“ mit zwei Fragen: Welche Werte haben `-23 / 4` und `-23 % 4`? Welchen Wert hat `23 % -4`? Die Auflösungen: −5 und −3; 3.
 
 ### Handgriffe
@@ -153,10 +154,10 @@ Reiter: ausgabe
 
 ### Aufbau der Darstellung
 
-- Der Text erklärt: `fmt.Println` gibt Ganzzahlen dezimal und linksbündig aus. `%d` und `%v` geben eine Ganzzahl dezimal aus. Die Mindestbreite direkt nach `%` legt fest, wie viele Zeichen die Ausgabe mindestens belegt; ein Minuszeichen zählt mit, links stehen Leerzeichen, eine längere Zahl wird nicht abgeschnitten. Das Flag 0 füllt mit Nullen, das Minuszeichen steht vor den Nullen.
-- Unter „Ausprobieren: fünf Zahlen untereinander“ zwei Reihen mit Knöpfen: Mindestbreite (ohne, 2, 4, 6, 8) und Auffüllen mit (Leerzeichen, Nullen). Ohne Mindestbreite ist „Nullen“ gesperrt. Der gewählte Knopf ist grün.
+- Zuerst, gleich unter der Überschrift des Schritts, „Ausprobieren: fünf Zahlen untereinander“ mit einer kurzen Einleitung. Darin zwei Reihen mit Knöpfen: Mindestbreite (ohne, 2, 4, 6, 8) und Auffüllen mit (Leerzeichen, Nullen). Ohne Mindestbreite ist „Nullen“ gesperrt. Der gewählte Knopf ist grün.
 - Darunter ein Programm mit fünf Zeilen `fmt.Printf("%4d\n", 7)` und so weiter für die Zahlen 7, 42, -42, 3600 und 123456, darunter die Ausgabe. Grau hinterlegt ist der Platz, den ein Wert belegt.
 - Ein Kasten darunter sagt, ob alle Zahlen in die Mindestbreite passen und die Einer untereinander stehen.
+- Nach der Demo unter „Printf statt Println“: Der Text erklärt: `fmt.Println` gibt Ganzzahlen dezimal und linksbündig aus. `%d` und `%v` geben eine Ganzzahl dezimal aus. Die Mindestbreite direkt nach `%` legt fest, wie viele Zeichen die Ausgabe mindestens belegt; ein Minuszeichen zählt mit, links stehen Leerzeichen, eine längere Zahl wird nicht abgeschnitten. Das Flag 0 füllt mit Nullen, das Minuszeichen steht vor den Nullen.
 - Am Ende des Schritts steht der blaue Kasten „Teste dich“ mit drei Fragen zu `%3d` mit 5, `%02d:%02d` mit 9 und 5 und `%2d` mit 2026. Die Auflösungen: zwei Leerzeichen und 5; `09:05`; `2026`.
 
 ### Handgriffe

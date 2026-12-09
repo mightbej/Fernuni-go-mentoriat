@@ -8,7 +8,7 @@ Für alle Schritte gilt:
 
 - Jedes Programm der Seite hat `package main` in Zeile 1, `import "fmt"` in Zeile 3 und `func main() {` in Zeile 5. Der Rumpf beginnt in Zeile 6 und ist mit einem Tabulator eingerückt. Die Spalte in einer Meldung des Compilers zählt Bytes vom Zeilenanfang, nicht Zeichen: Der Tabulator zählt eins, ein Umlaut wie ä und das ß zählen je zwei.
 - Die Programme stehen mit Zeilennummern da. Gelb hervorgehoben ist die Zeile, um die es gerade geht.
-- Jeder Schritt 1 bis 6 hat drei Teile: zuerst die Unterweisung, dann „Ausprobieren“ mit der Demo, zuletzt den blauen Kasten „Teste dich“ mit Fragen und aufklappbarer Auflösung. Die Fragen in „Teste dich“ nehmen andere Werte als die Demo.
+- Jeder Schritt 1 bis 6 hat drei Teile: zuerst „Ausprobieren“ mit der Demo und einer kurzen Einleitung, dann die Unterweisung, zuletzt den blauen Kasten „Teste dich“ mit Fragen und aufklappbarer Auflösung. Die Fragen in „Teste dich“ nehmen andere Werte als die Demo.
 - In den Demos der Schritte 1, 2, 3 und 5 wählt der Student ein festes Programm. Was Go damit macht, ist verdeckt, bis er „Was macht Go?“ wählt. Er soll es erst vorhersagen.
 - Kein Programm verwendet `if`, Schleifen oder eigene Funktionen außer `main`. Eigene Funktionen aus Abschnitt 3.4 kommen im Mentoriat erst mit Kapitel 7.
 - Die Lektion ist der Einstieg in Variablen, Thomas' Beschluss vom 2026-11-15. Sie zeigt nur `var x int = 5` mit Typ und Anfangswert, `x := 5` und die Zuweisung mit `=`. Den Null-Wert, `var` ohne Typ oder ohne Wert, `var ( … )`, die Deklaration mehrerer Variablen in einer Zeile, die doppelte Deklaration mit `:=` und alle übrigen Regeln lehrt erst die Lektion „Variablen“ in Kapitel 5. Fragt der Student danach, nennt die Leiste kurz die Antwort und verweist auf diese Lektion. Was im Hauptspeicher geschieht, zeigt die nächste Lektion „Speichermodell“.
@@ -48,7 +48,7 @@ Reiter: worum
 
 - Ein Text sagt, dass der Student sein erstes eigenes Programm schreibt.
 - Darunter steht ein festes Programm zum Einkauf: `hefte := 3`, `preis := 2`, `versand := 4`, `gesamt := 0`, `gesamt = hefte*preis + versand`, `fmt.Println("Gesamtpreis:", gesamt)`. Darunter seine Ausgabe `Gesamtpreis: 10`. Es ist ein eigenes Beispiel der Lektion. Schritt 4 wertet seinen Ausdruck aus.
-- Eine Liste nennt die acht Schritte der Lektion.
+- Ein Satz sagt, dass in Schritt 1 bis 6 zuerst mit der Demo ausprobiert wird, danach erklärt der Text, was der Student gesehen hat, und „Teste dich“ fragt es ab. Eine Liste nennt die acht Schritte der Lektion.
 - Ein gelber Kasten sagt, dass auf der Seite kein Go läuft.
 
 ### Handgriffe
@@ -67,14 +67,14 @@ Reiter: geruest
 
 ### Aufbau der Darstellung
 
-- Oben steht das kürzeste Programm mit `fmt.Println("Guten Morgen!")` im Rumpf. Es ersetzt das Hello-World-Programm aus Listing 3.1.
-- Eine Liste erklärt die drei Teile: Paketklausel `package main`, Importdeklaration `import "fmt"` mit Paket und Standardbibliothek und der Pflicht des Programms, jedes importierte Paket zu verwenden, und die Funktionsdeklaration `func main() { … }` mit Funktionsrumpf. `main` ist der Einstiegspunkt, das Programm endet mit ihrem Rumpf.
-- Ein Absatz erklärt den Aufruf `fmt.Println`, das Argument und das String-Literal. Ein zweiter Absatz nennt `go run main.go`.
-- Unter „Ausprobieren: ein Teil fehlt“ vier Knöpfe: „vollständig“, „ohne import“, „ohne Aufruf“, „start statt main“. Darunter das gewählte Programm mit Zeilennummern, der Knopf „Was macht Go?“, danach die Ausgabe oder Meldung in einem dunklen Kasten und ein Satz der Seite dazu. Ein Kasten mit Meldung ist rot umrandet.
+- Zuerst, gleich unter der Überschrift des Schritts, „Ausprobieren: ein Teil fehlt“ mit einer kurzen Einleitung. Darin vier Knöpfe: „vollständig“, „ohne import“, „ohne Aufruf“, „start statt main“. Darunter das gewählte Programm mit Zeilennummern, der Knopf „Was macht Go?“, danach die Ausgabe oder Meldung in einem dunklen Kasten und ein Satz der Seite dazu. Ein Kasten mit Meldung ist rot umrandet.
   - vollständig: Ausgabe `Guten Morgen!`.
   - ohne import: `.\main.go:4:2: undefined: fmt`.
   - ohne Aufruf: `.\main.go:3:8: "fmt" imported and not used`.
   - start statt main: `runtime.main_main·f: function main is undeclared in the main package`, ohne Zeilennummer.
+- Nach der Demo unter „Die drei Teile“: Zuerst steht das kürzeste Programm mit `fmt.Println("Guten Morgen!")` im Rumpf. Es ersetzt das Hello-World-Programm aus Listing 3.1.
+- Eine Liste erklärt die drei Teile: Paketklausel `package main`, Importdeklaration `import "fmt"` mit Paket und Standardbibliothek und der Pflicht des Programms, jedes importierte Paket zu verwenden, und die Funktionsdeklaration `func main() { … }` mit Funktionsrumpf. `main` ist der Einstiegspunkt, das Programm endet mit ihrem Rumpf.
+- Ein Absatz erklärt den Aufruf `fmt.Println`, das Argument und das String-Literal. Ein zweiter Absatz nennt `go run main.go`.
 - Am Ende der blaue Kasten „Teste dich“ mit zwei Fragen: Was geben `fmt.Println("Eins")` und `fmt.Println("Zwei")` aus? Übersetzt Go ein Programm mit `import "math"`, das `math` nicht verwendet? Die Auflösungen: zwei Zeilen; nein, `"math" imported and not used`.
 
 ### Handgriffe
@@ -94,15 +94,15 @@ Reiter: anweisungen
 
 ### Aufbau der Darstellung
 
-- Der Text erklärt Anweisung und Ausführung nacheinander, das Semikolon, das Go am Zeilenende selbst setzt, und dass zwei Anweisungen in einer Zeile ein Semikolon dazwischen brauchen.
-- Der Teil „Kommentare“ erklärt Zeilenkommentar mit `//` und Blockkommentar mit `/* … */` und das Auskommentieren.
-- Der Teil „Leerraum“ erklärt Leerzeichen, Tabulatoren und Zeilenumbrüche: Leerraum trennt die Teile des Programms, wie viel davon dazwischen steht, spielt keine Rolle. Nur am Zeilenende kann Go ein Semikolon setzen. Dazu die Ausnahme im String-Literal und das Einrücken mit Tabulator.
-- Unter „Ausprobieren: fünf Programme, zwei Zeilen Ausgabe“ fünf Knöpfe, aufgebaut wie in Schritt 1:
+- Zuerst, gleich unter der Überschrift des Schritts, „Ausprobieren: fünf Programme, zwei Zeilen Ausgabe“ mit einer kurzen Einleitung. Darin fünf Knöpfe, aufgebaut wie in Schritt 1:
   - mit Kommentaren: Zeilenkommentar in Zeile 6 und am Ende von Zeile 8, Blockkommentar in Zeile 9 und 10, der einen dritten Aufruf auskommentiert. Ausgabe `Erste Zeile` und `Zweite Zeile`.
   - ohne Kommentare: gleiche Ausgabe.
   - viel Leerraum: `package` und `main` in zwei Zeilen, zusätzliche Leerzeichen, im String-Literal `"Erste   Zeile"` drei Leerzeichen. Ausgabe `Erste   Zeile` und `Zweite Zeile`.
   - zwei Anweisungen in einer Zeile ohne Semikolon: `.\main.go:6:29: syntax error: unexpected name fmt at end of statement`.
   - mit Semikolon: läuft, Ausgabe zwei Zeilen. `gofmt` schriebe die Anweisungen in zwei Zeilen.
+- Nach der Demo unter „Anweisungen“: Der Text erklärt Anweisung und Ausführung nacheinander, das Semikolon, das Go am Zeilenende selbst setzt, und dass zwei Anweisungen in einer Zeile ein Semikolon dazwischen brauchen.
+- Der Teil „Kommentare“ erklärt Zeilenkommentar mit `//` und Blockkommentar mit `/* … */` und das Auskommentieren.
+- Der Teil „Leerraum“ erklärt Leerzeichen, Tabulatoren und Zeilenumbrüche: Leerraum trennt die Teile des Programms, wie viel davon dazwischen steht, spielt keine Rolle. Nur am Zeilenende kann Go ein Semikolon setzen. Dazu die Ausnahme im String-Literal und das Einrücken mit Tabulator.
 - Am Ende „Teste dich“ mit zwei Fragen: Was gibt `fmt.Println("a  b") // c d` aus? Was gibt `/* fmt.Println("A") */ fmt.Println("B")` aus? Die Auflösungen: `a  b` mit zwei Leerzeichen; nur `B`.
 
 ### Handgriffe
@@ -122,14 +122,14 @@ Reiter: variablen
 
 ### Aufbau der Darstellung
 
-- Der Text erklärt Variable, Typ, Wertebereich und statische Typisierung. Eine Tabelle nennt `int`, `float64`, `string` und `bool` mit Beispielen.
-- Der Teil „Die Deklaration mit var“ erklärt die vier Teile von `var anzahl int = 3`: Schlüsselwort, Name, Typ, Anfangswert. Der Anfangswert muss zum Typ passen.
-- Der Teil „Die kurze Deklaration mit :=“ erklärt `anzahl := 3`, den Deklarationsoperator und dass Go den Typ aus dem Wert bestimmt: ganze Zahl `int`, Zahl mit Punkt `float64`, Text in Anführungszeichen `string`. `:=` erzeugt immer eine neue Variable, einer bestehenden weist man mit `=` einen neuen Wert zu.
-- Ein Satz sagt, dass Go weitere Formen der Deklaration kennt, zum Beispiel ohne Anfangswert, und verlinkt die Lektion „Variablen“ in Kapitel 5.
-- Unter „Ausprobieren: sechs Deklarationen“ sechs Knöpfe. Jedes Programm deklariert in Zeile 6 eine Variable und gibt sie danach aus:
+- Zuerst, gleich unter der Überschrift des Schritts, „Ausprobieren: sechs Deklarationen“ mit einer kurzen Einleitung. Darin sechs Knöpfe. Jedes Programm deklariert in Zeile 6 eine Variable und gibt sie danach aus:
   - `var anzahl int = 3`: 3. `anzahl := 3`: 3, Typ `int`. `preis := 2.5`: 2.5, Typ `float64`. `gruss := "Hallo"`: `Hallo`, Typ `string`.
   - `var anzahl int = 2.5`: `.\main.go:6:19: cannot use 2.5 (untyped float constant) as int value in variable declaration (truncated)`. Der Anfangswert passt nicht zum Typ.
   - `anzahl := 3`, dann `anzahl = 4`: Ausgabe 4.
+- Nach der Demo unter „Variable und Typ“: Der Text erklärt Variable, Typ, Wertebereich und statische Typisierung. Eine Tabelle nennt `int`, `float64`, `string` und `bool` mit Beispielen.
+- Der Teil „Die Deklaration mit var“ erklärt die vier Teile von `var anzahl int = 3`: Schlüsselwort, Name, Typ, Anfangswert. Der Anfangswert muss zum Typ passen.
+- Der Teil „Die kurze Deklaration mit :=“ erklärt `anzahl := 3`, den Deklarationsoperator und dass Go den Typ aus dem Wert bestimmt: ganze Zahl `int`, Zahl mit Punkt `float64`, Text in Anführungszeichen `string`. `:=` erzeugt immer eine neue Variable, einer bestehenden weist man mit `=` einen neuen Wert zu.
+- Ein Satz sagt, dass Go weitere Formen der Deklaration kennt, zum Beispiel ohne Anfangswert, und verlinkt die Lektion „Variablen“ in Kapitel 5.
 - Am Ende „Teste dich“ mit drei Fragen: Typen von `t := 36.6` und `n := 36`; übersetzt Go `var name string = 5`?; wie lautet `var name string = "Ada"` als kurze Deklaration? Die Auflösungen: `float64` und `int`; nein, `cannot use 5 (untyped int constant) as string value in variable declaration`; `name := "Ada"`.
 
 ### Handgriffe
@@ -149,12 +149,12 @@ Reiter: rechnen
 
 ### Aufbau der Darstellung
 
-- Der Text erklärt die Zuweisung: links die Variable, rechts ein Ausdruck, der alte Wert ist danach verloren, der Wert muss zum Typ passen.
+- Zuerst, gleich unter der Überschrift des Schritts, „Ausprobieren: einen Ausdruck auswerten“ mit einer kurzen Einleitung. Darin steht das Programm zum Einkauf aus „Worum es geht“ mit `hefte = 3`, `preis = 2`, `versand = 4`. Vier Knöpfe wählen den Ausdruck in Zeile 10: `hefte*preis + versand` (10), `versand + hefte*preis` (10), `(hefte + versand) * preis` (14), `hefte*preis + versand - 1` (9). Zeile 10 ist gelb.
+- Darunter die Schritte der Auswertung untereinander, die neueste gelb, mit einer grauen Erklärung dahinter. Darunter ein Satz der Seite und die Ausgabe des Programms, zum Beispiel `Gesamtpreis: 10`. Die Ausgabe erscheint erst nach dem letzten Schritt.
+- Nach der Demo unter „Die Zuweisung“: Der Text erklärt die Zuweisung: links die Variable, rechts ein Ausdruck, der alte Wert ist danach verloren, der Wert muss zum Typ passen.
 - Ein gelber Kasten sagt: `=` ist kein Gleichheitszeichen, Gleichheit prüft man mit `==`.
 - Der Teil „Ausdrücke“ erklärt Operanden, Operatoren und die Auswertung: Punkt vor Strich, gleiche Bindungsstärke von links nach rechts, Klammern zuerst.
 - Der Teil „Ausgabe“ erklärt `fmt.Println` mit mehreren Argumenten, mit Leerzeichen dazwischen, ohne Argument eine leere Zeile, und die Verkettung zweier Strings mit `+`.
-- Unter „Ausprobieren: einen Ausdruck auswerten“ steht das Programm zum Einkauf aus „Worum es geht“ mit `hefte = 3`, `preis = 2`, `versand = 4`. Vier Knöpfe wählen den Ausdruck in Zeile 10: `hefte*preis + versand` (10), `versand + hefte*preis` (10), `(hefte + versand) * preis` (14), `hefte*preis + versand - 1` (9). Zeile 10 ist gelb.
-- Darunter die Schritte der Auswertung untereinander, die neueste gelb, mit einer grauen Erklärung dahinter. Darunter ein Satz der Seite und die Ausgabe des Programms, zum Beispiel `Gesamtpreis: 10`. Die Ausgabe erscheint erst nach dem letzten Schritt.
 - Am Ende „Teste dich“ mit drei Fragen: `a := 5`, `a = a*2 + 1`; `fmt.Println("Summe:", 2+3*4)`; `fmt.Println("x"+"y", "z")`. Die Auflösungen: 11; `Summe: 14`; `xy z`.
 
 ### Handgriffe
@@ -175,14 +175,14 @@ Reiter: bezeichner
 
 ### Aufbau der Darstellung
 
-- Der Text erklärt Programmelement, Bezeichner und Deklaration und die zwei Regeln: erstes Zeichen Buchstabe oder Unterstrich, danach Buchstaben, Ziffern und Unterstrich. Buchstaben aus Unicode wie ä, ö, ü und ß sind erlaubt. Go unterscheidet Groß- und Kleinbuchstaben. In den Programmen des Kurses beginnen Bezeichner klein. Was ein großer Anfangsbuchstabe bewirkt, erklärt die Seite nicht.
-- Der Teil „Schlüsselwörter“ nennt die 25 Schlüsselwörter als Liste. Vier davon kennt der Student aus der Lektion: `package`, `import`, `func`, `var`.
-- Unter „Ausprobieren: sieben Namen“ sieben Knöpfe. Jedes Programm hat in Zeile 6 `var <Name> int = 5` und in Zeile 7 `fmt.Println(<Name>)`:
+- Zuerst, gleich unter der Überschrift des Schritts, „Ausprobieren: sieben Namen“ mit einer kurzen Einleitung. Darin sieben Knöpfe. Jedes Programm hat in Zeile 6 `var <Name> int = 5` und in Zeile 7 `fmt.Println(<Name>)`:
   - `alter2`, `mein_name`, `größe`: zulässig, Ausgabe 5.
   - `2alter`: `.\main.go:6:6: syntax error: unexpected literal 2, expected name` und eine Folgemeldung zu Zeile 7.
   - `mein-name`: `.\main.go:6:10: syntax error: unexpected -, expected type`.
   - `func`: `.\main.go:6:6: syntax error: unexpected keyword func, expected name` und die Folgemeldung `.\main.go:7:18: syntax error: unexpected ), expected (`. Hinter `func` erwartet der Compiler die öffnende Klammer einer Funktion und findet `)`.
   - `preis`, ausgegeben als `Preis`: `declared and not used: preis` und `undefined: Preis`.
+- Nach der Demo unter „Die Regeln für Bezeichner“: Der Text erklärt Programmelement, Bezeichner und Deklaration und die zwei Regeln: erstes Zeichen Buchstabe oder Unterstrich, danach Buchstaben, Ziffern und Unterstrich. Buchstaben aus Unicode wie ä, ö, ü und ß sind erlaubt. Go unterscheidet Groß- und Kleinbuchstaben. In den Programmen des Kurses beginnen Bezeichner klein. Was ein großer Anfangsbuchstabe bewirkt, erklärt die Seite nicht.
+- Der Teil „Schlüsselwörter“ nennt die 25 Schlüsselwörter als Liste. Vier davon kennt der Student aus der Lektion: `package`, `import`, `func`, `var`.
 - Am Ende „Teste dich“ mit einer Frage: Welche von `zahl_1`, `1zahl`, `var`, `über`, `preisInEuro`, `a b` sind zulässig? Die Auflösung: `zahl_1`, `über`, `preisInEuro`.
 
 ### Handgriffe
@@ -200,14 +200,14 @@ Reiter: fehler
 
 ### Aufbau der Darstellung
 
-- Ein Satz sagt, dass der Compiler bei Fehlern das Programm nicht übersetzt und oft mehrere Meldungen untereinander ausgibt. Eine spätere Meldung ist manchmal nur eine Folge einer früheren, wie in Schritt 5 bei `2alter`. Man beginnt mit der ersten Meldung.
-- Darunter steht eine Meldung als Beispiel. Eine Liste erklärt ihre Teile: Datei, Zeile, Spalte und den Text. Die Spalte zählt Bytes vom Zeilenanfang, nicht Zeichen: Ein Tabulator, eine Ziffer und ein Buchstabe ohne Umlaut zählen je eins, ein Umlaut wie ä und das ß je zwei. Der Fehler steht an der genannten Stelle oder kurz davor.
-- Der Teil „Ein Zeilenumbruch mit Bedeutung“ sagt, dass eine öffnende Klammer nie am Anfang einer neuen Zeile steht, weil Go am Zeilenende selbst ein Semikolon setzt.
-- Der Teil „Fehler ohne Meldung“ sagt, dass der Compiler falsche Rechnungen nicht findet.
-- Unter „Ausprobieren“ drei Knöpfe für drei Programme, jedes in drei Stufen: lesen, übersetzen, korrigieren. Bei „übersetzen“ ist die gemeldete Zeile gelb, die Meldung steht im roten Kasten.
+- Zuerst, gleich unter der Überschrift des Schritts, „Ausprobieren: drei Programme mit je einem Fehler“ mit einer kurzen Einleitung. Darin drei Knöpfe für drei Programme, jedes in drei Stufen: lesen, übersetzen, korrigieren. Bei „übersetzen“ ist die gemeldete Zeile gelb, die Meldung steht im roten Kasten.
   - A: Monate. `fmt.Println("Monate:" monate)` ohne Komma. Meldung `.\main.go:8:24: syntax error: unexpected name monate in argument list; possibly missing comma or )`. Korrigiert: `Monate: 228`.
   - B: Text und Zahl. `fmt.Println("Monate: " + monate)`. Meldung `.\main.go:8:14: invalid operation: "Monate: " + monate (mismatched types untyped string and int)`. Korrigiert mit zwei Argumenten: `Monate: 228`.
   - C: Klammer. `func main()` in Zeile 5, `{` allein in Zeile 6. Meldung `.\main.go:6:1: syntax error: unexpected semicolon or newline before {`. Korrigiert: `Jahre: 19`.
+- Nach der Demo unter „Die Meldung des Compilers“: Ein Satz sagt, dass der Compiler bei Fehlern das Programm nicht übersetzt und oft mehrere Meldungen untereinander ausgibt. Eine spätere Meldung ist manchmal nur eine Folge einer früheren, wie in Schritt 5 bei `2alter`. Man beginnt mit der ersten Meldung.
+- Darunter steht eine Meldung als Beispiel. Eine Liste erklärt ihre Teile: Datei, Zeile, Spalte und den Text. Die Spalte zählt Bytes vom Zeilenanfang, nicht Zeichen: Ein Tabulator, eine Ziffer und ein Buchstabe ohne Umlaut zählen je eins, ein Umlaut wie ä und das ß je zwei. Der Fehler steht an der genannten Stelle oder kurz davor.
+- Der Teil „Ein Zeilenumbruch mit Bedeutung“ sagt, dass eine öffnende Klammer nie am Anfang einer neuen Zeile steht, weil Go am Zeilenende selbst ein Semikolon setzt.
+- Der Teil „Fehler ohne Meldung“ sagt, dass der Compiler falsche Rechnungen nicht findet.
 - Am Ende „Teste dich“ mit zwei Fragen: die Meldung `declared and not used: summe`, und ein Programm für 2 Tickets zu 8 Euro mit 3 Euro Gebühr je Ticket, das mit `anzahl*preis + gebuehr` und `fmt.Println("Kosten:", kosten)` ohne Meldung `Kosten: 19` statt 22 ausgibt.
 
 ### Handgriffe

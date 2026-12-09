@@ -11,7 +11,7 @@ Für alle Schritte gilt:
 - Der Index beginnt bei 0. Das letzte Element hat den Index `len(a)-1`. Ein Element `a[i]` heißt indizierte Variable und lässt sich lesen und zuweisen wie jede Variable.
 - `for i, v := range a` liefert den Index `i` vom Typ `int` und in `v` eine Kopie des Elements. Beide gelten nur im Schleifenrumpf. Eine Zuweisung an `v` ändert das Array nicht.
 - Die Lektion verwendet eigene Beispiele statt der Beispiele des Kurstexts. Die Lottozahlen, das Array mit 11, 22, 33 und 44 und das Array mit 8, −5, 14 und 3 nennt nur der Reiter „Bezug zum Kurstext“.
-- Zweidimensionale Arrays (Abschnitt 6.3) und Slices (Abschnitt 6.4) kommen in den Schritten nicht vor. Der Reiter „Bezug zum Kurstext“ nennt sie, die Slices in einem Kasten „Ausblick“. Zu Abschnitt 6.3 folgt eine eigene Lektion. Fragt ein Student danach, verweist der Kurslotse auf diese Abschnitte im Kurstext.
+- Zweidimensionale Arrays (Abschnitt 6.3) und Slices (Abschnitt 6.4) kommen in den Schritten nicht vor. Der Reiter „Bezug zum Kurstext“ nennt sie, die Slices in einem Kasten „Ausblick“. Zu Abschnitt 6.3 gibt es die eigene Lektion „Zweidimensionale Arrays“, mit Link unter „Nächste Schritte“ und im Reiter „Bezug zum Kurstext“. Fragt ein Student danach, verweist der Kurslotse auf diese Abschnitte im Kurstext.
 - Was im Kurstext steht, die Lektion aber auslässt: das Literal über mehrere Zeilen mit einem Komma am Ende, ein Literal mit Variablen, das Array der Länge 0, Index-Positionen im Literal wie `[8]int{5, 2: 8, 4: -2}`, `for range a` ohne Variablen und die range-Klausel über eine ganze Zahl, `for i := range 10`, seit Go 1.22.
 - Jeder Schritt 1 bis 5 hat drei Teile: zuerst „Ausprobieren“ mit der Demo und einer kurzen Einleitung, dann die Unterweisung, die erklärt, was die Demo gezeigt hat, zuletzt der blaue Kasten „Teste dich“ mit zwei oder drei Fragen und aufklappbarer Auflösung. Die Fragen nehmen andere Werte als Unterweisung und Demo.
 - Die Programme verwenden nur, was bis zu dieser Lektion eingeführt ist: Variablen, Konstanten, Zuweisungen, `if`, `switch`, beide Formen von `for` und `break`. Funktionen, Slices und `append` kommen nicht vor.
@@ -231,7 +231,7 @@ Reiter: ausprobieren
   - „Bonuspunkte“: `for i := range punkte { punkte[i] += 2 }`. Ausgabe `[20 27 11 32 24 16]`.
   - „Länge aus einer Variable“: `n := 6`, `var punkte [n]int`, `fmt.Println(n, punkte)`. Go übersetzt das Programm nicht und meldet in Zeile 7 `invalid array length n`.
 - Im Editorlotsen lässt sich das Programm ändern und ausführen. Auf GitHub Pages zeigt der Kasten das Programm und die festgehaltene Ausgabe, dazu die Knöpfe „Diese Lektion im Editorlotsen öffnen“ und „Dieses Programm kopieren“.
-- Unter „Nächste Schritte“ stehen: die nächste Lektion „Speichermodell: Arrays“, danach die Programmierübung „Sortieren mit Bubble Sort“ und das Quiz zu den Arrays.
+- Unter „Nächste Schritte“ stehen: die nächste Lektion „Speichermodell: Arrays“, die Lektion „Zweidimensionale Arrays“ für ein Array aus Arrays, danach die Programmierübung „Sortieren mit Bubble Sort“ und das Quiz zu den Arrays.
 
 ### Handgriffe
 
@@ -261,7 +261,7 @@ Reiter: kurstext
   - 6 Quiz: 6, 6.1 und 6.2, Seiten 151–159.
   - 7 Selbst ausprobieren: 6.2, Seiten 156–159; 4.7, Seiten 109–111; 4.2.1, Seiten 54–57.
 - Ein gelber Kasten „Ausblick: Slices“: Ein Slice ist ein Array, dessen Länge wachsen kann. Der Kurstext zeigt Slices nur in Abschnitt 6.4, Seite 162. Alle Beispiele des Kurses verwenden Arrays.
-- Unter „Wo das Thema im Kurstext noch vorkommt“: 2.2, Seiten 8–10, zusammengesetzte Typen; 4.6.2.1, Seiten 105–107, Index bei Strings; 6.1, Seiten 154–155, Arrays im Speicher mit Link auf „Speichermodell: Arrays“; 6.3, Seiten 160–162, höherdimensionale Arrays, eine eigene Lektion folgt; 6.4, Seite 162, Slices; 7.2, Seiten 169–170, Array als Argument.
+- Unter „Wo das Thema im Kurstext noch vorkommt“: 2.2, Seiten 8–10, zusammengesetzte Typen; 4.6.2.1, Seiten 105–107, Index bei Strings; 6.1, Seiten 154–155, Arrays im Speicher mit Link auf „Speichermodell: Arrays“; 6.3, Seiten 160–162, höherdimensionale Arrays mit Link auf „Zweidimensionale Arrays“; 6.4, Seite 162, Slices; 7.2, Seiten 169–170, Array als Argument.
 
 ### Handgriffe
 

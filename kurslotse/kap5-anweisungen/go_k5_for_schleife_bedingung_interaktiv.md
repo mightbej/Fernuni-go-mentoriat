@@ -11,7 +11,7 @@ Für alle Schritte gilt:
 - Die Abbruchbedingung ist die Negation der Schleifenbedingung. Wird sie nie erfüllt, ist es eine Endlosschleife.
 - Die Bedingung steht ohne runde Klammern, die geschweiften Klammern sind Pflicht, die öffnende steht in derselben Zeile wie `for`. Ein Schlüsselwort `while` gibt es in Go nicht.
 - Der Student kennt `if` und `switch` aus den Lektionen 4 und 5, `/`, `%` und Vergleiche aus Kapitel 4, `+=`, `/=`, `++` und `--` aus der Lektion „Zuweisungen“. Die for-Klausel kommt erst in der nächsten Lektion, `break` in Lektion 8. Die Programme der Lektion verwenden außer der for-Anweisung mit Bedingung nur Bekanntes, `float64(i)` aus der Lektion „Typkonvertierung“ eingeschlossen, und lesen keine Eingabe.
-- Jeder Schritt 1 bis 5 hat drei Teile: zuerst die Unterweisung, dann „Ausprobieren“ mit der Demo, zuletzt der blaue Kasten „Teste dich“ mit zwei Fragen und aufklappbarer Auflösung. Die Fragen nehmen andere Werte als Unterweisung und Demo.
+- Jeder Schritt 1 bis 5 hat drei Teile: seit dem Umbau vom 2026-12-09 zuerst „Ausprobieren“ mit der Demo und einer kurzen Einleitung, dann die Unterweisung, zuletzt der blaue Kasten „Teste dich“ mit zwei Fragen und aufklappbarer Auflösung. Die Fragen nehmen andere Werte als Unterweisung und Demo.
 - Die Listings des Kurstexts (5.4 wiederholte Eingabe, 5.5 größter gemeinsamer Teiler) nennt nur der letzte Reiter. Die Lektion arbeitet mit eigenen Beispielen.
 - Auf der Seite läuft kein Go. Der Browser rechnet. Alle Programme, Ausgaben und Meldungen sind mit Go 1.26 nachgeprüft. Die Demos zeigen Meldungen des Compilers ohne Zeilen- und Spaltennummer.
 - Welche Aufgaben die Klausur stellt, ist nicht bekannt. Verbindlich sind der Kurstext und Moodle der FernUniversität.
@@ -51,7 +51,7 @@ Reiter: worum
 
 - Zu sehen ist eine Karte mit Text. Eine Demo gibt es hier nicht.
 - Der Text sagt: Bisher läuft jede Zeile höchstens einmal, `if` und `switch` wiederholen nichts. Die Wiederholungsanweisung, kurz Schleife, führt einen Block aus, solange eine Bedingung erfüllt ist. In Go beginnt jede Schleife mit `for`, es gibt drei Arten. Diese Lektion zeigt die for-Anweisung mit Bedingung, die nächste die for-Klausel, die dritte Art kommt bei den Arrays. Am Ende berechnet der Student die Ziffernsumme einer Zahl.
-- Eine Liste nennt die sieben Schritte der Lektion.
+- Unter „Wie die Lektion vorgeht“ sagt ein Satz, dass in jedem Schritt mit Demo zuerst ausprobiert wird, danach erklärt der Text, was der Student gesehen hat, und „Teste dich“ fragt es ab. Darunter nennt eine Liste die sieben Schritte der Lektion.
 - Ein gelber Kasten sagt, dass auf der Seite kein Go läuft.
 
 ### Handgriffe
@@ -69,11 +69,11 @@ Reiter: form
 
 ### Aufbau der Darstellung
 
-- Ein Codeblock zeigt das Schema `for Bedingung {`, `Anweisungen`, `}`.
+- Zuerst, gleich unter der Überschrift des Schritts, „Ausprobieren: was Go annimmt“ mit einer kurzen Einleitung. Darin fünf Knöpfe für die Zeile mit `for`: `for n > 0 {`, `for (n > 0) {`, `while n > 0 {`, `for n {` und „{ in der nächsten Zeile“. Das Programm hat sonst die Zeilen `n := 3`, `fmt.Println(n)`, `n--` und `}` und soll 3, 2 und 1 ausgeben.
+- Darunter das Programm, die Ausgabe oder die Meldung des Compilers und ein Kasten mit der Erklärung. Ausgaben: zweimal `3`, `2`, `1`. Meldungen: bei `while` `syntax error: unexpected name n at end of statement` und als Folge `syntax error: non-declaration statement outside function body`, bei `for n {` `non-boolean condition in for statement`, bei der Klammer in der nächsten Zeile `syntax error: unexpected {, expected for loop condition`.
+- Nach der Demo unter „Bedingung und Rumpf“: Ein Codeblock zeigt das Schema `for Bedingung {`, `Anweisungen`, `}`.
 - Zwei Listen erklären Schleifenbedingung und Schleifenrumpf sowie Schleifendurchlauf, Abbruchbedingung (zu `n > 0` gehört `n <= 0`) und Endlosschleife.
 - Der Teil „Was Go bei der Schreibweise verlangt“ nennt vier Regeln wie bei der if-Anweisung: keine runden Klammern (erlaubt, `gofmt` entfernt sie), Typ `bool`, geschweifte Klammern Pflicht und die öffnende in derselben Zeile, kein `while`.
-- Unter „Ausprobieren: was Go annimmt“ fünf Knöpfe für die Zeile mit `for`: `for n > 0 {`, `for (n > 0) {`, `while n > 0 {`, `for n {` und „{ in der nächsten Zeile“. Das Programm hat sonst die Zeilen `n := 3`, `fmt.Println(n)`, `n--` und `}` und soll 3, 2 und 1 ausgeben.
-- Darunter das Programm, die Ausgabe oder die Meldung des Compilers und ein Kasten mit der Erklärung. Ausgaben: zweimal `3`, `2`, `1`. Meldungen: bei `while` `syntax error: unexpected name n at end of statement` und als Folge `syntax error: non-declaration statement outside function body`, bei `for n {` `non-boolean condition in for statement`, bei der Klammer in der nächsten Zeile `syntax error: unexpected {, expected for loop condition`.
 - Am Ende des Schritts steht der blaue Kasten „Teste dich“ mit zwei Fragen: Abbruchbedingung zu `zahl >= 10`? `zahl < 10`. Übersetzt Go `fertig := false`, `for !fertig { fertig = true }`, `fmt.Println(fertig)`? Ja, Ausgabe `true`.
 
 ### Handgriffe
@@ -91,10 +91,10 @@ Reiter: ablauf
 
 ### Aufbau der Darstellung
 
-- Eine Liste beschreibt den Ablauf: erst prüfen, bei `true` den Rumpf einmal ausführen und zurück zur Bedingung, bei `false` hinter der schließenden Klammer weiter.
-- Ein Absatz sagt: Endet die Schleife, prüft Go einmal öfter, als der Rumpf läuft, bei drei Durchläufen viermal. Wie oft der Rumpf läuft, ergibt sich erst beim Ausführen. Der Rumpf muss eine Variable der Bedingung ändern.
-- Unter „Ausprobieren: Zeile für Zeile“ drei Knöpfe für drei Programme: „Herunterzählen“ (`n := 3`, `for n > 0`, Ausgabe `3`, `2`, `1`, `Ende`), „Verdoppeln“ (`x := 5`, `for x < 100`, `x *= 2`, Ausgabe `160` nach fünf Durchläufen) und „Stellen zählen“ (`zahl := 2026`, `zahl /= 10`, `stellen++`, Ausgabe `4`).
+- Zuerst, gleich unter der Überschrift des Schritts, „Ausprobieren: Zeile für Zeile“ mit einer kurzen Einleitung. Darin drei Knöpfe für drei Programme: „Herunterzählen“ (`n := 3`, `for n > 0`, Ausgabe `3`, `2`, `1`, `Ende`), „Verdoppeln“ (`x := 5`, `for x < 100`, `x *= 2`, Ausgabe `160` nach fünf Durchläufen) und „Stellen zählen“ (`zahl := 2026`, `zahl /= 10`, `stellen++`, Ausgabe `4`).
 - Darunter das Programm mit Zeilennummern, hinter der Zeile mit `for` eine grüne oder rote Marke mit dem Ergebnis der letzten Prüfung, die Knöpfe „Nächster Schritt“, „Einen Schritt zurück“ und „Von vorn“, die Variablen als Kästen, die Zähler „Prüfungen der Bedingung bisher“ und „Schleifendurchläufe bisher“, ein Kasten mit dem Text zum Schritt und die Ausgabe.
+- Nach der Demo unter „Prüfen und wiederholen“: Eine Liste beschreibt den Ablauf: erst prüfen, bei `true` den Rumpf einmal ausführen und zurück zur Bedingung, bei `false` hinter der schließenden Klammer weiter.
+- Ein Absatz sagt: Endet die Schleife, prüft Go einmal öfter, als der Rumpf läuft, bei drei Durchläufen viermal. Wie oft der Rumpf läuft, ergibt sich erst beim Ausführen. Der Rumpf muss eine Variable der Bedingung ändern.
 - Am Ende des Schritts steht der blaue Kasten „Teste dich“ mit zwei Fragen: `k := 4`, `for k > 1 { k -= 2 }`, `fmt.Println(k)`: drei Prüfungen, zwei Durchläufe, Ausgabe `0`. `x := 1`, `for x < 20 { x *= 3 }`: Ausgabe `27`.
 
 ### Handgriffe
@@ -113,11 +113,11 @@ Reiter: varianten
 
 ### Aufbau der Darstellung
 
+- Zuerst, gleich unter der Überschrift des Schritts, „Ausprobieren: null Durchläufe oder einer“ mit einer kurzen Einleitung. Darin drei Programme, die Stellen zählen: „zahl := 0, ohne Flag“ (Ausgabe `0`, falsch), „zahl := 0, mit Flag“ (Ausgabe `1`), „zahl := 507, mit Flag“ (Ausgabe `3`). Aufbau der Demo wie in Schritt 2.
 - „Kein einziger Durchlauf“: Ergibt die Bedingung schon bei der ersten Prüfung `false`, läuft der Rumpf nie. „Stellen zählen“ meldet für 0 null Stellen. Ein Programm, das bis zur Eingabe 0 liest, braucht deshalb einen Anfangswert ungleich 0.
 - „Mindestens ein Durchlauf“: do-while-Schleife in Java und C++, repeat-until-Schleife in Pascal, beide gibt es in Go mit Absicht nicht. Ein Codeblock zeigt die Flag-Variable `ersterLauf := true` mit `for ersterLauf || zahl > 0` und `ersterLauf = false` im Rumpf. Der Text erklärt, dass Go den rechten Teil bei `true` links nicht auswertet. Eine solche boolesche Variable heißt auf Englisch flag.
 - „Ohne Bedingung“: `for { … }` gilt als `true`, eine Endlosschleife mit Absicht, verlassen mit `break` aus der Lektion „Die break-Anweisung“.
 - „Die gleiche Schleife in anderen Sprachen“: In Java, C++ und Python heißt sie while-Schleife. Ein Codeblock zeigt die Schleife aus Schritt 1 in Java.
-- Unter „Ausprobieren: null Durchläufe oder einer“ drei Programme, die Stellen zählen: „zahl := 0, ohne Flag“ (Ausgabe `0`, falsch), „zahl := 0, mit Flag“ (Ausgabe `1`), „zahl := 507, mit Flag“ (Ausgabe `3`). Aufbau der Demo wie in Schritt 2.
 - Am Ende des Schritts steht der blaue Kasten „Teste dich“ mit zwei Fragen: `summe := 0`, `i := 10`, `for i < 5 { … }`: Ausgabe `0`, kein Durchlauf. Was ändert die Flag-Variable bei `zahl := 45`? Nichts, zwei Durchläufe, Ausgabe `2`.
 
 ### Handgriffe
@@ -136,8 +136,8 @@ Reiter: fallstricke
 
 ### Aufbau der Darstellung
 
-- Drei Teile: „Die Variable ändert sich nicht“ (Endlosschleife, im Terminal mit Strg und C beenden), „Die Bedingung liegt um eins daneben“ (`n >= 0` statt `n > 0` ein Durchlauf zu viel, `<` statt `<=` einer zu wenig) und „Die Variable im Rumpf neu deklariert“ (`n := n - 1` deklariert eine neue Variable, die nur im Rumpf gilt; bleibt sie ungenutzt, meldet Go `declared and not used`). Link auf Schritt 3 der Lektion „Variablen“.
-- Unter „Ausprobieren: drei fehlerhafte Schleifen“ drei Programme, die 3, 2, 1 und „Ende“ ausgeben sollen: „n-- fehlt“ (Endlosschleife, gibt immer 3 aus), „n >= 0“ (gibt 3, 2, 1, 0 und Ende aus) und „n := n - 1 im Rumpf“ (Endlosschleife, gibt immer 2 aus; ein Kasten „n (Rumpf)“ zeigt die neue Variable). Bei einer Endlosschleife hält die Demo nach drei Durchläufen an und nennt die Abhilfe.
+- Zuerst, gleich unter der Überschrift des Schritts, „Ausprobieren: drei fehlerhafte Schleifen“ mit einer kurzen Einleitung. Darin drei Programme, die 3, 2, 1 und „Ende“ ausgeben sollen: „n-- fehlt“ (Endlosschleife, gibt immer 3 aus), „n >= 0“ (gibt 3, 2, 1, 0 und Ende aus) und „n := n - 1 im Rumpf“ (Endlosschleife, gibt immer 2 aus; ein Kasten „n (Rumpf)“ zeigt die neue Variable). Bei einer Endlosschleife hält die Demo nach drei Durchläufen an und nennt die Abhilfe.
+- Nach der Demo unter „Fehler beim Ausführen“: Drei Teile: „Die Variable ändert sich nicht“ (Endlosschleife, im Terminal mit Strg und C beenden), „Die Bedingung liegt um eins daneben“ (`n >= 0` statt `n > 0` ein Durchlauf zu viel, `<` statt `<=` einer zu wenig) und „Die Variable im Rumpf neu deklariert“ (`n := n - 1` deklariert eine neue Variable, die nur im Rumpf gilt; bleibt sie ungenutzt, meldet Go `declared and not used`). Link auf Schritt 3 der Lektion „Variablen“.
 - Am Ende des Schritts steht der blaue Kasten „Teste dich“ mit zwei Fragen: `i := 1`, `for i < 5` soll 1 bis 5 ausgeben, gibt aber 1 bis 4 aus, richtig ist `i <= 5`. `zahl := zahl / 10` im Rumpf: Go meldet `declared and not used: zahl`; mit `zahl /= 10` gibt das Programm 13 aus.
 
 ### Handgriffe
@@ -156,9 +156,9 @@ Reiter: praxis
 
 ### Aufbau der Darstellung
 
-- Eine Liste nennt fünf Faustregeln: die Prüffrage stellen (welche Anweisung im Rumpf macht die Bedingung irgendwann `false`?); mit `>` oder `<` vergleichen, nicht mit `!=`, wenn die Variable in Schritten über die Grenze springen kann; eine errechnete Kommazahl nie mit `!=` prüfen (Link auf die Lektion „Gleitkommazahlen“); den Grenzfall durchspielen, etwa 0 oder eine negative Zahl; wer zählt, nimmt die for-Klausel der nächsten Lektion.
-- Unter „Ausprobieren: Endet die Schleife?“ fünf Knöpfe: „n -= 2 mit n != 0“ (endet nie, 3, 1, -1, -3 …), „n -= 2 mit n > 0“ (drei Durchläufe, 3, 1, -1), „x += 0.1 mit x != 1.0“ (endet nie, nach zehn Durchläufen 0.9999999999999999), „x += 0.1 mit x < 1.0“ (elf Durchläufe, zuletzt 1.0999999999999999) und „mit ganzer Zahl zählen“ (zehn Durchläufe, `float64(i) / 10` gibt 0.1 bis 1 aus).
+- Zuerst, gleich unter der Überschrift des Schritts, „Ausprobieren: Endet die Schleife?“ mit einer kurzen Einleitung. Darin fünf Knöpfe: „n -= 2 mit n != 0“ (endet nie, 3, 1, -1, -3 …), „n -= 2 mit n > 0“ (drei Durchläufe, 3, 1, -1), „x += 0.1 mit x != 1.0“ (endet nie, nach zehn Durchläufen 0.9999999999999999), „x += 0.1 mit x < 1.0“ (elf Durchläufe, zuletzt 1.0999999999999999) und „mit ganzer Zahl zählen“ (zehn Durchläufe, `float64(i) / 10` gibt 0.1 bis 1 aus).
 - Darunter stehen „Endet die Schleife?“, die Zahl der Durchläufe, die Ausgabe (bei einer Endlosschleife die ersten zwölf Zeilen) und eine Erklärung. Die Ausgaben stammen aus Läufen mit Go.
+- Nach der Demo unter „Faustregeln“: Eine Liste nennt fünf Faustregeln: die Prüffrage stellen (welche Anweisung im Rumpf macht die Bedingung irgendwann `false`?); mit `>` oder `<` vergleichen, nicht mit `!=`, wenn die Variable in Schritten über die Grenze springen kann; eine errechnete Kommazahl nie mit `!=` prüfen (Link auf die Lektion „Gleitkommazahlen“); den Grenzfall durchspielen, etwa 0 oder eine negative Zahl; wer zählt, nimmt die for-Klausel der nächsten Lektion.
 - Am Ende des Schritts steht der blaue Kasten „Teste dich“ mit zwei Fragen: `k := 10`, `for k != 0 { k -= 3 }` endet nie (7, 4, 1, -2 …). `for summe < 50` mit `zaehler++` im Rumpf endet nie, weil nichts `summe` ändert.
 
 ### Handgriffe

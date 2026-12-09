@@ -6,6 +6,7 @@ Die Seite hat elf Reiter: Wo wir stehen, Worum es geht, die Schritte 1 bis 8 und
 
 Für alle Schritte gilt:
 
+- Jeder Schritt mit Demo hat seit dem Umbau vom 2026-12-09 drei Teile: zuerst „Ausprobieren“ mit der Demo und einer kurzen Einleitung, dann die Unterweisung, zuletzt den blauen Kasten „Teste dich“.
 - Ein Wert vom Typ `string` ist im Speicher eine Folge von Bytes. Ein ASCII-Zeichen belegt ein Byte, jedes andere Unicode-Zeichen zwei bis vier Bytes, nach dem Format UTF-8.
 - `len(s)` liefert die Zahl der Bytes, nicht die Zahl der Zeichen. `s[i]` liefert ein einzelnes Byte vom Typ `byte`, keinen String.
 - Schritt 2, 3 und 6 zeigen denselben String `s`. Was der Student in einem dieser Schritte einstellt, steht in den anderen wieder da. Zu Beginn ist `s` der String `"Abo"`.
@@ -45,7 +46,7 @@ Reiter: worum
 
 - Zu sehen ist eine Karte mit Text. Eine Demo gibt es hier nicht.
 - Der Text erklärt: Ein String ist eine Folge von Zeichen beliebiger Länge, im Speicher eine Reihe von Bytes. Seine Größe ist anders als bei `byte` oder `int` nicht fest.
-- Eine Liste nennt die acht Schritte der Lektion. Ein Satz sagt, dass Schritt 2, 3 und 6 denselben String zeigen.
+- Unter „Wie die Lektion vorgeht“ sagt ein Satz, dass in jedem Schritt mit Demo zuerst ausprobiert wird, danach erklärt der Text, was der Student gesehen hat, und „Teste dich“ fragt es ab. Darunter nennt eine Liste die acht Schritte der Lektion. Ein Satz sagt, dass Schritt 2, 3 und 6 denselben String zeigen.
 - Ein gelber Kasten sagt, dass auf der Seite kein Go läuft.
 
 ### Handgriffe
@@ -63,16 +64,16 @@ Reiter: literale
 
 ### Aufbau der Darstellung
 
-- Der Text erklärt das interpretierte String-Literal in doppelten Anführungszeichen. Darin ist der Backslash das Escape-Zeichen, Backslash und folgendes Zeichen bilden eine Escape-Sequenz, im Wert steht dafür ein Zeichen.
+- Zuerst, gleich unter der Überschrift des Schritts, „Ausprobieren: vom Literal zum Wert“ mit einer kurzen Einleitung. Darin zwei Knöpfe für die Form, „interpretiert "…"“ und „roh `…`“, daneben ein Eingabefeld zwischen den festen Begrenzern und der Knopf „lesen“. Darunter sieben Knöpfe mit Beispielen: `"Zeile 1\nZeile 2"`, `"Name\tOrt"`, `"Er sagte \"Hallo\""`, `"T\u00fcr"`, `"C:\\neu\\tabelle.txt"`, `"C:\neu\tabelle.txt"` und `` `C:\neu\tabelle.txt` ``.
+- Ein Kasten darunter sagt, ob Go das Literal übersetzt, und warum. Er ist rot umrandet, wenn nicht. Darunter steht schwarz hinterlegt, was `fmt.Println(s)` ausgibt, und eine Anzeige mit der Zahl der Zeichen im Literal, der Zahl der Zeichen im Wert, `len(s)` und den Escape-Sequenzen.
+- Das vierte Beispiel `"T\u00fcr"` zeigt, wie aus `\u00fc` das ü wird. Das sechste Beispiel `"C:\neu\tabelle.txt"` ist ein Fallstrick: `\n` und `\t` werden zu Zeilenumbruch und Tabulator. Ausgabe in zwei Zeilen: `C:` und `eu`, Tabulator, `abelle.txt`.
+- Nach der Demo unter „Zwei Formen“: Der Text erklärt das interpretierte String-Literal in doppelten Anführungszeichen. Darin ist der Backslash das Escape-Zeichen, Backslash und folgendes Zeichen bilden eine Escape-Sequenz, im Wert steht dafür ein Zeichen.
 - Eine Tabelle nennt vier Escape-Sequenzen: `\n` Zeilenumbruch, `\t` Tabulator, `\\` Backslash, `\"` Anführungszeichen. Ein Satz nennt `\a`, `\b`, `\f`, `\r` und `\v`.
 - Der Teil „Zeichen über ihre Nummer“: Jedes Zeichen hat im Zeichensatz Unicode eine Nummer, Schritt 3 erklärt ihn genauer. Im interpretierten Literal steht die Nummer hexadezimal mit vier Ziffern hinter `\u` oder mit acht Ziffern hinter `\U`, vorn mit Nullen aufgefüllt. Das ü hat die Nummer fc, `"T\u00fcr"` ist derselbe String wie `"Tür"`. Der Smiley 😀 hat die Nummer 1f600 und braucht `\U`: `"\U0001f600"`.
 - Ein Absatz nennt `\x` mit zwei Hexadezimalziffern und `\` mit drei Oktalziffern, die ein einzelnes Byte über seine Nummer angeben: `"\x41"` und `"\101"` ergeben beide `"A"`. Der Kurstext zeigt diese beiden Formen nicht, die Demo liest sie nicht. Trägt der Student sie in die Demo ein, sagt die Demo: Go übersetzt das Literal, die Demo liest diese Escape-Sequenz nicht und zeigt deshalb keinen Wert. Das gilt für \x41, \101 und \0.
 - Mit manchen Zeichen beginnt keine Escape-Sequenz, zum Beispiel mit d. Folgt ein solches Zeichen auf den Backslash, übersetzt Go das Programm nicht. Bei `"C:\daten"` meldet der Compiler `unknown escape`.
 - Der Text erklärt das rohe String-Literal in Backquotes: keine Escape-Sequenzen, jedes Zeichen kommt so in den Wert, wie es dasteht, nur der Backquote selbst nicht; es darf über mehrere Zeilen gehen. Ein gelber Kasten sagt, wie man den Backquote auf einer deutschen Tastatur tippt.
 - Ein Satz sagt: Dem Wert sieht man nicht an, aus welchem Literal er stammt, wie bei `65` und `0x41`.
-- Unter „Ausprobieren: vom Literal zum Wert“ zwei Knöpfe für die Form, „interpretiert "…"“ und „roh `…`“, daneben ein Eingabefeld zwischen den festen Begrenzern und der Knopf „lesen“. Darunter sieben Knöpfe mit Beispielen: `"Zeile 1\nZeile 2"`, `"Name\tOrt"`, `"Er sagte \"Hallo\""`, `"T\u00fcr"`, `"C:\\neu\\tabelle.txt"`, `"C:\neu\tabelle.txt"` und `` `C:\neu\tabelle.txt` ``.
-- Ein Kasten darunter sagt, ob Go das Literal übersetzt, und warum. Er ist rot umrandet, wenn nicht. Darunter steht schwarz hinterlegt, was `fmt.Println(s)` ausgibt, und eine Anzeige mit der Zahl der Zeichen im Literal, der Zahl der Zeichen im Wert, `len(s)` und den Escape-Sequenzen.
-- Das vierte Beispiel `"T\u00fcr"` zeigt, wie aus `\u00fc` das ü wird. Das sechste Beispiel `"C:\neu\tabelle.txt"` ist ein Fallstrick: `\n` und `\t` werden zu Zeilenumbruch und Tabulator. Ausgabe in zwei Zeilen: `C:` und `eu`, Tabulator, `abelle.txt`.
 - Am Ende des Schritts der blaue Kasten „Teste dich“ mit zwei Fragen: Wie viele Bytes hat der Wert von `"x\\ny"`? 4. Wie schreibt man `Pfad: "D:\daten"` als rohes Literal? `` `Pfad: "D:\daten"` ``.
 
 ### Handgriffe
@@ -91,14 +92,14 @@ Reiter: bytes
 
 ### Aufbau der Darstellung
 
-- Der Text erklärt: Im Speicher ist ein String eine Reihe von Bytes. Bei ASCII-Zeichen belegt jedes Zeichen ein Byte mit seiner Nummer, `"Abo"` hat die Bytes 65, 98 und 111. Der leere String hat kein Byte.
-- Der Teil „Die Länge mit len“: `len` liefert die Länge in Bytes als `int`, `len("Abo")` ist 3.
-- Der Teil „Ein Byte mit dem Index-Ausdruck“: `s[i]` liefert ein Byte vom Typ `byte`, Index von 0 bis n − 1. Ein Codeblock mit `var s string = "Abo"`, `len(s)` gleich 3, `s[0], s[2]` gleich `65 111`, `fmt.Printf("%c\n", s[0])` gleich `A`.
-- Zwei Sätze: `var x string = s[0]` übersetzt Go nicht, Meldung `cannot use s[0] (value of type byte) as string value in variable declaration`. `s[3]` übersetzt Go, das Programm bricht beim Lauf ab mit `panic: runtime error: index out of range [3] with length 3`.
-- Unter „Ausprobieren: Bytes auswählen“ ein Eingabefeld mit dem Knopf „anzeigen“ und vier Beispiele: Abo, anrufen, Hallo Welt, Go!.
+- Zuerst, gleich unter der Überschrift des Schritts, „Ausprobieren: Bytes auswählen“ mit einer kurzen Einleitung. Darin ein Eingabefeld mit dem Knopf „anzeigen“ und vier Beispiele: Abo, anrufen, Hallo Welt, Go!.
 - Darunter die Reihe in drei Zeilen: oben die Zeichen, jedes so breit wie seine Bytes, mit der Unicode-Nummer in der Form U+0041; in der Mitte die Bytes als Knöpfe, dezimal groß und hexadezimal klein darunter; unten der Index. Das gewählte Byte und sein Index sind blau.
 - Eine Anzeige darunter nennt `len(s)`, `s[i]` mit Wert, hexadezimal und Typ `byte`, und was `fmt.Printf("%c", s[i])` ausgibt. Ein Kasten darunter beschreibt das gewählte Byte und nennt den größten Index.
 - Gehört das gewählte Byte zu einem Zeichen mit mehreren Bytes, sagt der Kasten: `%c` macht daraus nicht das Zeichen, sondern das Zeichen mit der Nummer dieses Bytes, zum Beispiel aus 195 das Ã und aus 188 das ¼. Erklärt wird das in Schritt 3.
+- Nach der Demo unter „Bytes im Speicher“: Der Text erklärt: Im Speicher ist ein String eine Reihe von Bytes. Bei ASCII-Zeichen belegt jedes Zeichen ein Byte mit seiner Nummer, `"Abo"` hat die Bytes 65, 98 und 111. Der leere String hat kein Byte.
+- Der Teil „Die Länge mit len“: `len` liefert die Länge in Bytes als `int`, `len("Abo")` ist 3.
+- Der Teil „Ein Byte mit dem Index-Ausdruck“: `s[i]` liefert ein Byte vom Typ `byte`, Index von 0 bis n − 1. Ein Codeblock mit `var s string = "Abo"`, `len(s)` gleich 3, `s[0], s[2]` gleich `65 111`, `fmt.Printf("%c\n", s[0])` gleich `A`.
+- Zwei Sätze: `var x string = s[0]` übersetzt Go nicht, Meldung `cannot use s[0] (value of type byte) as string value in variable declaration`. `s[3]` übersetzt Go, das Programm bricht beim Lauf ab mit `panic: runtime error: index out of range [3] with length 3`.
 - Am Ende des Schritts der blaue Kasten „Teste dich“: `s` ist `"Kino"`, was sind `len(s)`, der letzte Index und `s[0]`? 4, 3 und 75.
 
 ### Handgriffe
@@ -117,12 +118,12 @@ Reiter: utf8
 
 ### Aufbau der Darstellung
 
-- Der Text erklärt Unicode: über 120.000 Zeichen mit einer Nummer, die ersten 128 wie ASCII. Die Nummer heißt in Go auch rune.
+- Zuerst, gleich unter der Überschrift des Schritts, „Ausprobieren: Zeichen und Bytes“ mit einer kurzen Einleitung. Darin ein Eingabefeld mit „anzeigen“ und sechs Beispiele: Tür, Maßstab, Grüße, ∞, €, 😀. Darunter dieselbe Reihe wie in Schritt 2. Zeichen mit einem Byte sind grün umrandet, Zeichen mit mehreren Bytes orange, das gewählte Zeichen ist blau umrahmt.
+- Eine Anzeige nennt `len(s)` in Bytes, `utf8.RuneCountInString(s)` in Zeichen, das gewählte Zeichen, seine Unicode-Nummer dezimal und hexadezimal, seine Bytes in UTF-8, dazu `var r rune = '…'` mit dem, was `fmt.Println(r)` und `fmt.Printf("%c", r)` ausgeben.
+- Nach der Demo unter „Unicode“: Der Text erklärt Unicode: über 120.000 Zeichen mit einer Nummer, die ersten 128 wie ASCII. Die Nummer heißt in Go auch rune.
 - Eine Tabelle mit fünf Zeichen, Nummer, hexadezimal und Bytes in UTF-8: A 65 41 1, ü 252 fc 2, ß 223 df 2, € 8364 20ac 3, 😀 128512 1f600 4.
 - Der Teil „Wie die Nummer in den String kommt“: UTF-8 legt fest, wie die Nummer als Bytes im String steht. ASCII ein Byte, andere zwei bis vier. `len("Tür")` ist 4. Das ü belegt die Bytes 195 und 188, keines davon ist 252. `utf8.RuneCountInString` aus dem Paket `unicode/utf8` zählt die Zeichen, für `"Tür"` 3.
 - Der Teil „Der Typ rune“: `rune` ist ein anderer Name für `int32`. Ein Codeblock: `var r rune = 'ü'`, `fmt.Println(r)` gibt 252 aus, `fmt.Printf("%c %x\n", r, r)` gibt `ü fc` aus. Ein Wert vom Typ `rune` fasst jede Unicode-Nummer, ein `byte` nur Nummern bis 255: `var b byte = '€'` übersetzt Go nicht: `cannot use '€' (untyped rune constant 8364) as byte value in variable declaration (overflows)`.
-- Unter „Ausprobieren: Zeichen und Bytes“ ein Eingabefeld mit „anzeigen“ und sechs Beispiele: Tür, Maßstab, Grüße, ∞, €, 😀. Darunter dieselbe Reihe wie in Schritt 2. Zeichen mit einem Byte sind grün umrandet, Zeichen mit mehreren Bytes orange, das gewählte Zeichen ist blau umrahmt.
-- Eine Anzeige nennt `len(s)` in Bytes, `utf8.RuneCountInString(s)` in Zeichen, das gewählte Zeichen, seine Unicode-Nummer dezimal und hexadezimal, seine Bytes in UTF-8, dazu `var r rune = '…'` mit dem, was `fmt.Println(r)` und `fmt.Printf("%c", r)` ausgeben.
 - Am Ende des Schritts der blaue Kasten „Teste dich“: `len("Öl")` ist 3, `len("Preis: 5 €")` ist 12.
 
 ### Handgriffe
@@ -142,13 +143,13 @@ Reiter: verketten
 
 ### Aufbau der Darstellung
 
-- Der Teil „Verketten mit +“: `+` hängt den rechten String an den linken und liefert einen neuen String, Verkettungs- oder Konkatenationsoperator. Go fügt kein Leerzeichen ein: `"Sonnen" + "schein"` ergibt `"Sonnenschein"`, `"3" + "4"` ergibt `"34"`. Beide Operanden müssen Strings sein. Bei `"Alter: " + 25` meldet der Compiler `invalid operation: "Alter: " + 25 (mismatched types untyped string and untyped int)`.
-- Der Teil „Vergleichen“: `==`, `!=`, `<`, `<=`, `>`, `>=` für Strings, jeder Vergleich liefert einen `bool`. Die Regel in drei Punkten: Zeichen für Zeichen von links; das erste verschiedene Paar entscheidet, größer ist die größere Nummer; endet ein String vorher, ist der längere größer. Ziffern sind kleiner als Großbuchstaben, diese kleiner als Kleinbuchstaben, `"Haus" < "haus"` ist `true`, Umlaute stehen hinter z.
-- Go vergleicht in Wirklichkeit Byte für Byte. Bei UTF-8 ergibt das die gleiche Ordnung wie der Vergleich der Unicode-Nummern. Die Seite erklärt den Vergleich deshalb mit den Nummern der Zeichen.
-- Unter „Ausprobieren: zwei Strings“ zwei Eingabefelder q und r mit dem Knopf „vergleichen“ und sieben Beispiele: Maus, Katze; Katzen, Katze; affe, Ziege; 56, 199; Haus, haus; Öl, Zoo; Go, Go. Die Paare Maus und Katze, Katzen und Katze, affe und Ziege, 56 und 199 stammen aus dem Kurstext, die übrigen drei sind eigene Beispiele.
+- Zuerst, gleich unter der Überschrift des Schritts, „Ausprobieren: zwei Strings“ mit einer kurzen Einleitung. Darin zwei Eingabefelder q und r mit dem Knopf „vergleichen“ und sieben Beispiele: Maus, Katze; Katzen, Katze; affe, Ziege; 56, 199; Haus, haus; Öl, Zoo; Go, Go. Die Paare Maus und Katze, Katzen und Katze, affe und Ziege, 56 und 199 stammen aus dem Kurstext, die übrigen drei sind eigene Beispiele.
 - Darunter ein Codeblock mit `var q`, `var r` und den Ausgaben von `q + r`, `q == r`, `q != r`, `q < r` und `q > r` hinter `//`.
 - Darunter eine Tabelle mit beiden Strings Zeichen für Zeichen und ihren Nummern. Gleiche Paare sind grau, das entscheidende Paar oder die Stelle, an der ein String endet, ist gelb.
 - Ein Kasten darunter erklärt in einem Satz, welches Paar entscheidet.
+- Nach der Demo der Teil „Verketten mit +“: `+` hängt den rechten String an den linken und liefert einen neuen String, Verkettungs- oder Konkatenationsoperator. Go fügt kein Leerzeichen ein: `"Sonnen" + "schein"` ergibt `"Sonnenschein"`, `"3" + "4"` ergibt `"34"`. Beide Operanden müssen Strings sein. Bei `"Alter: " + 25` meldet der Compiler `invalid operation: "Alter: " + 25 (mismatched types untyped string and untyped int)`.
+- Der Teil „Vergleichen“: `==`, `!=`, `<`, `<=`, `>`, `>=` für Strings, jeder Vergleich liefert einen `bool`. Die Regel in drei Punkten: Zeichen für Zeichen von links; das erste verschiedene Paar entscheidet, größer ist die größere Nummer; endet ein String vorher, ist der längere größer. Ziffern sind kleiner als Großbuchstaben, diese kleiner als Kleinbuchstaben, `"Haus" < "haus"` ist `true`, Umlaute stehen hinter z.
+- Go vergleicht in Wirklichkeit Byte für Byte. Bei UTF-8 ergibt das die gleiche Ordnung wie der Vergleich der Unicode-Nummern. Die Seite erklärt den Vergleich deshalb mit den Nummern der Zeichen.
 - Am Ende des Schritts der blaue Kasten „Teste dich“: `"Bern" < "Berlin"` ist `false`, weil n (110) größer ist als l (108). `"Tag" + "es" + "zeit"` ergibt `"Tageszeit"`.
 
 ### Handgriffe
@@ -167,11 +168,11 @@ Reiter: unveraenderbar
 
 ### Aufbau der Darstellung
 
-- Der Text erklärt: Ein String ist unveränderbar, englisch immutable. `s[0]` darf nie links in einer Zuweisung stehen. Codeblock: `var s string = "Hand"` und `s[0] = 'L'`, Go übersetzt die Zeile nicht und meldet `cannot assign to s[0] (neither addressable nor a map index expression)`. Die Variable `s` ist veränderbar: `s = "Land"` geht. Auch `+` ändert keinen String, es baut einen neuen.
-- Unter „Ausprobieren: ein neuer String entsteht“ ein Satz zum Modell: Die Kästen zeigen nur, welchen Wert jede Variable hat. Getrennte Kästen gibt es im Speicher so nicht. Zwei Variablen mit dem gleichen String dürfen sich dieselben Bytes teilen, weil kein String sich ändern kann.
+- Zuerst, gleich unter der Überschrift des Schritts, „Ausprobieren: ein neuer String entsteht“ mit einer kurzen Einleitung. Darin ein Satz zum Modell: Die Kästen zeigen nur, welchen Wert jede Variable hat. Getrennte Kästen gibt es im Speicher so nicht. Zwei Variablen mit dem gleichen String dürfen sich dieselben Bytes teilen, weil kein String sich ändern kann.
 - Ein Programm mit fünf nummerierten Zeilen: `var a string = "Haus"`, `var b string = a`, `a = a + "tür"`, `fmt.Println(a)`, `fmt.Println(b)`. Die zuletzt ausgeführte Zeile ist gelb markiert, frühere grün am Rand.
 - Darunter zwei Kästen für a und b, gestrichelt, solange die Variable nicht deklariert ist, gelb, wenn sie gerade einen Wert bekommen hat. Darunter die Ausgabe des Programms schwarz hinterlegt und ein Kasten mit einem Satz zur letzten Zeile.
 - Ausgabe am Ende: `Haustür` und `Haus`.
+- Nach der Demo unter „Unveränderbare Strings“: Der Text erklärt: Ein String ist unveränderbar, englisch immutable. `s[0]` darf nie links in einer Zuweisung stehen. Codeblock: `var s string = "Hand"` und `s[0] = 'L'`, Go übersetzt die Zeile nicht und meldet `cannot assign to s[0] (neither addressable nor a map index expression)`. Die Variable `s` ist veränderbar: `s = "Land"` geht. Auch `+` ändert keinen String, es baut einen neuen.
 - Am Ende des Schritts der blaue Kasten „Teste dich“: Programm mit `x = "Rad"`, `y = x`, `x = "Rat"`, `fmt.Println(y)`. Ausgabe `Rad`.
 
 ### Handgriffe
@@ -188,11 +189,11 @@ Reiter: ausgabe
 
 ### Aufbau der Darstellung
 
-- Der Text erklärt: `fmt.Println` gibt einen String ohne Anführungszeichen aus. Eine Liste der Verben: `%s` der String selbst, `%v` das Standardformat, beim String wie `%s`, `%q` als interpretiertes Literal in Anführungszeichen, Steuerzeichen, Anführungszeichen und Backslashes im Wert als Escape-Sequenz, `%x` und `%X` jedes Byte als zwei Hexadezimalziffern.
-- Ein Codeblock: `var s string = "Tür"` und `fmt.Printf("%s %q %x\n", s, s, s)` mit der Ausgabe `Tür "Tür" 54c3bc72`. Ein Satz: `54` ist das T, `c3 bc` das ü, `72` das r.
-- Unter „Ausprobieren: ein String, fünf Verben“ vier Knöpfe mit Beispielen: `"Tür"`, `"eins\nzwei"`, `"Er sagte \"Hallo\""`, `"Name\tOrt"`. Ein Satz sagt: derselbe String wie in Schritt 2 und 3.
+- Zuerst, gleich unter der Überschrift des Schritts, „Ausprobieren: ein String, fünf Verben“ mit einer kurzen Einleitung. Darin vier Knöpfe mit Beispielen: `"Tür"`, `"eins\nzwei"`, `"Er sagte \"Hallo\""`, `"Name\tOrt"`. Ein Satz sagt: derselbe String wie in Schritt 2 und 3.
 - Eine Tabelle mit sechs Zeilen: `fmt.Println(s)`, `%s`, `%v`, `%q`, `%x`, `%X`, je mit Erklärung und der Ausgabe für den eingestellten String in der Spalte „Ausgabe für s“. Ein Zeilenumbruch im String erscheint dort als neue Zeile. Unsichtbare Zeichen wie das geschützte Leerzeichen U+00A0 oder U+200B schreibt die Zeile `%q` wie Go mit `\u` und vier Hexadezimalziffern.
 - Ein Link führt zur Lektion „Formatierte Ausgabe mit fmt.Printf“.
+- Nach der Demo unter „Println und Printf“: Der Text erklärt: `fmt.Println` gibt einen String ohne Anführungszeichen aus. Eine Liste der Verben: `%s` der String selbst, `%v` das Standardformat, beim String wie `%s`, `%q` als interpretiertes Literal in Anführungszeichen, Steuerzeichen, Anführungszeichen und Backslashes im Wert als Escape-Sequenz, `%x` und `%X` jedes Byte als zwei Hexadezimalziffern.
+- Ein Codeblock: `var s string = "Tür"` und `fmt.Printf("%s %q %x\n", s, s, s)` mit der Ausgabe `Tür "Tür" 54c3bc72`. Ein Satz: `54` ist das T, `c3 bc` das ü, `72` das r.
 - Am Ende des Schritts der blaue Kasten „Teste dich“: `fmt.Printf("%q", "a\tb")` gibt `"a\tb"` aus, `fmt.Printf("%x", "Hi")` gibt `4869` aus.
 
 ### Handgriffe

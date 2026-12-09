@@ -13,7 +13,7 @@ Für alle Schritte gilt:
 - Der Compiler in der Demo von Schritt 5 ist ebenfalls ein Modell: Er prüft nur die Syntax. Der Compiler von Go prüft mehr, zum Beispiel ob ein konstanter Wert zum Typ passt. Das zeigt Schritt 7.
 - Die Abläufe in Schritt 1 bis 5 sind nachgestellt. Die Seite übersetzt kein echtes Programm, und der Student kann die Programme nicht ändern.
 - Das Wort „Schritt“ kommt zweimal vor. Die Reiter heißen Schritt 1 bis Schritt 8. Der Zähler neben den Knöpfen, zum Beispiel „Schritt 3 von 18“, zählt die Schritte eines Ablaufs.
-- Jeder Schritt 1 bis 5 endet mit einem blauen Kasten „Teste dich“ mit zwei Fragen und aufklappbarer Auflösung. Die Fragen nehmen andere Werte als die Demo.
+- Jeder Schritt 1 bis 5 hat drei Teile: zuerst „Ausprobieren“ mit der Demo und einer kurzen Einleitung, dann die Unterweisung, zuletzt einen blauen Kasten „Teste dich“ mit zwei Fragen und aufklappbarer Auflösung. Die Fragen nehmen andere Werte als die Demo.
 - Abschnitte des Kurstexts nennt die Seite nur im Reiter „Bezug zum Kurstext“.
 - Das Halteproblem lässt die Seite aus. Im Kurstext steht es am Ende von Abschnitt 2.7.
 - Auf der Seite läuft kein Go. Der Browser rechnet.
@@ -50,7 +50,7 @@ Reiter: worum
 - Zu sehen ist eine Karte mit Text. Eine Demo gibt es hier nicht.
 - Der Text erklärt: Der Prozessor führt nur Befehle seiner Maschinensprache aus, jeder Prozessortyp hat eine eigene. Ein Programm in einer höheren Sprache wie Go übersetzt meist der Compiler in Maschinensprache, den zweiten Weg ohne Übersetzung zeigt Schritt 3. Fehler fallen beim Übersetzen oder erst beim Lauf auf.
 - Ein Bild zeigt vier Stationen nebeneinander, mit Pfeilen von links nach rechts: Programm in höherer Sprache, Compiler, Programm in Maschinensprache, Prozessor. Der Compiler ist gelb hervorgehoben.
-- Eine Liste nennt die sieben Schritte der Lektion, darunter Schritt 6 „Quiz“ und Schritt 7 „Compiler oder Laufzeit?“.
+- Ein Satz sagt, dass in Schritt 1 bis 5 zuerst mit der Demo ausprobiert wird, danach erklärt der Text, was der Student gesehen hat, und „Teste dich“ fragt es ab. Eine Liste nennt die sieben Schritte der Lektion, darunter Schritt 6 „Quiz“ und Schritt 7 „Compiler oder Laufzeit?“.
 - Ein gelber Kasten sagt, dass auf der Seite kein Go läuft und die Go-Programme in Schritt 7 mit Go 1.26 geprüft sind.
 
 ### Handgriffe
@@ -69,14 +69,14 @@ Reiter: anweisungen
 
 ### Aufbau der Darstellung
 
-- Der Text erklärt das Wort imperativ (lateinisch imperare, befehlen), Befehl und Anweisung, die zwei Teile eines imperativen Programms (die Anweisungen und ihre Reihenfolge) und zwei Schreibweisen: mit Sprung durch `GOTO` und mit Block in geschweiften Klammern. Die strukturierte Programmierung hat sich in den 1970er Jahren durchgesetzt, Go ist eine strukturierte Programmiersprache.
-- Ein Absatz nennt die Programmierparadigmen: objektorientiert (baut auf der imperativen auf, folgt in späteren Modulen), funktional und logisch. Das Modul behandelt die strukturierte Programmierung.
-- Unter „Ausprobieren: Sprung und Block“ stehen drei Knöpfe für den Baustein: „Verzweigung“, „Schleife“, „Zwei Schleifen im Vergleich“. Darunter ein Satz zum gewählten Baustein und Knöpfe für den Startwert.
+- Zuerst, gleich unter der Überschrift des Schritts, „Ausprobieren: Sprung und Block“ mit einer kurzen Einleitung: Ein Programm besteht aus Anweisungen, die der Rechner nacheinander ausführt. Manche soll er auslassen oder wiederholen, die Demo zeigt zwei Schreibweisen dafür. Was sie bedeuten, erklärt der Text unter der Demo. Danach sagt ein Satz, was der Pfeil `←` und `gib aus` bedeuten. Darunter stehen drei Knöpfe für den Baustein: „Verzweigung“, „Schleife“, „Zwei Schleifen im Vergleich“. Darunter ein Satz zum gewählten Baustein und Knöpfe für den Startwert.
 - Darunter stehen zwei dunkle Kästen nebeneinander, links ein Programm, rechts ein zweites. Beide laufen im gleichen Takt. Hell markiert ist die Zeile, die gerade ausgeführt wird. Unter jedem Kasten stehen der Wert der Variable und die Ausgabe bisher.
 - Verzweigung: links mit Sprung, nummeriert: 1 `IF a ≤ 3 THEN GOTO 4`, 2 `gib aus: groß`, 3 `a ← a − 3`, 4 `gib aus: a`. Rechts mit Block: `IF a > 3 THEN {`, `gib aus: groß`, `a ← a − 3`, `}`, `gib aus: a`. Bei a = 2 gibt das Programm 2 aus, bei a = 5 „groß“ und 2.
 - Schleife: links mit Sprung: 1 `IF n ≤ 0 THEN GOTO 5`, 2 `gib aus: n`, 3 `n ← n − 1`, 4 `GOTO 1`, 5 `gib aus: fertig`. Rechts eine `WHILE`-Schleife, die die Bedingung `n > 0` vor jedem Durchlauf prüft.
 - Zwei Schleifen im Vergleich: links `REPEAT { … } UNTIL n ≤ 0`, die Bedingung steht nach dem Durchlauf. Rechts `WHILE n > 0 { … }`. Bei n = 0 gibt REPEAT-UNTIL einmal 0 aus, danach hat n den Wert −1. WHILE gibt bei n = 0 nur „fertig“ aus. Negative Werte zeigt die Seite mit dem Minuszeichen −.
 - Darunter steht in einem grünen Feld je Programm ein Satz zum letzten Schritt.
+- Nach der Demo unter „Imperative Programme“: Der Text erklärt das Wort imperativ (lateinisch imperare, befehlen), Befehl und Anweisung, die zwei Teile eines imperativen Programms (die Anweisungen und ihre Reihenfolge) und zwei Schreibweisen: mit Sprung durch `GOTO` und mit Block in geschweiften Klammern. Die strukturierte Programmierung hat sich in den 1970er Jahren durchgesetzt, Go ist eine strukturierte Programmiersprache.
+- Ein Absatz nennt die Programmierparadigmen: objektorientiert (baut auf der imperativen auf, folgt in späteren Modulen), funktional und logisch. Das Modul behandelt die strukturierte Programmierung.
 - Am Ende des Schritts steht der Kasten „Teste dich“: Was gibt die Verzweigung mit Sprung bei a = 4 aus? Wie oft führt die Schleife mit Sprung bei n = 4 `GOTO 1` aus?
 
 ### Handgriffe
@@ -95,16 +95,16 @@ Reiter: maschine
 
 ### Aufbau der Darstellung
 
-- Der Text erklärt: Ein Befehl in Maschinensprache beginnt mit dem Befehlscode, direkt dahinter stehen die Argumente. Die Befehle sind verschieden lang, deshalb muss der Prozessor bei jedem Befehl neu berechnen, wo der nächste beginnt.
-- Ein dunkler Kasten zeigt das Programm zum größten gemeinsamen Teiler.
-- Unter „Das Modell: eine Maschinensprache mit sieben Befehlen“ sagt der Text, dass es einen Prozessor mit genau diesen Befehlen nicht gibt. Eine Tabelle nennt Befehlscode, lesbare Schreibweise, Wirkung und Länge: `00000000` HALT, 1 Byte. `00000001` LIES x, 2 Bytes. `00000010` GIB AUS x, 2 Bytes. `00000011` SUB x, y, 3 Bytes, x bekommt den Wert x − y. `00000100` SPRINGE ZU a, 2 Bytes. `00000101` SPRINGE WENN x = y ZU a, 4 Bytes. `00000110` SPRINGE WENN x > y ZU a, 4 Bytes.
-- Die Variable n hat die Nummer `00000001`, die Variable m die Nummer `00000010`.
-- Unter „Ausprobieren: das Programm im Speicher“ steht der Speicher als Raster von 25 Kästchen, über jedem Bitmuster „Adresse 0“ bis „Adresse 24“.
+- Zuerst, gleich unter der Überschrift des Schritts, „Ausprobieren: das Programm im Speicher“ mit einer kurzen Einleitung: Ein Programm in Maschinensprache ist eine Reihe von Bitmustern im Speicher. Die Demo zeigt das Programm zum größten gemeinsamen Teiler in der Maschinensprache eines Modells. Welche Befehle das Modell kennt, erklärt der Text unter der Demo. Darunter steht der Speicher als Raster von 25 Kästchen, über jedem Bitmuster „Adresse 0“ bis „Adresse 24“.
 - Gelb ist der Befehlscode des Befehls, der zuletzt zerlegt ist. Blau sind seine Argumente. Grau sind die Bytes der Befehle davor. Weiß sind die Bytes, die noch nicht zerlegt sind.
 - Darunter steht in einem grünen Feld, wie der Prozessor diesen Befehl zerlegt. Darunter zwei dunkle Kästen: links das Programm in höherer Sprache mit der Zeile, zu der der Befehl gehört, rechts die zerlegten Befehle in lesbarer Schreibweise mit Adresse.
 - Das Programm hat zehn Befehle an den Adressen 0, 2, 4, 8, 12, 15, 17, 20, 22 und 24. Die Bytes an den Adressen 0, 1 und 2 haben alle das Bitmuster `00000001`: an 0 und 2 der Befehlscode LIES, an 1 die Nummer der Variable n.
 - Die Schleife besteht aus drei Sprungbefehlen an den Adressen 4, 15 und 20.
-- Ein Absatz unter der Demo sagt: Das Programm ist imperativ, nicht strukturiert, schlecht lesbar und hängt vom Prozessor ab.
+- Nach der Demo unter „Befehle und Argumente“: Der Text erklärt, ein Befehl in Maschinensprache beginnt mit dem Befehlscode, direkt dahinter stehen die Argumente. Die Befehle sind verschieden lang, deshalb muss der Prozessor bei jedem Befehl neu berechnen, wo der nächste beginnt.
+- Ein dunkler Kasten zeigt das Programm zum größten gemeinsamen Teiler.
+- Unter „Das Modell: eine Maschinensprache mit sieben Befehlen“ sagt der Text, dass es einen Prozessor mit genau diesen Befehlen nicht gibt. Eine Tabelle nennt Befehlscode, lesbare Schreibweise, Wirkung und Länge: `00000000` HALT, 1 Byte. `00000001` LIES x, 2 Bytes. `00000010` GIB AUS x, 2 Bytes. `00000011` SUB x, y, 3 Bytes, x bekommt den Wert x − y. `00000100` SPRINGE ZU a, 2 Bytes. `00000101` SPRINGE WENN x = y ZU a, 4 Bytes. `00000110` SPRINGE WENN x > y ZU a, 4 Bytes.
+- Die Variable n hat die Nummer `00000001`, die Variable m die Nummer `00000010`.
+- Ein Absatz am Ende der Unterweisung sagt: Das Programm ist imperativ, nicht strukturiert, schlecht lesbar und hängt vom Prozessor ab.
 - Am Ende steht der Kasten „Teste dich“: Wo beginnt der Befehl nach einem bedingten Sprung an Adresse 30? Welche Bitmuster stehen für `GIB AUS m`? (`00000010` und `00000010`: Die Bitmuster sind gleich, ob Befehlscode oder Argument, ergibt sich nur aus der Stelle.)
 
 ### Handgriffe
@@ -124,16 +124,16 @@ Reiter: uebersetzen
 
 ### Aufbau der Darstellung
 
-- Der Text erklärt die zwei Wege: Der Compiler übersetzt das ganze Programm, danach läuft es. Der Interpreter liest eine Anweisung, bildet ihre Wirkung nach und liest die nächste, ein Programm in Maschinensprache entsteht nicht. Go wird übersetzt, `go run` übersetzt und startet ein Programm.
-- Ein gelber Kasten „Wozu das heute gebraucht wird“: Am 21. und 22. Oktober 2026 war das Moodle der FernUniversität von außen nicht erreichbar, weil ein Fehler im Interpreter von PHP steckte. Link auf den Exkurs. PHP, Moodle und diese Lücke stehen nicht im Kurstext.
-- Der Schritt hat zwei Demos. Erste Demo, „Ausprobieren: zwei Wege“: links das Programm in höherer Sprache, rechts das Programm in Maschinensprache in lesbarer Schreibweise.
+- Der Schritt hat zwei Demos. Zuerst, gleich unter der Überschrift des Schritts, „Ausprobieren: zwei Wege“ mit einer kurzen Einleitung: Ein Programm in einer höheren Sprache lässt sich mit einem Compiler oder mit einem Interpreter ausführen, die Demo zeigt beide Wege nebeneinander. Worin sie sich unterscheiden, erklärt der Text unter der Demo. Darunter links das Programm in höherer Sprache, rechts das Programm in Maschinensprache in lesbarer Schreibweise.
 - Das Programm läuft immer mit den Eingaben 6 und 4. Die Werte sind nacheinander (6, 4), (2, 4), (2, 2). Die Ausgabe ist 2.
 - Weg mit Compiler, 18 Schritte: In den Schritten 1 bis 5 übersetzt der Compiler je eine Zeile, rechts erscheinen ihre Befehle. In dieser Zeit haben n und m keinen Wert. In den Schritten 6 bis 18 führt der Prozessor das übersetzte Programm aus.
 - Weg mit Interpreter, 8 Schritte: Der Interpreter liest eine Zeile und bildet ihre Wirkung sofort nach. Rechts steht nur der Satz, dass kein Programm in Maschinensprache entsteht.
 - Rechts neben jeder Zeile des linken Kastens steht in Gelb, wie oft sie übersetzt oder gelesen ist. Der Compiler übersetzt jede Zeile einmal. Der Interpreter liest Zeile 2 dreimal und Zeile 3 zweimal.
 - Darunter stehen die Variablen n und m als Kästen, die Ausgabe und ein grünes Feld mit einem Satz zum letzten Schritt.
-- Unter „Viele Sprachen, viele Prozessoren“ erklärt der Text: n höhere Sprachen und m Maschinensprachen brauchen n · m Compiler, mit einer Zwischensprache n + m.
-- Zweite Demo, „Ausprobieren: mit und ohne Zwischensprache“: zwei Bilder nebeneinander. Links führt von jeder Sprache ein Strich zu jeder Maschine, rechts führen alle Striche über das gelbe Kästchen „Zwischensprache“. Jeder Strich ist ein Compiler. Bei n = 1, bei m = 1 und bei n = m = 2 spart die Zwischensprache nichts.
+- Nach der ersten Demo unter „Die zwei Wege“: Der Text erklärt die zwei Wege: Der Compiler übersetzt das ganze Programm, danach läuft es. Der Interpreter liest eine Anweisung, bildet ihre Wirkung nach und liest die nächste, ein Programm in Maschinensprache entsteht nicht. Go wird übersetzt, `go run` übersetzt und startet ein Programm.
+- Ein gelber Kasten „Wozu das heute gebraucht wird“: Am 21. und 22. Oktober 2026 war das Moodle der FernUniversität von außen nicht erreichbar, weil ein Fehler im Interpreter von PHP steckte. Link auf den Exkurs. PHP, Moodle und diese Lücke stehen nicht im Kurstext.
+- Danach die zweite Demo, „Ausprobieren: mit und ohne Zwischensprache“, mit einer kurzen Einleitung: Ein Compiler übersetzt aus einer höheren Sprache in eine Maschinensprache. Mit zwei Reglern stellt der Student ein, wie viele es von beiden gibt, und die Demo zählt die Compiler ohne und mit Zwischensprache. Darunter zwei Bilder nebeneinander. Links führt von jeder Sprache ein Strich zu jeder Maschine, rechts führen alle Striche über das gelbe Kästchen „Zwischensprache“. Jeder Strich ist ein Compiler. Bei n = 1, bei m = 1 und bei n = m = 2 spart die Zwischensprache nichts.
+- Nach der zweiten Demo unter „Viele Sprachen, viele Prozessoren“ erklärt der Text: n höhere Sprachen und m Maschinensprachen brauchen n · m Compiler, mit einer Zwischensprache n + m.
 - Am Ende steht der Kasten „Teste dich“: Wie oft liest der Interpreter Zeile 2 bei den Eingaben 9 und 3? Wie viele Compiler braucht man für 10 Sprachen und 8 Maschinensprachen?
 
 ### Handgriffe
@@ -154,14 +154,14 @@ Reiter: token
 
 ### Aufbau der Darstellung
 
-- Oben steht Text: der Vergleich mit einer Übersetzung von Deutsch nach Englisch, Syntax und Semantik, lexikalische und syntaktische Analyse.
-- Unter „Ausprobieren: eine Anweisung zerlegen“ steht ein Eingabefeld, daneben der Knopf „zerlegen“, darunter sechs Beispiele als Knöpfe.
+- Zuerst, gleich unter der Überschrift des Schritts, „Ausprobieren: eine Anweisung zerlegen“ mit einer kurzen Einleitung: Ein Compiler zerlegt jede Anweisung, bevor er sie übersetzt. Die Demo zerlegt eine eingetippte Anweisung in zwei Schritten. Wie die zwei Schritte heißen und was sie tun, erklärt der Text unter der Demo. Darunter steht ein Eingabefeld, daneben der Knopf „zerlegen“, darunter sechs Beispiele als Knöpfe.
 - Unter „1. Lexikalische Analyse: die Token“ steht je Token eine Marke mit dem Text und darunter seiner Art. Schlüsselwort, gelb: `IF`, `THEN`, `ELSE`, `WHILE`, nur in Großbuchstaben. Name, blau: ein Buchstabe, danach Buchstaben und Ziffern. Zahl, grün: Ziffern. Zeichen, weiß: `←`, `+`, `−`, `·`, `>`, `<`, `=`, `≠`, `(`, `)`.
 - Leerzeichen trennen Token und sind selbst kein Token. `2x` ergibt die zwei Token Zahl 2 und Name x.
 - Unter „2. Syntaktische Analyse: der Aufbau der Anweisung“ steht der Aufbau als Kästen, die ineinander stecken, zum Beispiel „Zuweisung“ mit „Ziel“ und „neuer Wert“.
 - Die Demo versteht die Zuweisung (Name, Pfeil, Ausdruck) und die Verzweigung (`IF`, Bedingung, `THEN`, Zuweisung, wahlweise `ELSE` und eine zweite Zuweisung). Ein Ausdruck besteht aus Namen, Zahlen, Klammern und `+`, `−`, `·`. Eine Division gibt es nicht.
 - Bei einem Fehler steht statt des Aufbaus eine rote Meldung. Ein Zeichen wie `€` fällt schon in der lexikalischen Analyse auf. Eine falsche Reihenfolge der Token fällt erst in der syntaktischen Analyse auf und heißt Syntaxfehler.
-- Ein Absatz unter der Demo erklärt: `a + b` ist kein guter Name, `IF` darf kein Name sein, in `x ← a + 2 · b` steckt die Multiplikation innen.
+- Nach der Demo unter „Syntax und Semantik“: der Vergleich mit einer Übersetzung von Deutsch nach Englisch, Syntax und Semantik, lexikalische und syntaktische Analyse.
+- Ein Absatz am Ende der Unterweisung erklärt: `a + b` ist kein guter Name, `IF` darf kein Name sein, in `x ← a + 2 · b` steckt die Multiplikation innen.
 - Am Ende steht der Kasten „Teste dich“: Wie viele Token hat `summe ← summe + 12`? In welcher Analyse fällt `2x ← 5` auf?
 
 ### Handgriffe
@@ -181,16 +181,16 @@ Reiter: fehler
 
 ### Aufbau der Darstellung
 
-- Oben steht die Spezifikation des Programms: gültig sind zwei positive ganze Zahlen, richtig ist ihr größter gemeinsamer Teiler. Für 6 und 4 ist das 2, für 4 und 6 auch.
-- Zwei Sätze sagen: Die Zeit, in der der Compiler ein Programm übersetzt, heißt Compile-Zeit. Die Zeit, in der das Programm läuft, heißt Laufzeit.
-- Eine Tabelle zeigt drei Arten von Fehlern: Syntaxfehler, semantischer Fehler mit falscher Ausgabe, semantischer Fehler ohne Ausgabe (Nichtterminierung), je mit dem, der den Fehler bemerkt.
-- Ein Satz sagt: Im Modell dieser Demo prüft der Compiler nur die Syntax, der Compiler von Go prüft mehr.
-- Unter „Ausprobieren: drei fehlerhafte Programme“ stehen vier Programme zur Wahl und zwei Eingaben.
+- Zuerst, gleich unter der Überschrift des Schritts, „Ausprobieren: drei fehlerhafte Programme“ mit einer kurzen Einleitung: Die Demo führt das Programm zum größten gemeinsamen Teiler aus, einmal richtig und dreimal mit einem Fehler. Der Student soll darauf achten, wer den Fehler bemerkt: der Compiler oder ein Mensch, der die Ausgabe liest. Welche Arten von Fehlern es gibt, erklärt der Text unter der Demo. Darunter stehen vier Programme zur Wahl und zwei Eingaben.
 - Programm A hat in Zeile 3 `IF n > THEN n ← n − m`, ein Syntaxfehler. Der Ablauf hat nur einen Schritt, das Programm läuft nicht.
 - Programm B hat in Zeile 4 `ELSE m ← n`, ein semantischer Fehler. Mit 6 und 4 gibt es zufällig richtig 2 aus, mit 4 und 6 falsch 4.
 - Programm C hat in Zeile 2 `WHILE n ≠ 0`. Die Werte erreichen (2, 2), dann (2, 0), danach ändert sich nichts. Das Programm endet nie, die Demo bricht nach sieben Durchläufen ab.
 - Die Demo markiert die geänderte Zeile nicht und nennt die Art des Fehlers erst am Ende des Ablaufs. Fragt der Student, welches Programm welchen Fehler hat, bekommt er einen Hinweis und führt das Programm selbst aus.
 - Darunter: das Programm mit den Zeilen 1 bis 5, die Meldung des Compilers, die Variablen n und m, die Reihe „Werte (n, m) bisher“, die Ausgabe und ein grünes Feld.
+- Nach der Demo unter „Drei Arten von Fehlern“ steht die Spezifikation des Programms: gültig sind zwei positive ganze Zahlen, richtig ist ihr größter gemeinsamer Teiler. Für 6 und 4 ist das 2, für 4 und 6 auch.
+- Zwei Sätze sagen: Die Zeit, in der der Compiler ein Programm übersetzt, heißt Compile-Zeit. Die Zeit, in der das Programm läuft, heißt Laufzeit.
+- Eine Tabelle zeigt drei Arten von Fehlern: Syntaxfehler, semantischer Fehler mit falscher Ausgabe, semantischer Fehler ohne Ausgabe (Nichtterminierung), je mit dem, der den Fehler bemerkt.
+- Ein Satz sagt: Im Modell dieser Demo prüft der Compiler nur die Syntax, der Compiler von Go prüft mehr.
 - Am Ende steht der Kasten „Teste dich“: ein Programm, das das Doppelte ausgeben soll und bei 3 die Zahl 9 ausgibt; das Programm zum größten gemeinsamen Teiler mit den Eingaben 0 und 5.
 
 ### Handgriffe

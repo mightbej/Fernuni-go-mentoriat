@@ -11,7 +11,7 @@ Für alle Schritte gilt:
 - `break` verlässt immer nur die innerste Schleife oder switch-Anweisung, in der es steht. In einer switch-Anweisung in einer Schleife verlässt es nur die switch-Anweisung.
 - `continue` und Sprungmarken (Labels) behandelt die Seite nicht, sie kommen im Abschnitt 5.5.3.3 des Kurstexts nicht vor.
 - Die Seite rät wie der Kurstext, Schleifen möglichst ohne `break` zu schreiben. `break` ist in Ordnung, wenn nach dem Grund für den Abbruch noch Anweisungen im Rumpf folgen. Dann gehört ein Kommentar an den Anfang der Schleife.
-- Jeder Schritt 1 bis 5 hat drei Teile: zuerst die Unterweisung, dann „Ausprobieren“ mit der Demo (in Schritt 4 drei feste Programme mit Auflösung), zuletzt der blaue Kasten „Teste dich“ mit zwei Fragen und aufklappbarer Auflösung. Die Fragen nehmen andere Werte als Unterweisung und Demo.
+- Jeder Schritt 1 bis 5 hat drei Teile. Seit dem Umbau vom 2026-12-09 steht in Schritt 1 bis 3 und 5 zuerst „Ausprobieren“ mit der Demo und einer kurzen Einleitung, dann die Unterweisung. Schritt 4 hat statt einer Demo drei feste Programme mit Auflösung. Zuletzt steht der blaue Kasten „Teste dich“ mit zwei Fragen und aufklappbarer Auflösung. Die Fragen nehmen andere Werte als Unterweisung und Demo.
 - Die Programme verwenden nur, was bis zu dieser Lektion eingeführt ist: Variablen, if, switch, beide Formen von for und break. Sie lesen keine Eingaben.
 - Auf der Seite läuft kein Go. Der Browser rechnet. Alle Programme, Ausgaben und Meldungen sind mit Go 1.26 nachgeprüft. Die Demos zeigen Meldungen des Compilers ohne Zeilen- und Spaltennummer.
 - Welche Aufgaben die Klausur stellt, ist nicht bekannt. Verbindlich sind der Kurstext und Moodle der FernUniversität.
@@ -49,7 +49,7 @@ Reiter: worum
 
 - Zu sehen ist eine Karte mit Text. Eine Demo gibt es hier nicht.
 - Der Text sagt: Eine Schleife endet, wenn ihre Bedingung `false` ergibt, und Go prüft die Bedingung nur vor jedem Schleifendurchlauf. Stellt ein Programm erst mitten im Rumpf fest, dass Weitermachen keinen Sinn hat, verlässt `break` die Schleife sofort. Am Ende berechnet der Student Fakultäten, bis das Ergebnis nicht mehr in den Typ passt.
-- Eine Liste nennt die sieben Schritte der Lektion.
+- Unter „Wie die Lektion vorgeht“ sagt ein Satz, dass in jedem Schritt mit Demo zuerst ausprobiert wird, danach erklärt der Text, was der Student gesehen hat, und „Teste dich“ fragt es ab. Darunter nennt eine Liste die sieben Schritte der Lektion.
 - Ein gelber Kasten sagt, dass auf der Seite kein Go läuft.
 
 ### Handgriffe
@@ -66,10 +66,10 @@ Reiter: form
 
 ### Aufbau der Darstellung
 
-- Ein Codeblock zeigt eine for-Schleife von 1 bis 5 mit `if i == 3 { break }` und `fmt.Println(i)`.
-- Drei Regeln: Hinter `break` steht nichts weiter, keine Zahl und keine Klammer; `break` wird klein geschrieben; es darf nur in einer Schleife oder einer switch-Anweisung stehen, eine if-Anweisung allein lässt sich nicht verlassen.
-- Unter „Ausprobieren: was in Zeile 3 stehen darf“ vier Knöpfe für Zeile 3: `break`, `i = 5`, `break 3`, `Break`. Das Programm hat sieben Zeilen und endet mit `fmt.Println("Ende")`.
+- Zuerst, gleich unter der Überschrift des Schritts, „Ausprobieren: was in Zeile 3 stehen darf“ mit einer kurzen Einleitung. Darunter vier Knöpfe für Zeile 3: `break`, `i = 5`, `break 3`, `Break`. Das Programm hat sieben Zeilen und endet mit `fmt.Println("Ende")`.
 - Ergebnisse: `break` gibt 1, 2, Ende aus. `i = 5` gibt 1, 2, 5, Ende aus, weil die Zuweisung den Rest des Rumpfs nicht überspringt. `break 3` ergibt `syntax error: unexpected literal 3 at end of statement`. `Break` ergibt `undefined: Break`.
+- Nach der Demo unter „Nur ein Wort“: Ein Codeblock zeigt eine for-Schleife von 1 bis 5 mit `if i == 3 { break }` und `fmt.Println(i)`.
+- Drei Regeln: Hinter `break` steht nichts weiter, keine Zahl und keine Klammer; `break` wird klein geschrieben; es darf nur in einer Schleife oder einer switch-Anweisung stehen, eine if-Anweisung allein lässt sich nicht verlassen.
 - Teste dich: for von 1 bis 10 mit `break` bei 4 und `fmt.Println(i * i)` gibt 1, 4, 9 aus. `x := 7`, `if x > 5 { break }` übersetzt Go nicht.
 
 ### Handgriffe
@@ -86,9 +86,9 @@ Reiter: ablauf
 
 ### Aufbau der Darstellung
 
-- Der Text beschreibt den Ablauf einer for-Anweisung mit for-Klausel und die zwei Wirkungen von `break`: Der Schleifenrumpf endet sofort, die for-Anweisung endet sofort, ohne Post-Anweisung und ohne neue Prüfung der Bedingung. Die Laufvariable gibt es danach nicht mehr.
-- Unter „Ausprobieren: Zeile für Zeile“ zwei Programme: „break bei k == 3“ (for von 1 bis 5, `break` bei 3, Ausgabe 1, 2, Ende, zehn Schritte) und „Summe bis über 5“ (`summe += i`, `break` bei `summe > 5`, Ausgabe 6, zwölf Schritte).
+- Zuerst, gleich unter der Überschrift des Schritts, „Ausprobieren: Zeile für Zeile“ mit einer kurzen Einleitung. Darunter zwei Programme: „break bei k == 3“ (for von 1 bis 5, `break` bei 3, Ausgabe 1, 2, Ende, zehn Schritte) und „Summe bis über 5“ (`summe += i`, `break` bei `summe > 5`, Ausgabe 6, zwölf Schritte).
 - Darunter das Programm mit Zeilennummern, die Knöpfe „Nächster Schritt“, „Einen Schritt zurück“ und „Von vorn“, die Variablen als Kästen, ein Text zum Schritt und die Ausgabe. Nach der Schleife zeigt die Demo die Laufvariable nicht mehr; gibt es keine Variable, steht dort „keine Variable“. In der Zeile mit `for` fasst die Demo Post-Anweisung und Prüfung zu einem Schritt zusammen.
+- Nach der Demo unter „Die Schleife verlassen“: Der Text beschreibt den Ablauf einer for-Anweisung mit for-Klausel und die zwei Wirkungen von `break`: Der Schleifenrumpf endet sofort, die for-Anweisung endet sofort, ohne Post-Anweisung und ohne neue Prüfung der Bedingung. Die Laufvariable gibt es danach nicht mehr.
 - Teste dich: Summe bis über 20 ergibt 21, die Post-Anweisung lief fünfmal. `k := 0`, `for k = 1; k <= 5; k++` mit `break` bei 3 und `fmt.Println(k)` nach der Schleife gibt 3 aus, ohne `break` wäre es 6.
 
 ### Handgriffe
@@ -105,8 +105,8 @@ Reiter: varianten
 
 ### Aufbau der Darstellung
 
-- Der Text nennt drei Varianten: `for {` ohne Bedingung endet nur mit `break`; `break` in einer inneren Schleife verlässt nur diese; `break` in einer switch-Anweisung in einer Schleife verlässt nur die switch-Anweisung und bewirkt am Ende eines case-Abschnitts nichts.
-- Unter „Ausprobieren: was break verlässt“ drei Knöpfe: „for ohne Bedingung“ (`n *= 3` bis über 100, Ausgabe 243), „break in der inneren Schleife“ (Ausgabe `i, j: 1 1`, `i, j: 2 1`, `i, j: 3 1`), „break in switch in einer Schleife“ (Ausgabe 1 bis 5). Gelb markiert ist die Zeile mit `break`. Darunter stehen, was `break` verlässt, die Ausgabe und eine Erklärung. Einen Lauf Zeile für Zeile gibt es hier nicht.
+- Zuerst, gleich unter der Überschrift des Schritts, „Ausprobieren: was break verlässt“ mit einer kurzen Einleitung. Darunter drei Knöpfe: „for ohne Bedingung“ (`n *= 3` bis über 100, Ausgabe 243), „break in der inneren Schleife“ (Ausgabe `i, j: 1 1`, `i, j: 2 1`, `i, j: 3 1`), „break in switch in einer Schleife“ (Ausgabe 1 bis 5). Gelb markiert ist die Zeile mit `break`. Darunter stehen, was `break` verlässt, die Ausgabe und eine Erklärung. Einen Lauf Zeile für Zeile gibt es hier nicht.
+- Nach der Demo unter „Die innerste Schleife“: Der Text nennt drei Varianten: `for {` ohne Bedingung endet nur mit `break`; `break` in einer inneren Schleife verlässt nur diese; `break` in einer switch-Anweisung in einer Schleife verlässt nur die switch-Anweisung und bewirkt am Ende eines case-Abschnitts nichts.
 - Teste dich: `x := 100`, `for { x = x / 2; if x < 10 { break } }` gibt 6 aus. Zwei geschachtelte Schleifen mit `break` bei `j == 3` geben vier Zeilen aus.
 
 ### Handgriffe
@@ -146,12 +146,12 @@ Reiter: praxis
 
 ### Aufbau der Darstellung
 
-- Der Text sagt, warum `break` oft als schlechter Stil gilt: Ohne `break` entscheidet allein die Schleifenbedingung über das Ende. Vier Faustregeln: möglichst ohne `break`; ein Flag in der Bedingung, wenn sich der Grund erst im Rumpf ergibt; `break`, wenn nach dem Grund noch Anweisungen folgen; ein Kommentar am Anfang der Schleife.
-- Unter „Ausprobieren: mit oder ohne break?“ drei Aufgaben mit Möglichkeiten:
+- Zuerst, gleich unter der Überschrift des Schritts, „Ausprobieren: mit oder ohne break?“ mit einer kurzen Einleitung. Darunter drei Aufgaben mit Möglichkeiten:
   - „Summe bis über 10“: „mit break“ (möglich), „Bedingung im Kopf“ mit `i <= 10 && summe <= 10` (empfohlen), „mit Flag“ `fertig` (möglich, aber umständlich). Alle geben 15 aus.
   - „Erste durch 7 teilbare Zahl ab 50“: „for ohne Bedingung“ mit `break` (möglich), „for mit Bedingung“ `for n%7 != 0` (empfohlen). Beide geben 56 aus.
   - „Raten abbuchen, solange das Konto reicht“: „mit break und Kommentar“ (gut), „mit Flag“ `leer` und else-Zweig (auch gut). Beide geben Monat 1 Rest 70, Monat 2 Rest 40, Monat 3 Rest 10, Monat 4 keine Rate mehr aus.
 - Darunter das Programm, die Ausgabe, die Einschätzung und eine Erklärung. Die Einschätzung ist eine Faustregel der Seite, keine Meldung von Go.
+- Nach der Demo unter „Faustregeln“: Der Text sagt, warum `break` oft als schlechter Stil gilt: Ohne `break` entscheidet allein die Schleifenbedingung über das Ende. Vier Faustregeln: möglichst ohne `break`; ein Flag in der Bedingung, wenn sich der Grund erst im Rumpf ergibt; `break`, wenn nach dem Grund noch Anweisungen folgen; ein Kommentar am Anfang der Schleife.
 - Teste dich: `for { if n*n >= 40 { break }; n++ }` ohne `break` als `for n*n < 40 { n++ }`, beide geben 7 aus. Steht `break` als letzte Anweisung im Rumpf, gehört die umgekehrte Bedingung in den Kopf.
 
 ### Handgriffe
