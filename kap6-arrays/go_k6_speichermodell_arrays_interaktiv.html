@@ -3,48 +3,45 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="abschnitt" content="6.1">
   <title>Speichermodell: Arrays in Go</title>
   <link rel="stylesheet" href="../stil.css">
   <style>
-    :root { --bg:#f7f9fc;--card:#fff;--text:#1f2937;--muted:#4b5563;--line:#e5e7eb;--accent:#0f766e;--pos:#0f766e;--pos-bg:#d1fae5;--neg:#1e40af;--neg-bg:#dbeafe;--naht:#dc2626;--highlight:#fef3c7;--lesen:#2563eb;--schreiben:#dc2626; }
+    :root { --bg:#f7f9fc;--card:#fff;--text:#1f2937;--muted:#4b5563;--line:#e5e7eb;--accent:#0f766e;--pos:#0f766e;--pos-bg:#d1fae5;--neg:#1e40af;--neg-bg:#dbeafe;--naht:#dc2626;--rot:#dc2626;--highlight:#fef3c7;--lesen:#2563eb;--schreiben:#dc2626; }
     .container { max-width:1200px; }
     .hero p { opacity:.96; }
-    .hero p + p { margin-top:8px;font-size:.95rem; }
-
-    /* Reiter und Stufen: sichtbar ist immer nur eine Stufe */
-    .tabs { display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px; }
-    .tab:hover { background:#ecfdf5; }
-    .tab.active { border-color:var(--accent); }
-    .stufe { display:none; }
-    .stufe.active { display:block; }
-    .schritte { justify-content:space-between;margin:0 0 24px; }
     h3 { margin:18px 0 8px; }
     code { color:inherit;font-family:Consolas,"Courier New",monospace;font-size:.92rem; }
-    .formel { font-family:Consolas,monospace;font-size:1.1rem;background:#f8fafc;border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:12px 0; }
+    pre { margin:10px 0;background:#1e293b;color:#e2e8f0;border-radius:8px;padding:14px;font-family:Consolas,monospace;font-size:.95rem;line-height:1.5;white-space:pre;overflow-x:auto; }
+    .hinweis { margin:12px 0; }
+    .frage { border-left:4px solid #1e40af;background:#eff6ff;border-radius:8px;padding:12px 14px;margin:12px 0; }
+    .frage ol { margin:6px 0 0; }
+    .formel { font-family:Consolas,monospace;font-size:1.05rem;background:#f8fafc;border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:12px 0;overflow-wrap:anywhere; }
     .layout { display:grid;grid-template-columns:minmax(320px,600px) 1fr;gap:24px;align-items:start; }
     .layout > div { min-width:0; }
     @media (max-width:900px) { .layout { grid-template-columns:minmax(0,1fr); } }
-    @media (max-width:640px) { .container { padding:12px; } .card { padding:14px; } .programm { overflow-x:auto; } .bitzelle button { font-size:1.4rem; } .bitzelle .gewicht { font-size:.7rem; } }
+    @media (max-width:640px) { .container { padding:12px; } .card { padding:14px; } .programm { overflow-x:auto; } .bitzelle button { font-size:1.4rem; } .bitzelle .gewicht { font-size:.7rem; } table.text th,table.text td { padding:6px 6px; } }
     button { border:1px solid var(--line);border-radius:8px;padding:9px 14px;font-weight:600;cursor:pointer;font-size:.95rem;background:#f3f4f6;color:#111827;font-family:inherit; }
     button:hover { background:#e5e7eb; }
-    button.haupt { background:var(--accent);color:#fff;border-color:var(--accent); }
-    button.haupt:hover { background:#0d5f59; }
+    button.haupt, button.aktiv { background:var(--accent);color:#fff;border-color:var(--accent); }
+    button.haupt:hover, button.aktiv:hover { background:#0d5f59; }
+    button.code { font-family:Consolas,monospace; }
     button:disabled { opacity:.5;cursor:default; }
-    button:focus-visible { outline:2px solid var(--accent);outline-offset:2px; }
+    button:focus-visible,a:focus-visible { outline:2px solid var(--accent);outline-offset:2px; }
     .zeile { display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0; }
+    .zeile .name { color:var(--muted);font-size:.95rem; }
     .meldung { padding:14px;border-radius:8px;border-left:4px solid var(--accent);background:var(--pos-bg);margin:12px 0;min-height:120px; }
     .meldung ol { margin:0;padding-left:22px; } .meldung li { margin:6px 0;overflow-wrap:anywhere; }
-    .hinweis { margin:12px 0; }
+    .auskunft { padding:10px 14px;border-radius:8px;border-left:4px solid var(--accent);background:#f0fdfa;margin:10px 0; }
+    .auskunft p { margin:0 0 6px; } .auskunft p:last-child { margin-bottom:0; }
     ol { padding-left:22px; } li { margin:8px 0; }
     details { margin-top:6px; } summary { cursor:pointer;color:var(--accent);font-weight:600; }
-    .seiten { margin:0;padding-left:22px; }
-    .seiten .hier { font-weight:700; }
 
     /* Tabellen */
     .tabellenrahmen { overflow-x:auto; }
     table { margin:12px 0;font-size:.95rem; }
     th { font-weight:600; }
-    tr.benutzt td { background:#f0fdfa; }
+    table.text th,table.text td { vertical-align:top; }
 
     /* Programm */
     .programm { margin:0;background:#1e293b;border-radius:8px;padding:10px 0;font-family:Consolas,monospace;font-size:1rem;line-height:1.5;list-style:none; }
@@ -54,7 +51,7 @@
     .programm li.aktuell { color:#fff;background:#334155;border-left-color:#fbbf24;font-weight:700; }
 
     /* Hauptspeicher */
-    .speicher { position:relative;padding-top:22px; }
+    .speicher { position:relative;padding-top:12px; }
     .zellen { display:grid;grid-template-columns:repeat(8,1fr);gap:16px 6px; }
     @media (max-width:640px) { .zellen { grid-template-columns:repeat(4,1fr); } }
     .zelle { display:flex;flex-direction:column;align-items:center;gap:1px;padding:5px 0 6px;min-width:0;border:2px solid #cbd5e1;border-radius:8px;background:#fff;color:#9ca3af;font-weight:400; }
@@ -76,21 +73,20 @@
     .zelle.schreiben { box-shadow:0 0 0 3px var(--schreiben); }
     .zelle.hell { transform:translateY(-3px);box-shadow:0 4px 0 0 #111827; }
     .zelle.gewaehlt { border-color:#111827 !important;border-width:3px;padding:4px 0 5px; }
-    #pfeile { position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible; }
-    #pfeile path { fill:none;stroke:#111827;stroke-width:2.5; }
-    #pfeile circle { fill:#111827; }
+    .zelle.ziel { box-shadow:0 0 0 3px #b45309; }
     .legende { display:flex;gap:18px;flex-wrap:wrap;color:var(--muted);font-size:.88rem;margin-top:12px; }
     .legende span::before { content:"";display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:6px;vertical-align:-2px;border:3px solid; }
     .legende .l1::before { border-color:var(--lesen); }
     .legende .l2::before { border-color:var(--schreiben); }
     .legende .l3::before { border-color:#cbd5e1;border-width:2px; }
+    .legende .l4::before { border-color:#b45309; }
 
-    /* Tabelle der Namen */
-    #namen td { font-family:Consolas,monospace;font-size:1.05rem;cursor:pointer;white-space:nowrap; }
-    #namen td.ohne { font-family:"Segoe UI",sans-serif;font-style:italic;color:var(--muted);font-size:.95rem; }
-    #namen tr.hell td, #namen tr.markiert td { background:var(--highlight); }
-    #namen .farbe { display:inline-block;width:14px;height:14px;border-radius:4px;border:2px solid;margin-right:8px;vertical-align:-2px; }
-    #namen td.leer { font-family:"Segoe UI",sans-serif;color:var(--muted);cursor:default;font-size:.95rem; }
+    /* Namenstabelle im Modell */
+    .namen td { font-family:Consolas,monospace;font-size:1.05rem;white-space:nowrap; }
+    #namen td { cursor:pointer; }
+    .namen tr.hell td, .namen tr.markiert td { background:var(--highlight); }
+    .namen .farbe { display:inline-block;width:14px;height:14px;border-radius:4px;border:2px solid;margin-right:8px;vertical-align:-2px; }
+    .namen td.leer { font-family:"Segoe UI",sans-serif;color:var(--muted);cursor:default;font-size:.95rem; }
 
     /* Eine Zelle groß */
     .bitfeld { margin-top:18px;padding:14px;background:#f8fafc;border:1px solid var(--line);border-radius:10px;text-align:center; }
@@ -100,12 +96,30 @@
     .bitzelle { display:flex;flex-direction:column;align-items:center;gap:4px;flex:0 1 64px;min-width:0; }
     .bitzelle .gewicht { font-family:Consolas,monospace;font-size:.9rem;color:var(--muted);white-space:nowrap; }
     .bitzelle.an .gewicht { color:#111827;font-weight:700; }
-    .bitzelle button { width:100%;padding:6px 0;font-family:Consolas,monospace;font-size:2rem;line-height:1.2;font-weight:700;background:#fff;color:#9ca3af;border:2px solid #cbd5e1; }
+    .bitzelle button { display:block;width:100%;padding:6px 0;font-family:Consolas,monospace;font-size:2rem;line-height:1.2;font-weight:700;background:#fff;color:#9ca3af;border:2px solid #cbd5e1;border-radius:8px;text-align:center; }
     .bitzelle.an button { background:var(--pos-bg);color:#111827;border-color:var(--pos); }
     .bitzelle.an.minus button { background:var(--neg-bg);border-color:var(--neg); }
     .bitzelle:nth-child(4) { margin-right:12px; }
     .bitsumme { margin-top:12px;min-height:3.2em; }
     .bitsumme .muster { font-family:Consolas,monospace;font-size:1.15rem;display:block;margin-top:4px;overflow-wrap:anywhere; }
+
+    /* Quiz */
+    .qfrage { border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:12px 0;background:#fff; }
+    .qfrage h3 { margin:0 0 8px;font-size:1rem; }
+    .qwahl { display:grid;gap:6px; }
+    .qwahl button { text-align:left;font-weight:400;overflow-wrap:anywhere; }
+    .qwahl button.richtig { background:var(--pos-bg);border-color:var(--pos); }
+    .qwahl button.falsch { background:#fef2f2;border-color:var(--rot); }
+    .qloesung { margin-top:8px;padding:8px 12px;border-radius:8px;background:#f8fafc;border-left:4px solid var(--accent); }
+
+    /* Reiter und Stufen: sichtbar ist immer nur eine Stufe */
+    .tabs { display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px; }
+    .tab:hover { background:#ecfdf5; }
+    .tab.active { background:var(--accent);color:#fff;border-color:var(--accent); }
+    .stufe { display:none; }
+    .stufe.active { display:block; }
+    .nav { display:flex;justify-content:space-between;gap:10px;margin:6px 0 18px;flex-wrap:wrap; }
+    .zurueck { display:inline-block;margin:4px 0 24px;color:var(--muted);font-size:.95rem; }
   </style>
 </head>
 <body>
@@ -113,205 +127,448 @@
 
   <div class="hero">
     <h1>Speichermodell: Arrays</h1>
-    <p>Ein Array hat einen Namen und viele Elemente. In der Namenstabelle im Modell steht nur der Anfang. Die Adresse eines Elements berechnet der Rechner aus dem Index.</p>
-    <p>Kurstext v3.0.6, Kapitel 6 und Abschnitt 6.1, Seiten 151–155.</p>
+    <p>Ein Array hat einen Namen und mehrere Elemente.<br> Diese Lektion zeigt, wie die Elemente im Hauptspeicher liegen und wie der Rechner aus dem Index die Adresse eines Elements berechnet.</p>
   </div>
 
-  <div class="tabs">
-    <button type="button" class="tab active" data-stufe="0">Worum es geht</button>
-    <button type="button" class="tab" data-stufe="1">1 Die Adresse eines Elements</button>
-    <button type="button" class="tab" data-stufe="2">2 Ein Programm im Speicher</button>
-    <button type="button" class="tab" data-stufe="3">Aufgaben</button>
-    <button type="button" class="tab" data-stufe="4">Bezug zum Kurstext</button>
+  <div class="tabs" id="tabs">
+    <button type="button" class="tab active" data-stufe="0">Wo wir stehen</button>
+    <button type="button" class="tab" data-stufe="1">Worum es geht</button>
+    <button type="button" class="tab" data-stufe="2">1 Ein Array im Speicher</button>
+    <button type="button" class="tab" data-stufe="3">2 Die Adresse eines Elements</button>
+    <button type="button" class="tab" data-stufe="4">3 Ein Programm im Speicher</button>
+    <button type="button" class="tab" data-stufe="5">4 Index außerhalb</button>
+    <button type="button" class="tab" data-stufe="6">5 Quiz</button>
+    <button type="button" class="tab" data-stufe="7">6 Selbst ausprobieren</button>
+    <button type="button" class="tab" data-stufe="8">7 Bezug zum Kurstext</button>
   </div>
 
   <section class="stufe active" id="stufe-0">
-
-  <div class="card">
-    <h2>Worum es geht</h2>
-    <p>Der Hauptspeicher ist eine lange Reihe von Zellen. Jede Zelle fasst 8 Bit, also 1 Byte, und hat eine Adresse. Neben dem Hauptspeicher zeigt die HTML-Seite eine Namenstabelle im Modell. Jede Zeile enthält einen Namen, einen Typ und eine Adresse. Der Typ legt fest, wie viele Zellen zu einer Variable gehören und was ihre Bits bedeuten. Der Wert steht nur im Hauptspeicher.</p>
-    <p>Diese Tabelle gibt es so nicht. Sie ist ein Modell dafür, wie der Compiler einem Namen einen Typ und eine Adresse zuordnet. Das laufende Programm kennt nur noch Adressen.</p>
-    <p>Ein Array ist eine Reihe gleich großer Elemente, die lückenlos hintereinander liegen. Die Namenstabelle hat für das ganze Array eine einzige Zeile. Dort stehen der Name, der Typ und die Adresse des ersten Elements.</p>
-    <p>Im Typ <code>[4]int16</code> steckt alles, was der Rechner braucht: Das Array hat 4 Elemente, und jedes Element ist ein <code>int16</code> mit 2 Zellen.</p>
-    <p>Die Seite geht in zwei Schritten vor. Schritt 1 zeigt die Rechnung, mit der der Rechner ein Element findet. Schritt 2 führt ein Programm Zeile für Zeile aus und zeigt Hauptspeicher und Namenstabelle. Danach folgen fünf Aufgaben.</p>
-    <p>Zwei HTML-Seiten gehen dieser voraus:</p>
-    <ul>
-      <li>Das Modell mit Zellen, Adressen und Namenstabelle: <a href="../kap4-primitive-datentypen/go_k4_speichermodell_interaktiv.html">Speichermodell: Name, Typ und Adresse</a> zeigt es an einzelnen Variablen.</li>
-      <li>Arrays in Go: <a href="go_k6_arrays_interaktiv.html">Arrays in Go</a> zeigt Array-Literal, Index und Schleifen.</li>
-    </ul>
-    <div class="hinweis">Das Modell vereinfacht. Die Wörter „Zelle“ und „Namenstabelle im Modell“ gehören zum Modell dieser Seite. Im Kurstext steht zu Arrays im Speicher nur ein Satz in einer Fußnote: Die Länge eines Arrays ist nicht sein Speicherplatz.</div>
-  </div>
-  <div class="zeile schritte">
-    <button type="button" disabled>Zurück</button>
-    <button type="button" class="haupt" data-gehe="1">Weiter zu Schritt 1</button>
-  </div>
+    <div class="card">
+      <h2>Wo wir stehen</h2>
+      <p>Diese Lektion baut auf zwei Lektionen auf: <a href="../kap4-primitive-datentypen/go_k4_speichermodell_interaktiv.html">Speichermodell: Name, Typ und Adresse</a> und <a href="go_k6_arrays_interaktiv.html">Arrays in Go</a>.<br>
+      Beantworte die drei Fragen, bevor du weitergehst.<br>
+      Fällt dir eine Antwort nicht ein, lies dort noch einmal nach.</p>
+      <div class="frage"><strong>Was du schon kennst</strong>
+        <ol>
+          <li>Was steht in der Namenstabelle im Modell?
+            <details><summary>Auflösung</summary>Zu jedem Namen stehen dort der Typ und die Adresse, an der die Variable beginnt.<br>
+            Der Wert steht nicht in der Namenstabelle, sondern nur in den Zellen des Hauptspeichers.<br>
+            Diese Tabelle gibt es so nicht.<br>
+            Sie ist ein Modell dafür, wie der Compiler einem Namen einen Typ und eine Adresse zuordnet.<br>
+            Das zeigt Schritt 1 der Lektion <a href="../kap4-primitive-datentypen/go_k4_speichermodell_interaktiv.html#speicher">Speichermodell: Name, Typ und Adresse</a>.</details></li>
+          <li>Wie viele Zellen belegt ein Wert vom Typ <code>int16</code>?
+            <details><summary>Auflösung</summary>2 Zellen.<br>
+            Ein <code>int16</code> hat 16 Bit, und jede Zelle fasst 8 Bit.<br>
+            Die Tabelle dazu steht in Schritt 1 der Lektion <a href="../kap4-primitive-datentypen/go_k4_speichermodell_interaktiv.html#speicher">Speichermodell: Name, Typ und Adresse</a>.</details></li>
+          <li>Welchen Index hat das erste Element eines Arrays?
+            <details><summary>Auflösung</summary>Den Index 0.<br>
+            Das zweite Element hat den Index 1, das letzte Element eines Arrays mit 4 Elementen den Index 3.<br>
+            Das zeigt Schritt 2 der Lektion <a href="go_k6_arrays_interaktiv.html#index">Arrays in Go</a>.</details></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" disabled>Zurück</button>
+      <button type="button" class="knopf aktiv" data-gehe="1">Weiter zu „Worum es geht“</button>
+    </div>
   </section>
 
   <section class="stufe" id="stufe-1">
+    <div class="card">
+      <h2>Worum es geht</h2>
+      <p>Eine einfache Variable hat einen Namen, einen Typ und eine Adresse.<br> Ein Array hat einen Namen und mehrere Elemente.<br> Diese Lektion klärt eine Frage: Wie findet der Rechner das Element <code>a[2]</code>?</p>
+      <p>Dazu verwendet die Lektion dasselbe Modell wie die Lektion „Speichermodell: Name, Typ und Adresse“.<br> Der Hauptspeicher besteht aus einer Reihe von Zellen.<br> Jede Zelle fasst 8 Bit und hat eine Adresse.<br> Im Modell führt der Rechner eine Namenstabelle mit Name, Typ und Adresse jeder Variable.</p>
+      <p>Diese Tabelle gibt es so nicht.<br>
+      Sie ist ein Modell dafür, wie der Compiler einem Namen einen Typ und eine Adresse zuordnet.<br>
+      Das laufende Programm kennt nur noch Adressen.</p>
+      <p>Die Punktzahlen aus der Lektion „Arrays in Go“ haben den Typ <code>int</code> mit 8 Zellen je Element.<br> Damit ein ganzes Array in die Darstellung passt, nimmt diese Lektion den kleineren Typ <code>int16</code> mit 2 Zellen.</p>
 
-  <div class="card">
-    <h2>Wie der Rechner ein Element findet</h2>
-    <p>Für <code>a[2]</code> gibt es keine Zeile in der Namenstabelle. Der Rechner rechnet die Adresse aus:</p>
-    <div class="formel">Adresse des Elements = Adresse des Arrays + Index · Zellen pro Element</div>
-    <p>Die Tabelle zeigt die Rechnung für <code>var a [4]int16</code>, wenn das Array an der Adresse 100 beginnt.</p>
-    <div class="tabellenrahmen">
-    <table>
-      <thead><tr><th>Element</th><th>Rechnung</th><th>Adresse des Elements</th><th>Zellen des Elements</th></tr></thead>
-      <tbody>
-        <tr><td><code>a[0]</code></td><td>100 + 0 · 2</td><td>100</td><td>100 und 101</td></tr>
-        <tr><td><code>a[1]</code></td><td>100 + 1 · 2</td><td>102</td><td>102 und 103</td></tr>
-        <tr><td><code>a[2]</code></td><td>100 + 2 · 2</td><td>104</td><td>104 und 105</td></tr>
-        <tr><td><code>a[3]</code></td><td>100 + 3 · 2</td><td>106</td><td>106 und 107</td></tr>
-      </tbody>
-    </table>
+      <h3>Wie die Lektion vorgeht</h3>
+      <p>In den Schritten 1 bis 4 probierst du zuerst etwas aus.<br>
+      Danach erklärt der Text, was du gesehen hast, und „Teste dich“ fragt es ab.</p>
+      <ul>
+        <li><strong>Schritt 1, Ein Array im Speicher:</strong> wie viele Zellen ein Array belegt und was die Namenstabelle im Modell dazu zeigt.</li>
+        <li><strong>Schritt 2, Die Adresse eines Elements:</strong> wie der Rechner die Adresse eines Elements berechnet.</li>
+        <li><strong>Schritt 3, Ein Programm im Speicher:</strong> ein Programm mit sechs Zeilen, Zeile für Zeile.</li>
+        <li><strong>Schritt 4, Index außerhalb:</strong> was geschieht, wenn der Index zu groß ist.</li>
+        <li><strong>Schritt 5, Quiz:</strong> fünf Fragen zu dieser Lektion.</li>
+        <li><strong>Schritt 6, Selbst ausprobieren:</strong> vier kleine Programme zum Ändern und Ausführen.</li>
+      </ul>
+
+      <div class="hinweis">Das Modell vereinfacht.<br> Die Rechnung mit Adressen steht nicht im Kurstext.<br> Sie ist eine Ergänzung des Mentors und zeigt, was bei einem Zugriff über den Index im Speicher geschieht.<br> Auf dieser HTML-Seite läuft kein Go.<br> Der Browser stellt nach, was das Programm tut.<br> Die Programme und ihre Ausgaben sind mit Go 1.26 geprüft.</div>
     </div>
-    <p>Der Rechner braucht für jedes Element eine einzige Rechnung, gleich an welcher Stelle es steht. Deshalb ist der Zugriff auf <code>a[3]</code> so schnell wie der Zugriff auf <code>a[0]</code>.</p>
-    <p>Die Rechnung zeigt auch, warum die Zählung bei 0 beginnt: Der Index sagt, wie viele Elemente vor dem gesuchten liegen.</p>
-  </div>
-  <div class="zeile schritte">
-    <button type="button" data-gehe="0">Zurück zu „Worum es geht“</button>
-    <button type="button" class="haupt" data-gehe="2">Weiter zu Schritt 2</button>
-  </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="0">Zurück zu „Wo wir stehen“</button>
+      <button type="button" class="knopf aktiv" data-gehe="2">Weiter zu Schritt 1</button>
+    </div>
   </section>
 
   <section class="stufe" id="stufe-2">
-
-  <div class="card">
-    <h2>Ausprobieren</h2>
-    <p>Das Programm läuft Zeile für Zeile. Die Zeilen stehen im Rumpf von <code>main</code>. Im Hauptspeicher sind die Elemente des Arrays abwechselnd hell und dunkel gefärbt.</p>
-    <ol class="programm" id="programm"></ol>
-    <div class="zeile">
-      <button id="weiter" class="haupt" type="button">nächste Zeile ausführen</button>
-      <button id="zurueck" type="button">eine Zeile zurück</button>
-      <button id="vorn" type="button">von vorn</button>
-    </div>
-
-    <div class="layout">
-
-      <div>
-        <h3>Hauptspeicher, Zellen 100 bis 131</h3>
-        <div class="speicher" id="speicher">
-          <div class="zellen" id="zellen"></div>
-          <svg id="pfeile" aria-hidden="true">
-            <defs><marker id="spitze" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:#111827;stroke:none"/></marker></defs>
-            <g id="pfeilgruppe"></g>
-          </svg>
+    <div class="card">
+      <h2>Schritt 1: Ein Array im Speicher</h2>
+      <h3>Ausprobieren: drei Arrays im Hauptspeicher</h3>
+      <p>Bevor der Text erklärt, wie ein Array im Hauptspeicher liegt, siehst du dir drei Arrays an.<br>
+      Achte darauf, wie viele Zellen jedes Array belegt und was die Namenstabelle im Modell dazu enthält.<br>
+      Wähle einen Typ.<br>
+      Der Hauptspeicher zeigt die Zellen, die das Array belegt.<br>
+      Die Elemente sind abwechselnd hell und dunkel gefärbt.</p>
+      <div class="zeile"><span class="name">Typ des Arrays:</span>
+        <button type="button" class="code" data-typ1="0">[4]int16</button>
+        <button type="button" class="code" data-typ1="1">[3]int32</button>
+        <button type="button" class="code" data-typ1="2">[8]byte</button>
+      </div>
+      <pre id="code1"></pre>
+      <div class="layout">
+        <div>
+          <h3>Hauptspeicher, Zellen 100 bis 115</h3>
+          <div class="speicher"><div class="zellen" id="zellen1"></div></div>
         </div>
-        <div class="legende">
-          <span class="l1">Diese Zellen hat die Zeile gelesen.</span>
-          <span class="l2">Diese Zellen hat die Zeile beschrieben.</span>
-          <span class="l3">Diese Zellen sind frei.</span>
-        </div>
-
-        <div class="bitfeld">
-          <div class="bitkopf" id="bitkopf"></div>
-          <div class="bitreihe" id="bitreihe"></div>
-          <div class="bitsumme" id="bitsumme"></div>
-          <div class="bitfuss">Ein Klick auf eine Zelle im Hauptspeicher zeigt sie hier groß. Ein Klick auf ein Bit schaltet es um.</div>
+        <div>
+          <h3>Namenstabelle im Modell</h3>
+          <div class="tabellenrahmen">
+          <table class="namen">
+            <thead><tr><th>Name</th><th>Typ</th><th>Adresse</th><th>Zellen</th></tr></thead>
+            <tbody id="namen1"></tbody>
+          </table>
+          </div>
+          <div class="auskunft" id="aus1"></div>
         </div>
       </div>
 
-      <div>
-        <h3>Namenstabelle im Modell</h3>
-        <div class="tabellenrahmen">
-        <table id="namen">
-          <thead><tr><th>Name</th><th>Typ</th><th>Adresse</th><th>Zellen</th></tr></thead>
-          <tbody id="namenkoerper"></tbody>
-        </table>
-        </div>
-        <h3>Was der Rechner in dieser Zeile tut</h3>
-        <div class="meldung" id="meldung"></div>
-      </div>
+      <h3>Lückenlos hintereinander</h3>
+      <p>Alle Elemente eines Arrays haben denselben Typ.<br> Im Hauptspeicher liegen sie lückenlos hintereinander, beginnend mit dem Element an Index 0.<br> Jedes Element belegt so viele Zellen, wie sein Typ braucht.</p>
 
+      <h3>Wie viele Zellen ein Array belegt</h3>
+      <p>Die Zahl der Zellen ergibt sich allein aus dem Typ des Arrays:</p>
+      <div class="formel">Zellen des Arrays = Länge · Zellen pro Element</div>
+      <p>Ein Beispiel: <code>[4]int16</code> hat 4 Elemente, und jedes Element belegt 2 Zellen.<br> Das Array belegt also 4 · 2 = 8 Zellen.</p>
+      <p>Die Demo verwendet drei Typen für die Elemente:</p>
+      <ul>
+        <li><code>int16</code> belegt 2 Zellen.</li>
+        <li><code>int32</code> belegt 4 Zellen.</li>
+        <li><code>byte</code> belegt 1 Zelle. <code>byte</code> ist ein anderer Name für <code>uint8</code>.</li>
+      </ul>
+
+      <h3>Eine Zeile für das ganze Array</h3>
+      <p>Im Modell enthält die Namenstabelle für das ganze Array eine einzige Zeile.<br> Dort stehen Name, Typ und Adresse des ersten Elements.<br> Für die einzelnen Elemente gibt es keine eigene Zeile.</p>
+
+      <div class="frage"><strong>Teste dich</strong>
+        <ol>
+          <li>Wie viele Zellen belegt ein Array vom Typ <code>[5]int32</code>?
+            <details><summary>Auflösung</summary>20 Zellen.<br>
+            Das Array hat 5 Elemente, und jedes <code>int32</code> braucht 4 Zellen: 5 · 4 = 20.</details></li>
+          <li>Ein Array hat 1000 Elemente.<br>
+          Wie viele Zeilen hat die Namenstabelle im Modell für dieses Array?
+            <details><summary>Auflösung</summary>Eine Zeile.<br>
+            Sie nennt den Namen, den Typ und die Adresse des ersten Elements.<br>
+            Die Elemente selbst haben keine eigene Zeile.</details></li>
+        </ol>
+      </div>
     </div>
-  </div>
-  <div class="zeile schritte">
-    <button type="button" data-gehe="1">Zurück zu Schritt 1</button>
-    <button type="button" class="haupt" data-gehe="3">Weiter zu den Aufgaben</button>
-  </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="1">Zurück zu „Worum es geht“</button>
+      <button type="button" class="knopf aktiv" data-gehe="3">Weiter zu Schritt 2</button>
+    </div>
   </section>
 
   <section class="stufe" id="stufe-3">
-  <div class="card">
-    <h2>Erst vorhersagen, dann ausprobieren</h2>
-    <p>Die Aufgaben 1 bis 3 und 5 gehören zu Schritt 1, Aufgabe 4 gehört zu Schritt 2.</p>
-    <ol>
-      <li>Wie viele Zellen reserviert <code>var a [4]int16</code>? Wie viele Zeilen zeigt die Namenstabelle für das Array?
-        <details><summary>Antwort</summary>8 Zellen, denn 4 Elemente brauchen je 2 Zellen. Die Namenstabelle zeigt eine Zeile.</details></li>
-      <li>An welcher Adresse beginnt <code>a[3]</code>?
-        <details><summary>Antwort</summary>100 + 3 · 2 = 106.</details></li>
-      <li>Warum hat das erste Element den Index 0?
-        <details><summary>Antwort</summary>Der Index gibt an, wie viele Elemente vor dem gesuchten liegen. Vor dem ersten liegt keines: 100 + 0 · 2 = 100.</details></li>
-      <li>Führe das Programm bis <code>i := 3</code> aus. Klicke auf Zelle 115 und schalte das Bit mit der Wertigkeit 4 an. Jetzt hat <code>i</code> den Wert 7. Was geschieht in der nächsten Zeile?
-        <details><summary>Antwort</summary>Go prüft den Index und bricht das Programm ab. Ohne die Prüfung käme der Rechner auf die Adresse 100 + 7 · 2 = 114. Diese Zelle gehört zu <code>i</code>.</details></li>
-      <li>Ein Array hat 1000 Elemente. Braucht der Rechner für <code>a[999]</code> länger als für <code>a[0]</code>?
-        <details><summary>Antwort</summary>Nein. Er rechnet in beiden Fällen einmal: Adresse des Arrays plus Index mal Zellen pro Element.</details></li>
-    </ol>
-  </div>
+    <div class="card">
+      <h2>Schritt 2: Die Adresse eines Elements</h2>
+      <h3>Ausprobieren: einen Index wählen</h3>
+      <p>Das Array <code>var a [4]int16</code> beginnt an der Adresse 100, jedes Element belegt 2 Zellen.<br> Wie der Rechner daraus die Adresse eines Elements findet, probierst du zuerst aus.<br> Wähle einen Index.<br> Die Rechnung erscheint, und die Zellen des Elements werden im Hauptspeicher hervorgehoben.</p>
+      <div class="zeile"><span class="name">Element:</span>
+        <button type="button" class="code" data-index2="0">a[0]</button>
+        <button type="button" class="code" data-index2="1">a[1]</button>
+        <button type="button" class="code" data-index2="2">a[2]</button>
+        <button type="button" class="code" data-index2="3">a[3]</button>
+      </div>
+      <div class="formel" id="rechnung2"></div>
+      <div class="layout">
+        <div>
+          <h3>Hauptspeicher, Zellen 100 bis 115</h3>
+          <div class="speicher"><div class="zellen" id="zellen2"></div></div>
+          <div class="legende"><span class="l4">Diese Zellen gehören zum gewählten Element.</span></div>
+        </div>
+        <div>
+          <h3>Namenstabelle im Modell</h3>
+          <div class="tabellenrahmen">
+          <table class="namen">
+            <thead><tr><th>Name</th><th>Typ</th><th>Adresse</th><th>Zellen</th></tr></thead>
+            <tbody id="namen2"></tbody>
+          </table>
+          </div>
+          <div class="auskunft" id="aus2"></div>
+        </div>
+      </div>
 
-  <div class="card">
-    <h2>Das Modell auf vier Seiten</h2>
-    <p>Hauptspeicher, Namenstabelle und Programm sehen auf jeder Seite gleich aus. Von Seite zu Seite kommt eine Art von Typ dazu.</p>
-    <ol class="seiten">
-      <li><a href="../kap4-primitive-datentypen/go_k4_speichermodell_interaktiv.html">Primitive Datentypen: Name, Typ und Adresse (Kapitel 4)</a></li>
-      <li class="hier">Arrays: ein Name für viele Elemente (Kapitel 6). Das ist diese Seite.</li>
-      <li><a href="../kap7-funktionen-zeiger/go_k7_speichermodell_zeiger_interaktiv.html">Zeiger: eine Adresse als Wert (Kapitel 7)</a></li>
-      <li><a href="../kap8-verbund/go_k8_speichermodell_verbund_interaktiv.html">Verbund: ein Name für Felder verschiedener Typen (Kapitel 8)</a></li>
-    </ol>
+      <h3>Die Rechnung</h3>
+      <p>Für <code>a[2]</code> gibt es keine Zeile in der Namenstabelle des Modells.<br> Der Rechner kennt nur die Anfangsadresse des Arrays und dessen Typ.<br> Daraus berechnet er die Adresse des Elements:</p>
+      <div class="formel">Adresse des Elements = Adresse des Arrays + Index · Zellen pro Element</div>
+      <p>Ein Beispiel: Das Array <code>var a [4]int16</code> beginnt an der Adresse 100.<br> Jedes Element belegt 2 Zellen.<br> Das Element <code>a[2]</code> beginnt deshalb an der Adresse 100 + 2 · 2 = 104 und belegt die Zellen 104 und 105.</p>
 
-    <h3>Nächste Schritte</h3>
-    <ul>
-      <li><strong>Nächste Lektion:</strong> <a href="go_k6_bubblesort_programmieruebung.html">Programmierübung: Sortieren mit Bubble Sort</a>.</li>
-      <li><strong>Quiz:</strong> <a href="S157-168_go_k6_arrays_quiz.html">Arrays in Go</a>.</li>
-    </ul>
-  </div>
-  <div class="zeile schritte">
-    <button type="button" data-gehe="2">Zurück zu Schritt 2</button>
-  </div>
+      <h3>Warum die Zählung bei 0 beginnt</h3>
+      <p>Der Index gibt an, wie viele Elemente vor dem gesuchten liegen.<br> Vor dem ersten Element liegt keines, also hat es den Index 0: 100 + 0 · 2 = 100.</p>
+
+      <h3>Jedes Element gleich schnell</h3>
+      <p>Für jedes Element führt der Rechner genau eine Rechnung aus, unabhängig von seiner Position.<br> Der Zugriff auf <code>a[3]</code> geht deshalb so schnell wie der Zugriff auf <code>a[0]</code>.</p>
+
+      <div class="frage"><strong>Teste dich</strong>
+        <ol>
+          <li>Rechne ohne die Demo: An welcher Adresse beginnt <code>a[3]</code>, und welche Zellen belegt es?
+            <details><summary>Auflösung</summary>An der Adresse 100 + 3 · 2 = 106.<br>
+            Das Element belegt die Zellen 106 und 107, die letzten zwei Zellen des Arrays.</details></li>
+          <li>Das Array <code>var b [5]int32</code> beginnt an der Adresse 200.<br>
+          An welcher Adresse beginnt <code>b[3]</code>, und welche Zellen belegt es?
+            <details><summary>Auflösung</summary>An der Adresse 200 + 3 · 4 = 212.<br>
+            Ein <code>int32</code> braucht 4 Zellen, also belegt <code>b[3]</code> die Zellen 212 bis 215.</details></li>
+          <li>Ein Array hat 1000 Elemente.<br>
+          Dauert der Zugriff auf <code>a[999]</code> länger als der Zugriff auf <code>a[0]</code>?
+            <details><summary>Auflösung</summary>Nein.<br>
+            Der Rechner rechnet in beiden Fällen einmal: Adresse des Arrays + Index · Zellen pro Element.<br>
+            Er muss sich nicht von Element zu Element vorarbeiten.</details></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="2">Zurück zu Schritt 1</button>
+      <button type="button" class="knopf aktiv" data-gehe="4">Weiter zu Schritt 3</button>
+    </div>
   </section>
 
   <section class="stufe" id="stufe-4">
-  <div class="card">
-    <h2>Bezug zum Kurstext</h2>
-    <p>Die Tabelle nennt zu jedem Schritt den Abschnitt und die Seiten des Kurstexts zum Nachlesen. Sie trennt, was aus dem Kurstext stammt und was die Lektion dazugibt.</p>
+    <div class="card">
+      <h2>Schritt 3: Ein Programm im Speicher</h2>
+      <h3>Ausprobieren: das Programm Zeile für Zeile</h3>
+      <p>Was jede Zeile im Speicher bewirkt, erklärt der Text unter der Demo.<br>
+      Führe das Programm Zeile für Zeile aus und beobachte Hauptspeicher und Namenstabelle.<br>
+      Im Hauptspeicher sind die Elemente des Arrays abwechselnd hell und dunkel gefärbt.</p>
+      <div id="platz3">
+      <div id="demo">
+        <ol class="programm" id="programm"></ol>
+        <div class="zeile">
+          <button id="weiter" class="haupt" type="button">nächste Zeile ausführen</button>
+          <button id="zurueck" type="button">eine Zeile zurück</button>
+          <button id="vorn" type="button">von vorn</button>
+        </div>
 
-    <div class="tabellenrahmen">
-    <table class="text">
-      <tr><th>Schritt</th><th>Abschnitt im Kurstext</th><th>Was aus dem Kurstext stammt</th><th>Was nicht im Kurstext steht</th></tr>
-      <tr><td>Worum es geht</td><td>6, Seiten 151–154</td><td>Das Array als Reihe von Elementen des gleichen Typs unter einem Namen stammt aus dem Kurstext.</td><td>Zellen mit Adressen und die Namenstabelle im Modell mit einer Zeile für das ganze Array gibt die Lektion dazu.</td></tr>
-      <tr><td>1 Die Adresse eines Elements</td><td>6.1, Seiten 154–155: Index</td><td>Der Index, der bei 0 beginnt, stammt aus dem Kurstext.</td><td>Die Rechnung, mit der der Rechner die Adresse eines Elements findet, steht nicht im Kurstext.</td></tr>
-      <tr><td>2 Ein Programm im Speicher</td><td>6, Seiten 151–154<br>6.1, Seiten 154–155</td><td>Deklaration und Zugriff mit Index stammen aus dem Kurstext.</td><td>Das Programm Zeile für Zeile mit Hauptspeicher und Namenstabelle gibt die Lektion dazu.</td></tr>
-      <tr><td>Aufgaben</td><td>kein eigener Abschnitt</td><td>Die Aufgaben beziehen sich auf die Abschnitte der Schritte 1 und 2.</td><td>Die Aufgaben gibt die Lektion dazu.</td></tr>
-    </table>
+        <div class="layout">
+
+          <div>
+            <h3>Hauptspeicher, Zellen 100 bis 131</h3>
+            <div class="speicher" id="speicher">
+              <div class="zellen" id="zellen"></div>
+            </div>
+            <div class="legende">
+              <span class="l1">Diese Zellen hat die Zeile gelesen.</span>
+              <span class="l2">Diese Zellen hat die Zeile beschrieben.</span>
+              <span class="l3">Diese Zellen sind frei.</span>
+            </div>
+
+            <div class="bitfeld">
+              <div class="bitkopf" id="bitkopf"></div>
+              <div class="bitreihe" id="bitreihe"></div>
+              <div class="bitsumme" id="bitsumme"></div>
+              <div class="bitfuss">Ein Klick auf eine Zelle im Hauptspeicher zeigt sie hier groß an.<br>
+              Ein Klick auf ein Bit schaltet es um.</div>
+            </div>
+          </div>
+
+          <div>
+            <h3>Namenstabelle im Modell</h3>
+            <div class="tabellenrahmen">
+            <table id="namen" class="namen">
+              <thead><tr><th>Name</th><th>Typ</th><th>Adresse</th><th>Zellen</th></tr></thead>
+              <tbody id="namenkoerper"></tbody>
+            </table>
+            </div>
+            <h3>Was der Rechner in dieser Zeile tut</h3>
+            <div class="meldung" id="meldung"></div>
+          </div>
+
+        </div>
+      </div>
+      </div>
+
+      <h3>Was jede Zeile tut</h3>
+      <p>Das Programm umfasst sechs Zeilen im Rumpf von <code>main</code>.<br> Es legt ein Array <code>a</code> vom Typ <code>[4]int16</code> an, weist zwei Elementen Werte zu und rechnet mit einem Index aus einer Variable.</p>
+      <ul>
+        <li><strong>Zeile 1:</strong> <code>var a [4]int16</code> reserviert 8 Zellen und füllt sie mit Nullen.</li>
+        <li><strong>Zeilen 2 und 3:</strong> Eine Zuweisung an <code>a[0]</code> oder <code>a[2]</code> überschreibt nur die 2 Zellen dieses Elements.</li>
+        <li><strong>Zeile 4:</strong> <code>i := 3</code> legt eine Variable vom Typ <code>int</code> mit 8 Zellen an, direkt hinter dem Array.</li>
+        <li><strong>Zeile 5:</strong> Der Rechner liest den Wert von <code>i</code> und berechnet damit die Adresse von <code>a[i]</code>.</li>
+        <li><strong>Zeile 6:</strong> <code>fmt.Println(a)</code> gibt alle Elemente in eckigen Klammern aus.</li>
+      </ul>
+
+      <div class="frage"><strong>Teste dich</strong>
+        <ol>
+          <li>Welche Zellen beschreibt <code>a[2] = 1000</code>, und welches Bitmuster steht danach in ihnen?
+            <details><summary>Auflösung</summary>Die Zellen 104 und 105, denn 100 + 2 · 2 = 104.<br>
+            1000 hat das Bitmuster 00000011 11101000.<br>
+            Die vorderen Bits stehen in Zelle 104, die hinteren in Zelle 105.<br>
+            Die übrigen Elemente bleiben unverändert.</details></li>
+          <li>Was gibt das Programm am Ende aus?
+            <details><summary>Auflösung</summary><code>[17 0 1000 1017]</code>.<br>
+            Zeile 5 rechnet 17 + 1000 = 1017 und schreibt das Ergebnis in <code>a[3]</code>, denn <code>i</code> hat den Wert 3.<br>
+            <code>a[1]</code> hat nie einen Wert bekommen und behält den Null-Wert 0.</details></li>
+        </ol>
+      </div>
     </div>
-
-    <h3>Wo das Thema im Kurstext noch vorkommt</h3>
-    <ul>
-      <li><strong>Abschnitt 2.2, Seiten 8–10, zusammengesetzte Typen:</strong> Aus mehreren Werten des gleichen Typs lässt sich ein neuer Typ bauen, zum Beispiel ein Vektor. Lektion: <a href="../kap2-grundlagen/go_k2_variablen_typen_speicher_interaktiv.html#typen">Variablen, Typen und Speicher</a>, Schritt 3.</li>
-      <li><strong>Abschnitt 4.3.4, Seite 63, Größe der Typen:</strong> Wie viele Zellen ein Element belegt. Lektion: <a href="../kap4-primitive-datentypen/go_k4_speichermodell_interaktiv.html">Speichermodell</a>.</li>
-      <li><strong>Abschnitt 6.1, Seiten 154–155, Index:</strong> Lektion: <a href="go_k6_arrays_interaktiv.html#index">Arrays in Go</a>, Schritt 2.</li>
-    </ul>
-  </div>
-  <div class="zeile schritte">
-    <button type="button" data-gehe="3">Zurück zu „Aufgaben“</button>
-    <button type="button" disabled>Weiter</button>
-  </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="3">Zurück zu Schritt 2</button>
+      <button type="button" class="knopf aktiv" data-gehe="5">Weiter zu Schritt 4</button>
+    </div>
   </section>
+
+  <section class="stufe" id="stufe-5">
+    <div class="card">
+      <h2>Schritt 4: Index außerhalb</h2>
+      <h3>Ausprobieren: <code>i</code> auf 7 stellen</h3>
+      <p>Das Array <code>a</code> hat nur die Indizes 0 bis 3.<br> Probiere zuerst aus, was geschieht, wenn <code>i</code> trotzdem den Wert 7 hat.<br> Warum Go so reagiert, erklärt der Text unter der Demo.<br> Die Demo ist dieselbe wie in Schritt 3.<br> Du änderst den Wert von <code>i</code> von Hand, bevor Zeile 5 ausgeführt wird.</p>
+      <ol>
+        <li>Führe das Programm bis Zeile 4 aus, <code>i := 3</code>.<br>
+        Der Knopf „bis Zeile 4 ausführen“ erledigt das in einem Zug.</li>
+        <li>Klicke im Hauptspeicher auf Zelle 115.<br>
+        Sie ist die letzte der 8 Zellen von <code>i</code> und enthält 00000011.</li>
+        <li>Schalte das Bit mit der Wertigkeit 4 ein.<br> Die Zelle enthält jetzt 00000111, und <code>i</code> hat den Wert 7.</li>
+        <li>Führe Zeile 5 aus und lies im Kasten „Was der Rechner in dieser Zeile tut“, was geschieht.</li>
+      </ol>
+      <div class="zeile"><button type="button" id="bis4">bis Zeile 4 ausführen</button></div>
+      <div id="platz4"></div>
+
+      <h3>Warum Go den Index prüft</h3>
+      <p>Das Array <code>a</code> hat 4 Elemente mit den Indizes 0 bis 3.<br>
+      Die Rechnung aus Schritt 2 lässt sich aber mit jedem Index ausführen.<br>
+      Für den Index 7 ergibt sie 100 + 7 · 2 = 114.<br>
+      Diese Adresse liegt hinter dem Array, in den Zellen einer anderen Variable.</p>
+      <p>Go prüft deshalb den Index vor jedem Zugriff.<br>
+      Liegt er außerhalb, bricht das Programm ab.<br>
+      Ohne die Prüfung würde der Rechner Zellen lesen oder überschreiben, die zu einer anderen Variable gehören.</p>
+      <p>Bei <code>a[i]</code> steht der Wert von <code>i</code> erst fest, wenn das Programm läuft.<br>
+      Go prüft den Index dann zur Laufzeit und meldet zum Beispiel:</p>
+      <pre class="meldungen">panic: runtime error: index out of range [7] with length 4</pre>
+      <p>Steht der Index als Konstante im Programm, wie in <code>a[7]</code>, meldet schon der Compiler den Fehler:</p>
+      <pre class="meldungen">invalid argument: index 7 out of bounds [0:4]</pre>
+
+      <div class="frage"><strong>Teste dich</strong>
+        <ol>
+          <li>Angenommen, <code>i</code> hat vor Zeile 5 den Wert 5.<br>
+          Auf welche Adresse käme der Rechner ohne die Prüfung, und zu welcher Variable gehört sie?
+            <details><summary>Auflösung</summary>Auf die Adresse 100 + 5 · 2 = 110.<br>
+            Die Zellen 110 und 111 gehören zu <code>i</code>, das die Zellen 108 bis 115 belegt.<br>
+            Go bricht stattdessen ab und meldet <code>panic: runtime error: index out of range [5] with length 4</code>.</details></li>
+          <li><code>i</code> hat vor Zeile 5 den Wert 4.<br>
+          Was meldet Go, und wo käme der Rechner ohne die Prüfung hin?
+            <details><summary>Auflösung</summary>Go meldet <code>panic: runtime error: index out of range [4] with length 4</code>.<br>
+            Der größte zulässige Index ist 3, eins weniger als die Länge.<br>
+            Ohne die Prüfung käme der Rechner auf die Adresse 100 + 4 · 2 = 108.<br>
+            Dort beginnt <code>i</code>.</details></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="4">Zurück zu Schritt 3</button>
+      <button type="button" class="knopf aktiv" data-gehe="6">Weiter zu Schritt 5</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-6">
+    <div class="card">
+      <h2>Schritt 5: Quiz</h2>
+      <p>Es folgen fünf Fragen zu dieser Lektion.<br>
+      Wähle jeweils eine Antwort aus.<br>
+      Darunter erfährst du sofort, ob sie stimmt und warum.</p>
+      <div id="quiz"></div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="5">Zurück zu Schritt 4</button>
+      <button type="button" class="knopf aktiv" data-gehe="7">Weiter zu Schritt 6</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-7">
+    <div class="card">
+      <h2>Schritt 6: Selbst ausprobieren</h2>
+      <p>Hier findest du vier kleine Programme zu dieser Lektion.<br>
+      Das erste ist das Programm aus Schritt 3.<br>
+      Wähle ein Programm, überlege dir vorab die Ausgabe oder die Meldung von Go und führe das Programm dann aus.</p>
+      <p>Vorschläge zum Ausprobieren:</p>
+      <ul>
+        <li><strong>Die Grenze finden:</strong> Ändere im Programm „Ein Programm im Speicher“ die Zeile <code>i := 3</code> in <code>i := 4</code>.<br>
+        Was meldet Go?</li>
+        <li><strong>Ein zu großer Wert:</strong> Ersetze dort <code>a[2] = 1000</code> durch <code>a[2] = 40000</code>.<br>
+        Ein <code>int16</code> reicht nur bis 32767.<br>
+        Was meldet Go zu 40000?</li>
+        <li><strong>Länge und Zellen:</strong> Das Programm „Drei Arrays“ gibt mit <code>len</code> die Längen aus.<br>
+        Zählt <code>len</code> die Elemente oder die Zellen?</li>
+      </ul>
+      <div id="werkstatt"></div>
+      <p>Die Lektion speichert deine Eingaben nicht.<br>
+      Lädst du die HTML-Seite neu, erscheint wieder das ursprüngliche Programm.</p>
+
+      <h3>Nächste Schritte</h3>
+      <ul>
+        <li><strong>Nächste Lektion:</strong> <a href="go_k6_bubblesort_programmieruebung.html">Programmierübung: Sortieren mit Bubble Sort</a>.</li>
+        <li><strong>Dasselbe Modell später:</strong> Hauptspeicher, Namenstabelle und Programm sehen in zwei weiteren Lektionen genauso aus.<br> Dort kommt je eine Art von Typ dazu: <a href="../kap7-funktionen-zeiger/go_k7_speichermodell_zeiger_interaktiv.html">Zeiger</a> in Kapitel 7 und <a href="../kap8-verbund/go_k8_speichermodell_verbund_interaktiv.html">Verbund</a> in Kapitel 8.</li>
+      </ul>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="6">Zurück zu Schritt 5</button>
+      <button type="button" class="knopf aktiv" data-gehe="8">Weiter zu Schritt 7</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-8">
+    <div class="card">
+      <h2>Schritt 7: Bezug zum Kurstext</h2>
+      <p>Die Lektion gehört zu Kapitel 6 und zu Abschnitt 6.1 im Kurstext.<br>
+      Die Tabelle nennt zu jedem Schritt den passenden Abschnitt und die Seiten zum Nachlesen.<br>
+      Außerdem zeigt sie, was aus dem Kurstext stammt und was die Lektion ergänzt.</p>
+      <p>Im Kurstext steht zu Arrays im Speicher nur eine Fußnote in Kapitel 6: Die Länge eines Arrays ist nicht sein Speicherplatz.<br>
+      Die Rechnung mit Adressen ist eine Ergänzung des Mentors.</p>
+      <div class="tabellenrahmen">
+      <table class="text">
+        <tr><th>Schritt</th><th>Abschnitt im Kurstext</th><th>Was aus dem Kurstext stammt</th><th>Was nicht im Kurstext steht</th></tr>
+        <tr><td>Wo wir stehen und Worum es geht</td><td>6, Seiten 151–154<br>6.1, Seiten 154–155: Index</td><td>Das Array als Folge von Elementen desselben Typs unter einem Namen und der Index, der bei 0 beginnt, stammen aus dem Kurstext.</td><td>Zellen mit Adressen und die Namenstabelle im Modell stammen aus der Lektion „Speichermodell: Name, Typ und Adresse“.</td></tr>
+        <tr><td>1 Ein Array im Speicher</td><td>6, Seiten 151–154<br>4.3.4, Seite 63: Größe der Ganzzahl-Typen, <code>byte</code></td><td>Der Array-Typ mit Länge und Element-Typ stammt aus Kapitel 6, die Größe von <code>int16</code>, <code>int32</code> und <code>byte</code> in Bit aus Abschnitt 4.3.4.</td><td>Dass die Elemente lückenlos hintereinander liegen, die Zahl der Zellen und die eine Zeile in der Namenstabelle im Modell ergänzt die Lektion.</td></tr>
+        <tr><td>2 Die Adresse eines Elements</td><td>6.1, Seiten 154–155: Index</td><td>Der Index, der bei 0 beginnt, stammt aus dem Kurstext.</td><td>Die Rechnung, mit der der Rechner die Adresse eines Elements findet, steht nicht im Kurstext.</td></tr>
+        <tr><td>3 Ein Programm im Speicher</td><td>6, Seiten 151–154<br>6.1, Seiten 154–155</td><td>Deklaration, Null-Wert der Elemente und Zugriff mit Index stammen aus dem Kurstext.</td><td>Das Programm Zeile für Zeile mit Hauptspeicher und Namenstabelle ergänzt die Lektion.</td></tr>
+        <tr><td>4 Index außerhalb</td><td>6.1, Seiten 154–155: ungültiger Index</td><td>Dass der Compiler einen konstanten Index außerhalb meldet und ein Index aus einer Variable erst zur Laufzeit zum Abbruch führt, stammt aus dem Kurstext, ebenso die Form der Meldungen.</td><td>Auf welche Adresse der Rechner ohne die Prüfung käme, ergänzt die Lektion.</td></tr>
+        <tr><td>5 Quiz</td><td>6 und 6.1</td><td>Array und Index stammen aus dem Kurstext.</td><td>Die fünf Fragen sind eigene Beispiele.</td></tr>
+        <tr><td>6 Selbst ausprobieren</td><td>6, Seiten 151–154<br>6.1, Seiten 154–155</td><td>Deklaration, Zugriff mit Index und die Meldungen bei ungültigem Index stammen aus dem Kurstext.</td><td>Die vier Programme sind eigene Beispiele.</td></tr>
+      </table>
+      </div>
+
+      <h3>Wo das Thema im Kurstext noch vorkommt</h3>
+      <ul>
+        <li><strong>Abschnitt 2.2, Seiten 8–10, zusammengesetzte Typen:</strong> Aus mehreren Werten desselben Typs lässt sich ein neuer Typ bauen.<br>
+        Lektion <a href="../kap2-grundlagen/go_k2_variablen_typen_speicher_interaktiv.html#typen">Variablen, Typen und Speicher</a>, Schritt 3.</li>
+        <li><strong>Abschnitt 4.3.4, Seite 63, Größe der Typen:</strong> wie viele Zellen ein Element belegt.<br>
+        Lektion <a href="../kap4-primitive-datentypen/go_k4_speichermodell_interaktiv.html#speicher">Speichermodell: Name, Typ und Adresse</a>, Schritt 1.</li>
+        <li><strong>Abschnitt 6.1, Seiten 154–155, Index:</strong> Lektion <a href="go_k6_arrays_interaktiv.html#index">Arrays in Go</a>.</li>
+      </ul>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="7">Zurück zu Schritt 6</button>
+      <button type="button" class="knopf" data-gehe="0">Zum Anfang</button>
+    </div>
+  </section>
+
+  <a class="zurueck" href="../index.html">← Zurück zur Startseite</a>
 
 </div>
 
 <script src="../kurslotse.js"></script>
+<script src="../ausprobieren.js"></script>
 <script>
 (function () {
   "use strict";
 
   var START = 100, ANZAHL = 32;
   var TYPEN = {
-    "int8":   { n: 1, vorzeichen: true },
-    "int16":  { n: 2, vorzeichen: true },
-    "int32":  { n: 4, vorzeichen: true },
-    "int":    { n: 8, vorzeichen: true },
-    "*int32": { n: 8, vorzeichen: false, zeiger: true, ziel: "int32" }
+    "int8":  { n: 1, vorzeichen: true },
+    "int16": { n: 2, vorzeichen: true },
+    "int32": { n: 4, vorzeichen: true },
+    "int":   { n: 8, vorzeichen: true }
   };
   // Zusammengesetzte Typen dieser Seite: Jeder Teil hat einen Abstand vom Anfang.
   var BAU = { "[4]int16": [0, 1, 2, 3].map(function (i) { return { anhang: "[" + i + "]", ab: 2 * i, typ: "int16" }; }) };
@@ -319,8 +576,6 @@
   var FLAECHE = ["#d1fae5", "#dbeafe", "#fef3c7", "#fce7f3", "#ede9fe"];
 
   var zellen, tabelle, frei, schritt, verlauf, marke, text, auswahl, abgebrochen;
-  // Jeder Schritt hat eine eigene Adresse, zum Beispiel …interaktiv.html#speicher
-  var ANKER = ["worum", "adresse", "speicher", "aufgaben", "kurstext"];
   var stufe = 0;
   var angemeldet = false;   // der Kurslotse kennt die Seite erst nach Kurslotse.einrichten
   function melde(gewechselt) { if (angemeldet) { if (gewechselt) Kurslotse.schrittGewechselt(); else Kurslotse.standGeaendert(); } }
@@ -328,6 +583,9 @@
   function $(id) { return document.getElementById(id); }
   function bits(b) { return b.toString(2).padStart(8, "0"); }
   function c(s) { return "<code>" + String(s).replace(/&/g, "&amp;") + "</code>"; }
+  // Jeder Satz eine eigene Zeile, wie im Text der Unterweisung. t ist HTML.
+  // Das Leerzeichen bleibt hinter dem <br>, damit textContent die Sätze weiter trennt.
+  function saetze(t) { return String(t).replace(/([.!?]) (?=[A-ZÄÖÜ„<])/g, "$1<br> "); }
   function adressen(adr, n) { var a = []; for (var i = 0; i < n; i++) a.push(adr + i); return a; }
   function zellenWort(n) { return n === 1 ? "1 Zelle" : n + " Zellen"; }
   function bereich(adr, n) { return n === 1 ? "die Zelle " + adr : "die Zellen " + adr + (n === 2 ? " und " : " bis ") + (adr + n - 1); }
@@ -383,9 +641,14 @@
     return "Die Adresse " + a + " liegt mitten in " + nameVon(e) + ".";
   }
 
-  // Der Weg vom Ausdruck im Programm zur Adresse: a, a[2], a[i] oder s.note
+  // Was Go 1.26 bei einem Index außerhalb zur Laufzeit meldet. Bei einem negativen Index fehlt die Länge.
+  function goMeldung(index, laenge) {
+    return "panic: runtime error: index out of range [" + index + "]" + (index < 0n ? "" : " with length " + laenge);
+  }
+
+  // Der Weg vom Ausdruck im Programm zur Adresse: a, a[2] oder a[i]
   function ort(ausdruck) {
-    var m = /^(\w+)(?:\[(\w+)\]|\.(\w+))?$/.exec(ausdruck), e = finde(m[1]), t;
+    var m = /^(\w+)(?:\[(\w+)\])?$/.exec(ausdruck), e = finde(m[1]), t;
     var o = { e: e, zeilen: [e], lesen: [], punkte: [] };
     var kopf = "In der Namenstabelle stehen zu " + c(e.name) + " die Adresse " + e.adr + " und der Typ " + c(e.typ) + ".";
     if (m[2] !== undefined) {
@@ -399,20 +662,16 @@
       }
       o.punkte.push(kopf + " Ein Element hat den Typ " + c(el.typ) + " und braucht " + zellenWort(el.n) + ".");
       if (index < 0n || index >= BigInt(e.teile.length)) {
+        var ziel = BigInt(e.adr) + index * BigInt(el.n);
         o.fehler = true;
         o.punkte.push("Das Array hat die Elemente 0 bis " + (e.teile.length - 1) + ". Der Index " + index + " liegt außerhalb. Go prüft den Index vor jedem Zugriff und bricht das Programm hier ab.");
-        o.punkte.push("Ohne die Prüfung käme der Rechner auf die Adresse " + e.adr + " + " + index + " · " + el.n + " = " + (BigInt(e.adr) + index * BigInt(el.n)) + ". " + zielText(BigInt(e.adr) + index * BigInt(el.n)));
+        o.punkte.push("Go meldet: " + c(goMeldung(index, e.teile.length)));
+        o.punkte.push("Ohne die Prüfung käme der Rechner auf die Adresse " + e.adr + " + " + index + " · " + el.n + " = " + ziel + ". " + zielText(ziel));
         return o;
       }
       t = e.teile[Number(index)];
       o.rechnung = e.adr + " + " + index + " · " + el.n + " = " + t.adr;
       o.punkte.push("Das Element mit dem Index " + index + " beginnt an der Adresse " + o.rechnung + ".");
-    } else if (m[3] !== undefined) {
-      t = e.teile.find(function (x) { return x.anhang === "." + m[3]; });
-      var ab = t.adr - e.adr;
-      o.rechnung = ab === 0 ? String(t.adr) : e.adr + " + " + ab + " = " + t.adr;
-      o.punkte.push(kopf);
-      o.punkte.push("Im Bauplan von " + c(e.typ) + " steht: Das Feld " + c(m[3]) + " beginnt " + (ab === 0 ? "am Anfang" : zellenWort(ab) + " hinter dem Anfang") + " und hat den Typ " + c(t.typ) + ". Seine Adresse ist " + o.rechnung + ".");
     } else {
       o.adr = e.adr; o.n = e.n; o.typ = e.typ;
       o.punkte.push(kopf + " Der Typ legt fest: " + zellenWort(e.n) + ".");
@@ -433,37 +692,18 @@
   // Der Wert eines Ausdrucks, wie fmt.Println ihn ausgibt
   function ausgabeWert(e) {
     if (TYPEN[e.typ]) return String(wertVon(e));
-    var werte = e.teile.map(function (t) { return wertBei(t.adr, t.typ); }).join(" ");
-    return e.typ.charAt(0) === "[" ? "[" + werte + "]" : "{" + werte + "}";
+    return "[" + e.teile.map(function (t) { return wertBei(t.adr, t.typ); }).join(" ") + "]";
   }
 
   // ---- Die Zeilen des Programms ----
 
-  function typDeklaration(typ) {
-    var bau = BAU[typ], liste = bau.map(function (t) {
-      return c(t.anhang.slice(1)) + (t.ab === 0 ? " beginnt am Anfang" : " beginnt " + zellenWort(t.ab) + " dahinter");
-    }).join(", ");
-    return fertig([], [], [], [
-      "Diese Zeile reserviert keine Zelle. Sie legt einen Bauplan mit dem Namen " + c(typ) + " fest.",
-      "Der Compiler merkt sich für jedes Feld den Typ und den Abstand vom Anfang: " + liste + ".",
-      "Eine Variable vom Typ " + c(typ) + " braucht zusammen " + zellenWort(groesse(typ)) + "."
-    ]);
-  }
-
   function deklariere(name, typ) {
-    var e = reserviere(name, typ), n = e.n, art, zusatz = "";
-    if (typ.charAt(0) === "[") {
-      art = "Der Typ " + c(typ) + " ist ein Array aus " + e.teile.length + " Elementen vom Typ " + c(e.teile[0].typ) + ". Jedes Element braucht " + zellenWort(e.teile[0].n) + ", zusammen sind das " + n + " Zellen.";
-      zusatz = " Für das ganze Array gibt es nur diese eine Zeile.";
-    } else if (BAU[typ]) {
-      art = "Nach dem Bauplan braucht der Typ " + c(typ) + " " + zellenWort(n) + ".";
-      zusatz = " Für den ganzen Verbund gibt es nur diese eine Zeile.";
-    } else art = "Der Typ " + c(typ) + " braucht " + zellenWort(n) + ".";
+    var e = reserviere(name, typ), n = e.n;
     return fertig([e], [], adressen(e.adr, n), [
-      art,
+      "Der Typ " + c(typ) + " ist ein Array aus " + e.teile.length + " Elementen vom Typ " + c(e.teile[0].typ) + ". Jedes Element braucht " + zellenWort(e.teile[0].n) + ", zusammen sind das " + e.teile.length + " · " + e.teile[0].n + " = " + n + " Zellen.",
       "Die nächste freie Zelle hat die Adresse " + e.adr + ". Der Rechner reserviert " + bereich(e.adr, n) + ".",
-      "Die Namenstabelle im Modell zeigt jetzt die Zeile für " + c(name) + ": Typ " + c(typ) + ", Adresse " + e.adr + ". Diese Zuordnung hat der Compiler beim Übersetzen festgelegt." + zusatz,
-      "Go füllt jede neue Variable mit Nullen."
+      "Die Namenstabelle im Modell zeigt jetzt die Zeile für " + c(name) + ": Typ " + c(typ) + ", Adresse " + e.adr + ". Diese Zuordnung hat der Compiler beim Übersetzen festgelegt. Für das ganze Array gibt es nur diese eine Zeile.",
+      "Go füllt jede neue Variable mit Nullen. Jedes Element hat den Null-Wert 0."
     ]);
   }
 
@@ -472,45 +712,17 @@
     schreibe(e.adr, e.n, wert);
     return fertig([e], [], adressen(e.adr, e.n), [
       "Die Kurzform " + c(":=") + " legt eine neue Variable an. Die Zahl " + wert + " ist eine ganze Zahl, darum bekommt " + c(name) + " den Typ " + c("int") + ". Auf einem 64-Bit-Rechner braucht " + c("int") + " 8 Zellen.",
-      "Der Rechner reserviert " + bereich(e.adr, e.n) + ". Die Namenstabelle im Modell zeigt jetzt die Zeile für " + c(name) + ": Typ " + c("int") + ", Adresse " + e.adr + ". Diese Zuordnung hat der Compiler beim Übersetzen festgelegt.",
-      "Der Rechner schreibt den Wert " + wert + " hinein. Für diese kleine Zahl genügt die letzte der acht Zellen."
+      "Der Rechner reserviert " + bereich(e.adr, e.n) + ", direkt hinter dem Array. Die Namenstabelle im Modell zeigt jetzt die Zeile für " + c(name) + ": Typ " + c("int") + ", Adresse " + e.adr + ".",
+      "Der Rechner schreibt den Wert " + wert + " hinein. Für diese kleine Zahl genügt die letzte der acht Zellen, die Zelle " + (e.adr + e.n - 1) + "."
     ]);
   }
 
-  function weiseZu(ziel, wert, zusatz) {
+  function weiseZu(ziel, wert) {
     var o = ort(ziel);
     if (o.fehler) return abbruch(fertig(o.zeilen, o.lesen, [], o.punkte));
     schreibe(o.adr, o.n, wert);
-    var punkte = o.punkte.concat(["Der Rechner schreibt " + wert + " als Bitmuster in " + bereich(o.adr, o.n) + ": " + c(muster(o.adr, o.n))]);
-    if (zusatz) punkte.push(zusatz);
+    var punkte = o.punkte.concat(["Der Rechner schreibt " + wert + " als Bitmuster in " + bereich(o.adr, o.n) + ": " + c(muster(o.adr, o.n)), "Die übrigen Elemente bleiben unverändert."]);
     return fertig(o.zeilen, o.lesen, adressen(o.adr, o.n), punkte);
-  }
-
-  function erhoehe(name, summand) {
-    var o = ort(name), alt = wertBei(o.adr, o.typ), summe = alt + BigInt(summand);
-    var altesMuster = muster(o.adr, o.n);
-    schreibe(o.adr, o.n, summe);
-    var neu = wertBei(o.adr, o.typ);
-    var punkte = [
-      o.punkte[0],
-      "Der Rechner liest " + bereich(o.adr, o.n) + ": " + c(altesMuster) + ". Als " + c(o.typ) + " gelesen ist das der Wert " + alt + ".",
-      "Er rechnet " + alt + " + " + summand + " = " + summe + ".",
-      "Er schreibt das Ergebnis zurück an die Adresse " + o.adr + ": " + c(muster(o.adr, o.n))
-    ];
-    if (neu !== summe) punkte.push("Das Ergebnis " + summe + " passt nicht in den Typ " + c(o.typ) + ". In der Zelle steht jetzt " + neu + ". Das ist der Überlauf vom Zahlenkreis.");
-    return fertig(o.zeilen, adressen(o.adr, o.n), adressen(o.adr, o.n), punkte);
-  }
-
-  function kopiere(ziel, quelle) {
-    var q = ort(quelle), z = ort(ziel), i;
-    var punkte = [q.punkte.join(" ")];
-    punkte.push("Der Rechner liest " + bereich(q.adr, q.n) + ": " + c(muster(q.adr, q.n)) + (TYPEN[q.typ] ? ". Als " + c(q.typ) + " gelesen ist das der Wert " + wertBei(q.adr, q.typ) + "." : ""));
-    var inhalt = adressen(q.adr, q.n).map(function (a) { return zellen[a - START]; });
-    for (i = 0; i < z.n; i++) zellen[z.adr - START + i] = inhalt[i];
-    punkte.push(z.punkte.join(" "));
-    punkte.push("Der Rechner schreibt " + (z.n === 1 ? "das gleiche Bitmuster" : "die gleichen Bitmuster") + " in " + bereich(z.adr, z.n) + ".");
-    punkte.push("Der Wert steht jetzt an zwei Stellen im Hauptspeicher. Wer später " + c(quelle) + " ändert, ändert " + c(ziel) + " nicht mit.");
-    return fertig([q.e, z.e], adressen(q.adr, q.n), adressen(z.adr, z.n), punkte);
   }
 
   function addiere(ziel, x, y) {
@@ -533,81 +745,13 @@
   function gibAus(ausdruecke) {
     var lesen = [], zeilen = [], werte = [];
     ausdruecke.forEach(function (a) {
-      if (a.charAt(0) === "*") {
-        var z = finde(a.slice(1)), adr = wertVon(z), typ = TYPEN[z.typ].ziel, n = TYPEN[typ].n;
-        zeilen.push(z); lesen = lesen.concat(adressen(z.adr, z.n));
-        if (imModell(adr, n)) { lesen = lesen.concat(adressen(Number(adr), n)); werte.push(String(wertBei(Number(adr), typ))); }
-        else werte.push("?");
-      } else {
-        var o = ort(a);
-        zeilen.push(o.e); lesen = lesen.concat(adressen(o.adr, o.n));
-        werte.push(TYPEN[o.typ] ? String(wertBei(o.adr, o.typ)) : ausgabeWert(o.e));
-      }
+      var o = ort(a);
+      zeilen.push(o.e); lesen = lesen.concat(adressen(o.adr, o.n));
+      werte.push(TYPEN[o.typ] ? String(wertBei(o.adr, o.typ)) : ausgabeWert(o.e));
     });
     return fertig(zeilen, lesen, [], [
-      c("fmt.Println") + " gibt Werte aus. Dazu liest der Rechner für jede Variable die Zellen ab ihrer Adresse so, wie der Typ es vorgibt.",
+      c("fmt.Println") + " gibt Werte aus. Für ein Array liest der Rechner alle Elemente nacheinander ab der Adresse des Arrays, so wie der Typ es vorgibt.",
       "Die Ausgabe lautet: " + c(werte.join(" "))
-    ]);
-  }
-
-  // Zeiger
-
-  function nimmAdresse(name, vonName) {
-    var ziel = finde(vonName), typ = "*" + ziel.typ, e = reserviere(name, typ);
-    schreibe(e.adr, e.n, ziel.adr);
-    return fertig([ziel, e], [], adressen(e.adr, e.n), [
-      c("&" + vonName) + " fragt: An welcher Adresse liegt " + c(vonName) + "? Die Antwort steht in der Namenstabelle: " + ziel.adr + ".",
-      c(name) + " ist eine neue Variable vom Typ " + c(typ) + ". Eine Adresse braucht 8 Zellen. Der Rechner reserviert " + bereich(e.adr, e.n) + ".",
-      "In diese Zellen schreibt er die Zahl " + ziel.adr + ". Der Pfeil zeigt, wohin die Adresse führt.",
-      c(name) + " hat einen Wert wie jede Variable. Dieser Wert ist die Adresse einer anderen Variable. Eine solche Variable heißt Zeiger."
-    ]);
-  }
-
-  function geheZu(zeigerName) {     // *p: die Adresse lesen, die im Zeiger steht
-    var z = finde(zeigerName), typ = TYPEN[z.typ].ziel, n = TYPEN[typ].n, adr = wertVon(z);
-    var w = { z: z, typ: typ, n: n, lesen: adressen(z.adr, z.n), gueltig: imModell(adr, n), adr: adr };
-    w.punkt = c("*" + zeigerName) + " heißt: Geh zu der Adresse, die in " + c(zeigerName) + " steht. Laut Namenstabelle liegt " + c(zeigerName) + " an der Adresse " + z.adr + ". Der Rechner liest die 8 Zellen ab dieser Adresse. Darin steht " + adr + ".";
-    w.keinZiel = "An der Adresse " + adr + " liegen keine " + n + " Zellen des Modells. Der Rechner führt die Zeile hier nicht aus. In Go lässt sich eine Adresse nicht von Hand verstellen.";
-    if (w.gueltig) w.adr = Number(adr);
-    return w;
-  }
-
-  function schreibeUeber(zeigerName, wert) {
-    var w = geheZu(zeigerName);
-    if (!w.gueltig) return fertig([w.z], w.lesen, [], [w.punkt, w.keinZiel]);
-    schreibe(w.adr, w.n, wert);
-    var e = eintragBei(w.adr), punkte = [
-      w.punkt,
-      "Der Typ " + c(w.z.typ) + " legt fest: An der Adresse " + w.adr + " liegen " + w.n + " Zellen, und sie sind als " + c(w.typ) + " zu lesen.",
-      "Der Rechner schreibt " + wert + " in " + bereich(w.adr, w.n) + ": " + c(muster(w.adr, w.n))
-    ];
-    if (e && e.name && e.adr === w.adr) punkte.push("Die Zeile nennt den Namen " + c(e.name) + " nicht. Trotzdem hat " + c(e.name) + " jetzt den Wert " + wertVon(e) + ".");
-    return fertig(e ? [w.z, e] : [w.z], w.lesen, adressen(w.adr, w.n), punkte);
-  }
-
-  function neu(name, typ) {
-    var ohne = reserviere(null, typ), e = reserviere(name, "*" + typ);
-    schreibe(e.adr, e.n, ohne.adr);
-    return fertig([ohne, e], [], adressen(ohne.adr, ohne.n).concat(adressen(e.adr, e.n)), [
-      c("new(" + typ + ")") + " reserviert " + bereich(ohne.adr, ohne.n) + " für einen Wert vom Typ " + c(typ) + ".",
-      "Diese Zellen bekommen keinen Namen. In der Namenstabelle bleibt das Feld für den Namen leer.",
-      c(name) + " ist eine neue Variable vom Typ " + c("*" + typ) + ". Der Rechner reserviert " + bereich(e.adr, e.n) + " und schreibt die Adresse " + ohne.adr + " hinein.",
-      "Den Wert in den Zellen ohne Namen erreicht das Programm nur über die Adresse, die in " + c(name) + " steht."
-    ]);
-  }
-
-  function kopiereUeberZeiger(nachName, vonName) {
-    var von = geheZu(vonName), nach = geheZu(nachName), lesen = von.lesen.concat(nach.lesen);
-    if (!von.gueltig) return fertig([von.z, nach.z], lesen, [], [von.punkt, von.keinZiel]);
-    if (!nach.gueltig) return fertig([von.z, nach.z], lesen, [], [von.punkt, nach.punkt, nach.keinZiel]);
-    var wert = wertBei(von.adr, von.typ);
-    lesen = lesen.concat(adressen(von.adr, von.n));
-    schreibe(nach.adr, nach.n, wert);
-    return fertig([von.z, nach.z], lesen, adressen(nach.adr, nach.n), [
-      von.punkt,
-      "Der Typ " + c(von.z.typ) + " legt fest: An der Adresse " + von.adr + " liegen " + von.n + " Zellen, und sie sind als " + c(von.typ) + " zu lesen. Der Rechner liest den Wert " + wert + ".",
-      c("*" + nachName) + " heißt: Geh zu der Adresse, die in " + c(nachName) + " steht. Dort steht " + nach.adr + ".",
-      "Der Rechner schreibt " + wert + " in " + bereich(nach.adr, nach.n) + ". Einen Namen für diese Zellen brauchte er dafür nicht."
     ]);
   }
 
@@ -620,7 +764,7 @@
     { code: "fmt.Println(a)", tun: function () { return gibAus(["a"]); } }
   ];
 
-  var ANFANG = "Noch ist keine Zeile ausgeführt. Alle 32 Zellen sind frei. Die Namenstabelle zeigt eine Zeile, sobald das Programm die Variable anlegt.";
+  var ANFANG = "Noch ist keine Zeile ausgeführt. Alle 32 Zellen sind frei. Die Namenstabelle zeigt eine Zeile, sobald das Programm eine Variable anlegt.";
 
   // ---- Ablauf ----
 
@@ -654,14 +798,21 @@
     zeichne();
   }
 
+  // Schritt 4: das Programm bis i := 3 ausführen und Zelle 115 groß zeigen
+  function bisZeile4() {
+    vonVorn();
+    for (var k = 0; k < 4; k++) weiter();
+    auswahl = START + 15;
+    zeichne();
+  }
+
   // ---- Darstellung ----
 
   function zeichne() {
     zeichneProgramm(); zeichneZellen(); zeichneTabelle(); zeichneBits();
-    $("meldung").innerHTML = text;
+    $("meldung").innerHTML = saetze(text);
     $("weiter").disabled = schritt >= PROGRAMM.length || abgebrochen;
     $("zurueck").disabled = schritt === 0;
-    requestAnimationFrame(zeichnePfeile);
     melde(false);
   }
 
@@ -679,12 +830,12 @@
     });
   }
 
-  // Hebt die Zellen einer Tabellenzeile an. Mit teil nur die Zellen eines Elements oder Feldes.
+  // Hebt die Zellen einer Tabellenzeile an. Mit teil nur die Zellen eines Elements.
   function hebe(index, an, teil) {
     var e = tabelle[index];
     if (!e) return;
     (teil ? adressen(teil.adr, teil.n) : adressen(e.adr, e.n)).forEach(function (a) {
-      var z = document.querySelector('.zelle[data-adr="' + a + '"]');
+      var z = document.querySelector('#zellen .zelle[data-adr="' + a + '"]');
       if (z) z.classList.toggle("hell", an);
     });
     var tr = document.querySelector('#namenkoerper tr[data-index="' + index + '"]');
@@ -736,8 +887,7 @@
       var farbe = document.createElement("span");
       farbe.className = "farbe"; farbe.style.background = FLAECHE[e.farbe]; farbe.style.borderColor = RAHMEN[e.farbe];
       tdName.appendChild(farbe);
-      tdName.appendChild(document.createTextNode(e.name || "ohne Namen"));
-      if (!e.name) tdName.className = "ohne";
+      tdName.appendChild(document.createTextNode(e.name));
       tr.appendChild(tdName);
       [e.typ, e.adr, e.n].forEach(function (v) {
         var td = document.createElement("td"); td.textContent = v; tr.appendChild(td);
@@ -759,12 +909,12 @@
   function zeichneBits() {
     var tb = teilBei(auswahl), e = tb && tb.e, t = tb && tb.t, wert = zellen[auswahl - START];
     var stelle = t ? auswahl - t.adr : 0, n = t ? t.n : 1;
-    var wer = e ? (e.name ? c(e.name + t.anhang) : "der Variable ohne Namen") : "";
+    var wer = e ? c(e.name + t.anhang) : "";
     var kopf = "Zelle " + auswahl + ": ";
     if (!e) kopf += "Die Zelle ist frei. Kein Name in der Namenstabelle führt zu ihr.";
     else if (n === 1) kopf += "Sie ist die einzige Zelle von " + wer + " mit dem Typ " + c(t.typ) + ".";
     else kopf += "Sie ist die " + (stelle + 1) + ". von " + n + " Zellen von " + wer + " mit dem Typ " + c(t.typ) + ".";
-    $("bitkopf").innerHTML = kopf + " Über jedem Bit steht seine Wertigkeit.";
+    $("bitkopf").innerHTML = saetze(kopf + " Über jedem Bit steht seine Wertigkeit.");
 
     var reihe = $("bitreihe");
     reihe.textContent = "";
@@ -786,83 +936,167 @@
 
     var summe = $("bitsumme");
     if (!e) { summe.innerHTML = "Ohne Typ ist das Bitmuster nur eine Reihe von Bits.<span class=\"muster\">" + bits(wert) + "</span>"; return; }
-    var v = wertBei(t.adr, t.typ), zeiger = TYPEN[t.typ].zeiger;
-    summe.innerHTML = "Der Typ " + c(t.typ) + " liest " + bereich(t.adr, t.n) + (t.n > 1 ? " zusammen" : "") + " als eine " + (zeiger ? "Adresse" : "Zahl") + "." +
-      "<span class=\"muster\">" + muster(t.adr, t.n) + " = " + v + "</span>" + (zeiger ? zielText(v) : "");
+    var v = wertBei(t.adr, t.typ);
+    summe.innerHTML = "Der Typ " + c(t.typ) + " liest " + bereich(t.adr, t.n) + (t.n > 1 ? " zusammen" : "") + " als eine Zahl." +
+      "<span class=\"muster\">" + muster(t.adr, t.n) + " = " + v + "</span>";
   }
 
-  function zeichnePfeile() {
-    var g = $("pfeilgruppe"), rahmen = $("speicher").getBoundingClientRect();
-    g.textContent = "";
-    tabelle.forEach(function (e) {
-      if (!TYPEN[e.typ] || !TYPEN[e.typ].zeiger) return;
-      var ziel = wertVon(e);
-      if (!imModell(ziel, 1)) return;
-      var von = document.querySelector('.zelle[data-adr="' + e.adr + '"]');
-      var nach = document.querySelector('.zelle[data-adr="' + Number(ziel) + '"]');
-      if (!von || !nach) return;
-      var a = von.getBoundingClientRect(), b = nach.getBoundingClientRect();
-      var x1 = a.left + a.width / 2 - rahmen.left, x2 = b.left + b.width / 2 - rahmen.left;
-      var y1, y2, kx, ky;
-      if (b.top < a.top - 4) {            // Ziel liegt in einer Reihe darüber
-        y1 = a.top - rahmen.top; y2 = b.bottom - rahmen.top + 3;
-        kx = (x1 + x2) / 2; ky = (y1 + y2) / 2;
-      } else if (b.top > a.top + 4) {     // Ziel liegt in einer Reihe darunter
-        y1 = a.bottom - rahmen.top; y2 = b.top - rahmen.top - 3;
-        kx = (x1 + x2) / 2; ky = (y1 + y2) / 2;
-      } else {                            // gleiche Reihe: Bogen über den Zellen
-        y1 = a.top - rahmen.top; y2 = b.top - rahmen.top - 3;
-        kx = (x1 + x2) / 2; ky = y1 - 26;
-        if (x1 === x2) return;
-      }
-      var ns = "http://www.w3.org/2000/svg";
-      var p = document.createElementNS(ns, "path");
-      p.setAttribute("d", "M" + x1 + "," + y1 + " Q" + kx + "," + ky + " " + x2 + "," + y2);
-      p.setAttribute("marker-end", "url(#spitze)");
-      var k = document.createElementNS(ns, "circle");
-      k.setAttribute("cx", x1); k.setAttribute("cy", y1); k.setAttribute("r", 4);
-      g.appendChild(p); g.appendChild(k);
-    });
+  // ---- Schritt 1 und 2: ein Array im Hauptspeicher, ohne Programm ----
+  var WAHL1 = [
+    { typ: "[4]int16", laenge: 4, el: "int16", z: 2 },
+    { typ: "[3]int32", laenge: 3, el: "int32", z: 4 },
+    { typ: "[8]byte", laenge: 8, el: "byte", z: 1 }
+  ];
+  var typ1 = 0, index2 = 2, FELD = 16;
+
+  // Zeichnet die Zellen 100 bis 115. Die Zellen des Elements mit dem Index ziel sind umrandet.
+  function zeichneFeld(feld, w, ziel) {
+    feld.textContent = "";
+    for (var k = 0; k < FELD; k++) {
+      var adr = START + k, d = document.createElement("div"), belegt = k < w.laenge * w.z, nr = Math.floor(k / w.z);
+      d.className = "zelle" + (belegt ? " belegt f0" + (nr % 2 ? " zweit" : "") : "") + (belegt && nr === ziel ? " ziel" : "");
+      var s1 = document.createElement("span"); s1.className = "adr"; s1.textContent = adr;
+      var s2 = document.createElement("span"); s2.className = "inhalt"; s2.textContent = belegt ? "a[" + nr + "]" : "frei";
+      d.appendChild(s1); d.appendChild(s2);
+      feld.appendChild(d);
+    }
+  }
+  function zeichneZeile(koerper, w) {
+    koerper.innerHTML = '<tr class="markiert"><td><span class="farbe" style="background:' + FLAECHE[0] + ";border-color:" + RAHMEN[0] + '"></span>a</td><td>' +
+      w.typ + "</td><td>" + START + "</td><td>" + (w.laenge * w.z) + "</td></tr>";
   }
 
-  $("weiter").addEventListener("click", weiter);
-  $("zurueck").addEventListener("click", zurueck);
-  $("vorn").addEventListener("click", vonVorn);
-  window.addEventListener("resize", zeichnePfeile);
+  function zeichne1() {
+    var w = WAHL1[typ1], n = w.laenge * w.z;
+    $("code1").textContent = "var a " + w.typ;
+    zeichneFeld($("zellen1"), w, -1);
+    zeichneZeile($("namen1"), w);
+    $("aus1").innerHTML = saetze("<p>Das Array hat " + w.laenge + " Elemente vom Typ " + c(w.el) + ". Jedes Element belegt " + zellenWort(w.z) + ".</p>" +
+      "<p>Zusammen sind das " + w.laenge + " · " + w.z + " = " + n + " Zellen, " + bereich(START, n) + ".</p>" +
+      "<p>Die Namenstabelle im Modell hat dafür eine Zeile mit der Adresse " + START + ", der Adresse von " + c("a[0]") + ".</p>");
+    Array.prototype.forEach.call(document.querySelectorAll("[data-typ1]"), function (k) { k.classList.toggle("aktiv", Number(k.dataset.typ1) === typ1); });
+    melde(false);
+  }
+
+  function zeichne2() {
+    var w = WAHL1[0], adr = START + index2 * w.z;
+    $("rechnung2").innerHTML = "Adresse von " + c("a[" + index2 + "]") + " = " + START + " + " + index2 + " · " + w.z + " = " + adr;
+    zeichneFeld($("zellen2"), w, index2);
+    zeichneZeile($("namen2"), w);
+    $("aus2").innerHTML = saetze("<p>Vor " + c("a[" + index2 + "]") + " liegen " + (index2 === 1 ? "1 Element" : index2 + " Elemente") + " mit je 2 Zellen.</p>" +
+      "<p>" + c("a[" + index2 + "]") + " belegt " + bereich(adr, w.z) + ".</p>");
+    Array.prototype.forEach.call(document.querySelectorAll("[data-index2]"), function (k) { k.classList.toggle("aktiv", Number(k.dataset.index2) === index2); });
+    melde(false);
+  }
 
   // ---- Reiter ----
+  // Jede Stufe hat eine eigene Adresse, zum Beispiel …interaktiv.html#adresse
+  var ANKER = ["stand", "worum", "zellen", "adresse", "speicher", "fallstrick", "quiz", "ausprobieren", "kurstext"];
+  var ALT = { aufgaben: "quiz" };   // Adressen der früheren Fassung
+  var S_ZELLEN = 2, S_ADRESSE = 3, S_SPEICHER = 4, S_FALLSTRICK = 5, S_QUIZ = 6, S_PROBE = 7, S_KURSTEXT = 8;
+
   function zeigeStufe(nummer, nachOben) {
     var gewechselt = nummer !== stufe;
     stufe = nummer;
-    Array.prototype.forEach.call(document.querySelectorAll(".stufe"), function (x) { x.classList.toggle("active", x.id === "stufe-" + nummer); });
+    // Schritt 3 und Schritt 4 zeigen dieselbe Demo mit demselben Stand.
+    if (nummer === S_SPEICHER) $("platz3").appendChild($("demo"));
+    if (nummer === S_FALLSTRICK) $("platz4").appendChild($("demo"));
+    Array.prototype.forEach.call(document.querySelectorAll(".stufe"), function (s) { s.classList.toggle("active", s.id === "stufe-" + nummer); });
     Array.prototype.forEach.call(document.querySelectorAll(".tab"), function (k) { k.classList.toggle("active", Number(k.dataset.stufe) === nummer); });
-    if (nachOben) { history.replaceState(null, "", "#" + ANKER[nummer]); (function () { const r = document.querySelector(".tabs"); if (r && r.getBoundingClientRect().top < 0) r.scrollIntoView({ behavior: "smooth", block: "start" }); })(); }
-    requestAnimationFrame(zeichnePfeile);
+    if (nachOben) {
+      history.replaceState(null, "", "#" + ANKER[nummer]);
+      (function () { var r = document.querySelector(".tabs"); if (r && r.getBoundingClientRect().top < 0) r.scrollIntoView({ behavior: "smooth", block: "start" }); })();
+    }
     if (gewechselt) melde(true);   // die Antworten gehören zum Schritt davor
   }
-  function stufeAusAdresse() { return Math.max(0, ANKER.indexOf(location.hash.slice(1))); }
+  function stufeAusAdresse() {
+    var h = location.hash.slice(1);
+    return Math.max(0, ANKER.indexOf(ALT[h] || h));
+  }
+
+  // ---- Bedienung ----
+  $("weiter").addEventListener("click", weiter);
+  $("zurueck").addEventListener("click", zurueck);
+  $("vorn").addEventListener("click", vonVorn);
+  $("bis4").addEventListener("click", bisZeile4);
   document.addEventListener("click", function (ev) {
-    var k = ev.target.closest("[data-stufe], [data-gehe]");
-    if (k) zeigeStufe(Number(k.dataset.stufe !== undefined ? k.dataset.stufe : k.dataset.gehe), true);
+    var k = ev.target.closest("[data-stufe], [data-gehe], [data-typ1], [data-index2]");
+    if (!k) return;
+    if (k.dataset.typ1 !== undefined) { typ1 = Number(k.dataset.typ1); zeichne1(); return; }
+    if (k.dataset.index2 !== undefined) { index2 = Number(k.dataset.index2); zeichne2(); return; }
+    zeigeStufe(Number(k.dataset.stufe !== undefined ? k.dataset.stufe : k.dataset.gehe), true);
   });
   window.addEventListener("hashchange", function () { zeigeStufe(stufeAusAdresse(), false); });
 
+  // ---- Schritt 6: selbst ausprobieren ----
+  // Eingerückt mit einem Tabulator wie im Editor. Was Go 1.26.10 meldet oder ausgibt.
+  var NL = "\n";
+  function PROG(zeilen) { return "package main" + NL + NL + 'import "fmt"' + NL + NL + "func main() {" + NL + zeilen.map(function (z) { return "\t" + z + NL; }).join("") + "}" + NL; }
+  var probe = Ausprobieren.einrichten({
+    ziel: $("werkstatt"),
+    reiter: document.querySelector('.tab[data-stufe="7"]'),
+    fassungen: [
+      { name: "Ein Programm im Speicher", code: PROG(["var a [4]int16", "a[0] = 17", "a[2] = 1000", "i := 3", "a[i] = a[0] + a[2]", "fmt.Println(a)"]), ergebnis: { ausgabe: "[17 0 1000 1017]" + NL } },
+      { name: "Index außerhalb", code: PROG(["var a [4]int16", "a[0] = 17", "a[2] = 1000", "i := 7", "a[i] = a[0] + a[2]", "fmt.Println(a)"]), ergebnis: { meldungen: ["panic: runtime error: index out of range [7] with length 4"] } },
+      { name: "Konstanter Index", code: PROG(["var a [4]int16", "a[0] = 17", "a[2] = 1000", "a[7] = a[0] + a[2]", "fmt.Println(a)"]), ergebnis: { meldungen: [".\\main.go:9:4: invalid argument: index 7 out of bounds [0:4]"] } },
+      { name: "Drei Arrays", code: PROG(["var x [4]int16", "var y [3]int32", "var z [8]byte", "fmt.Println(x, y, z)", "fmt.Println(len(x), len(y), len(z))"]), ergebnis: { ausgabe: "[0 0 0 0] [0 0 0] [0 0 0 0 0 0 0 0]" + NL + "4 3 8" + NL } }
+    ],
+    beiAenderung: function () { if (stufe === S_PROBE) melde(false); }
+  });
+
+  // ---- Schritt 5: Quiz ----
+  // f: Frage, c: Code zur Frage, a: Antworten, r: Index der richtigen Antwort, l: Begründung
+  var FRAGEN = [
+    { f: "Wie viele Zellen reserviert var w [6]int16, und wie viele Zeilen hat die Namenstabelle im Modell für w?", a: ["6 Zellen und 1 Zeile", "12 Zellen und 1 Zeile", "12 Zellen und 6 Zeilen", "6 Zellen und 6 Zeilen"], r: 1,
+      l: "Jedes der 6 Elemente braucht als int16 2 Zellen, zusammen 6 · 2 = 12 Zellen. Die Namenstabelle im Modell hat für das ganze Array eine Zeile mit Name, Typ und der Adresse des ersten Elements." },
+    { f: "Das Array var w [6]int16 beginnt an der Adresse 120. An welcher Adresse beginnt w[4]?", a: ["124", "126", "128", "130"], r: 2,
+      l: "Adresse des Arrays + Index · Zellen pro Element: 120 + 4 · 2 = 128. Das Element belegt die Zellen 128 und 129." },
+    { f: "Warum hat das erste Element eines Arrays den Index 0?", a: ["Weil Go jede Zählung bei 0 beginnt", "Weil der Index angibt, wie viele Elemente vor dem gesuchten liegen", "Weil im Element mit dem Index 0 die Länge des Arrays steht", "Weil jedes Array an der Adresse 0 beginnt"], r: 1,
+      l: "Vor dem ersten Element liegt keines. Die Rechnung Adresse des Arrays + 0 · Zellen pro Element ergibt die Adresse des Arrays selbst." },
+    { f: "Im Programm aus Schritt 3 steht in Zeile 4 i := 6 statt i := 3. Was geschieht in Zeile 5?", c: "var a [4]int16" + NL + "a[0] = 17" + NL + "a[2] = 1000" + NL + "i := 6" + NL + "a[i] = a[0] + a[2]" + NL + "fmt.Println(a)",
+      a: ["Der Rechner schreibt 1017 an die Adresse 100 + 6 · 2 = 112.", "Go übersetzt das Programm nicht.", "Das Programm bricht ab mit panic: runtime error: index out of range [6] with length 4.", "Der Rechner schreibt 1017 in a[2], denn 6 geteilt durch 4 lässt den Rest 2."], r: 2,
+      l: "Der Wert von i steht erst fest, wenn das Programm läuft. Go prüft den Index vor dem Zugriff und bricht ab. Ohne die Prüfung käme der Rechner auf die Adresse 100 + 6 · 2 = 112, mitten in die Zellen von i." },
+    { f: "Ein Array hat 500 Elemente. Braucht der Rechner für a[499] länger als für a[0]?", a: ["Ja, er geht von a[0] bis a[499] alle Elemente durch.", "Ja, aber nur, wenn die Elemente den Typ int haben.", "Nein, er rechnet in beiden Fällen einmal: Adresse des Arrays + Index · Zellen pro Element.", "Nein, denn die Namenstabelle hat für jedes Element eine eigene Zeile."], r: 2,
+      l: "Die Adresse jedes Elements ergibt sich aus einer einzigen Rechnung. Die Namenstabelle im Modell hat für das Array nur eine Zeile." }
+  ];
+  var Q = { wahl: [] };
+  function escQ(t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+  function zeichneQuiz() {
+    $("quiz").innerHTML = FRAGEN.map(function (q, i) {
+      var w = Q.wahl[i];
+      return '<div class="qfrage"><h3>Frage ' + (i + 1) + ": " + escQ(q.f) + "</h3>" + (q.c ? "<pre>" + escQ(q.c) + "</pre>" : "") + '<div class="qwahl">' +
+        q.a.map(function (t, k) { return '<button type="button" data-frage="' + i + '" data-antwort="' + k + '" class="' + (w === undefined ? "" : k === q.r ? "richtig" : k === w ? "falsch" : "") + '"' + (w === undefined ? "" : " disabled") + ">" + "ABCD"[k] + ") " + escQ(t) + "</button>"; }).join("") + "</div>" +
+        (w === undefined ? "" : '<div class="qloesung">' + (w === q.r ? "Richtig. " : "Falsch, richtig ist " + "ABCD"[q.r] + ". ") + escQ(q.l) + "</div>") + "</div>";
+    }).join("");
+  }
+  $("quiz").addEventListener("click", function (ev) {
+    var k = ev.target.closest("[data-frage]");
+    if (!k || Q.wahl[k.dataset.frage] !== undefined) return;
+    Q.wahl[k.dataset.frage] = Number(k.dataset.antwort);
+    zeichneQuiz();
+    melde(false);
+  });
+  function quizStand() {
+    var t = ["Der Schritt zeigt fünf Fragen mit je vier Antworten. Nach einem Klick auf eine Antwort steht darunter, ob sie stimmt und warum. Eine Antwort lässt sich nicht ändern, bis die Seite neu geladen wird."];
+    FRAGEN.forEach(function (q, i) {
+      var w = Q.wahl[i];
+      t.push("Frage " + (i + 1) + ": " + q.f + (q.c ? " Code: " + q.c.split(NL).join(" ; ") : "") + " Antworten: " + q.a.map(function (x, k) { return "ABCD"[k] + ") " + x; }).join(", ") + ". " +
+        (w === undefined ? "Noch nicht beantwortet. Die Lösung nennt die Leiste nicht, sie gibt einen Hinweis." : "Gewählt: " + "ABCD"[w] + ", " + (w === q.r ? "richtig." : "falsch, richtig ist " + "ABCD"[q.r] + ".") + " Begründung auf der Seite: " + q.l));
+    });
+    return t;
+  }
+
   // ---- Kurslotse ----
   // Der Dialog selbst steht in kurslotse.js. Hier steht, was nur diese Seite weiß: der Stand der Demo in Sätzen.
-  var SCHRITTE = ["Worum es geht", "Schritt 1: Die Adresse eines Elements", "Schritt 2: Ein Programm im Speicher", "Aufgaben", "Bezug zum Kurstext"];
+  var SCHRITTE = ["Wo wir stehen", "Worum es geht", "Schritt 1: Ein Array im Speicher", "Schritt 2: Die Adresse eines Elements", "Schritt 3: Ein Programm im Speicher", "Schritt 4: Index außerhalb", "Schritt 5: Quiz", "Schritt 6: Selbst ausprobieren", "Schritt 7: Bezug zum Kurstext"];
   function glatt(t) { return t.replace(/\s+/g, " ").trim(); }
   function textVon(id) { return glatt($(id).innerText || $(id).textContent); }
 
-  function standSaetze() {
-    if (stufe === 4) return ["Dieser Schritt hat keine Demo. Er ordnet die Schritte der Lektion dem Kurstext zu."];
-    if (stufe === 0) return ["Dieser Schritt hat keine Demo. In diesem Schritt lässt sich nichts ausprobieren."];
-    if (stufe === 1) return ["Dieser Schritt hat keine Demo. Die Tabelle mit den vier Rechnungen ist fest. In diesem Schritt lässt sich nichts ausprobieren."];
-    if (stufe === 3) return ["Dieser Schritt hat keine Demo. Die Aufgaben beziehen sich auf Schritt 1 und auf die Demo in Schritt 2.",
-      "Die Antwort einer Aufgabe ist verdeckt, bis der Student „Antwort“ aufklappt."];
+  function demoStand() {
     var belegt = [];
     for (var i = 0; i < ANZAHL; i++) if (eintragBei(START + i)) belegt.push("Zelle " + (START + i) + " enthält " + bits(zellen[i]));
     var zeilen = tabelle.map(function (e) {
-      return "Name " + (e.name || "ohne Namen") + ", Typ " + e.typ + ", Adresse " + e.adr + ", " + zellenWort(e.n) + ", Wert " + ausgabeWert(e);
+      return "Name " + e.name + ", Typ " + e.typ + ", Adresse " + e.adr + ", " + zellenWort(e.n) + ", Wert " + ausgabeWert(e);
     });
     var elemente = [];
     tabelle.forEach(function (e) {
@@ -881,35 +1115,76 @@
         "Alle 32 Zellen von " + START + " bis " + (START + ANZAHL - 1) + " sind frei.",
       "Unter „Was der Rechner in dieser Zeile tut“ steht: " + textVon("meldung"),
       "Groß gezeigt wird Zelle " + auswahl + " mit dem Bitmuster " + bits(zellen[auswahl - START]) + ". Darüber steht: " + textVon("bitkopf") + " Darunter steht: " + textVon("bitsumme"),
-      "Ein Bit, das der Student von Hand umschaltet, ändert den Inhalt der Zelle sofort. Die Namenstabelle ändert sich dabei nicht.",
-      "Handgriffe: „nächste Zeile ausführen“, „eine Zeile zurück“, „von vorn“, eine Zelle im Hauptspeicher anklicken, eine Zeile der Namenstabelle anklicken, ein Bit der groß gezeigten Zelle umschalten. Das Programm lässt sich nicht ändern."
+      "Ein Bit, das der Student von Hand umschaltet, ändert den Inhalt der Zelle sofort. Die Namenstabelle ändert sich dabei nicht. Die folgenden Zeilen rechnen mit dem geänderten Wert.",
+      "Handgriffe: „nächste Zeile ausführen“, „eine Zeile zurück“, „von vorn“, eine Zelle im Hauptspeicher anklicken, eine Zeile der Namenstabelle anklicken, ein Bit der groß gezeigten Zelle umschalten" +
+        (stufe === S_FALLSTRICK ? ", „bis Zeile 4 ausführen“" : "") + ". Das Programm selbst lässt sich nicht ändern."
     ].filter(Boolean);
   }
-  function kurzStand() {
-    if (stufe !== 2) return "";
-    return schritt === 0 ? "keine Zeile ausgeführt" : "Zeile " + schritt + ": " + PROGRAMM[schritt - 1].code;
+
+  function standSaetze() {
+    if (stufe === 0) return ["Dieser Schritt hat keine Demo. Er stellt drei Fragen zum Vorwissen aus den Lektionen „Speichermodell: Name, Typ und Adresse“ und „Arrays in Go“, jede mit einer aufklappbaren Auflösung."];
+    if (stufe === 1) return ["Dieser Schritt hat keine Demo. In diesem Schritt lässt sich nichts ausprobieren."];
+    if (stufe === S_ZELLEN) {
+      var w = WAHL1[typ1];
+      return [
+        "Gewählt ist der Typ " + w.typ + ". Die Programmzeile lautet: var a " + w.typ,
+        "Das Array hat " + w.laenge + " Elemente vom Typ " + w.el + " mit je " + zellenWort(w.z) + ", zusammen " + (w.laenge * w.z) + " Zellen ab der Adresse " + START + ".",
+        "Der Hauptspeicher zeigt die Zellen 100 bis 115. In jeder belegten Zelle steht, zu welchem Element sie gehört. Die Elemente sind abwechselnd hell und dunkel grün gefärbt. Die übrigen Zellen sind frei. Bitmuster zeigt dieser Schritt nicht.",
+        "Die Namenstabelle im Modell hat eine Zeile: Name a, Typ " + w.typ + ", Adresse " + START + ", " + (w.laenge * w.z) + " Zellen.",
+        "Handgriffe: einen der drei Typen [4]int16, [3]int32 und [8]byte wählen. Eigene Typen lassen sich nicht eingeben."
+      ];
+    }
+    if (stufe === S_ADRESSE) {
+      return [
+        "Das Array ist var a [4]int16 ab der Adresse 100. Gewählt ist das Element a[" + index2 + "].",
+        "Die Rechnung lautet: Adresse von a[" + index2 + "] = 100 + " + index2 + " · 2 = " + (START + index2 * 2) + ". Das Element belegt die Zellen " + (START + index2 * 2) + " und " + (START + index2 * 2 + 1) + ", sie sind im Hauptspeicher orange umrandet.",
+        "Handgriffe: eines der Elemente a[0] bis a[3] wählen. Ein Index außerhalb lässt sich hier nicht wählen, das zeigt Schritt 4."
+      ];
+    }
+    if (stufe === S_SPEICHER || stufe === S_FALLSTRICK) {
+      var s = demoStand();
+      if (stufe === S_FALLSTRICK) s.unshift("Dieser Schritt zeigt dieselbe Demo wie Schritt 3 mit demselben Stand. Die Aufgabe: das Programm bis Zeile 4 ausführen, in Zelle 115 das Bit mit der Wertigkeit 4 anschalten, sodass i den Wert 7 hat, und dann Zeile 5 ausführen.");
+      return s;
+    }
+    if (stufe === S_QUIZ) return quizStand();
+    if (stufe === S_PROBE) return probe.stand();
+    return ["Dieser Schritt hat keine Demo. Er ordnet die Schritte der Lektion dem Kurstext zu."];
   }
-  // Die Programmzeilen von Schritt 2 stehen in einer Liste und nicht in pre
+  function kurzStand() {
+    if (stufe === S_ZELLEN) return "var a " + WAHL1[typ1].typ;
+    if (stufe === S_ADRESSE) return "a[" + index2 + "]";
+    if (stufe === S_SPEICHER || stufe === S_FALLSTRICK) return schritt === 0 ? "keine Zeile ausgeführt" : "Zeile " + schritt + ": " + PROGRAMM[schritt - 1].code + (abgebrochen ? ", abgebrochen" : "");
+    if (stufe === S_QUIZ) return Q.wahl.filter(function (w) { return w !== undefined; }).length + " von " + FRAGEN.length + " Fragen beantwortet";
+    if (stufe === S_PROBE) return probe.kurz();
+    return "";
+  }
+  // Das Programm der Schritte 3 und 4 steht in einer Liste und nicht in pre, das in Schritt 6 im Kasten zum Ausprobieren.
   function programmZeilen() {
-    if (stufe !== 2) return [];
-    return PROGRAMM.map(function (z, i) {
+    if (stufe === S_SPEICHER || stufe === S_FALLSTRICK) return PROGRAMM.map(function (z, i) {
       return (i + 1) + "  " + z.code + (i === schritt - 1 ? "   // zuletzt ausgeführt" : i < schritt ? "   // ausgeführt" : "");
     });
+    if (stufe === S_PROBE) return probe.zeilen();
+    return Array.prototype.slice.call($("stufe-" + stufe).querySelectorAll(".card > pre:not(.meldungen)"))
+      .reduce(function (alle, p) { return alle.concat(p.textContent.split("\n")); }, [])
+      .map(function (t) { return t.replace(/\s+$/, ""); }).filter(Boolean);
   }
 
   vonVorn();
+  zeichne1();
+  zeichne2();
+  zeichneQuiz();
   zeigeStufe(stufeAusAdresse(), false);
   Kurslotse.einrichten({
     titel: "Speichermodell: Arrays in Go",
-    thema: "Array, Hauptspeicher, Zelle, Adresse, Index, Element, int16",
+    thema: "Array, Hauptspeicher, Zelle, Adresse, Index, Element, int16, index out of range",
     bezug: "Kurstext v3.0.6, Kapitel 6 und Abschnitt 6.1, Seiten 151–155",
     beschreibung: "../kurslotse/kap6-arrays/go_k6_speichermodell_arrays_interaktiv.md",
     reiter: function () { return ANKER[stufe]; },
     schritt: function () { return SCHRITTE[stufe]; },
     sichtbar: function () { return $("stufe-" + stufe); },
-    text: ".card > h2, .card > p:not(.quelle), .card > ul, .card > ol:not(.programm), .hinweis, .formel, .card > .tabellenrahmen table",
+    text: ".card > h2, .card > h3, .card > p:not(.quelle), .card > ul, .card > ol:not(.programm), .card > .hinweis, .card > .formel, .card > pre.meldungen, .card > .tabellenrahmen table",
     zeilen: programmZeilen,
-    zeilenTitel: "Programm von Schritt 2, die Zeilen stehen im Rumpf von main:",
+    get zeilenTitel() { return stufe === S_SPEICHER || stufe === S_FALLSTRICK ? "Programm der Schritte 3 und 4, die Zeilen stehen im Rumpf von main:" : undefined; },
     stand: standSaetze,
     kurz: kurzStand,
     beispiel: "Warum steht a[2] nicht in der Namenstabelle?"

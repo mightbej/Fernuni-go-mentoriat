@@ -3,68 +3,100 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="abschnitt" content="6">
   <title>Arrays in Go</title>
   <link rel="stylesheet" href="../stil.css">
   <style>
-    :root { --line:#e5e7eb;--muted:#4b5563;--accent:#0f766e;--blau:#1e40af;--aktiv:#fbbf24;--aktiv-bg:#fef3c7; }
-    .hero p + p { margin-top:8px;font-size:.95rem; }
-    button { border:1px solid var(--line);border-radius:8px;padding:9px 14px;font-weight:600;cursor:pointer;font-size:.95rem;background:#f3f4f6;color:#111827;font-family:inherit; }
-    button:hover { background:#e5e7eb; }
-    button.haupt { background:var(--accent);color:#fff;border-color:var(--accent); }
-    button.haupt:hover { background:#0d5f59; }
-    button.gewaehlt { border-color:var(--accent);background:#ecfdf5; }
-    button:disabled { opacity:.5;cursor:default; }
-    button:focus-visible, a:focus-visible, input:focus-visible { outline:2px solid var(--accent);outline-offset:2px; }
-    button.code { font-family:Consolas,"Courier New",monospace;text-align:left; }
-    input[type=number] { border:1px solid #9ca3af;border-radius:8px;padding:9px 12px;font-family:Consolas,"Courier New",monospace;font-size:1.05rem;width:6.5em; }
-    .zeile { display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0; }
-    li { margin:6px 0; }
-    pre.code-block { margin:12px 0;line-height:1.5; }
+    :root { --bg:#f7f9fc;--card:#fff;--text:#1f2937;--muted:#4b5563;--line:#e5e7eb;--accent:#0f766e;--an:#0f766e;--an-bg:#d1fae5;--neu:#1e40af;--neu-bg:#dbeafe;--rot:#dc2626;--highlight:#fef3c7;--aktiv:#fbbf24; }
+    .container { max-width:1200px; }
+    .hero p { opacity:.96; }
+    h3 { margin:18px 0 8px; }
+    code { color:inherit;font-family:Consolas,"Courier New",monospace;font-size:.92rem; }
+    pre { margin:10px 0;background:#1e293b;color:#e2e8f0;border-radius:8px;padding:14px;font-family:Consolas,monospace;font-size:.95rem;line-height:1.5;white-space:pre;overflow-x:auto; }
     .hinweis { margin:12px 0; }
     .frage { border-left:4px solid #1e40af;background:#eff6ff;border-radius:8px;padding:12px 14px;margin:12px 0; }
     .frage ol { margin:6px 0 0; }
-    .auskunft { border-left:4px solid var(--accent);background:#f0fdfa;border-radius:8px;padding:12px 14px;margin:12px 0;min-height:3.2em; }
-    .auskunft.fehler { border-left-color:#b91c1c;background:#fef2f2; }
-    .auskunft p { margin:0 0 8px; } .auskunft p:last-child { margin-bottom:0; }
-    table.text td, table.text th { font-size:.95rem; }
+    .frage li { margin:6px 0; }
+    button { border:1px solid var(--line);border-radius:8px;padding:9px 14px;font-weight:600;cursor:pointer;font-size:.95rem;background:#f3f4f6;color:#111827;font-family:inherit; }
+    button:hover { background:#e5e7eb; }
+    button.aktiv { background:var(--accent);color:#fff;border-color:var(--accent); }
+    button.wahl.gewaehlt { background:var(--an-bg);border-color:var(--an); }
+    button:disabled { opacity:.5;cursor:default; }
+    button.code { font-family:Consolas,monospace;white-space:pre;text-align:left; }
+    button:focus-visible,a:focus-visible,input:focus-visible { outline:2px solid var(--accent);outline-offset:2px; }
+    input[type=number] { border:1px solid #9ca3af;border-radius:8px;padding:9px 12px;font-family:Consolas,"Courier New",monospace;font-size:1.05rem;width:6.5em; }
+    .zeile { display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0; }
+    .tabellenrahmen { overflow-x:auto; }
+    table.text { margin:12px 0;font-size:.95rem; }
+    table.text th,table.text td { vertical-align:top; }
+    table.text th { font-weight:600; }
     table.text td code { white-space:nowrap; }
-    .konsole { background:#111827;color:#f9fafb;border-radius:8px;padding:10px 14px;font-family:Consolas,"Courier New",monospace;white-space:pre-wrap;min-height:1.6em; }
+    .legende { color:var(--muted);font-size:.88rem;margin-top:8px; }
+    .konsole { background:#111827;color:#f9fafb;border-radius:8px;padding:10px 14px;font-family:Consolas,"Courier New",monospace;white-space:pre;overflow-x:auto;min-height:1.6em;margin:8px 0; }
+    .unterschrift { font-weight:600;margin:10px 0 0; }
+    .auskunft { border-left:4px solid var(--accent);background:#f0fdfa;border-radius:8px;padding:12px 14px;margin:12px 0; }
+    .auskunft p { margin:0 0 6px; } .auskunft p:last-child { margin-bottom:0; }
+    .feld { display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:12px 0;padding:12px 14px;background:#f8fafc;border:1px solid var(--line);border-radius:8px;font-size:.95rem; }
+    .feld .was { color:var(--muted); }
+    .feld .wie { font-family:Consolas,"Courier New",monospace;font-weight:600;white-space:pre-wrap;overflow-wrap:anywhere; }
+    .feld .wie.fehler { color:#b91c1c; }
 
-    /* Ein Array: Kästen nebeneinander, über jedem Element sein Index */
+    /* Ein Array als Reihe von Kästen, über jedem Element sein Index. Gelb: das Element, um das es gerade geht. Grün: gerade geändert. */
     .array { display:flex;flex-wrap:wrap;gap:6px;margin:12px 0;align-items:flex-end; }
     .array .name { font-family:Consolas,"Courier New",monospace;font-weight:700;padding:0 6px 12px 0; }
     .element { display:flex;flex-direction:column;align-items:center;gap:3px; }
     .element .index { font-family:Consolas,monospace;font-size:.85rem;color:var(--muted); }
-    .element .wert { min-width:54px;padding:10px 8px;text-align:center;font-family:Consolas,"Courier New",monospace;font-size:1.15rem;font-weight:700;background:#fff;color:#111827;border:2px solid var(--blau);border-radius:8px; }
+    .element .wert { min-width:50px;padding:10px 6px;text-align:center;font-family:Consolas,"Courier New",monospace;font-size:1.1rem;font-weight:700;background:#fff;color:#111827;border:2px solid var(--neu);border-radius:8px; }
     button.wert { cursor:pointer; }
-    .element.dran .wert { background:var(--aktiv-bg);border-color:var(--aktiv); }
+    .element.dran .wert { background:var(--highlight);border-color:var(--aktiv); }
     .element.dran .index { color:#111827;font-weight:700; }
-    .element.neu .wert { background:#d1fae5;border-color:var(--accent); }
-    .matrix { display:inline-grid;gap:6px;margin:12px 0;align-items:center; }
-    .matrix .kopf { font-family:Consolas,monospace;font-size:.85rem;color:var(--muted);text-align:center;padding:0 6px; }
-    .matrix .wert { min-width:54px;padding:10px 8px;text-align:center;font-family:Consolas,"Courier New",monospace;font-size:1.1rem;font-weight:700;background:#fff;color:#111827;border:2px solid var(--blau);border-radius:8px; }
-    .matrix .wert.dran { background:var(--aktiv-bg);border-color:var(--aktiv); }
-    .matrix .wert.neu { background:#d1fae5;border-color:var(--accent); }
-    .matrix .wert.reihe { background:#eff6ff; }
-
-    /* Reiter und Stufen: sichtbar ist immer nur eine Stufe */
-    .tabs { display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px; }
-    .tab:hover { background:#ecfdf5; }
-    .tab.active { border-color:var(--accent); }
-    .stufe { display:none; }
-    .stufe.active { display:block; }
-    .schritte { justify-content:space-between;margin:0 0 24px; }
+    .element.neu .wert { background:var(--an-bg);border-color:var(--accent); }
 
     /* Programm mit Zeilennummern. Grüner Strich: Die Zeile ist schon gelaufen. Gelb: Hier steht der Lauf. */
     .programm { margin:12px 0;background:#1e293b;border-radius:8px;padding:10px 0;font-family:Consolas,"Courier New",monospace;font-size:1rem;line-height:1.7;list-style:none;overflow-x:auto; }
     .programm li { margin:0;padding:1px 14px 1px 0;color:#e2e8f0;border-left:4px solid transparent;white-space:pre; }
     .programm li .nr { display:inline-block;width:2.6em;padding-right:.9em;text-align:right;color:#64748b;user-select:none; }
+    .programm li.war { border-left-color:#34d399; }
     .programm li.aktuell { background:#334155;border-left-color:var(--aktiv);font-weight:700; }
-    .variablen { display:flex;flex-wrap:wrap;gap:10px;margin:12px 0; }
-    .variablen .kasten { min-width:110px;display:flex;justify-content:space-between;gap:14px;background:#fff;border:2px solid var(--blau);border-radius:8px;padding:8px 12px;font-family:Consolas,"Courier New",monospace;font-size:1.05rem; }
-    .variablen .kasten.neu { background:var(--aktiv-bg);border-color:var(--aktiv); }
-    .variablen .kasten.weg { border-style:dashed;border-color:#9ca3af;color:var(--muted); }
-      .tabellenrahmen { overflow-x:auto;margin:12px 0; }
+    .programm .marke { display:inline-block;margin-left:1.2em;padding:0 8px;border-radius:999px;font-size:.82rem;font-weight:700;line-height:1.6;font-family:"Segoe UI",system-ui,sans-serif; }
+    .programm .marke.wahr { background:#bbf7d0;color:#14532d; }
+    .programm .marke.falsch { background:#fecaca;color:#7f1d1d; }
+    .programm .marke.offen { background:#475569;color:#e2e8f0; }
+
+    /* Die Variablen als Kästen. Gelb: im letzten Schritt geändert. */
+    .speicher { display:flex;flex-wrap:wrap;gap:10px;margin:12px 0;min-height:2.6em;align-items:center; }
+    .speicher .kasten { min-width:110px;display:flex;justify-content:space-between;gap:14px;background:#fff;border:2px solid var(--neu);border-radius:8px;padding:8px 12px;font-family:Consolas,"Courier New",monospace;font-size:1.05rem; }
+    .speicher .kasten.neu { background:var(--highlight);border-color:var(--aktiv); }
+    .speicher .kasten b { font-weight:700; }
+    .speicher .leer { color:var(--muted);font-size:.92rem; }
+
+    /* Quiz */
+    .qfrage { border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:12px 0;background:#fff; }
+    .qfrage h3 { margin:0 0 8px;font-size:1rem; }
+    .qwahl { display:grid;gap:6px; }
+    .qwahl button { text-align:left;font-weight:400; }
+    .qwahl button.richtig { background:var(--an-bg);border-color:var(--an); }
+    .qwahl button.falsch { background:#fef2f2;border-color:var(--rot); }
+    .qloesung { margin-top:8px;padding:8px 12px;border-radius:8px;background:#f8fafc;border-left:4px solid var(--accent); }
+    @media (max-width:600px) {
+      table.text th,table.text td { padding:6px 6px; }
+      .feld { grid-template-columns:1fr;gap:2px; }
+      .feld .was { margin-top:6px; }
+      .programm { font-size:.92rem; }
+      .programm li .nr { width:2em;padding-right:.6em; }
+      .programm .marke { margin-left:.6em; }
+      .array .name { flex-basis:100%;padding:0; }
+      .element .wert { min-width:40px;padding:8px 3px;font-size:1rem; }
+    }
+
+    /* Reiter und Stufen: sichtbar ist immer nur eine Stufe */
+    .tabs { display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px; }
+    .tab:hover { background:#ecfdf5; }
+    .tab.active { background:var(--accent);color:#fff;border-color:var(--accent); }
+    .stufe { display:none; }
+    .stufe.active { display:block; }
+    .nav { display:flex;justify-content:space-between;gap:10px;margin:6px 0 18px; }
+    .zurueck { display:inline-block;margin:4px 0 24px;color:var(--muted);font-size:.95rem; }
   </style>
 </head>
 <body>
@@ -72,741 +104,927 @@
 
   <div class="hero">
     <h1>Arrays in Go</h1>
-    <p>Ein Array fasst eine feste Zahl von Werten des gleichen Typs unter einem Namen zusammen. Die Seite zeigt, wie man ein Array anlegt, wie man mit dem Index ein Element anspricht, wie man ein Array mit einer Schleife durchläuft und was ein zweidimensionales Array ist.</p>
-    <p>Kurstext v3.0.6, Kapitel 6, Seiten 151–162.</p>
+    <p>Ein Array fasst eine feste Zahl von Werten desselben Typs unter einem Namen zusammen.<br>
+    Die Lektion zeigt, wie du ein Array anlegst, ein Element über seinen Index ansprichst und alle Elemente mit einer Schleife durchläufst.<br>
+    Am Ende wertet dein Programm die Punktzahlen von sechs Einsendeaufgaben aus.</p>
   </div>
 
-  <div class="tabs">
-    <button type="button" class="tab active" data-stufe="0">Worum es geht</button>
-    <button type="button" class="tab" data-stufe="1">1 Array und Literal</button>
-    <button type="button" class="tab" data-stufe="2">2 Index</button>
-    <button type="button" class="tab" data-stufe="3">3 Durchlaufen</button>
-    <button type="button" class="tab" data-stufe="4">4 Zwei Dimensionen</button>
-    <button type="button" class="tab" data-stufe="5">5 Slices</button>
-    <button type="button" class="tab" data-stufe="6">6 Bezug zum Kurstext</button>
+  <div class="tabs" id="tabs">
+    <button type="button" class="tab active" data-stufe="0">Wo wir stehen</button>
+    <button type="button" class="tab" data-stufe="1">Worum es geht</button>
+    <button type="button" class="tab" data-stufe="2">1 Typ und Literal</button>
+    <button type="button" class="tab" data-stufe="3">2 Index</button>
+    <button type="button" class="tab" data-stufe="4">3 Durchlaufen mit der for-Klausel</button>
+    <button type="button" class="tab" data-stufe="5">4 Durchlaufen mit der range-Klausel</button>
+    <button type="button" class="tab" data-stufe="6">5 Fallstricke</button>
+    <button type="button" class="tab" data-stufe="7">6 Quiz</button>
+    <button type="button" class="tab" data-stufe="8">7 Selbst ausprobieren</button>
+    <button type="button" class="tab" data-stufe="9">8 Bezug zum Kurstext</button>
   </div>
 
   <section class="stufe active" id="stufe-0">
-  <div class="card">
-    <h2>Worum es geht</h2>
-    <p>Oft gehören mehrere Werte des gleichen Typs zusammen, zum Beispiel die sechs Zahlen einer Lottoziehung. Mit einzelnen Variablen sieht das so aus:</p>
-<pre class="code-block">var z1, z2, z3, z4, z5, z6 int = 3, 17, 24, 31, 36, 47
-fmt.Println(z1, z2, z3, z4, z5, z6)</pre>
-    <p>Schon bei sechs Werten ist das mühsam. Bei tausend Werten geht es nicht mehr. Vor allem kann keine Schleife über <code>z1</code> bis <code>z6</code> laufen, denn jeder Name muss einzeln im Programm stehen.</p>
-    <p>Dafür gibt es das Array. Ein Array ist eine Folge aus einer festen Zahl von Elementen, die alle Werte eines einzigen Typs sind:</p>
-<pre class="code-block">var lotto [6]int = [6]int{3, 17, 24, 31, 36, 47}
-fmt.Println(lotto)    // [3 17 24 31 36 47]</pre>
-    <p>Die sechs Werte haben jetzt einen gemeinsamen Namen. Jedes Element hat eine Nummer, seinen Index. Über den Index kann eine Schleife alle Elemente nacheinander ansprechen.</p>
-
-    <h3>Was aus früheren Kapiteln dazugehört</h3>
-    <ul>
-      <li><strong>Abschnitt 4.6.2.1, Seiten 105–107, der Index bei Strings:</strong> Dort beginnt die Zählung schon bei 0, und <code>len(s)</code> liefert die Länge. Dazu gibt es die Seite <a href="../kap4-primitive-datentypen/go_k4_stringbytes_interaktiv.html">Strings: Bytes und Zeichen</a>.</li>
-      <li><strong>Abschnitt 5.1 und 5.1.5, Deklaration und leerer Bezeichner:</strong> Die Deklaration mit <code>var</code> und mit <code>:=</code> und der Unterstrich <code>_</code> stehen auf der Seite <a href="../kap5-anweisungen/go_k5_variablen_deklaration_interaktiv.html">Variablendeklaration in Go</a>.</li>
-      <li><strong>Abschnitt 5.5.3.2, die for-Klausel:</strong> Die Schleife mit Init-Anweisung, Bedingung und Post-Anweisung steht auf der Seite <a href="../kap5-anweisungen/go_k5_for_klausel_interaktiv.html">for-Anweisung mit for-Klausel in Go</a>.</li>
-    </ul>
-    <p>In Kapitel 2 und 3 des Kurstexts kommen Arrays noch nicht vor.</p>
-
-    <h3>Die fünf Schritte</h3>
-    <ul>
-      <li><strong>Schritt 1, Array und Literal:</strong> Der Typ eines Arrays, das Array-Literal und die Null-Werte.</li>
-      <li><strong>Schritt 2, Index:</strong> Mit <code>a[i]</code> ein Element lesen und ändern, und was bei einem falschen Index geschieht.</li>
-      <li><strong>Schritt 3, Durchlaufen:</strong> Die for-Anweisung mit range-Klausel, Zeile für Zeile ausgeführt.</li>
-      <li><strong>Schritt 4, zwei Dimensionen:</strong> Ein Array, dessen Elemente selbst Arrays sind.</li>
-      <li><strong>Schritt 5, Slices:</strong> Ein Ausblick auf das Array, das wachsen kann.</li>
-    </ul>
-    <p>Wie ein Array im Hauptspeicher liegt und wie der Rechner aus dem Index die Adresse eines Elements ausrechnet, zeigt die Seite <a href="go_k6_speichermodell_arrays_interaktiv.html">Speichermodell: Arrays</a>.</p>
-    <div class="hinweis">Die Programme auf dieser Seite sind mit Go 1.26 ausgeführt. Ausgaben und Meldungen stammen aus diesen Läufen. Auf der Seite selbst läuft kein Go.</div>
-  </div>
-  <div class="zeile schritte">
-    <button type="button" disabled>Zurück</button>
-    <button type="button" class="haupt" data-gehe="1">Weiter zu Schritt 1</button>
-  </div>
+    <div class="card">
+      <h2>Wo wir stehen</h2>
+      <p>In der Lektion <a href="../kap5-anweisungen/go_k5_switch_anweisung_interaktiv.html#ausprobieren">Die switch-Anweisung</a> hat dein Programm aus einer einzigen Punktzahl eine Note berechnet.<br> In dieser Lektion kommen mehrere Punktzahlen hinzu, und eine for-Klausel läuft über alle.<br> Beantworte die drei Fragen, bevor du weitergehst.<br> Fällt dir eine Antwort nicht ein, führt dich der Hinweis zur passenden Lektion.</p>
+      <div class="frage"><strong>Was du schon kennst</strong>
+        <ol>
+          <li>Was gibt das Programm mit diesen Zeilen im Rumpf von <code>main</code> aus?
+            <pre>for i := 0; i &lt; 6; i++ {
+    fmt.Println(i)
+}</pre>
+            <details><summary>Auflösung</summary>Die Zahlen 0 bis 5, jede in einer eigenen Zeile.<br>
+            Der Schleifenrumpf läuft sechsmal.<br>
+            Bei der siebten Prüfung hat <code>i</code> den Wert 6, und <code>6 &lt; 6</code> ergibt <code>false</code>.<br>
+            Das zeigt Schritt 2 der Lektion <a href="../kap5-anweisungen/go_k5_for_schleife_klausel_interaktiv.html#ablauf">Die for-Anweisung mit for-Klausel</a>.</details></li>
+          <li>Welchen Wert hat <code>n</code> nach der Zeile <code>var n int</code>?
+            <details><summary>Auflösung</summary>0.<br>
+            Eine Variable ohne Anfangswert bekommt den Null-Wert ihres Typs.<br>
+            Bei <code>int</code> ist das 0, bei <code>bool</code> <code>false</code> und bei <code>string</code> der leere String.<br>
+            Das zeigt Schritt 1 der Lektion <a href="../kap5-anweisungen/go_k5_variablen_interaktiv.html#var">Variablen</a>.</details></li>
+          <li>Was legt der Typ einer Variable fest?
+            <details><summary>Auflösung</summary>Welche Werte die Variable annehmen kann, wie viele Zellen sie im Hauptspeicher belegt und wie ihre Bits zu lesen sind.<br>
+            Das zeigt Schritt 1 der Lektion <a href="../kap4-primitive-datentypen/go_k4_speichermodell_interaktiv.html#speicher">Speichermodell: Name, Typ und Adresse</a>.</details></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" disabled>Zurück</button>
+      <button type="button" class="knopf aktiv" data-gehe="1">Weiter zu „Worum es geht“</button>
+    </div>
   </section>
 
   <section class="stufe" id="stufe-1">
-  <div class="card">
-    <h2>Schritt 1: Array und Literal</h2>
-    <div class="frage"><strong>Erst vorhersagen, dann ausprobieren</strong>
-      <ol>
-        <li>Was gibt <code>fmt.Println(q)</code> nach <code>q := [5]float64{12.5, -8.3}</code> aus?
-          <details><summary>Auflösung</summary><code>[12.5 -8.3 0 0 0]</code>. Das Array hat fünf Elemente. Die drei Elemente ohne Wert bekommen den Null-Wert des Typs.</details></li>
-        <li>Übersetzt Go die Zeile <code>var b [6]int = [4]int{5, 8, 8, 2}</code>?
-          <details><summary>Auflösung</summary>Nein. <code>[4]int</code> und <code>[6]int</code> sind zwei verschiedene Typen.</details></li>
-      </ol>
+    <div class="card">
+      <h2>Worum es geht</h2>
+      <p>Ein Kurs hat sechs Einsendeaufgaben.<br>
+      Für jede Aufgabe hast du eine Punktzahl bekommen.<br>
+      Mit dem, was du bisher kennst, brauchst du dafür sechs Variablen:</p>
+      <pre>p1, p2, p3, p4, p5, p6 := 18, 25, 9, 30, 22, 14
+fmt.Println(p1 + p2 + p3 + p4 + p5 + p6)</pre>
+      <p>Schon bei sechs Werten ist das mühsam.<br>
+      Vor allem kann keine Schleife über <code>p1</code> bis <code>p6</code> laufen.<br>
+      Jeder Name muss einzeln im Programm stehen, und die Laufvariable einer Schleife kann keinen Namen auswählen.</p>
+      <p>Ein <strong>Array</strong> fasst die sechs Werte unter einem einzigen Namen zusammen:</p>
+      <pre>punkte := [6]int{18, 25, 9, 30, 22, 14}
+fmt.Println(punkte)    // [18 25 9 30 22 14]</pre>
+      <p>Jeder Wert hat im Array eine Nummer, seinen Index.<br>
+      Über den Index spricht eine Schleife die Werte nacheinander an.<br>
+      Dieses Array begleitet dich durch die ganze Lektion.<br>
+      Am Ende berechnet dein Programm daraus Summe, Durchschnitt und beste Punktzahl.</p>
+
+      <h3>Wie die Lektion vorgeht</h3>
+      <p>Die Lektion hat sieben Schritte.<br>
+      In den Schritten 1 bis 5 probierst du zuerst etwas aus.<br>
+      Danach erklärt der Text, was du gesehen hast, und „Teste dich“ fragt es ab.</p>
+      <ul>
+        <li><strong>Schritt 1, Typ und Literal:</strong> was zum Typ eines Arrays gehört und wie du ein Array anlegst.</li>
+        <li><strong>Schritt 2, Index:</strong> wie du ein einzelnes Element liest und änderst.</li>
+        <li><strong>Schritt 3, Durchlaufen mit der for-Klausel:</strong> wie der Index einer for-Klausel Zeile für Zeile durch das Array läuft.</li>
+        <li><strong>Schritt 4, Durchlaufen mit der range-Klausel:</strong> die kürzere Schreibweise, die Go dafür bietet.</li>
+        <li><strong>Schritt 5, Fallstricke:</strong> ein Index außerhalb des Arrays, eine Kopie, die das Array nicht ändert, und eine Länge, die keine Konstante ist.</li>
+        <li><strong>Schritt 6, Quiz:</strong> fünf Fragen zu dieser Lektion.</li>
+        <li><strong>Schritt 7, Selbst ausprobieren:</strong> Programme zu den Punktzahlen, die du änderst und ausführst.</li>
+      </ul>
+
+      <div class="hinweis">Auf dieser HTML-Seite läuft kein Go.<br>
+      Der Browser stellt nach, was das Programm tut.<br>
+      Die Programme und ihre Ausgaben sind mit Go 1.26 geprüft.</div>
     </div>
-
-    <h3>Der Typ eines Arrays</h3>
-    <p>Die Variable <code>lotto</code> hat den Typ <code>[6]int</code>. Ein Array-Typ besteht aus zwei Teilen:</p>
-    <ul>
-      <li><strong>Die Länge, in eckigen Klammern:</strong> Sie sagt, wie viele Elemente das Array hat. Sie steht fest, wenn das Programm übersetzt wird. Deshalb muss sie eine Konstante sein und darf keine Variable sein.</li>
-      <li><strong>Der Element-Typ, dahinter:</strong> Alle Elemente haben diesen Typ.</li>
-    </ul>
-    <p>Die Länge gehört zum Typ. <code>[4]int</code> ist deshalb ein anderer Typ als <code>[6]int</code>, und ein Array mit vier Elementen lässt sich keiner Variable vom Typ <code>[6]int</code> zuweisen.</p>
-
-    <h3>Das Array-Literal</h3>
-    <p>Rechts vom Gleichheitszeichen steht ein Array-Literal: erst der Typ, dann in geschweiften Klammern die Werte, durch Kommas getrennt. Ein Array-Literal ist ein Ausdruck.</p>
-    <ul>
-      <li><strong>Kurze Deklaration:</strong> Go leitet den Typ aus dem Literal ab. <code>lotto := [6]int{3, 17, 24, 31, 36, 47}</code></li>
-      <li><strong>Fehlende Werte:</strong> Stehen im Literal weniger Werte, als das Array Elemente hat, bekommen die übrigen den Null-Wert des Element-Typs. Bei Zahlen ist das 0, bei <code>bool</code> ist es <code>false</code>, bei <code>string</code> der leere String.</li>
-      <li><strong>Ohne Literal:</strong> <code>var jahr [12]int</code> legt zwölf Elemente an, alle mit dem Wert 0.</li>
-      <li><strong>Die Ellipse <code>...</code>:</strong> Stehen im Typ drei Punkte anstelle der Länge, zählt Go die Werte im Literal. <code>[...]int{3, 17, 24}</code> hat den Typ <code>[3]int</code>.</li>
-    </ul>
-
-    <h3>Ausprobieren: neun Deklarationen</h3>
-    <div class="zeile" id="wahl"></div>
-    <pre class="code-block" id="d-code"></pre>
-    <div class="array" id="d-array"></div>
-    <div class="auskunft" id="d-urteil"></div>
-
-    <h3>Ein Wert je Zeile</h3>
-    <p>Ein langes Literal darf über mehrere Zeilen gehen, zum Beispiel für Kommentare. Dann steht auch hinter dem letzten Wert ein Komma:</p>
-<pre class="code-block">lotto := [...]int{
-    3,
-    17, // Geburtsjahr von Oma
-    24,
-    31,
-    36, // Glückszahl
-    47,
-}</pre>
-    <p>Das Komma am Ende wirkt zuerst lästig. Es hat einen Vorteil: Wer die letzte Zeile verschiebt oder auskommentiert, muss kein Komma nachtragen oder löschen.</p>
-
-    <h3>Ein Literal mit Variablen</h3>
-    <p>In einem Array-Literal dürfen auch Variablen stehen. Go wertet das Literal einmal aus, in dem Augenblick der Zuweisung. Ändert sich die Variable später, bleibt das Array, wie es ist:</p>
-<pre class="code-block">s := -5
-r := [...]int{3, 4, s, 6}
-fmt.Println(r)    // [3 4 -5 6]
-s = 8
-fmt.Println(r)    // [3 4 -5 6]
-
-r = [...]int{0, 1, 0, s}    // ein Literal lässt sich jederzeit zuweisen
-fmt.Println(r)    // [0 1 0 8]</pre>
-  </div>
-  <div class="zeile schritte">
-    <button type="button" data-gehe="0">Zurück zu „Worum es geht“</button>
-    <button type="button" class="haupt" data-gehe="2">Weiter zu Schritt 2</button>
-  </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="0">Zurück zu „Wo wir stehen“</button>
+      <button type="button" class="knopf aktiv" data-gehe="2">Weiter zu Schritt 1</button>
+    </div>
   </section>
 
   <section class="stufe" id="stufe-2">
-  <div class="card">
-    <h2>Schritt 2: Index</h2>
-    <div class="frage"><strong>Erst vorhersagen, dann ausprobieren</strong>
-      <ol>
-        <li>Das Array <code>lotto</code> hat sechs Elemente. Welchen Index hat das letzte?
-          <details><summary>Auflösung</summary>5. Die Zählung beginnt bei 0. Das letzte Element eines Arrays der Länge n hat den Index n − 1.</details></li>
-      </ol>
+    <div class="card">
+      <h2>Schritt 1: Typ und Literal</h2>
+      <h3>Ausprobieren: Deklarationen</h3>
+      <p>Bevor der Text erklärt, wie ein Array-Typ aufgebaut ist, probierst du Deklarationen aus.<br> Wähle eine Deklaration.<br> Darunter erscheinen das Array als Reihe von Kästen, sein Typ und die Ausgabe von <code>fmt.Println</code>.</p>
+      <div class="zeile" id="d-knoepfe"></div>
+      <pre id="d-code"></pre>
+      <div class="array" id="d-array"></div>
+      <div class="feld">
+        <span class="was">Typ</span><span class="wie" id="d-typ"></span>
+        <span class="was">Länge</span><span class="wie" id="d-laenge"></span>
+        <span class="was">Ausgabe</span><span class="wie" id="d-ausgabe"></span>
+      </div>
+      <div class="auskunft" id="d-text"></div>
+      <p class="legende">Über jedem Kasten steht der Index des Elements.</p>
+
+      <h3>Der Array-Typ</h3>
+      <p>Die Variable <code>punkte</code> hat den Typ <code>[6]int</code>.<br>
+      Ein Array-Typ besteht aus zwei Teilen:</p>
+      <ul>
+        <li><strong>Die Länge in eckigen Klammern:</strong> Sie legt fest, wie viele Elemente das Array hat.<br> Sie steht fest, wenn das Programm übersetzt wird.<br> Deshalb muss sie eine Konstante sein.</li>
+        <li><strong>Der Element-Typ dahinter:</strong> Alle Elemente haben denselben Typ, hier <code>int</code>.</li>
+      </ul>
+      <p>Die Länge gehört zum Typ.<br>
+      <code>[4]int</code> und <code>[6]int</code> sind deshalb zwei verschiedene Typen.</p>
+
+      <h3>Das Array-Literal</h3>
+      <p>Rechts vom <code>:=</code> steht ein Array-Literal: erst der Typ, dann in geschweiften Klammern die Werte, durch Kommas getrennt.<br>
+      Die kurze Variablendeklaration übernimmt den Typ aus dem Literal.</p>
+      <ul>
+        <li><strong>Fehlende Werte:</strong> Nennt das Literal weniger Werte, als das Array Elemente hat, bekommen die übrigen Elemente den Null-Wert des Element-Typs.</li>
+        <li><strong>Ohne Literal:</strong> <code>var leer [6]int</code> legt sechs Elemente an, alle mit dem Null-Wert 0.</li>
+        <li><strong>Go zählt selbst:</strong> Stehen im Typ drei Punkte statt der Länge, zählt Go die Werte im Literal.<br>
+        <code>[...]int{7, 3, 5}</code> hat den Typ <code>[3]int</code>.</li>
+      </ul>
+      <p><code>fmt.Println</code> gibt ein ganzes Array aus: die Werte in eckigen Klammern, durch Leerzeichen getrennt.</p>
+
+      <div class="frage"><strong>Teste dich</strong>
+        <ol>
+          <li>Welchen Typ hat <code>[...]int{4, 8}</code>?
+            <details><summary>Auflösung</summary><code>[2]int</code>.<br>
+            Go zählt die zwei Werte im Literal und setzt die Länge 2 ein.</details></li>
+          <li>Was gibt <code>fmt.Println(a)</code> nach <code>var a [3]int</code> aus?
+            <details><summary>Auflösung</summary><code>[0 0 0]</code>.<br>
+            Alle drei Elemente haben den Null-Wert von <code>int</code>.</details></li>
+          <li>Sind <code>[4]int</code> und <code>[6]int</code> der gleiche Typ?
+            <details><summary>Auflösung</summary>Nein.<br>
+            Die Länge gehört zum Typ.<br>
+            Was Go meldet, wenn du die beiden verwechselst, zeigt Schritt 5.</details></li>
+        </ol>
+      </div>
     </div>
-    <p>Jedes Element eines Arrays steht an einer festen Stelle. Die Nummer dieser Stelle heißt Index. Arrays sind null-indiziert: Das erste Element hat den Index 0, das zweite den Index 1.</p>
-    <p>Mit einem Index-Ausdruck greift man auf ein Element zu. Er besteht aus dem Namen des Arrays und einem Ausdruck in eckigen Klammern: <code>a[i]</code>. Ein Element wie <code>a[i]</code> heißt indizierte Variable. Man kann es lesen und ihm einen Wert zuweisen wie jeder anderen Variable.</p>
-<pre class="code-block">i := 2
-a := [...]int{11, 22, 33, 44}
-a[i] = 99
-fmt.Println(a)              // [11 22 99 44]
-fmt.Println(a[0] + a[3])    // 55</pre>
-
-    <h3>Die Länge</h3>
-    <p>Die eingebaute Funktion <code>len</code> liefert die Länge eines Arrays. <code>len(a)-1</code> ist deshalb immer der Index des letzten Elements, und <code>a[len(a)-1]</code> ist das letzte Element.</p>
-
-    <h3>Ausprobieren: lesen und zuweisen</h3>
-    <p>Wähle ein Element. Trage einen Wert ein und weise ihn zu.</p>
-    <div class="array" id="i-array"></div>
-    <div class="zeile">
-      <label for="neuerWert">Neuer Wert:</label>
-      <input type="number" id="neuerWert" value="99" min="-999" max="999">
-      <button type="button" class="haupt" id="zuweisen">a[i] = Wert</button>
-      <button type="button" id="i-vorn">von vorn</button>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="1">Zurück zu „Worum es geht“</button>
+      <button type="button" class="knopf aktiv" data-gehe="3">Weiter zu Schritt 2</button>
     </div>
-    <div class="zeile" id="i-falsch">
-      <span>Ein Index außerhalb:</span>
-      <button type="button" class="code" data-falsch="konst">fmt.Println(a[4])</button>
-      <button type="button" class="code" data-falsch="var">j := 4; fmt.Println(a[j])</button>
-    </div>
-    <pre class="code-block" id="i-code"></pre>
-    <div class="auskunft" id="i-urteil"></div>
-
-    <h3>Ein Index außerhalb des Arrays</h3>
-    <p>Ein Index, der negativ ist oder zu groß, ist ungültig. Wann Go das bemerkt, hängt davon ab, wann der Index feststeht:</p>
-    <ul>
-      <li><strong>Der Index ist eine Konstante:</strong> Der Compiler sieht den Fehler und übersetzt das Programm nicht.</li>
-      <li><strong>Der Index ist eine Variable:</strong> Ihren Wert kennt Go erst, wenn das Programm läuft. Das Programm wird übersetzt und bricht an dieser Stelle mit einer Meldung ab.</li>
-    </ul>
-    <p>Go prüft also jeden Zugriff. Ein Programm kann nie unbemerkt neben ein Array greifen.</p>
-
-    <h3>Index-Positionen im Literal</h3>
-    <p>In einem Array-Literal kann vor einem Wert sein Index stehen, gefolgt von einem Doppelpunkt. Der Wert kommt dann an diese Stelle. Alle Stellen ohne Wert bekommen den Null-Wert:</p>
-<pre class="code-block">b := [8]int{5, 2: 8, 4: -2}
-c := [...]int{4: 6}
-fmt.Println(b)    // [5 0 8 0 -2 0 0 0]
-fmt.Println(c)    // [0 0 0 0 6]</pre>
-    <p>Bei <code>c</code> zählt Go mit der Ellipse bis zum größten Index: Das Array hat fünf Elemente.</p>
-  </div>
-  <div class="zeile schritte">
-    <button type="button" data-gehe="1">Zurück zu Schritt 1</button>
-    <button type="button" class="haupt" data-gehe="3">Weiter zu Schritt 3</button>
-  </div>
   </section>
 
   <section class="stufe" id="stufe-3">
-  <div class="card">
-    <h2>Schritt 3: Durchlaufen</h2>
-    <div class="frage"><strong>Erst vorhersagen, dann ausprobieren</strong>
-      <ol>
-        <li>In einer for-range-Schleife über <code>a</code> steht im Rumpf <code>v = 99</code>. Was enthält <code>a</code> nach der Schleife?
-          <details><summary>Auflösung</summary>Die alten Werte. <code>v</code> ist eine Kopie des Elements. Wer das Element ändern will, schreibt <code>a[i] = 99</code>. Das fünfte Programm der Demo zeigt es.</details></li>
-      </ol>
+    <div class="card">
+      <h2>Schritt 2: Index</h2>
+      <h3>Ausprobieren: lesen und zuweisen</h3>
+      <p>Die Kästen zeigen die sechs Elemente von <code>punkte</code>.<br> Die Zahl über einem Kasten ist seine Nummer im Array, der Index.<br> Klicke auf ein Element, um es auszuwählen.<br> Trage einen Wert ein und weise ihn dem Element zu.<br> Darunter siehst du die Zeilen in Go mit ihrer Ausgabe.</p>
+      <div class="array" id="i-array"></div>
+      <div class="zeile">
+        <label for="i-wert">Neuer Wert:</label>
+        <input type="number" id="i-wert" value="12" min="-999" max="999">
+        <button type="button" class="aktiv" id="i-zuweisen">punkte[2] = Wert</button>
+        <button type="button" id="i-vorn">Von vorn</button>
+      </div>
+      <pre id="i-code"></pre>
+      <div class="auskunft" id="i-text"></div>
+      <p class="legende">Das ausgewählte Element ist gelb hervorgehoben, das neu zugewiesene Element grün.</p>
+
+      <h3>Der Index</h3>
+      <p>Jedes Element steht im Array an einer festen Stelle.<br>
+      Die Nummer dieser Stelle heißt <strong>Index</strong>.<br>
+      Die Zählung beginnt bei 0: Das erste Element hat den Index 0, das zweite den Index 1.<br>
+      Das kennst du schon von den Bytes eines Strings.</p>
+      <p>Mit <code>punkte[i]</code> greifst du auf das Element mit dem Index <code>i</code> zu.<br> In den eckigen Klammern darf jeder ganzzahlige Ausdruck stehen, etwa eine Zahl, eine Variable oder eine Rechnung.<br> Ein Element wie <code>punkte[i]</code> heißt <strong>indizierte Variable</strong>.<br> Du kannst es wie jede andere Variable lesen und ihm einen Wert zuweisen.</p>
+      <pre>punkte := [6]int{18, 25, 9, 30, 22, 14}
+fmt.Println(punkte[2])    // 9
+punkte[2] = 12
+fmt.Println(punkte)       // [18 25 12 30 22 14]</pre>
+      <p>Die Zuweisung ändert nur das eine Element.<br>
+      Die übrigen fünf behalten ihren Wert.</p>
+
+      <h3>Die Länge</h3>
+      <p>Die eingebaute Funktion <code>len</code> liefert die Länge eines Arrays, hier 6.<br>
+      Das letzte Element hat deshalb immer den Index <code>len(punkte)-1</code>.<br>
+      <code>punkte[len(punkte)-1]</code> ist das letzte Element, hier 14.</p>
+
+      <div class="frage"><strong>Teste dich</strong>
+        <ol>
+          <li>Welchen Index hat das dritte Element eines Arrays?
+            <details><summary>Auflösung</summary>2.<br>
+            Die Zählung beginnt bei 0.</details></li>
+          <li><code>punkte</code> hat die Werte 18, 25, 9, 30, 22 und 14.<br>
+          Was gibt diese Zeile aus?
+            <pre>fmt.Println(punkte[len(punkte)-1])</pre>
+            <details><summary>Auflösung</summary>14.<br>
+            <code>len(punkte)</code> ist 6, also steht dort <code>punkte[5]</code>, das letzte Element.</details></li>
+          <li>Was gibt das Programm aus?
+            <pre>w := [4]int{5, 1, 7, 2}
+w[0] = w[2]
+w[3] = w[1] + 10
+fmt.Println(w)</pre>
+            <details><summary>Auflösung</summary><code>[7 1 7 11]</code>.<br>
+            <code>w[0]</code> bekommt den Wert von <code>w[2]</code>, also 7.<br>
+            <code>w[3]</code> bekommt 1 + 10, also 11.</details></li>
+        </ol>
+      </div>
     </div>
-    <p>Wer alle Elemente eines Arrays der Reihe nach braucht, nimmt eine Schleife. Mit der for-Klausel aus Kapitel 5 sieht sie fast immer gleich aus:</p>
-    <ul>
-      <li><strong>Init-Anweisung <code>i := 0</code>:</strong> Die Laufvariable beginnt beim Index des ersten Elements.</li>
-      <li><strong>Bedingung <code>i &lt; len(a)</code>:</strong> Im Rumpf ist <code>i</code> höchstens <code>len(a)-1</code>, also der Index des letzten Elements.</li>
-      <li><strong>Post-Anweisung <code>i++</code>:</strong> Nach jedem Durchlauf geht es zum nächsten Index.</li>
-    </ul>
-
-    <h3>Die for-Anweisung mit range-Klausel</h3>
-    <p>Weil diese Schleife so oft vorkommt, hat Go eine kürzere Form dafür, die for-range-Schleife:</p>
-<pre class="code-block">for i, v := range a {
-    …
-}</pre>
-    <ul>
-      <li><strong>Rechts von <code>range</code>:</strong> Dort steht das Array.</li>
-      <li><strong>Die erste Variable, hier <code>i</code>:</strong> Sie ist die Index-Variable und hat den Typ <code>int</code>. Sie beginnt bei 0 und wird nach jedem Durchlauf um 1 erhöht.</li>
-      <li><strong>Die zweite Variable, hier <code>v</code>:</strong> Sie hat den Element-Typ des Arrays. Vor jedem Durchlauf bekommt sie den Wert von <code>a[i]</code>. Sie darf fehlen.</li>
-    </ul>
-    <p>Beide Variablen gelten nur im Rumpf der Schleife. Die Namen <code>i</code> für Index und <code>v</code> für das englische <em>value</em> sind üblich.</p>
-
-    <h3>Ausprobieren: fünf Schleifen Zeile für Zeile</h3>
-    <div class="zeile" id="fassungen"></div>
-    <ol class="programm" id="programm"></ol>
-    <div class="zeile">
-      <button type="button" class="haupt" id="weiter">nächste Anweisung</button>
-      <button type="button" id="zurueck">eine Anweisung zurück</button>
-      <button type="button" id="vorn">von vorn</button>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="2">Zurück zu Schritt 1</button>
+      <button type="button" class="knopf aktiv" data-gehe="4">Weiter zu Schritt 3</button>
     </div>
-    <div class="array" id="s-array"></div>
-    <div class="variablen" id="s-variablen"></div>
-    <p>Ausgabe des Programms:</p>
-    <div class="konsole" id="s-ausgabe"></div>
-    <div class="auskunft" id="s-urteil"></div>
-
-    <h3>Welche Variable man weglassen kann</h3>
-    <ul>
-      <li><strong>Nur der Wert wird gebraucht:</strong> Go übersetzt kein Programm mit einer ungenutzten Variable. Für den Index steht dann der leere Bezeichner <code>_</code>: <code>for _, v := range a</code>.</li>
-      <li><strong>Nur der Index wird gebraucht:</strong> Die zweite Variable fällt einfach weg: <code>for i := range a</code>.</li>
-      <li><strong>Keine von beiden wird gebraucht:</strong> <code>for range a</code> führt den Rumpf einmal je Element aus.</li>
-    </ul>
-
-    <h3>Was die for-range-Schleife bringt</h3>
-    <p>Sie ist kürzer als die Schleife mit for-Klausel, und in ihr kann man sich bei Anfang, Bedingung und Schrittweite nicht verschreiben. Ein Leser muss keine for-Klausel prüfen.</p>
-
-    <h3>Seit Go 1.22: range über eine ganze Zahl</h3>
-<pre class="code-block">for i := range 10 {
-    fmt.Println(i)    // 0 bis 9
-}</pre>
-    <p>Diese Form braucht kein Array. Sie zählt von 0 bis zu der Zahl hinter <code>range</code>, die Zahl selbst ausgenommen.</p>
-  </div>
-  <div class="zeile schritte">
-    <button type="button" data-gehe="2">Zurück zu Schritt 2</button>
-    <button type="button" class="haupt" data-gehe="4">Weiter zu Schritt 4</button>
-  </div>
   </section>
 
   <section class="stufe" id="stufe-4">
-  <div class="card">
-    <h2>Schritt 4: Zwei Dimensionen</h2>
-    <div class="frage"><strong>Erst vorhersagen, dann ausprobieren</strong>
-      <ol>
-        <li><code>a</code> hat den Typ <code>[3][2]int</code>. Was liefert <code>len(a)</code>, was <code>len(a[0])</code>?
-          <details><summary>Auflösung</summary>3 und 2. <code>a</code> ist ein Array aus drei Elementen. Jedes Element ist ein Array aus zwei ganzen Zahlen.</details></li>
-      </ol>
+    <div class="card">
+      <h2>Schritt 3: Durchlaufen mit der for-Klausel</h2>
+      <h3>Ausprobieren: Zeile für Zeile</h3>
+      <p>Die zwei Programme durchlaufen das Array <code>punkte</code> mit einer for-Klausel.<br> Das eine berechnet die Summe, das andere die beste Punktzahl.<br> Wie die for-Klausel dabei aufgebaut ist, erklärt der Text unter der Demo.<br> Wähle ein Programm und klicke auf „Nächster Schritt“.<br> Hinter der Zeile mit der for-Klausel steht, welcher Teil gerade abläuft.<br> Das aktuelle Element ist im Array gelb markiert.</p>
+      <div class="zeile" id="k-wahl"></div>
+      <ol class="programm" id="k-programm"></ol>
+      <div class="zeile">
+        <button type="button" class="aktiv" data-lauf="k" data-tu="weiter" id="k-weiter">Nächster Schritt</button>
+        <button type="button" data-lauf="k" data-tu="zurueck" id="k-zurueck">Einen Schritt zurück</button>
+        <button type="button" data-lauf="k" data-tu="vorn">Von vorn</button>
+      </div>
+      <div class="array" id="k-feld"></div>
+      <div class="speicher" id="k-speicher"></div>
+      <div class="auskunft" id="k-text"></div>
+      <p class="unterschrift">Ausgabe</p>
+      <div class="konsole" id="k-ausgabe"></div>
+      <p class="legende">Die Zeile, die gerade ausgeführt wird, ist im Programm gelb markiert.<br> Ein grüner Strich links zeigt, dass diese Zeile bereits gelaufen ist.<br> Ein gelb hinterlegter Variablenkasten hat sich im letzten Schritt geändert.<br> Das Schild hinter einer Zeile ist bei der Init- und Post-Anweisung grau und zeigt das Ergebnis einer Bedingung in Grün oder Rot.</p>
+
+      <h3>Das Muster der for-Klausel</h3>
+      <p>Wer alle Elemente eines Arrays der Reihe nach braucht, nimmt eine Schleife.<br> Die Laufvariable einer for-Klausel dient dabei als Index.<br> Zum Durchlaufen eines Arrays folgt die for-Klausel fast immer demselben Muster:</p>
+      <pre>for i := 0; i &lt; len(punkte); i++ {
+    … punkte[i] …
+}</pre>
+      <ul>
+        <li><strong>Init-Anweisung <code>i := 0</code>:</strong> Der Index beginnt beim ersten Element.</li>
+        <li><strong>Schleifenbedingung <code>i &lt; len(punkte)</code>:</strong> Im Schleifenrumpf ist <code>i</code> höchstens <code>len(punkte)-1</code>, also der Index des letzten Elements.</li>
+        <li><strong>Post-Anweisung <code>i++</code>:</strong> Nach jedem Schleifendurchlauf rückt der Index zum nächsten Element vor.</li>
+      </ul>
+      <p>Mit <code>len(punkte)</code> statt der Zahl 6 bleibt die Schleife auch dann richtig, wenn das Array eine andere Länge bekommt.</p>
+
+      <h3>Summe und beste Punktzahl</h3>
+      <p>Für die Summe beginnt eine Variable <code>summe</code> bei 0.<br> In jedem Schleifendurchlauf kommt das Element <code>punkte[i]</code> hinzu.</p>
+      <p>Für die beste Punktzahl merkt sich eine Variable <code>beste</code> das erste Element.<br>
+      Die Schleife vergleicht jedes weitere Element mit <code>beste</code>.<br>
+      Ist das Element größer, übernimmt <code>beste</code> seinen Wert.<br>
+      Weil das erste Element schon in <code>beste</code> steht, beginnt die Schleife beim Index 1.</p>
+
+      <div class="frage"><strong>Teste dich</strong>
+        <ol>
+          <li>Was geschieht, wenn in der Summe die Schleifenbedingung <code>i &lt;= len(punkte)</code> lautet?
+            <details><summary>Auflösung</summary>Go übersetzt das Programm, aber es bricht im siebten Schleifendurchlauf ab.<br>
+            Dann hat <code>i</code> den Wert 6, und ein Element mit dem Index 6 gibt es nicht.<br>
+            Go meldet <code>panic: runtime error: index out of range [6] with length 6</code>.<br>
+            Mehr dazu zeigt Schritt 5.</details></li>
+          <li>Wie oft läuft der Schleifenrumpf bei einem Array mit 6 Elementen, wenn die for-Klausel dem Muster folgt?
+            <details><summary>Auflösung</summary>Sechsmal, für <code>i</code> von 0 bis 5.<br>
+            Die Schleifenbedingung prüft das Programm siebenmal.</details></li>
+          <li>Welchen Wert hat <code>summe</code> nach dem zweiten Schleifendurchlauf, wenn das Array <code>[5]int{4, 10, 3, 8, 6}</code> ist?
+            <details><summary>Auflösung</summary>14.<br>
+            Der erste Durchlauf addiert 4, der zweite 10.</details></li>
+        </ol>
+      </div>
     </div>
-    <p>Ein Array in Go ist eine Folge von Werten und hat damit eine Dimension. Der Element-Typ darf aber selbst ein Array-Typ sein. So entsteht ein zweidimensionales Array. Es entspricht einer Matrix aus der linearen Algebra, ein einfaches Array entspricht einem Vektor.</p>
-<pre class="code-block">a := [3][2]int{
-    {1, 2},
-    {3, 4},
-    {5, 6},
-}
-fmt.Println(a)    // [[1 2] [3 4] [5 6]]</pre>
-    <p>Den Typ <code>[3][2]int</code> liest man von links: ein Array der Länge 3, dessen Elemente den Typ <code>[2]int</code> haben. Das sind 3 Zeilen mit je 2 Spalten.</p>
-    <p>Für jede Dimension kommt ein Paar eckiger Klammern dazu: <code>a[i][j]</code> ist das Element in Zeile <code>i</code> und Spalte <code>j</code>. <code>a[i]</code> allein ist die ganze Zeile <code>i</code>, ein Array vom Typ <code>[2]int</code>.</p>
-
-    <h3>Ausprobieren: Zeile und Spalte</h3>
-    <p>Wähle ein Element der Matrix.</p>
-    <div class="matrix" id="m-matrix"></div>
-    <div class="auskunft" id="m-urteil"></div>
-
-    <h3>Durchlaufen mit zwei Schleifen</h3>
-    <p>Für ein zweidimensionales Array nimmt man zwei verschachtelte Schleifen. Die äußere läuft über die Zeilen, die innere über die Spalten einer Zeile. Das folgende Programm setzt alle negativen Elemente einer Matrix auf 0 und gibt sie aus.</p>
-    <ol class="programm" id="b-programm"></ol>
-    <div class="zeile">
-      <button type="button" class="haupt" id="b-weiter">nächstes Element</button>
-      <button type="button" id="b-zurueck">ein Element zurück</button>
-      <button type="button" id="b-alle">bis zum Ende</button>
-      <button type="button" id="b-vorn">von vorn</button>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="3">Zurück zu Schritt 2</button>
+      <button type="button" class="knopf aktiv" data-gehe="5">Weiter zu Schritt 4</button>
     </div>
-    <div class="matrix" id="b-matrix"></div>
-    <p>Ausgabe des Programms:</p>
-    <div class="konsole" id="b-ausgabe"></div>
-    <div class="auskunft" id="b-urteil"></div>
-    <p><code>range b</code> liefert die Indizes der Zeilen, <code>range b[i]</code> die Indizes der Spalten in Zeile <code>i</code>. Das Programm braucht die Indizes, weil es mit <code>b[i][j] = 0</code> in die Matrix schreibt. Das Verb <code>%3v</code> gibt jeden Wert drei Zeichen breit aus, so stehen die Spalten untereinander.</p>
-
-    <h3>Nur lesen: die Zeile als Wert</h3>
-<pre class="code-block">for i, zeile := range a {
-    fmt.Printf("Zeile %v: ", i)
-    for _, element := range zeile {
-        fmt.Printf("%v ", element)
-    }
-    fmt.Println()
-}
-// Zeile 0: 1 2
-// Zeile 1: 3 4
-// Zeile 2: 5 6</pre>
-    <p>Hier bekommt <code>zeile</code> in jedem Durchlauf eine ganze Zeile von <code>a</code>, also ein Array vom Typ <code>[2]int</code>. Die innere Schleife läuft über diese Zeile.</p>
-  </div>
-  <div class="zeile schritte">
-    <button type="button" data-gehe="3">Zurück zu Schritt 3</button>
-    <button type="button" class="haupt" data-gehe="5">Weiter zu Schritt 5</button>
-  </div>
   </section>
 
   <section class="stufe" id="stufe-5">
-  <div class="card">
-    <h2>Schritt 5: Slices</h2>
-    <p>Die Länge eines Arrays steht fest. Ein Element anhängen kann man nicht. In der Praxis braucht man das aber oft. Go hat dafür einen eigenen Typ, den Slice. Ein Slice ist, einfach gesagt, ein Array, dessen Länge wachsen kann, während das Programm läuft.</p>
-<pre class="code-block">zahlen := []int{1, 2, 3}       // ein Slice: eckige Klammern ohne Länge
-zahlen = append(zahlen, 4)     // append hängt ein Element an
-teil := zahlen[1:3]            // ein neuer Slice aus den Elementen 1 und 2
+    <div class="card">
+      <h2>Schritt 4: Durchlaufen mit der range-Klausel</h2>
+      <h3>Ausprobieren: Zeile für Zeile</h3>
+      <p>Die drei Programme durchlaufen das Array <code>punkte</code> mit einer kürzeren Schreibweise, der range-Klausel.<br> Jedes Programm verwendet eine andere Form der range-Klausel.<br> Was die Formen bedeuten, erklärt der Text unter der Demo.<br> Die ersten beiden berechnen die gleiche Summe wie in Schritt 3, das dritte zählt zu jeder Aufgabe 2 Bonuspunkte hinzu.<br> Wähle ein Programm und klicke auf „Nächster Schritt“.</p>
+      <div class="zeile" id="r-wahl"></div>
+      <ol class="programm" id="r-programm"></ol>
+      <div class="zeile">
+        <button type="button" class="aktiv" data-lauf="r" data-tu="weiter" id="r-weiter">Nächster Schritt</button>
+        <button type="button" data-lauf="r" data-tu="zurueck" id="r-zurueck">Einen Schritt zurück</button>
+        <button type="button" data-lauf="r" data-tu="vorn">Von vorn</button>
+      </div>
+      <div class="array" id="r-feld"></div>
+      <div class="speicher" id="r-speicher"></div>
+      <div class="auskunft" id="r-text"></div>
+      <p class="unterschrift">Ausgabe</p>
+      <div class="konsole" id="r-ausgabe"></div>
+      <p class="legende">Gelb markiert sind die Zeile, die das Programm gerade ausführt, und das Element des aktuellen Schleifendurchlaufs im Array.<br> Das graue Schild hinter der Zeile mit <code>range</code> zeigt den Index, den die range-Klausel gerade liefert.<br> Das rote Schild zeigt, dass kein weiteres Element folgt.</p>
 
-fmt.Println(zahlen)         // [1 2 3 4]
-fmt.Println(teil)           // [2 3]
-fmt.Println(len(zahlen))    // 4
-fmt.Println(cap(zahlen))    // 6</pre>
-    <table class="text">
-      <thead><tr><th>Frage</th><th>Array</th><th>Slice</th></tr></thead>
-      <tbody>
-        <tr><td>Wie schreibt man den Typ?</td><td>Die Länge steht in den Klammern: <code>[4]int</code>.</td><td>Die Klammern sind leer: <code>[]int</code>.</td></tr>
-        <tr><td>Wann steht die Länge fest?</td><td>Sie steht beim Übersetzen fest und gehört zum Typ.</td><td>Sie kann sich ändern, während das Programm läuft.</td></tr>
-        <tr><td>Kann man ein Element anhängen?</td><td>Nein. Go übersetzt <code>append</code> mit einem Array nicht.</td><td>Ja, mit <code>append</code>.</td></tr>
-      </tbody>
-    </table>
+      <h3>Die range-Klausel</h3>
+      <p>Die Schleife aus Schritt 3 kommt so oft vor, dass Go dafür eine eigene Schreibweise bietet.<br> Die <strong>for-Anweisung mit range-Klausel</strong> durchläuft ein Array ohne Init-Anweisung, Schleifenbedingung und Post-Anweisung:</p>
+      <pre>for i, v := range punkte {
+    …
+}</pre>
+      <ul>
+        <li><strong>Rechts von <code>range</code>:</strong> das Array, das die Schleife durchläuft.</li>
+        <li><strong>Die erste Variable, hier <code>i</code>:</strong> der Index, vom Typ <code>int</code>.<br>
+        Er beginnt bei 0 und wächst nach jedem Schleifendurchlauf um 1.</li>
+        <li><strong>Die zweite Variable, hier <code>v</code>:</strong> Sie hat den Element-Typ des Arrays.<br> Vor jedem Schleifendurchlauf bekommt sie den Wert von <code>punkte[i]</code>.</li>
+      </ul>
+      <p>Beide Variablen gelten nur im Schleifenrumpf.<br> Die Namen <code>i</code> für den Index und <code>v</code> für den Wert (englisch „value“) sind üblich.</p>
+      <p>Die range-Klausel läuft genau wie das Muster aus Schritt 3 ab.<br> Anfang, Bedingung und Schrittweite ergeben sich aus dem Array.<br> Deshalb kannst du dich dabei nicht verschreiben.</p>
 
-    <h3>Was dahinter steckt</h3>
-    <p>Ein Slice benutzt intern ein Array fester Größe. <code>len</code> liefert die Länge des Slice, <code>cap</code> die Größe dieses internen Arrays, die Kapazität. Reicht der Platz nicht mehr, legt Go ein neues, größeres Array an und kopiert die Elemente dorthin. Im Beispiel hat Go 1.26 beim Anhängen des vierten Elements Platz für sechs geschaffen.</p>
+      <h3>Eine Variable weglassen</h3>
+      <ul>
+        <li><strong>Nur der Wert wird gebraucht:</strong> Go übersetzt kein Programm mit einer ungenutzten Variable.<br>
+        Für den Index steht dann der leere Bezeichner <code>_</code>: <code>for _, v := range punkte</code>.</li>
+        <li><strong>Nur der Index wird gebraucht:</strong> Die zweite Variable fällt weg: <code>for i := range punkte</code>.<br>
+        Diese Form passt, wenn die Schleife die Elemente ändert.</li>
+      </ul>
 
-    <h3>Im Kurs bleibt es bei Arrays</h3>
-    <div class="hinweis">Im Kurstext werden Slices nur an dieser einen Stelle gezeigt. Alle Beispiele des Kurses verwenden Arrays, auch dort, wo man in der Praxis einen Slice nähme. Zwei Gründe stehen dort: Arrays gibt es in fast jeder Programmiersprache, und die Speicherverwaltung hinter einem Slice ist verwickelter.</div>
-
-    <h3>Nächste Schritte</h3>
-    <ul>
-      <li><strong>Quiz:</strong> Das <a href="S157-168_go_k6_arrays_quiz.html">Quiz zu den Arrays</a> fragt den Stoff von Kapitel 6 ab.</li>
-      <li><strong>Im Speicher:</strong> Die Seite <a href="go_k6_speichermodell_arrays_interaktiv.html">Speichermodell: Arrays</a> zeigt, wie ein Array im Hauptspeicher liegt.</li>
-      <li><strong>Programmieren:</strong> Zwei Programmierübungen sortieren ein Array: <a href="go_k6_bubblesort_programmieruebung.html">Sortieren mit Bubble Sort</a> und <a href="go_k6_selectionsort_programmieruebung.html">Sortieren mit Selection Sort</a>.</li>
-    </ul>
-  </div>
-  <div class="zeile schritte">
-    <button type="button" data-gehe="4">Zurück zu Schritt 4</button>
-  </div>
+      <div class="frage"><strong>Teste dich</strong>
+        <ol>
+          <li>Eine Schleife soll alle Werte eines Arrays <code>w</code> ausgeben, den Index braucht sie nicht.<br>
+          Wie lautet ihre erste Zeile?
+            <details><summary>Auflösung</summary><code>for _, v := range w {</code>.<br>
+            Der leere Bezeichner <code>_</code> steht für den Index, den die Schleife nicht braucht.</details></li>
+          <li>Was meldet Go zu dieser Schleife?
+            <pre>for i, v := range punkte {
+    summe += v
+}</pre>
+            <details><summary>Auflösung</summary><code>declared and not used: i</code>.<br>
+            Der Schleifenrumpf benutzt <code>i</code> nicht.<br>
+            Richtig ist <code>for _, v := range punkte {</code>.</details></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="4">Zurück zu Schritt 3</button>
+      <button type="button" class="knopf aktiv" data-gehe="6">Weiter zu Schritt 5</button>
+    </div>
   </section>
 
   <section class="stufe" id="stufe-6">
-  <div class="card">
-    <h2>Schritt 6: Bezug zum Kurstext</h2>
-    <p>Die Tabelle nennt zu jedem Schritt den Abschnitt und die Seiten des Kurstexts zum Nachlesen. Sie trennt, was aus dem Kurstext stammt und was die Lektion dazugibt.</p>
+    <div class="card">
+      <h2>Schritt 5: Fallstricke</h2>
+      <h3>Ausprobieren: was Go dazu sagt</h3>
+      <p>Wähle ein Programm.<br>
+      Die Zeilen stehen jeweils im Rumpf von <code>main</code>.<br>
+      Überlege zuerst, ob Go das Programm übersetzt, ob es abbricht und was es ausgibt.<br>
+      Warum Go so reagiert, erklärt der Text unter der Demo.</p>
+      <div class="zeile" id="s-knoepfe"></div>
+      <ol class="programm" id="s-programm"></ol>
+      <div class="feld">
+        <span class="was" id="s-art"></span><span class="wie" id="s-ergebnis"></span>
+      </div>
+      <div class="auskunft" id="s-text"></div>
+      <p class="legende">Gelb markiert ist die Zeile, auf die es im gewählten Programm ankommt.<br> Meldungen erscheinen ohne Zeilen- und Spaltennummer.</p>
 
-    <div class="tabellenrahmen">
-    <table class="text">
-      <tr><th>Schritt</th><th>Abschnitt im Kurstext</th><th>Was aus dem Kurstext stammt</th><th>Was nicht im Kurstext steht</th></tr>
-      <tr><td>1 Array und Literal</td><td>6, Seiten 151–154</td><td>Die ersten fünf Deklarationen der Demo stammen aus dem Kurstext. Die Deklaration von <code>kurz</code> steht dort als <code>lotto</code> mit sechs Werten.</td><td>Die vier Deklarationen danach und die Meldungen des Compilers gibt die Lektion dazu.</td></tr>
-      <tr><td>2 Index</td><td>6.1, Seiten 154–155</td><td>Das Array mit 11, 22, 33 und 44 und die zwei falschen Zugriffe stammen aus dem Kurstext. Dort greifen die Zugriffe auf <code>lotto</code> zu, mit den Indizes 10 und 8.</td><td>Im Kurstext endet die Meldung des Compilers mit <code>[0:4]</code>. Go 1.26 nennt für <code>lotto</code> die Länge 6: <code>[0:6]</code>.</td></tr>
-      <tr><td>3 Durchlaufen</td><td>6.2, Seiten 156–159: Hinweis 6.1</td><td>Die ersten vier Programme der Demo stammen aus dem Kurstext.</td><td>Zum fünften Programm mit <code>v = 99</code> steht im Kurstext nur ein Satz.</td></tr>
-      <tr><td>4 Zwei Dimensionen</td><td>6.3, Seiten 160–162</td><td>Beide Matrizen und beide Programme stammen aus dem Kurstext.</td><td>Die Demo gibt die Lektion dazu.</td></tr>
-      <tr><td>5 Slices</td><td>6.4, Seite 162</td><td>Das Programm stammt aus dem Kurstext.</td><td>Die Ausgabe 6 für die Kapazität stammt aus einem Lauf mit Go 1.26.</td></tr>
-    </table>
+      <h3>Ein Index außerhalb des Arrays</h3>
+      <p>Ein Index, der negativ oder zu groß ist, ist ungültig.<br> Wann Go den Fehler bemerkt, hängt davon ab, wann der Index feststeht:</p>
+      <ul>
+        <li><strong>Der Index ist eine Konstante:</strong> Der Compiler sieht den Fehler und übersetzt das Programm nicht.</li>
+        <li><strong>Der Index ist eine Variable:</strong> Ihren Wert kennt Go erst beim Ausführen.<br> Go übersetzt das Programm, und es bricht an dieser Stelle mit einer Fehlermeldung ab.</li>
+      </ul>
+      <p>Go prüft also jeden Zugriff.<br>
+      Ein Programm greift nie unbemerkt neben ein Array.</p>
+
+      <h3>v ist eine Kopie</h3>
+      <p>Die range-Klausel kopiert vor jedem Schleifendurchlauf den Wert des Elements in <code>v</code>.<br> Eine Zuweisung an <code>v</code> ändert nur diese Kopie, das Array bleibt unverändert.<br> Wer ein Element ändern will, greift über den Index darauf zu: <code>punkte[i] += 2</code>.</p>
+
+      <h3>Die Länge ist eine Konstante</h3>
+      <p>Die Länge gehört zum Typ und muss beim Übersetzen feststehen.<br> Mit einer Variable als Länge übersetzt Go das Programm nicht, mit einer Konstante schon.<br> Weil die Länge zum Typ gehört, passt ein Array vom Typ <code>[4]int</code> nicht in eine Variable vom Typ <code>[6]int</code>.<br> Ein Literal darf auch nicht mehr Werte enthalten, als das Array Elemente hat.</p>
+
+      <div class="frage"><strong>Teste dich</strong>
+        <ol>
+          <li>Das Array <code>a</code> entsteht mit <code>a := [3]int{1, 2, 3}</code>.<br>
+          Übersetzt Go die Zeile, bricht das Programm dort ab, oder gibt es etwas aus?
+            <ol type="a">
+              <li><code>fmt.Println(a[3])</code></li>
+              <li><code>k := 2</code> und danach <code>fmt.Println(a[k+1])</code></li>
+              <li><code>fmt.Println(a[len(a)-1])</code></li>
+            </ol>
+            <details><summary>Auflösung</summary>a) Go übersetzt das Programm nicht und meldet <code>invalid argument: index 3 out of bounds [0:3]</code>.<br>
+            b) Go übersetzt das Programm, und es bricht ab mit <code>panic: runtime error: index out of range [3] with length 3</code>.<br>
+            c) Das Programm gibt 3 aus, den Wert des letzten Elements.</details></li>
+          <li>Eine Schleife soll jedes Element von <code>punkte</code> auf 0 setzen.<br>
+          Warum genügt <code>for _, v := range punkte { v = 0 }</code> nicht, und wie geht es richtig?
+            <details><summary>Auflösung</summary><code>v</code> ist nur eine Kopie des Elements.<br>
+            Go übersetzt diese Schleife nicht einmal, es meldet <code>declared and not used: v</code>, denn der Wert von <code>v</code> wird nie gelesen.<br>
+            Richtig ist <code>for i := range punkte { punkte[i] = 0 }</code>.</details></li>
+        </ol>
+      </div>
     </div>
-
-    <h3>Wo das Thema im Kurstext noch vorkommt</h3>
-    <ul>
-      <li><strong>Abschnitt 2.2, Seiten 8–10, zusammengesetzte Typen:</strong> Aus mehreren Werten des gleichen Typs lässt sich ein neuer Typ bauen, zum Beispiel ein Vektor. Lektion: <a href="../kap2-grundlagen/go_k2_variablen_typen_speicher_interaktiv.html#typen">Variablen, Typen und Speicher</a>, Schritt 3.</li>
-      <li><strong>Abschnitt 4.6.2.1, Seiten 105–107, Index bei Strings:</strong> Auch ein String hat Elemente mit Index, seine Bytes. Lektion: <a href="../kap4-primitive-datentypen/go_k4_stringbytes_interaktiv.html">Strings: Bytes und Zeichen</a>.</li>
-      <li><strong>Abschnitt 5.5.3.2, Seiten 142–146, for-Klausel:</strong> Mit ihr läuft der Index durch das Array. Lektion: <a href="../kap5-anweisungen/go_k5_for_klausel_interaktiv.html">for-Anweisung mit for-Klausel in Go</a>.</li>
-      <li><strong>Abschnitt 7.2, Seiten 169–170, Array als Argument:</strong> Eine Funktion bekommt eine Kopie des ganzen Arrays. Lektion: <a href="../kap7-funktionen-zeiger/go_k7_kopier_problem_interaktiv.html">Das Kopier-Problem</a>.</li>
-    </ul>
-  </div>
-  <div class="zeile schritte">
-    <button type="button" data-gehe="5">Zurück zu Schritt 5</button>
-    <button type="button" disabled>Weiter</button>
-  </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="5">Zurück zu Schritt 4</button>
+      <button type="button" class="knopf aktiv" data-gehe="7">Weiter zu Schritt 6</button>
+    </div>
   </section>
+
+  <section class="stufe" id="stufe-7">
+    <div class="card">
+      <h2>Schritt 6: Quiz</h2>
+      <p>Fünf Fragen zu dieser Lektion.<br>
+      Wähle jeweils eine Antwort.<br>
+      Darunter erfährst du sofort, ob sie stimmt und warum.</p>
+      <div id="quiz"></div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="6">Zurück zu Schritt 5</button>
+      <button type="button" class="knopf aktiv" data-gehe="8">Weiter zu Schritt 7</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-8">
+    <div class="card">
+      <h2>Schritt 7: Selbst ausprobieren</h2>
+      <p>Hier findest du vier kleine Programme zu den Punktzahlen der sechs Einsendeaufgaben.<br>
+      Wähle ein Programm, überlege dir vorab die Ausgabe oder die Meldung von Go und führe das Programm dann aus.</p>
+      <p>Das Programm „Punkte auswerten“ berechnet in einer einzigen Schleife die Summe und die beste Punktzahl.<br>
+      Für den Durchschnitt wandelt <code>float64(…)</code> Summe und Länge in Gleitkommazahlen um, wie in der Lektion <a href="../kap4-primitive-datentypen/go_k4_konvertierung_interaktiv.html#konvertierung">Typkonvertierung</a>.<br>
+      Ohne die Umwandlung rechnet Go ganzzahlig, und aus 118 / 6 wird 19.<br>
+      <code>%.1f</code> gibt den Durchschnitt mit einer Nachkommastelle aus.</p>
+      <p>Vorschläge zum Ausprobieren:</p>
+      <ul>
+        <li><strong>Zählen:</strong> Ergänze „Punkte auswerten“ um eine Variable, die zählt, wie viele Aufgaben mindestens 15 Punkte haben.</li>
+        <li><strong>Die schlechteste Punktzahl:</strong> Ergänze eine Variable <code>schlechteste</code>, die die kleinste Punktzahl ermittelt.</li>
+        <li><strong>Eine siebte Aufgabe:</strong> Füge dem Literal eine siebte Punktzahl hinzu.<br> Was musst du außer dem Literal noch ändern, und warum kann die Schleife unverändert bleiben?</li>
+        <li><strong>Reparieren:</strong> Ändere das Programm „Länge aus einer Variable“ so, dass Go es übersetzt.</li>
+      </ul>
+      <div id="werkstatt"></div>
+      <p>Die Lektion speichert deine Eingaben nicht.<br>
+      Wenn du die HTML-Seite neu lädst, erscheint wieder das ursprüngliche Programm.</p>
+
+      <h3>Nächste Schritte</h3>
+      <ul>
+        <li><strong>Nächste Lektion:</strong> <a href="go_k6_speichermodell_arrays_interaktiv.html">Speichermodell: Arrays</a>.<br>
+        Dort siehst du, wie die Elemente eines Arrays im Hauptspeicher liegen und wie der Rechner aus dem Index die Adresse eines Elements berechnet.</li>
+        <li><strong>Programmieren:</strong> Danach sortierst du ein Array in der Programmierübung <a href="go_k6_bubblesort_programmieruebung.html">Sortieren mit Bubble Sort</a>.</li>
+        <li><strong>Quiz:</strong> <a href="S157-168_go_k6_arrays_quiz.html">Quiz zu den Arrays</a>.</li>
+      </ul>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="7">Zurück zu Schritt 6</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-9">
+    <div class="card">
+      <h2>Schritt 8: Bezug zum Kurstext</h2>
+      <p>Die Lektion folgt den Abschnitten 6, 6.1 und 6.2 des Kurstexts.<br>
+      Sie verwendet eigene Beispiele statt der Beispiele des Kurstexts und ergänzt die Fallstricke.<br>
+      Die Tabelle nennt zu jedem Schritt den Abschnitt und die Seiten im Kurstext zum Nachlesen.<br>
+      Zudem zeigt sie, was aus dem Kurstext stammt und was die Lektion ergänzt.</p>
+      <div class="tabellenrahmen">
+      <table class="text">
+        <tr><th>Schritt</th><th>Abschnitt im Kurstext</th><th>Was aus dem Kurstext stammt</th><th>Was nicht im Kurstext steht</th></tr>
+        <tr><td>Wo wir stehen und Worum es geht</td><td>5.5.3.2, Seiten 142–146: for-Klausel<br>3.3.3, Seiten 29–30: Null-Wert<br>6, Seiten 151–154</td><td>Dass viele einzelne Variablen mühsam sind und keine Schleife über sie laufen kann, steht im Kurstext.<br>Dort sind es die sechs Lottozahlen 3, 17, 24, 31, 36 und 47.</td><td>Die Punktzahlen der Einsendeaufgaben und die Fragen zum Vorwissen ergänzt die Lektion.</td></tr>
+        <tr><td>1 Typ und Literal</td><td>6, Seiten 151–154</td><td>Länge und Element-Typ, die Länge als Konstante, das Array-Literal, die Null-Werte, die kurze Deklaration, die Ellipse <code>...</code> und dass <code>[4]int</code> und <code>[6]int</code> verschiedene Typen sind, stammen aus dem Kurstext.</td><td>Die Deklarationen der Demo ergänzt die Lektion.<br>Im Kurstext stehen zusätzlich das mehrzeilige Literal mit einem Komma am Ende, ein Literal mit Variablen und in einer Fußnote das Array der Länge 0. Die Lektion lässt sie aus.</td></tr>
+        <tr><td>2 Index</td><td>6.1, Seiten 154–155<br>4.6.2.1, Seiten 105–107: Index bei Strings</td><td>Die Zählung ab 0, der Index-Ausdruck, die indizierte Variable, <code>len</code> und das letzte Element mit <code>len(a)-1</code> stammen aus dem Kurstext.<br>Dort zeigt ein Array mit den Werten 11, 22, 33 und 44 die Zuweisung an ein Element.</td><td>Die Demo ergänzt die Lektion.<br>Im Kurstext stehen zusätzlich Index-Positionen im Literal, zum Beispiel <code>[8]int{5, 2: 8, 4: -2}</code>. Die Lektion lässt sie aus.</td></tr>
+        <tr><td>3 Durchlaufen mit der for-Klausel</td><td>6.2, Seiten 156–159</td><td>Das Muster <code>i := 0; i &lt; len(a); i++</code> stammt aus dem Kurstext.<br>Dort addiert ein Programm die Werte 8, −5, 14 und 3.</td><td>Die beste Punktzahl und die Demo im Einzelschritt ergänzt die Lektion.</td></tr>
+        <tr><td>4 Durchlaufen mit der range-Klausel</td><td>6.2, Seiten 156–159<br>5.1.5, Seiten 122–123: leerer Bezeichner</td><td>Die range-Klausel mit Index und Wert, die Typen der beiden Variablen, ihr Gültigkeitsbereich, der leere Bezeichner <code>_</code> und <code>for i := range a</code> stammen aus dem Kurstext.</td><td>Die Demo im Einzelschritt ergänzt die Lektion.<br>Im Kurstext stehen zusätzlich <code>for range a</code> ohne Variablen und in Hinweis 6.1 die range-Klausel über eine ganze Zahl, <code>for i := range 10</code>. Die Lektion lässt sie aus.</td></tr>
+        <tr><td>5 Fallstricke</td><td>6.1, Seiten 154–155: Index außerhalb<br>6.2, Seiten 156–159: <code>v</code> als Kopie<br>6, Seiten 151–154: Länge als Konstante</td><td>Dass der Compiler einen konstanten Index prüft und ein Programm mit einem variablen Index zur Laufzeit abbricht, steht im Kurstext.<br>Ebenso, dass <code>v</code> nur eine Kopie des Elements ist und die Länge eine Konstante sein muss.</td><td>Die Programme der Demo und die Meldungen von Go 1.26 ergänzt die Lektion.<br>Im Kurstext endet die Meldung des Compilers zum Array der Lottozahlen mit <code>[0:4]</code>. Go 1.26 nennt für ein Array der Länge 6 <code>[0:6]</code>.</td></tr>
+        <tr><td>6 Quiz</td><td>6, 6.1 und 6.2, Seiten 151–159</td><td>Typ, Literal, Index und Durchlaufen stammen aus dem Kurstext.</td><td>Die fünf Fragen sind eigene Beispiele.</td></tr>
+        <tr><td>7 Selbst ausprobieren</td><td>6.2, Seiten 156–159<br>4.7, Seiten 109–111: Typkonvertierung<br>4.2.1, Seiten 54–57: Ausgabe mit <code>fmt.Printf</code></td><td>Das Durchlaufen, die Typkonvertierung und die formatierte Ausgabe stammen aus dem Kurstext.</td><td>Die vier Programme sind eigene Beispiele.</td></tr>
+      </table>
+      </div>
+
+      <div class="hinweis"><strong>Ausblick: Slices.</strong><br> Die Länge eines Arrays steht fest, ein Element anhängen kann man nicht.<br> Go bietet dafür einen eigenen Typ, den Slice: ein Array, dessen Länge wachsen kann, während das Programm läuft.<br> Der Kurstext behandelt Slices nur in Abschnitt 6.4 auf Seite 162.<br> Alle Beispiele des Kurses verwenden Arrays.</div>
+
+      <h3>Wo das Thema im Kurstext noch vorkommt</h3>
+      <ul>
+        <li><strong>Abschnitt 2.2, Seiten 8–10, zusammengesetzte Typen:</strong> Aus mehreren Werten desselben Typs entsteht ein neuer Typ. Lektion: <a href="../kap2-grundlagen/go_k2_variablen_typen_speicher_interaktiv.html#typen">Variablen, Typen und Speicher</a>.</li>
+        <li><strong>Abschnitt 4.6.2.1, Seiten 105–107, Index bei Strings:</strong> Auch die Bytes eines Strings haben einen Index ab 0. Lektion: <a href="../kap4-primitive-datentypen/go_k4_string_typ_interaktiv.html#bytes">Strings in Go</a>.</li>
+        <li><strong>Abschnitt 6.1, Seiten 154–155, Arrays im Speicher:</strong> Wie die Elemente im Hauptspeicher liegen, ergänzt die Lektion <a href="go_k6_speichermodell_arrays_interaktiv.html">Speichermodell: Arrays</a>.</li>
+        <li><strong>Abschnitt 6.3, Seiten 160–162, höherdimensionale Arrays:</strong> ein Array, dessen Elemente selbst Arrays sind. Dazu folgt eine eigene Lektion.</li>
+        <li><strong>Abschnitt 6.4, Seite 162, Slices:</strong> Siehe den Kasten oben.</li>
+        <li><strong>Abschnitt 7.2, Seiten 169–170, Array als Argument:</strong> Eine Funktion bekommt eine Kopie des ganzen Arrays. Lektion: <a href="../kap7-funktionen-zeiger/go_k7_kopier_problem_interaktiv.html">Das Kopier-Problem</a>.</li>
+      </ul>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="8">Zurück zu Schritt 7</button>
+      <button type="button" class="knopf" data-gehe="0">Zum Anfang</button>
+    </div>
+  </section>
+
+  <a class="zurueck" href="../index.html">← Zurück zur Startseite</a>
 
 </div>
 
 <script src="../kurslotse.js"></script>
+<script src="../ausprobieren.js"></script>
 <script>
 (function () {
-  'use strict';
   const el = id => document.getElementById(id);
-  const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-  const c = t => '<code>' + esc(t) + '</code>';
   const NL = String.fromCharCode(10);
-  const goArray = a => '[' + a.join(' ') + ']';     // so gibt fmt.Println ein Array aus
+  const BS = String.fromCharCode(92);
+  const TAB = String.fromCharCode(9);
+  const V4 = '    ';                                                  // Einrückung in den Demos
+  const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const goArray = a => '[' + a.join(' ') + ']';                      // so gibt fmt.Println ein Array aus
+  // Ein Programm als nummerierte Liste. Eine Zeile: html schon maskiert, k Klasse (war, aktuell)
+  const liste = zeilen => zeilen.map((z, i) => '<li class="' + (z.k || '') + '"><span class="nr">' + (i + 1) + '</span>' + z.html + '</li>').join('');
+  const schlicht = (zeilen, markiert) => liste(zeilen.map((t, i) => ({ html: esc(t), k: i + 1 === markiert ? 'aktuell' : '' })));
+  const PUNKTE = [18, 25, 9, 30, 22, 14];
+  const LITERAL = 'punkte := [6]int{18, 25, 9, 30, 22, 14}';
 
-  // ---------- Reiter ----------
-  // Jeder Schritt hat eine eigene Adresse, zum Beispiel …interaktiv.html#index
-  const ANKER = ['worum', 'literal', 'index', 'durchlaufen', 'matrix', 'slices', 'kurstext'];
-  let stufe = 0;
-  let angemeldet = false;   // der Kurslotse kennt die Seite erst nach Kurslotse.einrichten
-  const melde = gewechselt => { if (angemeldet) { if (gewechselt) Kurslotse.schrittGewechselt(); else Kurslotse.standGeaendert(); } };
-  function zeigeStufe(nummer, nachOben) {
-    const gewechselt = nummer !== stufe;
-    stufe = nummer;
-    document.querySelectorAll('.stufe').forEach(s => s.classList.toggle('active', s.id === 'stufe-' + nummer));
-    document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', Number(t.dataset.stufe) === nummer));
-    if (gewechselt) melde(true);   // die Antworten gehören zum Schritt davor
-    if (nachOben) { history.replaceState(null, '', '#' + ANKER[nummer]); (function () { const r = document.querySelector('.tabs'); if (r && r.getBoundingClientRect().top < 0) r.scrollIntoView({ behavior: 'smooth', block: 'start' }); })(); }
-  }
-  const stufeAusAdresse = () => Math.max(0, ANKER.indexOf(location.hash.slice(1)));
-  document.querySelectorAll('[data-stufe], [data-gehe]').forEach(k => k.addEventListener('click', () => zeigeStufe(Number(k.dataset.stufe !== undefined ? k.dataset.stufe : k.dataset.gehe), true)));
-  window.addEventListener('hashchange', () => zeigeStufe(stufeAusAdresse(), false));
-
-  // Ein Array als Reihe von Kästen. dran: Index des hervorgehobenen Elements. klick: macht die Kästen zu Knöpfen.
-  function zeichneArray(ziel, name, werte, dran, klick, neu) {
-    const kasten = klick ? 'button type="button"' : 'div';
-    el(ziel).innerHTML = '<span class="name">' + esc(name) + '</span>' + werte.map((w, i) =>
-      '<div class="element' + (i === dran ? ' dran' : '') + (i === neu ? ' neu' : '') + '"><span class="index">' + i + '</span><' + kasten + ' class="wert" data-i="' + i + '">' + esc(w) + '</' + (klick ? 'button' : 'div') + '></div>').join('');
+  // Ein Array als Reihe von Kästen. dran: Index des gelben Elements, klick: Kästen als Knöpfe, neu: Index des grünen Elements
+  function kaesten(name, werte, dran, klick, neu) {
+    const tag = klick ? 'button' : 'div';
+    return '<span class="name">' + esc(name) + '</span>' + werte.map((w, i) =>
+      '<div class="element' + (i === dran ? ' dran' : '') + (i === neu ? ' neu' : '') + '"><span class="index">' + i + '</span><' + tag + (klick ? ' type="button"' : '') +
+      ' class="wert" data-i="' + i + '">' + esc(w) + '</' + tag + '></div>').join('');
   }
 
-  // ---------- Schritt 1: neun Deklarationen. Ausgaben und Meldungen stammen aus Läufen mit Go 1.26. ----------
-  const WAHL = [
-    { knopf: 'var lotto [6]int = [6]int{…}', zeilen: ['var lotto [6]int = [6]int{3, 17, 24, 31, 36, 47}'], name: 'lotto', typ: '[6]int', werte: [3, 17, 24, 31, 36, 47],
-      warum: 'Links steht der Typ der Variable, rechts ein Array-Literal vom gleichen Typ. Kürzer geht es mit lotto := [6]int{3, 17, 24, 31, 36, 47}.' },
-    { knopf: 'farben := [4]string{…}', zeilen: ['farben := [4]string{"rot", "gelb", "grün", "blau"}'], name: 'farben', typ: '[4]string', werte: ['rot', 'gelb', 'grün', 'blau'],
-      warum: 'Die kurze Deklaration leitet den Typ [4]string aus dem Literal ab. fmt.Println gibt die Strings ohne Anführungszeichen aus.' },
-    { knopf: 'q := [5]float64{12.5, -8.3}', zeilen: ['q := [5]float64{12.5, -8.3}'], name: 'q', typ: '[5]float64', werte: [12.5, -8.3, 0, 0, 0],
-      warum: 'Das Literal nennt zwei Werte, das Array hat fünf Elemente. Die drei übrigen bekommen den Null-Wert von float64, also 0.' },
-    { knopf: 'var jahr [12]int', zeilen: ['var jahr [12]int'], name: 'jahr', typ: '[12]int', werte: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-      warum: 'Ohne Literal bekommen alle zwölf Elemente den Null-Wert. Das Gleiche bewirkt jahr := [12]int{}.' },
-    { knopf: 'kurz := [...]int{3, 17, 24}', zeilen: ['kurz := [...]int{3, 17, 24}'], name: 'kurz', typ: '[3]int', werte: [3, 17, 24],
-      warum: 'Die Ellipse lässt Go die Werte zählen. Das Literal hat drei Werte, der Typ ist [3]int. Die Länge steht damit weiter beim Übersetzen fest.' },
-    { knopf: 'var b [6]int = [4]int{5, 8, 8, 2}', zeilen: ['var b [6]int = [4]int{5, 8, 8, 2}'],
-      meldung: 'cannot use [4]int{…} (value of type [4]int) as [6]int value in variable declaration',
-      warum: 'Die Länge gehört zum Typ. Ein Wert vom Typ [4]int passt nicht in eine Variable vom Typ [6]int. Go füllt hier nichts auf.' },
-    { knopf: 'a := [3]int{1, 2, 3, 4}', zeilen: ['a := [3]int{1, 2, 3, 4}'],
-      meldung: 'index 3 is out of bounds (>= 3)',
-      warum: 'Das Literal nennt vier Werte für ein Array mit drei Elementen. Der vierte Wert bekäme den Index 3, und den gibt es in einem Array der Länge 3 nicht.' },
-    { knopf: 'n := 5; var a [n]int', zeilen: ['n := 5', 'var a [n]int'],
-      meldung: 'invalid array length n',
-      warum: 'Die Länge eines Arrays muss beim Übersetzen feststehen. n ist eine Variable, ihren Wert kennt Go erst zur Laufzeit.' },
-    { knopf: 'const n = 5; var a [n]int', zeilen: ['const n = 5', 'var a [n]int'], name: 'a', typ: '[5]int', werte: [0, 0, 0, 0, 0],
-      warum: 'Mit einer Konstante geht es. Ihren Wert kennt der Compiler.' }
+  // ---------- Schritt 1: Deklarationen ----------
+  // Ausgaben aus Läufen mit Go 1.26.10
+  const DEKL = [
+    { knopf: 'punkte := [6]int{…}', zeile: LITERAL, name: 'punkte', typ: '[6]int', werte: PUNKTE,
+      text: 'Die kurze Variablendeklaration übernimmt den Typ [6]int aus dem Literal. Das Literal nennt sechs Werte für sechs Elemente.' },
+    { knopf: 'var punkte [6]int = …', zeile: 'var punkte [6]int = [6]int{18, 25, 9, 30, 22, 14}', name: 'punkte', typ: '[6]int', werte: PUNKTE,
+      text: 'Die ausführliche Deklaration nennt den Typ zweimal: links für die Variable, rechts im Literal. Das Ergebnis ist das gleiche wie bei der kurzen Deklaration.' },
+    { knopf: 'werte := [5]float64{…}', zeile: 'werte := [5]float64{1.5, -2.25}', name: 'werte', typ: '[5]float64', werte: [1.5, -2.25, 0, 0, 0],
+      text: 'Das Literal nennt zwei Werte, das Array hat fünf Elemente. Die drei übrigen Elemente bekommen den Null-Wert von float64, also 0.' },
+    { knopf: 'var leer [6]int', zeile: 'var leer [6]int', name: 'leer', typ: '[6]int', werte: [0, 0, 0, 0, 0, 0],
+      text: 'Ohne Literal bekommen alle sechs Elemente den Null-Wert von int. Die Länge steht trotzdem fest: Das Array hat sechs Elemente.' },
+    { knopf: 'namen := [3]string{…}', zeile: 'namen := [3]string{"Anna", "Ben", "Cem"}', name: 'namen', typ: '[3]string', werte: ['Anna', 'Ben', 'Cem'],
+      text: 'Der Element-Typ darf jeder Typ sein, hier string. fmt.Println gibt die Strings ohne Anführungszeichen aus.' },
+    { knopf: 'drei := [...]int{7, 3, 5}', zeile: 'drei := [...]int{7, 3, 5}', name: 'drei', typ: '[3]int', werte: [7, 3, 5],
+      text: 'Mit [...] zählt Go die Werte im Literal. Es sind drei, der Typ ist deshalb [3]int. Auch hier steht die Länge beim Übersetzen fest.' }
   ];
-  let wahl = 2;
-  el('wahl').innerHTML = WAHL.map((w, i) => '<button type="button" class="code" data-wahl="' + i + '">' + esc(w.knopf) + '</button>').join('');
-  function zeigeWahl(i) {
-    wahl = i;
-    const w = WAHL[i];
-    document.querySelectorAll('[data-wahl]').forEach(k => k.classList.toggle('gewaehlt', Number(k.dataset.wahl) === i));
-    el('d-code').textContent = w.zeilen.join(NL) + (w.meldung ? '' : NL + 'fmt.Println(' + w.name + ')    // ' + goArray(w.werte));
-    el('d-array').hidden = !!w.meldung;
-    if (!w.meldung) zeichneArray('d-array', w.name, w.werte, -1, false, -1);
-    el('d-urteil').classList.toggle('fehler', !!w.meldung);
-    el('d-urteil').innerHTML = (w.meldung ? '<p>Go übersetzt das Programm nicht. Der Compiler meldet: ' + c(w.meldung) + '</p>'
-      : '<p>Die Variable ' + c(w.name) + ' hat den Typ ' + c(w.typ) + ' und ' + w.werte.length + ' Elemente. Über jedem Element steht sein Index.</p>') + '<p>' + esc(w.warum) + '</p>';
-    melde(false);
+  let dekl = 0;
+  function zeigeDekl() {
+    const d = DEKL[dekl];
+    el('d-knoepfe').innerHTML = DEKL.map((x, i) => '<button type="button" class="wahl code' + (i === dekl ? ' gewaehlt' : '') + '" data-dekl="' + i + '">' + esc(x.knopf) + '</button>').join('');
+    el('d-code').textContent = d.zeile + NL + 'fmt.Println(' + d.name + ')';
+    el('d-array').innerHTML = kaesten(d.name, d.werte, -1, false, -1);
+    el('d-typ').textContent = d.typ;
+    el('d-laenge').textContent = d.werte.length;
+    el('d-ausgabe').textContent = goArray(d.werte);
+    el('d-text').innerHTML = '<p>' + esc(d.text) + '</p>';
   }
-  el('wahl').addEventListener('click', e => { const k = e.target.closest('[data-wahl]'); if (k) zeigeWahl(Number(k.dataset.wahl)); });
 
   // ---------- Schritt 2: lesen und zuweisen ----------
-  const START2 = [11, 22, 33, 44];
-  const s2 = { a: START2.slice(), i: 2, letzte: '', fehler: '', falsch: '' };
-  function zeichne2(geaendert) {
-    zeichneArray('i-array', 'a', s2.a, s2.i, true, geaendert ? s2.i : -1);
-    el('zuweisen').textContent = 'a[' + s2.i + '] = Wert';
-    const letztes = s2.a.length - 1;
-    el('i-urteil').classList.toggle('fehler', !!(s2.falsch || s2.fehler));
-    if (s2.falsch) {
-      const konst = s2.falsch === 'konst';
-      el('i-code').textContent = (konst ? 'fmt.Println(a[4])' : 'j := 4' + NL + 'fmt.Println(a[j])');
-      el('i-urteil').innerHTML = konst
-        ? '<p>Go übersetzt das Programm nicht. Der Compiler meldet: ' + c('invalid argument: index 4 out of bounds [0:4]') + '</p><p>Der Index 4 ist eine Konstante. Der Compiler sieht, dass das Array nur die Indizes 0 bis 3 hat.</p>'
-        : '<p>Go übersetzt das Programm. Es bricht in der zweiten Zeile ab: ' + c('panic: runtime error: index out of range [4] with length 4') + '</p><p>Den Wert von ' + c('j') + ' kennt Go erst zur Laufzeit. Vor dem Zugriff prüft das Programm den Index und bricht ab.</p>';
+  const S2 = { a: PUNKTE.slice(), i: 2, letzte: '', fehler: '', neu: -1 };
+  function zeigeIndex() {
+    const a = S2.a, i = S2.i;
+    el('i-array').innerHTML = kaesten('punkte', a, i, true, S2.neu);
+    el('i-zuweisen').textContent = 'punkte[' + i + '] = Wert';
+    const zeilen = [S2.letzte ? LITERAL + '    // am Anfang' : LITERAL];
+    if (S2.letzte) zeilen.push(S2.letzte);
+    zeilen.push('fmt.Println(punkte[' + i + '])               // ' + a[i],
+      'fmt.Println(punkte)                  // ' + goArray(a),
+      'fmt.Println(len(punkte))             // ' + a.length,
+      'fmt.Println(punkte[len(punkte)-1])   // ' + a[a.length - 1]);
+    el('i-code').textContent = zeilen.join(NL);
+    el('i-text').innerHTML = S2.fehler ? '<p>' + esc(S2.fehler) + '</p>'
+      : '<p>Gewählt ist der Index ' + i + '. punkte[' + i + '] ist das ' + (i + 1) + '. Element und hat den Wert ' + a[i] + '.</p>' +
+        (S2.letzte ? '<p>Die Zuweisung ' + esc(S2.letzte) + ' hat nur ein einziges Element geändert. Die übrigen behalten ihren Wert.</p>' : '');
+  }
+  function weiseZu() {
+    const roh = el('i-wert').value.trim(), w = Number(roh);
+    if (roh === '' || !Number.isInteger(w) || w < -999 || w > 999) {
+      S2.fehler = 'Trage eine ganze Zahl von −999 bis 999 ein. Die Elemente haben den Typ int.';
+      S2.neu = -1;
     } else {
-      el('i-code').textContent = (s2.letzte ? s2.letzte + NL : '') + 'fmt.Println(a[' + s2.i + '])           // ' + s2.a[s2.i] + NL + 'fmt.Println(a)              // ' + goArray(s2.a) + NL +
-        'fmt.Println(len(a))         // ' + s2.a.length + NL + 'fmt.Println(a[len(a)-1])    // ' + s2.a[letztes];
-      el('i-urteil').innerHTML = s2.fehler ? '<p>' + esc(s2.fehler) + '</p>'
-        : '<p>Gewählt ist der Index ' + s2.i + '. ' + c('a[' + s2.i + ']') + ' ist das ' + (s2.i + 1) + '. Element und hat den Wert ' + s2.a[s2.i] + '.</p>' +
-          (s2.letzte ? '<p>Die Zuweisung ' + c(s2.letzte) + ' hat nur dieses eine Element geändert.</p>' : '');
+      S2.fehler = '';
+      S2.a[S2.i] = w;
+      S2.letzte = 'punkte[' + S2.i + '] = ' + w;
+      S2.neu = S2.i;
     }
-    melde(false);
+    zeigeIndex();
   }
-  el('i-array').addEventListener('click', e => { const k = e.target.closest('[data-i]'); if (k) { s2.i = Number(k.dataset.i); s2.letzte = ''; s2.fehler = ''; s2.falsch = ''; zeichne2(false); } });
-  el('zuweisen').addEventListener('click', () => {
-    const w = Number(el('neuerWert').value);
-    s2.falsch = '';
-    if (el('neuerWert').value.trim() === '' || !Number.isInteger(w) || w < -999 || w > 999) { s2.fehler = 'Trage eine ganze Zahl von −999 bis 999 ein. Die Elemente haben den Typ int.'; zeichne2(false); return; }
-    s2.fehler = ''; s2.a[s2.i] = w; s2.letzte = 'a[' + s2.i + '] = ' + w;
-    zeichne2(true);
-  });
-  el('neuerWert').addEventListener('keydown', e => { if (e.key === 'Enter') el('zuweisen').click(); });
-  el('i-vorn').addEventListener('click', () => { s2.a = START2.slice(); s2.i = 2; s2.letzte = ''; s2.fehler = ''; s2.falsch = ''; zeichne2(false); });
-  el('i-falsch').addEventListener('click', e => { const k = e.target.closest('[data-falsch]'); if (k) { s2.falsch = k.dataset.falsch; zeichne2(false); } });
 
-  // ---------- Schritt 3: fünf Schleifen, Anweisung für Anweisung ----------
-  // Jede Fassung liefert ihre Programmzeilen und die Liste aller Zustände des Laufs.
-  // Ein Zustand: zeile (Nummer ab 1), a (Array), dran (Index des Elements), vars (Name und Wert), aus (Ausgabe), sagt (Satz).
-  const A0 = [8, -5, 14, 3];
-  function lauf(zeilen, fn) {
-    const z = [];
-    const a = A0.slice(), aus = [];
-    const merke = (zeile, dran, vars, sagt) => z.push({ zeile: zeile, a: a.slice(), dran: dran, vars: vars, aus: aus.slice(), sagt: sagt });
-    fn(a, aus, merke);
-    return { zeilen: zeilen, z: z };
+  // ---------- Schritt 3 und 4: Zeile für Zeile ----------
+  // Ein Schritt: z Zeile, w Variablen außer punkte, neu die geänderten Variablen, dran Index des gelben Elements,
+  // feld die Werte des Arrays, a Ausgabe bis hier, t Text, schild Text hinter der Zeile, art Farbe des Schilds (offen, wahr, falsch).
+  // Ein Wert null in w nimmt die Variable weg. Ausgaben aus Läufen mit Go 1.26.10.
+  function lauf(fn) {
+    const s = [], aus = [], feld = PUNKTE.slice();
+    let w = {};
+    const dazu = (z, werte, neu, dran, t, schild, art) => {
+      w = Object.assign({}, w, werte);
+      Object.keys(w).forEach(k => { if (w[k] === null) delete w[k]; });
+      s.push({ z: z, w: Object.assign({}, w), neu: neu, dran: dran, feld: feld.slice(), a: aus.join(NL), t: t, schild: schild || '', art: art || 'offen' });
+    };
+    fn(dazu, aus, feld);
+    return s;
   }
-  const FASSUNGEN = [
-    { knopf: 'for-Klausel', bau: () => lauf([
-        'a := [...]int{8, -5, 14, 3}', 'sum := 0', '', 'for i := 0; i < len(a); i++ {', '    fmt.Println("Index:", i, "Wert:", a[i])', '    sum += a[i]', '}', 'fmt.Println("Summe aller Werte:", sum)'],
-      (a, aus, m) => {
-        let sum = 0;
-        m(1, -1, [], 'Go legt das Array a mit vier Elementen an.');
-        m(2, -1, [['sum', 0]], 'sum bekommt den Wert 0.');
-        m(4, -1, [['sum', 0], ['i', 0]], 'Init-Anweisung: i bekommt den Wert 0, den Index des ersten Elements. Die Bedingung 0 < 4 ist erfüllt.');
-        for (let i = 0; i < a.length; i++) {
-          aus.push('Index: ' + i + ' Wert: ' + a[i]);
-          m(5, i, [['sum', sum], ['i', i]], 'Der Rumpf liest das Element a[' + i + '] und gibt Index und Wert aus.');
-          sum += a[i];
-          m(6, i, [['sum', sum], ['i', i]], 'sum += a[' + i + ']: Zu sum kommt ' + a[i] + ' dazu. sum ist jetzt ' + sum + '.');
-          m(4, -1, [['sum', sum], ['i', i + 1]], 'Post-Anweisung i++: i ist jetzt ' + (i + 1) + '. Die Bedingung ' + (i + 1) + ' < 4 ist ' + (i + 1 < a.length ? 'erfüllt, der Rumpf läuft noch einmal.' : 'nicht mehr erfüllt. Die Schleife endet. Die Variable i gibt es danach nicht mehr.'));
+  const ANFANG = 'Das Array punkte entsteht mit sechs Elementen.';
+  const POST = i => 'Die Post-Anweisung i++ erhöht i auf ' + i + '. Danach prüft das Programm wieder die Schleifenbedingung.';
+  function bedingung(dazu, i, p) {
+    const b = i < p.length;
+    dazu(3, {}, [], b ? i : -1, 'Die Schleifenbedingung i < len(punkte), also ' + i + ' < ' + p.length + ', ergibt ' + b + '.' +
+      (b ? ' Es folgt ein Schleifendurchlauf mit dem Element punkte[' + i + '].' : ' Die for-Anweisung ist zu Ende. Auf den Index ' + i + ' greift die Schleife nicht mehr zu.'),
+      'Schleifenbedingung: ' + b, b ? 'wahr' : 'falsch');
+    return b;
+  }
+  const KLAUSEL = [
+    { name: 'Summe', zeilen: [LITERAL, 'summe := 0', 'for i := 0; i < len(punkte); i++ {', V4 + 'summe += punkte[i]', V4 + 'fmt.Println(i, punkte[i], summe)', '}', 'fmt.Println("Summe:", summe)'],
+      bau: () => lauf((dazu, aus, p) => {
+        dazu(1, {}, [], -1, ANFANG);
+        let summe = 0;
+        dazu(2, { summe: 0 }, ['summe'], -1, 'Die Variable summe bekommt den Wert 0.');
+        dazu(3, { i: 0 }, ['i'], -1, 'Die Init-Anweisung erzeugt die Laufvariable i mit dem Wert 0, dem Index des ersten Elements.', 'Init-Anweisung');
+        for (let i = 0; ; i++) {
+          if (i > 0) dazu(3, { i: i }, ['i'], -1, POST(i), 'Post-Anweisung');
+          if (!bedingung(dazu, i, p)) break;
+          const alt = summe;
+          summe += p[i];
+          dazu(4, { summe: summe }, ['summe'], i, 'summe wächst um punkte[' + i + ']. ' + alt + ' + ' + p[i] + ' ergibt ' + summe + '.');
+          aus.push(i + ' ' + p[i] + ' ' + summe);
+          dazu(5, {}, [], i, 'fmt.Println gibt Index, Element und Zwischensumme aus: ' + i + ' ' + p[i] + ' ' + summe + '. Der Schleifenrumpf ist zu Ende.');
         }
-        aus.push('Summe aller Werte: ' + sum);
-        m(8, -1, [['sum', sum]], 'Die Summe aller vier Elemente ist ' + sum + '.');
+        aus.push('Summe: ' + summe);
+        dazu(7, { i: null }, [], -1, 'Hinter der Schleife gibt es die Laufvariable i nicht mehr. fmt.Println gibt Summe: ' + summe + ' aus.');
       }) },
-    { knopf: 'for i, v := range a', bau: () => lauf([
-        'a := [...]int{8, -5, 14, 3}', 'sum := 0', '', 'for i, v := range a {', '    fmt.Println("Index:", i, "Wert:", v)', '    sum += v', '}', 'fmt.Println("Summe aller Werte:", sum)'],
-      (a, aus, m) => {
-        let sum = 0;
-        m(1, -1, [], 'Go legt das Array a mit vier Elementen an.');
-        m(2, -1, [['sum', 0]], 'sum bekommt den Wert 0.');
-        for (let i = 0; i < a.length; i++) {
-          m(4, i, [['sum', sum], ['i', i], ['v', a[i]]], (i === 0 ? 'Die range-Klausel beginnt beim Index 0.' : 'Die range-Klausel geht zum nächsten Index: i ist ' + i + '.') + ' v bekommt eine Kopie von a[' + i + '], also ' + a[i] + '.');
-          aus.push('Index: ' + i + ' Wert: ' + a[i]);
-          m(5, i, [['sum', sum], ['i', i], ['v', a[i]]], 'Der Rumpf gibt i und v aus.');
-          sum += a[i];
-          m(6, i, [['sum', sum], ['i', i], ['v', a[i]]], 'sum += v: Zu sum kommt ' + a[i] + ' dazu. sum ist jetzt ' + sum + '.');
+    { name: 'Beste Punktzahl', zeilen: [LITERAL, 'beste := punkte[0]', 'for i := 1; i < len(punkte); i++ {', V4 + 'if punkte[i] > beste {', V4 + V4 + 'beste = punkte[i]', V4 + '}', '}', 'fmt.Println("Beste Punktzahl:", beste)'],
+      bau: () => lauf((dazu, aus, p) => {
+        dazu(1, {}, [], -1, ANFANG);
+        let beste = p[0];
+        dazu(2, { beste: beste }, ['beste'], 0, 'beste bekommt den Wert des ersten Elements, punkte[0] = ' + beste + '. Bisher ist das die beste Punktzahl.');
+        dazu(3, { i: 1 }, ['i'], -1, 'Die Init-Anweisung erzeugt die Laufvariable i mit dem Wert 1. Das Element mit dem Index 0 steht schon in beste.', 'Init-Anweisung');
+        for (let i = 1; ; i++) {
+          if (i > 1) dazu(3, { i: i }, ['i'], -1, POST(i), 'Post-Anweisung');
+          if (!bedingung(dazu, i, p)) break;
+          const g = p[i] > beste;
+          dazu(4, {}, [], i, 'Die Bedingung punkte[' + i + '] > beste, also ' + p[i] + ' > ' + beste + ', ergibt ' + g + '.' +
+            (g ? ' Das Element ist größer als die bisher beste Punktzahl.' : ' Zeile 5 entfällt, beste bleibt ' + beste + '.'), 'Bedingung: ' + g, g ? 'wahr' : 'falsch');
+          if (g) {
+            beste = p[i];
+            dazu(5, { beste: beste }, ['beste'], i, 'beste bekommt den Wert von punkte[' + i + '], also ' + beste + '.');
+          }
         }
-        m(4, -1, [['sum', sum]], 'Nach dem Index 3 gibt es kein Element mehr. Die Schleife endet. Die Variablen i und v gibt es danach nicht mehr.');
-        aus.push('Summe aller Werte: ' + sum);
-        m(8, -1, [['sum', sum]], 'Die Ausgabe ist die gleiche wie bei der Schleife mit for-Klausel.');
-      }) },
-    { knopf: 'for _, v := range a', bau: () => lauf([
-        'a := [...]int{8, -5, 14, 3}', 'prod := 1', '', 'for _, v := range a {', '    prod *= v', '}', 'fmt.Println("Produkt aller Werte:", prod)'],
-      (a, aus, m) => {
-        let prod = 1;
-        m(1, -1, [], 'Go legt das Array a mit vier Elementen an.');
-        m(2, -1, [['prod', 1]], 'prod bekommt den Wert 1.');
-        for (let i = 0; i < a.length; i++) {
-          m(4, i, [['prod', prod], ['v', a[i]]], 'v bekommt eine Kopie des ' + (i + 1) + '. Elements, also ' + a[i] + '. Der Index wird nicht gebraucht, an seiner Stelle steht der leere Bezeichner _.');
-          prod *= a[i];
-          m(5, i, [['prod', prod], ['v', a[i]]], 'prod *= v: prod wird mit ' + a[i] + ' multipliziert und ist jetzt ' + prod + '.');
-        }
-        m(4, -1, [['prod', prod]], 'Alle vier Elemente sind durchlaufen. Die Schleife endet.');
-        aus.push('Produkt aller Werte: ' + prod);
-        m(7, -1, [['prod', prod]], 'Das Produkt aller vier Elemente ist ' + prod + '.');
-      }) },
-    { knopf: 'for i := range a', bau: () => lauf([
-        'a := [...]int{8, -5, 14, 3}', '', 'for i := range a {', '    a[i] = -a[i]', '}', 'fmt.Println("negiertes Array:", a)'],
-      (a, aus, m) => {
-        m(1, -1, [], 'Go legt das Array a mit vier Elementen an.');
-        for (let i = 0; i < a.length; i++) {
-          m(3, i, [['i', i]], 'i ist ' + i + '. Eine Variable für den Wert gibt es hier nicht, sie ist weggelassen.');
-          const alt = a[i]; a[i] = -a[i];
-          m(4, i, [['i', i]], 'a[' + i + '] = -a[' + i + ']: Die Zuweisung an den Index-Ausdruck ändert das Element im Array. Aus ' + alt + ' wird ' + a[i] + '.');
-        }
-        m(3, -1, [], 'Alle vier Elemente sind durchlaufen. Die Schleife endet.');
-        aus.push('negiertes Array: ' + goArray(a));
-        m(6, -1, [], 'Das Array selbst hat sich geändert.');
-      }) },
-    { knopf: 'v = 99 im Rumpf', bau: () => lauf([
-        'a := [...]int{8, -5, 14, 3}', '', 'for _, v := range a {', '    v = 99', '    fmt.Println(v)', '}', 'fmt.Println(a)'],
-      (a, aus, m) => {
-        m(1, -1, [], 'Go legt das Array a mit vier Elementen an.');
-        for (let i = 0; i < a.length; i++) {
-          m(3, i, [['v', a[i]]], 'v bekommt eine Kopie des ' + (i + 1) + '. Elements, also ' + a[i] + '.');
-          m(4, i, [['v', 99]], 'v = 99 ändert die Variable v. Das Element im Array bleibt ' + a[i] + ', denn v ist nur eine Kopie.');
-          aus.push('99');
-          m(5, i, [['v', 99]], 'Ausgegeben wird der Wert von v.');
-        }
-        m(3, -1, [], 'Alle vier Elemente sind durchlaufen. Die Schleife endet.');
-        aus.push(goArray(a));
-        m(7, -1, [], 'Das Array ist unverändert. Wer ein Element ändern will, braucht den Index und schreibt a[i] = 99.');
+        aus.push('Beste Punktzahl: ' + beste);
+        dazu(8, { i: null }, [], -1, 'Hinter der Schleife gibt es die Laufvariable i nicht mehr. fmt.Println gibt Beste Punktzahl: ' + beste + ' aus.');
       }) }
   ];
-  FASSUNGEN.forEach(f => { f.lauf = f.bau(); });
-  let fassung = 1, stand3 = 0;      // stand3: so viele Anweisungen sind ausgeführt
-  el('fassungen').innerHTML = FASSUNGEN.map((f, i) => '<button type="button" class="code" data-fassung="' + i + '">' + esc(f.knopf) + '</button>').join('');
-  function zeichne3() {
-    const L = FASSUNGEN[fassung].lauf, z = stand3 ? L.z[stand3 - 1] : null;
-    document.querySelectorAll('[data-fassung]').forEach(k => k.classList.toggle('gewaehlt', Number(k.dataset.fassung) === fassung));
-    el('programm').innerHTML = L.zeilen.map((t, i) => '<li class="' + (z && z.zeile === i + 1 ? 'aktuell' : '') + '"><span class="nr">' + (i + 1) + '</span>' + esc(t) + '</li>').join('');
-    zeichneArray('s-array', 'a', z ? z.a : A0, z ? z.dran : -1, false, -1);
-    el('s-array').style.visibility = stand3 ? 'visible' : 'hidden';
-    const vorher = stand3 > 1 ? L.z[stand3 - 2].vars : [];
-    el('s-variablen').innerHTML = z && z.vars.length ? z.vars.map(v => {
-      const alt = vorher.find(x => x[0] === v[0]);
-      return '<div class="kasten' + (!alt || alt[1] !== v[1] ? ' neu' : '') + '"><span>' + v[0] + '</span><b>' + v[1] + '</b></div>';
-    }).join('') : '<div class="kasten weg"><span>Noch gibt es keine Variable außer a.</span></div>';
-    el('s-ausgabe').textContent = z ? z.aus.join(NL) : '';
-    el('s-urteil').innerHTML = '<p>' + esc(z ? z.sagt : 'Noch ist keine Anweisung ausgeführt.') + '</p>';
-    el('weiter').disabled = stand3 >= L.z.length;
-    el('zurueck').disabled = stand3 === 0;
-    melde(false);
+  // Die Zeile z mit range liefert das Element i. form: 'iv' für i, v; 'v' für _, v; 'i' für i allein.
+  function rangeSchritt(dazu, z, i, p, form) {
+    const werte = form === 'i' ? { i: i } : form === 'v' ? { v: p[i] } : { i: i, v: p[i] };
+    const anfang = i === 0 ? 'Die range-Klausel beginnt beim Index 0. ' : 'Die range-Klausel geht zum nächsten Index, ' + i + '. ';
+    const rest = form === 'i' ? 'i bekommt den Wert ' + i + '.'
+      : form === 'v' ? 'Für den Index steht _, er bekommt keinen Namen. v bekommt eine Kopie von punkte[' + i + '], also ' + p[i] + '.'
+      : 'i bekommt den Wert ' + i + ', v eine Kopie von punkte[' + i + '], also ' + p[i] + '.';
+    dazu(z, werte, Object.keys(werte), i, anfang + rest, 'range: Index ' + i);
   }
-  el('fassungen').addEventListener('click', e => { const k = e.target.closest('[data-fassung]'); if (k) { fassung = Number(k.dataset.fassung); stand3 = 0; zeichne3(); } });
-  el('weiter').addEventListener('click', () => { if (stand3 < FASSUNGEN[fassung].lauf.z.length) { stand3++; zeichne3(); } });
-  el('zurueck').addEventListener('click', () => { if (stand3 > 0) { stand3--; zeichne3(); } });
-  el('vorn').addEventListener('click', () => { stand3 = 0; zeichne3(); });
-
-  // ---------- Schritt 4: zwei Dimensionen ----------
-  // Eine Matrix als Gitter mit Zeilen- und Spaltenindex
-  function zeichneMatrix(ziel, name, m, zi, zj, klick, neu) {
-    const spalten = m[0].length;
-    let h = '<span class="kopf">' + esc(name) + '</span>' + m[0].map((_, j) => '<span class="kopf">Spalte ' + j + '</span>').join('');
-    m.forEach((zeile, i) => {
-      h += '<span class="kopf">Zeile ' + i + '</span>' + zeile.map((w, j) => {
-        const kl = 'wert' + (i === zi && j === zj ? ' dran' : i === zi && klick ? ' reihe' : '') + (neu && neu[0] === i && neu[1] === j ? ' neu' : '');
-        return klick ? '<button type="button" class="' + kl + '" data-z="' + i + '" data-s="' + j + '">' + w + '</button>' : '<span class="' + kl + '">' + w + '</span>';
-      }).join('');
-    });
-    el(ziel).style.gridTemplateColumns = 'auto repeat(' + spalten + ', auto)';
-    el(ziel).innerHTML = h;
-  }
-  const MA = [[1, 2], [3, 4], [5, 6]];
-  const s4 = { i: 1, j: 0 };
-  function zeichneM() {
-    zeichneMatrix('m-matrix', 'a', MA, s4.i, s4.j, true, null);
-    el('m-urteil').innerHTML = '<p>' + c('a[' + s4.i + '][' + s4.j + ']') + ' ist das Element in Zeile ' + s4.i + ' und Spalte ' + s4.j + '. Es hat den Wert ' + MA[s4.i][s4.j] + '.</p>' +
-      '<p>' + c('a[' + s4.i + ']') + ' ist die ganze Zeile ' + s4.i + ', ein Array vom Typ ' + c('[2]int') + ' mit dem Wert ' + c(goArray(MA[s4.i])) + '. Sie ist blau unterlegt.</p>' +
-      '<p>' + c('len(a)') + ' ist 3, die Zahl der Zeilen. ' + c('len(a[' + s4.i + '])') + ' ist 2, die Zahl der Spalten.</p>';
-    melde(false);
-  }
-  el('m-matrix').addEventListener('click', e => { const k = e.target.closest('[data-z]'); if (k) { s4.i = Number(k.dataset.z); s4.j = Number(k.dataset.s); zeichneM(); } });
-
-  // Das Programm, das alle negativen Elemente auf 0 setzt: ein Zustand je Element
-  const MB = [[-43, 12, 5, -63], [-19, -82, 91, 55], [2, 46, -37, 28]];
-  const B_ZEILEN = ['b := [3][4]int{', '    {-43,  12,   5, -63},', '    {-19, -82,  91,  55},', '    {  2,  46, -37,  28},', '}', '',
-    'for i := range b {', '    for j := range b[i] {', '        if b[i][j] < 0 {', '            b[i][j] = 0', '        }', '        fmt.Printf("%3v ", b[i][j])', '    }', '    fmt.Println()', '}'];
-  const B_LAUF = (() => {
-    const b = MB.map(z => z.slice()), z = [], aus = [];
-    let reihe = '';
-    b.forEach((zeile, i) => zeile.forEach((w, j) => {
-      const negativ = w < 0;
-      if (negativ) b[i][j] = 0;
-      reihe += String(b[i][j]).padStart(3, ' ') + ' ';
-      const ende = j === zeile.length - 1;
-      z.push({ i: i, j: j, b: b.map(x => x.slice()), aus: aus.concat([reihe]), negativ: negativ, alt: w,
-        sagt: 'i ist ' + i + ', j ist ' + j + '. b[' + i + '][' + j + '] hat den Wert ' + w + '. ' +
-          (negativ ? 'Die Bedingung ' + w + ' < 0 ist erfüllt: Die Zuweisung b[' + i + '][' + j + '] = 0 setzt das Element auf 0.' : 'Die Bedingung ' + w + ' < 0 ist nicht erfüllt, das Element bleibt.') +
-          ' Ausgegeben wird ' + b[i][j] + ', drei Zeichen breit.' + (ende ? ' Das war die letzte Spalte der Zeile ' + i + '. fmt.Println() beginnt eine neue Zeile der Ausgabe.' : '') });
-      if (ende) { aus.push(reihe); reihe = ''; }
+  const rangeEnde = (dazu, z) => dazu(z, {}, [], -1, 'Nach dem Element mit dem Index 5 gibt es kein weiteres Element. Die for-Anweisung ist zu Ende.', 'range: kein weiteres Element', 'falsch');
+  const RANGE = [
+    { name: 'i, v := range', zeilen: [LITERAL, 'summe := 0', 'for i, v := range punkte {', V4 + 'summe += v', V4 + 'fmt.Println(i, v, summe)', '}', 'fmt.Println("Summe:", summe)'],
+      bau: () => lauf((dazu, aus, p) => {
+        dazu(1, {}, [], -1, ANFANG);
+        let summe = 0;
+        dazu(2, { summe: 0 }, ['summe'], -1, 'Die Variable summe bekommt den Wert 0.');
+        for (let i = 0; i < p.length; i++) {
+          rangeSchritt(dazu, 3, i, p, 'iv');
+          const alt = summe;
+          summe += p[i];
+          dazu(4, { summe: summe }, ['summe'], i, 'summe wächst um v. ' + alt + ' + ' + p[i] + ' ergibt ' + summe + '.');
+          aus.push(i + ' ' + p[i] + ' ' + summe);
+          dazu(5, {}, [], i, 'fmt.Println gibt Index, Wert und Zwischensumme aus: ' + i + ' ' + p[i] + ' ' + summe + '. Der Schleifenrumpf ist zu Ende.');
+        }
+        rangeEnde(dazu, 3);
+        aus.push('Summe: ' + summe);
+        dazu(7, { i: null, v: null }, [], -1, 'Hinter der Schleife gibt es i und v nicht mehr. fmt.Println gibt Summe: ' + summe + ' aus, die gleiche Summe wie in Schritt 3.');
+      }) },
+    { name: '_, v := range', zeilen: [LITERAL, 'summe := 0', 'for _, v := range punkte {', V4 + 'summe += v', '}', 'fmt.Println("Summe:", summe)'],
+      bau: () => lauf((dazu, aus, p) => {
+        dazu(1, {}, [], -1, ANFANG);
+        let summe = 0;
+        dazu(2, { summe: 0 }, ['summe'], -1, 'Die Variable summe bekommt den Wert 0.');
+        for (let i = 0; i < p.length; i++) {
+          rangeSchritt(dazu, 3, i, p, 'v');
+          const alt = summe;
+          summe += p[i];
+          dazu(4, { summe: summe }, ['summe'], i, 'summe wächst um v. ' + alt + ' + ' + p[i] + ' ergibt ' + summe + '. Der Schleifenrumpf ist zu Ende.');
+        }
+        rangeEnde(dazu, 3);
+        aus.push('Summe: ' + summe);
+        dazu(6, { v: null }, [], -1, 'Hinter der Schleife gibt es v nicht mehr. fmt.Println gibt Summe: ' + summe + ' aus.');
+      }) },
+    { name: 'i := range', zeilen: [LITERAL, 'for i := range punkte {', V4 + 'punkte[i] += 2', '}', 'fmt.Println(punkte)'],
+      bau: () => lauf((dazu, aus, p) => {
+        dazu(1, {}, [], -1, ANFANG);
+        for (let i = 0; i < p.length; i++) {
+          rangeSchritt(dazu, 2, i, p, 'i');
+          const alt = p[i];
+          p[i] += 2;
+          dazu(3, {}, [], i, 'punkte[' + i + '] += 2 schreibt über den Index in das Array. Aus ' + alt + ' wird ' + p[i] + '. Der Schleifenrumpf ist zu Ende.');
+        }
+        rangeEnde(dazu, 2);
+        aus.push(goArray(p));
+        dazu(5, { i: null }, [], -1, 'Hinter der Schleife gibt es i nicht mehr. fmt.Println gibt das geänderte Array aus: ' + goArray(p) + '.');
+      }) }
+  ];
+  const LAEUFE = { k: { programme: KLAUSEL, p: 0, k: 0, code: false }, r: { programme: RANGE, p: 0, k: 0, code: true } };
+  function zeigeLauf(id) {
+    const L = LAEUFE[id], P = L.programme[L.p], s = P.bau(), e = s[L.k];
+    const war = s.slice(0, L.k).map(x => x.z);
+    el(id + '-wahl').innerHTML = L.programme.map((q, i) => '<button type="button" class="wahl' + (L.code ? ' code' : '') + (i === L.p ? ' gewaehlt' : '') + '" data-lauf="' + id + '" data-programm="' + i + '">' + esc(q.name) + '</button>').join('');
+    el(id + '-programm').innerHTML = liste(P.zeilen.map((t, i) => {
+      const hier = i + 1 === e.z;
+      return { html: esc(t) + (hier && e.schild ? '<span class="marke ' + e.art + '">' + esc(e.schild) + '</span>' : ''),
+        k: hier ? 'aktuell' : war.indexOf(i + 1) >= 0 ? 'war' : '' };
     }));
-    return z;
-  })();
-  let stand4 = 0;      // so viele Elemente sind bearbeitet
-  function zeichneB() {
-    const z = stand4 ? B_LAUF[stand4 - 1] : null;
-    const zeile = z ? (z.negativ ? 10 : 12) : 0;
-    el('b-programm').innerHTML = B_ZEILEN.map((t, i) => '<li class="' + (z && (i + 1 === zeile || i + 1 === 12) ? 'aktuell' : '') + '"><span class="nr">' + (i + 1) + '</span>' + esc(t) + '</li>').join('');
-    zeichneMatrix('b-matrix', 'b', z ? z.b : MB, z ? z.i : -1, z ? z.j : -1, false, z && z.negativ ? [z.i, z.j] : null);
-    el('b-ausgabe').textContent = z ? z.aus.join(NL) : '';
-    el('b-urteil').innerHTML = '<p>' + esc(z ? z.sagt : 'Noch ist kein Element bearbeitet. Die Matrix b hat 3 Zeilen und 4 Spalten, also 12 Elemente. Fünf davon sind negativ.') + '</p>' +
-      (stand4 === B_LAUF.length ? '<p>Alle 12 Elemente sind bearbeitet. In der Matrix steht keine negative Zahl mehr.</p>' : '');
-    el('b-weiter').disabled = el('b-alle').disabled = stand4 >= B_LAUF.length;
-    el('b-zurueck').disabled = stand4 === 0;
-    melde(false);
+    el(id + '-feld').innerHTML = kaesten('punkte', e.feld, e.dran, false, -1);
+    const namen = Object.keys(e.w);
+    el(id + '-speicher').innerHTML = namen.length ? namen.map(n => '<div class="kasten' + (e.neu.indexOf(n) >= 0 ? ' neu' : '') + '"><span>' + n + '</span><b>' + e.w[n] + '</b></div>').join('')
+      : '<span class="leer">Außer punkte gibt es gerade keine Variable.</span>';
+    el(id + '-text').innerHTML = '<p><strong>Zeile ' + e.z + ':</strong> ' + esc(e.t) + '</p>';
+    el(id + '-ausgabe').textContent = e.a;
+    el(id + '-weiter').disabled = L.k === s.length - 1;
+    el(id + '-zurueck').disabled = L.k === 0;
   }
-  el('b-weiter').addEventListener('click', () => { if (stand4 < B_LAUF.length) { stand4++; zeichneB(); } });
-  el('b-zurueck').addEventListener('click', () => { if (stand4 > 0) { stand4--; zeichneB(); } });
-  el('b-alle').addEventListener('click', () => { stand4 = B_LAUF.length; zeichneB(); });
-  el('b-vorn').addEventListener('click', () => { stand4 = 0; zeichneB(); });
+  function tuLauf(id, was) {
+    const L = LAEUFE[id], n = L.programme[L.p].bau().length;
+    if (was === 'weiter' && L.k < n - 1) L.k++;
+    else if (was === 'zurueck' && L.k > 0) L.k--;
+    else if (was === 'vorn') L.k = 0;
+    zeigeLauf(id);
+  }
+  function laufStand(id) {
+    const L = LAEUFE[id], P = L.programme[L.p], s = P.bau(), e = s[L.k], ende = s[s.length - 1];
+    const namen = Object.keys(e.w);
+    return ['Gewählt ist das Programm „' + P.name + '“. Wählbar sind nur die Programme ' + L.programme.map(q => '„' + q.name + '“').join(', ') + '.',
+      'Das Programm hat diese Zeilen im Rumpf von main: ' + P.zeilen.map((t, i) => (i + 1) + ': ' + t.trim()).join(' | '),
+      'Der Lauf steht bei Zeile ' + e.z + ', auf der Seite gelb markiert. Das ist Schritt ' + (L.k + 1) + ' von ' + s.length + ' dieses Programms.' + (e.schild ? ' Hinter der Zeile steht das Schild „' + e.schild + '“.' : ''),
+      'Zu diesem Schritt sagt die Seite: ' + e.t,
+      'Das Array punkte hat jetzt die Werte ' + e.feld.map((x, i) => 'Index ' + i + ': ' + x).join(', ') + '.' + (e.dran >= 0 ? ' Gelb markiert ist das Element mit dem Index ' + e.dran + '.' : ' Kein Element ist markiert.'),
+      namen.length ? 'Die Kästen der übrigen Variablen zeigen: ' + namen.map(n => n + ' = ' + e.w[n]).join(', ') + '.' : 'Außer punkte gibt es gerade keine Variable.',
+      e.a ? 'Die Ausgabe zeigt: ' + e.a.split(NL).join(' ; ') + '.' : 'Die Ausgabe ist noch leer.',
+      L.k === s.length - 1 ? 'Der Lauf ist zu Ende.' : 'Der Lauf ist noch nicht zu Ende. Am Ende gibt das Programm aus: ' + ende.a.split(NL).join(' ; ') + '.',
+      'Die Werte des Arrays und die Programme lassen sich nicht ändern. Handgriffe: ein Programm wählen, „Nächster Schritt“, „Einen Schritt zurück“, „Von vorn“.'];
+  }
+
+  // ---------- Schritt 5: Fallstricke ----------
+  // Ausgaben und Meldungen aus Läufen mit Go 1.26.10. Die Seite zeigt Meldungen ohne Zeilen- und Spaltennummer.
+  const FALLEN = [
+    { name: 'Index als Konstante', zeilen: [LITERAL, 'fmt.Println(punkte[6])'], marke: 2, art: 'Meldung des Compilers', ergebnis: 'invalid argument: index 6 out of bounds [0:6]', fehler: true,
+      text: 'Der Index 6 ist eine Konstante. Der Compiler kennt die Länge 6 und weiß, dass die Indizes von 0 bis 5 reichen. Er übersetzt das Programm nicht. [0:6] bedeutet: erlaubt ist ein Index ab 0 und kleiner als 6.' },
+    { name: 'Index als Variable', zeilen: [LITERAL, 'i := 6', 'fmt.Println(punkte[i])'], marke: 3, art: 'Abbruch zur Laufzeit', ergebnis: 'panic: runtime error: index out of range [6] with length 6', fehler: true,
+      text: 'Go übersetzt das Programm, denn den Wert von i kennt der Compiler nicht. Vor dem Zugriff prüft das laufende Programm den Index. 6 liegt außerhalb, und das Programm bricht in Zeile 3 ab. Unter der Meldung nennt Go noch die Stelle im Programm, die Seite lässt sie weg.' },
+    { name: 'v ist eine Kopie', zeilen: [LITERAL, 'for _, v := range punkte {', V4 + 'v += 2', '}', 'fmt.Println(punkte)'], marke: 3, art: 'Ausgabe', ergebnis: '[18 25 9 30 22 14]', fehler: false,
+      text: 'Go übersetzt das Programm, aber das Array bleibt unverändert. v ist eine eigene Variable, in die die range-Klausel vor jedem Schleifendurchlauf den Wert des Elements kopiert. v += 2 ändert nur diese Kopie. Wer das Element ändern will, schreibt punkte[i] += 2, wie im Programm „i := range“ in Schritt 4.' },
+    { name: 'Länge aus einer Variable', zeilen: ['n := 6', 'var punkte [n]int', 'fmt.Println(n, punkte)'], marke: 2, art: 'Meldung des Compilers', ergebnis: 'invalid array length n', fehler: true,
+      text: 'Die Länge gehört zum Typ und muss beim Übersetzen feststehen. n ist eine Variable, ihren Wert kennt Go erst, wenn das Programm läuft. Mit const n = 6 übersetzt Go das Programm.' },
+    { name: 'Zu viele Werte', zeilen: ['punkte := [6]int{18, 25, 9, 30, 22, 14, 27}', 'fmt.Println(punkte)'], marke: 1, art: 'Meldung des Compilers', ergebnis: 'index 6 is out of bounds (>= 6)', fehler: true,
+      text: 'Das Literal nennt sieben Werte für ein Array mit sechs Elementen. Der siebte Wert bekäme den Index 6, und den gibt es nicht. Zu wenige Werte sind dagegen erlaubt: Die übrigen Elemente bekommen den Null-Wert.' },
+    { name: 'Andere Länge', zeilen: ['var punkte [6]int = [4]int{18, 25, 9, 30}', 'fmt.Println(punkte)'], marke: 1, art: 'Meldung des Compilers', ergebnis: 'cannot use [4]int{…} (value of type [4]int) as [6]int value in variable declaration', fehler: true,
+      text: '[4]int und [6]int sind zwei verschiedene Typen. Ein Wert vom Typ [4]int passt nicht in eine Variable vom Typ [6]int. Go füllt die fehlenden Elemente hier nicht auf.' }
+  ];
+  let falle = 0;
+  function zeigeFalle() {
+    const f = FALLEN[falle];
+    el('s-knoepfe').innerHTML = FALLEN.map((x, i) => '<button type="button" class="wahl' + (i === falle ? ' gewaehlt' : '') + '" data-falle="' + i + '">' + esc(x.name) + '</button>').join('');
+    el('s-programm').innerHTML = schlicht(f.zeilen, f.marke);
+    el('s-art').textContent = f.art;
+    el('s-ergebnis').textContent = f.ergebnis;
+    el('s-ergebnis').classList.toggle('fehler', f.fehler);
+    el('s-text').innerHTML = '<p>' + esc(f.text) + '</p>';
+  }
+
+  // ---------- Reiter ----------
+  // Jede Stufe hat eine eigene Adresse, zum Beispiel …interaktiv.html#index
+  const ANKER = ['stand', 'worum', 'literal', 'index', 'durchlaufen', 'range', 'fallstricke', 'quiz', 'ausprobieren', 'kurstext'];
+  const ALTE_ANKER = { matrix: 9, slices: 9 };                         // Reiter der früheren Lektion, ihr Stoff steht jetzt im Bezug zum Kurstext
+  let aktuell = 0;                                                     // Nummer der sichtbaren Stufe
+  function zeigeStufe(nummer, nachOben) {
+    const gewechselt = nummer !== aktuell;
+    aktuell = nummer;
+    if (gewechselt) Kurslotse.schrittGewechselt();                     // die Antworten gehören zum Schritt davor
+    document.querySelectorAll('.stufe').forEach(s => s.classList.toggle('active', s.id === 'stufe-' + nummer));
+    document.querySelectorAll('.tab').forEach(k => k.classList.toggle('active', Number(k.dataset.stufe) === nummer));
+    if (nachOben) {
+      history.replaceState(null, '', '#' + ANKER[nummer]);
+      (function () { const r = document.querySelector('.tabs'); if (r && r.getBoundingClientRect().top < 0) r.scrollIntoView({ behavior: 'smooth', block: 'start' }); })();
+    }
+  }
+  function stufeAusAdresse() {
+    const a = location.hash.slice(1);
+    return ALTE_ANKER[a] !== undefined ? ALTE_ANKER[a] : Math.max(0, ANKER.indexOf(a));
+  }
+  window.addEventListener('hashchange', () => zeigeStufe(stufeAusAdresse(), false));
+
+  // ---------- Bedienung ----------
+  document.addEventListener('click', ev => {
+    const t = ev.target;
+    let k;
+    if ((k = t.closest('[data-stufe], [data-gehe]'))) {
+      zeigeStufe(Number(k.dataset.stufe !== undefined ? k.dataset.stufe : k.dataset.gehe), true);
+      return;
+    }
+    if ((k = t.closest('[data-lauf]'))) {
+      const id = k.dataset.lauf;
+      if (k.dataset.programm !== undefined) { LAEUFE[id].p = Number(k.dataset.programm); LAEUFE[id].k = 0; zeigeLauf(id); }
+      else tuLauf(id, k.dataset.tu);
+    }
+    else if ((k = t.closest('[data-dekl]'))) { dekl = Number(k.dataset.dekl); zeigeDekl(); }
+    else if ((k = t.closest('#i-array [data-i]'))) { S2.i = Number(k.dataset.i); S2.fehler = ''; S2.neu = -1; zeigeIndex(); }
+    else if (t.closest('#i-zuweisen')) weiseZu();
+    else if (t.closest('#i-vorn')) { S2.a = PUNKTE.slice(); S2.i = 2; S2.letzte = ''; S2.fehler = ''; S2.neu = -1; zeigeIndex(); }
+    else if ((k = t.closest('[data-falle]'))) { falle = Number(k.dataset.falle); zeigeFalle(); }
+    else return;
+    Kurslotse.standGeaendert();
+  });
+  el('i-wert').addEventListener('keydown', ev => { if (ev.key === 'Enter') { weiseZu(); Kurslotse.standGeaendert(); } });
+
+  // ---------- Schritt 7: selbst ausprobieren ----------
+  // Eingerückt mit einem Tabulator wie im Editor. Was Go 1.26.10 meldet oder ausgibt.
+  const PROG = zeilen => 'package main' + NL + NL + 'import "fmt"' + NL + NL + 'func main() {' + NL + zeilen.map(z => TAB + z + NL).join('') + '}' + NL;
+  const probe = Ausprobieren.einrichten({
+    ziel: el('werkstatt'),
+    reiter: document.querySelector('.tab[data-stufe="8"]'),
+    fassungen: [
+      { name: 'Punkte auswerten', code: PROG([LITERAL, 'summe := 0', 'beste := punkte[0]', 'for _, v := range punkte {', TAB + 'summe += v', TAB + 'if v > beste {', TAB + TAB + 'beste = v', TAB + '}', '}',
+          'fmt.Println("Punktzahlen:", punkte)', 'fmt.Println("Summe:", summe)', 'fmt.Printf("Durchschnitt: %.1f' + BS + 'n", float64(summe)/float64(len(punkte)))', 'fmt.Println("Beste Punktzahl:", beste)']),
+        ergebnis: { ausgabe: ['Punktzahlen: [18 25 9 30 22 14]', 'Summe: 118', 'Durchschnitt: 19.7', 'Beste Punktzahl: 30'].join(NL) + NL } },
+      { name: 'Mit for-Klausel', code: PROG([LITERAL, 'for i := 0; i < len(punkte); i++ {', TAB + 'fmt.Println("Aufgabe", i+1, "Punkte:", punkte[i])', '}']),
+        ergebnis: { ausgabe: ['Aufgabe 1 Punkte: 18', 'Aufgabe 2 Punkte: 25', 'Aufgabe 3 Punkte: 9', 'Aufgabe 4 Punkte: 30', 'Aufgabe 5 Punkte: 22', 'Aufgabe 6 Punkte: 14'].join(NL) + NL } },
+      { name: 'Bonuspunkte', code: PROG([LITERAL, 'for i := range punkte {', TAB + 'punkte[i] += 2', '}', 'fmt.Println(punkte)']),
+        ergebnis: { ausgabe: '[20 27 11 32 24 16]' + NL } },
+      { name: 'Länge aus einer Variable', code: PROG(['n := 6', 'var punkte [n]int', 'fmt.Println(n, punkte)']),
+        ergebnis: { meldungen: ['.' + BS + 'main.go:7:14: invalid array length n'] } }
+    ],
+    beiAenderung: () => { if (aktuell === 8) Kurslotse.standGeaendert(); }
+  });
+
+  // ---------- Schritt 6: Quiz ----------
+  // f: Frage, c: Code zur Frage, a: Antworten, r: Index der richtigen Antwort, l: Begründung. Ausgaben aus Läufen mit Go 1.26.10.
+  const FRAGEN = [
+    { f: 'Was gibt das Programm aus? Die Zeilen stehen im Rumpf von main.', c: 'z := [5]int{3, 8}' + NL + 'fmt.Println(z)', a: ['[3 8]', '[3 8 0 0 0]', '[0 0 0 3 8]', 'Go übersetzt das Programm nicht.'], r: 1,
+      l: 'Das Array hat fünf Elemente, das Literal nennt zwei Werte. Die Werte kommen an den Anfang, die übrigen drei Elemente bekommen den Null-Wert 0.' },
+    { f: 'Was gibt das Programm aus?', c: 't := [...]int{4, 9, 2, 7}' + NL + 'fmt.Println(t[len(t)-2])', a: ['9', '2', '7', 'Go übersetzt das Programm nicht.'], r: 1,
+      l: 't hat vier Elemente, len(t)-2 ist also 2. t[2] ist das dritte Element und hat den Wert 2.' },
+    { f: 'Was gibt das Programm aus?', c: 'w := [4]int{2, 5, 1, 6}' + NL + 's := 0' + NL + 'for _, v := range w {' + NL + V4 + 'if v > 2 {' + NL + V4 + V4 + 's += v' + NL + V4 + '}' + NL + '}' + NL + 'fmt.Println(s)', a: ['14', '11', '6', '5'], r: 1,
+      l: 'Die Schleife addiert nur die Werte, die größer als 2 sind. Das sind 5 und 6, zusammen 11.' },
+    { f: 'Welche Deklaration übersetzt Go? Hinter jeder steht eine Zeile, die die Variable ausgibt.', a: ['n := 3; var a [n]int', 'b := [3]int{1, 2, 3, 4}', 'c := [...]int{1, 2, 3}', 'var d [2]int = [3]int{1, 2, 3}'], r: 2,
+      l: 'Mit [...] zählt Go die Werte, c hat den Typ [3]int. Bei A ist die Länge keine Konstante. Bei B nennt das Literal vier Werte für drei Elemente. Bei D sind [3]int und [2]int verschiedene Typen.' },
+    { f: 'Was gibt das Programm aus?', c: 'm := [3]int{4, 6, 8}' + NL + 'for i := range m {' + NL + V4 + 'm[i] = m[i] / 2' + NL + '}' + NL + 'fmt.Println(m)', a: ['[4 6 8]', '[2 3 4]', '[0 1 2]', 'Go übersetzt das Programm nicht.'], r: 1,
+      l: 'for i := range m liefert nur den Index. Über m[i] schreibt die Schleife in das Array und halbiert jedes Element. Mit einer Kopie v bliebe das Array unverändert, hier gibt es aber keine.' }
+  ];
+  const Q = { wahl: [] };
+  function zeichneQuiz() {
+    el('quiz').innerHTML = FRAGEN.map((q, i) => {
+      const w = Q.wahl[i];
+      return '<div class="qfrage"><h3>Frage ' + (i + 1) + ': ' + esc(q.f) + '</h3>' + (q.c ? '<pre>' + esc(q.c) + '</pre>' : '') + '<div class="qwahl">' +
+        q.a.map((t, k) => '<button type="button" data-frage="' + i + '" data-antwort="' + k + '" class="' + (w === undefined ? '' : k === q.r ? 'richtig' : k === w ? 'falsch' : '') + '"' + (w === undefined ? '' : ' disabled') + '>' + 'ABCD'[k] + ') ' + esc(t) + '</button>').join('') + '</div>' +
+        (w === undefined ? '' : '<div class="qloesung">' + (w === q.r ? 'Richtig. ' : 'Falsch, richtig ist ' + 'ABCD'[q.r] + '. ') + esc(q.l) + '</div>') + '</div>';
+    }).join('');
+  }
+  el('quiz').addEventListener('click', ev => {
+    const k = ev.target.closest('[data-frage]');
+    if (!k || Q.wahl[k.dataset.frage] !== undefined) return;
+    Q.wahl[k.dataset.frage] = Number(k.dataset.antwort);
+    zeichneQuiz();
+    Kurslotse.standGeaendert();
+  });
+  function quizStand() {
+    const t = ['Der Schritt zeigt fünf Fragen mit je vier Antworten. Nach einem Klick auf eine Antwort steht darunter, ob sie stimmt und warum. Eine Antwort lässt sich nicht ändern, bis die Seite neu geladen wird.'];
+    FRAGEN.forEach((q, i) => {
+      const w = Q.wahl[i];
+      t.push('Frage ' + (i + 1) + ': ' + q.f + (q.c ? ' Code: ' + q.c.split(NL).map(z => z.trim()).join(' ; ') : '') + ' Antworten: ' + q.a.map((x, k) => 'ABCD'[k] + ') ' + x).join(', ') + '. ' +
+        (w === undefined ? 'Noch nicht beantwortet. Die Lösung nennt die Leiste nicht, sie gibt einen Hinweis.' : 'Gewählt: ' + 'ABCD'[w] + ', ' + (w === q.r ? 'richtig.' : 'falsch, richtig ist ' + 'ABCD'[q.r] + '.') + ' Begründung auf der Seite: ' + q.l));
+    });
+    return t;
+  }
+  zeichneQuiz();
 
   // ---------- Kurslotse ----------
-  // Der Dialog selbst steht in kurslotse.js. Hier steht, was nur diese Seite weiß: der Stand der Demo in Sätzen.
-  const SCHRITTE = ['Worum es geht', 'Schritt 1: Array und Literal', 'Schritt 2: Index', 'Schritt 3: Durchlaufen', 'Schritt 4: Zwei Dimensionen', 'Schritt 5: Slices', 'Schritt 6: Bezug zum Kurstext'];
-  const glatt = t => t.replace(/\s+/g, ' ').trim();
-  const mitIndex = a => a.map((w, i) => 'Index ' + i + ': ' + w).join(', ');
+  // Der Dialog selbst steht in kurslotse.js. Hier steht, was nur diese Seite weiß.
+  const SCHRITTE = ['Wo wir stehen', 'Worum es geht', 'Schritt 1: Typ und Literal', 'Schritt 2: Index', 'Schritt 3: Durchlaufen mit der for-Klausel', 'Schritt 4: Durchlaufen mit der range-Klausel', 'Schritt 5: Fallstricke', 'Schritt 6: Quiz', 'Schritt 7: Selbst ausprobieren', 'Schritt 8: Bezug zum Kurstext'];
 
-  function standSaetze() {
-    if (stufe === 6) return ['Dieser Schritt hat keine Demo. Er ordnet die Schritte der Lektion dem Kurstext zu.'];
-    if (stufe === 0 || stufe === 5) return ['Dieser Schritt hat keine Demo. Die Codeblöcke sind fest. In diesem Schritt lässt sich nichts ausprobieren.'];
-    if (stufe === 1) {
-      const w = WAHL[wahl];
-      return ['Gewählt ist die Deklaration: ' + w.zeilen.join(' ; '),
-        w.meldung ? 'Go übersetzt das Programm nicht. Der Compiler meldet: ' + w.meldung
-          : 'Go übersetzt das Programm. Die Variable ' + w.name + ' hat den Typ ' + w.typ + ' und ' + w.werte.length + ' Elemente: ' + mitIndex(w.werte) + '. fmt.Println(' + w.name + ') gibt ' + goArray(w.werte) + ' aus.',
-        'Die Seite sagt dazu: ' + w.warum,
-        'Die neun Deklarationen zur Wahl: ' + WAHL.map(x => x.zeilen.join(' ; ') + (x.meldung ? ' (Go übersetzt es nicht)' : '')).join(' | ') + '.',
-        'Handgriffe: eine der neun Deklarationen wählen. Eine eigene Deklaration lässt sich nicht eingeben.'];
+  // Der Stand der Demo in Sätzen, wie ihn das Sprachmodell lesen soll
+  function stand() {
+    if (aktuell === 0) return ['Dieser Schritt hat keine Demo. Er stellt drei Fragen zum Vorwissen aus den Lektionen „Die for-Anweisung mit for-Klausel“, „Variablen“ und „Speichermodell: Name, Typ und Adresse“, jede mit einer aufklappbaren Auflösung. Davor verweist ein Satz auf die Note aus einer Punktzahl in der Lektion „Die switch-Anweisung“.'];
+    if (aktuell === 1) return ['Dieser Schritt hat keine Demo. Die zwei Codeblöcke sind fest, in diesem Schritt lässt sich nichts ausprobieren.'];
+    if (aktuell === 2) {
+      const d = DEKL[dekl];
+      return ['Gewählt ist die Deklaration ' + d.zeile + '. Darunter steht fmt.Println(' + d.name + ').',
+        'Die Kästen zeigen das Array ' + d.name + ' mit ' + d.werte.length + ' Elementen: ' + d.werte.map((x, i) => 'Index ' + i + ': ' + x).join(', ') + '.',
+        'Typ: ' + d.typ + '. Länge: ' + d.werte.length + '. Ausgabe von fmt.Println: ' + goArray(d.werte) + '.',
+        'Dazu sagt die Seite: ' + d.text,
+        'Wählbar sind nur die Deklarationen ' + DEKL.map(x => x.zeile).join(' ; ') + '. Ein Eingabefeld gibt es nicht.'];
     }
-    if (stufe === 2) {
-      const griffe = 'Handgriffe: ein Element des Arrays anklicken und so den Index wählen, eine ganze Zahl von −999 bis 999 eintragen und mit dem Knopf „a[i] = Wert“ zuweisen, „von vorn“ wählen, einen der zwei Knöpfe mit einem Index außerhalb wählen. Das Array hat immer vier Elemente.';
-      const kopf = 'Das Array a hat den Typ [4]int. Seine Elemente: ' + mitIndex(s2.a) + '. Am Anfang enthielt es 11, 22, 33 und 44.';
-      if (s2.falsch) return [kopf, s2.falsch === 'konst'
-        ? 'Gewählt ist der Zugriff fmt.Println(a[4]) mit einem konstanten Index. Go übersetzt das Programm nicht. Der Compiler meldet: invalid argument: index 4 out of bounds [0:4]'
-        : 'Gewählt ist der Zugriff über eine Variable: j := 4 ; fmt.Println(a[j]). Go übersetzt das Programm. Es bricht zur Laufzeit ab: panic: runtime error: index out of range [4] with length 4', griffe];
-      return [kopf,
-        'Gewählt und gelb markiert ist der Index ' + s2.i + '. a[' + s2.i + '] hat den Wert ' + s2.a[s2.i] + '.',
-        s2.fehler ? 'Die Seite meldet: ' + s2.fehler : s2.letzte ? 'Die letzte Zuweisung war ' + s2.letzte + '.' : 'Seit der Wahl des Index ist nichts zugewiesen.',
-        'len(a) ist 4, a[len(a)-1] ist ' + s2.a[3] + '.', griffe];
+    if (aktuell === 3) {
+      return ['Das Array punkte hat jetzt die Werte ' + S2.a.map((x, i) => 'Index ' + i + ': ' + x).join(', ') + '. Am Anfang: 18, 25, 9, 30, 22, 14.',
+        'Gewählt und gelb markiert ist das Element mit dem Index ' + S2.i + ', es hat den Wert ' + S2.a[S2.i] + '.',
+        S2.letzte ? 'Zuletzt ausgeführt: ' + S2.letzte + '.' + (S2.neu >= 0 ? ' Dieses Element ist grün markiert.' : '') : 'Noch ist kein Wert zugewiesen.',
+        S2.fehler ? 'Die Seite meldet: ' + S2.fehler : '',
+        'Die Zeilen unter der Demo: ' + el('i-code').textContent.split(NL).join(' ; '),
+        'Handgriffe: ein Element anklicken, im Feld „Neuer Wert“ eine ganze Zahl von −999 bis 999 eintragen und mit dem Knopf zuweisen, „Von vorn“.'].filter(Boolean);
     }
-    if (stufe === 3) {
-      const F = FASSUNGEN[fassung], L = F.lauf, z = stand3 ? L.z[stand3 - 1] : null;
-      return ['Gewählt ist das Programm „' + F.knopf + '“. Das Array a enthält am Anfang 8, −5, 14 und 3.',
-        z ? 'Ausgeführt sind ' + stand3 + ' von ' + L.z.length + ' Anweisungen. Der Lauf steht in Zeile ' + z.zeile + ': ' + L.zeilen[z.zeile - 1].trim() : 'Noch ist keine Anweisung ausgeführt.',
-        z ? 'Das Array a: ' + mitIndex(z.a) + '.' + (z.dran >= 0 ? ' Gelb markiert ist das Element mit dem Index ' + z.dran + '.' : '') : '',
-        z ? 'Die Variablen: ' + (z.vars.length ? z.vars.map(v => v[0] + ' = ' + v[1]).join(', ') : 'keine außer a') + '.' : '',
-        z ? 'Bisherige Ausgabe: ' + (z.aus.length ? z.aus.join(' ; ') : 'noch keine') + '.' : '',
-        z ? 'Die Seite sagt dazu: ' + z.sagt : '',
-        stand3 >= L.z.length ? 'Das Programm ist zu Ende.' : '',
-        'Die fünf Programme: ' + FASSUNGEN.map(f => f.knopf).join(', ') + '.',
-        'Handgriffe: eines der fünf Programme wählen, „nächste Anweisung“, „eine Anweisung zurück“, „von vorn“. Die Werte des Arrays und die Programme lassen sich nicht ändern.'].filter(Boolean);
+    if (aktuell === 4) return laufStand('k');
+    if (aktuell === 5) return laufStand('r');
+    if (aktuell === 6) {
+      const f = FALLEN[falle];
+      return ['Gewählt ist das Programm „' + f.name + '“. Seine Zeilen im Rumpf von main: ' + f.zeilen.map((z, i) => (i + 1) + ': ' + z.trim()).join(' | ') + '. Gelb markiert ist Zeile ' + f.marke + '.',
+        f.art === 'Ausgabe' ? 'Go übersetzt das Programm. Die Ausgabe: ' + f.ergebnis : f.art === 'Abbruch zur Laufzeit' ? 'Go übersetzt das Programm, es bricht zur Laufzeit ab. Die Meldung: ' + f.ergebnis : 'Go übersetzt das Programm nicht. Die Meldung des Compilers: ' + f.ergebnis,
+        'Dazu sagt die Seite: ' + f.text,
+        'Wählbar sind nur die Programme ' + FALLEN.map(x => '„' + x.name + '“').join(', ') + '. Ein Eingabefeld gibt es nicht.'];
     }
-    const z = stand4 ? B_LAUF[stand4 - 1] : null;
-    return ['Erste Demo, die Matrix a vom Typ [3][2]int mit den Zeilen [1 2], [3 4] und [5 6]: Gewählt ist a[' + s4.i + '][' + s4.j + '] mit dem Wert ' + MA[s4.i][s4.j] + '. a[' + s4.i + '] ist die Zeile ' + goArray(MA[s4.i]) + '.',
-      'Zweite Demo, das Programm mit der Matrix b vom Typ [3][4]int: ' + (z ? 'Bearbeitet sind ' + stand4 + ' von 12 Elementen. Zuletzt bearbeitet und gelb markiert ist b[' + z.i + '][' + z.j + '].' : 'Noch ist kein Element bearbeitet.'),
-      'Die Matrix b jetzt: ' + (z ? z.b : MB).map((x, i) => 'Zeile ' + i + ' ' + goArray(x)).join(', ') + '. Am Anfang: Zeile 0 [-43 12 5 -63], Zeile 1 [-19 -82 91 55], Zeile 2 [2 46 -37 28].',
-      'Bisherige Ausgabe des Programms: ' + (z ? z.aus.map(glatt).join(' ; ') : 'noch keine') + '.',
-      z ? 'Die Seite sagt dazu: ' + z.sagt : '',
-      'Handgriffe: in der ersten Demo ein Element der Matrix a anklicken. In der zweiten Demo „nächstes Element“, „ein Element zurück“, „bis zum Ende“, „von vorn“. Die Werte lassen sich nicht ändern.'].filter(Boolean);
+    if (aktuell === 7) return quizStand();
+    if (aktuell === 8) return probe.stand();
+    return ['Dieser Schritt hat keine Demo. Er ordnet die Schritte der Lektion dem Kurstext zu.'];
   }
-  const kurzStand = () => stufe === 1 ? WAHL[wahl].knopf : stufe === 2 ? (s2.falsch ? 'Index 4 außerhalb' : 'a[' + s2.i + '] = ' + s2.a[s2.i])
-    : stufe === 3 ? FASSUNGEN[fassung].knopf + ', Anweisung ' + stand3 : stufe === 4 ? 'a[' + s4.i + '][' + s4.j + '], b: ' + stand4 + ' von 12' : '';
-  // In Schritt 3 und 4 stehen Programme in Listen und nicht in pre
-  function programmZeilen() {
-    const pre = Array.from(el('stufe-' + stufe).querySelectorAll('pre')).flatMap(p => p.textContent.split(NL)).map(t => t.trimEnd()).filter(Boolean);
-    const nummeriert = z => z.map((t, i) => (i + 1) + '  ' + t);
-    if (stufe === 3) return pre.concat(['', 'Das gewählte Programm der Demo, mit Zeilennummern:'], nummeriert(FASSUNGEN[fassung].lauf.zeilen));
-    if (stufe === 4) return pre.concat(['', 'Das Programm der zweiten Demo, mit Zeilennummern:'], nummeriert(B_ZEILEN));
-    return pre;
+  // Der Stand in einer Zeile, sie steht über dem Eingabefeld des Dialogs
+  function kurz() {
+    if (aktuell === 2) return DEKL[dekl].knopf;
+    if (aktuell === 3) return 'punkte[' + S2.i + '] = ' + S2.a[S2.i];
+    if (aktuell === 4 || aktuell === 5) { const L = LAEUFE[aktuell === 4 ? 'k' : 'r']; return L.programme[L.p].name + ', Zeile ' + L.programme[L.p].bau()[L.k].z; }
+    if (aktuell === 6) return FALLEN[falle].name;
+    if (aktuell === 7) return Q.wahl.filter(w => w !== undefined).length + ' von ' + FRAGEN.length + ' Fragen beantwortet';
+    if (aktuell === 8) return probe.kurz();
+    return '';
   }
 
-  zeigeWahl(2);
-  zeichne2(false);
-  zeichne3();
-  zeichneM();
-  zeichneB();
+  zeigeDekl(); zeigeIndex(); zeigeLauf('k'); zeigeLauf('r'); zeigeFalle();
   zeigeStufe(stufeAusAdresse(), false);
   Kurslotse.einrichten({
     titel: 'Arrays in Go',
-    thema: 'Array, Array-Literal, Index, indizierte Variable, len, for-Anweisung mit range-Klausel, zweidimensionales Array, Slice',
-    bezug: 'Kurstext v3.0.6, Kapitel 6, Seiten 151–162',
+    thema: 'Array, Array-Typ, Länge, Element-Typ, Array-Literal, Null-Wert, Ellipse, Index, indizierte Variable, len, Durchlaufen mit der for-Klausel, for-Anweisung mit range-Klausel, leerer Bezeichner, Index außerhalb',
+    bezug: 'Kurstext v3.0.6, Abschnitte 6, 6.1 und 6.2, Seiten 151–159',
     beschreibung: '../kurslotse/kap6-arrays/go_k6_arrays_interaktiv.md',
-    reiter: () => ANKER[stufe],
-    schritt: () => SCHRITTE[stufe],
-    sichtbar: () => el('stufe-' + stufe),
-    text: '.card > h3, .card > p:not(.quelle), .card > ul, .card > .frage, .hinweis, table.text',
-    zeilen: programmZeilen,
-    stand: standSaetze,
-    kurz: kurzStand,
-    beispiel: 'Warum ändert v = 99 das Array nicht?'
+    reiter: () => ANKER[aktuell],
+    schritt: () => SCHRITTE[aktuell],
+    sichtbar: () => el('stufe-' + aktuell),
+    stand: stand,
+    kurz: kurz,
+    beispiel: 'Warum ändert v += 2 das Array nicht?'
   });
-  angemeldet = true;
 })();
 </script>
 </body>
