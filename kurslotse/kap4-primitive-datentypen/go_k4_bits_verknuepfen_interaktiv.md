@@ -11,7 +11,7 @@ Für alle Schritte gilt:
 - Ein Byte steht als acht Kästchen da, über jedem die Wertigkeit, nach vier Bits eine kleine Lücke. Ein Bit auf 1, das der Student einstellt, ist grün hinterlegt. Ein Ergebnis-Bit auf 1 ist blau hinterlegt. Ein Bit auf 0 ist weiß mit grauer Ziffer.
 - In Go ist `^` mit zwei Operanden XOR, mit einem Operanden NOT. `^` ist keine Potenz. Dass `^` keine Potenz ist, steht nicht ausdrücklich im Kurstext.
 - Bindungsstärken nach Abschnitt 4.1: `&`, `&^`, `<<` und `>>` binden so stark wie `*` und `/`, `|` und `^` so stark wie `+` und `-`. Gleich starke Operatoren wertet Go von links aus. Deshalb ist `b &^ 1<<5` dasselbe wie `(b &^ 1) << 5`, während `b | 1<<5` dasselbe ist wie `b | (1 << 5)`.
-- Jeder Schritt 1 bis 5 hat drei Teile: zuerst die Unterweisung, dann „Ausprobieren“ mit der Demo, zuletzt der blaue Kasten „Teste dich“ mit zwei Fragen und aufklappbarer Auflösung. Die Fragen nehmen andere Werte als Unterweisung und Demo.
+- Jeder Schritt 1 bis 5 hat drei Teile: seit dem Umbau vom 2026-12-09 zuerst „Ausprobieren“ mit der Demo und einer kurzen Einleitung, dann die Unterweisung, zuletzt der blaue Kasten „Teste dich“ mit zwei Fragen und aufklappbarer Auflösung. Die Fragen nehmen andere Werte als Unterweisung und Demo.
 - Über den Kurstext hinaus zeigt die Lektion die Wahrheitstafel, das Wort „Maske“ für ein Bitmuster, das Umschalten mit `^`, das Prüfen eines Bits mit `&` und `!= 0` und das Beispiel, dass `'A'` und `'a'` sich nur in Bit 5 unterscheiden. Die arithmetische Verschiebung bei Typen mit Vorzeichen zeigt die Seite nicht, sie verweist dafür auf die Lektion „Bitverschiebung“.
 - Auf der Seite läuft kein Go. Der Browser rechnet. Alle Programme, Ausgaben und Meldungen sind mit Go 1.26 nachgeprüft.
 - Welche Aufgaben die Klausur stellt, ist nicht bekannt. Verbindlich sind der Kurstext und Moodle der FernUniversität.
@@ -48,7 +48,7 @@ Reiter: worum
 - Zu sehen ist eine Karte mit Text. Eine Demo gibt es hier nicht.
 - Der Text erklärt, wozu man einzelne Bits braucht: Ein Byte kann acht Schalter speichern, und ein Programm soll einen davon einschalten, ohne die anderen zu verändern.
 - Eine Tabelle nennt die sieben Operatoren mit Name: `a & b` AND, `a | b` OR, `a ^ b` XOR, `a &^ b` AND NOT oder bit-clear, `^a` NOT, `a << n` und `a >> n`.
-- Eine Liste nennt die acht Schritte der Lektion.
+- Unter „Wie die Lektion vorgeht“ sagt ein Satz, dass in jedem Schritt mit Demo zuerst ausprobiert wird, danach erklärt der Text, was der Student gesehen hat, und „Teste dich“ fragt es ab. Darunter nennt eine Liste die acht Schritte der Lektion.
 - Ein gelber Kasten sagt, dass auf der Seite kein Go läuft.
 
 ### Handgriffe
@@ -67,9 +67,9 @@ Reiter: gatter
 
 ### Aufbau der Darstellung
 
-- Eine Liste nennt die Regeln: AND ergibt 1, wenn beide Bits 1 sind, OR, wenn mindestens ein Bit 1 ist, XOR, wenn genau ein Bit 1 ist, AND NOT, wenn `a` 1 und `b` 0 ist. NOT `^a` dreht ein Bit um. Ein Satz sagt, dass `^` mit zwei Operanden XOR ist und mit einem NOT, ein weiterer, dass man bei AND NOT die Operanden nicht vertauschen darf.
+- Zuerst, gleich unter der Überschrift des Schritts, „Ausprobieren: zwei Bits“ mit einer kurzen Einleitung. Darunter steht eine Spalte mit den Eingängen `a` und `b` als anklickbare Kästchen, darunter nach einem Strich die Ergebnisse von AND, OR, XOR und AND NOT, nach einem weiteren Strich NOT `^a`. Rechts neben jedem Ergebnis steht seine Regel. Zu Beginn ist `a` gleich 1 und `b` gleich 0.
+- Nach der Demo unter „Vier Verknüpfungen“: Eine Liste nennt die Regeln: AND ergibt 1, wenn beide Bits 1 sind, OR, wenn mindestens ein Bit 1 ist, XOR, wenn genau ein Bit 1 ist, AND NOT, wenn `a` 1 und `b` 0 ist. NOT `^a` dreht ein Bit um. Ein Satz sagt, dass `^` mit zwei Operanden XOR ist und mit einem NOT, ein weiterer, dass man bei AND NOT die Operanden nicht vertauschen darf.
 - Unter „Die Wahrheitstafel“ eine Tabelle mit vier Zeilen für die Bits 00, 01, 10 und 11 und den Spalten `a`, `b`, `a & b`, `a | b`, `a ^ b`, `a &^ b`. Die Zeile mit den Bits aus der Demo ist gelb hinterlegt.
-- Unter „Ausprobieren: zwei Bits“ steht eine Spalte mit den Eingängen `a` und `b` als anklickbare Kästchen, darunter nach einem Strich die Ergebnisse von AND, OR, XOR und AND NOT, nach einem weiteren Strich NOT `^a`. Rechts neben jedem Ergebnis steht seine Regel. Zu Beginn ist `a` gleich 1 und `b` gleich 0.
 - Der blaue Kasten „Teste dich“ fragt, wann OR und XOR verschieden sind (nur bei a und b gleich 1), und welche Verknüpfungen bei `a` gleich 1 das Gegenteil von `b` liefern (XOR und AND NOT).
 
 ### Handgriffe
@@ -86,11 +86,11 @@ Reiter: bytes
 
 ### Aufbau der Darstellung
 
-- Der Text erklärt: Go wendet die Regeln auf jede der acht Stellen an, jedes Ergebnis-Bit hängt nur von den zwei Bits an derselben Stelle ab, einen Übertrag gibt es nicht.
-- Ein Codeblock zeigt das Beispiel mit 0000 1010 und 0000 1100 und die vier Ergebnisse: AND 0000 1000, OR 0000 1110, XOR 0000 0110, AND NOT 0000 0010. Ein Satz sagt, dass `^a` 1111 0101 ist, also 255 − 10 = 245.
-- Unter „Ausprobieren: zwei Bytes“ zwei Eingabefelder für `a` und `b` und drei Knöpfe mit Beispielen: „10 und 12“, „240 und 60“, „'A' und 32“. Zu Beginn ist `a` gleich 10 und `b` gleich 12.
+- Zuerst, gleich unter der Überschrift des Schritts, „Ausprobieren: zwei Bytes“ mit einer kurzen Einleitung. Darunter zwei Eingabefelder für `a` und `b` und drei Knöpfe mit Beispielen: „10 und 12“, „240 und 60“, „'A' und 32“. Zu Beginn ist `a` gleich 10 und `b` gleich 12.
 - Darunter eine Bit-Tabelle: oben die Wertigkeiten, dann `a` und `b` mit anklickbaren Bits, nach einem Strich die Zeilen `a & b`, `a | b`, `a ^ b`, `a &^ b`, nach einem weiteren Strich `^a`. Rechts steht jeweils der Wert.
 - Darunter ein Codeblock mit `var a byte = 0b…`, `var b byte = 0b…` und je einer Zeile `fmt.Printf("%08b\n", …)` für jede Verknüpfung, rechts als Kommentar die Ausgabe.
+- Nach der Demo unter „Stelle für Stelle“: Der Text erklärt: Go wendet die Regeln auf jede der acht Stellen an, jedes Ergebnis-Bit hängt nur von den zwei Bits an derselben Stelle ab, einen Übertrag gibt es nicht.
+- Ein Codeblock zeigt das Beispiel mit 0000 1010 und 0000 1100 und die vier Ergebnisse: AND 0000 1000, OR 0000 1110, XOR 0000 0110, AND NOT 0000 0010. Ein Satz sagt, dass `^a` 1111 0101 ist, also 255 − 10 = 245.
 - Der blaue Kasten „Teste dich“ fragt nach `a & b` und `a | b` für 0110 0101 und 0011 1100 (36 und 125) und nach `^b` für 83 (172).
 
 ### Handgriffe
@@ -108,11 +108,11 @@ Reiter: schieben
 
 ### Aufbau der Darstellung
 
-- Der Text erklärt `a << n` und `a >> n`: Links beziehungsweise rechts fallen n Bits heraus, auf der anderen Seite rücken Nullen nach. Beispiel 13: `13 << 1` ergibt 26, `13 >> 1` ergibt 6. Das Byte bleibt acht Bits breit, das Ergebnis hat den Typ von `a`, n darf nicht negativ sein. Bei `byte` heißt das Schieben nach rechts logische Verschiebung. Für Typen mit Vorzeichen verweist ein Link auf die Lektion „Bitverschiebung“.
-- Unter „Ausprobieren: ein Bitmuster schieben“ ein Eingabefeld für `a`, ein Zähler für n mit den Knöpfen − und +, drei Knöpfe mit Beispielen: „13 um 1 Stelle“, „13 um 4 Stellen“, „200 um 1 Stelle“.
+- Zuerst, gleich unter der Überschrift des Schritts, „Ausprobieren: ein Bitmuster schieben“ mit einer kurzen Einleitung. Darunter ein Eingabefeld für `a`, ein Zähler für n mit den Knöpfen − und +, drei Knöpfe mit Beispielen: „13 um 1 Stelle“, „13 um 4 Stellen“, „200 um 1 Stelle“.
 - Die Bit-Tabelle hat drei Zeilen: oben `a << n`, in der Mitte `a` mit anklickbaren Bits, unten `a >> n`. Rechts steht der Wert. Herausgefallene Bits stehen rot durchgestrichen am Rand, links neben der oberen und rechts neben der unteren Zeile. Nachgerückte Bits sind blau gestrichelt umrandet.
 - Ein grüner Kasten erklärt beide Zeilen in Sätzen, mit der Rechnung a · 2^n und a / 2^n. Passt a · 2^n nicht in ein Byte, steht dort in Rot, dass das Ergebnis übergelaufen ist.
 - Ein Codeblock zeigt `var a byte = …` und zwei Zeilen `fmt.Printf("%08b %d\n", …)` mit der Ausgabe als Kommentar.
+- Nach der Demo unter „Nach links und nach rechts“: Der Text erklärt `a << n` und `a >> n`: Links beziehungsweise rechts fallen n Bits heraus, auf der anderen Seite rücken Nullen nach. Beispiel 13: `13 << 1` ergibt 26, `13 >> 1` ergibt 6. Das Byte bleibt acht Bits breit, das Ergebnis hat den Typ von `a`, n darf nicht negativ sein. Bei `byte` heißt das Schieben nach rechts logische Verschiebung. Für Typen mit Vorzeichen verweist ein Link auf die Lektion „Bitverschiebung“.
 - Der blaue Kasten „Teste dich“ fragt nach `b << 2` und `b >> 3` für 0010 0110 (152 und 4) und nach dem herausfallenden Bit bei `b << 1` für 1100 0001 (das Bit mit der Wertigkeit 128, Ergebnis 130).
 
 ### Handgriffe
@@ -131,10 +131,10 @@ Reiter: verdoppeln
 
 ### Aufbau der Darstellung
 
-- Der Text erklärt: `a << n` multipliziert mit 2^n, `a >> n` teilt durch 2^n und rundet ab, die herausfallenden Bits sind der Rest. Das Verdoppeln stimmt nur, solange das Ergebnis in acht Bits passt. Ist `a` gleich 200, ergibt `a << 1` 144 wie `a + a`, und Go meldet nichts.
-- Drei Knöpfe mit Beispielen: „a = 13“, „a = 200“, „a = 255“.
+- Zuerst, gleich unter der Überschrift des Schritts, „Ausprobieren: viermal schieben“ mit einer kurzen Einleitung. Darunter drei Knöpfe mit Beispielen: „a = 13“, „a = 200“, „a = 255“.
 - Die Bit-Tabelle hat neun Zeilen: oben `a << 4` bis `a << 1`, in der Mitte `a` mit anklickbaren Bits, unten `a >> 1` bis `a >> 4`. Rechts steht jeweils der Wert mit der Rechnung, etwa „26 = 13 · 2“ oder „3 = 13 / 4, abgerundet“. Ein übergelaufenes Ergebnis steht rot da, mit dem richtigen Produkt.
 - Ein Satz darunter vergleicht `a << 1` mit `a + a`. Beide liefern immer dasselbe, auch beim Überlauf.
+- Nach der Demo unter „Wertigkeit und Schieben“: Der Text erklärt: `a << n` multipliziert mit 2^n, `a >> n` teilt durch 2^n und rundet ab, die herausfallenden Bits sind der Rest. Das Verdoppeln stimmt nur, solange das Ergebnis in acht Bits passt. Ist `a` gleich 200, ergibt `a << 1` 144 wie `a + a`, und Go meldet nichts.
 - Der blaue Kasten „Teste dich“ fragt nach `b << 2` und `b >> 2` für 45 (180 und 11) und nach `b << 2` für 100 (144, übergelaufen).
 
 ### Handgriffe
@@ -152,12 +152,12 @@ Reiter: masken
 
 ### Aufbau der Darstellung
 
-- Der Text erklärt `1 << i`: genau Bit i ist gesetzt, der Wert ist 2^i. Mit `|` fügt man mehrere solche Bitmuster zusammen, `1<<7 | 1<<0` ist 1000 0001. Ein solches Bitmuster heißt Maske.
-- Eine Tabelle nennt vier Absichten: Bit setzen mit `b | maske`, Bit löschen mit `b &^ maske`, Bit umschalten mit `b ^ maske`, Bit prüfen mit `b&maske != 0`, jeweils mit dem Grund.
-- Ein Absatz zeigt das Beispiel `'A' | 1<<5` ergibt `'a'` und `'a' &^ (1 << 5)` ergibt `'A'`. Die Klammer beim Löschen ist nötig, Schritt 6 zeigt, warum.
-- Unter „Ausprobieren: eine Maske anwenden“ drei Knöpfe mit Beispielen: „'A' und 1<<5“, „'a' und 1<<5“, „60 und 1<<7 | 1<<6 | 1<<1 | 1<<0“. Zu Beginn ist `b` gleich 65 und `maske` gleich 32.
+- Zuerst, gleich unter der Überschrift des Schritts, „Ausprobieren: eine Maske anwenden“ mit einer kurzen Einleitung. Darunter drei Knöpfe mit Beispielen: „'A' und 1<<5“, „'a' und 1<<5“, „60 und 1<<7 | 1<<6 | 1<<1 | 1<<0“. Zu Beginn ist `b` gleich 65 und `maske` gleich 32.
 - Die Bit-Tabelle hat oben die Nummern der Bits 7 bis 0 und die Wertigkeiten, dann `b` und `maske` mit anklickbaren Bits. Rechts neben `b` steht der Wert und, bei einem sichtbaren Zeichen aus ASCII, das Zeichen. Rechts neben `maske` steht der Ausdruck mit `1<<i`, der die Maske erzeugt. Nach einem Strich folgen die Zeilen `b | maske` (setzen), `b &^ maske` (löschen), `b ^ maske` (umschalten) und `b & maske` (prüfen), jeweils mit Wert und Zeichen.
 - Ein Codeblock zeigt `var b byte = …`, `var maske byte = …`, die vier Verknüpfungen mit `%08b` und `fmt.Println(b&maske != 0)` mit `true` oder `false` als Kommentar.
+- Nach der Demo unter „Masken bauen“: Der Text erklärt `1 << i`: genau Bit i ist gesetzt, der Wert ist 2^i. Mit `|` fügt man mehrere solche Bitmuster zusammen, `1<<7 | 1<<0` ist 1000 0001. Ein solches Bitmuster heißt Maske.
+- Eine Tabelle nennt vier Absichten: Bit setzen mit `b | maske`, Bit löschen mit `b &^ maske`, Bit umschalten mit `b ^ maske`, Bit prüfen mit `b&maske != 0`, jeweils mit dem Grund.
+- Ein Absatz zeigt das Beispiel `'A' | 1<<5` ergibt `'a'` und `'a' &^ (1 << 5)` ergibt `'A'`. Die Klammer beim Löschen ist nötig, Schritt 6 zeigt, warum.
 - Der blaue Kasten „Teste dich“ fragt nach `b | 1<<6` und `b &^ (1 << 2)` für 0000 1111 (79 und 11) und nach `b&(1<<4) != 0` und `b&(1<<3) != 0` für 80 (`true` und `false`).
 
 ### Handgriffe

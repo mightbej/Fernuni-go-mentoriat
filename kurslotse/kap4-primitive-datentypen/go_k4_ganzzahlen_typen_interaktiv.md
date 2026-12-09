@@ -6,6 +6,7 @@ Die Seite hat zehn Reiter: Wo wir stehen, Worum es geht, die Schritte 1 bis 7 un
 
 Für alle Schritte gilt:
 
+- Jeder Schritt mit Demo hat seit dem Umbau vom 2026-12-09 drei Teile: zuerst „Ausprobieren“ mit der Demo und einer kurzen Einleitung, dann die Unterweisung, zuletzt den blauen Kasten „Teste dich“.
 - Ein Typ mit n Bit hat 2^n Bitmuster. Ohne Vorzeichen reicht er von 0 bis 2^n − 1, mit Vorzeichen von −2^(n−1) bis 2^(n−1) − 1. `int8` reicht von −128 bis 127, `uint8` von 0 bis 255.
 - `int` und `uint` haben je nach Compiler und Rechner 32 oder 64 Bit, beide gleich viele. `int` ist der Normalfall. `int` und `int64` sind verschiedene Typen, auch wenn beide 64 Bit haben. `byte` ist ein Alias für `uint8`, `rune` für `int32`.
 - Im Zweierkomplement hat das linke Bit eines Typs mit Vorzeichen eine negative Wertigkeit, bei `int8` −128. Die übrigen Bits behalten ihre Wertigkeit 64, 32, 16, 8, 4, 2, 1. Der Wert ist die Summe der Wertigkeiten aller Bits, die auf 1 stehen.
@@ -49,7 +50,7 @@ Reiter: worum
 
 - Zu sehen ist eine Karte mit Text. Eine Demo gibt es hier nicht.
 - Der Text sagt: `byte` ist nur einer von mehreren Ganzzahl-Typen. Go kennt Typen mit 8, 16, 32 und 64 Bit, mit und ohne Vorzeichen. Für jede Variable entscheidet man, welcher Typ passt.
-- Eine Liste nennt die sieben Schritte der Lektion. Ein Satz sagt, dass Schritt 2, 3 und 5 dieselbe Variable `a` zeigen.
+- Unter „Wie die Lektion vorgeht“ sagt ein Satz, dass in jedem Schritt mit Demo zuerst ausprobiert wird, danach erklärt der Text, was der Student gesehen hat, und „Teste dich“ fragt es ab. Darunter nennt eine Liste die sieben Schritte der Lektion. Ein Satz sagt, dass Schritt 2, 3 und 5 dieselbe Variable `a` zeigen.
 - Ein gelber Kasten sagt, dass auf der Seite kein Go läuft.
 
 ### Handgriffe
@@ -67,13 +68,13 @@ Reiter: typen
 
 ### Aufbau der Darstellung
 
-- Der Text erklärt: n Bit ergeben 2^n Bitmuster, ein Typ ohne Vorzeichen beginnt bei 0, ein Typ mit Vorzeichen teilt seine Bitmuster in negative und nicht negative Werte.
+- Zuerst, gleich unter der Überschrift des Schritts, „Ausprobieren: passt der Wert in den Typ?“ mit einer kurzen Einleitung. Darin stehen fünf Knöpfe mit Beispielen: 42 (ein Alter), −40 (eine Temperatur), 200 (ein Byte), rund 83.000.000 (Einwohner Deutschlands) und rund 8.200.000.000 (Einwohner der Erde). Darunter ein Eingabefeld „Eigener Wert“. Es nimmt eine ganze Zahl an, Punkte nur zwischen Dreiergruppen wie in 83.000.000, Unterstriche wie in Go. Bei einer anderen Eingabe, etwa 1.5, steht eine Meldung unter dem Feld.
+- Eine Tabelle zeigt für den Wert jeden der acht Typen mit fester Bitzahl mit Bits, Wertebereich und „passt?“. Zeilen, in die der Wert passt, sind grün hinterlegt, die übrigen grau. Darunter die Zeilen `int` und `uint`: „ja“ (grün), wenn der Wert in 32 Bit passt, „nur mit 64 Bit“ (gelb), wenn er erst in 64 Bit passt, sonst „nein“ (grau).
+- Unter der Tabelle steht eine Empfehlung der Seite. Sie folgt einer festen Regel nach Abschnitt 4.3.6: passt der Wert in `int32`, „int“; passt er erst in `int64`, „int64“, weil `int` auf manchen Rechnern nur 32 Bit hat. Die Empfehlung ist ein Urteil der Seite, keine Meldung von Go. Ob ein Wert ein Bitmuster ist, weiß die Seite nicht; dafür steht `byte` im Text.
+- Nach der Demo unter „Bits und Werte“: Der Text erklärt: n Bit ergeben 2^n Bitmuster, ein Typ ohne Vorzeichen beginnt bei 0, ein Typ mit Vorzeichen teilt seine Bitmuster in negative und nicht negative Werte.
 - Eine feste Tabelle mit den Spalten „mit Vorzeichen“, „ohne Vorzeichen“, „Bits“ und den beiden Wertebereichen: `int8`/`uint8`, `int16`/`uint16`, `int32`/`uint32`, `int64`/`uint64`, `int`/`uint` mit 32 oder 64 Bit.
 - Darunter die allgemeinen Formeln und die Aliase `byte` für `uint8` und `rune` für `int32`.
 - Der Teil „Welchen Typ du wofür nimmst“ mit drei Punkten: im Normalfall `int`; eine feste Bitzahl nur mit Grund, zum Beispiel `int64` für Werte über 2 Milliarden; ohne Vorzeichen nur für Bitmuster, nicht für Werte, die nur positiv sein können. Ein Satz sagt, dass `int` und `int64` verschiedene Typen sind, mit Verweis auf Schritt 4.
-- Unter „Ausprobieren: passt der Wert in den Typ?“ stehen fünf Knöpfe mit Beispielen: 42 (ein Alter), −40 (eine Temperatur), 200 (ein Byte), rund 83.000.000 (Einwohner Deutschlands) und rund 8.200.000.000 (Einwohner der Erde). Darunter ein Eingabefeld „Eigener Wert“. Es nimmt eine ganze Zahl an, Punkte nur zwischen Dreiergruppen wie in 83.000.000, Unterstriche wie in Go. Bei einer anderen Eingabe, etwa 1.5, steht eine Meldung unter dem Feld.
-- Eine Tabelle zeigt für den Wert jeden der acht Typen mit fester Bitzahl mit Bits, Wertebereich und „passt?“. Zeilen, in die der Wert passt, sind grün hinterlegt, die übrigen grau. Darunter die Zeilen `int` und `uint`: „ja“ (grün), wenn der Wert in 32 Bit passt, „nur mit 64 Bit“ (gelb), wenn er erst in 64 Bit passt, sonst „nein“ (grau).
-- Unter der Tabelle steht eine Empfehlung der Seite. Sie folgt einer festen Regel nach Abschnitt 4.3.6: passt der Wert in `int32`, „int“; passt er erst in `int64`, „int64“, weil `int` auf manchen Rechnern nur 32 Bit hat. Die Empfehlung ist ein Urteil der Seite, keine Meldung von Go. Ob ein Wert ein Bitmuster ist, weiß die Seite nicht; dafür steht `byte` im Text.
 - Am Ende des Schritts steht der blaue Kasten „Teste dich“ mit drei Fragen und aufklappbarer Auflösung: Passt 300 in `int8`, `uint8`, `int16`? Nur in `int16`. Welcher Typ für rund 200 Milliarden Sterne? `int64`. Nimmt man `uint` für die Seitenzahl eines Buchs? Nein, `int`.
 
 ### Handgriffe
@@ -92,12 +93,12 @@ Reiter: vorzeichen
 
 ### Aufbau der Darstellung
 
-- Der Text erklärt das Zweierkomplement: Bei einem Typ mit Vorzeichen hat das linke Bit eine negative Wertigkeit, bei `int8` −128. Drei Punkte: Das linke Bit verrät das Vorzeichen; es ist kein Minuszeichen, 1000 1001 ist −119 und nicht −9; dasselbe Bitmuster bedeutet als `uint8` und `int8` verschiedene Werte.
-- Der Teil „Eine Zahl negieren“ erklärt: alle Bits umkehren, dann 1 addieren. Beispiel 9 → 1111 0110 → 1111 0111 = −9. Zu −128 gibt es kein Gegenstück.
-- Unter „Ausprobieren: ein Bitmuster, zwei Werte“ fünf Knöpfe mit Bitmustern: 0000 1001, 1000 1001, 0111 1111, 1000 0000, 1111 1111.
+- Zuerst, gleich unter der Überschrift des Schritts, „Ausprobieren: ein Bitmuster, zwei Werte“ mit einer kurzen Einleitung. Darin fünf Knöpfe mit Bitmustern: 0000 1001, 1000 1001, 0111 1111, 1000 0000, 1111 1111.
 - Darunter das Byte. Über den Bits stehen die Wertigkeiten bei `int8`: −128, 64, 32, 16, 8, 4, 2, 1.
 - Ein Kasten zeigt das Bitmuster und zwei Rechnungen: „als uint8 gelesen“, zum Beispiel 128 + 1 = 129, und „als int8 gelesen“, zum Beispiel −128 + 1 = −127.
 - Ein Knopf „negieren: alle Bits umkehren, 1 addieren“. Ein Kasten darunter beschreibt das letzte Negieren Schritt für Schritt.
+- Nach der Demo unter „Das Zweierkomplement“: Der Text erklärt das Zweierkomplement: Bei einem Typ mit Vorzeichen hat das linke Bit eine negative Wertigkeit, bei `int8` −128. Drei Punkte: Das linke Bit verrät das Vorzeichen; es ist kein Minuszeichen, 1000 1001 ist −119 und nicht −9; dasselbe Bitmuster bedeutet als `uint8` und `int8` verschiedene Werte.
+- Der Teil „Eine Zahl negieren“ erklärt: alle Bits umkehren, dann 1 addieren. Beispiel 9 → 1111 0110 → 1111 0111 = −9. Zu −128 gibt es kein Gegenstück.
 - Am Ende der blaue Kasten „Teste dich“ mit zwei Fragen: Wert von 1111 1100 als `int8`? −4. Bitmuster von −3? 1111 1101.
 
 ### Handgriffe
@@ -116,12 +117,12 @@ Reiter: ueberlauf
 
 ### Aufbau der Darstellung
 
-- Der Text erklärt den arithmetischen Überlauf: Go behält nur die Bits des Typs und meldet nichts. Bei `int8` wird aus 127 + 1 das Bitmuster 1000 0000, also −128, aus −128 − 1 wird 127. Für `byte` mit 255 + 1 verweist die Seite auf die Lektion „Bytes und Zeichen“.
-- Der Teil „Der Zahlenkreis, ein Modell“ erklärt: Im Modell stehen die 256 Bitmuster auf einem Kreis; den Kreis gibt es im Rechner nicht. Addieren geht im Uhrzeigersinn, Subtrahieren dagegen. Die Naht liegt bei `int8` zwischen 127 und −128, bei `uint8` zwischen 255 und 0.
-- Ein Satz sagt: Ein unerwartetes Minus zeigt einen Überlauf an, ein fehlendes Minus beweist nicht, dass keiner stattfand. Link auf die Lektion „Überlauf bei Ganzzahlen“.
-- Unter „Ausprobieren: über die Naht“: zwei Knöpfe für den Typ von `a`, `int8` und `uint8`, der gewählte ist grün; zwei Knöpfe „größter Wert“ und „kleinster Wert“; vier Knöpfe `a = a + 1`, `a = a - 1`, `a = a + 10`, `a = a - 10`.
+- Zuerst, gleich unter der Überschrift des Schritts, „Ausprobieren: über die Naht“ mit einer kurzen Einleitung. Darin zwei Knöpfe für den Typ von `a`, `int8` und `uint8`, der gewählte ist grün; zwei Knöpfe „größter Wert“ und „kleinster Wert“; vier Knöpfe `a = a + 1`, `a = a - 1`, `a = a + 10`, `a = a - 10`.
 - Darunter links der Kreis: ein grauer Ring mit Strichen, beschriftet an jeder 32. Stelle mit dem Wert im gewählten Typ, an der Naht eine rote Linie mit den beiden Nachbarwerten. Ein grüner Zeiger zeigt auf den Wert von `a`, in der Mitte steht „a = …“. Bei `int8` liegt die Naht unten, bei `uint8` oben. Rechts das Byte mit den Wertigkeiten des gewählten Typs und darunter „a = …“.
 - Ein Kasten darunter beschreibt die letzte Rechnung: grün umrandet, wenn das Ergebnis passt, rot bei einem Überlauf. Dann nennt er das richtige Ergebnis, den Wertebereich, die acht rechten Bits und den Wert, den der Typ daraus liest.
+- Nach der Demo unter „Arithmetischer Überlauf“: Der Text erklärt den arithmetischen Überlauf: Go behält nur die Bits des Typs und meldet nichts. Bei `int8` wird aus 127 + 1 das Bitmuster 1000 0000, also −128, aus −128 − 1 wird 127. Für `byte` mit 255 + 1 verweist die Seite auf die Lektion „Bytes und Zeichen“.
+- Der Teil „Der Zahlenkreis, ein Modell“ erklärt: Im Modell stehen die 256 Bitmuster auf einem Kreis; den Kreis gibt es im Rechner nicht. Addieren geht im Uhrzeigersinn, Subtrahieren dagegen. Die Naht liegt bei `int8` zwischen 127 und −128, bei `uint8` zwischen 255 und 0.
+- Ein Satz sagt: Ein unerwartetes Minus zeigt einen Überlauf an, ein fehlendes Minus beweist nicht, dass keiner stattfand. Link auf die Lektion „Überlauf bei Ganzzahlen“.
 - Am Ende der blaue Kasten „Teste dich“: `int8` 120, `a = a + 10`? −126. `int8` −100, `a = a - 50`? 106.
 
 ### Handgriffe
@@ -163,11 +164,11 @@ Reiter: ausgabe
 
 ### Aufbau der Darstellung
 
-- Der Text erklärt: `fmt.Println` gibt eine ganze Zahl dezimal aus, eine negative mit Minus. Bei einer negativen Zahl geben die Verben der Tabelle den Betrag mit einem Minus davor aus, `%b` zeigt für −9 also `-1001` und nicht das Bitmuster 1111 0111. Bei `%08b` zählt das Minus zu den acht Stellen.
-- Der Teil „Literal und Bitmuster“: Im Quelltext schreibt man −9 binär als `-0b1001`. `0b11110111` ist 247 und passt nicht in `int8`. Das Zweierkomplement kommt im Quelltext nicht vor. Wie man das Bitmuster ausgibt, zeigt Schritt 3 der Lektion „Zweierkomplement“, dort mit `uint8(b)`; diese Seite zeigt es nicht.
-- Unter „Ausprobieren: eine Variable, acht Verben“ zwei Knöpfe für den Typ, `int8` und `uint8`, dann das Byte und „var a … = …“.
+- Zuerst, gleich unter der Überschrift des Schritts, „Ausprobieren: eine Variable, acht Verben“ mit einer kurzen Einleitung. Darin zwei Knöpfe für den Typ, `int8` und `uint8`, dann das Byte und „var a … = …“.
 - Eine Tabelle mit den Spalten Verb, was es ausgibt, „Ausgabe für a“: `%d`, `%b`, `%08b`, `%o`, `%O`, `%x`, `%X`, `%v`. Für −9 sind die Ausgaben `-9`, `-1001`, `-0001001`, `-11`, `-0o11`, `-9`, `-9`, `-9`.
 - Ein Link führt zur Lektion „Formatierte Ausgabe mit fmt.Printf“.
+- Nach der Demo unter „Println und Printf“: Der Text erklärt: `fmt.Println` gibt eine ganze Zahl dezimal aus, eine negative mit Minus. Bei einer negativen Zahl geben die Verben der Tabelle den Betrag mit einem Minus davor aus, `%b` zeigt für −9 also `-1001` und nicht das Bitmuster 1111 0111. Bei `%08b` zählt das Minus zu den acht Stellen.
+- Der Teil „Literal und Bitmuster“: Im Quelltext schreibt man −9 binär als `-0b1001`. `0b11110111` ist 247 und passt nicht in `int8`. Das Zweierkomplement kommt im Quelltext nicht vor. Wie man das Bitmuster ausgibt, zeigt Schritt 3 der Lektion „Zweierkomplement“, dort mit `uint8(b)`; diese Seite zeigt es nicht.
 - Am Ende der blaue Kasten „Teste dich“: `int8` −6 mit `%b`? `-110`. `int8` −20 mit `%x`? `-14`.
 
 ### Handgriffe

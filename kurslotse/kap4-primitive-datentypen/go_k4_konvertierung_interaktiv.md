@@ -12,7 +12,7 @@ Für alle Schritte gilt:
 - Bei `float64` zu `int` schneidet Go die Nachkommastellen ab und rundet nicht, Abschnitt 4.7. Bei `int` zu `int8` behält Go die rechten acht Bits und liest sie im Zweierkomplement. Das steht so nicht im Kurstext; Abschnitt 4.3.7.2.2 zeigt nur `uint8(c)` für die Ausgabe eines `int8` im Zweierkomplement.
 - Das Verb `%T` gibt den Typ eines Werts aus. Es steht nicht im Kurstext, der Kurstext nennt für `fmt.Printf` die Verben `%d`, `%b`, `%o`, `%O`, `%x`, `%X`, `%f`, `%v` und `%q`.
 - `byte('A')`, `string(rune(n))` und das Zeichen in einfachen Anführungszeichen stehen nicht im Kurstext. Der Kurstext nennt in Abschnitt 4.3.6 `rune` als Alias für `int32` und `byte` als Alias für `uint8`, in Abschnitt 4.6 die Unicode-Nummer eines Zeichens.
-- Jeder Schritt 1 bis 5 hat drei Teile: zuerst die Unterweisung, dann „Ausprobieren“ mit der Demo, zuletzt den blauen Kasten „Teste dich“ mit Fragen und aufklappbarer Auflösung. Die Fragen in „Teste dich“ nehmen andere Werte als Unterweisung und Demo. Schritt 6 besteht aus fünf Programmen mit Auflösung.
+- Jeder Schritt 1 bis 5 hat drei Teile: seit dem Umbau vom 2026-12-09 zuerst „Ausprobieren“ mit der Demo und einer kurzen Einleitung, dann die Unterweisung, zuletzt den blauen Kasten „Teste dich“ mit Fragen und aufklappbarer Auflösung. Die Fragen in „Teste dich“ nehmen andere Werte als Unterweisung und Demo. Schritt 6 besteht aus fünf Programmen mit Auflösung.
 - Schritt 2 und 3 zeigen dasselbe `f`, Schritt 2 und 4 dasselbe `a`. Was der Student in einem Schritt einstellt, steht im anderen wieder da.
 - Auf der Seite läuft kein Go. Der Browser rechnet. Alle Programme, Ausgaben und Meldungen sind mit Go 1.26 nachgeprüft.
 - Welche Aufgaben die Klausur stellt, ist nicht bekannt. Verbindlich sind der Kurstext und Moodle der FernUniversität.
@@ -50,7 +50,7 @@ Reiter: worum
 
 - Zu sehen ist eine Karte mit Text. Eine Demo gibt es hier nicht.
 - Der Text erklärt am Beispiel von Noten, dass ein Programm oft mit Werten verschiedener Typen rechnet: Die Summe ist eine ganze Zahl, der Durchschnitt eine Gleitkommazahl. Go wandelt den Wert einer Variable nie von selbst in einen anderen Typ um. Eine Typkonvertierung macht aus einem Wert einen Wert eines anderen Typs, in Go steht sie immer ausdrücklich im Programm.
-- Eine Liste nennt die acht Schritte der Lektion.
+- Unter „Wie die Lektion vorgeht“ sagt ein Satz, dass in jedem Schritt mit Demo zuerst ausprobiert wird, danach erklärt der Text, was der Student gesehen hat, und „Teste dich“ fragt es ab. Darunter nennt eine Liste die acht Schritte der Lektion.
 - Ein gelber Kasten sagt, dass auf der Seite kein Go läuft.
 
 ### Handgriffe
@@ -69,12 +69,12 @@ Reiter: mischen
 
 ### Aufbau der Darstellung
 
-- Der Text erklärt: Beide Operanden müssen denselben Typ haben, auch `int` und `int8` sind verschiedene Typen. Go ist streng typisiert; manche Sprachen wandeln stillschweigend um, das ergibt versteckte Fehler.
-- Der Teil „Die Ausnahme: Literale“ erklärt: Go passt den Typ eines Literals an den anderen Operanden an, wenn der Wert hineinpasst. In `f * 2` rechnet Go mit `2.0`. Den Typ einer Variable passt Go nie an.
-- Unter „Ausprobieren: welche Zeile übersetzt Go?“ steht ein Satz mit den drei Variablen `var a int = 7`, `var k int8 = 3` und `var f float64 = 0.5`. Darunter sieben Knöpfe mit Zeilen: `a + a`, `a + k`, `a + f`, `f * 2`, `k * 2`, `a * 2.5`, `var n int = f`. Zu Beginn ist `a + f` gewählt.
+- Zuerst, gleich unter der Überschrift des Schritts, „Ausprobieren: welche Zeile übersetzt Go?“ mit einer kurzen Einleitung. Darunter steht ein Satz mit den drei Variablen `var a int = 7`, `var k int8 = 3` und `var f float64 = 0.5`. Darunter sieben Knöpfe mit Zeilen: `a + a`, `a + k`, `a + f`, `f * 2`, `k * 2`, `a * 2.5`, `var n int = f`. Zu Beginn ist `a + f` gewählt.
 - Darunter stehen zwei Kästen für die Operanden mit Name und Typ, dazwischen der Operator. Blau ist ein Operand mit einem Typ für ganze Zahlen, grün einer vom Typ `float64`, gestrichelt grau ein Literal.
 - Ein Kasten darunter sagt, ob Go die Zeile übersetzt. Grün umrandet mit Wert und Typ, wenn ja; rot umrandet mit der Meldung des Compilers, wenn nein. Darunter ein Satz mit dem Grund.
 - Die Meldungen, mit Go 1.26 geprüft: `a + k` ergibt `invalid operation: a + k (mismatched types int and int8)`, `a + f` ergibt `invalid operation: a + f (mismatched types int and float64)`, `a * 2.5` ergibt `2.5 (untyped float constant) truncated to int`, `var n int = f` ergibt `cannot use f (variable of type float64) as int value in variable declaration`. `a + a` ergibt 14 vom Typ `int`, `f * 2` ergibt 1 vom Typ `float64`, `k * 2` ergibt 6 vom Typ `int8`.
+- Nach der Demo unter „Gleiche Typen“: Der Text erklärt: Beide Operanden müssen denselben Typ haben, auch `int` und `int8` sind verschiedene Typen. Go ist streng typisiert; manche Sprachen wandeln stillschweigend um, das ergibt versteckte Fehler.
+- Der Teil „Die Ausnahme: Literale“ erklärt: Go passt den Typ eines Literals an den anderen Operanden an, wenn der Wert hineinpasst. In `f * 2` rechnet Go mit `2.0`. Den Typ einer Variable passt Go nie an.
 - Am Ende des Schritts steht der blaue Kasten „Teste dich“ mit zwei Fragen: Übersetzt Go `x * y` mit `x` vom Typ `int16` und `y` vom Typ `int`? Übersetzt Go `y * 3`, und welchen Typ hat das Ergebnis?
 
 ### Handgriffe
@@ -94,11 +94,11 @@ Reiter: konvertierung
 
 ### Aufbau der Darstellung
 
-- Der Text erklärt die Schreibweise `T(x)` und das Beispiel `float64(a)`: Hat `a` den Wert 7, liefert `float64(a)` den Wert 7.0. Eine Typkonvertierung sieht aus wie ein Funktionsaufruf, ist aber keine Anweisung. Sie liefert einen Wert und ändert die Variable nicht.
-- Der Teil „Wert und Typ ausgeben“ erklärt: `fmt.Println` gibt 7.0 als `7` aus. `%v` gibt den Wert aus wie `fmt.Println`, `%T` den Typ. Ein Programmstück zeigt `fmt.Printf("%v %T\n", float64(a), float64(a))` mit der Ausgabe `7 float64`.
-- Unter „Ausprobieren: vier Konvertierungen“ stehen zwei Eingabefelder für `a` und `f` und drei Knöpfe mit Beispielen: a = 7 und f = 2.5, a = 3 und f = 1.1, a = -4 und f = -2.8. Zu Beginn ist a = 7 und f = 2.5.
+- Zuerst, gleich unter der Überschrift des Schritts, „Ausprobieren: vier Konvertierungen“ mit einer kurzen Einleitung. Darunter stehen zwei Eingabefelder für `a` und `f` und drei Knöpfe mit Beispielen: a = 7 und f = 2.5, a = 3 und f = 1.1, a = -4 und f = -2.8. Zu Beginn ist a = 7 und f = 2.5.
 - Darunter eine Tabelle mit vier Zeilen: `float64(a)`, `float64(a) * f`, `int(f)` und `a * int(f)`. Die Spalten: Ausdruck, was Go rechnet, Ausgabe mit `%v`, Ausgabe mit `%T`.
 - Darunter ein gelber Kasten. Weicht `float64(a) * f` vom Ergebnis von Hand ab, nennt er den Rundungsfehler, zum Beispiel 3.3000000000000003 bei 1.1 · 3, mit Link auf die Lektion „Gleitkommazahlen“. Liefern `float64(a) * f` und `a * int(f)` den gleichen Zahlenwert, weil `f` keine Nachkommastellen hat oder `a` den Wert 0, sagt er das. Sonst sagt er, dass die zwei Wege verschiedene Werte liefern, weil `a * int(f)` die Nachkommastellen vorher abschneidet. Zuletzt sagt er, dass `f` seinen Wert behält.
+- Nach der Demo unter „Die Schreibweise T(x)“: Der Text erklärt die Schreibweise `T(x)` und das Beispiel `float64(a)`: Hat `a` den Wert 7, liefert `float64(a)` den Wert 7.0. Eine Typkonvertierung sieht aus wie ein Funktionsaufruf, ist aber keine Anweisung. Sie liefert einen Wert und ändert die Variable nicht.
+- Der Teil „Wert und Typ ausgeben“ erklärt: `fmt.Println` gibt 7.0 als `7` aus. `%v` gibt den Wert aus wie `fmt.Println`, `%T` den Typ. Ein Programmstück zeigt `fmt.Printf("%v %T\n", float64(a), float64(a))` mit der Ausgabe `7 float64`.
 - Am Ende des Schritts steht der blaue Kasten „Teste dich“ mit zwei Fragen zu `m` = 4 und `g` = 0.25: Was gibt `fmt.Printf("%v %T\n", float64(m)*g, float64(m)*g)` aus? Welchen Wert hat `m * int(g)`?
 
 ### Handgriffe
@@ -116,10 +116,10 @@ Reiter: abschneiden
 
 ### Aufbau der Darstellung
 
-- Eine Liste erklärt zwei Fälle: Bei `float64` zu `int` schneidet Go die Nachkommastellen ab, 3.9 wird 3, −3.9 wird −3. Bei `int` zu `int8` behält Go die rechten acht Bits und liest sie im Zweierkomplement, 300 wird 44.
+- Zuerst, gleich unter der Überschrift des Schritts, „Ausprobieren: int(f)“ mit einer kurzen Einleitung. Darunter ein Eingabefeld und ein Regler für `f` und vier Beispiele: 3.9, -3.9, 0.7, 5.0. Darunter ein Zahlenstrahl von −10 bis 10: Ein grüner Punkt ist `f`, ein blauer Ring `int(f)`, ein Pfeil führt vom Punkt zum Ring, immer in Richtung 0. Ein Kasten darunter beschreibt das Ergebnis und nennt bei negativen Werten, was Abrunden ergäbe.
+- Gleich danach „Ausprobieren: int8(n)“: ein Eingabefeld für `n` und vier Beispiele: 100, 250, 300, -129. Darunter eine Zeile mit den rechten 16 Bits von `n`: die linken acht durchgestrichen und grau, die rechten acht grün hinterlegt. Darunter „n = … → int8(n) = …“. Ein Kasten sagt, ob `n` in den Wertebereich von `int8` passt, und erklärt das Ergebnis über das linke Bit. Rot umrandet, wenn sich der Wert ändert.
+- Nach den beiden Demos unter „Was verloren geht“: Eine Liste erklärt zwei Fälle: Bei `float64` zu `int` schneidet Go die Nachkommastellen ab, 3.9 wird 3, −3.9 wird −3. Bei `int` zu `int8` behält Go die rechten acht Bits und liest sie im Zweierkomplement, 300 wird 44.
 - Ein Absatz sagt: Bei einem Literal prüft der Compiler schon beim Übersetzen. `int(3.7)` ergibt `cannot convert 3.7 (untyped float constant) to type int`, `int8(300)` ergibt `constant 300 overflows int8`.
-- Unter „Ausprobieren: int(f)“ ein Eingabefeld und ein Regler für `f` und vier Beispiele: 3.9, -3.9, 0.7, 5.0. Darunter ein Zahlenstrahl von −10 bis 10: Ein grüner Punkt ist `f`, ein blauer Ring `int(f)`, ein Pfeil führt vom Punkt zum Ring, immer in Richtung 0. Ein Kasten darunter beschreibt das Ergebnis und nennt bei negativen Werten, was Abrunden ergäbe.
-- Unter „Ausprobieren: int8(n)“ ein Eingabefeld für `n` und vier Beispiele: 100, 250, 300, -129. Darunter eine Zeile mit den rechten 16 Bits von `n`: die linken acht durchgestrichen und grau, die rechten acht grün hinterlegt. Darunter „n = … → int8(n) = …“. Ein Kasten sagt, ob `n` in den Wertebereich von `int8` passt, und erklärt das Ergebnis über das linke Bit. Rot umrandet, wenn sich der Wert ändert.
 - Am Ende des Schritts steht der blaue Kasten „Teste dich“ mit zwei Fragen: Was liefert `int(f)` bei −0.5? Was liefert `int8(n)` bei 129?
 
 ### Handgriffe
@@ -139,10 +139,10 @@ Reiter: division
 
 ### Aufbau der Darstellung
 
-- Der Text erklärt: Bei zwei `int` teilt `/` ganzzahlig, `7 / 2` ergibt 3. Bei zwei `float64` liefert `/` den rationalen Quotienten, `7.0 / 2.0` ergibt 3.5. Für den rationalen Quotienten zweier `int` konvertiert man beide Operanden. `float64(a) / b` übersetzt Go nicht. `float64(a / b)` ist ein Denkfehler, weil Go zuerst in der Klammer ganzzahlig teilt.
-- Unter „Ausprobieren: drei Rechnungen“ zwei Eingabefelder für `a` und `b` und vier Beispiele: 7 und 2, 10 und 4, 9 und 3, -7 und 2. Zu Beginn 7 und 2.
+- Zuerst, gleich unter der Überschrift des Schritts, „Ausprobieren: drei Rechnungen“ mit einer kurzen Einleitung. Darunter zwei Eingabefelder für `a` und `b` und vier Beispiele: 7 und 2, 10 und 4, 9 und 3, -7 und 2. Zu Beginn 7 und 2.
 - Darunter drei Rechnungen nebeneinander, jede von innen nach außen: `a / b` blau umrandet, `float64(a) / float64(b)` grün, `float64(a / b)` rot, wenn die Division nicht aufgeht, sonst grün. Unter jeder Rechnung stehen Wert und Typ.
 - Ein Kasten darunter erklärt das Ergebnis und nennt, was `fmt.Println` für die drei Werte ausgibt.
+- Nach der Demo unter „Ganzzahlig oder rational“: Der Text erklärt: Bei zwei `int` teilt `/` ganzzahlig, `7 / 2` ergibt 3. Bei zwei `float64` liefert `/` den rationalen Quotienten, `7.0 / 2.0` ergibt 3.5. Für den rationalen Quotienten zweier `int` konvertiert man beide Operanden. `float64(a) / b` übersetzt Go nicht. `float64(a / b)` ist ein Denkfehler, weil Go zuerst in der Klammer ganzzahlig teilt.
 - Am Ende des Schritts steht der blaue Kasten „Teste dich“ mit einer Frage zu 5 und 4.
 
 ### Handgriffe
@@ -160,11 +160,11 @@ Reiter: zeichen
 
 ### Aufbau der Darstellung
 
-- Der Text erklärt: `'A'` steht für die Unicode-Nummer 65, `byte('A')` liefert 65 vom Typ `byte`. `rune` ist ein Alias für `int32`, `byte` für `uint8`, deshalb nennt `%T` `int32` und `uint8`.
-- Der Teil „Von der Nummer zum String“ erklärt `string(rune(n))`: Zuerst wird `n` zu einer `rune`, dann liefert `string(…)` den String mit diesem Zeichen. `string(rune(65))` ergibt `"A"`, nicht `"65"`.
-- Unter „Ausprobieren: eine Nummer, vier Ausdrücke“ ein Eingabefeld für `n` und fünf Beispiele: 65, 90, 48, 32, 252. Zu Beginn 65.
+- Zuerst, gleich unter der Überschrift des Schritts, „Ausprobieren: eine Nummer, vier Ausdrücke“ mit einer kurzen Einleitung. Darunter ein Eingabefeld für `n` und fünf Beispiele: 65, 90, 48, 32, 252. Zu Beginn 65.
 - Darunter eine Tabelle mit vier Zeilen, jede steht für `fmt.Printf("%v %T\n", x, x)`: `n` mit Typ `int`, `byte(n)` mit `uint8`, `rune(n)` mit `int32`, `string(rune(n))` mit dem Zeichen und `string`. Bei einem Steuerzeichen oder dem Leerzeichen steht dort „(nicht sichtbar)“.
 - Ein Kasten darunter nennt das Zeichen in Worten und, wenn es sich als Zeichen schreiben lässt, `byte('…')` mit der Nummer.
+- Nach der Demo unter „Nummer und Zeichen“: Der Text erklärt: `'A'` steht für die Unicode-Nummer 65, `byte('A')` liefert 65 vom Typ `byte`. `rune` ist ein Alias für `int32`, `byte` für `uint8`, deshalb nennt `%T` `int32` und `uint8`.
+- Der Teil „Von der Nummer zum String“ erklärt `string(rune(n))`: Zuerst wird `n` zu einer `rune`, dann liefert `string(…)` den String mit diesem Zeichen. `string(rune(65))` ergibt `"A"`, nicht `"65"`.
 - Am Ende des Schritts steht der blaue Kasten „Teste dich“ mit zwei Fragen: Welchen Wert liefert `byte('a')`? Was gibt `fmt.Println(string(rune(100)))` aus?
 
 ### Handgriffe

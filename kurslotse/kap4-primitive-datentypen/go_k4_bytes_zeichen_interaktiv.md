@@ -11,7 +11,7 @@ Für alle Schritte gilt:
 - Schritt 1 bis 4 und Schritt 6 zeigen dasselbe Byte. Was der Student in einem Schritt einstellt, steht im nächsten wieder da. Zu Beginn hat das Byte den Wert 65, das Bitmuster 0100 0001.
 - Ein Byte steht als acht große Knöpfe da, über jedem Knopf die Wertigkeit. Ein Bit auf 1 ist grün hinterlegt, ein Bit auf 0 ist weiß mit grauer Ziffer.
 - Über den Kurstext hinaus zeigt die Lektion das Zeichen in einfachen Anführungszeichen wie `'A'` und das Verb `%c`. Thomas hat am 2026-11-04 entschieden, dass beide bleiben. Im Text der Schritte steht dazu kein Hinweis, nur der Reiter „Bezug zum Kurstext“ nennt sie unter „Was nicht im Kurstext steht“. `%08b` steht im Kurstext, in Abschnitt 4.3.7.2.1.
-- Jeder Schritt 1 bis 6 hat drei Teile, Thomas am 2026-11-04: zuerst die Unterweisung, dann „Ausprobieren“ mit der Demo, zuletzt der blaue Kasten „Teste dich“ mit Fragen und aufklappbarer Auflösung. Die Fragen in „Teste dich“ nehmen andere Werte als Unterweisung und Demo, damit sie das Verfahren prüfen. Schritt 5 Fallstricke besteht aus vier Programmen mit Auflösung und hat keinen eigenen Kasten.
+- Jeder Schritt 1 bis 6 hat drei Teile, Thomas am 2026-11-04: seit dem Umbau vom 2026-12-09 zuerst „Ausprobieren“ mit der Demo und einer kurzen Einleitung, dann die Unterweisung, zuletzt der blaue Kasten „Teste dich“ mit Fragen und aufklappbarer Auflösung. Die Fragen in „Teste dich“ nehmen andere Werte als Unterweisung und Demo, damit sie das Verfahren prüfen. Schritt 5 Fallstricke besteht aus vier Programmen mit Auflösung und hat keinen eigenen Kasten.
 - Der Kurstext nennt für `fmt.Printf` die Verben `%d`, `%b`, `%o`, `%O`, `%x`, `%X`, `%f`, `%v` und `%q`, das Flag `#` und in Abschnitt 4.3.7.2.1 `%08b` mit Mindestbreite 8 und dem Flag 0, das mit Nullen auffüllt. `%c` nennt er nicht.
 - Auf der Seite läuft kein Go. Der Browser rechnet. Alle Programme, Ausgaben und Meldungen sind mit Go 1.26 nachgeprüft.
 - Welche Aufgaben die Klausur stellt, ist nicht bekannt. Verbindlich sind der Kurstext und Moodle der FernUniversität.
@@ -46,7 +46,7 @@ Reiter: worum
 
 - Zu sehen ist eine Karte mit Text. Eine Demo gibt es hier nicht.
 - Der Text erklärt `byte` als Alias für `uint8` und wann man im Quelltext `byte` und wann `uint8` schreibt. Das steht in Abschnitt 4.3.6, die HTML-Seite nennt den Abschnitt erst im Reiter „Bezug zum Kurstext“.
-- Eine Liste nennt die acht Schritte der Lektion, darunter Schritt 7 „Quiz“. Ein Satz sagt, dass Schritt 1 bis 4 und 6 dasselbe Byte zeigen.
+- Unter „Wie die Lektion vorgeht“ sagt ein Satz, dass in jedem Schritt mit Demo zuerst ausprobiert wird, danach erklärt der Text, was der Student gesehen hat, und „Teste dich“ fragt es ab. Darunter nennt eine Liste die acht Schritte der Lektion, darunter Schritt 7 „Quiz“. Ein Satz sagt, dass Schritt 1 bis 4 und 6 dasselbe Byte zeigen.
 - Ein gelber Kasten sagt, dass auf der Seite kein Go läuft.
 
 ### Handgriffe
@@ -65,12 +65,12 @@ Reiter: bits
 
 ### Aufbau der Darstellung
 
-- Der Text erklärt Wertigkeit und Stellenwert im Binärsystem.
-- Am Ende des Schritts steht der blaue Kasten „Teste dich“ mit zwei Fragen: Welchen Wert hat 0010 1100? Welches Bitmuster hat 129? Unter jeder Frage steht eine aufklappbare „Auflösung“: 44 und 1000 0001.
-- Fünf Knöpfe stellen Beispiele ein: 0000 0000, 0100 0001, 0111 1111, 1000 0000 und 1111 1111.
+- Zuerst, gleich unter der Überschrift des Schritts, „Ausprobieren: ein Byte“ mit einer kurzen Einleitung. Darunter stellen fünf Knöpfe Beispiele ein: 0000 0000, 0100 0001, 0111 1111, 1000 0000 und 1111 1111.
 - Darunter steht das Byte und unter ihm die Rechnung, zum Beispiel „64 + 1 = 65“. Steht kein Bit auf 1, steht dort „Kein Bit steht auf 1, der Wert ist 0“.
 - Darunter steht die Vorrechnung wie bei der schriftlichen Addition, untereinander und rechtsbündig. Jedes Bit hat eine Zeile, vom rechten Bit 0 bis zum linken Bit 7, auch die Bits mit 0: Bit · 2^Stelle = Produkt, zum Beispiel „1 · 2^0 = 1“ und „+ 0 · 2^5 = 0“. Ab der zweiten Zeile steht vorn ein Pluszeichen wie bei der schriftlichen Addition. Zeilen mit einem Bit auf 0 sind grau. Unter einem Summenstrich steht der Wert des Bytes. Thomas am 2026-11-03.
-- Der Schritt endet mit einem Link auf Schritt 3 der Lektion „Speichermodell“.
+- Die Demo endet mit einem Link auf Schritt 3 der Lektion „Speichermodell“.
+- Nach der Demo unter „Bits und Wertigkeit“: Der Text erklärt Wertigkeit und Stellenwert im Binärsystem.
+- Am Ende des Schritts steht der blaue Kasten „Teste dich“ mit zwei Fragen: Welchen Wert hat 0010 1100? Welches Bitmuster hat 129? Unter jeder Frage steht eine aufklappbare „Auflösung“: 44 und 1000 0001.
 
 ### Handgriffe
 
@@ -88,11 +88,11 @@ Reiter: literale
 
 ### Aufbau der Darstellung
 
-- Der Text erklärt Literal und Präfix: `0b` für binär, `0o` für oktal, `0x` für hexadezimal, ohne Präfix dezimal.
+- Zuerst, gleich unter der Überschrift des Schritts, „Ausprobieren: ein Byte, vier Literale“ mit einer kurzen Einleitung. Darunter steht das Byte und darunter eine Tabelle mit den vier Zahlensystemen, Präfix, Basis und dem Literal für das eingestellte Byte, jeweils als Zeile `var b byte = …`. Beim Byte 65 sind das `65`, `0b01000001`, `0o101` und `0x41`. Das binäre Literal steht immer mit acht Ziffern.
+- Nach der Demo unter „Vier Zahlensysteme“: Der Text erklärt Literal und Präfix: `0b` für binär, `0o` für oktal, `0x` für hexadezimal, ohne Präfix dezimal.
 - Ein Satz sagt, dass ein Unterstrich lange Ziffernfolgen gliedern darf, zum Beispiel `0b0100_0001`.
 - Der Teil „Schreibweise und Wert“ erklärt die syntaktische und die semantische Ebene, ohne den Kurstext zu nennen (sie stammt aus Abschnitt 4.3.3), mit dem Beispiel des Kurstexts: `123` und `0x7b` sind zwei Literale mit demselben Wert. Im Speicher steht nur das Bitmuster, Go merkt sich die Schreibweise nicht.
 - Am Ende des Schritts steht der blaue Kasten „Teste dich“ mit einer Frage: Welche der Zeilen `var b byte = 0x42`, `0o102`, `0x66` oder `0b01000010` gibt `b` nicht den Wert 66? Die Auflösung: `0x66`, das ist 102.
-- Unter „Ausprobieren: ein Byte, vier Literale“ steht das Byte und darunter eine Tabelle mit den vier Zahlensystemen, Präfix, Basis und dem Literal für das eingestellte Byte, jeweils als Zeile `var b byte = …`. Beim Byte 65 sind das `65`, `0b01000001`, `0o101` und `0x41`. Das binäre Literal steht immer mit acht Ziffern.
 
 ### Handgriffe
 
@@ -109,11 +109,10 @@ Reiter: wertebereich
 
 ### Aufbau der Darstellung
 
-- Der Text erklärt: 2^8 = 256 Bitmuster, kein Vorzeichen, also 0 bis 255. Eine Tabelle zeigt `byte` und `uint8` mit 8 Bit, kleinstem Wert 0000 0000 und größtem Wert 1111 1111.
-- Der Teil „Überlauf“ mit der Meldung des Compilers zu `var b byte = 256` steht vor der Demo.
-- Unter „Ausprobieren: über den Rand hinaus“ vier Knöpfe: „b = b + 1“, „b = b - 1“ und zwei Beispiele, 254 und 1.
+- Zuerst, gleich unter der Überschrift des Schritts, „Ausprobieren: über den Rand hinaus“ mit einer kurzen Einleitung. Darunter vier Knöpfe: „b = b + 1“, „b = b - 1“ und zwei Beispiele, 254 und 1.
 - Darunter steht das Byte, darunter „b = …“ mit dem Wert.
 - Ein Kasten darunter beschreibt die letzte Rechnung. Er ist grün umrandet, wenn das Ergebnis in acht Bits passt, und rot bei einem Überlauf. Vor der ersten Rechnung bittet er, eine der Rechnungen zu wählen.
+- Nach der Demo unter „Der Wertebereich“: Der Text erklärt: 2^8 = 256 Bitmuster, kein Vorzeichen, also 0 bis 255. Eine Tabelle zeigt `byte` und `uint8` mit 8 Bit, kleinstem Wert 0000 0000 und größtem Wert 1111 1111.
 - Der Teil „Überlauf“ erklärt: Es bleiben nur die acht rechten Bits übrig, 255 + 1 wird 0, 0 − 1 wird 255. Go meldet das nicht.
 - Danach steht die Meldung des Compilers zu `var b byte = 256`: `cannot use 256 (untyped int constant) as byte value in variable declaration (overflows)`. Ein Literal prüft der Compiler beim Übersetzen, eine Rechnung mit einer Variable findet erst beim Lauf statt.
 - Am Ende des Schritts steht der blaue Kasten „Teste dich“ mit einer Frage: `b` hat den Wert 254, was ergibt `b = b + 3`? Die Auflösung: 1, denn 257 − 256 = 1.
@@ -135,13 +134,13 @@ Reiter: zeichen
 
 ### Aufbau der Darstellung
 
-- Der Text erklärt ASCII mit 128 Zeichen und den Nummern 0 bis 127. Go verwendet Unicode, dessen erste 128 Nummern mit ASCII übereinstimmen.
+- Zuerst, gleich unter der Überschrift des Schritts, „Ausprobieren: welches Zeichen“ mit einer kurzen Einleitung. Darunter stellen sechs Knöpfe Beispiele ein: `'A'`, `'B'`, `'Z'`, `'a'`, `'0'` und `' '`.
+- Darunter steht das Byte und ein Kasten mit vier Zeilen: Nummer, Zeichen in Worten, was `fmt.Println(b)` ausgibt und was `fmt.Printf("%c", b)` ausgibt.
+- Bei den Nummern 0 bis 31 und 127 nennt der Kasten ein Steuerzeichen aus ASCII, bei 9 den Tabulator und bei 10 den Zeilenumbruch. Ab 128 nennt er ein Zeichen aus Unicode, nicht aus ASCII, zum Beispiel È bei 200. `%c` gibt dann das Unicode-Zeichen mit dieser Nummer aus. Von 128 bis 159 sind das Steuerzeichen.
+- Nach der Demo unter „Zeichen als Nummern“: Der Text erklärt ASCII mit 128 Zeichen und den Nummern 0 bis 127. Go verwendet Unicode, dessen erste 128 Nummern mit ASCII übereinstimmen.
 - Eine Tabelle nennt sechs Zeichen mit Nummer und Bitmuster: Leerzeichen 32, `0` 48, `A` 65, `Z` 90, `a` 97, `z` 122.
 - Ein Satz sagt: Zwischen einem Großbuchstaben und dem zugehörigen Kleinbuchstaben liegen immer 32, das ist das Bit mit der Wertigkeit 32.
 - Der Teil „Das Zeichen im Quelltext“ erklärt: `'A'` steht für die Nummer 65, `var b byte = 'A'` gibt `b` den Wert 65. Im Kurstext hat im String `"Abo"` das erste Byte den Wert 65, das steht in Abschnitt 4.6.2.1, die HTML-Seite nennt den Abschnitt hier nicht. `fmt.Println(b)` gibt 65 aus, das Zeichen gibt `fmt.Printf` mit `%c` aus. `'A'` und `%c` stehen nicht im Kurstext, die HTML-Seite sagt das hier nicht.
-- Sechs Knöpfe stellen Beispiele ein: `'A'`, `'B'`, `'Z'`, `'a'`, `'0'` und `' '`.
-- Darunter steht das Byte und ein Kasten mit vier Zeilen: Nummer, Zeichen in Worten, was `fmt.Println(b)` ausgibt und was `fmt.Printf("%c", b)` ausgibt.
-- Bei den Nummern 0 bis 31 und 127 nennt der Kasten ein Steuerzeichen aus ASCII, bei 9 den Tabulator und bei 10 den Zeilenumbruch. Ab 128 nennt er ein Zeichen aus Unicode, nicht aus ASCII, zum Beispiel È bei 200. `%c` gibt dann das Unicode-Zeichen mit dieser Nummer aus. Von 128 bis 159 sind das Steuerzeichen.
 - Am Ende des Schritts steht der blaue Kasten „Teste dich“ mit einer Frage: Welche Nummer hat der Buchstabe g? Die Auflösung: 103, über 97 + 6 oder über G mit 71 + 32.
 
 ### Handgriffe
@@ -181,11 +180,11 @@ Reiter: ausgabe
 
 ### Aufbau der Darstellung
 
-- Der Text erklärt: `fmt.Println` gibt ein Byte dezimal aus, für eine andere Darstellung nimmt man `fmt.Printf` und ein Verb.
-- Am Ende des Schritts steht der blaue Kasten „Teste dich“ mit einer Frage: `b` hat den Wert 5, was gibt `fmt.Printf("%b", b)` aus? Die Auflösung: `101`, mit `%08b` `00000101`.
-- Unter „Ausprobieren: ein Byte, acht Verben“ steht das Byte.
+- Zuerst, gleich unter der Überschrift des Schritts, „Ausprobieren: ein Byte, acht Verben“ mit einer kurzen Einleitung. Darunter steht das Byte.
 - Eine Tabelle zeigt acht Verben mit Erklärung und der Ausgabe für das eingestellte Byte: `%d`, `%b`, `%08b`, `%o`, `%x`, `%X`, `%#x` und `%c`. Die dritte Spalte heißt „Ausgabe für b“. Beim Byte 65 sind die Ausgaben 65, 1000001, 01000001, 101, 41, 41, 0x41 und A.
 - Ein Link führt zur Lektion „Formatierte Ausgabe mit fmt.Printf“.
+- Nach der Demo unter „Println und Printf“: Der Text erklärt: `fmt.Println` gibt ein Byte dezimal aus, für eine andere Darstellung nimmt man `fmt.Printf` und ein Verb.
+- Am Ende des Schritts steht der blaue Kasten „Teste dich“ mit einer Frage: `b` hat den Wert 5, was gibt `fmt.Printf("%b", b)` aus? Die Auflösung: `101`, mit `%08b` `00000101`.
 
 ### Handgriffe
 

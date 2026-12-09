@@ -11,7 +11,7 @@ Für alle Schritte gilt:
 - Init- und Post-Anweisung sind einfache Anweisungen. `var` ist in der Init-Anweisung nicht erlaubt, eine kurze Variablendeklaration nicht in der Post-Anweisung. Um die for-Klausel stehen keine runden Klammern.
 - Die Laufvariable entsteht in der Init-Anweisung und gilt nur in der for-Anweisung, also in der for-Klausel und im Schleifenrumpf. Hinter der Schleife gibt es sie nicht mehr.
 - Die Lektion verwendet eigene Beispiele statt Listing 5.6. Das Listing mit den Quadratzahlen nennt nur der Reiter „Bezug zum Kurstext“. Es steht ausführlich in der älteren Lektion „for-Anweisung mit for-Klausel in Go“.
-- Jeder Schritt 1 bis 5 hat drei Teile: zuerst die Unterweisung, dann „Ausprobieren“ mit der Demo, zuletzt der blaue Kasten „Teste dich“ mit zwei Fragen und aufklappbarer Auflösung. Die Fragen nehmen andere Werte als Unterweisung und Demo.
+- Jeder Schritt 1 bis 5 hat drei Teile: seit dem Umbau vom 2026-12-09 zuerst „Ausprobieren“ mit der Demo und einer kurzen Einleitung, dann die Unterweisung, zuletzt der blaue Kasten „Teste dich“ mit zwei Fragen und aufklappbarer Auflösung. Die Fragen nehmen andere Werte als Unterweisung und Demo.
 - Die Programme verwenden nur, was bis zu dieser Lektion eingeführt ist: Variablen, Konstanten, Zuweisungen, `if`, `switch` und beide Formen von `for`. `break` kommt erst in der nächsten Lektion. Die Schleife ohne Schleifenbedingung zeigt die Seite deshalb nur als Text, nicht als Programm.
 - Auf der Seite läuft kein Go. Der Browser rechnet. Alle Programme, Ausgaben und Meldungen sind mit Go 1.26 nachgeprüft. Die Demos zeigen Meldungen des Compilers ohne Zeilen- und Spaltennummer.
 - `for … range` kommt in dieser Lektion nicht vor. Der Kurstext behandelt diese dritte Art der for-Anweisung erst in Abschnitt 6.2.
@@ -52,7 +52,7 @@ Reiter: worum
 - Der Text sagt: Viele Schleifen zählen, sie haben einen Startwert, einen festen Schritt und einen Zielwert. In der for-Anweisung mit Bedingung stehen diese drei Teile an drei Stellen.
 - Der erste Codeblock zeigt `i := 1`, `for i <= 5 {`, `fmt.Println(i * 10)`, `i++`, `}`. Der zweite zeigt die gleiche Schleife mit for-Klausel: `for i := 1; i <= 5; i++ {`. Beide geben 10, 20, 30, 40 und 50 aus.
 - Am Ende der Lektion gibt das eigene Programm Fläche und Umfang für die Radien 1 bis 10 als Tabelle aus.
-- Eine Liste nennt die sieben Schritte der Lektion.
+- Unter „Wie die Lektion vorgeht“ sagt ein Satz, dass in jedem Schritt mit Demo zuerst ausprobiert wird, danach erklärt der Text, was der Student gesehen hat, und „Teste dich“ fragt es ab. Darunter nennt eine Liste die sieben Schritte der Lektion.
 - Ein gelber Kasten sagt, dass auf der Seite kein Go läuft.
 
 ### Handgriffe
@@ -71,10 +71,10 @@ Reiter: form
 
 ### Aufbau der Darstellung
 
-- Ein Codeblock zeigt das Schema `for Init-Anweisung; Schleifenbedingung; Post-Anweisung {` mit dem Schleifenrumpf.
+- Zuerst, gleich unter der Überschrift des Schritts, „Ausprobieren: die Teile finden“ mit einer kurzen Einleitung. Darin vier Knöpfe: Init-Anweisung, Schleifenbedingung, Schleifenrumpf, Post-Anweisung. Links steht das Programm mit Bedingung, rechts das mit for-Klausel, beide mit Zeilennummern. Der gewählte Teil ist in beiden gelb markiert. Ein Kasten darunter erklärt den Teil und sagt, wo er links und rechts steht.
+- Nach der Demo unter „Drei Teile“: Ein Codeblock zeigt das Schema `for Init-Anweisung; Schleifenbedingung; Post-Anweisung {` mit dem Schleifenrumpf.
 - Eine Liste erklärt die drei Teile am Beispiel `i := 1`, `i <= 5` und `i++`. „Init“ ist die Kurzform von „initial“, „Post“ bedeutet „danach“. Die Variable aus der Init-Anweisung heißt Laufvariable, manchmal Kontrollvariable.
 - Unter „Was Go an der for-Klausel verlangt“ drei Regeln mit Meldungen des Compilers: `var` in der Init-Anweisung (`syntax error: var declaration not allowed in for initializer`), kurze Variablendeklaration in der Post-Anweisung (`syntax error: cannot declare in post statement of for loop`), runde Klammern wie in Java und C (`syntax error: unexpected :=, expected )`). Ein Link führt zu Schritt 5 der Lektion „Zuweisungen“, den einfachen Anweisungen.
-- Unter „Ausprobieren: die Teile finden“ vier Knöpfe: Init-Anweisung, Schleifenbedingung, Schleifenrumpf, Post-Anweisung. Links steht das Programm mit Bedingung, rechts das mit for-Klausel, beide mit Zeilennummern. Der gewählte Teil ist in beiden gelb markiert. Ein Kasten darunter erklärt den Teil und sagt, wo er links und rechts steht.
 - Am Ende der blaue Kasten „Teste dich“: Welche Teile hat `for k := 10; k > 0; k -= 3 {`? `k := 10`, `k > 0`, `k -= 3`, Ausgabe 10, 7, 4, 1. Übersetzt Go `for n := 0; n < 4; m := n {`? Nein, `syntax error: cannot declare in post statement of for loop`.
 
 ### Handgriffe
@@ -92,11 +92,11 @@ Reiter: ablauf
 
 ### Aufbau der Darstellung
 
-- Eine Liste sagt, wann die drei Teile laufen: Init-Anweisung einmal am Anfang, Schleifenbedingung vor jedem Durchlauf, Post-Anweisung nach jedem Durchlauf.
-- Zwei Folgerungen: Die Schleifenbedingung wird einmal öfter geprüft, als der Schleifenrumpf läuft. Die Post-Anweisung läuft auch nach dem letzten Durchlauf, bei `for i := 1; i <= 5; i++` hat `i` am Ende den Wert 6.
-- Unter „Ausprobieren: Zeile für Zeile“ drei Programme: „aufwärts bis 4“ mit `for i := 1; i <= 4; i++ {`, „abwärts ab 3“ mit `for i := 3; i >= 1; i-- {` und „Bedingung sofort falsch“ mit `for i := 5; i <= 4; i++ {`. Alle haben die Zeilen `summe := 0`, die for-Zeile, `summe += i`, `fmt.Println(i, summe)`, `}` und `fmt.Println("Summe:", summe)`. Ausgaben: `1 1`, `2 3`, `3 6`, `4 10`, `Summe: 10`; `3 3`, `2 5`, `1 6`, `Summe: 6`; nur `Summe: 0`.
+- Zuerst, gleich unter der Überschrift des Schritts, „Ausprobieren: Zeile für Zeile“ mit einer kurzen Einleitung. Darin drei Programme: „aufwärts bis 4“ mit `for i := 1; i <= 4; i++ {`, „abwärts ab 3“ mit `for i := 3; i >= 1; i-- {` und „Bedingung sofort falsch“ mit `for i := 5; i <= 4; i++ {`. Alle haben die Zeilen `summe := 0`, die for-Zeile, `summe += i`, `fmt.Println(i, summe)`, `}` und `fmt.Println("Summe:", summe)`. Ausgaben: `1 1`, `2 3`, `3 6`, `4 10`, `Summe: 10`; `3 3`, `2 5`, `1 6`, `Summe: 6`; nur `Summe: 0`.
 - Darunter das Programm mit Zeilennummern, die Knöpfe „Nächster Schritt“, „Einen Schritt zurück“ und „Von vorn“, die Variablen `summe` und `i` als blaue Kästen, zwei gestrichelte Kästen „Prüfungen“ und „Durchläufe“, ein Kasten mit dem Text zum Schritt und die Ausgabe.
 - Hinter Zeile 2 steht ein Schild mit dem Teil der for-Klausel, der gerade läuft: grau für Init- und Post-Anweisung, grün oder rot für das Ergebnis der Schleifenbedingung. Der Kasten `i` erscheint mit der Init-Anweisung und verschwindet hinter der Schleife.
+- Nach der Demo unter „Wann welcher Teil läuft“: Eine Liste sagt, wann die drei Teile laufen: Init-Anweisung einmal am Anfang, Schleifenbedingung vor jedem Durchlauf, Post-Anweisung nach jedem Durchlauf.
+- Zwei Folgerungen: Die Schleifenbedingung wird einmal öfter geprüft, als der Schleifenrumpf läuft. Die Post-Anweisung läuft auch nach dem letzten Durchlauf, bei `for i := 1; i <= 5; i++` hat `i` am Ende den Wert 6.
 - Am Ende der blaue Kasten „Teste dich“: Bei `for i := 0; i < 6; i++` wird die Bedingung siebenmal geprüft, der Rumpf läuft sechsmal. `s := 1`, dreimal `s *= 2` in der Schleife, Ausgabe 8.
 
 ### Handgriffe
@@ -114,10 +114,10 @@ Reiter: varianten
 
 ### Aufbau der Darstellung
 
-- Eine Liste zeigt: ab 0 mit `for i := 0; i < 5; i++`, rückwärts mit `for i := 5; i >= 1; i--`, andere Schrittweiten mit `i += 2` oder `i *= 3`.
+- Zuerst, gleich unter der Überschrift des Schritts, „Ausprobieren: Schleifen im Vergleich“ mit einer kurzen Einleitung. Darin acht Knöpfe: „von 1 bis 5“, „von 0 bis 4“, „rückwärts“, „Schrittweite 2“ (0 bis 10), „mal 3“ (1, 3, 9, 27, 81), „zwei Laufvariablen“ (`0 10`, `1 7`, `2 4`), „ohne Init-Anweisung“ (1 bis 5, danach `danach: 6`), „ohne Init- und Post-Anweisung“ (1 bis 5). Darunter das Programm, die Zahl der Schleifendurchläufe, die Ausgabe und eine Erklärung.
+- Nach der Demo unter „Zählen“: Eine Liste zeigt: ab 0 mit `for i := 0; i < 5; i++`, rückwärts mit `for i := 5; i >= 1; i--`, andere Schrittweiten mit `i += 2` oder `i *= 3`.
 - Unter „Zwei Laufvariablen“: `for i, j := 0, 10; i < j; i, j = i+1, j-3 {`. Kurze Variablendeklaration und Tupel-Zuweisung sind je eine einfache Anweisung.
 - Unter „Teile weglassen“: ohne Init-Anweisung `for ; i <= 5; i++ {`, ohne Init- und Post-Anweisung `for ; i <= 5; {`, ohne die Semikolons entsteht die for-Anweisung mit Bedingung. Ohne Schleifenbedingung `for i := 1; ; i++ {`, ohne alle drei Teile `for {`, Go setzt `true` ein, die Schleife läuft endlos, beenden kann sie `break` aus der nächsten Lektion. Go hat im Grunde nur eine Schleife.
-- Unter „Ausprobieren: Schleifen im Vergleich“ acht Knöpfe: „von 1 bis 5“, „von 0 bis 4“, „rückwärts“, „Schrittweite 2“ (0 bis 10), „mal 3“ (1, 3, 9, 27, 81), „zwei Laufvariablen“ (`0 10`, `1 7`, `2 4`), „ohne Init-Anweisung“ (1 bis 5, danach `danach: 6`), „ohne Init- und Post-Anweisung“ (1 bis 5). Darunter das Programm, die Zahl der Schleifendurchläufe, die Ausgabe und eine Erklärung.
 - Am Ende der blaue Kasten „Teste dich“: `for i := 10; i > 0; i -= 4` gibt 10, 6, 2 aus. Die Zahlen 3, 6, 9, 12 gibt `for i := 3; i <= 12; i += 3 {` aus.
 
 ### Handgriffe
@@ -134,14 +134,14 @@ Reiter: fallstricke
 
 ### Aufbau der Darstellung
 
-- Eine Liste nennt vier Fehler: die Laufvariable nach der Schleife (Link auf Schritt 3 der Lektion „Variablen“), um eins daneben (off-by-one error), eine Gleitkommazahl als Laufvariable (Link auf Schritt 7 der Lektion „Gleitkommazahlen“), Komma statt Semikolon.
-- Unter „Ausprobieren: was Go dazu sagt“ fünf Knöpfe:
+- Zuerst, gleich unter der Überschrift des Schritts, „Ausprobieren: was Go dazu sagt“ mit einer kurzen Einleitung. Darin fünf Knöpfe:
   - „i nach der Schleife“: `fmt.Println(i, summe)` hinter der Schleife. Meldung `undefined: i`.
   - „um eins daneben“: `for i := 1; i < 10; i++` für zehn gewünschte Zeilen. Ausgabe nur 1 bis 9.
   - „Gleitkommazahl als Zähler“: `for x := 0.0; x < 1.0; x += 0.1`. Elf Zeilen statt zehn, darunter `0.30000000000000004` und zuletzt `0.9999999999999999`. Mit `x != 1.0` würde die Schleife nie enden.
   - „Zehntel richtig zählen“: ganzzahlige Laufvariable `i` von 0 bis 9 und `var x float64 = float64(i) / 10`. Ausgabe 0, 0.1 bis 0.9.
   - „Komma statt Semikolon“: `for i := 1, i <= 3, i++ {`. Meldung `syntax error: unexpected ++, expected {`.
 - Darunter das Programm mit der gelb markierten Zeile, die Ausgabe oder Meldung und eine Erklärung.
+- Nach der Demo unter „Vier Fehler“: Eine Liste nennt vier Fehler: die Laufvariable nach der Schleife (Link auf Schritt 3 der Lektion „Variablen“), um eins daneben (off-by-one error), eine Gleitkommazahl als Laufvariable (Link auf Schritt 7 der Lektion „Gleitkommazahlen“), Komma statt Semikolon.
 - Am Ende der blaue Kasten „Teste dich“: `for i := 0; i <= 7; i++` läuft achtmal, für sieben Durchläufe `i < 7` oder Start bei 1. `for x := 0.0; x <= 0.3; x += 0.1` gibt nur 0, 0.1 und 0.2 aus.
 
 ### Handgriffe
@@ -160,13 +160,13 @@ Reiter: praxis
 
 ### Aufbau der Darstellung
 
-- Eine Liste nennt fünf Faustregeln: zählen mit der for-Klausel, wenn die Zahl der Durchläufe feststeht, sonst die for-Anweisung mit Bedingung; Startwert und Vergleich gehören zusammen, ab 0 mit `<` oder ab 1 mit `<=`, in Go meist ab 0; die Laufvariable ändert nur die Post-Anweisung; wer rückwärts zählt, ändert alle drei Teile; kurze Namen wie `i`, `j`, `k`, für einen Radius auch `r`.
-- Unter „Ausprobieren: welche Schleife?“ vier Aufgaben und darunter Knöpfe für die Möglichkeiten:
+- Zuerst, gleich unter der Überschrift des Schritts, „Ausprobieren: welche Schleife?“ mit einer kurzen Einleitung. Darin vier Aufgaben und darunter Knöpfe für die Möglichkeiten:
   - „Zehnmal etwas ausgeben“: `for i := 0; i < 10; i++ {` (empfohlen), `for i := 1; i <= 10; i++ {` (auch gut), `for i := 1; i < 10; i++ {` (falsch, nur neun Durchläufe), `for i := 0; i <= 10; i++ {` (falsch, elf Durchläufe).
   - „Von 10 bis 1 herunterzählen“: `for i := 10; i >= 1; i-- {` (empfohlen), `for i := 10; i <= 1; i-- {` (falsch, kein Durchlauf).
   - „Die Zahlen 1, 3 und 5 ausgeben“: `for i := 1; i <= 5; i += 2 {` (empfohlen), Einerschritte mit zusätzlichem `i++` im Rumpf (unübersichtlich).
   - „Halbieren, bis die Zahl höchstens 1 ist“: `for n > 1 {` mit `n /= 2` (empfohlen), `for i := 0; n > 1; i++ {` (unpassend, `i` wird nicht gebraucht).
 - Darunter „Übersetzt Go: ja“, die Einschätzung und eine Erklärung. Go übersetzt alle Möglichkeiten. Die Einschätzung ist eine Faustregel der Seite, keine Meldung von Go.
+- Nach der Demo unter „Faustregeln“: Eine Liste nennt fünf Faustregeln: zählen mit der for-Klausel, wenn die Zahl der Durchläufe feststeht, sonst die for-Anweisung mit Bedingung; Startwert und Vergleich gehören zusammen, ab 0 mit `<` oder ab 1 mit `<=`, in Go meist ab 0; die Laufvariable ändert nur die Post-Anweisung; wer rückwärts zählt, ändert alle drei Teile; kurze Namen wie `i`, `j`, `k`, für einen Radius auch `r`.
 - Am Ende der blaue Kasten „Teste dich“: Die Schleife mit `i += 3` im Rumpf schreibt man als `for i := 0; i <= 8; i += 4`, beide geben 0, 4, 8 aus. Ein Kontostand mit 3 Prozent Zinsen bis über 1000 Euro: for-Anweisung mit Bedingung, weil die Zahl der Jahre nicht feststeht.
 
 ### Handgriffe
@@ -215,7 +215,7 @@ Reiter: ausprobieren
   - „Radien in Zehnteln“: `for r := 1; r <= 10; r++` und `float64(r) / 10`, Ausgabe mit `%6.1f`. Von `   0.1    0.031    0.628` bis `   1.0    3.142    6.283`.
   - „Radius als int“: `pi * r * r` mit `r` vom Typ `int`. Go übersetzt das Programm nicht und meldet in Zeile 9 `pi (untyped float constant 3.14159) truncated to int` und in Zeile 10 `2 * pi (untyped float constant 6.28318) truncated to int`.
 - Im Editorlotsen lässt sich das Programm ändern und ausführen. Auf GitHub Pages zeigt der Kasten das Programm und die festgehaltene Ausgabe, dazu die Knöpfe „Diese Lektion im Editorlotsen öffnen“ und „Dieses Programm kopieren“.
-- Unter „Nächste Schritte“ stehen: die nächste Lektion „Die break-Anweisung“, die ältere Lektion „for-Anweisung mit for-Klausel in Go“ als Vertiefung und das Quiz „for-Anweisung mit for-Klausel“.
+- Unter „Nächste Schritte“ stehen: die nächste Lektion „Die break-Anweisung“, die ältere Lektion „for-Anweisung mit for-Klausel in Go“ als Vertiefung, das Quiz „for-Anweisung mit for-Klausel“ und unter „In Kapitel 6“ der Vorverweis auf die Lektion „Arrays in Go“, Schritt 3: Dort läuft der Index der for-Klausel durch die Elemente eines Arrays.
 
 ### Handgriffe
 

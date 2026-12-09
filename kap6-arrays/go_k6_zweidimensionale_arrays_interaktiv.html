@@ -1,0 +1,841 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="abschnitt" content="6.3">
+  <title>Zweidimensionale Arrays in Go</title>
+  <link rel="stylesheet" href="../stil.css">
+  <style>
+    :root { --bg:#f7f9fc;--card:#fff;--text:#1f2937;--muted:#4b5563;--line:#e5e7eb;--accent:#0f766e;--an:#0f766e;--an-bg:#d1fae5;--neu:#1e40af;--neu-bg:#dbeafe;--rot:#dc2626;--highlight:#fef3c7;--aktiv:#fbbf24; }
+    .container { max-width:1200px; }
+    .hero p { opacity:.96; }
+    h3 { margin:18px 0 8px; }
+    code { color:inherit;font-family:Consolas,"Courier New",monospace;font-size:.92rem; }
+    pre { margin:10px 0;background:#1e293b;color:#e2e8f0;border-radius:8px;padding:14px;font-family:Consolas,monospace;font-size:.95rem;line-height:1.5;white-space:pre;overflow-x:auto; }
+    .hinweis { margin:12px 0; }
+    .frage { border-left:4px solid #1e40af;background:#eff6ff;border-radius:8px;padding:12px 14px;margin:12px 0; }
+    .frage ol { margin:6px 0 0; }
+    .frage li { margin:6px 0; }
+    button { border:1px solid var(--line);border-radius:8px;padding:9px 14px;font-weight:600;cursor:pointer;font-size:.95rem;background:#f3f4f6;color:#111827;font-family:inherit; }
+    button:hover { background:#e5e7eb; }
+    button.aktiv { background:var(--accent);color:#fff;border-color:var(--accent); }
+    button.wahl.gewaehlt { background:var(--an-bg);border-color:var(--an); }
+    button:disabled { opacity:.5;cursor:default; }
+    button.code { font-family:Consolas,monospace;white-space:pre;text-align:left; }
+    button:focus-visible,a:focus-visible,input:focus-visible { outline:2px solid var(--accent);outline-offset:2px; }
+    .zeile { display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0; }
+    .tabellenrahmen { overflow-x:auto; }
+    table.text { margin:12px 0;font-size:.95rem; }
+    table.text th,table.text td { vertical-align:top; }
+    table.text th { font-weight:600; }
+    table.text td code { white-space:nowrap; }
+    table.zahlen td,table.zahlen th { text-align:center; }
+    table.zahlen td:first-child,table.zahlen th:first-child { text-align:left; }
+    .legende { color:var(--muted);font-size:.88rem;margin-top:8px; }
+    .konsole { background:#111827;color:#f9fafb;border-radius:8px;padding:10px 14px;font-family:Consolas,"Courier New",monospace;white-space:pre;overflow-x:auto;min-height:1.6em;margin:8px 0; }
+    .unterschrift { font-weight:600;margin:10px 0 0; }
+    .auskunft { border-left:4px solid var(--accent);background:#f0fdfa;border-radius:8px;padding:12px 14px;margin:12px 0; }
+    .auskunft p { margin:0 0 6px; } .auskunft p:last-child { margin-bottom:0; }
+    .feld { display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:12px 0;padding:12px 14px;background:#f8fafc;border:1px solid var(--line);border-radius:8px;font-size:.95rem; }
+    .feld .was { color:var(--muted); }
+    .feld .wie { font-family:Consolas,"Courier New",monospace;font-weight:600;white-space:pre-wrap;overflow-wrap:anywhere; }
+    .feld .wie.fehler { color:#b91c1c; }
+
+    /* Ein zweidimensionales Array als Gitter: oben der Index der Spalte, links der Index der Zeile.
+       Gelb: das Element, um das es gerade geht. Hellblau: die Zeile oder Spalte der äußeren Schleife. */
+    .matrixrahmen { overflow-x:auto; }
+    .matrix { display:inline-grid;gap:6px;margin:12px 0;align-items:center; }
+    .matrix .kopf { font-family:Consolas,monospace;font-size:.85rem;color:var(--muted);text-align:center;padding:0 4px;white-space:nowrap; }
+    .matrix .kopf.name { font-weight:700;color:#111827;font-size:.95rem; }
+    .matrix .wert { min-width:50px;padding:10px 6px;text-align:center;font-family:Consolas,"Courier New",monospace;font-size:1.1rem;font-weight:700;background:#fff;color:#111827;border:2px solid var(--neu);border-radius:8px; }
+    .matrix button.wert { cursor:pointer; }
+    .matrix .wert.reihe { background:var(--neu-bg); }
+    .matrix .wert.dran { background:var(--highlight);border-color:var(--aktiv); }
+    .matrix .leer { color:var(--muted);font-size:.92rem; }
+
+    /* Programm mit Zeilennummern. Grüner Strich: Die Zeile ist schon gelaufen. Gelb: Hier steht der Lauf. */
+    .programm { margin:12px 0;background:#1e293b;border-radius:8px;padding:10px 0;font-family:Consolas,"Courier New",monospace;font-size:1rem;line-height:1.7;list-style:none;overflow-x:auto; }
+    .programm li { margin:0;padding:1px 14px 1px 0;color:#e2e8f0;border-left:4px solid transparent;white-space:pre; }
+    .programm li .nr { display:inline-block;width:2.6em;padding-right:.9em;text-align:right;color:#64748b;user-select:none; }
+    .programm li.war { border-left-color:#34d399; }
+    .programm li.aktuell { background:#334155;border-left-color:var(--aktiv);font-weight:700; }
+    .programm .marke { display:inline-block;margin-left:1.2em;padding:0 8px;border-radius:999px;font-size:.82rem;font-weight:700;line-height:1.6;font-family:"Segoe UI",system-ui,sans-serif; }
+    .programm .marke.wahr { background:#bbf7d0;color:#14532d; }
+    .programm .marke.falsch { background:#fecaca;color:#7f1d1d; }
+    .programm .marke.offen { background:#475569;color:#e2e8f0; }
+
+    /* Die Variablen als Kästen. Gelb: im letzten Schritt geändert. */
+    .speicher { display:flex;flex-wrap:wrap;gap:10px;margin:12px 0;min-height:2.6em;align-items:center; }
+    .speicher .kasten { min-width:110px;display:flex;justify-content:space-between;gap:14px;background:#fff;border:2px solid var(--neu);border-radius:8px;padding:8px 12px;font-family:Consolas,"Courier New",monospace;font-size:1.05rem; }
+    .speicher .kasten.neu { background:var(--highlight);border-color:var(--aktiv); }
+    .speicher .kasten b { font-weight:700; }
+    .speicher .leer { color:var(--muted);font-size:.92rem; }
+
+    /* Quiz */
+    .qfrage { border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:12px 0;background:#fff; }
+    .qfrage h3 { margin:0 0 8px;font-size:1rem; }
+    .qwahl { display:grid;gap:6px; }
+    .qwahl button { text-align:left;font-weight:400; }
+    .qwahl button.richtig { background:var(--an-bg);border-color:var(--an); }
+    .qwahl button.falsch { background:#fef2f2;border-color:var(--rot); }
+    .qloesung { margin-top:8px;padding:8px 12px;border-radius:8px;background:#f8fafc;border-left:4px solid var(--accent); }
+    @media (max-width:600px) {
+      table.text th,table.text td { padding:6px 6px; }
+      .feld { grid-template-columns:1fr;gap:2px; }
+      .feld .was { margin-top:6px; }
+      .programm { font-size:.92rem; }
+      .programm li .nr { width:2em;padding-right:.6em; }
+      .programm .marke { margin-left:.6em; }
+      .matrix { gap:4px; }
+      .matrix .lang { display:none; }
+      .matrix .kopf { padding:0 2px; }
+      .matrix .wert { min-width:34px;padding:8px 2px;font-size:.95rem; }
+    }
+
+    /* Reiter und Stufen: sichtbar ist immer nur eine Stufe */
+    .tabs { display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px; }
+    .tab:hover { background:#ecfdf5; }
+    .tab.active { background:var(--accent);color:#fff;border-color:var(--accent); }
+    .stufe { display:none; }
+    .stufe.active { display:block; }
+    .nav { display:flex;justify-content:space-between;gap:10px;margin:6px 0 18px; }
+    .zurueck { display:inline-block;margin:4px 0 24px;color:var(--muted);font-size:.95rem; }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <div class="hero">
+    <h1>Zweidimensionale Arrays in Go</h1>
+    <p>Ein zweidimensionales Array ist ein Array, dessen Elemente selbst Arrays sind.<br> Es ordnet Werte in Zeilen und Spalten an wie eine Tabelle.<br> Die Lektion zeigt, wie du ein solches Array anlegst, ein Element über zwei Indizes ansprichst und alle Elemente mit zwei verschachtelten Schleifen durchläufst.</p>
+  </div>
+
+  <div class="tabs" id="tabs">
+    <button type="button" class="tab active" data-stufe="0">Wo wir stehen</button>
+    <button type="button" class="tab" data-stufe="1">Worum es geht</button>
+    <button type="button" class="tab" data-stufe="2">1 Typ und Literal</button>
+    <button type="button" class="tab" data-stufe="3">2 Index</button>
+    <button type="button" class="tab" data-stufe="4">3 Durchlaufen</button>
+    <button type="button" class="tab" data-stufe="5">4 Quiz</button>
+    <button type="button" class="tab" data-stufe="6">5 Selbst ausprobieren</button>
+    <button type="button" class="tab" data-stufe="7">6 Bezug zum Kurstext</button>
+  </div>
+
+  <section class="stufe active" id="stufe-0">
+    <div class="card">
+      <h2>Wo wir stehen</h2>
+      <p>In der Lektion <a href="go_k6_arrays_interaktiv.html">Arrays in Go</a> hat ein Array die sechs Punktzahlen eines einzigen Studenten aufgenommen.<br>
+      In dieser Lektion kommen zwei weitere Studenten dazu.<br>
+      Beantworte die drei Fragen, bevor du weitergehst.<br>
+      Fällt dir eine Antwort nicht ein, führt dich der Hinweis zum passenden Schritt.</p>
+      <div class="frage"><strong>Was du schon kennst</strong>
+        <ol>
+          <li>Welchen Typ hat <code>punkte</code> nach <code>punkte := [6]int{18, 25, 9, 30, 22, 14}</code>, und aus welchen zwei Teilen besteht dieser Typ?
+            <details><summary>Auflösung</summary><code>[6]int</code>.<br>
+            Er besteht aus der Länge 6 und dem Element-Typ <code>int</code>.<br>
+            Die Länge gehört zum Typ und muss eine Konstante sein.<br>
+            Das zeigt Schritt 1 der Lektion <a href="go_k6_arrays_interaktiv.html#literal">Arrays in Go</a>.</details></li>
+          <li>Mit welchem Ausdruck liest du das letzte Element von <code>punkte</code>, ohne die Zahl 5 zu schreiben?
+            <details><summary>Auflösung</summary><code>punkte[len(punkte)-1]</code>, hier 14.<br>
+            Der Index beginnt bei 0, das letzte Element hat deshalb den Index <code>len(punkte)-1</code>.<br>
+            Das zeigt Schritt 2 der Lektion <a href="go_k6_arrays_interaktiv.html#index">Arrays in Go</a>.</details></li>
+          <li>Was gibt das Programm mit diesen Zeilen im Rumpf von <code>main</code> aus?
+            <pre>w := [4]int{3, 7, 2, 8}
+s := 0
+for i := 0; i &lt; len(w); i++ {
+    s += w[i]
+}
+fmt.Println(s)</pre>
+            <details><summary>Auflösung</summary>20.<br>
+            Die Schleife läuft mit <code>i</code> von 0 bis 3 über alle vier Elemente und addiert sie.<br>
+            Das zeigt Schritt 3 der Lektion <a href="go_k6_arrays_interaktiv.html#durchlaufen">Arrays in Go</a>.</details></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" disabled>Zurück</button>
+      <button type="button" class="knopf aktiv" data-gehe="1">Weiter zu „Worum es geht“</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-1">
+    <div class="card">
+      <h2>Worum es geht</h2>
+      <p>Drei Studenten haben die sechs Einsendeaufgaben bearbeitet: Anna, Ben und Cem.<br>
+      Annas Punktzahlen sind die gleichen wie in der Lektion „Arrays in Go“.<br>
+      Zusammen ergeben die Punktzahlen eine Tabelle mit drei Zeilen und sechs Spalten:</p>
+      <div class="tabellenrahmen">
+      <table class="text zahlen">
+        <tr><th>Student</th><th>Aufgabe 1</th><th>Aufgabe 2</th><th>Aufgabe 3</th><th>Aufgabe 4</th><th>Aufgabe 5</th><th>Aufgabe 6</th></tr>
+        <tr><td>Anna</td><td>18</td><td>25</td><td>9</td><td>30</td><td>22</td><td>14</td></tr>
+        <tr><td>Ben</td><td>20</td><td>17</td><td>28</td><td>12</td><td>26</td><td>19</td></tr>
+        <tr><td>Cem</td><td>11</td><td>30</td><td>24</td><td>27</td><td>8</td><td>21</td></tr>
+      </table>
+      </div>
+      <p>Mit dem, was du bisher kennst, legst du dafür drei Arrays an:</p>
+      <pre>anna := [6]int{18, 25, 9, 30, 22, 14}
+ben := [6]int{20, 17, 28, 12, 26, 19}
+cem := [6]int{11, 30, 24, 27, 8, 21}</pre>
+      <p>Über jedes der drei Arrays kann eine Schleife laufen.<br>
+      Über die drei Namen <code>anna</code>, <code>ben</code> und <code>cem</code> kann keine Schleife laufen.<br>
+      Das ist das gleiche Problem wie bei den sechs Variablen <code>p1</code> bis <code>p6</code> in der Lektion „Arrays in Go“.</p>
+      <p>Die Lösung ist auch die gleiche: ein Array.<br>
+      Seine drei Elemente sind die drei Zeilen der Tabelle, jede selbst ein Array mit sechs Punktzahlen:</p>
+      <pre>punkte := [3][6]int{
+    {18, 25, 9, 30, 22, 14},
+    {20, 17, 28, 12, 26, 19},
+    {11, 30, 24, 27, 8, 21},
+}
+fmt.Println(punkte)
+// [[18 25 9 30 22 14] [20 17 28 12 26 19] [11 30 24 27 8 21]]</pre>
+      <p>Ein solches Array heißt <strong>zweidimensionales Array</strong>.<br>
+      Es begleitet dich durch die ganze Lektion.<br>
+      Am Ende berechnet dein Programm daraus die Summe jedes Studenten und die beste Summe.</p>
+
+      <h3>Wie die Lektion vorgeht</h3>
+      <p>Die Lektion hat fünf Schritte.<br>
+      In den Schritten 1 bis 3 probierst du zuerst etwas aus.<br>
+      Danach erklärt der Text, was du gesehen hast, und „Teste dich“ fragt es ab.</p>
+      <ul>
+        <li><strong>Schritt 1, Typ und Literal:</strong> was der Typ <code>[3][6]int</code> bedeutet und wie du das Array Zeile für Zeile anlegst.</li>
+        <li><strong>Schritt 2, Index:</strong> wie du mit zwei Indizes ein Element ansprichst und mit einem Index eine ganze Zeile.</li>
+        <li><strong>Schritt 3, Durchlaufen:</strong> wie zwei verschachtelte Schleifen alle Elemente durchlaufen.</li>
+        <li><strong>Schritt 4, Quiz:</strong> fünf Fragen zu dieser Lektion.</li>
+        <li><strong>Schritt 5, Selbst ausprobieren:</strong> Programme zu den Punktzahlen der drei Studenten, die du änderst und ausführst.</li>
+      </ul>
+
+      <div class="hinweis">Auf dieser HTML-Seite läuft kein Go.<br>
+      Der Browser stellt nach, was das Programm tut.<br>
+      Die Programme und ihre Ausgaben sind mit Go 1.26 geprüft.</div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="0">Zurück zu „Wo wir stehen“</button>
+      <button type="button" class="knopf aktiv" data-gehe="2">Weiter zu Schritt 1</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-2">
+    <div class="card">
+      <h2>Schritt 1: Typ und Literal</h2>
+      <h3>Ausprobieren: Deklarationen</h3>
+      <p>Bevor der Text erklärt, wie ein zweidimensionales Array aufgebaut ist, probierst du Deklarationen aus.<br>
+      Wähle eine Deklaration.<br>
+      Darunter erscheinen das Array als Gitter aus Zeilen und Spalten, sein Typ und die Ausgabe von <code>fmt.Println</code>.</p>
+      <div class="zeile" id="d-knoepfe"></div>
+      <pre id="d-code"></pre>
+      <div class="matrixrahmen"><div class="matrix" id="d-gitter"></div></div>
+      <div class="feld">
+        <span class="was">Typ</span><span class="wie" id="d-typ"></span>
+        <span class="was">Größe</span><span class="wie" id="d-groesse"></span>
+        <span class="was" id="d-art">Ausgabe</span><span class="wie" id="d-ausgabe"></span>
+      </div>
+      <div class="auskunft" id="d-text"></div>
+      <p class="legende">Links neben jeder Zeile steht ihr Index, über jeder Spalte der Index der Spalte.</p>
+
+      <h3>Ein Array aus Arrays</h3>
+      <p>Der Element-Typ eines Arrays darf jeder Typ sein, also auch selbst ein Array-Typ.<br>
+      Genau genommen hat jedes Array in Go nur eine Dimension.<br>
+      Ein zweidimensionales Array ist ein Array, dessen Elemente Arrays sind.</p>
+      <p>Den Typ <code>[3][6]int</code> liest du von links:</p>
+      <ul>
+        <li><strong>Die erste Länge, <code>[3]</code>:</strong> Das Array hat drei Elemente.<br> Jedes Element ist eine Zeile.</li>
+        <li><strong>Der Element-Typ, <code>[6]int</code>:</strong> Jede Zeile ist ein Array aus sechs ganzen Zahlen.<br> Jede Zeile hat also sechs Spalten.</li>
+        <li><strong>Die Zahl der Elemente:</strong> 3 Zeilen mit je 6 Spalten ergeben 3 · 6 = 18 ganze Zahlen.</li>
+      </ul>
+      <p>Beide Längen gehören zum Typ.<br>
+      Sie müssen deshalb Konstanten sein, wie bei jedem Array.</p>
+
+      <h3>Das Literal Zeile für Zeile</h3>
+      <p>Im Literal steht jede Zeile in eigenen geschweiften Klammern.<br>
+      Den Typ der Zeile, <code>[6]int</code>, musst du dort nicht noch einmal schreiben.<br>
+      Er steht schon im Typ <code>[3][6]int</code>.</p>
+      <ul>
+        <li><strong>Zeile für Zeile:</strong> Übersichtlich wird das Literal, wenn jede Zeile des Arrays in einer eigenen Programmzeile steht.<br>
+        Steht die schließende Klammer dann in einer eigenen Zeile, verlangt Go nach jeder Zeile ein Komma, auch nach der letzten.</li>
+        <li><strong>Alles in einer Zeile:</strong> <code>[3][6]int{{18, 25, 9, 30, 22, 14}, {20, 17, 28, 12, 26, 19}, {11, 30, 24, 27, 8, 21}}</code> legt das gleiche Array an.</li>
+        <li><strong>Fehlende Werte:</strong> Fehlt eine Zeile oder ein Wert, bekommen die Elemente den Null-Wert, wie bei jedem Array.</li>
+      </ul>
+      <p><code>fmt.Println</code> gibt jede Zeile in eigenen eckigen Klammern aus und das ganze Array noch einmal in eckigen Klammern.</p>
+
+      <div class="frage"><strong>Teste dich</strong>
+        <ol>
+          <li>Wie viele Zeilen, Spalten und Elemente hat ein Array vom Typ <code>[4][5]int</code>?
+            <details><summary>Auflösung</summary>4 Zeilen mit je 5 Spalten, zusammen 20 Elemente.</details></li>
+          <li><code>punkte</code> hat den Typ <code>[3][6]int</code>.<br>
+          Welchen Typ hat ein Element von <code>punkte</code>, also eine Zeile?
+            <details><summary>Auflösung</summary><code>[6]int</code>.<br>
+            Das ist der Element-Typ hinter der ersten Länge.</details></li>
+          <li>Was gibt <code>fmt.Println(x)</code> nach <code>var x [2][3]int</code> aus?
+            <details><summary>Auflösung</summary><code>[[0 0 0] [0 0 0]]</code>.<br>
+            Zwei Zeilen mit je drei Spalten, alle mit dem Null-Wert von <code>int</code>.</details></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="1">Zurück zu „Worum es geht“</button>
+      <button type="button" class="knopf aktiv" data-gehe="3">Weiter zu Schritt 2</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-3">
+    <div class="card">
+      <h2>Schritt 2: Index</h2>
+      <h3>Ausprobieren: Zeile und Spalte</h3>
+      <p>Die Punktzahlen von Anna, Ben und Cem stehen in drei Zeilen, für jede Aufgabe eine Spalte.<br>
+      Ein Element hat deshalb zwei Indizes: erst die Zeile, dann die Spalte.<br>
+      Wie du sie in Go schreibst, erklärt der Text unter der Demo.<br>
+      Klicke auf ein Element des Gitters.<br>
+      Darunter siehst du die Zeilen in Go mit ihrer Ausgabe.</p>
+      <div class="matrixrahmen"><div class="matrix" id="i-gitter"></div></div>
+      <pre id="i-code"></pre>
+      <div class="auskunft" id="i-text"></div>
+      <p class="legende">Das gewählte Element ist gelb hervorgehoben, die übrigen Elemente seiner Zeile sind hellblau.</p>
+
+      <h3>Zwei Indizes</h3>
+      <p>Ein Element eines zweidimensionalen Arrays sprichst du mit zwei Indizes an, jeder in eigenen eckigen Klammern.<br>
+      <code>punkte[i][j]</code> ist das Element in Zeile <code>i</code> und Spalte <code>j</code>.<br>
+      Beide Indizes beginnen bei 0.</p>
+      <p>Mit nur einem Index bekommst du eine ganze Zeile.<br> <code>punkte[i]</code> ist die Zeile <code>i</code>, ein Array vom Typ <code>[6]int</code>.<br> <code>punkte[i][j]</code> liest du deshalb in zwei Schritten: erst die Zeile <code>punkte[i]</code>, dann darin das Element mit dem Index <code>j</code>.</p>
+      <pre>fmt.Println(punkte[1][3])    // 12
+fmt.Println(punkte[1])       // [20 17 28 12 26 19]
+punkte[1][3] = 15
+fmt.Println(punkte[1])       // [20 17 28 15 26 19]</pre>
+      <p>Ein Element <code>punkte[i][j]</code> ist eine indizierte Variable wie jedes Element eines Arrays.<br> Du kannst es lesen und ihm einen Wert zuweisen.</p>
+
+      <h3>Die zwei Längen</h3>
+      <ul>
+        <li><strong><code>len(punkte)</code>:</strong> die Zahl der Zeilen, hier 3.</li>
+        <li><strong><code>len(punkte[i])</code>:</strong> die Zahl der Spalten in Zeile <code>i</code>, hier 6.<br> Alle Zeilen haben den gleichen Typ und deshalb die gleiche Länge.</li>
+      </ul>
+      <p>Das letzte Element einer Zeile ist <code>punkte[i][len(punkte[i])-1]</code>.</p>
+
+      <div class="frage"><strong>Teste dich</strong>
+        <ol>
+          <li>Mit welchem Ausdruck liest du die letzte Punktzahl des zweiten Studenten?
+            <details><summary>Auflösung</summary><code>punkte[1][5]</code> oder <code>punkte[1][len(punkte[1])-1]</code>, hier 19.<br>
+            Der zweite Student steht in der Zeile mit dem Index 1.</details></li>
+          <li>Was meldet Go zu <code>fmt.Println(punkte[3][0])</code>?
+            <details><summary>Auflösung</summary>Go übersetzt das Programm nicht und meldet <code>invalid argument: index 3 out of bounds [0:3]</code>.<br>
+            <code>punkte</code> hat nur die Zeilen 0 bis 2.<br>
+            Go prüft jeden der beiden Indizes für sich.</details></li>
+          <li>Was gibt das Programm aus?
+            <pre>m := [2][3]int{{1, 2, 3}, {4, 5, 6}}
+m[1][0] = m[0][2]
+m[0][1] = m[1][2] + 10
+fmt.Println(m)</pre>
+            <details><summary>Auflösung</summary><code>[[1 16 3] [3 5 6]]</code>.<br>
+            <code>m[1][0]</code> bekommt den Wert von <code>m[0][2]</code>, also 3.<br>
+            <code>m[0][1]</code> bekommt 6 + 10, also 16.</details></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="2">Zurück zu Schritt 1</button>
+      <button type="button" class="knopf aktiv" data-gehe="4">Weiter zu Schritt 3</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-4">
+    <div class="card">
+      <h2>Schritt 3: Durchlaufen</h2>
+      <h3>Ausprobieren: Zeile für Zeile</h3>
+      <p>Die Programme durchlaufen das Gitter mit zwei Schleifen, eine im Rumpf der anderen.<br> Wie solche Schleifen aufgebaut sind, erklärt der Text unter der Demo.<br> Wähle ein Programm und klicke auf „Nächster Schritt“.<br> Hinter jeder Zeile mit einer for-Klausel steht, welcher Teil gerade abläuft.<br> „Bis zur nächsten Ausgabe“ springt zum nächsten Aufruf von <code>fmt.Println</code>.<br> Das zweite Programm vertauscht die Rollen: Die äußere Schleife läuft über die Spalten, die innere über die Zeilen.</p>
+      <div class="zeile" id="k-wahl"></div>
+      <ol class="programm" id="k-programm"></ol>
+      <div class="zeile">
+        <button type="button" class="aktiv" data-tu="weiter" id="k-weiter">Nächster Schritt</button>
+        <button type="button" data-tu="zurueck" id="k-zurueck">Einen Schritt zurück</button>
+        <button type="button" data-tu="ausgabe" id="k-ausgabe-knopf">Bis zur nächsten Ausgabe</button>
+        <button type="button" data-tu="vorn">Von vorn</button>
+      </div>
+      <div class="matrixrahmen"><div class="matrix" id="k-gitter"></div></div>
+      <div class="speicher" id="k-speicher"></div>
+      <div class="auskunft" id="k-text"></div>
+      <p class="unterschrift">Ausgabe</p>
+      <div class="konsole" id="k-ausgabe"></div>
+      <p class="legende">Die Zeile, die gerade ausgeführt wird, ist im Programm gelb markiert.<br>
+      Ein grüner Strich links zeigt, dass diese Zeile bereits gelaufen ist.<br>
+      Im Gitter ist das Element gelb, das gerade zur Summe kommt.<br>
+      Hellblau ist die Zeile oder Spalte, über die die innere Schleife gerade läuft.<br>
+      Ein gelb hinterlegter Variablenkasten hat sich im letzten Schritt geändert.<br>
+      Das Schild hinter einer Zeile ist bei der Init- und Post-Anweisung grau und zeigt das Ergebnis einer Bedingung in Grün oder Rot.</p>
+
+      <h3>Verschachtelte Schleifen</h3>
+      <p>Eine einzige Schleife läuft über die Elemente von <code>punkte</code>, also über die drei Zeilen.<br> Für die Punktzahlen in einer Zeile braucht man eine zweite Schleife.<br> Sie steht im Rumpf der ersten.<br> Solche Schleifen heißen <strong>verschachtelt</strong>.</p>
+      <pre>for i := 0; i &lt; len(punkte); i++ {
+    for j := 0; j &lt; len(punkte[i]); j++ {
+        … punkte[i][j] …
+    }
+}</pre>
+      <ul>
+        <li><strong>Die äußere Schleife:</strong> Ihr Index <code>i</code> läuft über die Zeilen, von 0 bis <code>len(punkte)-1</code>.</li>
+        <li><strong>Die innere Schleife:</strong> Ihr Index <code>j</code> läuft über die Spalten der Zeile <code>i</code>, von 0 bis <code>len(punkte[i])-1</code>.</li>
+        <li><strong>Die Reihenfolge:</strong> Für jeden Wert von <code>i</code> läuft die innere Schleife einmal ganz durch.<br>
+        Der Rumpf der inneren Schleife läuft deshalb 3 · 6 = 18-mal, einmal für jedes Element.</li>
+      </ul>
+
+      <h3>Die Summe je Student</h3>
+      <p>Die Summe eines Studenten ist die Summe seiner Zeile.<br>
+      Die Variable <code>summe</code> steht deshalb im Rumpf der äußeren Schleife.<br>
+      Für jede Zeile beginnt sie neu bei 0.<br>
+      Hinter der inneren Schleife ist die Zeile fertig addiert, und <code>fmt.Println</code> gibt die Summe aus.</p>
+
+      <h3>Mit der range-Klausel</h3>
+      <p>Auch die range-Klausel lässt sich verschachteln:</p>
+      <pre>for i, zeile := range punkte {
+    for _, v := range zeile {
+        …
+    }
+}</pre>
+      <p>In jedem Durchlauf der äußeren Schleife bekommt <code>zeile</code> eine Kopie der Zeile <code>i</code>, ein Array vom Typ <code>[6]int</code>.<br> Die innere Schleife läuft über diese Kopie.<br> Zum Lesen genügt das.<br> Wer ein Element ändern will, schreibt über beide Indizes direkt in das Array: <code>punkte[i][j] = 0</code>.</p>
+
+      <div class="frage"><strong>Teste dich</strong>
+        <ol>
+          <li>Zwei verschachtelte Schleifen nach dem Muster laufen über ein Array vom Typ <code>[4][5]int</code>.<br>
+          Wie oft läuft der Rumpf der äußeren Schleife, wie oft der Rumpf der inneren?
+            <details><summary>Auflösung</summary>Der äußere Rumpf läuft 4-mal, einmal je Zeile.<br>
+            Der innere Rumpf läuft 4 · 5 = 20-mal, einmal je Element.</details></li>
+          <li>Hier läuft die äußere Schleife über die Spalten.<br>
+          Was gibt das Programm aus?
+            <pre>m := [2][3]int{{1, 2, 3}, {4, 5, 6}}
+for j := 0; j &lt; len(m[0]); j++ {
+    s := 0
+    for i := 0; i &lt; len(m); i++ {
+        s += m[i][j]
+    }
+    fmt.Println(s)
+}</pre>
+            <details><summary>Auflösung</summary>5, 7 und 9, jede Zahl in einer eigenen Zeile.<br>
+            Das Programm addiert jede Spalte: 1 + 4, 2 + 5 und 3 + 6.</details></li>
+          <li>Im Programm „Summe je Student“ steht <code>summe := 0</code> vor der äußeren Schleife statt in ihrem Rumpf.<br>
+          Was gibt das Programm jetzt aus?
+            <details><summary>Auflösung</summary><code>0 118</code>, <code>1 240</code> und <code>2 361</code>.<br>
+            <code>summe</code> beginnt nur einmal bei 0.<br>
+            Jede Zeile kommt zur Summe der vorigen Zeilen dazu.</details></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="3">Zurück zu Schritt 2</button>
+      <button type="button" class="knopf aktiv" data-gehe="5">Weiter zu Schritt 4</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-5">
+    <div class="card">
+      <h2>Schritt 4: Quiz</h2>
+      <p>Fünf Fragen zu dieser Lektion.<br> Wähle jeweils eine Antwort aus.<br> Direkt darunter erfährst du, ob deine Antwort stimmt und warum.</p>
+      <div id="quiz"></div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="4">Zurück zu Schritt 3</button>
+      <button type="button" class="knopf aktiv" data-gehe="6">Weiter zu Schritt 5</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-6">
+    <div class="card">
+      <h2>Schritt 5: Selbst ausprobieren</h2>
+      <p>Hier findest du vier kleine Programme zu den Punktzahlen der drei Studenten.<br> Wähle ein Programm aus, überlege dir vorab die Ausgabe oder die Fehlermeldung von Go und führe das Programm dann aus.</p>
+      <p>Das Programm „Summe je Student“ gibt die Summe für jeden Studenten aus und merkt sich die höchste Summe.<br> Das Array <code>namen</code> enthält die Namen der Studenten in der Reihenfolge der Zeilen.<br> Daher liefert <code>namen[i]</code> den Namen zur Zeile <code>i</code>.<br> Punktzahlen sind nie negativ, deshalb darf <code>beste</code> bei 0 beginnen.</p>
+      <p>Vorschläge zum Ausprobieren:</p>
+      <ul>
+        <li><strong>Die beste Punktzahl:</strong> Ergänze „Summe je Student“ um eine Variable, die den höchsten Einzelwert unter allen 18 Elementen ermittelt.</li>
+        <li><strong>Ein vierter Student:</strong> Füge dem Literal eine vierte Zeile hinzu und dem Array <code>namen</code> einen vierten Namen.<br> Was musst du außerdem anpassen, und warum können die Schleifen unverändert bleiben?</li>
+        <li><strong>Der Durchschnitt je Aufgabe:</strong> Ändere „Summe je Aufgabe“ so, dass das Programm den Durchschnitt jeder Aufgabe mit einer Nachkommastelle ausgibt, wie in der Lektion „Arrays in Go“.</li>
+        <li><strong>Reparieren:</strong> Korrigiere das Programm „Fehlendes Komma“ so, dass Go es übersetzt.</li>
+      </ul>
+      <div id="werkstatt"></div>
+      <p>Die Lektion speichert deine Eingaben nicht.<br>
+      Wenn du die HTML-Seite neu lädst, erscheint wieder das ursprüngliche Programm.</p>
+
+      <h3>Nächste Schritte</h3>
+      <ul>
+        <li><strong>Programmieren:</strong> In der Programmierübung <a href="go_k6_bubblesort_programmieruebung.html">Sortieren mit Bubble Sort</a> sortierst du ein Array.<br> Auch dort laufen zwei verschachtelte Schleifen, diesmal beide über dasselbe Array.</li>
+        <li><strong>Speichermodell:</strong> Falls du sie noch nicht bearbeitet hast: Die Lektion <a href="go_k6_speichermodell_arrays_interaktiv.html">Speichermodell: Arrays</a> zeigt, wie die Elemente eines Arrays im Hauptspeicher liegen.</li>
+        <li><strong>Quiz:</strong> <a href="S157-168_go_k6_arrays_quiz.html">Quiz zu den Arrays</a>.</li>
+      </ul>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="5">Zurück zu Schritt 4</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-7">
+    <div class="card">
+      <h2>Schritt 6: Bezug zum Kurstext</h2>
+      <p>Die Lektion folgt dem Abschnitt 6.3 des Kurstexts.<br> Sie verwendet eigene Beispiele statt der Beispiele aus dem Kurstext.<br> Die Tabelle nennt zu jedem Schritt den Abschnitt und die Seiten im Kurstext zum Nachlesen.<br> Außerdem zeigt sie, was aus dem Kurstext stammt und was die Lektion ergänzt.</p>
+      <div class="tabellenrahmen">
+      <table class="text">
+        <tr><th>Schritt</th><th>Abschnitt im Kurstext</th><th>Was aus dem Kurstext stammt</th><th>Was nicht im Kurstext steht</th></tr>
+        <tr><td>Wo wir stehen und Worum es geht</td><td>6, Seiten 151–154<br>6.1, Seiten 154–155<br>6.2, Seiten 156–159<br>6.3, Seiten 160–162</td><td>Typ, Index und Durchlaufen eines Arrays stammen aus den Abschnitten 6 bis 6.2.</td><td>Die Punktzahlen der drei Studenten und die Fragen zum Vorwissen ergänzt die Lektion.</td></tr>
+        <tr><td>1 Typ und Literal</td><td>6.3, Seiten 160–162</td><td>Dass ein Array per Definition eindimensional ist und ein Array-Typ als Element-Typ ein zweidimensionales Array ergibt, steht im Kurstext.<br>Ebenso der Typ <code>[3][2]int</code>, das Literal in einer und in mehreren Zeilen und die Ausgabe mit <code>fmt.Println</code>.<br>Der Kurstext vergleicht ein Array mit einem Vektor und ein zweidimensionales Array mit einer Matrix der linearen Algebra.<br>Sein Beispiel ist die Matrix mit den Zeilen 1 2, 3 4 und 5 6.</td><td>Die Deklarationen der Demo, die Null-Werte und die Meldung zum fehlenden Komma ergänzt die Lektion.<br>Im Kurstext steht zusätzlich, dass sich das Prinzip zu höherdimensionalen Arrays fortsetzen lässt. Die Lektion lässt das aus.</td></tr>
+        <tr><td>2 Index</td><td>6.3, Seiten 160–162</td><td>Der Index-Ausdruck <code>a[i][j]</code> mit einem Paar eckiger Klammern je Dimension und <code>len(a[i])</code> stammen aus dem Kurstext.</td><td>Dass <code>punkte[i]</code> allein eine ganze Zeile ist, sagt die Lektion ausdrücklich.<br>Im Kurstext erscheint die Zeile als Variable <code>zeile</code> der range-Klausel.<br>Die Demo und die Meldung zum Index außerhalb ergänzt die Lektion.</td></tr>
+        <tr><td>3 Durchlaufen</td><td>6.3, Seiten 160–162<br>6.2, Seiten 156–159</td><td>Zwei verschachtelte Schleifen, erst mit for-Klauseln, dann mit range-Klauseln, stammen aus dem Kurstext.<br>Dort gibt ein Programm die Matrix mit den Zeilen 1 2, 3 4 und 5 6 Zeile für Zeile aus.<br>Ein zweites Programm setzt in einer Matrix mit 3 Zeilen und 4 Spalten alle negativen Elemente auf 0.</td><td>Die Summe je Student und je Aufgabe und die Demo im Einzelschritt ergänzt die Lektion.<br>Die Ausgabe mit <code>fmt.Print</code> und dem Verb <code>%3v</code> aus dem Kurstext lässt die Lektion aus.</td></tr>
+        <tr><td>4 Quiz</td><td>6.3, Seiten 160–162</td><td>Typ, Literal, Index und Durchlaufen stammen aus dem Kurstext.</td><td>Die fünf Fragen sind eigene Beispiele.</td></tr>
+        <tr><td>5 Selbst ausprobieren</td><td>6.3, Seiten 160–162<br>6.2, Seiten 156–159</td><td>Die verschachtelten Schleifen und die range-Klausel stammen aus dem Kurstext.</td><td>Die vier Programme sind eigene Beispiele.</td></tr>
+      </table>
+      </div>
+
+      <div class="hinweis"><strong>Ausblick: Slices.</strong><br> Die Länge eines Arrays steht fest.<br> Man kann daher kein Element anhängen, während das Programm läuft.<br> Go bietet dafür einen eigenen Typ, den Slice: ein Array, dessen Länge zur Laufzeit wachsen kann.<br> Der Kurstext behandelt Slices nur kurz in Abschnitt 6.4 auf Seite 162.<br> Alle Beispiele des Kurses verwenden Arrays, auch dort, wo in der Praxis Slices üblich sind.</div>
+
+      <h3>Wo das Thema im Kurstext noch vorkommt</h3>
+      <ul>
+        <li><strong>Abschnitte 6 bis 6.2, Seiten 151–159, Arrays:</strong> Typ, Literal, Index und Durchlaufen eines eindimensionalen Arrays. Lektion: <a href="go_k6_arrays_interaktiv.html">Arrays in Go</a>.</li>
+        <li><strong>Abschnitt 6.1, Seiten 154–155, Arrays im Speicher:</strong> Wie die Elemente im Hauptspeicher liegen, zeigt die Lektion <a href="go_k6_speichermodell_arrays_interaktiv.html">Speichermodell: Arrays</a>.</li>
+        <li><strong>Abschnitt 6.4, Seite 162, Slices:</strong> Siehe den Kasten oben.</li>
+      </ul>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="6">Zurück zu Schritt 5</button>
+      <button type="button" class="knopf" data-gehe="0">Zum Anfang</button>
+    </div>
+  </section>
+
+  <a class="zurueck" href="../index.html">← Zurück zur Startseite</a>
+
+</div>
+
+<script src="../kurslotse.js"></script>
+<script src="../ausprobieren.js"></script>
+<script>
+(function () {
+  const el = id => document.getElementById(id);
+  const NL = String.fromCharCode(10);
+  const TAB = String.fromCharCode(9);
+  const BS = String.fromCharCode(92);
+  const V4 = '    ';                                                  // Einrückung in den Demos
+  const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const goArray = a => '[' + a.join(' ') + ']';                      // so gibt fmt.Println ein Array aus
+  const goMatrix = m => '[' + m.map(goArray).join(' ') + ']';
+  // Ein Programm als nummerierte Liste. Eine Zeile: html schon maskiert, k Klasse (war, aktuell)
+  const liste = zeilen => zeilen.map((z, i) => '<li class="' + (z.k || '') + '"><span class="nr">' + (i + 1) + '</span>' + z.html + '</li>').join('');
+  const PUNKTE = [[18, 25, 9, 30, 22, 14], [20, 17, 28, 12, 26, 19], [11, 30, 24, 27, 8, 21]];
+  const NAMEN = ['Anna', 'Ben', 'Cem'];
+  const ZEILEN = ['{18, 25, 9, 30, 22, 14},', '{20, 17, 28, 12, 26, 19},', '{11, 30, 24, 27, 8, 21},'];
+  const LITERAL = ['punkte := [3][6]int{'].concat(ZEILEN.map(z => V4 + z), ['}']);
+  const nullen = (n, m) => Array.from({ length: n }, () => Array(m).fill(0));
+
+  // Ein zweidimensionales Array als Gitter. dran: [i, j] des gelben Elements oder null,
+  // fokus: { zeile: i } oder { spalte: j } für die hellblaue Reihe oder null, klick: Elemente als Knöpfe
+  function gitter(ziel, name, m, dran, fokus, klick) {
+    const z = el(ziel);
+    if (!m.length) {
+      z.style.gridTemplateColumns = '';
+      z.innerHTML = '<span class="leer">Go übersetzt das Programm nicht. Es entsteht kein Array.</span>';
+      return;
+    }
+    let h = '<span class="kopf name">' + esc(name) + '</span>' + m[0].map((_, j) => '<span class="kopf"><span class="lang">Spalte </span>' + j + '</span>').join('');
+    m.forEach((zeile, i) => {
+      h += '<span class="kopf"><span class="lang">Zeile </span>' + i + '</span>' + zeile.map((w, j) => {
+        const k = 'wert' + (dran && dran[0] === i && dran[1] === j ? ' dran' : fokus && (fokus.zeile === i || fokus.spalte === j) ? ' reihe' : '');
+        return klick ? '<button type="button" class="' + k + '" data-z="' + i + '" data-s="' + j + '">' + esc(w) + '</button>'
+          : '<span class="' + k + '">' + esc(w) + '</span>';
+      }).join('');
+    });
+    z.style.gridTemplateColumns = 'auto repeat(' + m[0].length + ', auto)';
+    z.innerHTML = h;
+  }
+
+  // ---------- Schritt 1: Deklarationen ----------
+  // Ausgaben und Meldungen aus Läufen mit Go 1.26.10. Die Seite zeigt Meldungen ohne Zeilen- und Spaltennummer.
+  const DEKL = [
+    { knopf: 'punkte := [3][6]int{…}', zeilen: LITERAL, name: 'punkte', typ: '[3][6]int', werte: PUNKTE,
+      text: 'Jede Zeile des Literals steht in eigenen geschweiften Klammern und ist ein Array vom Typ [6]int. Ihren Typ nennt das Literal nicht noch einmal. Die schließende Klammer steht in einer eigenen Zeile, deshalb endet auch die letzte Zeile mit einem Komma.' },
+    { knopf: 'var leer [3][6]int', zeilen: ['var leer [3][6]int'], name: 'leer', typ: '[3][6]int', werte: nullen(3, 6),
+      text: 'Ohne Literal bekommen alle 18 Elemente den Null-Wert von int. Das Array hat trotzdem 3 Zeilen mit je 6 Spalten.' },
+    { knopf: 'teil := [3][6]int{…}', zeilen: ['teil := [3][6]int{{18, 25}, {20}}'], name: 'teil', typ: '[3][6]int', werte: [[18, 25, 0, 0, 0, 0], [20, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0]],
+      text: 'Das Literal nennt nur zwei Zeilen, und auch die nur zum Teil. Alle übrigen Elemente bekommen den Null-Wert 0. Die dritte Zeile besteht ganz aus Nullen.' },
+    { knopf: 'noten := [2][3]float64{…}', zeilen: ['noten := [2][3]float64{{1.3, 2.0, 1.7}, {3.3, 2.7, 4.0}}'], name: 'noten', typ: '[2][3]float64', werte: [['1.3', '2', '1.7'], ['3.3', '2.7', '4']],
+      text: 'Der Element-Typ der Zeilen darf jeder Typ sein, hier float64. noten hat 2 Zeilen mit je 3 Spalten. fmt.Println gibt 2.0 als 2 und 4.0 als 4 aus.' },
+    { knopf: 'Ohne Komma am Ende', zeilen: ['punkte := [3][6]int{', V4 + ZEILEN[0], V4 + ZEILEN[1], V4 + ZEILEN[2].slice(0, -1), '}'], name: 'punkte', typ: '', werte: [],
+      fehler: 'syntax error: unexpected newline in composite literal; possibly missing comma or }',
+      text: 'Die letzte Zeile des Literals endet ohne Komma, und die schließende Klammer steht in der nächsten Zeile. Go verlangt hier auch nach der letzten Zeile ein Komma und übersetzt das Programm nicht.' }
+  ];
+  const groesse = m => m.length ? m.length + ' Zeilen mit je ' + m[0].length + ' Spalten, ' + m.length * m[0].length + ' Elemente' : '';
+  let dekl = 0;
+  function zeigeDekl() {
+    const d = DEKL[dekl];
+    el('d-knoepfe').innerHTML = DEKL.map((x, i) => '<button type="button" class="wahl code' + (i === dekl ? ' gewaehlt' : '') + '" data-dekl="' + i + '">' + esc(x.knopf) + '</button>').join('');
+    el('d-code').textContent = d.zeilen.concat(['fmt.Println(' + d.name + ')']).join(NL);
+    gitter('d-gitter', d.name, d.werte, null, null, false);
+    el('d-typ').textContent = d.fehler ? '–' : d.typ;
+    el('d-groesse').textContent = d.fehler ? '–' : groesse(d.werte);
+    el('d-art').textContent = d.fehler ? 'Meldung des Compilers' : 'Ausgabe';
+    el('d-ausgabe').textContent = d.fehler || goMatrix(d.werte);
+    el('d-ausgabe').classList.toggle('fehler', !!d.fehler);
+    el('d-text').innerHTML = '<p>' + esc(d.text) + '</p>';
+  }
+
+  // ---------- Schritt 2: Zeile und Spalte ----------
+  const S2 = { i: 1, j: 3 };
+  function zeigeIndex() {
+    const i = S2.i, j = S2.j, w = PUNKTE[i][j];
+    gitter('i-gitter', 'punkte', PUNKTE, [i, j], { zeile: i }, true);
+    const z = [['fmt.Println(punkte[' + i + '][' + j + '])', String(w)],
+      ['fmt.Println(punkte[' + i + '])', goArray(PUNKTE[i])],
+      ['fmt.Println(len(punkte), len(punkte[' + i + ']))', '3 6']];
+    el('i-code').textContent = z.map(x => x[0].padEnd(42, ' ') + '// ' + x[1]).join(NL);
+    el('i-text').innerHTML = '<p>punkte[' + i + '][' + j + '] ist das Element in Zeile ' + i + ' und Spalte ' + j + '. Es hat den Wert ' + w + '.</p>' +
+      '<p>Zeile ' + i + ' enthält die Punktzahlen von ' + NAMEN[i] + ', Spalte ' + j + ' gehört zur ' + (j + 1) + '. Aufgabe.</p>' +
+      '<p>punkte[' + i + '] ist die ganze Zeile ' + i + ', ein Array vom Typ [6]int mit dem Wert ' + goArray(PUNKTE[i]) + '.</p>';
+  }
+
+  // ---------- Schritt 3: Zeile für Zeile ----------
+  // Ein Schritt: z Zeile (1 steht für das ganze Literal in Zeile 1 bis 5), w Variablen außer punkte, neu die geänderten Variablen,
+  // dran [i, j] des gelben Elements, fokus die hellblaue Zeile oder Spalte, a Ausgabe bis hier, t Text, schild Text hinter der Zeile,
+  // art Farbe des Schilds (offen, wahr, falsch). Ein Wert null in w nimmt die Variable weg. Ausgaben aus Läufen mit Go 1.26.10.
+  const PROGRAMME = [
+    { name: 'Summe je Student', A: 'i', B: 'j', nA: 3, nB: 6, grenzeA: 'len(punkte)', grenzeB: 'len(punkte[i])',
+      kopfA: 'for i := 0; i < len(punkte); i++ {', kopfB: 'for j := 0; j < len(punkte[i]); j++ {',
+      element: (a, b) => [a, b], fokus: a => ({ zeile: a }), wofuer: a => 'Zeile ' + a + ', die Punktzahlen von ' + NAMEN[a] },
+    { name: 'Summe je Aufgabe', A: 'j', B: 'i', nA: 6, nB: 3, grenzeA: 'len(punkte[0])', grenzeB: 'len(punkte)',
+      kopfA: 'for j := 0; j < len(punkte[0]); j++ {', kopfB: 'for i := 0; i < len(punkte); i++ {',
+      element: (a, b) => [b, a], fokus: a => ({ spalte: a }), wofuer: a => 'Spalte ' + a + ', die Punktzahlen der ' + (a + 1) + '. Aufgabe' }
+  ];
+  PROGRAMME.forEach(P => {
+    P.zeilen = LITERAL.concat([P.kopfA, V4 + 'summe := 0', V4 + P.kopfB, V4 + V4 + 'summe += punkte[i][j]', V4 + '}', V4 + 'fmt.Println(' + P.A + ', summe)', '}']);
+    P.schritte = lauf(P);
+  });
+  function lauf(P) {
+    const s = [], aus = [], A = P.A, B = P.B;
+    let w = {};
+    const dazu = (z, werte, neu, dran, fokus, t, schild, art) => {
+      w = Object.assign({}, w, werte);
+      Object.keys(w).forEach(k => { if (w[k] === null) delete w[k]; });
+      s.push({ z: z, w: Object.assign({}, w), neu: neu, dran: dran, fokus: fokus, a: aus.join(NL), t: t, schild: schild || '', art: art || 'offen' });
+    };
+    const eins = (k, v) => { const o = {}; o[k] = v; return o; };
+    dazu(1, {}, [], null, null, 'Das Array punkte entsteht mit 3 Zeilen und 6 Spalten, zusammen 18 Elementen.');
+    dazu(6, eins(A, 0), [A], null, null, 'Die Init-Anweisung der äußeren Schleife erzeugt ' + A + ' mit dem Wert 0.', 'Init-Anweisung');
+    for (let a = 0; ; a++) {
+      if (a > 0) dazu(6, Object.assign(eins(A, a), { summe: null }), [A], null, null,
+        'Der Rumpf der äußeren Schleife ist zu Ende, die Variable summe gibt es nicht mehr. Die Post-Anweisung ' + A + '++ erhöht ' + A + ' auf ' + a + '.', 'Post-Anweisung');
+      const ba = a < P.nA;
+      dazu(6, {}, [], null, ba ? P.fokus(a) : null, 'Die Schleifenbedingung der äußeren Schleife, ' + A + ' < ' + P.grenzeA + ', also ' + a + ' < ' + P.nA + ', ergibt ' + ba + '.' +
+        (ba ? ' Es folgt der Durchlauf für ' + P.wofuer(a) + '.' : ' Die äußere Schleife ist zu Ende, und mit ihr das Programm.'), 'Schleifenbedingung: ' + ba, ba ? 'wahr' : 'falsch');
+      if (!ba) break;
+      const f = P.fokus(a);
+      let summe = 0;
+      dazu(7, { summe: 0 }, ['summe'], null, f, 'summe beginnt für ' + P.wofuer(a) + ', bei 0.');
+      dazu(8, eins(B, 0), [B], null, f, 'Die Init-Anweisung der inneren Schleife erzeugt ' + B + ' mit dem Wert 0.', 'Init-Anweisung');
+      for (let b = 0; ; b++) {
+        if (b > 0) dazu(8, eins(B, b), [B], null, f, 'Die Post-Anweisung ' + B + '++ der inneren Schleife erhöht ' + B + ' auf ' + b + '.', 'Post-Anweisung');
+        const bb = b < P.nB, e = P.element(a, b);
+        dazu(8, {}, [], bb ? e : null, f, 'Die Schleifenbedingung der inneren Schleife, ' + B + ' < ' + P.grenzeB + ', also ' + b + ' < ' + P.nB + ', ergibt ' + bb + '.' +
+          (bb ? ' Es folgt das Element punkte[' + e[0] + '][' + e[1] + '].' : ' Die innere Schleife ist zu Ende.'), 'Schleifenbedingung: ' + bb, bb ? 'wahr' : 'falsch');
+        if (!bb) break;
+        const alt = summe, v = PUNKTE[e[0]][e[1]];
+        summe += v;
+        dazu(9, { summe: summe }, ['summe'], e, f, 'summe wächst um punkte[' + e[0] + '][' + e[1] + ']. ' + alt + ' + ' + v + ' ergibt ' + summe + '.');
+      }
+      aus.push(a + ' ' + summe);
+      dazu(11, eins(B, null), [], null, f, 'Hinter der inneren Schleife gibt es ' + B + ' nicht mehr. fmt.Println gibt ' + A + ' und summe aus: ' + a + ' ' + summe + '.');
+    }
+    return s;
+  }
+  const K = { p: 0, k: 0 };
+  const bereich = z => z === 1 ? [1, 2, 3, 4, 5] : [z];               // das Literal belegt die Zeilen 1 bis 5
+  function zeigeLauf() {
+    const P = PROGRAMME[K.p], s = P.schritte, e = s[K.k];
+    const war = [].concat.apply([], s.slice(0, K.k).map(x => bereich(x.z))), hier = bereich(e.z);
+    el('k-wahl').innerHTML = PROGRAMME.map((q, i) => '<button type="button" class="wahl' + (i === K.p ? ' gewaehlt' : '') + '" data-programm="' + i + '">' + esc(q.name) + '</button>').join('');
+    el('k-programm').innerHTML = liste(P.zeilen.map((t, i) => {
+      const n = i + 1, an = n === e.z;
+      return { html: esc(t) + (an && e.schild ? '<span class="marke ' + e.art + '">' + esc(e.schild) + '</span>' : ''),
+        k: hier.indexOf(n) >= 0 ? 'aktuell' : war.indexOf(n) >= 0 ? 'war' : '' };
+    }));
+    gitter('k-gitter', 'punkte', PUNKTE, e.dran, e.fokus, false);
+    const namen = Object.keys(e.w);
+    el('k-speicher').innerHTML = namen.length ? namen.map(n => '<div class="kasten' + (e.neu.indexOf(n) >= 0 ? ' neu' : '') + '"><span>' + n + '</span><b>' + e.w[n] + '</b></div>').join('')
+      : '<span class="leer">Außer punkte gibt es gerade keine Variable.</span>';
+    el('k-text').innerHTML = '<p><strong>Zeile ' + e.z + ':</strong> ' + esc(e.t) + '</p>';
+    el('k-ausgabe').textContent = e.a;
+    el('k-weiter').disabled = el('k-ausgabe-knopf').disabled = K.k === s.length - 1;
+    el('k-zurueck').disabled = K.k === 0;
+  }
+  function tuLauf(was) {
+    const s = PROGRAMME[K.p].schritte;
+    if (was === 'weiter' && K.k < s.length - 1) K.k++;
+    else if (was === 'zurueck' && K.k > 0) K.k--;
+    else if (was === 'vorn') K.k = 0;
+    else if (was === 'ausgabe') {
+      let n = K.k + 1;
+      while (n < s.length - 1 && s[n].z !== 11) n++;
+      K.k = Math.min(n, s.length - 1);
+    }
+    zeigeLauf();
+  }
+  function laufStand() {
+    const P = PROGRAMME[K.p], s = P.schritte, e = s[K.k], ende = s[s.length - 1];
+    const namen = Object.keys(e.w);
+    return ['Gewählt ist das Programm „' + P.name + '“. Wählbar sind nur die Programme ' + PROGRAMME.map(q => '„' + q.name + '“').join(' und ') + '.',
+      'Das Programm hat diese Zeilen im Rumpf von main: ' + P.zeilen.map((t, i) => (i + 1) + ': ' + t.trim()).join(' | '),
+      'Der Lauf steht bei Zeile ' + e.z + (e.z === 1 ? ' bis 5, dem Literal' : '') + ', auf der Seite gelb markiert. Das ist Schritt ' + (K.k + 1) + ' von ' + s.length + ' dieses Programms.' + (e.schild ? ' Hinter der Zeile steht das Schild „' + e.schild + '“.' : ''),
+      'Zu diesem Schritt sagt die Seite: ' + e.t,
+      'Das Array punkte hat die Zeilen ' + PUNKTE.map((x, i) => 'Zeile ' + i + ' ' + goArray(x)).join(', ') + '. Die Werte ändern sich im Lauf nicht.',
+      (e.dran ? 'Gelb markiert ist das Element punkte[' + e.dran[0] + '][' + e.dran[1] + '] mit dem Wert ' + PUNKTE[e.dran[0]][e.dran[1]] + '.' : 'Kein Element ist gelb markiert.') +
+        (e.fokus ? ' Hellblau ist ' + (e.fokus.zeile !== undefined ? 'die Zeile ' + e.fokus.zeile : 'die Spalte ' + e.fokus.spalte) + ', über die die innere Schleife läuft.' : ''),
+      namen.length ? 'Die Kästen der übrigen Variablen zeigen: ' + namen.map(n => n + ' = ' + e.w[n]).join(', ') + '.' : 'Außer punkte gibt es gerade keine Variable.',
+      e.a ? 'Die Ausgabe zeigt: ' + e.a.split(NL).join(' ; ') + '.' : 'Die Ausgabe ist noch leer.',
+      K.k === s.length - 1 ? 'Der Lauf ist zu Ende.' : 'Der Lauf ist noch nicht zu Ende. Am Ende gibt das Programm aus: ' + ende.a.split(NL).join(' ; ') + '.',
+      'Die Werte des Arrays und die Programme lassen sich nicht ändern. Handgriffe: ein Programm wählen, „Nächster Schritt“, „Einen Schritt zurück“, „Bis zur nächsten Ausgabe“, „Von vorn“.'];
+  }
+
+  // ---------- Reiter ----------
+  // Jede Stufe hat eine eigene Adresse, zum Beispiel …interaktiv.html#index
+  const ANKER = ['stand', 'worum', 'literal', 'index', 'durchlaufen', 'quiz', 'ausprobieren', 'kurstext'];
+  let aktuell = 0;                                                     // Nummer der sichtbaren Stufe
+  function zeigeStufe(nummer, nachOben) {
+    const gewechselt = nummer !== aktuell;
+    aktuell = nummer;
+    if (gewechselt) Kurslotse.schrittGewechselt();                     // die Antworten gehören zum Schritt davor
+    document.querySelectorAll('.stufe').forEach(s => s.classList.toggle('active', s.id === 'stufe-' + nummer));
+    document.querySelectorAll('.tab').forEach(k => k.classList.toggle('active', Number(k.dataset.stufe) === nummer));
+    if (nachOben) {
+      history.replaceState(null, '', '#' + ANKER[nummer]);
+      (function () { const r = document.querySelector('.tabs'); if (r && r.getBoundingClientRect().top < 0) r.scrollIntoView({ behavior: 'smooth', block: 'start' }); })();
+    }
+  }
+  const stufeAusAdresse = () => Math.max(0, ANKER.indexOf(location.hash.slice(1)));
+  window.addEventListener('hashchange', () => zeigeStufe(stufeAusAdresse(), false));
+
+  // ---------- Bedienung ----------
+  document.addEventListener('click', ev => {
+    const t = ev.target;
+    let k;
+    if ((k = t.closest('[data-stufe], [data-gehe]'))) {
+      zeigeStufe(Number(k.dataset.stufe !== undefined ? k.dataset.stufe : k.dataset.gehe), true);
+      return;
+    }
+    if ((k = t.closest('[data-programm]'))) { K.p = Number(k.dataset.programm); K.k = 0; zeigeLauf(); }
+    else if ((k = t.closest('[data-tu]'))) tuLauf(k.dataset.tu);
+    else if ((k = t.closest('[data-dekl]'))) { dekl = Number(k.dataset.dekl); zeigeDekl(); }
+    else if ((k = t.closest('#i-gitter [data-z]'))) { S2.i = Number(k.dataset.z); S2.j = Number(k.dataset.s); zeigeIndex(); }
+    else return;
+    Kurslotse.standGeaendert();
+  });
+
+  // ---------- Schritt 5: selbst ausprobieren ----------
+  // Eingerückt mit einem Tabulator wie im Editor. Was Go 1.26.10 meldet oder ausgibt.
+  const PROG = zeilen => 'package main' + NL + NL + 'import "fmt"' + NL + NL + 'func main() {' + NL + zeilen.map(z => TAB + z + NL).join('') + '}' + NL;
+  const LIT_TAB = ['punkte := [3][6]int{'].concat(ZEILEN.map(z => TAB + z), ['}']);
+  const NAMEN_ZEILE = 'namen := [3]string{"Anna", "Ben", "Cem"}';
+  const probe = Ausprobieren.einrichten({
+    ziel: el('werkstatt'),
+    reiter: document.querySelector('.tab[data-stufe="6"]'),
+    fassungen: [
+      { name: 'Summe je Student', code: PROG(LIT_TAB.concat([NAMEN_ZEILE, 'beste := 0', 'wer := 0', 'for i := 0; i < len(punkte); i++ {', TAB + 'summe := 0', TAB + 'for j := 0; j < len(punkte[i]); j++ {',
+          TAB + TAB + 'summe += punkte[i][j]', TAB + '}', TAB + 'fmt.Println(namen[i], "Summe:", summe)', TAB + 'if summe > beste {', TAB + TAB + 'beste = summe', TAB + TAB + 'wer = i', TAB + '}', '}',
+          'fmt.Println("Beste Summe:", beste, "von", namen[wer])'])),
+        ergebnis: { ausgabe: ['Anna Summe: 118', 'Ben Summe: 122', 'Cem Summe: 121', 'Beste Summe: 122 von Ben'].join(NL) + NL } },
+      { name: 'Mit der range-Klausel', code: PROG(LIT_TAB.concat([NAMEN_ZEILE, 'for i, zeile := range punkte {', TAB + 'anzahl := 0', TAB + 'for _, v := range zeile {', TAB + TAB + 'if v >= 15 {',
+          TAB + TAB + TAB + 'anzahl++', TAB + TAB + '}', TAB + '}', TAB + 'fmt.Println(namen[i], "hat", anzahl, "Aufgaben mit mindestens 15 Punkten")', '}'])),
+        ergebnis: { ausgabe: ['Anna hat 4 Aufgaben mit mindestens 15 Punkten', 'Ben hat 5 Aufgaben mit mindestens 15 Punkten', 'Cem hat 4 Aufgaben mit mindestens 15 Punkten'].join(NL) + NL } },
+      { name: 'Summe je Aufgabe', code: PROG(LIT_TAB.concat(['for j := 0; j < len(punkte[0]); j++ {', TAB + 'summe := 0', TAB + 'for i := 0; i < len(punkte); i++ {', TAB + TAB + 'summe += punkte[i][j]', TAB + '}',
+          TAB + 'fmt.Println("Aufgabe", j+1, "Summe:", summe)', '}'])),
+        ergebnis: { ausgabe: ['Aufgabe 1 Summe: 49', 'Aufgabe 2 Summe: 72', 'Aufgabe 3 Summe: 61', 'Aufgabe 4 Summe: 69', 'Aufgabe 5 Summe: 56', 'Aufgabe 6 Summe: 54'].join(NL) + NL } },
+      { name: 'Fehlendes Komma', code: PROG(['punkte := [3][6]int{', TAB + ZEILEN[0], TAB + ZEILEN[1], TAB + ZEILEN[2].slice(0, -1), '}', 'fmt.Println(punkte)']),
+        ergebnis: { meldungen: ['.' + BS + 'main.go:9:26: syntax error: unexpected newline in composite literal; possibly missing comma or }'] } }
+    ],
+    beiAenderung: () => { if (aktuell === 6) Kurslotse.standGeaendert(); }
+  });
+
+  // ---------- Schritt 4: Quiz ----------
+  // f: Frage, c: Code zur Frage, a: Antworten, r: Index der richtigen Antwort, l: Begründung. Ausgaben aus Läufen mit Go 1.26.10.
+  const FRAGEN = [
+    { f: 'Was gibt das Programm aus? Die Zeilen stehen im Rumpf von main.', c: 't := [2][4]int{{1, 2}, {3}}' + NL + 'fmt.Println(t)', a: ['[[1 2] [3]]', '[[1 2 0 0] [3 0 0 0]]', '[[1 2 3 0] [0 0 0 0]]', 'Go übersetzt das Programm nicht.'], r: 1,
+      l: 'Jede Zeile hat vier Elemente. Die erste Zeile beginnt mit 1 und 2, die zweite mit 3. Alle übrigen Elemente bekommen den Null-Wert 0.' },
+    { f: 'Was gibt das Programm aus?', c: 'var g [5][2]int' + NL + 'fmt.Println(len(g), len(g[0]))', a: ['2 5', '5 2', '10 10', '5 5'], r: 1,
+      l: 'g hat 5 Zeilen, also ist len(g) 5. Jede Zeile g[i] hat den Typ [2]int, also ist len(g[0]) 2.' },
+    { f: 'Welcher Ausdruck hat den Typ [6]int, wenn punkte den Typ [3][6]int hat?', a: ['punkte[2][0]', 'punkte[2]', 'len(punkte[2])', 'punkte[0][6]'], r: 1,
+      l: 'punkte[2] ist die ganze Zeile mit dem Index 2, ein Array vom Typ [6]int. punkte[2][0] ist ein einzelnes int, len liefert ein int. Zu punkte[0][6] übersetzt Go das Programm nicht, denn die Spalten haben nur die Indizes 0 bis 5.' },
+    { f: 'Was gibt das Programm aus?', c: 'd := [3][3]int{{1, 2, 3}, {4, 5, 6}, {7, 8, 9}}' + NL + 's := 0' + NL + 'for i := 0; i < len(d); i++ {' + NL + V4 + 's += d[i][i]' + NL + '}' + NL + 'fmt.Println(s)', a: ['15', '6', '12', '45'], r: 0,
+      l: 'Die Schleife addiert d[0][0], d[1][1] und d[2][2], also 1 + 5 + 9 = 15. Zeile und Spalte haben jedes Mal den gleichen Index.' },
+    { f: 'Was gibt das Programm aus?', c: 'n := 0' + NL + 'for i := 0; i < 4; i++ {' + NL + V4 + 'for j := 0; j < i; j++ {' + NL + V4 + V4 + 'n++' + NL + V4 + '}' + NL + '}' + NL + 'fmt.Println(n)', a: ['16', '6', '10', '4'], r: 1,
+      l: 'Die innere Schleife läuft i-mal: für i = 0, 1, 2 und 3 also 0 + 1 + 2 + 3 = 6-mal. Ihre Grenze hängt vom Index der äußeren Schleife ab. So ist es auch beim Sortieren mit Bubble Sort.' }
+  ];
+  const Q = { wahl: [] };
+  function zeichneQuiz() {
+    el('quiz').innerHTML = FRAGEN.map((q, i) => {
+      const w = Q.wahl[i];
+      return '<div class="qfrage"><h3>Frage ' + (i + 1) + ': ' + esc(q.f) + '</h3>' + (q.c ? '<pre>' + esc(q.c) + '</pre>' : '') + '<div class="qwahl">' +
+        q.a.map((t, k) => '<button type="button" data-frage="' + i + '" data-antwort="' + k + '" class="' + (w === undefined ? '' : k === q.r ? 'richtig' : k === w ? 'falsch' : '') + '"' + (w === undefined ? '' : ' disabled') + '>' + 'ABCD'[k] + ') ' + esc(t) + '</button>').join('') + '</div>' +
+        (w === undefined ? '' : '<div class="qloesung">' + (w === q.r ? 'Richtig. ' : 'Falsch, richtig ist ' + 'ABCD'[q.r] + '. ') + esc(q.l) + '</div>') + '</div>';
+    }).join('');
+  }
+  el('quiz').addEventListener('click', ev => {
+    const k = ev.target.closest('[data-frage]');
+    if (!k || Q.wahl[k.dataset.frage] !== undefined) return;
+    Q.wahl[k.dataset.frage] = Number(k.dataset.antwort);
+    zeichneQuiz();
+    Kurslotse.standGeaendert();
+  });
+  function quizStand() {
+    const t = ['Der Schritt zeigt fünf Fragen mit je vier Antworten. Nach einem Klick auf eine Antwort steht darunter, ob sie stimmt und warum. Eine Antwort lässt sich nicht ändern, bis die Seite neu geladen wird.'];
+    FRAGEN.forEach((q, i) => {
+      const w = Q.wahl[i];
+      t.push('Frage ' + (i + 1) + ': ' + q.f + (q.c ? ' Code: ' + q.c.split(NL).map(z => z.trim()).join(' ; ') : '') + ' Antworten: ' + q.a.map((x, k) => 'ABCD'[k] + ') ' + x).join(', ') + '. ' +
+        (w === undefined ? 'Noch nicht beantwortet. Die Lösung nennt die Leiste nicht, sie gibt einen Hinweis.' : 'Gewählt: ' + 'ABCD'[w] + ', ' + (w === q.r ? 'richtig.' : 'falsch, richtig ist ' + 'ABCD'[q.r] + '.') + ' Begründung auf der Seite: ' + q.l));
+    });
+    return t;
+  }
+  zeichneQuiz();
+
+  // ---------- Kurslotse ----------
+  // Der Dialog selbst steht in kurslotse.js. Hier steht, was nur diese Seite weiß.
+  const SCHRITTE = ['Wo wir stehen', 'Worum es geht', 'Schritt 1: Typ und Literal', 'Schritt 2: Index', 'Schritt 3: Durchlaufen', 'Schritt 4: Quiz', 'Schritt 5: Selbst ausprobieren', 'Schritt 6: Bezug zum Kurstext'];
+
+  // Der Stand der Demo in Sätzen, wie ihn das Sprachmodell lesen soll
+  function stand() {
+    if (aktuell === 0) return ['Dieser Schritt hat keine Demo. Er stellt drei Fragen zum Vorwissen aus den Schritten 1 bis 3 der Lektion „Arrays in Go“, jede mit einer aufklappbaren Auflösung und einem Link auf den Schritt.'];
+    if (aktuell === 1) return ['Dieser Schritt hat keine Demo. Die Tabelle mit den Punktzahlen und die Codeblöcke sind fest, in diesem Schritt lässt sich nichts ausprobieren.'];
+    if (aktuell === 2) {
+      const d = DEKL[dekl];
+      return ['Gewählt ist die Deklaration „' + d.knopf + '“ mit den Zeilen: ' + d.zeilen.map(z => z.trim()).join(' ') + ' Darunter steht fmt.Println(' + d.name + ').',
+        d.fehler ? 'Go übersetzt das Programm nicht. Die Meldung des Compilers: ' + d.fehler + '. Das Gitter ist leer.'
+          : 'Das Gitter zeigt das Array ' + d.name + ': ' + d.werte.map((x, i) => 'Zeile ' + i + ' ' + goArray(x)).join(', ') + '. Typ: ' + d.typ + '. Größe: ' + groesse(d.werte) + '. Ausgabe von fmt.Println: ' + goMatrix(d.werte) + '.',
+        'Dazu sagt die Seite: ' + d.text,
+        'Wählbar sind nur die Deklarationen ' + DEKL.map(x => '„' + x.knopf + '“').join(', ') + '. Ein Eingabefeld gibt es nicht.'];
+    }
+    if (aktuell === 3) {
+      const i = S2.i, j = S2.j;
+      return ['Das Gitter zeigt punkte mit den Zeilen ' + PUNKTE.map((x, n) => 'Zeile ' + n + ' ' + goArray(x)).join(', ') + '. Die Werte lassen sich hier nicht ändern.',
+        'Gewählt und gelb markiert ist punkte[' + i + '][' + j + '] mit dem Wert ' + PUNKTE[i][j] + '. Die übrigen Elemente der Zeile ' + i + ' sind hellblau.',
+        'Die Zeilen unter der Demo: ' + el('i-code').textContent.split(NL).join(' ; '),
+        'Handgriffe: ein Element im Gitter anklicken. Andere Handgriffe gibt es hier nicht.'];
+    }
+    if (aktuell === 4) return laufStand();
+    if (aktuell === 5) return quizStand();
+    if (aktuell === 6) return probe.stand();
+    return ['Dieser Schritt hat keine Demo. Er ordnet die Schritte der Lektion dem Kurstext zu.'];
+  }
+  // Der Stand in einer Zeile, sie steht über dem Eingabefeld des Dialogs
+  function kurz() {
+    if (aktuell === 2) return DEKL[dekl].knopf;
+    if (aktuell === 3) return 'punkte[' + S2.i + '][' + S2.j + '] = ' + PUNKTE[S2.i][S2.j];
+    if (aktuell === 4) return PROGRAMME[K.p].name + ', Zeile ' + PROGRAMME[K.p].schritte[K.k].z;
+    if (aktuell === 5) return Q.wahl.filter(w => w !== undefined).length + ' von ' + FRAGEN.length + ' Fragen beantwortet';
+    if (aktuell === 6) return probe.kurz();
+    return '';
+  }
+
+  zeigeDekl(); zeigeIndex(); zeigeLauf();
+  zeigeStufe(stufeAusAdresse(), false);
+  Kurslotse.einrichten({
+    titel: 'Zweidimensionale Arrays in Go',
+    thema: 'zweidimensionales Array, Array als Element-Typ, Zeile, Spalte, Array-Literal über mehrere Zeilen, zwei Indizes, len, verschachtelte Schleifen, range-Klausel',
+    bezug: 'Kurstext v3.0.6, Abschnitt 6.3, Seiten 160–162',
+    beschreibung: '../kurslotse/kap6-arrays/go_k6_zweidimensionale_arrays_interaktiv.md',
+    reiter: () => ANKER[aktuell],
+    schritt: () => SCHRITTE[aktuell],
+    sichtbar: () => el('stufe-' + aktuell),
+    stand: stand,
+    kurz: kurz,
+    beispiel: 'Warum steht summe := 0 im Rumpf der äußeren Schleife?'
+  });
+})();
+</script>
+</body>
+</html>
