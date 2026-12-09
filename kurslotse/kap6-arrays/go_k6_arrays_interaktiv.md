@@ -1,21 +1,45 @@
 # Arrays in Go
 
-Die Seite zeigt, was ein Array in Go ist und wie man damit arbeitet: das Array-Literal, den Zugriff über den Index, das Durchlaufen mit der for-Anweisung mit range-Klausel, das zweidimensionale Array und einen Ausblick auf Slices. Die Seite gehört zu Kapitel 6 des Kurstexts, Abschnitte 6 bis 6.4.
+Die Seite ist die neue Lektion 1 zu Kapitel 6. Sie zeigt das Array: den Typ aus Länge und Element-Typ, das Array-Literal, den Zugriff über den Index, das Durchlaufen mit der for-Klausel und mit der range-Klausel und die Fallstricke dabei. Schritt 6 ist ein Quiz mit fünf Fragen, Schritt 7 hat vier kleine Programme zum Ausführen. Vor „Worum es geht“ steht der Reiter „Wo wir stehen“ mit drei Fragen zum Vorwissen. Die Seite gehört zu den Abschnitten 6, 6.1 und 6.2 des Kurstexts.
 
-Die Seite hat sieben Reiter. Sichtbar ist immer nur ein Schritt.
+Die Seite hat zehn Reiter: Wo wir stehen, Worum es geht, die Schritte 1 bis 7 und Bezug zum Kurstext als Schritt 8. Sichtbar ist immer nur ein Reiter.
 
 Für alle Schritte gilt:
 
-- Ein Array ist eine Folge aus einer festen Zahl von Elementen, die alle Werte eines einzigen Typs sind.
-- Der Typ eines Arrays besteht aus der Länge und dem Element-Typ, zum Beispiel `[6]int`. Die Länge gehört zum Typ. `[4]int` und `[6]int` sind verschiedene Typen.
-- Die Länge muss beim Übersetzen feststehen. Sie ist eine Konstante und nie eine Variable.
-- Arrays sind null-indiziert. Das erste Element hat den Index 0, das letzte den Index `len(a)-1`.
-- `fmt.Println` gibt ein Array in eckigen Klammern aus, die Elemente durch Leerzeichen getrennt: `[3 17 24 31 36 47]`.
-- Im Kurstext heißt es durchgehend „Array“. Das deutsche Wort „Feld“ wird dort nicht verwendet, weil es auch für die Felder eines Verbunds steht.
-- Wie ein Array im Hauptspeicher liegt, zeigt eine andere HTML-Seite: „Speichermodell: Arrays“.
-- Auf der Seite läuft kein Go. Der Browser stellt die Läufe nach. Alle Ausgaben und Meldungen sind mit Go 1.26 nachgeprüft.
-- Schritt 1 bis 4 beginnen mit einem blauen Kasten mit Fragen. Unter jeder Frage steht eine aufklappbare „Auflösung“. Die Antwort ist verdeckt, bis der Student sie aufklappt.
+- Das begleitende Beispiel sind die Punktzahlen von sechs Einsendeaufgaben: `punkte := [6]int{18, 25, 9, 30, 22, 14}`. Die Summe ist 118, die beste Punktzahl 30, der Durchschnitt 19.7 bei einer Nachkommastelle.
+- Ein Array ist eine Folge aus einer festen Zahl von Elementen desselben Typs. Der Typ `[6]int` besteht aus der Länge 6 und dem Element-Typ `int`. Die Länge gehört zum Typ und muss eine Konstante sein. `[4]int` und `[6]int` sind verschiedene Typen.
+- Der Index beginnt bei 0. Das letzte Element hat den Index `len(a)-1`. Ein Element `a[i]` heißt indizierte Variable und lässt sich lesen und zuweisen wie jede Variable.
+- `for i, v := range a` liefert den Index `i` vom Typ `int` und in `v` eine Kopie des Elements. Beide gelten nur im Schleifenrumpf. Eine Zuweisung an `v` ändert das Array nicht.
+- Die Lektion verwendet eigene Beispiele statt der Beispiele des Kurstexts. Die Lottozahlen, das Array mit 11, 22, 33 und 44 und das Array mit 8, −5, 14 und 3 nennt nur der Reiter „Bezug zum Kurstext“.
+- Zweidimensionale Arrays (Abschnitt 6.3) und Slices (Abschnitt 6.4) kommen in den Schritten nicht vor. Der Reiter „Bezug zum Kurstext“ nennt sie, die Slices in einem Kasten „Ausblick“. Zu Abschnitt 6.3 folgt eine eigene Lektion. Fragt ein Student danach, verweist der Kurslotse auf diese Abschnitte im Kurstext.
+- Was im Kurstext steht, die Lektion aber auslässt: das Literal über mehrere Zeilen mit einem Komma am Ende, ein Literal mit Variablen, das Array der Länge 0, Index-Positionen im Literal wie `[8]int{5, 2: 8, 4: -2}`, `for range a` ohne Variablen und die range-Klausel über eine ganze Zahl, `for i := range 10`, seit Go 1.22.
+- Jeder Schritt 1 bis 5 hat drei Teile: zuerst „Ausprobieren“ mit der Demo und einer kurzen Einleitung, dann die Unterweisung, die erklärt, was die Demo gezeigt hat, zuletzt der blaue Kasten „Teste dich“ mit zwei oder drei Fragen und aufklappbarer Auflösung. Die Fragen nehmen andere Werte als Unterweisung und Demo.
+- Die Programme verwenden nur, was bis zu dieser Lektion eingeführt ist: Variablen, Konstanten, Zuweisungen, `if`, `switch`, beide Formen von `for` und `break`. Funktionen, Slices und `append` kommen nicht vor.
+- Auf der Seite läuft kein Go. Der Browser rechnet. Alle Programme, Ausgaben und Meldungen sind mit Go 1.26 nachgeprüft. Die Demos zeigen Meldungen ohne Zeilen- und Spaltennummer.
+- Wie ein Array im Hauptspeicher liegt, zeigt erst die nächste Lektion „Speichermodell: Arrays“.
 - Welche Aufgaben die Klausur stellt, ist nicht bekannt. Verbindlich sind der Kurstext und Moodle der FernUniversität.
+
+## Wo wir stehen
+
+Reiter: stand
+
+### Aufbau der Darstellung
+
+- Ein Absatz verweist auf die Lektion „Die switch-Anweisung“, in der das Programm aus einer einzigen Punktzahl eine Note berechnet hat. Jetzt kommen mehrere Punktzahlen dazu, und eine for-Klausel läuft über alle.
+- Ein blauer Kasten „Was du schon kennst“ mit drei Fragen, jede mit aufklappbarer Auflösung:
+  - Was gibt `for i := 0; i < 6; i++ { fmt.Println(i) }` aus? Die Zahlen 0 bis 5, der Rumpf läuft sechsmal, die siebte Prüfung `6 < 6` ergibt `false`. Link auf Schritt 2 der Lektion „Die for-Anweisung mit for-Klausel“.
+  - Welchen Wert hat `n` nach `var n int`? 0, der Null-Wert. Bei `bool` ist er `false`, bei `string` der leere String. Link auf Schritt 1 der Lektion „Variablen“.
+  - Was legt der Typ einer Variable fest? Welche Werte sie annehmen kann, wie viele Zellen sie belegt und wie ihre Bits zu lesen sind. Link auf Schritt 1 der Lektion „Speichermodell: Name, Typ und Adresse“.
+
+### Handgriffe
+
+- Die Auflösungen aufklappen und den Links folgen.
+- In diesem Reiter lässt sich nichts ausprobieren.
+
+### Abschnitte des Kurstexts
+
+- 5.5.3.2
+- 3.3.3
 
 ## Worum es geht
 
@@ -23,45 +47,41 @@ Reiter: worum
 
 ### Aufbau der Darstellung
 
-- Zu sehen ist eine Karte mit Text und zwei Codeblöcken. Eine Demo gibt es hier nicht.
-- Der erste Codeblock zeigt die Lottozahlen als sechs einzelne Variablen `z1` bis `z6`. Der zweite zeigt sie als Array: `var lotto [6]int = [6]int{3, 17, 24, 31, 36, 47}`, die Ausgabe ist `[3 17 24 31 36 47]`.
-- Der Grund für das Array: Über einzelne Variablen kann keine Schleife laufen. Über die Elemente eines Arrays kann sie es, weil jedes Element einen Index hat.
-- Eine Liste nennt drei frühere Stellen des Kurstexts: Abschnitt 4.6.2.1, Abschnitt 5.1 mit 5.1.5 und Abschnitt 5.5.3.2. In Kapitel 2 und 3 kommen Arrays nicht vor.
-- Eine zweite Liste sagt, was die fünf Schritte zeigen.
+- Zu sehen ist eine Karte mit Text und zwei festen Codeblöcken. Eine Demo gibt es hier nicht.
+- Der erste Codeblock legt sechs Variablen `p1` bis `p6` mit den Punktzahlen an und gibt ihre Summe aus. Der Text sagt: Keine Schleife kann über `p1` bis `p6` laufen, denn jeder Name muss einzeln im Programm stehen.
+- Der zweite Codeblock zeigt `punkte := [6]int{18, 25, 9, 30, 22, 14}` und die Ausgabe `[18 25 9 30 22 14]`. Jeder Wert hat einen Index, über den eine Schleife ihn anspricht.
+- Eine Liste nennt die sieben Schritte der Lektion. Ein Satz davor sagt, dass in Schritt 1 bis 5 zuerst ausprobiert wird, danach erklärt der Text, was zu sehen war, und „Teste dich“ fragt es ab.
+- Ein gelber Kasten sagt, dass auf der Seite kein Go läuft.
 
 ### Handgriffe
 
-- Mit den Reitern oben oder mit „Weiter zu Schritt 1“ zu einem anderen Schritt wechseln.
-- Den Links zu den Seiten „Strings: Bytes und Zeichen“, „Variablendeklaration in Go“, „for-Anweisung mit for-Klausel in Go“ und „Speichermodell: Arrays“ folgen.
-- In diesem Schritt lässt sich nichts ausprobieren. Die erste Demo steht in Schritt 1.
+- In diesem Schritt lässt sich nichts ausprobieren.
 
 ### Abschnitte des Kurstexts
 
 - 6
 
-## Schritt 1: Array und Literal
+## Schritt 1: Typ und Literal
 
 Reiter: literal
 
 ### Aufbau der Darstellung
 
-- Oben steht der blaue Kasten mit zwei Fragen.
-- Der Teil „Der Typ eines Arrays“ erklärt Länge und Element-Typ.
-- Der Teil „Das Array-Literal“: Ein Array-Literal besteht aus dem Typ und den Werten in geschweiften Klammern. Es ist ein Ausdruck. Fehlende Werte bekommen den Null-Wert des Element-Typs: 0 bei Zahlen, `false` bei `bool`, der leere String bei `string`. Die Ellipse `...` anstelle der Länge lässt Go die Werte zählen.
-- Die Demo zeigt neun Knöpfe mit je einer Deklaration. Die gewählte steht in einem dunklen Codeblock, mit `fmt.Println` und der Ausgabe hinter `//`.
-- Darunter zeigt eine Reihe von Kästen das Array: in jedem Kasten ein Wert, darüber sein Index, links der Name der Variable.
-- Ein Kasten darunter nennt Typ und Zahl der Elemente und den Grund. Übersetzt Go das Programm nicht, ist der Kasten rot und nennt die Meldung des Compilers. Die Reihe der Kästen fehlt dann.
-- Go übersetzt: `var lotto [6]int = [6]int{3, 17, 24, 31, 36, 47}`. `farben := [4]string{"rot", "gelb", "grün", "blau"}` mit der Ausgabe `[rot gelb grün blau]`. `q := [5]float64{12.5, -8.3}` mit der Ausgabe `[12.5 -8.3 0 0 0]`. `var jahr [12]int` mit zwölf Nullen. `kurz := [...]int{3, 17, 24}` mit dem Typ `[3]int`. `const n = 5` mit `var a [n]int`, fünf Nullen.
-- Go übersetzt nicht: `var b [6]int = [4]int{5, 8, 8, 2}` mit der Meldung `cannot use [4]int{…} (value of type [4]int) as [6]int value in variable declaration`. `a := [3]int{1, 2, 3, 4}` mit der Meldung `index 3 is out of bounds (>= 3)`. `n := 5` mit `var a [n]int` und der Meldung `invalid array length n`.
-- Der Teil „Ein Wert je Zeile“ zeigt ein Literal über mehrere Zeilen. Dann steht auch hinter dem letzten Wert ein Komma. Ohne dieses Komma übersetzt Go das Programm nicht.
-- Der Teil „Ein Literal mit Variablen“ zeigt: `r := [...]int{3, 4, s, 6}` mit `s` gleich −5 ergibt `[3 4 -5 6]`. Nach `s = 8` bleibt `r` unverändert, weil das Literal bei der Zuweisung einmal ausgewertet wird. Einer Array-Variable lässt sich jederzeit ein neues Literal zuweisen: `r = [...]int{0, 1, 0, s}` ergibt `[0 1 0 8]`.
-- Ein Array der Länge 0 ist erlaubt und hat keinen praktischen Nutzen.
+- Zuerst, gleich unter der Überschrift des Schritts, „Ausprobieren: Deklarationen“ mit einer kurzen Einleitung. Darin sechs Knöpfe:
+  - `punkte := [6]int{18, 25, 9, 30, 22, 14}`, Typ `[6]int`.
+  - `var punkte [6]int = [6]int{18, 25, 9, 30, 22, 14}`, die ausführliche Form, gleiches Ergebnis.
+  - `werte := [5]float64{1.5, -2.25}`, Ausgabe `[1.5 -2.25 0 0 0]`.
+  - `var leer [6]int`, Ausgabe `[0 0 0 0 0 0]`.
+  - `namen := [3]string{"Anna", "Ben", "Cem"}`, Ausgabe `[Anna Ben Cem]`.
+  - `drei := [...]int{7, 3, 5}`, Typ `[3]int`.
+- Darunter die Deklaration mit `fmt.Println`, das Array als Reihe von Kästen mit dem Index über jedem Kasten, Typ, Länge und Ausgabe, dazu eine Erklärung.
+- Nach der Demo unter „Der Array-Typ“: Eine Liste erklärt die zwei Teile des Typs `[6]int`: die Länge in eckigen Klammern, die beim Übersetzen feststeht und eine Konstante sein muss, und den Element-Typ. `[4]int` und `[6]int` sind verschiedene Typen.
+- Unter „Das Array-Literal“: erst der Typ, dann die Werte in geschweiften Klammern. Fehlende Werte bekommen den Null-Wert, `var leer [6]int` hat sechs Nullen, `[...]int{7, 3, 5}` hat den Typ `[3]int`. `fmt.Println` gibt ein Array in eckigen Klammern aus.
+- Am Ende der blaue Kasten „Teste dich“: `[...]int{4, 8}` hat den Typ `[2]int`. `var a [3]int` gibt `[0 0 0]` aus. `[4]int` und `[6]int` sind nicht der gleiche Typ.
 
 ### Handgriffe
 
-- Eine der neun Deklarationen wählen.
-- Die Auflösungen der zwei Fragen aufklappen.
-- Eine eigene Deklaration lässt sich nicht eingeben.
+- Eine der sechs Deklarationen wählen. Ein Eingabefeld gibt es nicht.
 
 ### Abschnitte des Kurstexts
 
@@ -73,153 +93,190 @@ Reiter: index
 
 ### Aufbau der Darstellung
 
-- Oben steht der blaue Kasten mit einer Frage.
-- Der Text erklärt Index, Index-Ausdruck `a[i]` und indizierte Variable. Ein Codeblock zeigt das Beispiel des Kurstexts: `a := [...]int{11, 22, 33, 44}`, nach `a[i] = 99` mit `i` gleich 2 ist `a` gleich `[11 22 99 44]`, und `a[0] + a[3]` ist 55.
-- `len(a)` liefert die Länge. `a[len(a)-1]` ist das letzte Element.
-- Die Demo zeigt das Array `a` als vier Kästen mit dem Index darüber. Die Kästen sind Knöpfe. Das gewählte Element ist gelb, ein gerade geändertes Element grün.
-- Darunter stehen ein Zahlenfeld „Neuer Wert“, ein Knopf, der dem gewählten Element den Wert zuweist, und der Knopf „von vorn“. Der Knopf trägt den gewählten Index, zum Beispiel „a[2] = Wert“.
-- Zwei weitere Knöpfe zeigen einen Index außerhalb: `fmt.Println(a[4])` und `j := 4; fmt.Println(a[j])`.
-- Ein dunkler Codeblock zeigt die Zeilen in Go mit ihren Ausgaben: die letzte Zuweisung, `a[i]`, das ganze Array, `len(a)` und `a[len(a)-1]`.
-- Ein Kasten darunter erklärt den Stand. Bei einem Index außerhalb ist er rot.
-- `fmt.Println(a[4])`: Der Index ist eine Konstante. Go übersetzt das Programm nicht. Die Meldung: `invalid argument: index 4 out of bounds [0:4]`.
-- `j := 4` und `fmt.Println(a[j])`: Der Index ist eine Variable. Go übersetzt das Programm, es bricht zur Laufzeit ab. Die Meldung: `panic: runtime error: index out of range [4] with length 4`.
-- Im Kurstext greifen die zwei falschen Zugriffe auf `lotto` zu, mit den Indizes 10 und 8. Die Meldung des Compilers endet im Kurstext mit `[0:4]`. Go 1.26 meldet für `lotto` mit sechs Elementen `[0:6]`.
-- Der Teil „Index-Positionen im Literal“: `b := [8]int{5, 2: 8, 4: -2}` ergibt `[5 0 8 0 -2 0 0 0]`. `c := [...]int{4: 6}` ergibt `[0 0 0 0 6]`, das Array hat fünf Elemente.
+- Zuerst, gleich unter der Überschrift des Schritts, „Ausprobieren: lesen und zuweisen“ mit einer kurzen Einleitung. Darin das Array `punkte` als Reihe von Kästen, die sich anklicken lassen. Das gewählte Element ist gelb, das Element nach einer Zuweisung grün. Darunter ein Eingabefeld „Neuer Wert“, der Knopf „punkte[i] = Wert“ und „Von vorn“.
+- Ein Codeblock zeigt die Zeilen in Go mit der Ausgabe als Kommentar: das Literal, die letzte Zuweisung, `punkte[i]`, das ganze Array, `len(punkte)` und das letzte Element.
+- Nach der Demo unter „Der Index“: Der Text erklärt: Der Index beginnt bei 0, wie bei den Bytes eines Strings. `punkte[i]` ist eine indizierte Variable. Ein Codeblock zeigt `punkte[2]` mit dem Wert 9, die Zuweisung `punkte[2] = 12` und die Ausgabe `[18 25 12 30 22 14]`.
+- Unter „Die Länge“: `len(punkte)` ist 6, das letzte Element ist `punkte[len(punkte)-1]`, hier 14.
+- Am Ende der blaue Kasten „Teste dich“: Das dritte Element hat den Index 2. `punkte[len(punkte)-1]` ist 14. `w := [4]int{5, 1, 7, 2}`, `w[0] = w[2]`, `w[3] = w[1] + 10` ergibt `[7 1 7 11]`.
 
 ### Handgriffe
 
-- Ein Element des Arrays anklicken: Sein Index ist gewählt.
-- Eine ganze Zahl von −999 bis 999 eintragen und den Knopf „a[i] = Wert“ wählen oder die Eingabetaste drücken.
-- „von vorn“ wählen: Das Array enthält wieder 11, 22, 33 und 44, gewählt ist der Index 2.
-- Einen der zwei Knöpfe mit einem Index außerhalb wählen.
-- Die Auflösung der Frage aufklappen.
-- Die Länge des Arrays lässt sich nicht ändern. Ein eigener Index außerhalb lässt sich nicht eingeben.
+- Ein Element anklicken.
+- Im Feld „Neuer Wert“ eine ganze Zahl von −999 bis 999 eintragen und mit dem Knopf oder der Eingabetaste zuweisen.
+- „Von vorn“ stellt das Array auf 18, 25, 9, 30, 22, 14 zurück.
+- Einen Index außerhalb des Arrays kann der Student hier nicht wählen. Das zeigt Schritt 5.
 
 ### Abschnitte des Kurstexts
 
 - 6.1
+- 4.6.2.1
 
-## Schritt 3: Durchlaufen
+## Schritt 3: Durchlaufen mit der for-Klausel
 
 Reiter: durchlaufen
 
 ### Aufbau der Darstellung
 
-- Oben steht der blaue Kasten mit einer Frage.
-- Der Text nennt das Muster der for-Klausel für ein Array: `i := 0`, `i < len(a)`, `i++`.
-- Der Teil zur range-Klausel: `for i, v := range a`. Rechts von `range` steht das Array. Die erste Variable ist die Index-Variable vom Typ `int`. Die zweite hat den Element-Typ und bekommt vor jedem Durchlauf den Wert von `a[i]`. Beide gelten nur im Rumpf.
-- Die Demo zeigt fünf Knöpfe für fünf Programme: „for-Klausel“, „for i, v := range a“, „for _, v := range a“, „for i := range a“ und „v = 99 im Rumpf“. Alle arbeiten mit `a := [...]int{8, -5, 14, 3}`.
-- Das gewählte Programm steht als nummerierte Liste auf dunklem Grund. Die Zeile, in der der Lauf steht, ist hell unterlegt mit gelbem Strich.
-- Darunter stehen drei Knöpfe: „nächste Anweisung“, „eine Anweisung zurück“ und „von vorn“.
-- Das Array `a` steht als Reihe von Kästen da. Das Element, das gerade dran ist, ist gelb.
-- Darunter stehen die Variablen als Kästen mit Name und Wert, zum Beispiel `sum`, `i` und `v`. Eine Variable, die sich gerade geändert hat, ist gelb.
-- Ein dunkles Feld zeigt die Ausgabe des Programms. Ein Kasten darunter sagt, was die letzte Anweisung getan hat.
-- Das Programm „for-Klausel“ und das Programm „for i, v := range a“ geben das Gleiche aus: `Index: 0 Wert: 8`, `Index: 1 Wert: -5`, `Index: 2 Wert: 14`, `Index: 3 Wert: 3` und `Summe aller Werte: 20`.
-- Das Programm „for _, v := range a“ rechnet das Produkt: `Produkt aller Werte: -1680`.
-- Das Programm „for i := range a“ kehrt mit `a[i] = -a[i]` jedes Vorzeichen um: `negiertes Array: [-8 5 -14 -3]`.
-- Das Programm „v = 99 im Rumpf“ gibt viermal 99 aus und danach `[8 -5 14 3]`. Das Array ist unverändert, weil `v` eine Kopie des Elements ist. Wer ein Element ändern will, schreibt `a[i] = 99`.
-- Der Teil „Welche Variable man weglassen kann“: Wird der Index nicht gebraucht, steht `_` an seiner Stelle, sonst meldet Go eine ungenutzte Variable: `declared and not used: i`. Wird der Wert nicht gebraucht, fällt die zweite Variable weg. `for range a` führt den Rumpf einmal je Element aus.
-- Der letzte Teil nennt die for-range-Schleife über eine ganze Zahl seit Go 1.22: `for i := range 10` zählt von 0 bis 9.
+- Zuerst, gleich unter der Überschrift des Schritts, „Ausprobieren: Zeile für Zeile“ mit einer kurzen Einleitung. Darin zwei Programme zur Wahl:
+  - „Summe“: `summe := 0`, `for i := 0; i < len(punkte); i++ {`, `summe += punkte[i]`, `fmt.Println(i, punkte[i], summe)`, `}`, `fmt.Println("Summe:", summe)`. Ausgabe `0 18 18`, `1 25 43`, `2 9 52`, `3 30 82`, `4 22 104`, `5 14 118`, `Summe: 118`.
+  - „Beste Punktzahl“: `beste := punkte[0]`, `for i := 1; i < len(punkte); i++ {`, `if punkte[i] > beste {`, `beste = punkte[i]`. Ausgabe `Beste Punktzahl: 30`.
+- Darunter das Programm mit Zeilennummern, die Knöpfe „Nächster Schritt“, „Einen Schritt zurück“ und „Von vorn“, das Array `punkte` als Kästen mit dem gelb markierten Element des Schleifendurchlaufs, die übrigen Variablen als blaue Kästen, ein Kasten mit dem Text zum Schritt und die Ausgabe.
+- Hinter der Zeile mit der for-Klausel steht ein Schild: grau für Init- und Post-Anweisung, grün oder rot für das Ergebnis der Schleifenbedingung. Hinter der Zeile mit `if` steht das Ergebnis der Bedingung. Der Kasten `i` erscheint mit der Init-Anweisung und verschwindet hinter der Schleife.
+- Nach der Demo unter „Das Muster der for-Klausel“: Ein Codeblock zeigt das Muster `for i := 0; i < len(punkte); i++`. Eine Liste erklärt die drei Teile: Der Index beginnt beim ersten Element, im Rumpf ist `i` höchstens `len(punkte)-1`, `i++` geht zum nächsten Element. Mit `len(punkte)` statt 6 bleibt die Schleife richtig, wenn sich die Länge ändert.
+- Unter „Summe und beste Punktzahl“: `summe` beginnt bei 0, jedes Element kommt dazu. `beste` beginnt mit dem ersten Element, die Schleife beginnt deshalb beim Index 1 und übernimmt jedes größere Element.
+- Am Ende der blaue Kasten „Teste dich“: Mit `i <= len(punkte)` bricht das Programm im siebten Durchlauf ab, `panic: runtime error: index out of range [6] with length 6`. Bei 6 Elementen läuft der Rumpf sechsmal, die Bedingung wird siebenmal geprüft. Bei `[5]int{4, 10, 3, 8, 6}` ist `summe` nach dem zweiten Durchlauf 14.
 
 ### Handgriffe
 
-- Eines der fünf Programme wählen. Der Lauf beginnt dann von vorn.
-- „nächste Anweisung“ wählen: Der Lauf geht eine Anweisung weiter.
-- „eine Anweisung zurück“ wählen.
-- „von vorn“ wählen.
-- Die Auflösung der Frage aufklappen.
-- Die Werte des Arrays und die Programme lassen sich nicht ändern.
+- Ein Programm wählen: Der Lauf beginnt bei Zeile 1.
+- „Nächster Schritt“, „Einen Schritt zurück“ und „Von vorn“ klicken. Werte und Programme lassen sich nicht ändern.
 
 ### Abschnitte des Kurstexts
 
 - 6.2
 - 5.5.3.2
 
-## Schritt 4: Zwei Dimensionen
+## Schritt 4: Durchlaufen mit der range-Klausel
 
-Reiter: matrix
-
-### Aufbau der Darstellung
-
-- Oben steht der blaue Kasten mit einer Frage.
-- Der Text: Ein Array hat eine Dimension. Ist der Element-Typ selbst ein Array-Typ, entsteht ein zweidimensionales Array. Es entspricht einer Matrix, ein einfaches Array einem Vektor.
-- Ein Codeblock zeigt `a := [3][2]int{{1, 2}, {3, 4}, {5, 6}}`, zeilenweise geschrieben. Die Ausgabe ist `[[1 2] [3 4] [5 6]]`.
-- `[3][2]int` ist ein Array der Länge 3 mit dem Element-Typ `[2]int`: 3 Zeilen mit je 2 Spalten. `a[i][j]` ist das Element in Zeile `i` und Spalte `j`. `a[i]` ist die ganze Zeile `i`.
-- Die erste Demo zeigt die Matrix `a` als Gitter mit „Zeile 0“ bis „Zeile 2“ links und „Spalte 0“ und „Spalte 1“ oben. Die Elemente sind Knöpfe. Das gewählte Element ist gelb, die übrigen Elemente seiner Zeile sind blau unterlegt. Ein Kasten darunter nennt `a[i][j]` mit Wert, `a[i]` als Zeile, `len(a)` gleich 3 und `len(a[i])` gleich 2.
-- Die zweite Demo führt ein Programm mit der Matrix `b` vom Typ `[3][4]int` aus. Es setzt mit zwei verschachtelten for-range-Schleifen alle negativen Elemente auf 0 und gibt jedes Element mit `%3v` aus. Das Programm steht als nummerierte Liste mit 15 Zeilen da.
-- Die Matrix `b` am Anfang: Zeile 0 ist −43, 12, 5, −63. Zeile 1 ist −19, −82, 91, 55. Zeile 2 ist 2, 46, −37, 28. Fünf Elemente sind negativ.
-- Knöpfe der zweiten Demo: „nächstes Element“, „ein Element zurück“, „bis zum Ende“ und „von vorn“. Ein Handgriff bearbeitet ein Element: prüfen, wenn nötig auf 0 setzen, ausgeben.
-- Das Element, das gerade bearbeitet ist, ist im Gitter gelb. Wurde es auf 0 gesetzt, ist es grün.
-- Die Ausgabe am Ende, drei Zeilen: `0 12 5 0`, dann `0 0 91 55`, dann `2 46 0 28`, jede Zahl drei Zeichen breit.
-- Ein weiterer Codeblock zeigt das Durchlaufen von `a` mit `for i, zeile := range a` und `for _, element := range zeile`. Die Ausgabe: `Zeile 0: 1 2`, `Zeile 1: 3 4`, `Zeile 2: 5 6`.
-- Im Kurstext steht für `a` auch ein Programm mit zwei for-Klauseln und `len(a[i])`. Es steht nicht auf der Seite, liefert aber die gleiche Ausgabe.
-- Ein Zugriff neben die Matrix übersetzt Go nicht, zum Beispiel `a[3][0]` mit der Meldung `invalid argument: index 3 out of bounds [0:3]`.
-
-### Handgriffe
-
-- In der ersten Demo ein Element der Matrix `a` anklicken.
-- In der zweiten Demo „nächstes Element“, „ein Element zurück“, „bis zum Ende“ oder „von vorn“ wählen.
-- Die Auflösung der Frage aufklappen.
-- Die Werte der zwei Matrizen lassen sich nicht ändern.
-
-### Abschnitte des Kurstexts
-
-- 6.3
-
-## Schritt 5: Slices
-
-Reiter: slices
+Reiter: range
 
 ### Aufbau der Darstellung
 
-- Zu sehen ist eine Karte mit Text, einem Codeblock und einer Tabelle. Eine Demo gibt es hier nicht.
-- Ein Slice ist, einfach gesagt, ein Array, dessen Länge zur Laufzeit wachsen kann. Der Typ hat leere eckige Klammern: `[]int`.
-- Der Codeblock zeigt das Programm des Kurstexts: `zahlen := []int{1, 2, 3}`, `zahlen = append(zahlen, 4)`, `teil := zahlen[1:3]`. Die Ausgaben: `[1 2 3 4]`, `[2 3]`, `len(zahlen)` ist 4, `cap(zahlen)` ist 6.
-- Die Tabelle vergleicht Array und Slice in drei Fragen: Schreibweise des Typs, wann die Länge feststeht, ob man ein Element anhängen kann.
-- `append` mit einem Array übersetzt Go nicht. Die Meldung: `invalid append: argument must be a slice; have a (variable of type [4]int)`.
-- Der Teil „Was dahinter steckt“: Ein Slice benutzt intern ein Array fester Größe. `len` liefert die Länge des Slice, `cap` die Kapazität, also die Größe des internen Arrays. Reicht der Platz nicht, legt Go ein größeres Array an und kopiert die Elemente.
-- Die Zahl 6 für die Kapazität stammt aus einem Lauf mit Go 1.26. Im Kurstext steht keine Zahl. Wie viel Platz Go schafft, legt die Sprache nicht fest.
-- Ein gelber Kasten sagt: Im Kurstext werden Slices nur in Abschnitt 6.4 gezeigt. Alle Beispiele des Kurses verwenden Arrays.
-- Am Ende des Schritts unter „Nächste Schritte“ stehen Links zum Quiz zu den Arrays, zur Seite „Speichermodell: Arrays“ und zu zwei Programmierübungen zum Sortieren. Welche Fragen das Quiz stellt, steht auf dieser Seite nicht.
+- Zuerst, gleich unter der Überschrift des Schritts, „Ausprobieren: Zeile für Zeile“ mit einer kurzen Einleitung. Darin drei Programme zur Wahl:
+  - „i, v := range“: `summe := 0`, `for i, v := range punkte {`, `summe += v`, `fmt.Println(i, v, summe)`. Gleiche Ausgabe wie „Summe“ in Schritt 3, zuletzt `Summe: 118`.
+  - „_, v := range“: `summe := 0`, `for _, v := range punkte {`, `summe += v`. Ausgabe `Summe: 118`.
+  - „i := range“: `for i := range punkte {`, `punkte[i] += 2`, danach `fmt.Println(punkte)`. Ausgabe `[20 27 11 32 24 16]`. Die Kästen des Arrays ändern sich mit.
+- Darunter die gleiche Anordnung wie in Schritt 3. Hinter der Zeile mit `range` steht ein graues Schild „range: Index 0“ bis „range: Index 5“, zuletzt ein rotes Schild „range: kein weiteres Element“.
+- Nach der Demo unter „Die range-Klausel“: Ein Codeblock zeigt `for i, v := range punkte {`. Eine Liste erklärt: rechts von `range` das Array, `i` der Index vom Typ `int`, `v` vom Element-Typ mit dem Wert von `punkte[i]`. Beide gelten nur im Schleifenrumpf. `v` steht für „value“. Anfang, Bedingung und Schrittweite ergeben sich aus dem Array.
+- Unter „Eine Variable weglassen“: nur der Wert mit `for _, v := range punkte`, denn eine ungenutzte Variable übersetzt Go nicht; nur der Index mit `for i := range punkte`, passend, wenn die Schleife die Elemente ändert.
+- Am Ende der blaue Kasten „Teste dich“: Nur die Werte von `w` ausgeben mit `for _, v := range w {`. Zu `for i, v := range punkte { summe += v }` meldet Go `declared and not used: i`.
 
 ### Handgriffe
 
-- In diesem Schritt lässt sich nichts ausprobieren. Der Codeblock ist fest und lässt sich nicht ausführen.
+- Ein Programm wählen: Der Lauf beginnt bei Zeile 1.
+- „Nächster Schritt“, „Einen Schritt zurück“ und „Von vorn“ klicken. Werte und Programme lassen sich nicht ändern.
 
 ### Abschnitte des Kurstexts
 
-- 6.4
+- 6.2
+- 5.1.5
 
-## Schritt 6: Bezug zum Kurstext
+## Schritt 5: Fallstricke
+
+Reiter: fallstricke
+
+### Aufbau der Darstellung
+
+- Zuerst, gleich unter der Überschrift des Schritts, „Ausprobieren: was Go dazu sagt“ mit einer kurzen Einleitung. Darin sechs Knöpfe:
+  - „Index als Konstante“: `fmt.Println(punkte[6])`. Meldung des Compilers `invalid argument: index 6 out of bounds [0:6]`.
+  - „Index als Variable“: `i := 6`, `fmt.Println(punkte[i])`. Abbruch zur Laufzeit `panic: runtime error: index out of range [6] with length 6`.
+  - „v ist eine Kopie“: `for _, v := range punkte { v += 2 }`, danach `fmt.Println(punkte)`. Ausgabe unverändert `[18 25 9 30 22 14]`.
+  - „Länge aus einer Variable“: `n := 6`, `var punkte [n]int`. Meldung `invalid array length n`.
+  - „Zu viele Werte“: `[6]int{18, 25, 9, 30, 22, 14, 27}`. Meldung `index 6 is out of bounds (>= 6)`.
+  - „Andere Länge“: `var punkte [6]int = [4]int{18, 25, 9, 30}`. Meldung `cannot use [4]int{…} (value of type [4]int) as [6]int value in variable declaration`.
+- Darunter das Programm mit der gelb markierten Zeile, die Art des Ergebnisses (Meldung des Compilers, Abbruch zur Laufzeit oder Ausgabe), das Ergebnis und eine Erklärung.
+- Unter „Ein Index außerhalb des Arrays“: Ist der Index eine Konstante, übersetzt der Compiler das Programm nicht. Ist er eine Variable, übersetzt Go das Programm, und es bricht zur Laufzeit ab. Go prüft jeden Zugriff.
+- Unter „v ist eine Kopie“: Eine Zuweisung an `v` ändert das Array nicht, richtig ist `punkte[i] += 2`.
+- Unter „Die Länge ist eine Konstante“: Eine Variable als Länge übersetzt Go nicht. `[4]int` passt nicht in `[6]int`. Ein Literal darf nicht mehr Werte nennen, als das Array Elemente hat.
+- Am Ende der blaue Kasten „Teste dich“: Mit `a := [3]int{1, 2, 3}` meldet `a[3]` beim Übersetzen `invalid argument: index 3 out of bounds [0:3]`, `a[k+1]` mit `k := 2` bricht ab mit `index out of range [3] with length 3`, `a[len(a)-1]` gibt 3 aus. `for _, v := range punkte { v = 0 }` übersetzt Go nicht, Meldung `declared and not used: v`; richtig ist `for i := range punkte { punkte[i] = 0 }`.
+
+### Handgriffe
+
+- Eines der sechs Programme wählen. Ein Eingabefeld gibt es nicht.
+- Fragt der Student nach einem Programm, bekommt er erst einen Hinweis auf den Weg, wenn er die Erklärung noch nicht gelesen hat.
+
+### Abschnitte des Kurstexts
+
+- 6.1
+- 6.2
+- 6
+
+## Schritt 6: Quiz
+
+Reiter: quiz
+
+### Aufbau der Darstellung
+
+- Ein Satz sagt: fünf Fragen zu dieser Lektion, nach dem Klick auf eine Antwort steht darunter, ob sie stimmt und warum.
+- Fünf Fragen mit je vier Antworten als Knöpfe A bis D:
+  - Frage 1: `z := [5]int{3, 8}`, `fmt.Println(z)`. A) `[3 8]`, B) `[3 8 0 0 0]`, richtig, C) `[0 0 0 3 8]`, D) Go übersetzt das Programm nicht.
+  - Frage 2: `t := [...]int{4, 9, 2, 7}`, `fmt.Println(t[len(t)-2])`. A) 9, B) 2, richtig, C) 7, D) Go übersetzt das Programm nicht.
+  - Frage 3: `w := [4]int{2, 5, 1, 6}`, Summe der Werte größer als 2 mit `for _, v := range w`. A) 14, B) 11, richtig, C) 6, D) 5.
+  - Frage 4: Welche Deklaration übersetzt Go? A) `n := 3; var a [n]int`, B) `b := [3]int{1, 2, 3, 4}`, C) `c := [...]int{1, 2, 3}`, richtig, D) `var d [2]int = [3]int{1, 2, 3}`.
+  - Frage 5: `m := [3]int{4, 6, 8}`, `for i := range m { m[i] = m[i] / 2 }`, `fmt.Println(m)`. A) `[4 6 8]`, B) `[2 3 4]`, richtig, C) `[0 1 2]`, D) Go übersetzt das Programm nicht.
+- Nach dem Klick wird die richtige Antwort grün, eine falsch gewählte rot. Darunter steht die Begründung. Eine Antwort lässt sich nicht ändern, bis die Seite neu geladen wird.
+
+### Handgriffe
+
+- Eine Antwort anklicken.
+- Fragt der Student nach einer Frage, die er noch nicht beantwortet hat, bekommt er einen Hinweis auf den Weg und nicht die Lösung.
+
+### Abschnitte des Kurstexts
+
+- 6
+- 6.1
+- 6.2
+
+## Schritt 7: Selbst ausprobieren
+
+Reiter: ausprobieren
+
+### Aufbau der Darstellung
+
+- Ein Absatz erklärt „Punkte auswerten“: Eine einzige Schleife berechnet Summe und beste Punktzahl. Für den Durchschnitt wandelt `float64(…)` Summe und Länge um (Link auf die Lektion „Typkonvertierung“), sonst ergäbe 118 / 6 ganzzahlig 19. `%.1f` gibt eine Nachkommastelle aus.
+- Vier Vorschläge: zählen, wie viele Aufgaben mindestens 15 Punkte haben (Ergebnis 4: 18, 25, 30 und 22); eine Variable `schlechteste` für die kleinste Punktzahl (Ergebnis 9); eine siebte Punktzahl ins Literal schreiben und dazu die Länge im Typ auf 7 ändern, die Schleife bleibt gleich, weil sie `range` oder `len(punkte)` benutzt; „Länge aus einer Variable“ reparieren, etwa mit `const n = 6`.
+- Ein Kasten mit vier Programmen zur Auswahl, alle mit `punkte := [6]int{18, 25, 9, 30, 22, 14}` außer dem vierten:
+  - „Punkte auswerten“: `for _, v := range punkte` mit Summe und bester Punktzahl, Ausgabe `Punktzahlen: [18 25 9 30 22 14]`, `Summe: 118`, `Durchschnitt: 19.7`, `Beste Punktzahl: 30`.
+  - „Mit for-Klausel“: `for i := 0; i < len(punkte); i++` und `fmt.Println("Aufgabe", i+1, "Punkte:", punkte[i])`. Ausgabe `Aufgabe 1 Punkte: 18` bis `Aufgabe 6 Punkte: 14`.
+  - „Bonuspunkte“: `for i := range punkte { punkte[i] += 2 }`. Ausgabe `[20 27 11 32 24 16]`.
+  - „Länge aus einer Variable“: `n := 6`, `var punkte [n]int`, `fmt.Println(n, punkte)`. Go übersetzt das Programm nicht und meldet in Zeile 7 `invalid array length n`.
+- Im Editorlotsen lässt sich das Programm ändern und ausführen. Auf GitHub Pages zeigt der Kasten das Programm und die festgehaltene Ausgabe, dazu die Knöpfe „Diese Lektion im Editorlotsen öffnen“ und „Dieses Programm kopieren“.
+- Unter „Nächste Schritte“ stehen: die nächste Lektion „Speichermodell: Arrays“, danach die Programmierübung „Sortieren mit Bubble Sort“ und das Quiz zu den Arrays.
+
+### Handgriffe
+
+- Ein Programm wählen, im Editorlotsen ändern und ausführen.
+- Den Links unter „Nächste Schritte“ folgen.
+
+### Abschnitte des Kurstexts
+
+- 6.2
+- 4.7
+- 4.2.1
+
+## Schritt 8: Bezug zum Kurstext
 
 Reiter: kurstext
 
 ### Aufbau der Darstellung
 
-- Zu sehen ist eine Karte mit Text. Eine Demo gibt es hier nicht.
+- Ein Absatz sagt, dass die Lektion den Abschnitten 6, 6.1 und 6.2 folgt, eigene Beispiele verwendet und die Fallstricke ergänzt.
 - Eine Tabelle hat je Schritt eine Zeile. Die Spalten: Schritt, Abschnitt im Kurstext mit gedruckten Seiten, was aus dem Kurstext stammt, was nicht im Kurstext steht.
-  - 1 Array und Literal, 6, Seiten 151–154: Die ersten fünf Deklarationen der Demo stammen aus dem Kurstext. Die Deklaration von kurz steht dort als lotto mit sechs Werten. Die vier Deklarationen danach und die Meldungen des Compilers gibt die Lektion dazu.
-  - 2 Index, 6.1, Seiten 154–155: Das Array mit 11, 22, 33 und 44 und die zwei falschen Zugriffe stammen aus dem Kurstext. Dort greifen die Zugriffe auf lotto zu, mit den Indizes 10 und 8. Im Kurstext endet die Meldung des Compilers mit [0:4]. Go 1.26 nennt für lotto die Länge 6: [0:6].
-  - 3 Durchlaufen, 6.2, Seiten 156–159: Hinweis 6.1: Die ersten vier Programme der Demo stammen aus dem Kurstext. Zum fünften Programm mit v = 99 steht im Kurstext nur ein Satz.
-  - 4 Zwei Dimensionen, 6.3, Seiten 160–162: Beide Matrizen und beide Programme stammen aus dem Kurstext. Die Demo gibt die Lektion dazu.
-  - 5 Slices, 6.4, Seite 162: Das Programm stammt aus dem Kurstext. Die Ausgabe 6 für die Kapazität stammt aus einem Lauf mit Go 1.26.
-- Unter „Wo das Thema im Kurstext noch vorkommt“ stehen diese Abschnitte:
-  - Abschnitt 2.2, Seiten 8–10, zusammengesetzte Typen: Aus mehreren Werten des gleichen Typs lässt sich ein neuer Typ bauen, zum Beispiel ein Vektor. Lektion: Variablen, Typen und Speicher, Schritt 3.
-  - Abschnitt 4.6.2.1, Seiten 105–107, Index bei Strings: Auch ein String hat Elemente mit Index, seine Bytes. Lektion: Strings: Bytes und Zeichen.
-  - Abschnitt 5.5.3.2, Seiten 142–146, for-Klausel: Mit ihr läuft der Index durch das Array. Lektion: for-Anweisung mit for-Klausel in Go.
-  - Abschnitt 7.2, Seiten 169–170, Array als Argument: Eine Funktion bekommt eine Kopie des ganzen Arrays. Lektion: Das Kopier-Problem.
+  - Wo wir stehen und Worum es geht: 5.5.3.2, Seiten 142–146; 3.3.3, Seiten 29–30; 6, Seiten 151–154. Im Kurstext sind es die Lottozahlen 3, 17, 24, 31, 36 und 47.
+  - 1 Typ und Literal: 6, Seiten 151–154. Literal über mehrere Zeilen, Literal mit Variablen und Array der Länge 0 lässt die Lektion aus.
+  - 2 Index: 6.1, Seiten 154–155; 4.6.2.1, Seiten 105–107. Im Kurstext das Array mit 11, 22, 33 und 44. Index-Positionen im Literal lässt die Lektion aus.
+  - 3 Durchlaufen mit der for-Klausel: 6.2, Seiten 156–159. Im Kurstext ein Programm mit 8, −5, 14 und 3.
+  - 4 Durchlaufen mit der range-Klausel: 6.2, Seiten 156–159; 5.1.5, Seiten 122–123. `for range a` und `for i := range 10` aus Hinweis 6.1 lässt die Lektion aus.
+  - 5 Fallstricke: 6.1, Seiten 154–155; 6.2, Seiten 156–159; 6, Seiten 151–154. Im Kurstext endet die Meldung des Compilers zum Array der Lottozahlen mit `[0:4]`, Go 1.26 nennt `[0:6]`.
+  - 6 Quiz: 6, 6.1 und 6.2, Seiten 151–159.
+  - 7 Selbst ausprobieren: 6.2, Seiten 156–159; 4.7, Seiten 109–111; 4.2.1, Seiten 54–57.
+- Ein gelber Kasten „Ausblick: Slices“: Ein Slice ist ein Array, dessen Länge wachsen kann. Der Kurstext zeigt Slices nur in Abschnitt 6.4, Seite 162. Alle Beispiele des Kurses verwenden Arrays.
+- Unter „Wo das Thema im Kurstext noch vorkommt“: 2.2, Seiten 8–10, zusammengesetzte Typen; 4.6.2.1, Seiten 105–107, Index bei Strings; 6.1, Seiten 154–155, Arrays im Speicher mit Link auf „Speichermodell: Arrays“; 6.3, Seiten 160–162, höherdimensionale Arrays, eine eigene Lektion folgt; 6.4, Seite 162, Slices; 7.2, Seiten 169–170, Array als Argument.
 
 ### Handgriffe
 
-- Mit den Reitern oben oder mit „Zurück zu Schritt 5“ zu einem anderen Schritt wechseln.
-- In diesem Schritt lässt sich nichts ausprobieren.
-- Den Links am Ende folgen. Alle führen auf eigene HTML-Seiten.
+- Den Links folgen. In diesem Schritt lässt sich nichts ausprobieren.
 
 ### Abschnitte des Kurstexts
 
 - 2.2
+- 3.3.3
+- 4.2.1
 - 4.6.2.1
+- 4.7
+- 5.1.5
 - 5.5.3.2
+- 6
 - 6.1
 - 6.2
 - 6.3
