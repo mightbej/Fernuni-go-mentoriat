@@ -29,8 +29,13 @@
 //     reiter: document.querySelector('.tab[data-stufe="5"]'),     // der Reiter, der grau wird, solange nichts läuft
 //     fassungen: [
 //       { name: 'Listing 3.1', code: '…', ergebnis: { ausgabe: 'Hello, World!\n' } },
-//       { name: 'ohne import', code: '…', ergebnis: { meldungen: ['.\\main.go:4:2: undefined: fmt'] } }
+//       { name: 'ohne import', code: '…', ergebnis: { meldungen: ['.\\main.go:4:2: undefined: fmt'] } },
+//       { name: 'Index außerhalb', code: '…', ergebnis: { ausgabe: 'vorher\n', abbruch: 'panic: runtime error: index out of range [7] with length 4' } }
 //     ],
+//
+// Ein Ergebnis hat eine dieser Arten: meldungen sind Meldungen von Go beim Übersetzen. ausgabe ist, was das Programm
+// ausgibt. abbruch ist seit 2026-12-19 die Meldung, mit der das Programm zur Laufzeit abbricht, etwa bei einem Index
+// außerhalb des Arrays. Eine Ausgabe vor dem Abbruch steht dann in ausgabe, sonst fehlt das Feld.
 //     beiAenderung: () => Kurslotse.standGeaendert()                // optional
 //   });
 //
@@ -231,6 +236,12 @@
       if (e.meldungen) {
         schreibe(e.meldungen.join('\n') + '\n', 'meldung');
         protokoll = 'Go meldet beim Übersetzen:\n' + e.meldungen.join('\n');
+      } else if (e.abbruch) {
+        if (e.ausgabe) schreibe(e.ausgabe);
+        schreibe(e.abbruch + '\n', 'meldung');
+        protokoll = 'Go übersetzt das Programm. Es bricht zur Laufzeit ab.\n'
+          + (e.ausgabe ? 'Ausgabe des Programms vor dem Abbruch:\n' + e.ausgabe : 'Vor dem Abbruch gibt es nichts aus.\n')
+          + 'Go meldet beim Abbruch:\n' + e.abbruch;
       } else {
         schreibe(e.ausgabe);
         protokoll = 'Ausgabe des Programms:\n' + e.ausgabe;
@@ -363,8 +374,10 @@
         } else if (ende.code === 0) {
           $('.stand').textContent = 'Das Programm ist fertig.';
         } else {
-          schreibe('\nDas Programm ist mit dem Exit-Code ' + ende.code + ' abgebrochen.\n', 'meldung');
-          protokoll += '\nDas Programm ist mit dem Exit-Code ' + ende.code + ' abgebrochen.';
+          // Bricht ein Programm zur Laufzeit ab, meldet Go „panic: …“ und beendet es mit dem Exit-Code 2.
+          const satz = 'Das Programm ist ' + (/^panic: /m.test(protokoll) ? 'zur Laufzeit ' : '') + 'mit dem Exit-Code ' + ende.code + ' abgebrochen.';
+          schreibe('\n' + satz + '\n', 'meldung');
+          protokoll += '\n' + satz;
           $('.stand').textContent = 'Abgebrochen.';
         }
         melde();
