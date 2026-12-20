@@ -13,7 +13,7 @@ Für alle Schritte gilt:
 - Grün hinterlegt heißt auf der Seite `true`, rot hinterlegt `false`.
 - Jeder Schritt 1 bis 6 außer Schritt 5 hat drei Teile: seit dem Umbau vom 2026-12-09 zuerst „Ausprobieren“ mit der Demo und einer kurzen Einleitung, dann die Unterweisung, zuletzt den blauen Kasten „Teste dich“ mit Fragen und aufklappbarer Auflösung. Schritt 5 besteht aus vier Programmen mit Auflösung.
 - Der Kurstext nennt für `fmt.Printf` das Verb `%v` für das Standardformat. Das Verb `%t` für Wahrheitswerte zeigt die Lektion nicht, es steht nicht im Kurstext.
-- Auf der Seite läuft kein Go. Der Browser rechnet. Alle Programme, Ausgaben und Meldungen sind mit Go 1.26 nachgeprüft.
+- Auf der Seite läuft kein Go. Der Browser rechnet.
 - Welche Aufgaben die Klausur stellt, ist nicht bekannt. Verbindlich sind der Kurstext und Moodle der FernUniversität.
 
 ## Wo wir stehen

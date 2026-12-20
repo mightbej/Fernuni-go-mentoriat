@@ -145,7 +145,7 @@ Reiter: float64
 - Eine Tabelle zeigt die gespeicherten Werte von `a`, `b`, `a + b` und `c` auf 22 Ziffern. Die Zeile `a + b` ist gelb unterlegt.
 - Darunter steht ein dunkler Codeblock mit vier Zeilen Go: die Deklaration der drei Variablen als `float64` und drei Ausgaben. Hinter `//` steht jeweils die Ausgabe.
 - Mit 0.1, 0.2 und 0.3: `a + b` ergibt 0.30000000000000004. `a + b == c` ergibt `false`. `math.Abs(a+b-c) < 1e-9` ergibt `true`.
-- Diese drei Ausgaben sind mit Go 1.26 nachgeprüft. Für andere Zahlen rechnet der Browser, mit derselben Darstellung wie `float64`.
+- Für andere Zahlen rechnet der Browser, mit derselben Darstellung wie `float64`.
 - Ein gelber Kasten sagt: `0.1 + 0.2 == 0.3` mit Literalen liefert in Go `true`, weil Go konstante Ausdrücke beim Übersetzen exakt ausrechnet. Der Fehler entsteht erst mit Variablen vom Typ `float64`.
 - Der Teil „Die Regel für den Vergleich“ sagt: Bei berechneten Näherungen prüft man, ob ihr Abstand kleiner ist als eine passende Fehlerschranke ε. `==` ist erlaubt und vergleicht gespeicherte Werte exakt. Für gezielt gewählte, genau darstellbare Eingabewerte kann das sinnvoll sein. Die Fehlerschranke muss zur Größenordnung und zur geforderten Genauigkeit passen. `math.Abs` liefert den Betrag einer Zahl.
 

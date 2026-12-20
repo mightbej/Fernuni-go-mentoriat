@@ -14,7 +14,7 @@ Für alle Schritte gilt:
 - `kopf` zeigt immer auf den neuesten Block. Jeder Block zeigt mit `vorgänger` auf den älteren Block. Der erste Block hat die Nummer 0 und `vorgänger` gleich `nil`. In echten Blockchains heißt er Genesis-Block.
 - Hashwerte stehen auf der Seite hexadezimal mit acht Ziffern, wie `fmt.Printf` mit `%08x` sie ausgibt.
 - Die Seite verwendet keine Slices und keine Maps. Der Kurs arbeitet mit Arrays. Echte Blockchains verwenden SHA-256 mit 256 Bit. Das Paket `crypto/sha256` verlangt den Text als Slice und kommt deshalb nicht vor.
-- Auf der Seite läuft kein Go. Der Browser rechnet nach, was das Programm tut. Alle Werte und Ausgaben auf der Seite sind mit Go 1.26 geprüft.
+- Auf der Seite läuft kein Go. Der Browser rechnet nach, was das Programm tut.
 - Zu den Aufgaben unter „Zum Weiterdenken“ gibt es auf der Seite keine Lösung. Fragt der Student danach, bekommt er einen Hinweis auf den Weg und nicht das fertige Programm.
 - Welche Aufgaben die Klausur stellt, ist nicht bekannt. Verbindlich sind der Kurstext und Moodle der FernUniversität. Die Blockchain gehört nicht zum Stoff des Kurstexts.
 
@@ -195,7 +195,7 @@ Reiter: sperren
 - Ein gelber Kasten: Im Modell kann jeder Aufruf „Herausgeber“ als Aufrufer angeben. In einer echten Blockchain belegt eine digitale Signatur, wer aufruft.
 - Der Simulator setzt den Stand aus Schritt 5 fort, mit dem gleichen Bild wie dort.
 - Unter „Was das Programm zeigt“: Die Kette ist technisch in Ordnung, und trotzdem entscheidet eine einzige Stelle, wer zahlen darf. Solche Funktionen stehen im Vertrag des Stablecoins USDT von Tether. Ein Link führt zur Lektion „Vom Eisenbahnzug in den Maschinenraum von Tether“.
-- Unter „Das ganze Programm“ steht ein Link auf `blockchain.go` und die Ausgabe des Programms mit Go 1.26. `main` spielt die Schritte 5 und 6 durch und ändert am Ende den Eintrag in Block 2. Die letzten zwei Zeilen der Ausgabe: „Kette gültig: true“ und „Block 2 geändert, Kette gültig: false“.
+- Unter „Das ganze Programm“ steht ein Link auf `blockchain.go` und die Ausgabe des Programms. `main` spielt die Schritte 5 und 6 durch und ändert am Ende den Eintrag in Block 2. Die letzten zwei Zeilen der Ausgabe: „Kette gültig: true“ und „Block 2 geändert, Kette gültig: false“.
 - Unter „Zum Weiterdenken“ stehen drei Aufgaben ohne Lösung: eine Funktion `entsperren` schreiben, ein viertes Konto für Dora, und nach dem Ändern von Block 2 alle Hashwerte bis zum Kopf neu berechnen. Zur zweiten Aufgabe: Die Länge des Arrays in `blockkette` und die Zeilen in `main` ändern sich. Zur dritten: `ketteGültig` gibt dann `true` zurück, aber der Kopf hat einen anderen Hashwert als bei den anderen Rechnern.
 - Am Ende des Schritts unter „Nächste Schritte“ stehen Links auf die Lektion zu Tether und auf „Binäre Suchbäume in Go“.
 
@@ -220,12 +220,12 @@ Reiter: kurstext
 
 - Zu sehen ist eine Karte mit Text. Eine Demo gibt es hier nicht.
 - Eine Tabelle hat je Schritt eine Zeile. Die Spalten: Schritt, Abschnitt im Kurstext mit gedruckten Seiten, was aus dem Kurstext stammt, was nicht im Kurstext steht.
-  - 1 Der umgedrehte Güterzug, 9.2, Seiten 229–236: Güterzug und Listing 9.1: Die Kette mit kopf und Zeigern folgt der Liste aus Listing 9.1. Die Typen und die Funktion sind eigene Beispiele, geprüft mit Go 1.26.
-  - 2 Der Fingerabdruck, 4.3.6, Seiten 66–68; 4.3.7, Seiten 69–78; 4.3.8, Seiten 78–84: Die Ganzzahl-Typen, die Operatoren auf Bit-Ebene und der Überlauf stammen aus dem Kurstext. FNV-1a ist ein veröffentlichtes Verfahren von Fowler, Noll und Vo. Die Funktion ist ein eigenes Beispiel, geprüft mit Go 1.26.
-  - 3 Hash statt Zeiger, kein Abschnitt: Aus dem Kurstext stammt nichts. Die Blockchain und die Funktionen sind eigene Beispiele, geprüft mit Go 1.26.
-  - 4 Guthaben ohne Vorzeichen, 4.3.6, Seiten 66–68: Hinweis 4.7; 4.3.8, Seiten 78–84: Hinweis 4.7 und der Überlauf stammen aus dem Kurstext. Die Werte sind mit Go 1.26 geprüft.
-  - 5 Überweisen, 7.1, Seiten 163–168: zwei Rückgabewerte; 7.4, Seiten 173–178: Adresse eines Array-Elements: Zwei Rückgabewerte und die Adresse eines Array-Elements stammen aus dem Kurstext. Die Funktionen sind eigene Beispiele, geprüft mit Go 1.26.
-  - 6 Wer darf sperren?, kein Abschnitt: Aus dem Kurstext stammt nichts. Die Funktionen und das Programm sind eigene Beispiele, geprüft mit Go 1.26.
+  - 1 Der umgedrehte Güterzug, 9.2, Seiten 229–236: Güterzug und Listing 9.1: Die Kette mit kopf und Zeigern folgt der Liste aus Listing 9.1. Die Typen und die Funktion sind eigene Beispiele.
+  - 2 Der Fingerabdruck, 4.3.6, Seiten 66–68; 4.3.7, Seiten 69–78; 4.3.8, Seiten 78–84: Die Ganzzahl-Typen, die Operatoren auf Bit-Ebene und der Überlauf stammen aus dem Kurstext. FNV-1a ist ein veröffentlichtes Verfahren von Fowler, Noll und Vo. Die Funktion ist ein eigenes Beispiel.
+  - 3 Hash statt Zeiger, kein Abschnitt: Aus dem Kurstext stammt nichts. Die Blockchain und die Funktionen sind eigene Beispiele.
+  - 4 Guthaben ohne Vorzeichen, 4.3.6, Seiten 66–68: Hinweis 4.7; 4.3.8, Seiten 78–84: Hinweis 4.7 und der Überlauf stammen aus dem Kurstext. Was nicht im Kurstext steht: Nichts.
+  - 5 Überweisen, 7.1, Seiten 163–168: zwei Rückgabewerte; 7.4, Seiten 173–178: Adresse eines Array-Elements: Zwei Rückgabewerte und die Adresse eines Array-Elements stammen aus dem Kurstext. Die Funktionen sind eigene Beispiele.
+  - 6 Wer darf sperren?, kein Abschnitt: Aus dem Kurstext stammt nichts. Die Funktionen und das Programm sind eigene Beispiele.
 - Unter „Wo das Thema im Kurstext noch vorkommt“ stehen diese Abschnitte:
   - Abschnitt 9.2, Seiten 229–236, verkettete Liste: Lektion: Verkettete Listen in Go.
   - Abschnitt 4.3.8, Seiten 78–84, Überlauf: Lektion: Überlauf bei Ganzzahlen in Go.

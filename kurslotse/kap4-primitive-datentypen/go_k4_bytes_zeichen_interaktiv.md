@@ -13,7 +13,7 @@ Für alle Schritte gilt:
 - Über den Kurstext hinaus zeigt die Lektion das Zeichen in einfachen Anführungszeichen wie `'A'` und das Verb `%c`. Thomas hat am 2026-11-04 entschieden, dass beide bleiben. Im Text der Schritte steht dazu kein Hinweis, nur der Reiter „Bezug zum Kurstext“ nennt sie unter „Was nicht im Kurstext steht“. `%08b` steht im Kurstext, in Abschnitt 4.3.7.2.1.
 - Jeder Schritt 1 bis 6 hat drei Teile, Thomas am 2026-11-04: seit dem Umbau vom 2026-12-09 zuerst „Ausprobieren“ mit der Demo und einer kurzen Einleitung, dann die Unterweisung, zuletzt der blaue Kasten „Teste dich“ mit Fragen und aufklappbarer Auflösung. Die Fragen in „Teste dich“ nehmen andere Werte als Unterweisung und Demo, damit sie das Verfahren prüfen. Schritt 5 Fallstricke besteht aus vier Programmen mit Auflösung und hat keinen eigenen Kasten.
 - Der Kurstext nennt für `fmt.Printf` die Verben `%d`, `%b`, `%o`, `%O`, `%x`, `%X`, `%f`, `%v` und `%q`, das Flag `#` und in Abschnitt 4.3.7.2.1 `%08b` mit Mindestbreite 8 und dem Flag 0, das mit Nullen auffüllt. `%c` nennt er nicht.
-- Auf der Seite läuft kein Go. Der Browser rechnet. Alle Programme, Ausgaben und Meldungen sind mit Go 1.26 nachgeprüft.
+- Auf der Seite läuft kein Go. Der Browser rechnet.
 - Welche Aufgaben die Klausur stellt, ist nicht bekannt. Verbindlich sind der Kurstext und Moodle der FernUniversität.
 
 ## Wo wir stehen

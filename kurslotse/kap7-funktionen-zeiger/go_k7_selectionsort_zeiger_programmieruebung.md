@@ -19,7 +19,7 @@ Für alle Schritte gilt:
 - Selection Sort kommt im Kurstext nicht vor. Das Muster für die Zeiger ist `negToZeroPointer` in Listing 7.2.
 - Die Seite verwendet keine Slices. Der Kurs arbeitet mit Arrays.
 - Schritt 1 bis 3 enden mit einem blauen Kasten „Teste dich“ mit zwei oder drei Fragen. Unter jeder Frage steht eine aufklappbare „Auflösung“. Die Antwort ist verdeckt, bis der Student sie aufklappt. In Schritt 3 steht der Kasten hinter der Demo.
-- Auf der Seite läuft kein Go. Die Demo stellt im Browser nach, was das Programm tut. Alle Programme, Ausgaben und Zahlen sind mit Go 1.26 nachgeprüft. Ausführen und ändern lässt sich das Programm nur in Schritt 4, „Selbst ausprobieren“, wenn der Editorlotse die Lektion ausliefert.
+- Auf der Seite läuft kein Go. Die Demo stellt im Browser nach, was das Programm tut. Ausführen und ändern lässt sich das Programm nur in Schritt 4, „Selbst ausprobieren“, wenn der Editorlotse die Lektion ausliefert.
 - Zu den Aufgaben unter „Zum Weiterdenken“ gibt es auf der Seite keine Lösung. Fragt der Student danach, bekommt er einen Hinweis auf den Weg und nicht das fertige Programm.
 - Welche Aufgaben die Klausur stellt, ist nicht bekannt. Verbindlich sind der Kurstext und Moodle der FernUniversität.
 
@@ -146,7 +146,7 @@ Reiter: ausprobieren
 
 ### Aufbau der Darstellung
 
-- Im Editorlotsen steht ein Editor mit dem Knopf „Ausführen“. Auf GitHub Pages ist der Reiter grau. Dort sieht der Student das Programm und seine Ausgabe, festgehalten mit Go 1.26, und einen Satz, wie er die Lektion im Editorlotsen öffnet.
+- Im Editorlotsen steht ein Editor mit dem Knopf „Ausführen“. Auf GitHub Pages ist der Reiter grau. Dort sieht der Student das Programm und seine Ausgabe und einen Satz, wie er die Lektion im Editorlotsen öffnet.
 - Ein Programm: „Selection Sort mit Zeigern“. Es ist das ganze Programm mit den zwei Funktionen und `main` mit der äußeren Schleife. Die Ausgabe: `Start: [42 7 19 88 3 25 71 14 60 9]`, neun Zeilen „Nach Runde 1“ bis „Nach Runde 9“ und `Sortiert: [3 7 9 14 19 25 42 60 71 88]`. Sie ist die gleiche wie im Programm mit Kopien.
 - Unter „Zum Weiterdenken“ stehen drei Aufgaben ohne Lösung: eine Funktion `selectionSort(pa *[10]int)` schreiben, `findMin` mit einer Rückgabe vom Typ `*int` schreiben, die Meldung zu einem fehlenden `&` nachsehen.
 - Zur ersten Aufgabe: In `selectionSort` ist `pa` schon die Adresse des Arrays. Die Aufrufe lauten `findMin(pa, pos)` und `swap(pa, pos, minIndex)`, ohne `&`.

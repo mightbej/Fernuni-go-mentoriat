@@ -16,7 +16,7 @@ Für alle Schritte gilt:
 - Was im Kurstext steht, die Lektion aber auslässt: benannte Rückgabewerte und das `return` ohne Ausdruck, zu denen Hinweis 7.1 Zurückhaltung rät, das Ergebnis einer Funktion als Argumentliste einer anderen Funktion mit zwei Parametern, die kurze Variablendeklaration mit einer schon deklarierten Variable `err` aus dem Expertenwissen 7.2 und call-by-reference in anderen Sprachen. Fragt ein Student danach, verweist der Kurslotse auf Abschnitt 7.1 und 7.2 im Kurstext.
 - Jeder Schritt 1 bis 7 hat drei Teile: zuerst „Ausprobieren“ mit der Demo und einer kurzen Einleitung, dann die Unterweisung, die erklärt, was die Demo gezeigt hat, zuletzt der blaue Kasten „Teste dich“ mit zwei oder drei Fragen und aufklappbarer Auflösung. Die Fragen nehmen andere Werte als die Demo.
 - Die Programme verwenden nur, was bis zu dieser Lektion eingeführt ist: Variablen, Zuweisungen, `if`, `switch`, beide Formen von `for` und Arrays. Zeiger, Rekursion, Slices und Verbunde kommen nicht vor. Das Zeichen `&` in `fmt.Scan(&a, &b)` erklärt die Lektion „Zeiger“.
-- Auf der Seite läuft kein Go. Der Browser stellt nach, was das Programm tut. Alle Programme, Ausgaben und Meldungen sind mit Go 1.26 nachgeprüft. Die Demos lassen `package main` und `import "fmt"` weg und zeigen Meldungen ohne Zeilen- und Spaltennummer.
+- Auf der Seite läuft kein Go. Der Browser stellt nach, was das Programm tut. Die Demos lassen `package main` und `import "fmt"` weg und zeigen Meldungen ohne Zeilen- und Spaltennummer.
 - Welche Aufgaben die Klausur stellt, ist nicht bekannt. Verbindlich sind der Kurstext und Moodle der FernUniversität.
 
 ## Wo wir stehen

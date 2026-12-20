@@ -13,7 +13,7 @@ Für alle Schritte gilt:
 - Der Typ `rune` ist ein anderer Name für `int32` und steht für die Unicode-Nummer eines Zeichens. Ein Zeichen in einfachen Anführungszeichen wie `'ü'` steht für seine Nummer. Das steht so nicht im Kurstext, der Kurstext nennt `rune` nur als Nummer eines Zeichens und als Alias für `int32`.
 - Der Kurstext nennt für `fmt.Printf` die Verben `%d`, `%b`, `%o`, `%O`, `%x`, `%X`, `%f`, `%v` und `%q`. `%q` steht in Abschnitt 4.6.2 bei Strings, `%v` in Abschnitt 4.2 als Standardformat. `%s` und `%c` nennt der Kurstext nicht, `%x` nur für ganze Zahlen und mit `%#x` für einzelne Bytes eines Strings.
 - Teile eines Strings mit dem Slice-Ausdruck `s[low:high]`, den Typ `[]rune` und Schleifen zeigt diese Seite nicht. Das zeigt die Lektion „Strings: Bytes und Zeichen“.
-- Auf der Seite läuft kein Go. Der Browser rechnet. Alle Programme, Ausgaben und Meldungen sind mit Go 1.26 nachgeprüft.
+- Auf der Seite läuft kein Go. Der Browser rechnet.
 - Welche Aufgaben die Klausur stellt, ist nicht bekannt. Verbindlich sind der Kurstext und Moodle der FernUniversität.
 
 ## Wo wir stehen

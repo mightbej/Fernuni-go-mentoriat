@@ -16,7 +16,7 @@ Für alle Schritte gilt:
 - Was im Kurstext steht, die Lektion aber auslässt: die Fakultät als Hauptbeispiel (sie kommt nur in „Teste dich“ zu Schritt 2 vor), die Endrekursion (7.5.2), die indirekte Rekursion mit sechs Funktionen (7.5.4) und die Abstiegsfunktion mit dem Beweis in vier Fällen (7.5.5). Fragt ein Student danach, verweist der Kurslotse auf diese Abschnitte im Kurstext. Der Go-Compiler nutzt die Endrekursion zurzeit nicht aus.
 - Jeder Schritt 1 bis 5 hat drei Teile: zuerst „Ausprobieren“ mit der Demo und einer kurzen Einleitung, dann die Unterweisung, die erklärt, was die Demo gezeigt hat, zuletzt der blaue Kasten „Teste dich“ mit zwei oder drei Fragen und aufklappbarer Auflösung.
 - Die Programme verwenden keine Arrays und keine Zeiger. Sie brauchen nur Funktionen, `if`, `for`, `fmt.Println` und in der ersten Quizfrage `fmt.Print`.
-- Auf der Seite läuft kein Go. Der Browser stellt nach, was das Programm tut. Alle Programme, Ausgaben, Zahlen von Aufrufen und Zügen und die Meldung sind mit Go 1.26 nachgeprüft. Die Demos lassen `package main` und `import "fmt"` weg.
+- Auf der Seite läuft kein Go. Der Browser stellt nach, was das Programm tut. Die Demos lassen `package main` und `import "fmt"` weg.
 - Welche Aufgaben die Klausur stellt, ist nicht bekannt. Verbindlich sind der Kurstext und Moodle der FernUniversität.
 
 ## Wo wir stehen

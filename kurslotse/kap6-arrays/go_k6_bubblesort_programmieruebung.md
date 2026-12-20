@@ -12,7 +12,7 @@ Für alle Schritte gilt:
 - Ein Durchgang geht einmal von links nach rechts durch das Array. Danach steht der größte Wert des durchlaufenen Teils an dessen Ende.
 - Auf der Seite heißt es „Durchgang“. Im Englischen heißt das „pass“. Auch der Kurstext schreibt in Abschnitt 8.4.2 „Durchgang“.
 - Das Programm kommt ohne Funktionen aus. Es steht ganz in `main`.
-- Auf der Seite läuft kein Go. Die Demos stellen den Lauf im Browser nach. Alle Programme und Ausgaben sind mit Go 1.26 nachgeprüft. Ausführen und ändern lässt sich das Programm nur in Schritt 5, „Selbst ausprobieren“, wenn der Editorlotse die Lektion ausliefert.
+- Auf der Seite läuft kein Go. Die Demos stellen den Lauf im Browser nach. Ausführen und ändern lässt sich das Programm nur in Schritt 5, „Selbst ausprobieren“, wenn der Editorlotse die Lektion ausliefert.
 - Schritt 1 bis 4 enden mit einem blauen Kasten „Teste dich“ mit zwei oder drei Fragen. Unter jeder Frage steht eine aufklappbare „Auflösung“. Die Antwort ist verdeckt, bis der Student sie aufklappt. In Schritt 2 und 4 steht der Kasten hinter der Demo.
 - Die Lektionen, auf die die Seite verweist: „Arrays in Go“ zu Kapitel 6, „Die for-Anweisung mit for-Klausel“, „Die if-Anweisung“ und „Zuweisungen“ zu Kapitel 5.
 - Welche Aufgaben die Klausur stellt, ist nicht bekannt. Verbindlich sind der Kurstext und Moodle der FernUniversität.
@@ -185,7 +185,7 @@ Früher hatte die Seite zusätzlich den Reiter „Das ganze Programm“ mit dem 
 - Der Teil „Was beim Programm mit Zufallswerten anders ist“: `var a [10]int` legt zehn Elemente mit dem Wert 0 an. `for i := range a { a[i] = rand.Intn(100) + 1 }` füllt das Array. `rand.Intn(100)` liefert eine Zufallszahl von 0 bis 99, mit `+ 1` wird daraus 1 bis 100. Die Zahl der Vergleiche bleibt 45, die Zahl der Tausche hängt von den Werten ab. Für die festen Werte sind es 23.
 - Der Teil „Zum Weiterdenken“ stellt drei Aufgaben ohne Lösung: früher aufhören, wenn nichts mehr getauscht wird. Absteigend sortieren. Die Länge auf 20 ändern.
 - Fragt der Student nach einer dieser drei Aufgaben, bekommt er einen Hinweis auf den Weg und nicht das fertige Programm. Hinweise: Für das frühe Aufhören merkt sich das Programm in einer Variable vom Typ `bool`, ob ein Durchgang getauscht hat. Für absteigend dreht sich der Vergleich um. Für die Länge 20 ändert sich nur die Zahl im Typ, weil überall sonst `len(a)` steht.
-- Darunter der Kasten zum Ausprobieren. Im Editorlotsen steht ein Editor mit dem Knopf „Ausführen“. Auf GitHub Pages ist der Reiter grau. Dort sieht der Student das gewählte Programm und seine Ausgabe, festgehalten mit Go 1.26.1, einen Satz, wie er die Lektion im Editorlotsen öffnet, und den Knopf „Dieses Programm kopieren“.
+- Darunter der Kasten zum Ausprobieren. Im Editorlotsen steht ein Editor mit dem Knopf „Ausführen“. Auf GitHub Pages ist der Reiter grau. Dort sieht der Student das gewählte Programm und seine Ausgabe, einen Satz, wie er die Lektion im Editorlotsen öffnet, und den Knopf „Dieses Programm kopieren“.
 - Zwei Programme zur Wahl: „Feste Werte“ mit 18 Zeilen und „Zufallswerte“ mit 24 Zeilen.
 - Die Ausgabe von „Feste Werte“: `Unsortiert:`, die neun Zeilen `Nach Durchgang …` wie in Schritt 4 und `Sortiert: [3 7 9 14 19 25 42 60 71 88]`.
 - Der Stand der Demo sagt, welches Programm gewählt ist, ob der Student es geändert hat und was der letzte Lauf ausgegeben oder gemeldet hat. Die Programmzeilen sind das Programm im Editor.

@@ -16,7 +16,7 @@ Für alle Schritte gilt:
 - Go vergleicht zwei Strings Byte für Byte. Großbuchstaben haben kleinere Werte als Kleinbuchstaben. Ein Umlaut belegt zwei Bytes mit Werten über 127.
 - In den Programmierübungen zu Kapitel 6 und 7 heißt das Verfahren „Bubble Sort“ und sortiert ein Array vom Typ `[10]int`. Im Kurstext heißt es „Bubblesort“. Gemeint ist das gleiche Verfahren.
 - Die binäre Suche aus Abschnitt 8.4.1 setzt ein sortiertes Array voraus. Die Lektion „Binäre Suche in einem Verbund-Array“ erklärt sie, mit dem gleichen Telefonbuch in sortierter Form.
-- Auf der Seite läuft kein Go. Der Browser stellt nach, was das Programm tut. Der Student kann keinen eigenen Code eingeben. Alle Ausgaben, Meldungen und Zahlen sind mit Go 1.26 geprüft.
+- Auf der Seite läuft kein Go. Der Browser stellt nach, was das Programm tut. Der Student kann keinen eigenen Code eingeben.
 - Die Seite verwendet keine Slices. Der Kurs arbeitet mit Arrays. `sort.Slice` und das Paket `sort` kommen im Kurs nicht vor.
 - Zu den Aufgaben unter „Zum Weiterdenken“ gibt es auf der Seite keine Lösung. Fragt der Student danach, bekommt er einen Hinweis auf den Weg und nicht das fertige Programm.
 - Welche Aufgaben die Klausur stellt, ist nicht bekannt. Verbindlich sind der Kurstext und Moodle der FernUniversität.
@@ -154,9 +154,9 @@ Reiter: kurstext
 
 - Zu sehen ist eine Karte mit Text. Eine Demo gibt es hier nicht.
 - Eine Tabelle hat je Schritt eine Zeile. Die Spalten: Schritt, Abschnitt im Kurstext mit gedruckten Seiten, was aus dem Kurstext stammt, was nicht im Kurstext steht.
-  - 1 Namen vergleichen, 8.4.1 und 8.4.2, Seiten 221–226: Der Typ person stammt aus Listing 8.1. Die zehn Einträge und die fünf Vergleiche sind eigene Beispiele, geprüft mit Go 1.26.
+  - 1 Namen vergleichen, 8.4.1 und 8.4.2, Seiten 221–226: Der Typ person stammt aus Listing 8.1. Die zehn Einträge und die fünf Vergleiche sind eigene Beispiele.
   - 2 Die Funktion, 8.4.2, Seite 226: Listing 8.2: Listing 8.2 stammt unverändert aus dem Kurstext. Die Lektion gibt nichts dazu.
-  - 3 Durchgang für Durchgang, 8.4.2, Seite 226: Listing 8.2: Die Funktion aus Listing 8.2 stammt aus dem Kurstext. Die Zahl der Vergleiche und der Vertauschungen ist mit Go 1.26 gezählt. Die Adressen gehören zum Modell der Lektion.
+  - 3 Durchgang für Durchgang, 8.4.2, Seite 226: Listing 8.2: Die Funktion aus Listing 8.2 stammt aus dem Kurstext. Die Adressen gehören zum Modell der Lektion.
   - 4 Aufwand, 8.4.2, Seiten 225–226: Die Formel, die quadratische Laufzeit und die Übungsaufgabe zum Abbruch stehen im Kurstext. Die Tabelle und die zwei weiteren Aufgaben sind ergänzt.
 - Unter „Wo das Thema im Kurstext noch vorkommt“ stehen diese Abschnitte:
   - Kapitel 6, Seiten 151–162, Bubble Sort auf einem Array aus Zahlen: Lektion: Sortieren mit Bubble Sort.

@@ -11,7 +11,7 @@ Für alle Schritte gilt:
 - Der Typ der Seite ist `person` mit den Feldern `vorname string`, `nachname string`, `gebJahr int`, `ort string` und `verheiratet bool`, in dieser Reihenfolge.
 - Auf ein Feld greift ein Programm mit einem Punkt zu, zum Beispiel `anna.ort`. Das steht ausführlich in der Lektion „Verbund-Variablen und Feld-Variablen“.
 - Zeiger auf Verbünde, der Vergleich von Verbünden und Verbünde als Parameter stehen in eigenen Lektionen.
-- Auf der Seite läuft kein Go. Der Browser stellt nach, was das Programm tut. Der Student kann keinen eigenen Code eingeben. Alle Ausgaben und Meldungen sind mit Go 1.26 geprüft.
+- Auf der Seite läuft kein Go. Der Browser stellt nach, was das Programm tut. Der Student kann keinen eigenen Code eingeben.
 - Welche Aufgaben die Klausur stellt, ist nicht bekannt. Verbindlich sind der Kurstext und Moodle der FernUniversität.
 
 ## Worum es geht
@@ -152,7 +152,7 @@ Reiter: kurstext
 - Eine Tabelle hat je Schritt eine Zeile. Die Spalten: Schritt, Abschnitt im Kurstext mit gedruckten Seiten, was aus dem Kurstext stammt, was nicht im Kurstext steht.
   - 1 Wozu ein Verbund, 8.1, Seiten 195–198: Die Schleife und der Tausch personA, personB = personB, personA stammen aus dem Kurstext. Dort sind die Feldnamen in Abschnitt 8.1 groß geschrieben. Das Programm der Demo ist ein eigenes Beispiel zu diesem Tausch.
   - 2 Verbund-Typ, 8.2, Seiten 199–200: Alle Definitionen stammen aus dem Kurstext. Die Demo gibt die Lektion dazu.
-  - 3 Null-Wert und Literale, 8.2.1, Seiten 201–202; Hinweis 8.1, Seite 203: Die Zeilen 1 bis 3 stammen aus dem Kurstext. Die Zeilen 4 bis 9 und die Meldungen des Compilers sind eine Ergänzung, geprüft mit Go 1.26.
+  - 3 Null-Wert und Literale, 8.2.1, Seiten 201–202; Hinweis 8.1, Seite 203: Die Zeilen 1 bis 3 stammen aus dem Kurstext. Die Zeilen 4 bis 9 und die Meldungen des Compilers sind eine Ergänzung.
   - 4 Ausgabe, 8.2.2, Seiten 202–203: Die Zeilen und ihre Ausgaben stammen aus dem Kurstext. Die Demo gibt die Lektion dazu.
 - Unter „Wo das Thema im Kurstext noch vorkommt“ stehen diese Abschnitte:
   - Abschnitt 2.2, Seiten 8–10, Datenverbund: Ohne Go steht dort das Beispiel einer Person mit Vorname, Nachname, Adresse und Telefonnummer. Die Adresse ist selbst wieder zusammengesetzt. Lektion: Variablen, Typen und Speicher, Schritt 3.

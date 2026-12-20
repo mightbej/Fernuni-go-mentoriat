@@ -6,7 +6,7 @@ Die Seite hat sieben Reiter. Sichtbar ist immer nur ein Schritt.
 
 Für alle Schritte gilt:
 
-- Ausgaben und Meldungen des Compilers der Go-Programme stammen aus Läufen mit Go 1.26 und stehen fest auf der Seite.
+- Ausgaben und Meldungen des Compilers der Go-Programme stehen fest auf der Seite.
 - Auf der Seite läuft kein Go. Der Student kann keinen eigenen Code eingeben und kein Programm starten. Was sich einstellen lässt, steht unter „Handgriffe“.
 - Jede Demo behält ihren Stand, wenn der Student den Reiter wechselt.
 - Der switch-Ausdruck ist der Ausdruck hinter `switch`. Ein case-Abschnitt besteht aus `case`, einem oder mehreren case-Ausdrücken und einem Doppelpunkt. Der Anweisungsteil sind die Anweisungen, die auf einen case-Abschnitt folgen. Der default-case beginnt mit `default:`.

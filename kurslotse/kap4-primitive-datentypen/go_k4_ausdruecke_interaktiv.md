@@ -10,7 +10,7 @@ Für alle Schritte gilt:
 - Ein unärer Operator hat einen Operanden und steht davor, zum Beispiel `-a`. Ein binärer Operator hat zwei Operanden und steht zwischen ihnen, zum Beispiel `a + b`.
 - Die Begriffe Ausdruck, Auswertung und Bindungsstärke wurden in Abschnitt 3.3.5 und 3.3.6 schon einmal kurz eingeführt, am Programm zur Umrechnung von Temperaturen, Listing 3.2. Ein eigenes Beispiel dazu zeigt Schritt 4 der Lektion „Das erste eigene Programm“ (kap3-einfuehrung/go_k3_erstes_programm_interaktiv.html#rechnen): Zuweisung, Punkt vor Strich und fmt.Println.
 - Die Division zweier Ganzzahlen und der Rest `%` gehören zu Abschnitt 4.3.7.1. Die Kästen „Mehr dazu später“ in Schritt 1 und 4 verlinken die Lektion „Rechnen mit Ganzzahlen: Division und Rest in Go“; sie ersetzt dort den bisherigen Verweis auf Typkonvertierung. Die Seite nennt sie nur, wo eine Demo sie enthält, zum Beispiel `7 / 2` mit dem Wert 3 oder `3/4` mit dem Wert 0.
-- Alle Ausgaben und Meldungen auf der Seite hat Go 1.26.1 erzeugt. Auf der Seite selbst läuft kein Go, außer in Schritt 6 im Editorlotsen.
+- Auf der Seite selbst läuft kein Go, außer in Schritt 6 im Editorlotsen.
 - Schritt 1 bis 5 enden mit einem violetten Kasten „Mehr dazu später“. Er nennt Abschnitte, in denen ein Thema genauer behandelt wird, und die Lektionen dazu.
 - Welche Aufgaben die Klausur stellt, ist nicht bekannt. Verbindlich sind der Kurstext und Moodle der FernUniversität.
 
@@ -123,7 +123,7 @@ Reiter: auswertung
 - Beim Ausdruck mit `||` wählt der Student x = 0, 3 oder 8. Werte: bei 0 true, bei 3 false, bei 8 true. Bei x = 8 ist der linke Vergleich `50 >= 50` true, und Go rechnet `x < 1` nicht mehr aus, die Kurzschluss-Auswertung aus Abschnitt 4.5.1. Die Demo streicht den Teil dann grau durch.
 - Beim langen Ausdruck gilt x = 3 und y = 1, `f()` gibt 2 zurück, `g(a)` gibt `a * 2` zurück, `h(a, b)` gibt `a + b` zurück. Diese Rümpfe und Werte hat die Seite festgelegt, im Kurstext stehen sie nicht. `3/4` ergibt 0, weil die Division zweier Ganzzahlen die Nachkommastellen abschneidet.
 - „Klammern zeigen“ blendet unter dem Rechenweg die Form mit einer Klammer um jeden Teilausdruck ein, so wie Go ihn liest, zum Beispiel `(((10 + (x * 5)) >= 50) || (x < 1))`.
-- Die Demo rechnet im Browser. Die Werte hat Go 1.26.1 nachgerechnet.
+- Die Demo rechnet im Browser.
 - Darunter lässt sich die Tabelle der Bindungsstärken aus Abschnitt 4.1.2 aufklappen, sechs Stufen: 6 alle unären Operatoren, 5 `* / % & &^ << >>`, 4 `+ - | ^`, 3 die Vergleiche, 2 `&&`, 1 `||`.
 - Ein gelber Kasten sagt: Ein Ausdruck mit Variablen oder Funktionsaufrufen hat seinen Wert erst beim Lauf, und Go rechnet ihn bei jedem Auftreten neu aus.
 - Der Kasten „Mehr dazu später“ nennt: warum `3/4` den Wert 0 hat, 4.3.7.1. Die Kurzschluss-Auswertung, 4.5.1. Vergleiche verknüpfen, 4.5.2.
@@ -170,7 +170,7 @@ Reiter: ausprobieren
 
 - Oben stehen drei Vorschläge: die Klammern in `24/8 - 3*4` so setzen, dass der Wert −6 ist; im Programm „Vergleich und ODER“ x auf 0 oder 8 setzen; im Programm „Typen mischen“ die Deklaration von `x` so ändern, dass Go übersetzt.
 - Darunter steht ein Editor mit sechs Programmen zur Wahl: „Punkt vor Strich“ gibt 11, 21, 10, -9, 3 aus. „Vergleich und ODER“ gibt zweimal false aus. „Funktionen im Ausdruck“ mit `f`, `g` und `h` gibt 10 und 0 aus. „Typen mischen“ meldet `mismatched types int and float64`. „Ausdruck allein“ meldet `x + 1 (value of type int) is not used`. „Konstante Division durch 0“ meldet `division by zero`.
-- Im Editorlotsen übersetzt Go das Programm auf dem Rechner des Studenten und führt es aus. Auf GitHub Pages ist der Reiter grau. Dort zeigt er nur, was Go 1.26.1 zu jedem Programm gemeldet oder ausgegeben hat, und sagt, wie der Student die Lektion im Editorlotsen öffnet.
+- Im Editorlotsen übersetzt Go das Programm auf dem Rechner des Studenten und führt es aus. Auf GitHub Pages ist der Reiter grau. Dort zeigt er nur, was Go zu jedem Programm gemeldet oder ausgegeben hat, und sagt, wie der Student die Lektion im Editorlotsen öffnet.
 - Die Lösung des ersten Vorschlags ist `24/(8 - 3*4)`: `8 - 12` ergibt −4, `24/-4` ergibt −6. Die Seite nennt die Lösung nicht.
 - Am Ende des Schritts unter „Nächste Schritte“ stehen Abschnitt 4.2 zu `fmt.Printf` mit einem Link auf die Lektion „Formatierte Ausgabe mit fmt.Printf“ und die Quiz „Selbsttest: Operatoren und Ausdrücke“ mit 12 Fragen zu dieser Lektion, „Auswertungsreihenfolge und Bindungsstärken“ und „Quiz zu Kapitel 4“.
 
@@ -193,7 +193,7 @@ Reiter: kurstext
 
 - Eine Tabelle mit den Spalten Schritt, Abschnitt im Kurstext, „Was aus dem Kurstext stammt“ und „Was die Lektion dazugibt“.
 - Aus dem Kurstext stammen der Satz über Wertebereich und Operationen, unär und binär, Tabelle 4.1, die Regeln zu Typ und Ergebnistyp, Expertenwissen 4.2 und 4.3, die Ausdrücke in Schritt 3 und 4, die Tabelle der Bindungsstärken, die drei Regeln, die konstanten Ausdrücke mit 13.75 und 640 und die Division durch 0 mit `const fix`.
-- Die Lektion gibt dazu: den Einstieg über Daten, Speicher und Rechenwerk, die Tabelle mit vier Typen, die Demo Typ und Operator, die Kästen in Kästen, den Rechenweg mit Begründung, die Rümpfe von `f`, `g` und `h` und die Werte von x und y, das Programm mit der Variable `fix` und alle Ausgaben und Meldungen von Go 1.26.1.
+- Die Lektion gibt dazu: den Einstieg über Daten, Speicher und Rechenwerk, die Tabelle mit vier Typen, die Demo Typ und Operator, die Kästen in Kästen, den Rechenweg mit Begründung, die Rümpfe von `f`, `g` und `h` und die Werte von x und y, das Programm mit der Variable `fix` und alle Ausgaben und Meldungen von Go.
 - Unter „Wo das Thema im Kurstext noch vorkommt“ stehen Abschnitt 2.3, 3.3.5 und 3.3.6, 4.5.1, 4.7, 5.2 und 5.3 mit ihren Lektionen.
 
 ### Handgriffe

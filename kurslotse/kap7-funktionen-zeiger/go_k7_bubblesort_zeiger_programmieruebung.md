@@ -158,7 +158,7 @@ Reiter: ausprobieren
 ### Aufbau der Darstellung
 
 - Der Reiter hieß früher „Das ganze Programm“ und „Selbst ausprobieren“. Die alte Adresse `#programm` führt hierher.
-- Im Editorlotsen steht ein Editor mit dem Knopf „Ausführen“. Auf GitHub Pages ist der Reiter grau. Dort sieht der Student das Programm und seine Ausgabe, festgehalten mit Go 1.26, und einen Satz, wie er die Lektion im Editorlotsen öffnet.
+- Im Editorlotsen steht ein Editor mit dem Knopf „Ausführen“. Auf GitHub Pages ist der Reiter grau. Dort sieht der Student das Programm und seine Ausgabe und einen Satz, wie er die Lektion im Editorlotsen öffnet.
 - Ein Programm: „Bubble Sort mit Zeigern“ mit den zwei Funktionen und `main` mit zwei Schleifen. In der inneren Schleife steht `if isGreater(&a, i) { swap(&a, i) }`. Die Ausgabe ist die gleiche wie im Programm mit Kopien: `Start:`, neun Zeilen „Nach Durchgang 1“ bis „Nach Durchgang 9“ und `Sortiert: [3 7 9 14 19 25 42 60 71 88]`.
 - Eine Tabelle „Die Bilanz“ vergleicht drei Programme: Kapitel 6 mit allem in `main`, Funktionen mit Wertübergabe, Funktionen mit Zeigern. Alle haben 45 Vergleiche und 23 Tausche. Kopierte Elemente: 0, 910 und 0.
 - Unter „Zum Weiterdenken“ stehen drei Aufgaben ohne Lösung: die lange Form `(*pa)[i]` schreiben, eine Funktion `sortiere(pa *[10]int)` schreiben, die Ausgabe von `fmt.Println(&a)` vorhersagen. Die Antwort auf die dritte steht im Kurstext in Abschnitt 7.4: `fmt.Println` gibt für die Adresse eines Arrays das Zeichen `&` und dahinter das Array aus. Der Aufruf zur zweiten lautet `sortiere(&a)`.

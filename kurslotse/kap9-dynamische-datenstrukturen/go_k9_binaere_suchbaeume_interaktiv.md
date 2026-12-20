@@ -17,7 +17,7 @@ Für alle Schritte gilt:
 - Im Modell der Seite belegt ein Knoten 24 Zellen: je 8 für `wert`, `links` und `rechts`. Die Adressen sind erfunden.
 - Alle Funktionen des Kurstexts zum Baum sind rekursiv. Im Bild des Kurstexts ist der Baum ein Mobile.
 - Wie ein Baum beim Einfügen balanciert bleibt, behandelt der Kurstext nicht. Er verweist auf das Modul Algorithmen und Datenstrukturen.
-- Auf der Seite läuft kein Go. Der Browser stellt nach, was das Programm tut. Der Student kann keinen eigenen Code und keine eigenen Werte eingeben. Alle Ausgaben und Zahlen sind mit Go 1.26 geprüft.
+- Auf der Seite läuft kein Go. Der Browser stellt nach, was das Programm tut. Der Student kann keinen eigenen Code und keine eigenen Werte eingeben.
 - Die Seite verwendet keine Slices. Der Kurs arbeitet mit Arrays.
 - Welche Aufgaben die Klausur stellt, ist nicht bekannt. Verbindlich sind der Kurstext und Moodle der FernUniversität.
 
@@ -205,8 +205,8 @@ Reiter: kurstext
 - Eine Tabelle hat je Schritt eine Zeile. Die Spalten: Schritt, Abschnitt im Kurstext mit gedruckten Seiten, was aus dem Kurstext stammt, was nicht im Kurstext steht.
   - 1 Begriffe, 9.3, Seite 237: Die Begriffe und der Baum aus Abbildung 9.5 stammen aus dem Kurstext. Das Beispiel mit der Höhe 20 ist ergänzt.
   - 2 Der Suchbaum, 9.3.1, Seiten 238–240: Abbildungen 9.5 bis 9.7; 9.3.2, Seite 240: Die Ordnung im Suchbaum und die drei Reihenfolgen auf Seite 240 stammen aus dem Kurstext. Die Demo gibt die Lektion dazu.
-  - 3 Einfügen, 9.3.2, Seiten 240–242: Listing 9.2: Typ, Funktion und die sieben Zeilen der Demo stammen aus Listing 9.2. Der Abbruch mit nil ist mit Go 1.26 geprüft. Die Adressen gehören zum Modell der Lektion, ein Knoten belegt darin 24 Zellen.
-  - 4 Suchen, 9.3.2, Seiten 240–243: Listing 9.2: Beide Funktionen stammen aus Listing 9.2. Die Zahl der Aufrufe ist mit Go 1.26 gezählt.
+  - 3 Einfügen, 9.3.2, Seiten 240–242: Listing 9.2: Typ, Funktion und die sieben Zeilen der Demo stammen aus Listing 9.2. Die Adressen gehören zum Modell der Lektion, ein Knoten belegt darin 24 Zellen.
+  - 4 Suchen, 9.3.2, Seiten 240–243: Listing 9.2: Beide Funktionen stammen aus Listing 9.2. Was nicht im Kurstext steht: Nichts.
   - 5 Durchlaufen, 9.3.2, Seiten 241–244: baumAusgeben steht in Listing 9.2, summeDesBaums und die Zwischensummen stehen am Ende des Abschnitts. Die Demo gibt die Lektion dazu.
   - 6 Löschen, 9.3.2, Seite 243: Der Baum aus Abbildung 9.6 und das Löschen der 88 stammen aus dem Kurstext. Die zwei Bilder vor und nach dem Löschen gibt die Lektion dazu.
 - Unter „Wo das Thema im Kurstext noch vorkommt“ stehen diese Abschnitte:

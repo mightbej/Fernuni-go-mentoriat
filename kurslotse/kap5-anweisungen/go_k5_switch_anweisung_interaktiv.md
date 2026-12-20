@@ -13,7 +13,7 @@ Für alle Schritte gilt:
 - Die Seite verwendet eigene Beispiele: Ampel, Medaillen, Tage eines Monats, Temperatur, Antwort als String, Note aus einer Punktzahl. Das Programm zu den Wochentagen aus dem Kurstext steht nur in der älteren Lektion „switch-Anweisung in Go“, auf die „Nächste Schritte“ als Vertiefung verweist.
 - Die Programme verwenden nur, was bis hierhin eingeführt ist: Variablen, Ausgabe mit `fmt.Println`, if-Anweisung und switch-Anweisung, keine Schleifen und keine Eingabe.
 - Jeder Schritt 1 bis 5 hat drei Teile: seit dem Umbau vom 2026-12-09 zuerst „Ausprobieren“ mit der Demo und einer kurzen Einleitung, dann die Unterweisung, zuletzt der blaue Kasten „Teste dich“ mit zwei Fragen und aufklappbarer Auflösung. Die Fragen nehmen andere Werte als Unterweisung und Demo.
-- Auf der Seite läuft kein Go. Der Browser rechnet. Alle Programme, Ausgaben und Meldungen sind mit Go 1.26 nachgeprüft. Die Demos zeigen Meldungen des Compilers ohne Zeilen- und Spaltennummer.
+- Auf der Seite läuft kein Go. Der Browser rechnet. Die Demos zeigen Meldungen des Compilers ohne Zeilen- und Spaltennummer.
 - Welche Aufgaben die Klausur stellt, ist nicht bekannt. Verbindlich sind der Kurstext und Moodle der FernUniversität.
 
 ## Wo wir stehen

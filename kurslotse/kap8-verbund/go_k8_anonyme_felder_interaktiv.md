@@ -13,7 +13,7 @@ Für alle Schritte gilt:
 - Zwei anonyme Felder des gleichen Typs in einem Verbund sind nicht zulässig.
 - Der Kurstext nennt als Quelle der Beispiel-Idee das Buch von Donovan und Kernighan.
 - Für die verkettete Liste in Kapitel 9 braucht man Abschnitt 8.3.1, die rekursiven Verbund-Typen. Anonyme Felder kommen dort nicht vor.
-- Auf der Seite läuft kein Go. Der Browser stellt nach, was das Programm tut. Der Student kann keinen eigenen Code eingeben. Alle Ausgaben und Meldungen sind mit Go 1.26 geprüft.
+- Auf der Seite läuft kein Go. Der Browser stellt nach, was das Programm tut. Der Student kann keinen eigenen Code eingeben.
 - Welche Aufgaben die Klausur stellt, ist nicht bekannt. Verbindlich sind der Kurstext und Moodle der FernUniversität.
 
 ## Worum es geht
@@ -124,8 +124,8 @@ Reiter: kurstext
 - Zu sehen ist eine Karte mit Text. Eine Demo gibt es hier nicht.
 - Eine Tabelle hat je Schritt eine Zeile. Die Spalten: Schritt, Abschnitt im Kurstext mit gedruckten Seiten, was aus dem Kurstext stammt, was nicht im Kurstext steht.
   - 1 Drei Varianten, 8.3.2, Seiten 216–218: Alle Deklarationen und Zugriffe stammen aus dem Kurstext. Der Absatz zum Speicher ist eine Ergänzung.
-  - 2 Zugriff, 8.3.2, Seiten 218–219: Die Typen, die Zuweisungen und die Ausgabe mit %+v stammen aus dem Kurstext. Die Zeilen 7 und 8 der Demo und die Meldung des Compilers sind ergänzt, geprüft mit Go 1.26.
-  - 3 Literale, 8.3.2, Seiten 219–220: Die Literale 1 bis 3 stammen aus dem Kurstext. Die Literale 4 und 5 mit den Meldungen des Compilers sind ergänzt, geprüft mit Go 1.26.
+  - 2 Zugriff, 8.3.2, Seiten 218–219: Die Typen, die Zuweisungen und die Ausgabe mit %+v stammen aus dem Kurstext. Die Zeilen 7 und 8 der Demo und die Meldung des Compilers sind ergänzt.
+  - 3 Literale, 8.3.2, Seiten 219–220: Die Literale 1 bis 3 stammen aus dem Kurstext. Die Literale 4 und 5 mit den Meldungen des Compilers sind ergänzt.
 - Unter „Wo das Thema im Kurstext noch vorkommt“ stehen diese Abschnitte:
   - Abschnitt 8.3, Seiten 212–214, hierarchische Verbünde: Ein Verbund als benanntes Feld. Lektion: Hierarchische Verbünde: ein Verbund als Feld.
   - Abschnitt 8.2.2, Seiten 202–203, Ausgabe: %+v gibt Feldnamen mit aus. Lektion: Verbund in Go, Schritt 4.

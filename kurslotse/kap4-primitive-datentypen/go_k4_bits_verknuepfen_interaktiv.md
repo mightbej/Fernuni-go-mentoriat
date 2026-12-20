@@ -13,7 +13,7 @@ Für alle Schritte gilt:
 - Bindungsstärken nach Abschnitt 4.1: `&`, `&^`, `<<` und `>>` binden so stark wie `*` und `/`, `|` und `^` so stark wie `+` und `-`. Gleich starke Operatoren wertet Go von links aus. Deshalb ist `b &^ 1<<5` dasselbe wie `(b &^ 1) << 5`, während `b | 1<<5` dasselbe ist wie `b | (1 << 5)`.
 - Jeder Schritt 1 bis 5 hat drei Teile: seit dem Umbau vom 2026-12-09 zuerst „Ausprobieren“ mit der Demo und einer kurzen Einleitung, dann die Unterweisung, zuletzt der blaue Kasten „Teste dich“ mit zwei Fragen und aufklappbarer Auflösung. Die Fragen nehmen andere Werte als Unterweisung und Demo.
 - Über den Kurstext hinaus zeigt die Lektion die Wahrheitstafel, das Wort „Maske“ für ein Bitmuster, das Umschalten mit `^`, das Prüfen eines Bits mit `&` und `!= 0` und das Beispiel, dass `'A'` und `'a'` sich nur in Bit 5 unterscheiden. Die arithmetische Verschiebung bei Typen mit Vorzeichen zeigt die Seite nicht, sie verweist dafür auf die Lektion „Bitverschiebung“.
-- Auf der Seite läuft kein Go. Der Browser rechnet. Alle Programme, Ausgaben und Meldungen sind mit Go 1.26 nachgeprüft.
+- Auf der Seite läuft kein Go. Der Browser rechnet.
 - Welche Aufgaben die Klausur stellt, ist nicht bekannt. Verbindlich sind der Kurstext und Moodle der FernUniversität.
 
 ## Wo wir stehen

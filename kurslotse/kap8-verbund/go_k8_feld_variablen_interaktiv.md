@@ -126,9 +126,9 @@ Reiter: kurstext
 
 - Zu sehen ist eine Karte mit Text. Eine Demo gibt es hier nicht.
 - Eine Tabelle hat je Schritt eine Zeile. Die Spalten: Schritt, Abschnitt im Kurstext mit gedruckten Seiten, was aus dem Kurstext stammt, was nicht im Kurstext steht.
-  - 1 Punkt-Notation, 8.2.3, Seite 204: Das Programm der Demo stammt aus dem Kurstext, bis auf die letzte Zeile. Die letzte Zeile und die drei Zeilen mit Meldungen des Compilers sind eine Ergänzung, geprüft mit Go 1.26.
+  - 1 Punkt-Notation, 8.2.3, Seite 204: Das Programm der Demo stammt aus dem Kurstext, bis auf die letzte Zeile. Die letzte Zeile und die drei Zeilen mit Meldungen des Compilers sind eine Ergänzung.
   - 2 Wert oder Zeiger, 8.2.3, Seiten 204–205: Das Programm stammt aus dem Kurstext, ohne zwei der fünf Ausgaben. Der Wert eines Zeigers steht in der Lektion in Worten da.
-  - 3 Ein Verbund als Ganzes, 8.2.3, Seiten 204–205: Dass sich der Wert einer Verbund-Variable aus den Werten ihrer Felder zusammensetzt, steht im Kurstext. Das Programm mit kopie ist ein eigenes Beispiel, geprüft mit Go 1.26.
+  - 3 Ein Verbund als Ganzes, 8.2.3, Seiten 204–205: Dass sich der Wert einer Verbund-Variable aus den Werten ihrer Felder zusammensetzt, steht im Kurstext. Das Programm mit kopie ist ein eigenes Beispiel.
 - Unter „Wo das Thema im Kurstext noch vorkommt“ stehen diese Abschnitte:
   - Abschnitt 2.2, Seiten 8–10, Datenverbund: Ohne Go steht dort das Beispiel einer Person mit Vorname, Nachname, Adresse und Telefonnummer. Die Adresse ist selbst wieder zusammengesetzt. Lektion: Variablen, Typen und Speicher, Schritt 3.
   - Abschnitt 7.3 und 7.4, Seiten 171–184, Zeiger: Lektion: Zeiger in Go.

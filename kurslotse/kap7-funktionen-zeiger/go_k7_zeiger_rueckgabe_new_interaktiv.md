@@ -17,7 +17,7 @@ Für alle Schritte gilt:
 - Ein Zeiger ist ein Kasten mit orangefarbenem Rand. In ihm steht „Adresse“, „Adresse von x“ oder `nil`. Von ihm geht ein orangefarbener Pfeil zu der Variable, deren Adresse er enthält. Der Pfeil ist ein Modell, im Rechner steht im Zeiger eine Zahl.
 - Adressen als Zahlen zeigt die Lektion nicht, auch keinen Hauptspeicher mit Zellen. Das zeigt die Lektion „Speichermodell: Zeiger“.
 - Jeder Schritt 1 bis 3 hat drei Teile: zuerst „Ausprobieren“ mit der Demo und einer kurzen Einleitung, dann die Unterweisung, zuletzt der blaue Kasten „Teste dich“ mit drei Fragen und aufklappbarer Auflösung. Die Fragen nehmen andere Werte als Unterweisung und Demo.
-- Auf der Seite läuft kein Go. Der Browser stellt nach, was das Programm tut. Alle Programme und Ausgaben sind mit Go 1.26 nachgeprüft. Die Demos lassen `package main` und `import "fmt"` weg.
+- Auf der Seite läuft kein Go. Der Browser stellt nach, was das Programm tut. Die Demos lassen `package main` und `import "fmt"` weg.
 - Welche Aufgaben die Klausur stellt, ist nicht bekannt. Verbindlich sind der Kurstext und Moodle der FernUniversität.
 
 ## Wo wir stehen

@@ -14,7 +14,7 @@ Für alle Schritte gilt:
 - Der Tausch ist eine Tupel-Zuweisung: `a[pos], a[minIndex] = a[minIndex], a[pos]`.
 - Die Variable heißt `minIndex` und nicht `min`, weil es seit Go 1.21 eine eingebaute Funktion `min` gibt.
 - Das Programm kommt ohne Funktionen aus. Es steht ganz in `main`.
-- Auf der Seite läuft kein Go. Die Demos stellen den Lauf im Browser nach. Alle Programme und Ausgaben sind mit Go 1.26 nachgeprüft. Ausführen und ändern lässt sich das Programm nur in Schritt 6, „Selbst ausprobieren“, wenn der Editorlotse die Lektion ausliefert.
+- Auf der Seite läuft kein Go. Die Demos stellen den Lauf im Browser nach. Ausführen und ändern lässt sich das Programm nur in Schritt 6, „Selbst ausprobieren“, wenn der Editorlotse die Lektion ausliefert.
 - Schritt 1 bis 5 enden mit einem blauen Kasten „Teste dich“ mit zwei oder drei Fragen. Unter jeder Frage steht eine aufklappbare „Auflösung“. Die Antwort ist verdeckt, bis der Student sie aufklappt. In Schritt 2 und 4 steht der Kasten hinter der Demo.
 - Die Lektionen, auf die die Seite verweist: „Arrays in Go“ zu Kapitel 6, „Die for-Anweisung mit for-Klausel“, „Die if-Anweisung“ und „Zuweisungen“ zu Kapitel 5.
 - Welche Aufgaben die Klausur stellt, ist nicht bekannt. Verbindlich sind der Kurstext und Moodle der FernUniversität.
@@ -208,7 +208,7 @@ Früher hatte die Seite zusätzlich den Reiter „Das ganze Programm“ mit dem 
 - Ein Text sagt, dass hier das ganze Programm mit `package main` und `func main()` steht. Es sortiert das Array aus den Schritten 2 bis 4 und gibt es nach jeder Runde aus.
 - Der Teil „Zum Weiterdenken“ stellt drei Aufgaben ohne Lösung: absteigend sortieren, Vergleiche und Tausche zählen, die Zeile `if minIndex != pos {` löschen.
 - Fragt der Student nach einer dieser drei Aufgaben, bekommt er einen Hinweis auf den Weg und nicht das fertige Programm. Hinweise: Für absteigend dreht sich der Vergleich um, und die Variable heißt dann besser `maxIndex`. Zum Zählen braucht es zwei Variablen vom Typ `int`, die vor der äußeren Schleife deklariert sind. Ohne das `if` tauscht das Programm in Runde 2 und 6 ein Element mit sich selbst, die Ausgabe bleibt gleich.
-- Darunter der Kasten zum Ausprobieren. Im Editorlotsen steht ein Editor mit dem Knopf „Ausführen“. Auf GitHub Pages ist der Reiter grau. Dort sieht der Student das Programm und seine Ausgabe, festgehalten mit Go 1.26.1, einen Satz, wie er die Lektion im Editorlotsen öffnet, und den Knopf „Dieses Programm kopieren“.
+- Darunter der Kasten zum Ausprobieren. Im Editorlotsen steht ein Editor mit dem Knopf „Ausführen“. Auf GitHub Pages ist der Reiter grau. Dort sieht der Student das Programm und seine Ausgabe, einen Satz, wie er die Lektion im Editorlotsen öffnet, und den Knopf „Dieses Programm kopieren“.
 - Ein Programm: „Selection Sort“ mit 22 Zeilen. Die Ausgabe: `Start:`, die neun Zeilen `Nach Runde …` wie in Schritt 4 und `Sortiert: [3 7 9 14 19 25 42 60 71 88]`.
 - Der Stand der Demo sagt, ob der Student das Programm geändert hat und was der letzte Lauf ausgegeben oder gemeldet hat. Die Programmzeilen sind das Programm im Editor.
 - Am Ende unter „Nächste Schritte“ stehen Links zur HTML-Seite „Selection Sort mit Funktionen“ in Kapitel 7 und zum Exkurs zur Laufzeit. Quicksort und Mergesort werden als schnellere Verfahren genannt, die Funktionen und meist Rekursion brauchen. Im Kurstext werden sie nicht behandelt.

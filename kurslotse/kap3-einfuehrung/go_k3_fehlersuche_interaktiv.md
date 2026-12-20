@@ -12,7 +12,7 @@ Für Schritt 1 bis 3 gilt:
 - Zwei Arten von Fehlern: Fehler, die der Compiler meldet, zum Beispiel ein fehlendes Komma oder ein unbekannter Bezeichner. Und Fehler, die er nicht meldet, zum Beispiel eine falsche Formel. Das Programm läuft dann und gibt falsche Werte aus.
 - Nach einem Syntaxfehler bricht der Compiler ab. Weitere Fehler erscheinen erst, wenn der erste behoben ist.
 - Englische Wörter der Meldungen: `undefined` heißt nicht definiert, `declared and not used` deklariert und nicht verwendet, `mismatched types` nicht zusammenpassende Typen, `unexpected newline` unerwarteter Zeilenumbruch.
-- Auf der Seite läuft kein Go. Der Browser zeigt, was Go 1.26 gemeldet oder ausgegeben hat. Der Student kann das Programm auf der Seite nicht ändern. Er kann jedes Programm kopieren und im eigenen Editor mit `go run` übersetzen.
+- Auf der Seite läuft kein Go. Der Browser zeigt, was Go gemeldet oder ausgegeben hat. Der Student kann das Programm auf der Seite nicht ändern. Er kann jedes Programm kopieren und im eigenen Editor mit `go run` übersetzen.
 - Welche Aufgaben die Klausur stellt, ist nicht bekannt. Verbindlich sind der Kurstext und Moodle der FernUniversität.
 
 ## Worum es geht
@@ -130,7 +130,7 @@ Reiter: kurstext
 - Im Kurstext steht die Formel für Kelvin als `tempC - nullpunkt` mit der Konstante `nullpunkt` = -273.15. Das Programm der Seite schreibt `tempC + 273.15`.
 - Unter „Was die Lektion voraussetzt“ stehen Abschnitt 2.6 und 2.7 mit Links auf die Lektionen „Unterprogramme und Funktionen“ und „Höhere und niedrigere Programmiersprachen“.
 - Unter „Woher die Programme stammen“ steht: Schritt 1 ist Listing 3.3, Schritt 2 ein Auszug aus Listing 3.2, Schritt 3 ein eigenes Beispiel.
-- Unter „Was über den Kurstext hinausgeht“ steht: Die acht Fehler stehen nicht im Kurstext. Für die Klammer in einer neuen Zeile nennt Abschnitt 3.3.2 die Meldung `unexpected semicolon or newline before {`, Go 1.26 meldet nach `if` `unexpected newline, expected { after if clause`.
+- Unter „Was über den Kurstext hinausgeht“ steht: Die acht Fehler stehen nicht im Kurstext. Für die Klammer in einer neuen Zeile nennt Abschnitt 3.3.2 die Meldung `unexpected semicolon or newline before {`, Go meldet nach `if` `unexpected newline, expected { after if clause`.
 
 ### Handgriffe
 

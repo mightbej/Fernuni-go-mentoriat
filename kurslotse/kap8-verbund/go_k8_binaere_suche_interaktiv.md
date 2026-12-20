@@ -11,13 +11,13 @@ Für alle Schritte gilt:
 - Die Funktion: `func binSuche(personArr *[arrlen]person, links, rechts int, suchwert string) int`. `links` und `rechts` sind der erste und der letzte Index des Suchbereichs, beide gehören dazu. Ist `rechts >= links`, rechnet sie `mitte := links + (rechts-links)/2`. Stimmt `personArr[mitte].name` mit `suchwert` überein, ist `ergebnis` die Telefonnummer. Ist `personArr[mitte].name > suchwert`, ruft sie sich mit `links, mitte-1` auf, sonst mit `mitte+1, rechts`. Ist `rechts < links`, ist `ergebnis` −1. Am Ende steht `return ergebnis`.
 - Der erste Aufruf lautet `binSuche(&telbuch, 0, arrlen-1, suchwert)`. Im Kurstext steht als Beispiel `binSuche(&telbuch, 0, arrlen-1, "Müller")`. Im Telefonbuch der Seite gibt es keinen Müller.
 - Die Seite nennt einen Vergleich mit dem Namen am Index `mitte` einen „Blick“. Das Wort steht nicht im Kurstext.
-- Die Blicke für jeden Namen, geprüft mit Go 1.26: Koch 1 Blick. Becker und Schulz 2 Blicke. Arnold, Fischer, Lange und Wagner 3 Blicke. Huber, Meier und Zimmer 4 Blicke. Abel 3 Blicke und danach ein Aufruf mit leerem Bereich, Maier und Zuse 4 Blicke und danach ein Aufruf mit leerem Bereich. Mehr als 4 Blicke braucht das Telefonbuch nie.
+- Die Blicke für jeden Namen: Koch 1 Blick. Becker und Schulz 2 Blicke. Arnold, Fischer, Lange und Wagner 3 Blicke. Huber, Meier und Zimmer 4 Blicke. Abel 3 Blicke und danach ein Aufruf mit leerem Bereich, Maier und Zuse 4 Blicke und danach ein Aufruf mit leerem Bereich. Mehr als 4 Blicke braucht das Telefonbuch nie.
 - Die Suche von vorn aus Abschnitt 8.1 sieht die Einträge der Reihe nach an. Sie braucht für den Namen am Index i genau i + 1 Vergleiche und für einen fehlenden Namen 10.
 - Go vergleicht zwei Strings Byte für Byte. Die Namen der Seite haben einen großen Anfangsbuchstaben und keine Umlaute, die Reihenfolge von Go ist deshalb die alphabetische. Wie Go Strings vergleicht, zeigt Schritt 1 der Lektion „Bubblesort auf einem Verbund-Array“.
 - Die binäre Suche setzt voraus, dass das Array nach dem Feld sortiert ist, nach dem gesucht wird, und dass `suchwert` höchstens einmal vorkommt. Das steht im Kommentar über Listing 8.1.
 - Im Kurstext steht keine Begründung, warum `mitte` als `links + (rechts-links)/2` gerechnet wird und nicht als `(links+rechts)/2`. Beide liefern hier den gleichen Wert. Die Seite nennt in einem Kasten einen Vorteil der ersten Form: Die Summe kann bei sehr großen Indizes überlaufen, die Differenz nicht. Dieser Kasten geht über den Kurstext hinaus.
 - Die Schreibweise O(log n) steht nicht im Kurstext. Dort heißt die Laufzeit „logarithmisch“.
-- Auf der Seite läuft kein Go. Der Browser stellt nach, was das Programm tut. Der Student kann keinen eigenen Code und keinen eigenen Namen eingeben. Alle Ausgaben und Zahlen sind mit Go 1.26 geprüft.
+- Auf der Seite läuft kein Go. Der Browser stellt nach, was das Programm tut. Der Student kann keinen eigenen Code und keinen eigenen Namen eingeben.
 - Die Seite verwendet keine Slices. Der Kurs arbeitet mit Arrays.
 - Zu den Aufgaben unter „Zum Weiterdenken“ gibt es auf der Seite keine Lösung. Fragt der Student danach, bekommt er einen Hinweis auf den Weg und nicht das fertige Programm.
 - Welche Aufgaben die Klausur stellt, ist nicht bekannt. Verbindlich sind der Kurstext und Moodle der FernUniversität.
@@ -106,7 +106,7 @@ Reiter: aufrufe
 - Darunter stehen die Rahmen: einer für `main` mit `telbuch` und später `nummer`, einer für jeden laufenden Aufruf von `binSuche` mit `personArr`, `links`, `rechts`, `suchwert`, `ergebnis` und, sobald gerechnet, `mitte`. Die Rahmen heißen „binSuche, 1. Aufruf“, „binSuche, 2. Aufruf“ und so weiter. Ein eben beendeter Aufruf hat einen gestrichelten Rahmen.
 - Der Hauptspeicher: `telbuch` ab Zelle 100. Jeder Aufruf belegt 24 Zellen für seine Parameter, der erste ab Zelle 400: `personArr` in 400 bis 407 mit dem Inhalt 100, `links` in 408 bis 415, `rechts` in 416 bis 423. Der zweite Aufruf beginnt bei 424. `suchwert`, `ergebnis`, `mitte` und `nummer` stehen nur in den Rahmen. Die Adressen sind erfunden. Wie viele Zellen ein `string` belegt, sagt die Seite nicht.
 - Ein Schritt der Demo ist: das Anlegen des Telefonbuchs, je Aufruf der Eintritt mit `var ergebnis int`, die Rechnung von `mitte`, der Vergleich mit der Entscheidung, bei leerem Bereich `ergebnis = -1`, dann je Aufruf die Rückkehr mit dem Ergebnis, die Zuweisung an `nummer` und die Ausgabe.
-- Die Aufrufe der sechs Fälle, geprüft mit Go 1.26:
+- Die Aufrufe der sechs Fälle:
   - Arnold: (0, 9) mitte 4 Koch, (0, 3) mitte 1 Becker, (0, 0) mitte 0 Arnold gefunden. Ausgabe 3310.
   - Zimmer: (0, 9) mitte 4 Koch, (5, 9) mitte 7 Schulz, (8, 9) mitte 8 Wagner, (9, 9) mitte 9 Zimmer gefunden. Ausgabe 2063.
   - Huber: (0, 9) mitte 4 Koch, (0, 3) mitte 1 Becker, (2, 3) mitte 2 Fischer, (3, 3) mitte 3 Huber gefunden. Ausgabe 4456.
@@ -137,8 +137,8 @@ Reiter: aufwand
 
 - Oben steht ein blauer Kasten mit einer Frage und einer aufklappbaren „Auflösung“.
 - Der Text sagt: Jeder Vergleich mit der Mitte halbiert den Suchbereich mindestens. Ein Array mit 2^n Elementen lässt sich nur n-mal halbieren.
-- Eine Tabelle nennt für 10 Einträge höchstens 4 Vergleiche mit der Mitte und höchstens 10 Vergleiche bei der Suche von vorn, für 1000 Einträge 10 und 1000, für 1000000 Einträge 20 und 1000000. Die Zahlen sind mit Go 1.26 gezählt.
-- Ein Absatz sagt: Deshalb reichen beim Zahlenraten im Exkurs „Von der Problemstellung zum Go-Programm“ sieben Versuche für die Zahlen von 1 bis 100, denn 2^7 ist 128. Wer immer die Mitte tippt, gewinnt jede Runde. Für 100 Zahlen braucht die Strategie höchstens 7 Tipps, geprüft mit Go 1.26.
+- Eine Tabelle nennt für 10 Einträge höchstens 4 Vergleiche mit der Mitte und höchstens 10 Vergleiche bei der Suche von vorn, für 1000 Einträge 10 und 1000, für 1000000 Einträge 20 und 1000000.
+- Ein Absatz sagt: Deshalb reichen beim Zahlenraten im Exkurs „Von der Problemstellung zum Go-Programm“ sieben Versuche für die Zahlen von 1 bis 100, denn 2^7 ist 128. Wer immer die Mitte tippt, gewinnt jede Runde. Für 100 Zahlen braucht die Strategie höchstens 7 Tipps.
 - Die Laufzeit der binären Suche ist logarithmisch. Ein Link führt zum Exkurs „Wie die Laufzeit mit der Datenmenge wächst“.
 - Unter „Was die Suche voraussetzt“ stehen drei Punkte: das Array ist sortiert, jeder Name steht einmal da, die Suche springt mit `personArr[mitte]` direkt an jeden Index.
 - Unter „Zum Weiterdenken“ stehen drei Aufgaben ohne Lösung: `binSuche` mit einer `for`-Schleife schreiben, warum die Suche nach einer Telefonnummer so nicht geht, was bei einem doppelten Namen geschieht.
@@ -167,10 +167,10 @@ Reiter: kurstext
 
 - Zu sehen ist eine Karte mit Text. Eine Demo gibt es hier nicht.
 - Eine Tabelle hat je Schritt eine Zeile. Die Spalten: Schritt, Abschnitt im Kurstext mit gedruckten Seiten, was aus dem Kurstext stammt, was nicht im Kurstext steht.
-  - 1 Die Idee, 8.4.1, Seiten 221–222: Das Halbieren des Suchbereichs stammt aus dem Kurstext. Das Telefonbuch ist ein eigenes Beispiel. Die Blicke folgen der Rechnung aus Listing 8.1 und sind mit Go 1.26 geprüft.
+  - 1 Die Idee, 8.4.1, Seiten 221–222: Das Halbieren des Suchbereichs stammt aus dem Kurstext. Das Telefonbuch ist ein eigenes Beispiel.
   - 2 Die Funktion, 8.4.1, Seite 224: Listing 8.1: Listing 8.1 stammt unverändert aus dem Kurstext. Die Lektion gibt nichts dazu.
-  - 3 Aufruf für Aufruf, 8.4.1, Seiten 223–224: Listing 8.1: Die Funktion aus Listing 8.1 und die sechs Fälle stammen aus dem Kurstext. Die Funktion steht hier ohne ihre Kommentare. Aufrufe und Ausgaben sind mit Go 1.26 geprüft. Die Adressen gehören zum Modell der Lektion.
-  - 4 Aufwand, 8.4.1, Seiten 222–223: Die Aussage zum Halbieren und die logarithmische Laufzeit stehen im Kurstext. Die Tabelle und die Aufgaben sind ergänzt. Die Zahlen der Tabelle sind mit Go 1.26 gezählt.
+  - 3 Aufruf für Aufruf, 8.4.1, Seiten 223–224: Listing 8.1: Die Funktion aus Listing 8.1 und die sechs Fälle stammen aus dem Kurstext. Die Funktion steht hier ohne ihre Kommentare. Die Adressen gehören zum Modell der Lektion.
+  - 4 Aufwand, 8.4.1, Seiten 222–223: Die Aussage zum Halbieren und die logarithmische Laufzeit stehen im Kurstext. Die Tabelle und die Aufgaben sind ergänzt.
 - Unter „Wo das Thema im Kurstext noch vorkommt“ stehen diese Abschnitte:
   - Ohne Abschnitt im Kurstext, Halbieren beim Zahlenraten: Lektion: Exkurs: Von der Problemstellung zum Go-Programm, Stufe 3.
   - Abschnitt 7.5, Seite 185, Rekursion: binSuche ruft sich selbst auf. Lektion: Rekursion in Go.

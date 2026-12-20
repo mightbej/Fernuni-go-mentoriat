@@ -6,7 +6,7 @@ Die Seite hat neun Reiter: zuerst „Wo wir stehen“ und „Worum es geht“, d
 
 Für alle Schritte gilt:
 
-- Das Programm ist ein eigenes Beispiel des Mentoriats und steht nicht im Kurstext. Es ist mit Go 1.26 übersetzt und gespielt.
+- Das Programm ist ein eigenes Beispiel des Mentoriats und steht nicht im Kurstext.
 - In den Schritten 1 bis 5 läuft kein Go. Gespielt wird in Schritt 6, „Selbst ausprobieren“: im Editorlotsen mit Editor und Eingabezeile, ohne Editorlotsen mit dem kopierten Programm in einer Datei `zahlenraten.go` und `go run zahlenraten.go`. Thomas' Beschluss vom 2026-12-20, vorher ließ sich das Programm auf der Seite nur kopieren.
 - Ändern und ausführen kann der Student den Code nur im Editorlotsen. Einen Lauf Anweisung für Anweisung gibt es auf dieser Seite nicht.
 - Das ganze Programm hat 115 Zeilen und steht in der Funktion `main`. Eigene Funktionen kommen nicht vor.
@@ -205,7 +205,7 @@ Reiter: programm
   - Der Stand nach Schritt 3 hat Rahmen, Konstanten, globale Variablen, Begrüßung und eine einzige Runde mit der Rateschleife, ohne Statistik und ohne äußere Schleife. In `main` steht die Rateschleife dort um eine Stufe weniger eingerückt.
   - Der Stand nach Schritt 4 gibt nach dieser einen Runde zusätzlich die Statistik und die Wertung aus.
   - Erst das ganze Programm fragt nach jeder Runde „Nochmal spielen? (j/n)“.
-  - Alle drei Programme übersetzt Go 1.26.10 ohne Meldung. Die drei globalen Zähler stören im Stand nach Schritt 3 nicht, auch wenn er sie nicht ausgibt, denn Go meldet nur unbenutzte lokale Variablen.
+  - Alle drei Programme übersetzt Go ohne Meldung. Die drei globalen Zähler stören im Stand nach Schritt 3 nicht, auch wenn er sie nicht ausgibt, denn Go meldet nur unbenutzte lokale Variablen.
 - Ein Absatz sagt: Im Editorlotsen führt der Student ein Programm aus und gibt die Tipps in die Eingabezeile unter der Ausgabe ein. Ohne Editorlotsen zeigt der Kasten einen festgehaltenen Lauf.
 - Die festgehaltenen Läufe stammen aus einer Kopie des Programms, in der die gesuchte Zahl fest war. Die Seite sagt das.
   - Stand nach Schritt 3 und Stand nach Schritt 4: gesuchte Zahl 37, Tipps 50, 25, 37, gewonnen mit 3 Versuchen. Der Stand nach Schritt 4 gibt danach aus: Gesamt gespielt 1, Gewonnen 1, Verloren 0, Durchschnitt 3.00, Kategorie Meister.
@@ -248,7 +248,7 @@ Reiter: kurstext
 - Zu sehen ist eine Tabelle mit vier Spalten: Stelle im Programm, was dort steht, Abschnitt im Kurstext, Lektion dazu. Sie hat zwölf Zeilen.
 - Die Zuordnung: Konstanten zu 5.2, globale Variablen zu 5.1.1 und 5.1.3, kurze Variablendeklaration zu 5.1.2, Zuweisungen zu 5.3, `if … else if … else` zu 5.5.1, `switch` zu 5.5.2, die Rateschleife zu 5.5.3.1, `for {` zu 5.5.3.2 mit dem Expertenwissen 5.16, `break` zu 5.5.3.3, `float64(…)` zu 4.7, `||` und `!` zu 4.5, `fmt.Printf` zu 4.2.
 - Die letzte Spalte verlinkt je Zeile eine Lektion des Mentoriats: „Konstanten“, „Variablen“, „Zuweisungen“, „Die if-Anweisung“, „Die switch-Anweisung“, „for mit Bedingung“, „for mit for-Klausel“, „Die break-Anweisung“ und zur Vertiefung von Listing 5.7 die ältere Lektion „break-Anweisung“, „Typkonvertierung“, „Wahrheitswerte“ und „Formatierte Ausgabe mit fmt.Printf“.
-- Darunter steht, was über den Kurstext hinausgeht: Das Programm ist ein eigenes Beispiel des Mentoriats, mit Go 1.26 übersetzt und gespielt. Das Paket `math/rand` mit `rand.Intn` kommt im Kurstext nicht vor.
+- Darunter steht, was über den Kurstext hinausgeht: Das Programm ist ein eigenes Beispiel des Mentoriats. Das Paket `math/rand` mit `rand.Intn` kommt im Kurstext nicht vor.
 - Am Ende steht ein Link zur Übung „Sortieren mit Bubble Sort“ in Kapitel 6.
 
 ### Handgriffe

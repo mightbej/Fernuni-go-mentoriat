@@ -142,7 +142,7 @@ Reiter: kurstext
 
 - Zu sehen ist eine Karte mit Text. Eine Demo gibt es hier nicht.
 - Eine Tabelle hat je Schritt eine Zeile. Die Spalten: Schritt, Abschnitt im Kurstext mit gedruckten Seiten, was aus dem Kurstext stammt, was nicht im Kurstext steht.
-  - 1 Feld-Zugriff über einen Zeiger, 8.2.4, Seiten 205–206: Hinweis 8.2: Die zwei Schreibweisen stammen aus dem Kurstext. Dort weisen beide den Wert "Meier" zu. Die Demo nimmt für die zweite "Maier", damit man beide Zuweisungen sieht. Die vier Zeilen zum Ausprobieren sind eine Ergänzung, geprüft mit Go 1.26.
+  - 1 Feld-Zugriff über einen Zeiger, 8.2.4, Seiten 205–206: Hinweis 8.2: Die zwei Schreibweisen stammen aus dem Kurstext. Dort weisen beide den Wert "Meier" zu. Die Demo nimmt für die zweite "Maier", damit man beide Zuweisungen sieht. Die vier Zeilen zum Ausprobieren sind eine Ergänzung.
   - 2 Im Speicher, kein Abschnitt: Aus dem Kurstext stammt nichts. Die Speichersicht steht nicht im Kurstext. Das Modell zeigen die Lektionen „Speichermodell: Zeiger“ und „Speichermodell: Verbund“ ausführlich.
   - 3 Adresse eines Literals, 8.2.4, Seite 206: Der kurze und der ausgeschriebene Code stammen aus dem Kurstext. Die zwei Zeilen mit fmt.Println und der Name pZwei sind ergänzt. Die Namen „erste“ und „zweite“ für die anonymen Variablen gehören zur Darstellung der Lektion.
   - 4 Literal als Argument, 8.2.4, Seiten 206–207: Expertenwissen 8.3: Die Funktion fügeHinzu und die Zeiger f1 und f2 stammen aus dem Kurstext. Die letzte Zeile der Demo, *f1 == *f2, ist ergänzt.

@@ -13,7 +13,7 @@ Für alle Schritte gilt:
 - Die Seite rät wie der Kurstext, Schleifen möglichst ohne `break` zu schreiben. `break` ist in Ordnung, wenn nach dem Grund für den Abbruch noch Anweisungen im Rumpf folgen. Dann gehört ein Kommentar an den Anfang der Schleife.
 - Jeder Schritt 1 bis 5 hat drei Teile. Seit dem Umbau vom 2026-12-09 steht in Schritt 1 bis 3 und 5 zuerst „Ausprobieren“ mit der Demo und einer kurzen Einleitung, dann die Unterweisung. Schritt 4 hat statt einer Demo drei feste Programme mit Auflösung. Zuletzt steht der blaue Kasten „Teste dich“ mit zwei Fragen und aufklappbarer Auflösung. Die Fragen nehmen andere Werte als Unterweisung und Demo.
 - Die Programme verwenden nur, was bis zu dieser Lektion eingeführt ist: Variablen, if, switch, beide Formen von for und break. Sie lesen keine Eingaben.
-- Auf der Seite läuft kein Go. Der Browser rechnet. Alle Programme, Ausgaben und Meldungen sind mit Go 1.26 nachgeprüft. Die Demos zeigen Meldungen des Compilers ohne Zeilen- und Spaltennummer.
+- Auf der Seite läuft kein Go. Der Browser rechnet. Die Demos zeigen Meldungen des Compilers ohne Zeilen- und Spaltennummer.
 - Welche Aufgaben die Klausur stellt, ist nicht bekannt. Verbindlich sind der Kurstext und Moodle der FernUniversität.
 
 ## Wo wir stehen

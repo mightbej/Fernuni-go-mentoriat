@@ -14,7 +14,7 @@ Für alle Schritte gilt:
 - `byte('A')`, `string(rune(n))` und das Zeichen in einfachen Anführungszeichen stehen nicht im Kurstext. Der Kurstext nennt in Abschnitt 4.3.6 `rune` als Alias für `int32` und `byte` als Alias für `uint8`, in Abschnitt 4.6 die Unicode-Nummer eines Zeichens.
 - Jeder Schritt 1 bis 5 hat drei Teile: seit dem Umbau vom 2026-12-09 zuerst „Ausprobieren“ mit der Demo und einer kurzen Einleitung, dann die Unterweisung, zuletzt den blauen Kasten „Teste dich“ mit Fragen und aufklappbarer Auflösung. Die Fragen in „Teste dich“ nehmen andere Werte als Unterweisung und Demo. Schritt 6 besteht aus fünf Programmen mit Auflösung.
 - Schritt 2 und 3 zeigen dasselbe `f`, Schritt 2 und 4 dasselbe `a`. Was der Student in einem Schritt einstellt, steht im anderen wieder da.
-- Auf der Seite läuft kein Go. Der Browser rechnet. Alle Programme, Ausgaben und Meldungen sind mit Go 1.26 nachgeprüft.
+- Auf der Seite läuft kein Go. Der Browser rechnet.
 - Welche Aufgaben die Klausur stellt, ist nicht bekannt. Verbindlich sind der Kurstext und Moodle der FernUniversität.
 
 ## Wo wir stehen
@@ -71,7 +71,7 @@ Reiter: mischen
 - Zuerst, gleich unter der Überschrift des Schritts, „Ausprobieren: welche Zeile übersetzt Go?“ mit einer kurzen Einleitung. Darunter steht ein Satz mit den drei Variablen `var a int = 7`, `var k int8 = 3` und `var f float64 = 0.5`. Darunter sieben Knöpfe mit Zeilen: `a + a`, `a + k`, `a + f`, `f * 2`, `k * 2`, `a * 2.5`, `var n int = f`. Zu Beginn ist `a + f` gewählt.
 - Darunter stehen zwei Kästen für die Operanden mit Name und Typ, dazwischen der Operator. Blau ist ein Operand mit einem Typ für ganze Zahlen, grün einer vom Typ `float64`, gestrichelt grau ein Literal.
 - Ein Kasten darunter sagt, ob Go die Zeile übersetzt. Grün umrandet mit Wert und Typ, wenn ja; rot umrandet mit der Meldung des Compilers, wenn nein. Darunter ein Satz mit dem Grund.
-- Die Meldungen, mit Go 1.26 geprüft: `a + k` ergibt `invalid operation: a + k (mismatched types int and int8)`, `a + f` ergibt `invalid operation: a + f (mismatched types int and float64)`, `a * 2.5` ergibt `2.5 (untyped float constant) truncated to int`, `var n int = f` ergibt `cannot use f (variable of type float64) as int value in variable declaration`. `a + a` ergibt 14 vom Typ `int`, `f * 2` ergibt 1 vom Typ `float64`, `k * 2` ergibt 6 vom Typ `int8`.
+- Die Meldungen: `a + k` ergibt `invalid operation: a + k (mismatched types int and int8)`, `a + f` ergibt `invalid operation: a + f (mismatched types int and float64)`, `a * 2.5` ergibt `2.5 (untyped float constant) truncated to int`, `var n int = f` ergibt `cannot use f (variable of type float64) as int value in variable declaration`. `a + a` ergibt 14 vom Typ `int`, `f * 2` ergibt 1 vom Typ `float64`, `k * 2` ergibt 6 vom Typ `int8`.
 - Nach der Demo unter „Gleiche Typen“: Der Text erklärt: Beide Operanden müssen denselben Typ haben, auch `int` und `int8` sind verschiedene Typen. Go ist streng typisiert; manche Sprachen wandeln stillschweigend um, das ergibt versteckte Fehler.
 - Der Teil „Die Ausnahme: Literale“ erklärt: Go passt den Typ eines Literals an den anderen Operanden an, wenn der Wert hineinpasst. In `f * 2` rechnet Go mit `2.0`. Den Typ einer Variable passt Go nie an.
 - Am Ende des Schritts steht der blaue Kasten „Teste dich“ mit zwei Fragen: Übersetzt Go `x * y` mit `x` vom Typ `int16` und `y` vom Typ `int`? Übersetzt Go `y * 3`, und welchen Typ hat das Ergebnis?

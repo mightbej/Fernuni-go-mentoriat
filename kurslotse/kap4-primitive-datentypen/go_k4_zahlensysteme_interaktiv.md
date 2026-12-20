@@ -13,7 +13,7 @@ Für alle Schritte gilt:
 - Die Hexadezimalziffern `a` bis `f` stehen für die Werte 10 bis 15.
 - Ein Unterstrich gliedert Ziffern und ändert den Wert nicht. Er steht zwischen zwei Ziffern oder zwischen Präfix und erster Ziffer.
 - Die Seite behandelt nur Literale ohne Vorzeichen. In `-42` ist das Minus ein Operator und `42` das Literal. Wie Go negative Zahlen als Bitmuster ablegt, steht auf den Seiten „Zahlenkreis“ und „Zweierkomplement“.
-- Auf der Seite läuft kein Go. In Schritt 1 rechnet der Browser nach den Regeln von Go. Die Urteile und Meldungen in Schritt 2 und die Ausgaben in Schritt 3 sind mit Go 1.26 nachgeprüft.
+- Auf der Seite läuft kein Go. In Schritt 1 rechnet der Browser nach den Regeln von Go.
 - Welche Aufgaben die Klausur stellt, ist nicht bekannt. Verbindlich sind der Kurstext und Moodle der FernUniversität.
 
 ## Worum es geht

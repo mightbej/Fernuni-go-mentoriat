@@ -148,7 +148,7 @@ Reiter: ausprobieren
 ### Aufbau der Darstellung
 
 - Der Reiter hieß früher „Das ganze Programm“ und „Selbst ausprobieren“. Die alte Adresse `#programm` führt hierher.
-- Im Editorlotsen steht ein Editor mit dem Knopf „Ausführen“. Auf GitHub Pages ist der Reiter grau. Dort sieht der Student das Programm und seine Ausgabe, festgehalten mit Go 1.26, und einen Satz, wie er die Lektion im Editorlotsen öffnet.
+- Im Editorlotsen steht ein Editor mit dem Knopf „Ausführen“. Auf GitHub Pages ist der Reiter grau. Dort sieht der Student das Programm und seine Ausgabe und einen Satz, wie er die Lektion im Editorlotsen öffnet.
 - Zwei Programme:
   - „Bubble Sort mit Funktionen“: das ganze Programm mit `isGreater`, `swap` und `main` mit zwei Schleifen. Die Laufvariable der äußeren Schleife heißt `durchgang`. Die Ausgabe: `Start: [42 7 19 88 3 25 71 14 60 9]`, neun Zeilen „Nach Durchgang 1“ bis „Nach Durchgang 9“ und `Sortiert: [3 7 9 14 19 25 42 60 71 88]`. Nach Durchgang 7 ist das Array sortiert, die Durchgänge 8 und 9 tauschen nichts mehr.
   - „Ohne die Zuweisung“: das gleiche Programm, aber mit `swap(a, i)` ohne `a =` und ohne die Ausgabe je Durchgang. Die Ausgabe: `Start: [42 7 19 88 3 25 71 14 60 9]` und `Sortiert: [42 7 19 88 3 25 71 14 60 9]`. Das Array bleibt unsortiert, Go meldet nichts.

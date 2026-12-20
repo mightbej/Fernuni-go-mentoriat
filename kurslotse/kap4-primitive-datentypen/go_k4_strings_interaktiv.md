@@ -12,7 +12,7 @@ Für alle Schritte gilt:
 - Das rohe String-Literal steht zwischen Backquotes. Darin gibt es keine Escape-Sequenzen.
 - Ein einfaches Anführungszeichen `'…'` begrenzt in Go keinen String, sondern ein einzelnes Zeichen. Das kommt auf der Seite nicht vor.
 - Wie ein String als Folge von Bytes im Speicher liegt und was `len(s)`, `s[i]` und `s[low:high]` liefern, zeigt eine andere HTML-Seite: „Strings: Bytes und Zeichen“. Diese Seite hier nennt die Zahl der Bytes nur als Angabe.
-- Auf der Seite läuft kein Go. In Schritt 1 bis 3 rechnet der Browser nach den Regeln von Go. Die Programmzeilen und die Meldungen des Compilers sind mit Go 1.26 nachgeprüft.
+- Auf der Seite läuft kein Go. In Schritt 1 bis 3 rechnet der Browser nach den Regeln von Go.
 - Schritt 1 und 5 beginnen mit einem blauen Kasten mit Fragen. Unter jeder Frage steht eine aufklappbare „Auflösung“. Die Antwort ist verdeckt, bis der Student sie aufklappt.
 - Welche Aufgaben die Klausur stellt, ist nicht bekannt. Verbindlich sind der Kurstext und Moodle der FernUniversität.
 

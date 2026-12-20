@@ -14,7 +14,7 @@ Für alle Schritte gilt:
 - Der Stammbaum der Seite hat sieben Verbünde. Im Modell liegen sie an erfundenen Adressen: `achim` ab Zelle 100, `anita` ab 200, `chris` ab 300, `bert` ab 400, `bärbel` ab 500, `dagmar` ab 600, `erik` ab 700. `chris` hat den Vater `achim` und die Mutter `anita`. `dagmar` hat den Vater `bert` und die Mutter `bärbel`. `erik` hat den Vater `chris` und die Mutter `dagmar`.
 - In den Rahmen der Demos steht ein Zeiger in Worten, zum Beispiel „Adresse von achim“. Im „Hauptspeicher“ darunter steht dafür die Zahl, zum Beispiel 100. Ein Block mit gelbem Schein ist neu oder gerade geändert.
 - Bei einem Verbund steht „ab Zelle …“ ohne Ende. Wie viele Zellen ein `string` belegt, sagt die Seite nicht. Ein Zeiger belegt 8 Zellen.
-- Auf der Seite läuft kein Go. Der Browser stellt nach, was das Programm tut. Der Student kann keinen eigenen Code eingeben. Alle Ausgaben und Meldungen sind mit Go 1.26 geprüft.
+- Auf der Seite läuft kein Go. Der Browser stellt nach, was das Programm tut. Der Student kann keinen eigenen Code eingeben.
 - Die Seite verwendet keine Slices. Der Kurs arbeitet mit Arrays.
 - Welche Aufgaben die Klausur stellt, ist nicht bekannt. Verbindlich sind der Kurstext und Moodle der FernUniversität.
 
@@ -154,10 +154,10 @@ Reiter: kurstext
 
 - Zu sehen ist eine Karte mit Text. Eine Demo gibt es hier nicht.
 - Eine Tabelle hat je Schritt eine Zeile. Die Spalten: Schritt, Abschnitt im Kurstext mit gedruckten Seiten, was aus dem Kurstext stammt, was nicht im Kurstext steht.
-  - 1 Der Typ selbst als Feld, 8.3.1, Seite 215: Beide Deklarationen stammen aus dem Kurstext. Dort steht als Grund die unendlich rekursive Definition. Die Meldung des Compilers und die Begründung mit den Zellen sind eine Ergänzung, geprüft mit Go 1.26.
+  - 1 Der Typ selbst als Feld, 8.3.1, Seite 215: Beide Deklarationen stammen aus dem Kurstext. Dort steht als Grund die unendlich rekursive Definition. Die Meldung des Compilers und die Begründung mit den Zellen sind eine Ergänzung.
   - 2 Ein Stammbaum, 8.3.1, Seiten 215–216: Die sieben Verbünde und die lange Ausgabe stammen aus dem Kurstext. Die kurze Ausgabe in Zeile 8 der Demo ist ergänzt.
-  - 3 Dem Zeiger folgen, 8.3.1, Seiten 215–216: Die Ausdrücke 3 bis 5 stehen in der Ausgabe des Kurstexts. Die Ausdrücke 6 und 7 mit nil sind eine Ergänzung, geprüft mit Go 1.26.
-  - 4 Eine Kette, 8.3.1, Seite 216; 9.2, Seiten 229–236: Der Typ listenElement stammt aus Abschnitt 9.2. Die Schleife über die Väter ist ein eigenes Beispiel, geprüft mit Go 1.26.
+  - 3 Dem Zeiger folgen, 8.3.1, Seiten 215–216: Die Ausdrücke 3 bis 5 stehen in der Ausgabe des Kurstexts. Die Ausdrücke 6 und 7 mit nil sind eine Ergänzung.
+  - 4 Eine Kette, 8.3.1, Seite 216; 9.2, Seiten 229–236: Der Typ listenElement stammt aus Abschnitt 9.2. Die Schleife über die Väter ist ein eigenes Beispiel.
 - Unter „Wo das Thema im Kurstext noch vorkommt“ stehen diese Abschnitte:
   - Abschnitt 7.5, Seite 185, Rekursion: Rekursiv ist dort eine Funktion, hier ein Typ. Lektion: Rekursion in Go.
   - Abschnitt 7.3 und 7.4, Seiten 171–184, Zeiger: Lektion: Zeiger in Go.

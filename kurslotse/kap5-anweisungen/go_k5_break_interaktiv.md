@@ -6,7 +6,7 @@ Die Seite hat sechs Reiter. Sichtbar ist immer nur ein Schritt.
 
 Für alle Schritte gilt:
 
-- Ausgaben und Meldungen des Compilers stammen aus Läufen mit Go 1.26 und stehen fest auf der Seite.
+- Ausgaben und Meldungen des Compilers stehen fest auf der Seite.
 - Auf der Seite läuft kein Go. Der Student kann keinen eigenen Code eingeben und kein Programm starten. Was sich einstellen lässt, steht unter „Handgriffe“.
 - Jede Demo behält ihren Stand, wenn der Student den Reiter wechselt.
 - `break` im Schleifenrumpf einer for-Anweisung verlässt den Schleifenrumpf sofort und beendet die for-Anweisung. Die Post-Anweisung läuft danach nicht mehr, und die Schleifenbedingung wird nicht mehr geprüft.
@@ -176,7 +176,7 @@ Reiter: kurstext
 
 - Zu sehen ist eine Karte mit Text. Eine Demo gibt es hier nicht.
 - Eine Tabelle hat je Schritt eine Zeile. Die Spalten: Schritt, Abschnitt im Kurstext mit gedruckten Seiten, was aus dem Kurstext stammt, was nicht im Kurstext steht.
-  - 1 Fakultät und Überlauf, 5.5.3.3, Seiten 146–148: Die Fakultät mit der Prüfung vor jeder Multiplikation stammt aus dem Kurstext. Die Werte der Demo stammen aus einem Lauf mit Go 1.26.
+  - 1 Fakultät und Überlauf, 5.5.3.3, Seiten 146–148: Die Fakultät mit der Prüfung vor jeder Multiplikation stammt aus dem Kurstext. Was nicht im Kurstext steht: Nichts.
   - 2 break im Lauf, 5.5.3.3, Seiten 146–148: Listing 5.7: Listing 5.7 stammt aus dem Kurstext. Die Ausführung Anweisung für Anweisung gibt die Lektion dazu.
   - 3 Ohne break, 5.5.3.3, Seite 148: Der Kopf der Schleife mit der Flag-Variable stammt aus dem Kurstext. Den Schleifenrumpf hat die Lektion aus Listing 5.7 übernommen.
   - 4 Wann break passt, 5.5.3.3, Seiten 147–149: Der Rat, eine Schleife möglichst ohne break zu schreiben, stammt aus dem Kurstext. Die vier Programme der Demo und die Meldung des Compilers gibt die Lektion dazu. Dass break bei geschachtelten Schleifen nur die innere verlässt, steht nicht im Kurstext.

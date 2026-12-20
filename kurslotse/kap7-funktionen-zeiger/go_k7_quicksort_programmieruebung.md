@@ -187,12 +187,12 @@ Reiter: ausprobieren
 
 ### Aufbau der Darstellung
 
-- Im Editorlotsen steht ein Editor mit dem Knopf „Ausführen“. Auf GitHub Pages ist der Reiter grau. Dort wählt der Student ein Programm und sieht das Programm und seine Ausgabe, festgehalten mit Go 1.26.
+- Im Editorlotsen steht ein Editor mit dem Knopf „Ausführen“. Auf GitHub Pages ist der Reiter grau. Dort wählt der Student ein Programm und sieht das Programm und seine Ausgabe.
 - Sieben vollständige Programme: „Fünf Variablen“, „Schritt 1: Array und Schleife“, „Schritt 2: b, p := partition(a)“, „Schritt 2: Ergebnis nicht aufgefangen“, „Schritt 3: dreimal von Hand“, „Schritt 4: Quicksort“, „Schritt 4 mit Ausgabe jedes Aufrufs“.
 - „Fünf Variablen“ teilt `a, b, c, d, e := 42, 7, 19, 88, 3` mit `d, e = e, d` und `a, d = d, a` auf, die Entscheidungen stehen in Kommentaren. Die Ausgabe: `Vorher:  42 7 19 88 3` und `Nachher: 3 7 19 42 88`.
 - Das letzte Programm gibt bei jedem Aufruf `quickSort(pa, start, end)` aus und nach jedem Aufteilen das Array mit Pivot und Index.
 - Unter „Zum Weiterdenken“ stehen vier Vorschläge: andere Werte in Schritt 1, zum Beispiel `{50, 80, 20, 90, 10}`, ein Array mit gleichen Werten in Schritt 4, die Aufrufe zählen, bei denen der Zweig ohne Aufruf greift (sieben), die drei Zeilen mit `if start >= end` löschen.
-- Zum letzten Vorschlag: Ohne diesen Zweig ruft der Aufruf für den Bereich 0 bis −1 sich immer wieder mit dem gleichen Bereich auf. Go bricht ab mit `fatal error: stack overflow`, mit Go 1.26 geprüft.
+- Zum letzten Vorschlag: Ohne diesen Zweig ruft der Aufruf für den Bereich 0 bis −1 sich immer wieder mit dem gleichen Bereich auf. Go bricht ab mit `fatal error: stack overflow`.
 - Am Ende des Schritts unter „Nächste Schritte“: die Programmierübungen „Bubble Sort mit Zeigern“, „Bubble Sort rekursiv“ und „Insertion Sort“, der Exkurs zur Laufzeit, das Quiz zu Funktionen, Zeigern und Rekursion und aus Kapitel 8 die Lektion „Binäre Suche in einem Verbund-Array“.
 
 ### Handgriffe

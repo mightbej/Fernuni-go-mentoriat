@@ -14,7 +14,7 @@ Für alle Schritte gilt:
 - Der Student kennt an dieser Stelle Funktionen mit Parametern und Rückgabe und die Kopie beim Aufruf, aus der Lektion „Funktionen in Go“. Zeiger kennt er noch nicht. Die Seite erklärt weder den Typ `*[10]int` noch den Stern noch `pa[i]`. Fragt der Student danach, verweist die Antwort auf die Lektion „Zeiger in Go“, die auf den Exkurs folgt. Das Zeichen `&` kennt er nur von `fmt.Scan(&a, &b)`.
 - Einen „Hauptspeicher“ mit Blöcken und Adressen als Zahlen gibt es auf dieser Seite nicht.
 - Schritt 1 und 2 beginnen mit „Ausprobieren“, danach folgt die Erklärung, am Ende ein blauer Kasten „Teste dich“ mit zwei Fragen. Unter jeder Frage steht eine aufklappbare „Auflösung“. Die Antwort ist verdeckt, bis der Student sie aufklappt.
-- Auf der Seite läuft kein Go. Der Browser stellt nach, was das Programm tut. Der Student kann keinen eigenen Code eingeben. Alle Ausgaben und Zahlen sind mit Go 1.26 nachgeprüft.
+- Auf der Seite läuft kein Go. Der Browser stellt nach, was das Programm tut. Der Student kann keinen eigenen Code eingeben.
 - Welche Aufgaben die Klausur stellt, ist nicht bekannt. Verbindlich sind der Kurstext und Moodle der FernUniversität.
 
 ## Wo wir stehen

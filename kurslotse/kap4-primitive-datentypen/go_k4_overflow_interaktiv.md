@@ -13,7 +13,7 @@ Für alle Schritte gilt:
 - Bei einem Typ mit Vorzeichen werden die verbliebenen Bits im Zweierkomplement gelesen. Das linke Bit zählt bei `int8` −128.
 - Der Typ eines Ergebnisses folgt aus den Operanden. `f + 80` hat den Typ von `f`. Wohin das Ergebnis geht, spielt keine Rolle.
 - Die Typen `uint8` und `int8` dienen nur dem Nachrechnen. In der Praxis steht meist `int`.
-- Auf der Seite läuft kein Go. Der Browser rechnet nach den Regeln von Go. Alle Programmzeilen und die Meldung des Compilers sind mit Go 1.26 nachgeprüft.
+- Auf der Seite läuft kein Go. Der Browser rechnet nach den Regeln von Go.
 - Schritt 2, 3 und 4 beginnen mit einem blauen Kasten mit Fragen. Unter jeder Frage steht eine aufklappbare „Auflösung“. Die Antwort ist verdeckt, bis der Student sie aufklappt.
 - Welche Aufgaben die Klausur stellt, ist nicht bekannt. Verbindlich sind der Kurstext und Moodle der FernUniversität.
 

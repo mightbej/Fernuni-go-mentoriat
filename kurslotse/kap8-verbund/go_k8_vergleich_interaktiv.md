@@ -128,7 +128,7 @@ Reiter: kurstext
 - Zu sehen ist eine Karte mit Text. Eine Demo gibt es hier nicht.
 - Eine Tabelle hat je Schritt eine Zeile. Die Spalten: Schritt, Abschnitt im Kurstext mit gedruckten Seiten, was aus dem Kurstext stammt, was nicht im Kurstext steht.
   - 1 Feld für Feld, 8.2.5, Seite 208: Das Programm stammt aus dem Kurstext. Die Demo gibt die Lektion dazu.
-  - 2 Wert oder Variable, 8.2.5, Seite 208: Die Vergleiche 1 und 3 stammen aus dem Kurstext. Die anderen fünf Vergleiche und die Meldungen des Compilers sind eine Ergänzung, geprüft mit Go 1.26.
+  - 2 Wert oder Variable, 8.2.5, Seite 208: Die Vergleiche 1 und 3 stammen aus dem Kurstext. Die anderen fünf Vergleiche und die Meldungen des Compilers sind eine Ergänzung.
   - 3 Im Speicher, kein Abschnitt: Aus dem Kurstext stammt nichts. Die Speichersicht steht nicht im Kurstext. Das Modell zeigt die Lektion „Speichermodell: Verbund“ ausführlich.
 - Unter „Wo das Thema im Kurstext noch vorkommt“ stehen diese Abschnitte:
   - Abschnitt 4.5.2, Seiten 96–98, Vergleichsoperatoren: == und != für primitive Typen. Lektion: Logische Operatoren und Vergleiche in Go.

@@ -13,7 +13,7 @@ Für alle Schritte gilt:
 - Der Student kennt `if` und `switch` aus den Lektionen 4 und 5, `/`, `%` und Vergleiche aus Kapitel 4, `+=`, `/=`, `++` und `--` aus der Lektion „Zuweisungen“. Die for-Klausel kommt erst in der nächsten Lektion, `break` in Lektion 8. Die Programme der Lektion verwenden außer der for-Anweisung mit Bedingung nur Bekanntes, `float64(i)` aus der Lektion „Typkonvertierung“ eingeschlossen, und lesen keine Eingabe.
 - Jeder Schritt 1 bis 5 hat drei Teile: seit dem Umbau vom 2026-12-09 zuerst „Ausprobieren“ mit der Demo und einer kurzen Einleitung, dann die Unterweisung, zuletzt der blaue Kasten „Teste dich“ mit zwei Fragen und aufklappbarer Auflösung. Die Fragen nehmen andere Werte als Unterweisung und Demo.
 - Die Listings des Kurstexts (5.4 wiederholte Eingabe, 5.5 größter gemeinsamer Teiler) nennt nur der letzte Reiter. Die Lektion arbeitet mit eigenen Beispielen.
-- Auf der Seite läuft kein Go. Der Browser rechnet. Alle Programme, Ausgaben und Meldungen sind mit Go 1.26 nachgeprüft. Die Demos zeigen Meldungen des Compilers ohne Zeilen- und Spaltennummer.
+- Auf der Seite läuft kein Go. Der Browser rechnet. Die Demos zeigen Meldungen des Compilers ohne Zeilen- und Spaltennummer.
 - Welche Aufgaben die Klausur stellt, ist nicht bekannt. Verbindlich sind der Kurstext und Moodle der FernUniversität.
 
 ## Wo wir stehen

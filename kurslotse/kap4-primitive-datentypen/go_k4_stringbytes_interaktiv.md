@@ -12,7 +12,7 @@ Für alle Schritte gilt:
 - `s[low:high]` liefert den Substring aus den Bytes mit Index `low` bis `high − 1`. Das Byte mit Index `high` gehört nicht mehr dazu. Der Substring hat `high − low` Bytes.
 - Der Index eines Strings beginnt bei 0.
 - Der Typ `[]rune` kommt in Abschnitt 4.6 des Kurstexts nicht vor. Er ist eine Ergänzung des Mentors. Stoff des Kurses ist, was im Kurstext steht.
-- In der Demo rechnet der Browser, nicht Go. Die Ausgaben der zwei festen Programme in Schritt 2 sind mit Go 1.26 nachgeprüft.
+- In der Demo rechnet der Browser, nicht Go.
 - Auf der Seite läuft kein Go. Der Student kann keinen eigenen Code eingeben.
 - Schritt 1 und 2 beginnen mit einem blauen Kasten mit Fragen. Unter jeder Frage steht eine aufklappbare „Auflösung“. Die Antwort ist verdeckt, bis der Student sie aufklappt.
 

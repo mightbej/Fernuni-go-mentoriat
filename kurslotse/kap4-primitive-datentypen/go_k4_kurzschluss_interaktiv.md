@@ -6,7 +6,7 @@ Die Seite hat fünf Reiter. Sichtbar ist immer nur ein Schritt.
 
 Für alle Schritte gilt:
 
-- Die Ausgaben und die Meldung zum Abbruch sind mit Go 1.26 nachgeprüft und stehen fest auf der Seite.
+- Die Ausgaben und die Meldung zum Abbruch stehen fest auf der Seite.
 - Auf der Seite läuft kein Go. Der Student kann keinen eigenen Code eingeben und kein Programm starten. Was sich einstellen lässt, steht unter „Handgriffe“.
 - Jede Demo behält ihren Stand, wenn der Student den Reiter wechselt.
 - Bei `a && b` wertet Go zuerst `a` aus. Ist `a` falsch, ist das Ergebnis `false`, und Go wertet `b` nicht aus. Ist `a` wahr, wertet Go `b` aus, und `b` entscheidet.

@@ -150,7 +150,7 @@ Reiter: ausprobieren
 ### Aufbau der Darstellung
 
 - Der Reiter hieß früher „Das ganze Programm“ und „Selbst ausprobieren“. Die alte Adresse `#programm` führt hierher.
-- Im Editorlotsen steht ein Editor mit dem Knopf „Ausführen“. Auf GitHub Pages ist der Reiter grau. Dort sieht der Student das Programm und seine Ausgabe, festgehalten mit Go 1.26, und einen Satz, wie er die Lektion im Editorlotsen öffnet.
+- Im Editorlotsen steht ein Editor mit dem Knopf „Ausführen“. Auf GitHub Pages ist der Reiter grau. Dort sieht der Student das Programm und seine Ausgabe und einen Satz, wie er die Lektion im Editorlotsen öffnet.
 - Ein Programm: „Bubble Sort rekursiv“ mit `isGreater`, `swap`, `bubbleSort` und `main`.
 - Unter „Was gegenüber der Demo anders ist“: `bubbleSort` hat eine Zeile mehr, `fmt.Printf("n = %2d: %v\n", n, *pa)` gibt nach jedem Durchgang `n` und das Array aus. `*pa` ist das Array, auf das `pa` zeigt.
 - Die Ausgabe: `Start: [42 7 19 88 3 25 71 14 60 9]`, neun Zeilen von `n = 10:` bis `n =  2:` und `Sortiert: [3 7 9 14 19 25 42 60 71 88]`. Die neun Zeilen zeigen das Array wie „Nach Durchgang 1“ bis „Nach Durchgang 9“ im Programm mit zwei Schleifen.

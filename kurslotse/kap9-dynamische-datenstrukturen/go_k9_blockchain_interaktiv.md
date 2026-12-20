@@ -11,7 +11,7 @@ Für alle Schritte gilt:
 - Die Kette steht auf der Seite wie die Liste in Listing 9.1 und in der Lektion „Verkettete Listen in Go“: vorn der Kasten „kopf“, direkt dahinter der neueste Block, ganz hinten der älteste Block und `nil`. Jeder Pfeil ist ein Zeiger `vorgänger`, vom neueren auf den älteren Block. Ein neuer Block kommt immer zwischen `kopf` und den bisher neuesten Block. Vom Kopf aus gelesen geht es in der Zeit zurück. Adressen von Speicherzellen zeigt die Seite nicht.
 - Hashwerte stehen hexadezimal mit acht Ziffern da. Die Hashfunktion heißt FNV-1a und rechnet mit `uint32`. Wie sie rechnet, steht auf dieser Seite nicht, nur in der Vertiefung.
 - Das Programm ist ein Modell: kein echtes Geld und keine echte Blockchain.
-- Auf der Seite läuft kein Go. Alle Werte sind mit Go 1.26 geprüft.
+- Auf der Seite läuft kein Go.
 - Die Seite verwendet keine Slices und keine Maps.
 - Welche Aufgaben die Klausur stellt, ist nicht bekannt. Verbindlich sind der Kurstext und Moodle der FernUniversität. Die Blockchain gehört nicht zum Stoff des Kurstexts.
 
@@ -141,9 +141,9 @@ Reiter: kurstext
 
 - Zu sehen ist eine Karte mit Text. Eine Demo gibt es hier nicht.
 - Eine Tabelle hat je Schritt eine Zeile. Die Spalten: Schritt, Abschnitt im Kurstext mit gedruckten Seiten, was aus dem Kurstext stammt, was nicht im Kurstext steht.
-  - 1 Eine Kette von Blöcken, 9.2, Seiten 229–236: Güterzug und Listing 9.1: Die Kette mit kopf und Zeigern folgt der Liste aus Listing 9.1. Die Typen sind eigene Beispiele, geprüft mit Go 1.26.
-  - 2 Der Fingerabdruck, 4.3.8, Seiten 78–84: Überlauf: Der Überlauf, auf dem die Hashfunktion beruht, wird in Abschnitt 4.3.8 behandelt. Die Hashfunktion FNV-1a steht nicht im Kurstext, die Lektion rechnet sie nicht vor. Alle Hashwerte sind mit Go 1.26 berechnet.
-  - 3 Guthaben als uint, 4.3.6, Seiten 66–68: Hinweis 4.7; 4.3.8, Seiten 78–84: Hinweis 4.7 und der Überlauf stammen aus dem Kurstext. Die Werte sind mit Go 1.26 geprüft.
+  - 1 Eine Kette von Blöcken, 9.2, Seiten 229–236: Güterzug und Listing 9.1: Die Kette mit kopf und Zeigern folgt der Liste aus Listing 9.1. Die Typen sind eigene Beispiele.
+  - 2 Der Fingerabdruck, 4.3.8, Seiten 78–84: Überlauf: Der Überlauf, auf dem die Hashfunktion beruht, wird in Abschnitt 4.3.8 behandelt. Die Hashfunktion FNV-1a steht nicht im Kurstext, die Lektion rechnet sie nicht vor.
+  - 3 Guthaben als uint, 4.3.6, Seiten 66–68: Hinweis 4.7; 4.3.8, Seiten 78–84: Hinweis 4.7 und der Überlauf stammen aus dem Kurstext. Was nicht im Kurstext steht: Nichts.
   - 4 Regeln als Programm, kein Abschnitt: Aus dem Kurstext stammt nichts. Die Funktion ist ein eigenes Beispiel.
 - Unter „Wo das Thema im Kurstext noch vorkommt“ stehen diese Abschnitte:
   - Abschnitt 9.2, Seiten 229–236, verkettete Liste: Lektion: Verkettete Listen in Go.

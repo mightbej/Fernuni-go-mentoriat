@@ -7,7 +7,7 @@ Die Seite hat zehn Reiter: Wo wir stehen, Worum es geht, die Schritte 1 bis 7 un
 Für alle Schritte gilt:
 
 - Die Programme in Schritt 1 bis 5 gehören zu keiner bestimmten Programmiersprache und sind kein Go, wie in Kapitel 2 des Kurstexts. Der Pfeil `←` bedeutet: Die Variable links bekommt den Wert, der rechts steht. `gib aus` schreibt einen Wert auf den Bildschirm.
-- Erst Schritt 7 zeigt Go-Programme. Ihre Meldungen und Ausgaben sind mit Go 1.26.10 nachgeprüft.
+- Erst Schritt 7 zeigt Go-Programme.
 - Das Beispiel in Schritt 2, 3 und 5 ist das Programm aus Abschnitt 2.5 des Kurstexts. Es berechnet den größten gemeinsamen Teiler von n und m und hat fünf Zeilen: `Eingabe n, m`, `WHILE n ≠ m`, `IF n > m THEN n ← n − m`, `ELSE m ← m − n`, `Ausgabe n`.
 - Die Maschinensprache in Schritt 2 und 3 ist ein Modell. Einen Prozessor mit genau diesen sieben Befehlen gibt es nicht. Namen echter Prozessoren, Assembler und Register kommen auf der Seite nicht vor.
 - Der Compiler in der Demo von Schritt 5 ist ebenfalls ein Modell: Er prüft nur die Syntax. Der Compiler von Go prüft mehr, zum Beispiel ob ein konstanter Wert zum Typ passt. Das zeigt Schritt 7.

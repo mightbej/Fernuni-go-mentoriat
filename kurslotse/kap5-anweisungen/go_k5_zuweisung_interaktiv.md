@@ -13,7 +13,7 @@ Für alle Schritte gilt:
 - Die Seite nennt die Operatoren wie `+=` „kombinierte Operatoren“, wie der Kurstext.
 - Jeder Schritt 1 bis 5 und 7 hat drei Teile: seit dem Umbau vom 2026-12-09 zuerst „Ausprobieren“ mit der Demo und einer kurzen Einleitung, dann die Unterweisung, zuletzt der blaue Kasten „Teste dich“ mit zwei Fragen und aufklappbarer Auflösung. Die Fragen nehmen andere Werte als Unterweisung und Demo. Schritt 6 Fallstricke besteht aus fünf Programmen mit Auflösung und hat keinen eigenen Kasten.
 - Die Programme der Lektion kommen ohne `if` und ohne Schleife aus. Nur Schritt 5 zeigt als Vorgriff eine for-Anweisung und eine if-Anweisung, um den Begriff der einfachen Anweisung zu erklären.
-- Auf der Seite läuft kein Go. Der Browser rechnet. Alle Programme, Ausgaben und Meldungen sind mit Go 1.26 nachgeprüft. Die Demos zeigen Meldungen des Compilers ohne Zeilen- und Spaltennummer.
+- Auf der Seite läuft kein Go. Der Browser rechnet. Die Demos zeigen Meldungen des Compilers ohne Zeilen- und Spaltennummer.
 - Welche Aufgaben die Klausur stellt, ist nicht bekannt. Verbindlich sind der Kurstext und Moodle der FernUniversität.
 
 ## Wo wir stehen

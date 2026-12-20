@@ -6,7 +6,7 @@ Die Seite hat sieben Reiter. Sichtbar ist immer nur ein Schritt.
 
 Für alle Schritte gilt:
 
-- Ergebnisse und Meldungen des Compilers stammen aus Läufen mit Go 1.26 und stehen fest auf der Seite.
+- Ergebnisse und Meldungen des Compilers stehen fest auf der Seite.
 - Auf der Seite läuft kein Go. Der Student kann keinen eigenen Code eingeben und kein Programm starten. Was sich einstellen lässt, steht unter „Handgriffe“.
 - Jede Demo behält ihren Stand, wenn der Student den Reiter wechselt.
 - Eine Zuweisung wertet erst den Ausdruck auf der rechten Seite aus und legt dann den Wert in der Variable auf der linken Seite ab. Der alte Wert der Variable ist danach verloren.

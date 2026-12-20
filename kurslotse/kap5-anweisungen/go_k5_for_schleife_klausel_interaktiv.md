@@ -13,7 +13,7 @@ Für alle Schritte gilt:
 - Die Lektion verwendet eigene Beispiele statt Listing 5.6. Das Listing mit den Quadratzahlen nennt nur der Reiter „Bezug zum Kurstext“. Es steht ausführlich in der älteren Lektion „for-Anweisung mit for-Klausel in Go“.
 - Jeder Schritt 1 bis 5 hat drei Teile: seit dem Umbau vom 2026-12-09 zuerst „Ausprobieren“ mit der Demo und einer kurzen Einleitung, dann die Unterweisung, zuletzt der blaue Kasten „Teste dich“ mit zwei Fragen und aufklappbarer Auflösung. Die Fragen nehmen andere Werte als Unterweisung und Demo.
 - Die Programme verwenden nur, was bis zu dieser Lektion eingeführt ist: Variablen, Konstanten, Zuweisungen, `if`, `switch` und beide Formen von `for`. `break` kommt erst in der nächsten Lektion. Die Schleife ohne Schleifenbedingung zeigt die Seite deshalb nur als Text, nicht als Programm.
-- Auf der Seite läuft kein Go. Der Browser rechnet. Alle Programme, Ausgaben und Meldungen sind mit Go 1.26 nachgeprüft. Die Demos zeigen Meldungen des Compilers ohne Zeilen- und Spaltennummer.
+- Auf der Seite läuft kein Go. Der Browser rechnet. Die Demos zeigen Meldungen des Compilers ohne Zeilen- und Spaltennummer.
 - `for … range` kommt in dieser Lektion nicht vor. Der Kurstext behandelt diese dritte Art der for-Anweisung erst in Abschnitt 6.2.
 - Welche Aufgaben die Klausur stellt, ist nicht bekannt. Verbindlich sind der Kurstext und Moodle der FernUniversität.
 

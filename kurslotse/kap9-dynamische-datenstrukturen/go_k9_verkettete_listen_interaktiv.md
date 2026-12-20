@@ -17,7 +17,7 @@ Für alle Schritte gilt:
 - Die Elemente liegen im Hauptspeicher in der Reihenfolge, in der sie erzeugt wurden. Die Reihenfolge der Liste steht allein in den Zeigern.
 - Zu einem Element, auf das kein Zeiger mehr zeigt, kommt das Programm nie wieder. Go gibt seinen Speicher später von selbst frei. Das Freigeben erklärt die Seite nicht.
 - Doppelt verkettete Listen nennt der Kurstext nur. Die Seite behandelt sie nicht.
-- Auf der Seite läuft kein Go. Der Browser stellt nach, was das Programm tut. Der Student kann keinen eigenen Code und keine eigenen Werte eingeben. Alle Ausgaben sind mit Go 1.26 geprüft.
+- Auf der Seite läuft kein Go. Der Browser stellt nach, was das Programm tut. Der Student kann keinen eigenen Code und keine eigenen Werte eingeben.
 - Die Seite verwendet keine Slices. Der Kurs arbeitet mit Arrays.
 - Zu den Aufgaben unter „Zum Weiterdenken“ gibt es auf der Seite keine Lösung. Fragt der Student danach, bekommt er einen Hinweis auf den Weg und nicht das fertige Programm.
 - Welche Aufgaben die Klausur stellt, ist nicht bekannt. Verbindlich sind der Kurstext und Moodle der FernUniversität.
@@ -159,7 +159,7 @@ Reiter: einfuegen
 - Das neue Element ist gelb. Grün umrandet ist das Element, bei dem `aktuelles` stehen geblieben ist.
 - Die Elemente entstehen ab den Zellen 200, 216, 232, 248, 264, 280, 296, 312 und 328, in der Reihenfolge der Aufrufe.
 - Die Meldungen: „Wert 8 in leere Liste einfügen“, „Wert 17 am Ende hinter 8 einfügen“, „Wert 12 zwischen 8 und 17 einfügen“, „Wert 2 am Anfang vor 8 einfügen“, „Wert 23 am Ende hinter 17 einfügen“, „Wert 20 zwischen 17 und 23 einfügen“, „Wert 17 zwischen 12 und 17 einfügen“, „Wert 5 zwischen 2 und 8 einfügen“, „Wert 14 zwischen 12 und 17 einfügen“, am Ende „Länge der Liste: 9“.
-- Im Kurstext steht bei zwei Meldungen ein anderer Wortlaut, „ans Ende hinter“ und „am Anfang einfügen vor“. Die Seite zeigt, was das Programm mit Go 1.26 ausgibt.
+- Im Kurstext steht bei zwei Meldungen ein anderer Wortlaut, „ans Ende hinter“ und „am Anfang einfügen vor“. Die Seite zeigt, was das Programm ausgibt.
 - Die Liste am Ende: 2, 5, 8, 12, 14, 17, 17, 20, 23.
 - Die Schleife rückt bei 23, 20 und 14 dreimal weiter, beim zweiten Wert 17 zweimal, sonst nicht.
 - Das zweite Element 17 steht vor dem ersten, weil die Schleife nur weiterrückt, solange der Nachfolger kleiner ist.
@@ -206,11 +206,11 @@ Reiter: kurstext
 
 - Zu sehen ist eine Karte mit Text. Eine Demo gibt es hier nicht.
 - Eine Tabelle hat je Schritt eine Zeile. Die Spalten: Schritt, Abschnitt im Kurstext mit gedruckten Seiten, was aus dem Kurstext stammt, was nicht im Kurstext steht.
-  - 1 Einfügen im Array, 9.1, Seiten 227–229: Die Containernummern 3 bis 176 stammen aus Abbildung 9.2. Das Array mit acht Plätzen ist ein eigenes Beispiel, geprüft mit Go 1.26.
-  - 2 Zwei Zuweisungen, 9.2, Seiten 229–231: Abbildung 9.3: Der Güterzug und die drei Zeilen aus der Funktion elementEinfügen in Listing 9.1 stammen aus dem Kurstext. Die umgekehrte Reihenfolge ist ein eigenes Beispiel, geprüft mit Go 1.26.
+  - 1 Einfügen im Array, 9.1, Seiten 227–229: Die Containernummern 3 bis 176 stammen aus Abbildung 9.2. Das Array mit acht Plätzen ist ein eigenes Beispiel.
+  - 2 Zwei Zuweisungen, 9.2, Seiten 229–231: Abbildung 9.3: Der Güterzug und die drei Zeilen aus der Funktion elementEinfügen in Listing 9.1 stammen aus dem Kurstext. Die umgekehrte Reihenfolge ist ein eigenes Beispiel.
   - 3 Der Typ der Liste, 9.2, Seiten 231–233: Die zwei Typen und die leere Liste stammen aus Listing 9.1. Die Adressen und die Größen in Zellen gehören zum Modell der Lektion.
   - 4 Durchlaufen, 9.2, Seiten 233–234: Listing 9.1: Beide Funktionen stammen aus Listing 9.1. Die Ausführung Schritt für Schritt gibt die Lektion dazu.
-  - 5 Einfügen, 9.2, Seiten 233–236: Listing 9.1: Die Funktion elementEinfügen stammt aus Listing 9.1. Die Lektion kürzt die Funktion um die Meldungen. Die Meldungen in der Ausgabe stammen von Go 1.26. Im Kurstext steht an zwei Stellen „ans Ende hinter“ und „am Anfang einfügen vor“.
+  - 5 Einfügen, 9.2, Seiten 233–236: Listing 9.1: Die Funktion elementEinfügen stammt aus Listing 9.1. Die Lektion kürzt die Funktion um die Meldungen. Im Kurstext steht an zwei Stellen „ans Ende hinter“ und „am Anfang einfügen vor“.
   - 6 Liste und Array, 9.2, Seiten 231–232: Die Tabelle fasst zusammen, was im Kurstext steht. Die Zeile zum Speicher je Element ist eine Ergänzung.
 - Unter „Wo das Thema im Kurstext noch vorkommt“ stehen diese Abschnitte:
   - Abschnitt 2.2, Seiten 8–10, Speicherplatz: Bei einfachen Typen ist die Zahl der Speicherelemente fest, bei zusammengesetzten Typen nicht immer. Lektion: Variablen, Typen und Speicher, Schritt 4.

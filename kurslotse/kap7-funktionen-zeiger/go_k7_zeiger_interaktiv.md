@@ -17,7 +17,7 @@ Für alle Schritte gilt:
 - Zeiger als Rückgabe, die Lebenszeit einer Variable und `new` stehen nicht mehr in dieser Lektion. Dafür gibt es die eigene Lektion „Zeiger als Rückgabe, Lebenszeit und new“, mit Link unter „Nächste Schritte“ in Schritt 7. Die alten Adressen `#rueckgabe`, `#lebenszeit` und `#new` führen auf Schritt 7.
 - Jeder Schritt 1 bis 5 hat drei Teile: zuerst „Ausprobieren“ mit der Demo und einer kurzen Einleitung, dann die Unterweisung, die erklärt, was die Demo gezeigt hat, zuletzt der blaue Kasten „Teste dich“ mit zwei oder drei Fragen und aufklappbarer Auflösung. Die Fragen nehmen andere Werte als Unterweisung und Demo.
 - Die Programme verwenden Arrays und keine Slices.
-- Auf der Seite läuft kein Go. Der Browser stellt nach, was das Programm tut. Alle Programme, Ausgaben und Meldungen sind mit Go 1.26 nachgeprüft. Die Demos zeigen Meldungen ohne Zeilen- und Spaltennummer und lassen `package main` und `import "fmt"` weg.
+- Auf der Seite läuft kein Go. Der Browser stellt nach, was das Programm tut. Die Demos zeigen Meldungen ohne Zeilen- und Spaltennummer und lassen `package main` und `import "fmt"` weg.
 - Welche Aufgaben die Klausur stellt, ist nicht bekannt. Verbindlich sind der Kurstext und Moodle der FernUniversität.
 
 ## Wo wir stehen

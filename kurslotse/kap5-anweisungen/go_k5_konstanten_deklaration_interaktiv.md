@@ -13,7 +13,7 @@ Für alle Schritte gilt:
 - Abschnitte des Kurstexts nennt die Seite nur im Reiter „Bezug zum Kurstext“. Die Beispiele sind eigene, keine Listings.
 - Die Seite verwendet das Paket `math` nicht. `iota` behandelt sie nicht, Abschnitt 5.2 nennt es nicht.
 - Die Programme kommen ohne `if` und ohne Schleife aus.
-- Auf der Seite läuft kein Go. Alle Programme, Ausgaben und Meldungen sind mit Go 1.26.10 nachgeprüft.
+- Auf der Seite läuft kein Go.
 - Welche Aufgaben die Klausur stellt, ist nicht bekannt. Verbindlich sind der Kurstext und Moodle der FernUniversität.
 
 ## Wo wir stehen

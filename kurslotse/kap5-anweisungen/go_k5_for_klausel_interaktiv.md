@@ -6,7 +6,7 @@ Die Seite hat sieben Reiter. Sichtbar ist immer nur ein Schritt.
 
 Für alle Schritte gilt:
 
-- Ausgaben und Meldungen des Compilers stammen aus Läufen mit Go 1.26 und stehen fest auf der Seite.
+- Ausgaben und Meldungen des Compilers stehen fest auf der Seite.
 - Auf der Seite läuft kein Go. Der Student kann keinen eigenen Code eingeben und kein Programm starten. Was sich einstellen lässt, steht unter „Handgriffe“.
 - Jede Demo behält ihren Stand, wenn der Student den Reiter wechselt.
 - Die for-Klausel steht zwischen `for` und `{`. Ihre drei Teile sind durch zwei Semikolons getrennt: Init-Anweisung, Schleifenbedingung, Post-Anweisung. In `for i := 1; i <= 10; i++ {` ist `i := 1` die Init-Anweisung, `i <= 10` die Schleifenbedingung und `i++` die Post-Anweisung.

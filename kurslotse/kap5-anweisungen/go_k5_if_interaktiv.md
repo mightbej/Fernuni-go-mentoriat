@@ -12,7 +12,7 @@ Für alle Schritte gilt:
 - Vor der Bedingung darf eine einfache Anweisung stehen, getrennt durch ein Semikolon, zum Beispiel `if rest := zahl % 5; rest == 0 {`. Eine Variable aus dieser Anweisung gilt in der ganzen if-Anweisung, auch im else-Zweig, aber nicht dahinter. Eine Deklaration mit `var` ist dort nicht erlaubt. Der Kurstext behandelt diese Form in Abschnitt 5.5.1 nicht, er nennt nur in 5.4 die einfachen Anweisungen und zeigt in 5.5.3.2 die Init-Anweisung der for-Klausel.
 - Jeder Schritt 1 bis 5 und 7 hat drei Teile: seit dem Umbau vom 2026-12-09 zuerst „Ausprobieren“ mit der Demo und einer kurzen Einleitung, dann die Unterweisung, zuletzt der blaue Kasten „Teste dich“ mit zwei Fragen und aufklappbarer Auflösung. Die Fragen nehmen andere Werte als Unterweisung und Demo. Schritt 6 Fallstricke besteht aus fünf Programmen mit Auflösung und hat keinen eigenen Kasten.
 - Die Programme der Lektion verwenden keine Schleife und lesen keine Eingabe. Die Werte stehen fest im Programm.
-- Auf der Seite läuft kein Go. Der Browser rechnet. Alle Programme, Ausgaben und Meldungen sind mit Go 1.26 nachgeprüft. Die Demos zeigen Meldungen des Compilers ohne Zeilen- und Spaltennummer.
+- Auf der Seite läuft kein Go. Der Browser rechnet. Die Demos zeigen Meldungen des Compilers ohne Zeilen- und Spaltennummer.
 - Welche Aufgaben die Klausur stellt, ist nicht bekannt. Verbindlich sind der Kurstext und Moodle der FernUniversität.
 
 ## Wo wir stehen

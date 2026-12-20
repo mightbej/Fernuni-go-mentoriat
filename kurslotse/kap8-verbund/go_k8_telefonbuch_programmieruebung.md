@@ -15,7 +15,7 @@ Für alle Schritte gilt:
 - Einen Hauptspeicher mit Zellen und Adressen zeigt diese Übung nicht. Sie arbeitet eine Ebene über dem Speichermodell. Die Speichersicht für Zeiger auf ein Array steht in den Programmierübungen zu Kapitel 7.
 - Die Ausgabe des ganzen Programms: „Jüngste Person: Koch 19“, „Älteste Person: Becker 63“, „Paare mit gleichem Namen: 2“ und „Umgekehrt: [{Becker 1234 63} {Arnold 3310 27} {Meier 9081 41} {Koch 7745 19} {Becker 5522 58} {Meier 4711 34}]“.
 - Die Seite verwendet keine Slices. Der Kurs arbeitet mit Arrays. Ein Element aus einem Array zu entfernen, zeigt die Seite deshalb nicht.
-- Auf der Seite läuft kein Go. Der Browser stellt nach, was das Programm tut. Der Student kann keinen eigenen Code eingeben. Das Programm ist mit Go 1.26 übersetzt und ausgeführt.
+- Auf der Seite läuft kein Go. Der Browser stellt nach, was das Programm tut. Der Student kann keinen eigenen Code eingeben.
 - Zu den Aufgaben unter „Zum Weiterdenken“ gibt es auf der Seite keine Lösung. Fragt der Student danach, bekommt er einen Hinweis auf den Weg und nicht das fertige Programm.
 - Welche Aufgaben die Klausur stellt, ist nicht bekannt. Verbindlich sind der Kurstext und Moodle der FernUniversität.
 
@@ -145,7 +145,7 @@ Reiter: kurstext
 
 - Zu sehen ist eine Tabelle mit sechs Zeilen: Abschnitt 5.3.2, Kapitel 6, Abschnitt 7.4, 8.2.3, 8.2.5 und 8.4.2, jeweils mit den gedruckten Seiten und einem Satz, was das Programm daraus verwendet.
 - Darunter steht: Die vier Funktionen kommen im Kurstext nicht vor.
-- Unter der Tabelle steht außerdem: Die Funktionen sind eigene Beispiele, geprüft mit Go 1.26. Der Zeiger auf das Array folgt Listing 8.2, Seite 226. Die Formel für die Zahl der Vergleiche in Schritt 2 steht in Abschnitt 8.4.2, Seite 225.
+- Unter der Tabelle steht außerdem: Die Funktionen sind eigene Beispiele. Der Zeiger auf das Array folgt Listing 8.2, Seite 226. Die Formel für die Zahl der Vergleiche in Schritt 2 steht in Abschnitt 8.4.2, Seite 225.
 
 ### Handgriffe
 

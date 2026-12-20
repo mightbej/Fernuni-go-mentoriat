@@ -14,7 +14,7 @@ Für alle Schritte gilt:
 - Was im Kurstext steht, die Lektion aber auslässt: Arrays mit mehr als zwei Dimensionen, die Ausgabe mit `fmt.Print` und dem Verb `%3v`.
 - Jeder Schritt 1 bis 3 hat drei Teile: zuerst „Ausprobieren“ mit der Demo und einer kurzen Einleitung, dann die Unterweisung, die erklärt, was die Demo gezeigt hat, zuletzt der blaue Kasten „Teste dich“ mit drei Fragen und aufklappbarer Auflösung. Die Fragen nehmen andere Werte als Unterweisung und Demo.
 - Die Programme verwenden nur, was bis zu dieser Lektion eingeführt ist: Variablen, Konstanten, Zuweisungen, `if`, `switch`, beide Formen von `for`, `break` und Arrays mit einer Dimension. Funktionen, Slices und `append` kommen nicht vor.
-- Auf der Seite läuft kein Go. Der Browser rechnet. Alle Programme, Ausgaben und Meldungen sind mit Go 1.26 nachgeprüft. Die Demos zeigen Meldungen ohne Zeilen- und Spaltennummer.
+- Auf der Seite läuft kein Go. Der Browser rechnet. Die Demos zeigen Meldungen ohne Zeilen- und Spaltennummer.
 - Die verschachtelten Schleifen bereiten die Programmierübung „Sortieren mit Bubble Sort“ vor.
 - Welche Aufgaben die Klausur stellt, ist nicht bekannt. Verbindlich sind der Kurstext und Moodle der FernUniversität.
 

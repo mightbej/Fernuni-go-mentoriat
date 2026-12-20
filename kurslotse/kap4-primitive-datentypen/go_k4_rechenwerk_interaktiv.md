@@ -12,7 +12,7 @@ Für alle Schritte gilt:
 - Im Kurstext werden die Bit-Operatoren in Abschnitt 4.3.7.2.1 behandelt. Der Addierer und die Schaltbilder stehen nicht im Kurstext. Sie sind eine Ergänzung des Mentors.
 - Ein Bit, das der Student umschalten kann, ist ein Knopf. Ein Bit mit dem Wert 1 ist farbig unterlegt. Ergebnis-Bits sind grün, Übertrags-Bits rot.
 - In jeder Bit-Tabelle steht links der Name der Zeile, in der Mitte stehen die Bits, rechts steht der Wert als Dezimalzahl oder eine Erklärung.
-- Auf der Seite läuft kein Go. Die dunklen Codeblöcke zeigen Go-Zeilen mit der Ausgabe hinter `//`. Für die voreingestellten Werte sind sie mit Go 1.26 nachgeprüft.
+- Auf der Seite läuft kein Go. Die dunklen Codeblöcke zeigen Go-Zeilen mit der Ausgabe hinter `//`.
 - Jede Demo behält ihren Stand, wenn der Student den Reiter wechselt.
 - Schritt 1 bis 5 beginnen mit einem blauen Kasten „Erst vorhersagen, dann ausprobieren“. Unter jeder Frage steht eine aufklappbare „Auflösung“. Die Antwort ist verdeckt, bis der Student sie aufklappt.
 

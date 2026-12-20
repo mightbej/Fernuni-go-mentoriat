@@ -13,7 +13,7 @@ Für alle Schritte gilt:
 - Bindungsstärke von stark nach schwach: einstellige Operatoren wie `!`, dann `*` und `/`, dann `+` und `-`, dann die sechs Vergleichsoperatoren, dann `&&`, dann `||`.
 - Go wandelt einen Wahrheitswert nie von selbst in eine Zahl um und umgekehrt.
 - Den Typ `bool`, die drei logischen Operatoren mit allen Kombinationen und die Kurzschluss-Auswertung zeigt eine andere HTML-Seite: „Wahrheitswerte und Kurzschluss-Auswertung“. Diese Seite hier erklärt die Kurzschluss-Auswertung nicht, sie nennt sie nur in Schritt 3.
-- Auf der Seite läuft kein Go. Werte und Meldungen des Compilers sind mit Go 1.26 nachgeprüft.
+- Auf der Seite läuft kein Go.
 - Welche Aufgaben die Klausur stellt, ist nicht bekannt. Verbindlich sind der Kurstext und Moodle der FernUniversität.
 
 ## Worum es geht

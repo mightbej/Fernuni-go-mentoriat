@@ -13,8 +13,8 @@ Für alle Schritte gilt:
 - Die Unterweisung steht nach Thomas' Regel vom 2026-11-16 Satz für Satz in eigenen Zeilen, ebenso die Erklärungen in den Demos.
 - Die Programme kommen ohne `if` und ohne Schleife aus. Beides kommt erst ab Lektion 4 zu Kapitel 5.
 - Jeder Schritt 1 bis 5 hat drei Teile: seit dem Umbau vom 2026-12-09 zuerst „Ausprobieren“ mit der Demo und einer kurzen Einleitung, dann die Unterweisung, zuletzt der blaue Kasten „Teste dich“ mit zwei Fragen, in Schritt 3 mit drei, und aufklappbarer Auflösung. Die Fragen nehmen andere Werte als Unterweisung und Demo.
-- Die Meldung zur ungenutzten Variable steht im Kurstext als `b declared but not used`. Go 1.26 schreibt `declared and not used: b`. Gemeint ist das Gleiche.
-- Auf der Seite läuft kein Go. Alle Programme, Ausgaben und Meldungen sind mit Go 1.26 nachgeprüft.
+- Die Meldung zur ungenutzten Variable steht im Kurstext als `b declared but not used`. Go schreibt `declared and not used: b`. Gemeint ist das Gleiche.
+- Auf der Seite läuft kein Go.
 - Welche Aufgaben die Klausur stellt, ist nicht bekannt. Verbindlich sind der Kurstext und Moodle der FernUniversität.
 
 ## Wo wir stehen

@@ -17,7 +17,7 @@ Für alle Schritte gilt:
 - Die Lektion setzt aus der Lektion „Das erste eigene Programm“ Variablen mit `var x int = 5` und `x := 5`, die Zuweisung mit `=` und `fmt.Println` voraus. Den Null-Wert setzt sie nicht voraus: Schritt 1 nennt ihn, die Regeln dazu bringt erst die Lektion „Variablen“ in Kapitel 5. Wahrheitswerte als eigenes Thema kommen erst in der nächsten Lektion „Wahrheitswerte“, Zeichen in der Lektion „Bytes und Zeichen“.
 - Jeder Schritt 1 bis 3 hat drei Teile, Thomas' Beschluss vom 2026-11-04: seit dem Umbau vom 2026-12-09 zuerst „Ausprobieren“ mit der Demo und einer kurzen Einleitung, dann die Unterweisung, zuletzt den blauen Kasten „Teste dich“ mit zwei Fragen und aufklappbarer Auflösung. Die Fragen in „Teste dich“ nehmen andere Werte als Unterweisung und Demo.
 - Die Abschnitte des Kurstexts nennt die Seite nur im Reiter „Bezug zum Kurstext“, nicht im Text der Schritte.
-- Auf der Seite läuft kein Go. Der Browser stellt nach, was das Programm tut. In den Schritten 1 bis 3 kann der Student keinen eigenen Code eingeben. Alle Programme, Ausgaben und Meldungen sind mit Go 1.26 nachgeprüft.
+- Auf der Seite läuft kein Go. Der Browser stellt nach, was das Programm tut. In den Schritten 1 bis 3 kann der Student keinen eigenen Code eingeben.
 - Welche Aufgaben die Klausur stellt, ist nicht bekannt. Ob das Speichermodell in der Klausur vorkommt, lässt sich deshalb nicht sagen. Verbindlich sind der Kurstext und Moodle der FernUniversität.
 - Die Wörter „Zelle“ und „Namenstabelle im Modell“ gehören zum Modell der Seite. Im Kurstext heißt es in Abschnitt 2.2 „Speicherplatz“ und „Speicherelement“.
 
