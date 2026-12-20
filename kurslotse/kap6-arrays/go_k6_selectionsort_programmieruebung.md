@@ -1,6 +1,6 @@
 # Programmierübung: Sortieren mit Selection Sort
 
-Die Seite ist eine Programmierübung. Zehn ganze Zahlen sollen aufsteigend sortiert werden, mit dem Verfahren Selection Sort: erst das kleinste Element suchen, dann mit einem einzigen Tausch an seinen Platz bringen. Die Übung führt in vier Schritten zum Programm, vergleicht es in Schritt 5 mit Bubble Sort und lässt es in Schritt 6 ausprobieren. Vor „Worum es geht“ steht der Reiter „Wo wir stehen“ mit drei Fragen zum Vorwissen. Die Seite gehört zu Kapitel 6 des Kurstexts. Selection Sort selbst kommt im Kurstext nicht vor, die Übung ist eine Ergänzung des Mentors.
+Die Seite ist eine Programmierübung. Zehn ganze Zahlen sollen aufsteigend sortiert werden, mit dem Verfahren Selection Sort: erst das kleinste Element suchen, dann mit einem einzigen Tausch an seinen Platz bringen. Die Übung führt in vier Schritten zum Programm, vergleicht es in Schritt 5 mit Bubble Sort und lässt es in Schritt 6 ausprobieren. Vor „Worum es geht“ steht der Reiter „Wo wir stehen“ mit drei Fragen zum Vorwissen. Die Seite gehört zu Kapitel 6 des Kurstexts. Selection Sort selbst kommt im Kurstext nicht vor.
 
 Die Seite hat neun Reiter: Wo wir stehen, Worum es geht, die Schritte 1 bis 6 und Bezug zum Kurstext als Schritt 7. Sichtbar ist immer nur ein Reiter.
 
@@ -53,7 +53,7 @@ Reiter: worum
 - Ein Codeblock zeigt das Array am Start und sortiert.
 - Der Text stellt die zwei Verfahren gegenüber: Bubble Sort tauscht Nachbarn sofort und braucht für die zehn Zahlen 23 Tausche. Selection Sort wählt erst aus und tauscht dann, es braucht 7 Tausche. Das englische Wort selection heißt Auswahl.
 - Der Teil „Womit das Programm auskommt“ nennt vier Lektionen mit Links: „Arrays in Go“, „Die for-Anweisung mit for-Klausel“, „Die if-Anweisung“ und „Zuweisungen“ mit Schritt 4 zur Tupel-Zuweisung. Funktionen braucht das Programm nicht, sie kommen in Kapitel 7.
-- Ein Satz sagt, dass in Schritt 2 und 4 zuerst mit der Demo ausprobiert wird, danach erklärt der Text das Programm, und „Teste dich“ fragt es ab. Eine Liste sagt, was die Schritte 1 bis 6 zeigen.
+- Ein Satz sagt, dass in Schritt 2 und 4 zuerst mit der Demo ausprobiert wird, danach erklärt der Text das Programm, und „Teste dich“ fragt es ab. Eine Liste sagt, was die Schritte 1 bis 7 zeigen; Schritt 7 ist der Bezug zum Kurstext.
 
 ### Handgriffe
 
@@ -92,7 +92,7 @@ Reiter: minimum
 
 ### Aufbau der Darstellung
 
-- Zuerst, gleich unter der Überschrift des Schritts, „Ausprobieren: die Suche Vergleich für Vergleich“ mit einer kurzen Einleitung: Bevor sortiert wird, sucht das Programm den kleinsten Wert. `minIndex` merkt sich den Index des kleinsten Werts bisher. Wie die Suche aufgebaut ist, erklärt der Text unter der Demo. Die Demo zeigt das Programm als nummerierte Liste mit neun Zeilen auf dunklem Grund. Die Zeile, die zuletzt lief, ist hell unterlegt: Zeile 3 beim Setzen des ersten Kandidaten, Zeile 5 bei einem Vergleich ohne neuen Kandidaten, Zeile 6 bei einem neuen Kandidaten.
+- Zuerst, gleich unter der Überschrift des Schritts, „Ausprobieren: die Suche Vergleich für Vergleich“ mit einer kurzen Einleitung: Bevor sortiert wird, sucht das Programm den kleinsten Wert. `minIndex` merkt sich den Index des kleinsten Werts bisher. Die Demo zeigt das Programm als nummerierte Liste mit neun Zeilen auf dunklem Grund. Die Zeile, die zuletzt lief, ist hell unterlegt: Zeile 3 beim Setzen des ersten Kandidaten, Zeile 5 bei einem Vergleich ohne neuen Kandidaten, Zeile 6 bei einem neuen Kandidaten.
 - Darunter stehen vier Knöpfe: „nächster Schritt“, „ein Schritt zurück“, „Runde zu Ende“ und „von vorn“.
 - Das Array steht als Reihe von zehn Kästen da, über jedem Kasten sein Index, unter manchen ein Schild mit `i` oder `minIndex`.
 - Farben: Blau unterlegt ist das Element, das gerade mit dem Kandidaten verglichen wird. Gelb ist der Kandidat.
@@ -147,7 +147,7 @@ Reiter: schleifen
 
 ### Aufbau der Darstellung
 
-- Zuerst, gleich unter der Überschrift des Schritts, „Ausprobieren: das ganze Sortieren“ mit einer kurzen Einleitung: In jeder Runde sucht die Demo das kleinste Element im Rest und tauscht es nach vorn. Wie die zwei Schleifen das umsetzen, erklärt der Text unter der Demo. Die Demo ist gebaut wie in Schritt 2, mit dem Programm aus 14 Zeilen und allen neun Runden. Dazu kommen ein Schild `pos` unter dem Element an der Stelle `pos` und ein dunkles Feld mit der Ausgabe.
+- Zuerst, gleich unter der Überschrift des Schritts, „Ausprobieren: das ganze Sortieren“ mit einer kurzen Einleitung: In jeder Runde sucht die Demo das kleinste Element im Rest und tauscht es nach vorn. Die Demo ist gebaut wie in Schritt 2, mit dem Programm aus 14 Zeilen und allen neun Runden. Dazu kommen ein Schild `pos` unter dem Element an der Stelle `pos` und ein dunkles Feld mit der Ausgabe.
 - Farben in dieser Demo: Blau unterlegt ist das Element, das gerade verglichen wird. Gelb ist der Kandidat. Rot ist nach einem Tausch das Element, das seinen Platz mit der Stelle `pos` gewechselt hat. Grün sind die Werte, die an ihrem Platz stehen.
 - Die hell unterlegte Zeile: Zeile 4 beim Setzen des Kandidaten, Zeile 6 bei einem Vergleich ohne neuen Kandidaten, Zeile 7 bei einem neuen Kandidaten, Zeile 11 beim Tausch, Zeile 10, wenn nicht getauscht wird.
 - Die Demo hat 63 Schritte: je Runde einmal den Kandidaten setzen, die Vergleiche und den Abschluss der Runde. Zusammen sind es 45 Vergleiche und 7 Tausche. Die innere Schleife vergleicht in Runde 1 neunmal, in Runde 9 einmal.
@@ -186,7 +186,7 @@ Reiter: vergleich
 - Selection Sort tauscht höchstens einmal je Runde. Das zählt, wenn ein Tausch teuer ist.
 - Selection Sort braucht auch für ein schon sortiertes Array alle Vergleiche.
 - Die Schreibweise O(n²) steht nicht auf dieser Seite. Sie wird im Exkurs zur Laufzeit erklärt.
-- Am Ende der blaue Kasten „Teste dich“ mit zwei Fragen: Bei 20 Elementen brauchen beide Verfahren 20 · 19 / 2 = 190 Vergleiche. Bei Selection Sort wächst der sortierte Teil vorn.
+- Am Ende der blaue Kasten „Teste dich“ mit zwei Fragen: Bei 20 Elementen brauchen beide Verfahren 20 · 19 / 2 = 190 Vergleiche. Bei 20 Elementen tauscht Selection Sort höchstens 19-mal, einmal je Runde.
 
 ### Handgriffe
 

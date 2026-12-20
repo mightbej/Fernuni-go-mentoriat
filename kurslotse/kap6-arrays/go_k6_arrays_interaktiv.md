@@ -50,7 +50,7 @@ Reiter: worum
 - Zu sehen ist eine Karte mit Text und zwei festen Codeblöcken. Eine Demo gibt es hier nicht.
 - Der erste Codeblock legt sechs Variablen `p1` bis `p6` mit den Punktzahlen an und gibt ihre Summe aus. Der Text sagt: Keine Schleife kann über `p1` bis `p6` laufen, denn jeder Name muss einzeln im Programm stehen.
 - Der zweite Codeblock zeigt `punkte := [6]int{18, 25, 9, 30, 22, 14}` und die Ausgabe `[18 25 9 30 22 14]`. Jeder Wert hat einen Index, über den eine Schleife ihn anspricht.
-- Eine Liste nennt die sieben Schritte der Lektion. Ein Satz davor sagt, dass in Schritt 1 bis 5 zuerst ausprobiert wird, danach erklärt der Text, was zu sehen war, und „Teste dich“ fragt es ab.
+- Eine Liste nennt die acht Schritte der Lektion, Schritt 8 ist der Bezug zum Kurstext. Ein Satz davor sagt, dass in Schritt 1 bis 5 zuerst ausprobiert wird, danach erklärt der Text, was zu sehen war, und „Teste dich“ fragt es ab.
 
 ### Handgriffe
 
@@ -201,7 +201,7 @@ Reiter: quiz
 
 ### Aufbau der Darstellung
 
-- Ein Satz sagt: fünf Fragen zu dieser Lektion, nach dem Klick auf eine Antwort steht darunter, ob sie stimmt und warum.
+- Ein Satz sagt: Nach dem Klick auf eine Antwort steht darunter, ob sie stimmt und warum.
 - Fünf Fragen mit je vier Antworten als Knöpfe A bis D:
   - Frage 1: `z := [5]int{3, 8}`, `fmt.Println(z)`. A) `[3 8]`, B) `[3 8 0 0 0]`, richtig, C) `[0 0 0 3 8]`, D) Go übersetzt das Programm nicht.
   - Frage 2: `t := [...]int{4, 9, 2, 7}`, `fmt.Println(t[len(t)-2])`. A) 9, B) 2, richtig, C) 7, D) Go übersetzt das Programm nicht.
