@@ -1,0 +1,847 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="abschnitt" content="7.4.2">
+  <title>Zeiger als Rückgabe, Lebenszeit und new</title>
+  <link rel="stylesheet" href="../stil.css">
+  <style>
+    :root { --bg:#f7f9fc;--card:#fff;--text:#1f2937;--muted:#4b5563;--line:#e5e7eb;--accent:#0f766e;--an:#0f766e;--an-bg:#d1fae5;--neu:#1e40af;--neu-bg:#dbeafe;--rot:#dc2626;--highlight:#fef3c7;--aktiv:#fbbf24;--pfeil:#b45309; }
+    .container { max-width:1200px; }
+    .hero p { opacity:.96; }
+    h3 { margin:18px 0 8px; }
+    code { color:inherit;font-family:Consolas,"Courier New",monospace;font-size:.92rem; }
+    pre { margin:10px 0;background:#1e293b;color:#e2e8f0;border-radius:8px;padding:14px;font-family:Consolas,monospace;font-size:.95rem;line-height:1.5;white-space:pre;overflow-x:auto; }
+    .hinweis { margin:12px 0; }
+    .frage { border-left:4px solid #1e40af;background:#eff6ff;border-radius:8px;padding:12px 14px;margin:12px 0; }
+    .frage ol { margin:6px 0 0; }
+    .frage li { margin:6px 0; }
+    button { border:1px solid var(--line);border-radius:8px;padding:9px 14px;font-weight:600;cursor:pointer;font-size:.95rem;background:#f3f4f6;color:#111827;font-family:inherit; }
+    button:hover { background:#e5e7eb; }
+    button.aktiv { background:var(--accent);color:#fff;border-color:var(--accent); }
+    button:disabled { opacity:.5;cursor:default; }
+    button:focus-visible,a:focus-visible { outline:2px solid var(--accent);outline-offset:2px; }
+    .zeile { display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0; }
+    .tabellenrahmen { overflow-x:auto; }
+    table.text { margin:12px 0;font-size:.95rem; }
+    table.text th,table.text td { vertical-align:top; }
+    table.text th { font-weight:600; }
+    table.text td code { white-space:nowrap; }
+    .legende { color:var(--muted);font-size:.88rem;margin-top:8px; }
+    .konsole { background:#111827;color:#f9fafb;border-radius:8px;padding:10px 14px;font-family:Consolas,"Courier New",monospace;white-space:pre;overflow-x:auto;min-height:1.6em;margin:8px 0; }
+    .unterschrift { font-weight:600;margin:10px 0 0; }
+    .auskunft { border-left:4px solid var(--accent);background:#f0fdfa;border-radius:8px;padding:12px 14px;margin:12px 0; }
+    .auskunft p { margin:0 0 6px; } .auskunft p:last-child { margin-bottom:0; }
+
+    /* Demo im Einzelschritt: links das Programm, rechts Knöpfe, Rahmen, Satz und Ausgabe */
+    .demo { display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:16px;align-items:start;margin:12px 0; }
+    .demo > div > :first-child { margin-top:0; }
+
+    /* Programm mit Zeilennummern. Grüner Strich: schon gelaufen. Gelb: hier steht der Lauf. Blauer Strich: Hier wartet eine Funktion auf das Ende eines Aufrufs. */
+    .programm { margin:0;background:#1e293b;border-radius:8px;padding:10px 0;font-family:Consolas,"Courier New",monospace;font-size:.98rem;line-height:1.6;list-style:none;overflow-x:auto; }
+    .programm li { margin:0;padding:1px 14px 1px 0;color:#e2e8f0;border-left:4px solid transparent;white-space:pre;min-height:1.6em; }
+    .programm li .nr { display:inline-block;width:2.6em;padding-right:.9em;text-align:right;color:#64748b;user-select:none; }
+    .programm li.war { border-left-color:#34d399; }
+    .programm li.wartet { border-left-color:#60a5fa;background:#1e3a5f; }
+    .programm li.aktuell { background:#334155;border-left-color:var(--aktiv);font-weight:700; }
+    .programm .marke { display:inline-block;margin-left:1.2em;padding:0 8px;border-radius:999px;font-size:.82rem;font-weight:700;line-height:1.6;font-family:"Segoe UI",system-ui,sans-serif; }
+    .programm .marke.offen { background:#475569;color:#e2e8f0; }
+
+    /* Im Modell hat jede Funktion, die gerade läuft, einen Rahmen mit ihren Variablen. Ein Zeiger ist ein Kasten, von dem ein Pfeil ausgeht.
+       Der grüne Rahmen sammelt im Modell die Variablen, die keinen gültigen Namen haben. */
+    .bildflaeche { position:relative;margin:12px 0; }
+    .pfeile { position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none; }
+    .pfeile path.linie { fill:none;stroke:var(--pfeil);stroke-width:2.5; }
+    .rahmenreihe { display:flex;flex-wrap:wrap;gap:14px 40px;align-items:flex-start; }
+    .rahmen { border:2px solid #94a3b8;border-radius:10px;padding:8px 46px 10px 12px;background:#f8fafc;min-width:170px;max-width:100%; }
+    .rahmen.weg { border-style:dashed;opacity:.6; }
+    .rahmen.ohne { border-color:var(--accent);background:#f0fdfa;padding-right:12px; }
+    .rahmen h4 { margin:0 0 6px;font-size:.95rem;color:var(--muted);font-weight:600; }
+    .rahmen h4 code { color:#111827; }
+    .rahmen .leer { color:var(--muted);font-size:.9rem; }
+    .rahmen .variable { display:flex;flex-direction:column;align-items:flex-start;gap:2px;margin:8px 0; }
+    .rahmen .kasten { min-width:90px;display:flex;justify-content:space-between;gap:14px;background:#fff;border:2px solid var(--neu);border-radius:8px;padding:6px 10px;font-family:Consolas,"Courier New",monospace;font-size:1rem; }
+    .rahmen .kasten.neu { background:var(--highlight);border-color:var(--aktiv); }
+    .rahmen .kasten.zeiger { border-color:var(--pfeil); }
+    .rahmen .kasten.zeiger b { font-family:"Segoe UI",system-ui,sans-serif;font-size:.92rem; }
+    .rahmen.ohne .kasten span { font-family:"Segoe UI",system-ui,sans-serif;font-size:.88rem;color:var(--muted); }
+    .rahmen .variable.tot .kasten { border-style:dashed;opacity:.55; }
+    .rahmen .notiz { font-size:.84rem;color:var(--muted); }
+    .rahmen .variable.tot .notiz { color:#b91c1c;font-weight:600; }
+    .rueckgabe { border:2px dashed var(--accent);border-radius:8px;padding:8px 12px;margin:10px 0;background:#f0fdfa;font-weight:600; }
+    .rueckgabe span { font-weight:400;color:var(--muted);margin-right:8px; }
+
+    /* Quiz */
+    .qfrage { border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:12px 0;background:#fff; }
+    .qfrage h3 { margin:0 0 8px;font-size:1rem; }
+    .qwahl { display:grid;gap:6px; }
+    .qwahl button { text-align:left;font-weight:400; }
+    .qwahl button.richtig { background:var(--an-bg);border-color:var(--an); }
+    .qwahl button.falsch { background:#fef2f2;border-color:var(--rot); }
+    .qloesung { margin-top:8px;padding:8px 12px;border-radius:8px;background:#f8fafc;border-left:4px solid var(--accent); }
+    @media (max-width:800px) {
+      .demo { grid-template-columns:minmax(0,1fr); }
+    }
+    @media (max-width:600px) {
+      table.text th,table.text td { padding:6px 6px; }
+      .programm { font-size:.9rem; }
+      .programm li .nr { width:2em;padding-right:.6em; }
+      .programm .marke { margin-left:.6em; }
+    }
+
+    /* Reiter und Stufen: sichtbar ist immer nur eine Stufe */
+    .tabs { display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px; }
+    .tab:hover { background:#ecfdf5; }
+    .tab.active { background:var(--accent);color:#fff;border-color:var(--accent); }
+    .stufe { display:none; }
+    .stufe.active { display:block; }
+    .nav { display:flex;justify-content:space-between;gap:10px;margin:6px 0 18px; }
+    .zurueck { display:inline-block;margin:4px 0 24px;color:var(--muted);font-size:.95rem; }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <div class="hero">
+    <h1>Zeiger als Rückgabe, Lebenszeit und new</h1>
+    <p>Eine Funktion kann einen Zeiger auf ihre lokale Variable zurückliefern.<br>
+    Die Lektion zeigt, warum diese Variable das Ende der Funktion übersteht, wie lange sie lebt und wie <code>new</code> eine Variable ohne Namen erzeugt.<br>
+    Am Ende zählt dein Programm mit zwei Zählern, die es nur über Zeiger erreicht.</p>
+  </div>
+
+  <div class="tabs" id="tabs">
+    <button type="button" class="tab active" data-stufe="0">Wo wir stehen</button>
+    <button type="button" class="tab" data-stufe="1">Worum es geht</button>
+    <button type="button" class="tab" data-stufe="2">1 Zeiger als Rückgabe</button>
+    <button type="button" class="tab" data-stufe="3">2 Lebenszeit</button>
+    <button type="button" class="tab" data-stufe="4">3 new</button>
+    <button type="button" class="tab" data-stufe="5">4 Quiz</button>
+    <button type="button" class="tab" data-stufe="6">5 Selbst ausprobieren</button>
+    <button type="button" class="tab" data-stufe="7">6 Bezug zum Kurstext</button>
+  </div>
+
+  <section class="stufe active" id="stufe-0">
+    <div class="card">
+      <h2>Wo wir stehen</h2>
+      <p>In der Lektion <a href="go_k7_zeiger_interaktiv.html#parameter">Zeiger in Go</a> hat <code>main</code> einer Funktion die Adresse einer Variable übergeben.<br>
+      Der Zeiger ging also in die Funktion hinein.<br>
+      In dieser Lektion kommt ein Zeiger aus einer Funktion heraus.<br>
+      Beantworte die drei Fragen, bevor du weitergehst.<br>
+      Fällt dir eine Antwort nicht ein, führt dich der Hinweis zur passenden Lektion.</p>
+      <div class="frage"><strong>Was du schon kennst</strong>
+        <ol>
+          <li>Was gibt das Programm aus?
+            <pre>x := 4
+p := &amp;x
+*p = *p + 1
+fmt.Println(x)</pre>
+            <details><summary>Auflösung</summary>5.<br>
+            <code>*p</code> steht für die Variable, auf die <code>p</code> zeigt, also für <code>x</code>.<br>
+            Das zeigt Schritt 2 der Lektion <a href="go_k7_zeiger_interaktiv.html#operatoren">Zeiger in Go</a>.</details></li>
+          <li>Welchen Wert hat <code>p</code> nach der Deklaration <code>var p *int</code>?
+            <details><summary>Auflösung</summary><code>nil</code>, den Null-Wert jedes Zeiger-Typs.<br>
+            Der Zeiger zeigt dann auf keine Variable.<br>
+            Das zeigt Schritt 1 der Lektion <a href="go_k7_zeiger_interaktiv.html#adresse">Zeiger in Go</a>.</details></li>
+          <li>Eine Funktion hat einen Parameter und eine lokale Variable.<br>
+          Was geschieht mit beiden am Ende des Aufrufs?
+            <details><summary>Auflösung</summary>Ihre Namen gelten nicht mehr, und in allen Programmen bisher gab es die Variablen danach nicht mehr.<br>
+            Im Modell verschwand der Rahmen der Funktion.<br>
+            Das zeigt Schritt 2 der Lektion <a href="go_k7_funktionen_interaktiv.html#parameter">Funktionen in Go</a>.</details></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" disabled>Zurück</button>
+      <button type="button" class="knopf aktiv" data-gehe="1">Weiter zu „Worum es geht“</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-1">
+    <div class="card">
+      <h2>Worum es geht</h2>
+      <p>Bisher hat <code>main</code> eine Variable deklariert und ihre Adresse an eine Funktion übergeben.<br>
+      Es geht auch umgekehrt: Die Funktion deklariert die Variable und liefert ihre Adresse zurück.</p>
+      <pre>func neuerZaehler() *int {
+    z := 0
+    return &amp;z
+}</pre>
+      <p>Das sieht nach einem Fehler aus.<br>
+      <code>z</code> ist eine lokale Variable, und am Ende des Aufrufs gab es lokale Variablen bisher nicht mehr.<br>
+      Zeigt der zurückgelieferte Zeiger dann ins Leere?</p>
+      <p>In Go nicht.<br>
+      Am Ende des Aufrufs endet nur der Name <code>z</code>.<br>
+      Die Variable selbst bleibt bestehen, solange ein Zeiger auf sie zeigt.<br>
+      Wie lange genau, klärt diese Lektion.</p>
+
+      <h3>Wie die Lektion vorgeht</h3>
+      <p>Die Lektion ist kurz und hat fünf Schritte.<br>
+      In den Schritten 1 bis 3 probierst du zuerst etwas aus.<br>
+      Danach erklärt der Text, was du gesehen hast, und „Teste dich“ fragt es ab.</p>
+      <ul>
+        <li><strong>Schritt 1, Zeiger als Rückgabe:</strong> Eine Funktion liefert die Adresse ihrer lokalen Variable zurück.</li>
+        <li><strong>Schritt 2, Lebenszeit:</strong> wie lange es eine Variable gibt und wann Go ihren Speicherplatz freigibt.</li>
+        <li><strong>Schritt 3, new:</strong> eine Variable erzeugen, die nie einen Namen hatte.</li>
+        <li><strong>Schritt 4, Quiz:</strong> fünf Fragen zu dieser Lektion.</li>
+        <li><strong>Schritt 5, Selbst ausprobieren:</strong> Programme mit Zählern, die du änderst und ausführst.</li>
+      </ul>
+
+      <div class="hinweis">Auf dieser HTML-Seite läuft kein Go.<br>
+      Der Browser stellt nach, was das Programm tut.<br>
+      Die Programme und ihre Ausgaben sind mit Go 1.26 geprüft.<br>
+      Die Demos lassen die Zeilen <code>package main</code> und <code>import "fmt"</code> weg.</div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="0">Zurück zu „Wo wir stehen“</button>
+      <button type="button" class="knopf aktiv" data-gehe="2">Weiter zu Schritt 1</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-2">
+    <div class="card">
+      <h2>Schritt 1: Zeiger als Rückgabe</h2>
+      <h3>Ausprobieren: Zeile für Zeile</h3>
+      <p><code>main</code> ruft <code>neuerZaehler</code> zweimal auf und legt die zwei Zeiger in <code>a</code> und <code>b</code> ab.<br>
+      Beobachte, was mit der Variable <code>z</code> geschieht, wenn die Funktion zu Ende ist.<br>
+      Überlege vor Zeile 11, welche zwei Zahlen das Programm ausgibt.</p>
+      <div class="demo">
+        <ol class="programm" id="r-programm"></ol>
+        <div>
+          <div class="zeile">
+            <button type="button" class="aktiv" data-abl="r" data-tu="weiter" id="r-weiter">Nächster Schritt</button>
+            <button type="button" data-abl="r" data-tu="zurueck" id="r-zurueck">Einen Schritt zurück</button>
+            <button type="button" data-abl="r" data-tu="vorn">Von vorn</button>
+          </div>
+          <div class="bildflaeche"><div class="rahmenreihe" id="r-bild"></div><svg class="pfeile" id="r-pfeile" aria-hidden="true"></svg></div>
+          <div id="r-rueck"></div>
+          <div class="auskunft" id="r-text"></div>
+          <p class="unterschrift">Ausgabe</p>
+          <div class="konsole" id="r-ausgabe"></div>
+        </div>
+      </div>
+      <p class="legende">Gelb markiert ist die Zeile, die das Programm gerade ausführt.<br>
+      Ein blauer Strich zeigt die Zeile, in der <code>main</code> auf das Ende eines Aufrufs wartet.<br>
+      Ein grauer Rahmen steht für eine Funktion, die gerade läuft.<br>
+      Der grüne Rahmen enthält die Variablen, die keinen gültigen Namen haben.<br>
+      Der Kasten eines Zeigers hat einen orangefarbenen Rand, und von ihm geht ein Pfeil zu der Variable, deren Adresse er enthält.<br>
+      Der gestrichelte Kasten „Rückgabe“ zeigt, was die Funktion zurückliefert.</p>
+
+      <h3>Ein Zeiger-Typ als Rückgabe-Typ</h3>
+      <p>Der Rückgabe-Typ von <code>neuerZaehler</code> ist <code>*int</code>.<br>
+      Die Funktion liefert also die Adresse einer <code>int</code>-Variable zurück.<br>
+      Hinter <code>return</code> steht <code>&amp;z</code>, die Adresse ihrer lokalen Variable.</p>
+
+      <h3>Der Name endet, die Variable bleibt</h3>
+      <p>Der Name <code>z</code> gilt nur im Rumpf von <code>neuerZaehler</code>.<br>
+      Das betrifft den Namen, nicht zwingend die Variable.<br>
+      Über den zurückgelieferten Zeiger erreicht <code>main</code> die Variable weiter, mit <code>*a</code> statt mit <code>z</code>.<br>
+      Solange das so ist, behält Go die Variable.</p>
+
+      <h3>Jeder Aufruf erzeugt eine neue Variable</h3>
+      <p>Bei jedem Aufruf läuft die Deklaration <code>z := 0</code> erneut und erzeugt eine neue Variable.<br>
+      <code>a</code> und <code>b</code> zeigen deshalb auf zwei verschiedene Variablen.<br>
+      <code>*a++</code> erhöht nur die erste, die zweite bleibt 0.<br>
+      Der Vergleich <code>a == b</code> ergibt <code>false</code>, denn die zwei Adressen sind verschieden.</p>
+
+      <h3>Das Modell mit dem grünen Rahmen</h3>
+      <p>Der grüne Rahmen ist ein Modell.<br>
+      Er sammelt die Variablen, deren Name nicht mehr gilt und die das Programm nur noch über einen Zeiger erreicht.<br>
+      Der Rechner führt keinen solchen Rahmen.<br>
+      Er hält nur den Speicherplatz dieser Variablen weiter bereit.</p>
+
+      <div class="frage"><strong>Teste dich</strong>
+        <ol>
+          <li>Gegeben ist diese Funktion:
+            <pre>func neueZahl() *int {
+    n := 7
+    return &amp;n
+}</pre>
+          Was gibt das Programm mit diesen Zeilen in <code>main</code> aus?
+            <pre>p := neueZahl()
+q := neueZahl()
+*p = 9
+fmt.Println(*p, *q)</pre>
+            <details><summary>Auflösung</summary><code>9 7</code>.<br>
+            Die zwei Aufrufe haben zwei Variablen erzeugt.<br>
+            <code>*p = 9</code> ändert nur die erste.</details></li>
+          <li>Was gibt <code>fmt.Println(p == q, *p == *q)</code> gleich nach den zwei Aufrufen aus, also vor der Zuweisung <code>*p = 9</code>?
+            <details><summary>Auflösung</summary><code>false true</code>.<br>
+            Die Zeiger sind verschieden, denn sie zeigen auf zwei Variablen.<br>
+            Die Werte dieser Variablen sind gleich, beide sind 7.</details></li>
+          <li>Was gibt das Programm aus?
+            <pre>p := neueZahl()
+r := p
+*r = 1
+fmt.Println(*p)</pre>
+            <details><summary>Auflösung</summary>1.<br>
+            <code>r := p</code> kopiert die Adresse, keine Variable.<br>
+            <code>p</code> und <code>r</code> zeigen auf dieselbe Variable, und <code>*r = 1</code> ändert sie.</details></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="1">Zurück zu „Worum es geht“</button>
+      <button type="button" class="knopf aktiv" data-gehe="3">Weiter zu Schritt 2</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-3">
+    <div class="card">
+      <h2>Schritt 2: Lebenszeit</h2>
+      <h3>Ausprobieren: Zeile für Zeile</h3>
+      <p>Das Programm legt die Adresse der Variable aus <code>neuerZaehler</code> erst in <code>p</code> ab, kopiert sie nach <code>q</code> und überschreibt dann beide Zeiger.<br>
+      Unter der Variable im grünen Rahmen steht, wie viele Zeiger gerade auf sie zeigen.<br>
+      Beobachte diese Zahl in den Zeilen 9 bis 14.</p>
+      <div class="demo">
+        <ol class="programm" id="l-programm"></ol>
+        <div>
+          <div class="zeile">
+            <button type="button" class="aktiv" data-abl="l" data-tu="weiter" id="l-weiter">Nächster Schritt</button>
+            <button type="button" data-abl="l" data-tu="zurueck" id="l-zurueck">Einen Schritt zurück</button>
+            <button type="button" data-abl="l" data-tu="vorn">Von vorn</button>
+          </div>
+          <div class="bildflaeche"><div class="rahmenreihe" id="l-bild"></div><svg class="pfeile" id="l-pfeile" aria-hidden="true"></svg></div>
+          <div id="l-rueck"></div>
+          <div class="auskunft" id="l-text"></div>
+          <p class="unterschrift">Ausgabe</p>
+          <div class="konsole" id="l-ausgabe"></div>
+        </div>
+      </div>
+      <p class="legende">Unter der Variable im grünen Rahmen steht die Zahl der Zeiger, die auf sie zeigen.<br>
+      Ein gestrichelter Kasten mit roter Schrift ist unerreichbar.</p>
+
+      <h3>Gültigkeitsbereich und Lebenszeit</h3>
+      <p>Zwei Begriffe musst du unterscheiden:</p>
+      <ul>
+        <li><strong>Gültigkeitsbereich:</strong> der Teil des Programmtexts, in dem der Name einer Variable gilt.<br> Für <code>z</code> ist das der Rumpf von <code>neuerZaehler</code>.</li>
+        <li><strong>Lebenszeit:</strong> der Zeitraum im Lauf des Programms, in dem es die Variable gibt.</li>
+      </ul>
+      <p>Ohne Zeiger fällt beides zusammen.<br>
+      Die Variable entsteht bei ihrer Deklaration, und ihre Lebenszeit endet, wenn das Programm den Gültigkeitsbereich ihres Namens verlässt.<br>
+      So war es in allen Programmen der Lektion über Funktionen.</p>
+
+      <h3>Ein Zeiger verlängert die Lebenszeit</h3>
+      <p>Jeder Zeiger, der die Adresse einer Variable enthält, ist ein Verweis auf sie.<br>
+      Eine Zuweisung wie <code>q = p</code> kopiert die Adresse und erzeugt einen weiteren Verweis.<br>
+      Die Variable lebt, solange ihr Name gilt oder mindestens ein Zeiger auf sie zeigt.</p>
+
+      <h3>Unerreichbar</h3>
+      <p>Gilt der Name nicht mehr und steht die Adresse in keinem Zeiger mehr, heißt die Variable <strong>unerreichbar</strong>.<br>
+      Das Programm hat dann keinen Weg mehr zu ihr.<br>
+      Damit endet ihre Lebenszeit, und Go gibt ihren Speicherplatz von selbst wieder frei.<br>
+      Der Teil von Go, der das erledigt, heißt Garbage-Collector.<br>
+      Um das Freigeben musst du dich in Go deshalb nicht kümmern.</p>
+
+      <h3>Speicherleck</h3>
+      <p>Die Kehrseite: Solange ein Zeiger auf eine Variable zeigt, bleibt ihr Speicherplatz belegt.<br>
+      Das gilt auch dann, wenn das Programm die Variable längst nicht mehr braucht.<br>
+      Belegter Speicher, den ein Programm nicht mehr braucht und wegen eines vergessenen Zeigers nicht freigibt, heißt <strong>Speicherleck</strong>, englisch memory leak.<br>
+      Läuft ein Programm lange, kann der Speicher dadurch knapp werden.</p>
+
+      <div class="frage"><strong>Teste dich</strong>
+        <ol>
+          <li>Nach welcher Zeile der Demo ist die Variable aus <code>neuerZaehler</code> unerreichbar?
+            <details><summary>Auflösung</summary>Nach Zeile 14.<br>
+            Zeile 13 überschreibt den Zeiger in <code>p</code>, danach zeigt noch <code>q</code> auf die Variable.<br>
+            Zeile 14 überschreibt auch <code>q</code>, und kein Zeiger enthält ihre Adresse mehr.</details></li>
+          <li>Du löschst in der Demo Zeile 14, <code>q = nil</code>.<br>
+          Wie lange lebt die Variable dann?
+            <details><summary>Auflösung</summary>Bis zum Ende von <code>main</code>.<br>
+            <code>q</code> zeigt weiter auf sie, und <code>q</code> gilt bis zur schließenden Klammer von <code>main</code>.<br>
+            Braucht das Programm die Variable so lange nicht mehr, ist das ein Speicherleck.</details></li>
+          <li>Wo gilt in der Demo der Name <code>z</code>, und in welchen Zeilen von <code>main</code> lebt die Variable?
+            <details><summary>Auflösung</summary>Der Name <code>z</code> gilt nur im Rumpf von <code>neuerZaehler</code>, von Zeile 2 bis Zeile 4.<br>
+            Die Variable entsteht beim Aufruf in Zeile 9 und lebt bis Zeile 14.<br>
+            In den Zeilen 10 bis 14 erreicht <code>main</code> sie nur über <code>p</code> und <code>q</code>.</details></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="2">Zurück zu Schritt 1</button>
+      <button type="button" class="knopf aktiv" data-gehe="4">Weiter zu Schritt 3</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-4">
+    <div class="card">
+      <h2>Schritt 3: new</h2>
+      <h3>Ausprobieren: Zeile für Zeile</h3>
+      <p>Die Variable <code>z</code> aus <code>neuerZaehler</code> brauchte ihren Namen nur für eine Zeile.<br>
+      Die eingebaute Funktion <code>new</code> erzeugt eine Variable ganz ohne Namen.<br>
+      Beobachte, wo die neue Variable im Modell steht und welchen Anfangswert sie hat.</p>
+      <div class="demo">
+        <ol class="programm" id="n-programm"></ol>
+        <div>
+          <div class="zeile">
+            <button type="button" class="aktiv" data-abl="n" data-tu="weiter" id="n-weiter">Nächster Schritt</button>
+            <button type="button" data-abl="n" data-tu="zurueck" id="n-zurueck">Einen Schritt zurück</button>
+            <button type="button" data-abl="n" data-tu="vorn">Von vorn</button>
+          </div>
+          <div class="bildflaeche"><div class="rahmenreihe" id="n-bild"></div><svg class="pfeile" id="n-pfeile" aria-hidden="true"></svg></div>
+          <div class="auskunft" id="n-text"></div>
+          <p class="unterschrift">Ausgabe</p>
+          <div class="konsole" id="n-ausgabe"></div>
+        </div>
+      </div>
+      <p class="legende">Der grüne Rahmen enthält die Variablen, die <code>new</code> erzeugt hat.<br>
+      Sie hatten nie einen Namen.</p>
+
+      <h3>Was new tut</h3>
+      <p>Der Aufruf <code>new(int)</code> tut dreierlei:</p>
+      <ul>
+        <li><strong>Erzeugen:</strong> Er erzeugt eine neue Variable vom Typ <code>int</code>.</li>
+        <li><strong>Vorbelegen:</strong> Er gibt ihr den Null-Wert des Typs, hier 0.</li>
+        <li><strong>Adresse liefern:</strong> Er liefert ihre Adresse zurück, einen Wert vom Typ <code>*int</code>.</li>
+      </ul>
+      <p>Das geht mit jedem Typ: <code>new(float64)</code> liefert einen Wert vom Typ <code>*float64</code>.<br>
+      Eine Variable, die <code>new</code> erzeugt hat, heißt <strong>anonyme</strong> oder unbenannte Variable.<br>
+      Das Programm erreicht sie nur über den Zeiger.</p>
+
+      <h3>Zwei Schreibweisen, die gleiche Wirkung</h3>
+      <p>Mit <code>new</code> wird <code>neuerZaehler</code> kürzer:</p>
+      <pre>func neuerZaehler() *int {
+    return new(int)
+}</pre>
+      <p>Für die Variable macht es keinen Unterschied, ob eine Deklaration oder <code>new</code> sie erzeugt hat.<br>
+      Auch eine Variable aus <code>new</code> lebt, solange ein Zeiger auf sie zeigt.<br>
+      Danach gibt Go ihren Speicherplatz frei.</p>
+
+      <h3>Jeder Aufruf erzeugt eine neue Variable</h3>
+      <p>Wie jede Deklaration erzeugt auch jeder Aufruf von <code>new</code> eine eigene Variable mit einer eigenen Adresse.<br>
+      <code>new(int) == new(int)</code> ergibt deshalb <code>false</code>.</p>
+
+      <div class="frage"><strong>Teste dich</strong>
+        <ol>
+          <li>Was gibt das Programm aus?
+            <pre>s := new(string)
+fmt.Println(*s == "")</pre>
+            <details><summary>Auflösung</summary><code>true</code>.<br>
+            <code>new(string)</code> erzeugt eine <code>string</code>-Variable mit dem Null-Wert, dem leeren String.</details></li>
+          <li>Wie viele <code>int</code>-Variablen erzeugt das Programm, und was gibt es aus?
+            <pre>a := new(int)
+b := a
+*b = 4
+fmt.Println(*a)</pre>
+            <details><summary>Auflösung</summary>Eine, und das Programm gibt 4 aus.<br>
+            Nur der Aufruf von <code>new</code> erzeugt eine <code>int</code>-Variable.<br>
+            <code>b := a</code> kopiert ihre Adresse, und <code>*b = 4</code> ändert die Variable, auf die auch <code>a</code> zeigt.</details></li>
+          <li>Welchen Typ hat <code>p</code> nach <code>p := new(float64)</code>, und welchen Wert hat <code>*p</code>?
+            <details><summary>Auflösung</summary><code>p</code> hat den Typ <code>*float64</code>.<br>
+            <code>*p</code> hat den Wert 0, den Null-Wert von <code>float64</code>.</details></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="3">Zurück zu Schritt 2</button>
+      <button type="button" class="knopf aktiv" data-gehe="5">Weiter zu Schritt 4</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-5">
+    <div class="card">
+      <h2>Schritt 4: Quiz</h2>
+      <p>Fünf Fragen zu dieser Lektion.<br>
+      Wähle jeweils eine Antwort.<br>
+      Darunter erfährst du sofort, ob sie stimmt und warum.</p>
+      <div id="quiz"></div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="4">Zurück zu Schritt 3</button>
+      <button type="button" class="knopf aktiv" data-gehe="6">Weiter zu Schritt 5</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-6">
+    <div class="card">
+      <h2>Schritt 5: Selbst ausprobieren</h2>
+      <p>Hier findest du drei Programme mit Zählern.<br>
+      Wähle ein Programm, überlege dir vorab die Ausgabe und führe das Programm dann aus.</p>
+      <p>Das Programm „Zwei Zähler“ zählt, wie viele der sechs Einsendeaufgaben bestanden sind und wie viele nicht.<br>
+      Eine Aufgabe ist ab 15 von 30 Punkten bestanden.<br>
+      Jeder Zähler ist eine Variable aus <code>neuerZaehler</code>, die <code>main</code> nur über einen Zeiger erreicht.</p>
+      <p>Vorschläge zum Ausprobieren:</p>
+      <ul>
+        <li><strong>Mit new:</strong> Schreibe in „Zwei Zähler“ den Rumpf von <code>neuerZaehler</code> mit <code>new</code>.<br> Die Ausgabe bleibt gleich.</li>
+        <li><strong>Dritter Zähler:</strong> Ergänze einen Zähler <code>sehrGut</code> für die Aufgaben mit mindestens 25 Punkten.<br> Sein Wert ist am Ende 2.</li>
+        <li><strong>Zwei Zeiger, zwei Variablen:</strong> Ersetze in „Ein Zähler, zwei Zeiger“ die Zeile <code>b := a</code> durch <code>b := neuerZaehler()</code>.<br> Was gibt das Programm jetzt aus?</li>
+      </ul>
+      <div id="werkstatt"></div>
+      <p>Die Lektion speichert deine Eingaben nicht.<br>
+      Wenn du die HTML-Seite neu lädst, erscheint wieder das ursprüngliche Programm.</p>
+
+      <h3>Nächste Schritte</h3>
+      <ul>
+        <li><strong>Nächste Lektion:</strong> <a href="go_k7_rekursion_interaktiv.html">Rekursion</a>.<br> Dort ruft eine Funktion sich selbst auf.</li>
+        <li><strong>Kapitel 8:</strong> In der Lektion <a href="../kap8-verbund/go_k8_zeiger_auf_verbund_interaktiv.html">Zeiger auf Verbünde</a> zeigt ein Zeiger auf eine Variable mit mehreren Feldern.</li>
+        <li><strong>Kapitel 9:</strong> In der Lektion <a href="../kap9-dynamische-datenstrukturen/go_k9_verkettete_listen_interaktiv.html">Verkettete Listen</a> zeigt jedes Element mit einem Zeiger auf das nächste.<br> Die Elemente sind Variablen ohne Namen, wie in dieser Lektion.</li>
+        <li><strong>Quiz:</strong> <a href="169-201_go_k7_funktionen_zeiger_rekursion_quiz.html">Quiz zu Funktionen, Zeigern und Rekursion</a>.</li>
+      </ul>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="5">Zurück zu Schritt 4</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-7">
+    <div class="card">
+      <h2>Schritt 6: Bezug zum Kurstext</h2>
+      <p>Die Lektion folgt den Abschnitten 7.4.2 bis 7.4.6 des Kurstexts.<br>
+      Sie verwendet eigene Beispiele statt der Beispiele des Kurstexts.<br>
+      Die Tabelle nennt zu jedem Schritt den Abschnitt und die Seiten im Kurstext zum Nachlesen.<br>
+      Zudem zeigt sie, was aus dem Kurstext stammt und was die Lektion ergänzt.</p>
+      <div class="tabellenrahmen">
+      <table class="text">
+        <tr><th>Schritt</th><th>Abschnitt im Kurstext</th><th>Was aus dem Kurstext stammt</th><th>Was nicht im Kurstext steht</th></tr>
+        <tr><td>Wo wir stehen und Worum es geht</td><td>7.4, Seiten 173–178<br>7.4.1, Seiten 178–180<br>7.4.2, Seite 180</td><td>Dass der Gültigkeitsbereich nur den Namen betrifft und nicht zwingend die Variable, steht im Kurstext.</td><td>Die Fragen zum Vorwissen ergänzt die Lektion.</td></tr>
+        <tr><td>1 Zeiger als Rückgabe</td><td>7.4.2, Seite 180</td><td>Die Rückgabe eines Zeigers auf eine lokale Variable, die neue Variable bei jedem Aufruf und der Vergleich der zwei Zeiger stammen aus dem Kurstext.<br>Dort liefert die Funktion <code>giveMeFive</code> einen Zeiger auf eine Variable mit dem Wert 5.</td><td>Die Funktion <code>neuerZaehler</code>, die Demo im Einzelschritt und das Modell mit dem grünen Rahmen ergänzt die Lektion.</td></tr>
+        <tr><td>2 Lebenszeit</td><td>7.4.3, Seiten 181–182<br>7.4.4, Seiten 182–183</td><td>Lebenszeit, Verweis, unerreichbar, Garbage-Collector und Speicherleck stammen aus dem Kurstext, ebenso die Folge <code>q = p</code>, <code>p = &amp;x</code>, <code>q = nil</code>.<br>Dort heißt die Funktion <code>neueIntVar</code>, und das Programm gibt die Adressen aus.</td><td>Die Zahl der Zeiger unter der Variable und die Zeilen <code>*q = 5</code> und <code>fmt.Println(*p)</code> ergänzt die Lektion.<br>Im Kurstext steht zusätzlich eine Schleife mit <code>for i := range 10</code>, deren Variable <code>i</code> über einen Zeiger die Schleife überlebt, und der Hinweis auf globale Variablen. Die Lektion lässt beides aus.</td></tr>
+        <tr><td>3 new</td><td>7.4.5, Seiten 183–184<br>7.4.6, Seite 184</td><td>Die Funktion <code>new</code>, die anonyme Variable, die Zeile <code>*p = 15</code> und der Vergleich zweier Aufrufe von <code>new</code> stammen aus dem Kurstext.<br>Dort heißt die kurze Funktion <code>neueIntVarNew</code>.</td><td>Die Demo im Einzelschritt ergänzt die Lektion.</td></tr>
+        <tr><td>4 Quiz</td><td>7.4.2 bis 7.4.5</td><td>Zeiger als Rückgabe, Lebenszeit und <code>new</code> stammen aus dem Kurstext.</td><td>Die fünf Fragen sind eigene Beispiele.</td></tr>
+        <tr><td>5 Selbst ausprobieren</td><td>7.4.2, Seite 180<br>7.4.5, Seiten 183–184</td><td>Funktionen, die einen Zeiger zurückliefern, und <code>new</code> stammen aus dem Kurstext.</td><td>Die drei Programme mit den Zählern sind eigene Beispiele.</td></tr>
+      </table>
+      </div>
+
+      <h3>Wo das Thema im Kurstext noch vorkommt</h3>
+      <ul>
+        <li><strong>Abschnitt 3.4, Seiten 37–41, und Abschnitt 5.1.3, Seiten 119–120, Gültigkeitsbereich:</strong> Lektion: <a href="../kap5-anweisungen/go_k5_variablen_interaktiv.html#gueltigkeit">Variablen</a>, Schritt 3.</li>
+        <li><strong>Abschnitte 7.3, 7.4 und 7.4.1, Seiten 171–180, Zeiger:</strong> Lektion: <a href="go_k7_zeiger_interaktiv.html">Zeiger in Go</a>.</li>
+        <li><strong>Abschnitt 7.4.6, Seite 184, weitere Einsatzzwecke:</strong> Zeiger tragen die dynamischen Datenstrukturen aus Kapitel 9.</li>
+        <li><strong>Abschnitt 8.2.4, Seiten 205–207, Zeiger auf Verbünde:</strong> Lektion: <a href="../kap8-verbund/go_k8_zeiger_auf_verbund_interaktiv.html">Zeiger auf Verbünde</a>.</li>
+        <li><strong>Abschnitt 9.2, Seiten 229–236, verkettete Listen:</strong> Lektion: <a href="../kap9-dynamische-datenstrukturen/go_k9_verkettete_listen_interaktiv.html">Verkettete Listen</a>.</li>
+      </ul>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="6">Zurück zu Schritt 5</button>
+      <button type="button" class="knopf" data-gehe="0">Zum Anfang</button>
+    </div>
+  </section>
+
+  <a class="zurueck" href="../index.html">← Zurück zur Startseite</a>
+
+</div>
+
+<script src="../kurslotse.js"></script>
+<script src="../ausprobieren.js"></script>
+<script>
+(function () {
+  const el = id => document.getElementById(id);
+  const NL = String.fromCharCode(10);
+  const TAB = String.fromCharCode(9);
+  const V4 = '    ';                                                  // Einrückung in den Demos
+  const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  // Ein Programm als nummerierte Liste. Eine Zeile: html schon maskiert, k Klasse (war, aktuell, wartet)
+  const liste = zeilen => zeilen.map((z, i) => '<li class="' + (z.k || '') + '"><span class="nr">' + (i + 1) + '</span>' + z.html + '</li>').join('');
+
+  // ---------- Schritt 1 bis 3: Einzelschritt mit Rahmen und Pfeilen ----------
+  // Ein Schritt: z Zeile, t Satz, r Rahmen, a Ausgabe bis hier, wartet Zeilen mit einem wartenden Aufruf,
+  // rueck Text im Kasten „Rückgabe“, schild Text hinter der Zeile.
+  // Ein Rahmen: { name, weg, vars }. Der Rahmen mit dem Namen ohne ist der grüne Rahmen des Modells für Variablen ohne gültigen Namen.
+  // Eine Variable: n Name oder Aufschrift, w Wert, neu gelb, id Kennung im Rahmen (sonst der Name), ziel Kennung der Variable, auf die ein Zeiger zeigt,
+  // in der Form Rahmen.Kennung, zt wie die Seite das Ziel in Worten nennt, notiz Zeile unter dem Kasten, tot unerreichbar.
+  // Ausgaben aus Läufen mit Go 1.26.10.
+  const R = (name, vars, weg) => ({ name: name, vars: vars || [], weg: !!weg });
+  const V = (n, w, mehr) => Object.assign({ n: n, w: w, neu: false, id: '', ziel: '', zt: '', notiz: '', tot: false }, mehr || {});
+  const NEU = { neu: true };
+  const Z = (n, ziel, zt, neu) => V(n, zt === 'x' ? 'Adresse von x' : 'Adresse', { ziel: ziel, zt: zt, neu: !!neu });   // ein Zeiger mit Ziel
+  const OHNE = vars => R('ohne', vars);
+  const zeigerZahl = n => n === 0 ? 'kein Zeiger mehr: unerreichbar' : n === 1 ? '1 Zeiger zeigt auf sie' : n + ' Zeiger zeigen auf sie';
+  function ablauf(fn) {
+    const s = [], aus = [];
+    fn((z, t, r, mehr) => s.push(Object.assign({ z: z, t: t, r: r, a: aus.join(NL), wartet: [], rueck: '', schild: '' }, mehr || {})), aus);
+    return s;
+  }
+  const F_ZAEHLER = ['func neuerZaehler() *int {', V4 + 'z := 0', V4 + 'return &z', '}'];
+
+  const ZEILEN_R = F_ZAEHLER.concat(['', 'func main() {', V4 + 'a := neuerZaehler()', V4 + 'b := neuerZaehler()', V4 + '*a++', V4 + '*a++', V4 + 'fmt.Println(*a, *b)', V4 + 'fmt.Println(a == b)', '}']);
+  const BAU_R = () => ablauf((S, aus) => {
+    const Z1 = 'der Variable aus dem ersten Aufruf', Z2 = 'der Variable aus dem zweiten Aufruf';
+    const o1 = (w, neu) => V('hieß z, 1. Aufruf', w, { id: 'z1', neu: !!neu }), o2 = (w, neu) => V('hieß z, 2. Aufruf', w, { id: 'z2', neu: !!neu });
+    const A = neu => Z('a', 'ohne.z1', Z1, neu), B = neu => Z('b', 'ohne.z2', Z2, neu);
+    S(6, 'Das Programm beginnt mit main.', [R('main')]);
+    S(7, 'Rechts vom := steht der Aufruf neuerZaehler(). Bevor a einen Wert bekommen kann, muss die Funktion laufen. Im Modell entsteht ihr Rahmen.', [R('main'), R('neuerZaehler')], { schild: 'Aufruf' });
+    S(2, 'neuerZaehler bekommt die lokale Variable z mit dem Wert 0.', [R('main'), R('neuerZaehler', [V('z', 0, NEU)])], { wartet: [7] });
+    S(3, 'Die return-Anweisung liefert die Adresse von z zurück und beendet die Funktion. Der Name z gilt jetzt nicht mehr. Die Variable bleibt bestehen, denn ihre Adresse geht an main. Im Modell steht sie jetzt im grünen Rahmen.', [R('main'), R('neuerZaehler', [], true), OHNE([o1(0, true)])], { wartet: [7], rueck: 'die Adresse der Variable, die z hieß', schild: 'zurück zu Zeile 7' });
+    S(7, 'Der Aufruf hat als Wert die Adresse. Die kurze Variablendeklaration legt sie in a ab. a zeigt auf die Variable, die im ersten Aufruf z hieß.', [R('main', [A(true)]), OHNE([o1(0)])]);
+    S(8, 'main ruft neuerZaehler ein zweites Mal auf. Wieder entsteht ein Rahmen für die Funktion.', [R('main', [A()]), R('neuerZaehler'), OHNE([o1(0)])], { schild: 'Aufruf' });
+    S(2, 'Die Deklaration läuft noch einmal und erzeugt eine neue Variable z. Mit der Variable aus dem ersten Aufruf hat sie nichts zu tun.', [R('main', [A()]), R('neuerZaehler', [V('z', 0, NEU)]), OHNE([o1(0)])], { wartet: [8] });
+    S(3, 'Die return-Anweisung liefert die Adresse der zweiten Variable zurück. Auch sie steht jetzt im grünen Rahmen.', [R('main', [A()]), R('neuerZaehler', [], true), OHNE([o1(0), o2(0, true)])], { wartet: [8], rueck: 'die Adresse der Variable, die z hieß', schild: 'zurück zu Zeile 8' });
+    S(8, 'b bekommt die Adresse der zweiten Variable. a und b zeigen auf zwei verschiedene Variablen.', [R('main', [A(), B(true)]), OHNE([o1(0), o2(0)])]);
+    S(9, '*a steht für die Variable, auf die a zeigt. Die Anweisung *a++ erhöht sie um 1. Die zweite Variable bleibt 0.', [R('main', [A(), B()]), OHNE([o1(1, true), o2(0)])]);
+    S(10, 'Die gleiche Anweisung erhöht die erste Variable noch einmal, auf 2.', [R('main', [A(), B()]), OHNE([o1(2, true), o2(0)])]);
+    aus.push('2 0');
+    S(11, 'fmt.Println gibt die Werte der zwei Variablen aus: 2 und 0.', [R('main', [A(), B()]), OHNE([o1(2), o2(0)])]);
+    aus.push('false');
+    S(12, 'a == b vergleicht die zwei Adressen. Sie sind verschieden, denn a und b zeigen auf zwei Variablen. Das Ergebnis ist false.', [R('main', [A(), B()]), OHNE([o1(2), o2(0)])]);
+    S(13, 'main ist zu Ende. Mit a und b verschwinden die letzten Zeiger auf die zwei Variablen. Was dann mit ihnen geschieht, zeigt Schritt 2.', [R('main', [], true)]);
+  });
+
+  const ZEILEN_L = F_ZAEHLER.concat(['', 'func main() {', V4 + 'x := 8', V4 + 'var p, q *int', V4 + 'p = neuerZaehler()', V4 + 'q = p', V4 + '*q = 5', V4 + 'fmt.Println(*p)', V4 + 'p = &x', V4 + 'q = nil', V4 + 'fmt.Println(*p)', '}']);
+  const BAU_L = () => ablauf((S, aus) => {
+    const ZT = 'der Variable aus neuerZaehler';
+    const o = (w, n, neu, text) => V('hieß z', w, { id: 'z1', neu: !!neu, notiz: text || zeigerZahl(n), tot: n === 0 && !text });
+    const X = neu => V('x', 8, { neu: !!neu });
+    const N = (n, neu) => V(n, 'nil', { neu: !!neu }), ZO = (n, neu) => Z(n, 'ohne.z1', ZT, neu);
+    S(6, 'Das Programm beginnt mit main.', [R('main')]);
+    S(7, 'main bekommt die Variable x mit dem Wert 8.', [R('main', [X(true)])]);
+    S(8, 'main bekommt zwei Zeiger p und q vom Typ *int. Beide haben den Null-Wert nil.', [R('main', [X(), N('p', true), N('q', true)])]);
+    S(9, 'Rechts vom = steht der Aufruf neuerZaehler(). Im Modell entsteht der Rahmen der Funktion.', [R('main', [X(), N('p'), N('q')]), R('neuerZaehler')], { schild: 'Aufruf' });
+    S(2, 'neuerZaehler bekommt die lokale Variable z mit dem Wert 0. Hier beginnt die Lebenszeit dieser Variable.', [R('main', [X(), N('p'), N('q')]), R('neuerZaehler', [V('z', 0, NEU)])], { wartet: [9] });
+    S(3, 'Die return-Anweisung liefert die Adresse von z zurück. Der Gültigkeitsbereich des Namens z ist zu Ende. Die Lebenszeit der Variable geht weiter, denn ihre Adresse ist unterwegs zu main.', [R('main', [X(), N('p'), N('q')]), R('neuerZaehler', [], true), OHNE([o(0, 0, true, 'ihre Adresse ist unterwegs zu main')])], { wartet: [9], rueck: 'die Adresse der Variable, die z hieß', schild: 'zurück zu Zeile 9' });
+    S(9, 'Die Zuweisung legt die Adresse in p ab. Ein Zeiger zeigt jetzt auf die Variable.', [R('main', [X(), ZO('p', true), N('q')]), OHNE([o(0, 1)])]);
+    S(10, 'Die Zuweisung q = p kopiert die Adresse aus p nach q. Die Variable selbst wird nicht kopiert. Jetzt zeigen zwei Zeiger auf dieselbe Variable.', [R('main', [X(), ZO('p'), ZO('q', true)]), OHNE([o(0, 2)])]);
+    S(11, '*q steht für die Variable, auf die q zeigt. Sie bekommt den Wert 5.', [R('main', [X(), ZO('p'), ZO('q')]), OHNE([o(5, 2, true)])]);
+    aus.push('5');
+    S(12, '*p liefert den Wert derselben Variable, denn p und q enthalten die gleiche Adresse. fmt.Println gibt 5 aus.', [R('main', [X(), ZO('p'), ZO('q')]), OHNE([o(5, 2)])]);
+    S(13, 'p bekommt die Adresse von x. Die alte Adresse in p ist überschrieben. Auf die Variable aus neuerZaehler zeigt nur noch q.', [R('main', [X(), Z('p', 'main.x', 'x', true), ZO('q')]), OHNE([o(5, 1)])]);
+    S(14, 'q bekommt den Wert nil. Jetzt enthält kein Zeiger mehr die Adresse der Variable, und ihr Name gilt längst nicht mehr. Die Variable ist unerreichbar. Ihre Lebenszeit ist zu Ende, und Go gibt ihren Speicherplatz frei.', [R('main', [X(), Z('p', 'main.x', 'x'), N('q', true)]), OHNE([o(5, 0)])]);
+    aus.push('8');
+    S(15, 'p zeigt auf x. fmt.Println gibt den Wert von x aus: 8. Die Variable aus neuerZaehler gibt es nicht mehr.', [R('main', [X(), Z('p', 'main.x', 'x'), N('q')])]);
+    S(16, 'main ist zu Ende.', [R('main', [], true)]);
+  });
+
+  const ZEILEN_N = ['func main() {', V4 + 'p := new(int)', V4 + 'fmt.Println(*p)', V4 + '*p = 15', V4 + 'fmt.Println(*p)', V4 + 'fmt.Println(new(int) == new(int))', '}'];
+  const BAU_N = () => ablauf((S, aus) => {
+    const ZT = 'der anonymen Variable';
+    const o = (w, neu) => V('int, ohne Namen', w, { id: 'n1', neu: !!neu, notiz: zeigerZahl(1) });
+    const P = neu => Z('p', 'ohne.n1', ZT, neu);
+    S(1, 'Das Programm beginnt mit main.', [R('main')]);
+    S(2, 'new(int) erzeugt eine neue int-Variable, gibt ihr den Null-Wert 0 und liefert ihre Adresse zurück. Die Variable hat keinen Namen. p bekommt die Adresse und hat den Typ *int.', [R('main', [P(true)]), OHNE([o(0, true)])]);
+    aus.push('0');
+    S(3, '*p steht für die anonyme Variable. fmt.Println gibt ihren Wert aus: 0.', [R('main', [P()]), OHNE([o(0)])]);
+    S(4, 'Die Zuweisung geht an die Variable, auf die p zeigt. Sie bekommt den Wert 15.', [R('main', [P()]), OHNE([o(15, true)])]);
+    aus.push('15');
+    S(5, 'fmt.Println gibt den neuen Wert aus: 15.', [R('main', [P()]), OHNE([o(15)])]);
+    aus.push('false');
+    S(6, 'Jeder der zwei Aufrufe von new erzeugt eine eigene Variable mit einer eigenen Adresse. Der Vergleich der zwei Adressen ergibt false. Das Programm legt keine der beiden Adressen in einem Zeiger ab. Beide Variablen sind deshalb sofort wieder unerreichbar.',
+      [R('main', [P()]), OHNE([o(15), V('int, ohne Namen', 0, { id: 'n2', notiz: zeigerZahl(0), tot: true }), V('int, ohne Namen', 0, { id: 'n3', notiz: zeigerZahl(0), tot: true })])]);
+    S(7, 'main ist zu Ende.', [R('main', [], true)]);
+  });
+  const ABL = {
+    r: { programme: [{ name: 'zwei Zähler', zeilen: ZEILEN_R, bau: BAU_R }], p: 0, k: 0 },
+    l: { programme: [{ name: 'Lebenszeit', zeilen: ZEILEN_L, bau: BAU_L }], p: 0, k: 0 },
+    n: { programme: [{ name: 'new', zeilen: ZEILEN_N, bau: BAU_N }], p: 0, k: 0 }
+  };
+  const schritte = P => P.s || (P.s = P.bau());
+  function variableHtml(v, rahmen) {
+    return '<div class="variable' + (v.tot ? ' tot' : '') + '"><div class="kasten' + (v.neu ? ' neu' : '') + (v.ziel ? ' zeiger' : '') + '" data-var="' + esc(rahmen + '.' + (v.id || v.n)) + '"' + (v.ziel ? ' data-ziel="' + esc(v.ziel) + '"' : '') + '><span>' + esc(v.n) + '</span><b>' + esc(v.w) + '</b></div>' +
+      (v.notiz ? '<span class="notiz">' + esc(v.notiz) + '</span>' : '') + '</div>';
+  }
+  // Die Pfeile: von jedem Zeiger mit Ziel zu seiner Variable. Die Maße kommen aus dem Browser, deshalb zeichnet die Seite sie nach jedem Schritt,
+  // nach dem Wechsel des Reiters und nach einer Änderung der Fensterbreite neu. In einem versteckten Reiter sind alle Maße 0.
+  function zeichnePfeile(id) {
+    const bild = el(id + '-bild'), svg = el(id + '-pfeile'), f = svg.parentNode.getBoundingClientRect();
+    let h = '';
+    if (f.width > 0) {
+      bild.querySelectorAll('[data-ziel]').forEach(q => {
+        const z = bild.querySelector('[data-var="' + q.dataset.ziel + '"]');
+        if (!z) return;
+        const a = q.getBoundingClientRect(), b = z.getBoundingClientRect();
+        const ay = a.top + a.height / 2 - f.top, by = b.top + b.height / 2 - f.top;
+        const ueber = Math.min(a.right, b.right) - Math.max(a.left, b.left);        // liegen die zwei Kästen übereinander?
+        let d;
+        if (ueber > 20) {                                                           // übereinander: Bogen rechts an beiden vorbei
+          const x1 = a.right - f.left, x2 = b.right - f.left + 3, xb = Math.max(x1, x2) + 34;
+          d = 'M' + x1 + ',' + ay + ' C' + xb + ',' + ay + ' ' + xb + ',' + by + ' ' + x2 + ',' + by;
+        } else if (a.left > b.right) {                                              // der Zeiger steht rechts von seinem Ziel
+          const x1 = a.left - f.left, x2 = b.right - f.left + 3, m = (x1 - x2) / 2;
+          d = 'M' + x1 + ',' + ay + ' C' + (x1 - m) + ',' + ay + ' ' + (x2 + m) + ',' + by + ' ' + x2 + ',' + by;
+        } else {                                                                    // der Zeiger steht links von seinem Ziel
+          const x1 = a.right - f.left, x2 = b.left - f.left - 3, m = (x2 - x1) / 2;
+          d = 'M' + x1 + ',' + ay + ' C' + (x1 + m) + ',' + ay + ' ' + (x2 - m) + ',' + by + ' ' + x2 + ',' + by;
+        }
+        h += '<path class="linie" d="' + d + '" marker-end="url(#' + id + '-spitze)"/>';
+      });
+    }
+    svg.innerHTML = h ? '<defs><marker id="' + id + '-spitze" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b45309"/></marker></defs>' + h : '';
+  }
+  // Die Funktionen stehen links, der grüne Rahmen rechts daneben. So laufen die Pfeile von links nach rechts.
+  function rahmenHtml(r) {
+    if (r.name === 'ohne') return '<div class="rahmen ohne"><h4>Variablen ohne gültigen Namen</h4>' + r.vars.map(v => variableHtml(v, r.name)).join('') + '</div>';
+    return '<div class="rahmen' + (r.weg ? ' weg' : '') + '"><h4>Funktion <code>' + esc(r.name) + '</code>' + (r.weg ? ', beendet' : '') + '</h4>' +
+      (r.vars.length ? r.vars.map(v => variableHtml(v, r.name)).join('') : '<span class="leer">' + (r.weg ? 'Ihre Namen gelten nicht mehr.' : 'keine Variablen') + '</span>') + '</div>';
+  }
+  function zeigeAblauf(id) {
+    const A = ABL[id], P = A.programme[A.p], s = schritte(P), e = s[A.k];
+    const war = s.slice(0, A.k).map(x => x.z);
+    el(id + '-programm').innerHTML = liste(P.zeilen.map((t, i) => {
+      const hier = i + 1 === e.z;
+      return { html: esc(t) + (hier && e.schild ? '<span class="marke offen">' + esc(e.schild) + '</span>' : ''),
+        k: hier ? 'aktuell' : e.wartet.indexOf(i + 1) >= 0 ? 'wartet' : war.indexOf(i + 1) >= 0 ? 'war' : '' };
+    }));
+    el(id + '-bild').innerHTML = e.r.map(rahmenHtml).join('');
+    if (el(id + '-rueck')) el(id + '-rueck').innerHTML = e.rueck ? '<div class="rueckgabe"><span>Rückgabe</span>' + esc(e.rueck) + '</div>' : '';
+    el(id + '-text').innerHTML = '<p><strong>Zeile ' + e.z + ':</strong> ' + esc(e.t) + '</p>';
+    el(id + '-ausgabe').textContent = e.a;
+    el(id + '-weiter').disabled = A.k === s.length - 1;
+    el(id + '-zurueck').disabled = A.k === 0;
+    zeichnePfeile(id);
+  }
+  function tuAblauf(id, was) {
+    const A = ABL[id], n = schritte(A.programme[A.p]).length;
+    if (was === 'weiter' && A.k < n - 1) A.k++;
+    else if (was === 'zurueck' && A.k > 0) A.k--;
+    else if (was === 'vorn') A.k = 0;
+    zeigeAblauf(id);
+  }
+  const wertText = v => String(v.w) + (v.ziel ? ' (Zeiger, im Modell ein Pfeil zu ' + (v.zt === 'x' ? 'x im Rahmen von main' : v.zt + ' im grünen Rahmen') + ')' : '') + (v.notiz ? ' (darunter steht: ' + v.notiz + ')' : '') + (v.neu ? ' (gelb, eben entstanden oder geändert)' : '');
+  const nummeriert = zeilen => zeilen.map((t, i) => (i + 1) + ': ' + t.trim()).filter(t => !/^\d+: $/.test(t)).join(' | ');
+  function ablaufStand(id) {
+    const A = ABL[id], P = A.programme[A.p], s = schritte(P), e = s[A.k], ende = s[s.length - 1];
+    return ['Die Demo zeigt ein einziges Programm.',
+      'Das Programm hat diese Zeilen, ohne package und import: ' + nummeriert(P.zeilen),
+      'Der Lauf steht bei Zeile ' + e.z + ', auf der Seite gelb markiert. Das ist Schritt ' + (A.k + 1) + ' von ' + s.length + ' dieses Programms.' + (e.schild ? ' Hinter der Zeile steht das Schild „' + e.schild + '“.' : '') +
+        (e.wartet.length ? ' Mit einem blauen Strich markiert ist Zeile ' + e.wartet.join(', ') + ': Dort wartet main auf das Ende des Aufrufs.' : ''),
+      'Zu diesem Schritt sagt die Seite: ' + e.t,
+      'Die Rahmen des Modells: ' + e.r.map(r => r.name === 'ohne' ? 'grüner Rahmen „Variablen ohne gültigen Namen“ mit ' + r.vars.map(v => 'Kasten „' + v.n + '“ = ' + wertText(v)).join(', ')
+        : r.weg ? 'Funktion ' + r.name + ', gestrichelt, eben beendet' : 'Funktion ' + r.name + (r.vars.length ? ' mit ' + r.vars.map(v => v.n + ' = ' + wertText(v)).join(', ') : ' ohne Variablen')).join(' ; ') + '.',
+      'Adressen als Zahlen zeigt die Demo nicht. Im Kasten eines Zeigers steht „Adresse“, „Adresse von x“ oder nil.',
+      e.rueck ? 'Der Kasten „Rückgabe“ zeigt: ' + e.rueck + '.' : 'Der Kasten „Rückgabe“ ist nicht zu sehen.',
+      e.a ? 'Die Ausgabe zeigt: ' + e.a.split(NL).join(' ; ') + '.' : 'Die Ausgabe ist noch leer.',
+      A.k === s.length - 1 ? 'Der Lauf ist zu Ende.' : 'Der Lauf ist noch nicht zu Ende. Am Ende gibt das Programm aus: ' + ende.a.split(NL).join(' ; ') + '.',
+      'Das Programm lässt sich hier nicht ändern. Handgriffe: „Nächster Schritt“, „Einen Schritt zurück“, „Von vorn“.'];
+  }
+
+  // ---------- Reiter ----------
+  // Jede Stufe hat eine eigene Adresse, zum Beispiel …interaktiv.html#lebenszeit
+  const ANKER = ['stand', 'worum', 'rueckgabe', 'lebenszeit', 'new', 'quiz', 'ausprobieren', 'kurstext'];
+  const LAUF = { 2: 'r', 3: 'l', 4: 'n' };
+  let aktuell = 0;                                                     // Nummer der sichtbaren Stufe
+  function zeigeStufe(nummer, nachOben) {
+    const gewechselt = nummer !== aktuell;
+    aktuell = nummer;
+    if (gewechselt) Kurslotse.schrittGewechselt();                     // die Antworten gehören zum Schritt davor
+    document.querySelectorAll('.stufe').forEach(s => s.classList.toggle('active', s.id === 'stufe-' + nummer));
+    document.querySelectorAll('.tab').forEach(k => k.classList.toggle('active', Number(k.dataset.stufe) === nummer));
+    if (LAUF[nummer]) zeichnePfeile(LAUF[nummer]);                     // erst jetzt hat die Stufe Maße
+    if (nachOben) {
+      history.replaceState(null, '', '#' + ANKER[nummer]);
+      (function () { const r = document.querySelector('.tabs'); if (r && r.getBoundingClientRect().top < 0) r.scrollIntoView({ behavior: 'smooth', block: 'start' }); })();
+    }
+  }
+  const stufeAusAdresse = () => Math.max(0, ANKER.indexOf(location.hash.slice(1)));
+  window.addEventListener('hashchange', () => zeigeStufe(stufeAusAdresse(), false));
+  window.addEventListener('resize', () => { if (LAUF[aktuell]) zeichnePfeile(LAUF[aktuell]); });
+  window.addEventListener('load', () => { if (LAUF[aktuell]) zeichnePfeile(LAUF[aktuell]); });
+
+  // ---------- Bedienung ----------
+  document.addEventListener('click', ev => {
+    const t = ev.target;
+    let k;
+    if ((k = t.closest('[data-stufe], [data-gehe]'))) {
+      zeigeStufe(Number(k.dataset.stufe !== undefined ? k.dataset.stufe : k.dataset.gehe), true);
+      return;
+    }
+    if ((k = t.closest('[data-abl]'))) tuAblauf(k.dataset.abl, k.dataset.tu);
+    else return;
+    Kurslotse.standGeaendert();
+  });
+
+  // ---------- Schritt 5: selbst ausprobieren ----------
+  // Eingerückt mit einem Tabulator wie im Editor. Was Go 1.26.10 ausgibt.
+  const GO = zeilen => 'package main' + NL + NL + 'import "fmt"' + NL + NL + zeilen.map(z => z.replace(/^( {4})+/, m => TAB.repeat(m.length / 4)) + NL).join('');
+  const LITERAL = 'punkte := [6]int{18, 25, 9, 30, 22, 14}';
+  const ZAEHLEN = [V4 + 'for _, p := range punkte {', V4 + V4 + 'if p >= 15 {', V4 + V4 + V4 + '*bestanden++', V4 + V4 + '} else {', V4 + V4 + V4 + '*offen++', V4 + V4 + '}', V4 + '}', V4 + 'fmt.Println("bestanden:", *bestanden)', V4 + 'fmt.Println("nicht bestanden:", *offen)'];
+  const probe = Ausprobieren.einrichten({
+    ziel: el('werkstatt'),
+    reiter: document.querySelector('.tab[data-stufe="6"]'),
+    fassungen: [
+      { name: 'Zwei Zähler', code: GO(F_ZAEHLER.concat(['', 'func main() {', V4 + LITERAL, V4 + 'bestanden := neuerZaehler()', V4 + 'offen := neuerZaehler()'], ZAEHLEN, [V4 + 'fmt.Println(bestanden == offen)', '}'])),
+        ergebnis: { ausgabe: 'bestanden: 4' + NL + 'nicht bestanden: 2' + NL + 'false' + NL } },
+      { name: 'Zähler mit new', code: GO(['func main() {', V4 + LITERAL, V4 + 'bestanden := new(int)', V4 + 'offen := new(int)'].concat(ZAEHLEN, ['}'])),
+        ergebnis: { ausgabe: 'bestanden: 4' + NL + 'nicht bestanden: 2' + NL } },
+      { name: 'Ein Zähler, zwei Zeiger', code: GO(F_ZAEHLER.concat(['', 'func main() {', V4 + 'a := neuerZaehler()', V4 + 'b := a', V4 + '*a++', V4 + '*b++', V4 + 'fmt.Println(*a, *b)', V4 + 'fmt.Println(a == b)', '}'])),
+        ergebnis: { ausgabe: '2 2' + NL + 'true' + NL } }
+    ],
+    beiAenderung: () => { if (aktuell === 6) Kurslotse.standGeaendert(); }
+  });
+
+  // ---------- Schritt 4: Quiz ----------
+  // f: Frage, c: Code zur Frage, a: Antworten, r: Index der richtigen Antwort, l: Begründung. Ausgaben aus Läufen mit Go 1.26.10.
+  const F_NEU = 'func neu() *int {' + NL + V4 + 'v := 3' + NL + V4 + 'return &v' + NL + '}' + NL + NL;
+  const FRAGEN = [
+    { f: 'Was gibt das Programm aus?', c: F_NEU + 'func main() {' + NL + V4 + 'a := neu()' + NL + V4 + 'b := neu()' + NL + V4 + '*a = *a + *b' + NL + V4 + 'fmt.Println(*a, *b)' + NL + '}', a: ['6 6', '6 3', '3 3', 'Go übersetzt das Programm nicht.'], r: 1,
+      l: 'Die zwei Aufrufe erzeugen zwei Variablen mit dem Wert 3. Die Zuweisung ändert nur die Variable, auf die a zeigt: 3 + 3 ergibt 6. Die zweite Variable bleibt 3.' },
+    { f: 'Was gibt das Programm mit der Funktion neu aus Frage 1 aus?', c: 'c := neu()' + NL + 'd := c' + NL + '*d = 10' + NL + 'fmt.Println(*c)', a: ['3', '10', '13', 'Das Programm bricht zur Laufzeit ab.'], r: 1,
+      l: 'd := c kopiert die Adresse. c und d zeigen auf dieselbe Variable, und *d = 10 ändert sie. *c liefert deshalb 10.' },
+    { f: 'Wann endet die Lebenszeit einer Variable?', a: ['Am Ende der Funktion, in der sie deklariert ist, in jedem Fall.', 'Sobald ihr Name nicht mehr gilt.', 'Wenn ihr Name nicht mehr gilt und kein Zeiger mehr auf sie zeigt.', 'Erst am Ende des Programms.'], r: 2,
+      l: 'Solange der Name gilt oder ein Zeiger die Adresse enthält, erreicht das Programm die Variable noch. Erst wenn beides nicht mehr zutrifft, ist sie unerreichbar, und Go gibt ihren Speicherplatz frei.' },
+    { f: 'Was gibt das Programm aus?', c: 'p := new(int)' + NL + '*p += 2' + NL + '*p *= 5' + NL + 'fmt.Println(*p)', a: ['0', '7', '10', 'Das Programm bricht zur Laufzeit ab.'], r: 2,
+      l: 'new(int) erzeugt eine Variable mit dem Null-Wert 0. *p += 2 macht daraus 2, *p *= 5 macht daraus 10. p ist nicht nil, das Programm bricht nicht ab.' },
+    { f: 'Was gibt das Programm aus?', c: 'p := new(int)' + NL + 'q := new(int)' + NL + 'r := p' + NL + 'fmt.Println(p == r, p == q)', a: ['true true', 'true false', 'false true', 'false false'], r: 1,
+      l: 'r := p kopiert die Adresse, p und r zeigen auf dieselbe Variable. Der zweite Aufruf von new hat eine andere Variable erzeugt. Dass beide Variablen den Wert 0 haben, spielt für den Vergleich der Zeiger keine Rolle.' }
+  ];
+  const Q = { wahl: [] };
+  function zeichneQuiz() {
+    el('quiz').innerHTML = FRAGEN.map((q, i) => {
+      const w = Q.wahl[i];
+      return '<div class="qfrage"><h3>Frage ' + (i + 1) + ': ' + esc(q.f) + '</h3>' + (q.c ? '<pre>' + esc(q.c) + '</pre>' : '') + '<div class="qwahl">' +
+        q.a.map((t, k) => '<button type="button" data-frage="' + i + '" data-antwort="' + k + '" class="' + (w === undefined ? '' : k === q.r ? 'richtig' : k === w ? 'falsch' : '') + '"' + (w === undefined ? '' : ' disabled') + '>' + 'ABCD'[k] + ') ' + esc(t) + '</button>').join('') + '</div>' +
+        (w === undefined ? '' : '<div class="qloesung">' + (w === q.r ? 'Richtig. ' : 'Falsch, richtig ist ' + 'ABCD'[q.r] + '. ') + esc(q.l) + '</div>') + '</div>';
+    }).join('');
+  }
+  el('quiz').addEventListener('click', ev => {
+    const k = ev.target.closest('[data-frage]');
+    if (!k || Q.wahl[k.dataset.frage] !== undefined) return;
+    Q.wahl[k.dataset.frage] = Number(k.dataset.antwort);
+    zeichneQuiz();
+    Kurslotse.standGeaendert();
+  });
+  function quizStand() {
+    const t = ['Der Schritt zeigt fünf Fragen mit je vier Antworten. Nach einem Klick auf eine Antwort steht darunter, ob sie stimmt und warum. Eine Antwort lässt sich nicht ändern, bis die Seite neu geladen wird.'];
+    FRAGEN.forEach((q, i) => {
+      const w = Q.wahl[i];
+      t.push('Frage ' + (i + 1) + ': ' + q.f + (q.c ? ' Code: ' + q.c.split(NL).map(z => z.trim()).filter(Boolean).join(' ; ') : '') + ' Antworten: ' + q.a.map((x, k) => 'ABCD'[k] + ') ' + x).join(', ') + '. ' +
+        (w === undefined ? 'Noch nicht beantwortet. Die Lösung nennt die Leiste nicht, sie gibt einen Hinweis.' : 'Gewählt: ' + 'ABCD'[w] + ', ' + (w === q.r ? 'richtig.' : 'falsch, richtig ist ' + 'ABCD'[q.r] + '.') + ' Begründung auf der Seite: ' + q.l));
+    });
+    return t;
+  }
+  zeichneQuiz();
+
+  // ---------- Kurslotse ----------
+  // Der Dialog selbst steht in kurslotse.js. Hier steht, was nur diese Seite weiß.
+  const SCHRITTE = ['Wo wir stehen', 'Worum es geht', 'Schritt 1: Zeiger als Rückgabe', 'Schritt 2: Lebenszeit', 'Schritt 3: new', 'Schritt 4: Quiz', 'Schritt 5: Selbst ausprobieren', 'Schritt 6: Bezug zum Kurstext'];
+
+  // Der Stand der Demo in Sätzen, wie ihn das Sprachmodell lesen soll
+  function stand() {
+    if (aktuell === 0) return ['Dieser Schritt hat keine Demo. Er stellt drei Fragen zum Vorwissen aus den Lektionen „Zeiger in Go“ und „Funktionen in Go“, jede mit einer aufklappbaren Auflösung.'];
+    if (aktuell === 1) return ['Dieser Schritt hat keine Demo. Der Codeblock mit neuerZaehler ist fest, in diesem Schritt lässt sich nichts ausprobieren.'];
+    if (LAUF[aktuell]) return ablaufStand(LAUF[aktuell]);
+    if (aktuell === 5) return quizStand();
+    if (aktuell === 6) return probe.stand();
+    return ['Dieser Schritt hat keine Demo. Er ordnet die Schritte der Lektion dem Kurstext zu.'];
+  }
+  // Der Stand in einer Zeile, sie steht über dem Eingabefeld des Dialogs
+  function kurz() {
+    if (LAUF[aktuell]) { const A = ABL[LAUF[aktuell]], P = A.programme[A.p]; return P.name + ', Zeile ' + schritte(P)[A.k].z; }
+    if (aktuell === 5) return Q.wahl.filter(w => w !== undefined).length + ' von ' + FRAGEN.length + ' Fragen beantwortet';
+    if (aktuell === 6) return probe.kurz();
+    return '';
+  }
+  // Die Programme der Demos stehen in Listen und nicht in pre. Die Seite liefert die Zeilen deshalb selbst, dazu die festen Codeblöcke des Schritts.
+  function zeilen() {
+    if (aktuell === 6) return probe.zeilen();
+    const fest = Array.from(el('stufe-' + aktuell).querySelectorAll('pre')).reduce((z, p) => z.concat(p.textContent.split(NL), ['']), []);
+    if (!LAUF[aktuell]) return fest;
+    const A = ABL[LAUF[aktuell]];
+    return ['Programm der Demo, mit Zeilennummern:'].concat(A.programme[A.p].zeilen.map((t, i) => (i + 1) + '  ' + t), ['', 'Feste Codeblöcke im Text des Schritts:'], fest);
+  }
+
+  ['r', 'l', 'n'].forEach(zeigeAblauf);
+  zeigeStufe(stufeAusAdresse(), false);
+  Kurslotse.einrichten({
+    titel: 'Zeiger als Rückgabe, Lebenszeit und new',
+    thema: 'Zeiger als Rückgabe, Zeiger auf eine lokale Variable, Gültigkeitsbereich, Lebenszeit, Verweis, unerreichbar, Garbage-Collector, Speicherleck, new, anonyme Variable',
+    bezug: 'Kurstext v3.0.6, Abschnitte 7.4.2 bis 7.4.6, Seiten 180–184',
+    beschreibung: '../kurslotse/kap7-funktionen-zeiger/go_k7_zeiger_rueckgabe_new_interaktiv.md',
+    reiter: () => ANKER[aktuell],
+    schritt: () => SCHRITTE[aktuell],
+    sichtbar: () => el('stufe-' + aktuell),
+    stand: stand,
+    kurz: kurz,
+    zeilen: zeilen,
+    beispiel: 'Warum gibt es die Variable z nach dem Ende von neuerZaehler noch?'
+  });
+})();
+</script>
+</body>
+</html>

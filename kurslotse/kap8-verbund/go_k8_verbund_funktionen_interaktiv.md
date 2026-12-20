@@ -144,7 +144,7 @@ Reiter: kurstext
   - 4 Kopie als Parameter, 8.2.7, Seiten 210–211: Das Programm und die drei Fälle stammen aus dem Kurstext. Die Demo gibt die Lektion dazu.
 - Unter „Wo das Thema im Kurstext noch vorkommt“ stehen diese Abschnitte:
   - Abschnitt 7.2, Seiten 169–170, Kopie des Arguments: Eine Funktion bekommt eine Kopie. Lektion: Funktionen in Go, Schritt 5.
-  - Abschnitt 7.4.2, Seite 180, Zeiger als Rückgabe: Lektion: Zeiger in Go, Schritt 4.
+  - Abschnitt 7.4.2, Seite 180, Zeiger als Rückgabe: Lektion: Zeiger als Rückgabe, Lebenszeit und new, Schritt 1.
   - Abschnitt 7.2, Seiten 169–170, wie viel kopiert wird: Lektion: Das Kopier-Problem.
 
 ### Handgriffe

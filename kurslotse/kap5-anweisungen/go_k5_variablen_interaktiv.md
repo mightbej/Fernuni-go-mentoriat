@@ -212,7 +212,7 @@ Reiter: ausprobieren
   - „Rabatt als ganze Zahl“: `rabatt := 20` bekommt den Typ `int`. Go meldet in Zeile 8 `invalid operation: preis * rabatt (mismatched types float64 and int)`.
 - Jedes Programm hat `package main`, `import "fmt"` und `func main` und kommt ohne `if` und ohne Schleife aus.
 - Im Editorlotsen lässt sich das Programm ändern und ausführen. Auf GitHub Pages zeigt der Kasten das Programm und die festgehaltene Ausgabe.
-- Unter „Nächste Schritte“: die nächste Lektion „Konstanten“, die Vertiefung „Variablendeklaration in Go“, die Lektion „Bezeichner und Schlüsselwörter in Go“ und der „Selbsttest zur Variablendeklaration“.
+- Unter „Nächste Schritte“: die nächste Lektion „Konstanten“, die Vertiefung „Variablendeklaration in Go“, die Lektion „Bezeichner und Schlüsselwörter in Go“, die Lektion „Funktionen in Go“ aus Kapitel 7, die im Modell einen Rahmen je Funktion mit ihren lokalen Variablen zeigt, und der „Selbsttest zur Variablendeklaration“.
 
 ### Handgriffe
 

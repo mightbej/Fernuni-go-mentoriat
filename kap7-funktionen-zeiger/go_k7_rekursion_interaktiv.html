@@ -3,71 +3,119 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="abschnitt" content="7.5">
   <title>Rekursion in Go</title>
   <link rel="stylesheet" href="../stil.css">
   <style>
-    :root { --line:#e5e7eb;--muted:#4b5563;--accent:#0f766e;--blau:#1e40af;--aktiv:#fbbf24;--aktiv-bg:#fef3c7; }
-    .hero p + p { margin-top:8px;font-size:.95rem; }
-    button { border:1px solid var(--line);border-radius:8px;padding:9px 14px;font-weight:600;cursor:pointer;font-size:.95rem;background:#f3f4f6;color:#111827;font-family:inherit; }
-    button:hover { background:#e5e7eb; }
-    button.haupt { background:var(--accent);color:#fff;border-color:var(--accent); }
-    button.haupt:hover { background:#0d5f59; }
-    button.gewaehlt { border-color:var(--accent);background:#ecfdf5; }
-    button:disabled { opacity:.5;cursor:default; }
-    button:focus-visible, a:focus-visible { outline:2px solid var(--accent);outline-offset:2px; }
-    button.code { font-family:Consolas,"Courier New",monospace;text-align:left; }
-    .zeile { display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0; }
-    .spalte { display:flex;flex-direction:column;gap:6px;align-items:flex-start;margin:10px 0; }
-    li { margin:6px 0; }
-    pre.code-block { margin:12px 0;line-height:1.5; }
+    :root { --bg:#f7f9fc;--card:#fff;--text:#1f2937;--muted:#4b5563;--line:#e5e7eb;--accent:#0f766e;--an:#0f766e;--an-bg:#d1fae5;--neu:#1e40af;--neu-bg:#dbeafe;--rot:#dc2626;--highlight:#fef3c7;--aktiv:#fbbf24; }
+    .container { max-width:1200px; }
+    .hero p { opacity:.96; }
+    h3 { margin:18px 0 8px; }
+    code { color:inherit;font-family:Consolas,"Courier New",monospace;font-size:.92rem; }
+    pre { margin:10px 0;background:#1e293b;color:#e2e8f0;border-radius:8px;padding:14px;font-family:Consolas,monospace;font-size:.95rem;line-height:1.5;white-space:pre;overflow-x:auto; }
     .hinweis { margin:12px 0; }
     .frage { border-left:4px solid #1e40af;background:#eff6ff;border-radius:8px;padding:12px 14px;margin:12px 0; }
     .frage ol { margin:6px 0 0; }
-    .auskunft { border-left:4px solid var(--accent);background:#f0fdfa;border-radius:8px;padding:12px 14px;margin:12px 0;min-height:3.2em; }
-    .auskunft.fehler { border-left-color:#b91c1c;background:#fef2f2; }
-    .auskunft p { margin:0 0 8px; } .auskunft p:last-child { margin-bottom:0; }
-    table.text td, table.text th { font-size:.95rem; }
-    .konsole { background:#111827;color:#f9fafb;border-radius:8px;padding:10px 14px;font-family:Consolas,"Courier New",monospace;white-space:pre-wrap;min-height:1.6em; }
+    .frage li { margin:6px 0; }
+    button { border:1px solid var(--line);border-radius:8px;padding:9px 14px;font-weight:600;cursor:pointer;font-size:.95rem;background:#f3f4f6;color:#111827;font-family:inherit; }
+    button:hover { background:#e5e7eb; }
+    button.aktiv { background:var(--accent);color:#fff;border-color:var(--accent); }
+    button.wahl.gewaehlt { background:var(--an-bg);border-color:var(--an); }
+    button:disabled { opacity:.5;cursor:default; }
+    button.code { font-family:Consolas,monospace;white-space:pre;text-align:left; }
+    button:focus-visible,a:focus-visible { outline:2px solid var(--accent);outline-offset:2px; }
+    .zeile { display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0; }
+    .tabellenrahmen { overflow-x:auto; }
+    table.text { margin:12px 0;font-size:.95rem; }
+    table.text th,table.text td { vertical-align:top; }
+    table.text th { font-weight:600; }
+    table.text td code { white-space:nowrap; }
+    table.zahlen td,table.zahlen th { text-align:center; }
+    table.zahlen td:first-child,table.zahlen th:first-child { text-align:left; }
+    .legende { color:var(--muted);font-size:.88rem;margin-top:8px; }
+    .konsole { background:#111827;color:#f9fafb;border-radius:8px;padding:10px 14px;font-family:Consolas,"Courier New",monospace;white-space:pre;overflow-x:auto;min-height:1.6em;margin:8px 0; }
+    .unterschrift { font-weight:600;margin:10px 0 0; }
+    .auskunft { border-left:4px solid var(--accent);background:#f0fdfa;border-radius:8px;padding:12px 14px;margin:12px 0; }
+    .auskunft p { margin:0 0 6px; } .auskunft p:last-child { margin-bottom:0; }
+    .feld { display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:12px 0;padding:12px 14px;background:#f8fafc;border:1px solid var(--line);border-radius:8px;font-size:.95rem; }
+    .feld .was { color:var(--muted); }
+    .feld .wie { font-family:Consolas,"Courier New",monospace;font-weight:600;white-space:pre-wrap;overflow-wrap:anywhere; }
+    .feld .wie.fehler { color:#b91c1c; }
+
+    /* Demo im Einzelschritt: links das Programm, rechts Knöpfe, Satz und Ausgabe, darunter über die ganze Breite die Rahmen der Aufrufe */
+    .demo { display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:4px 16px;align-items:start;margin:12px 0; }
+    .demo > div > :first-child { margin-top:0; }
+    .demo .breit { grid-column:1 / -1; }
+
+    /* Programm mit Zeilennummern. Grüner Strich: schon gelaufen. Gelb: hier steht der Lauf. Blauer Strich: Hier wartet ein Aufruf auf das Ende eines anderen. */
+    .programm { margin:0;background:#1e293b;border-radius:8px;padding:10px 0;font-family:Consolas,"Courier New",monospace;font-size:.98rem;line-height:1.6;list-style:none;overflow-x:auto; }
+    .programm li { margin:0;padding:1px 14px 1px 0;color:#e2e8f0;border-left:4px solid transparent;white-space:pre;min-height:1.6em; }
+    .programm li .nr { display:inline-block;width:2.6em;padding-right:.9em;text-align:right;color:#64748b;user-select:none; }
+    .programm li.war { border-left-color:#34d399; }
+    .programm li.wartet { border-left-color:#60a5fa;background:#1e3a5f; }
+    .programm li.aktuell { background:#334155;border-left-color:var(--aktiv);font-weight:700; }
+    .programm .marke { display:inline-block;margin-left:1.2em;padding:0 8px;border-radius:999px;font-size:.82rem;font-weight:700;line-height:1.6;font-family:"Segoe UI",system-ui,sans-serif; }
+    .programm .marke.wahr { background:#bbf7d0;color:#14532d; }
+    .programm .marke.falsch { background:#fecaca;color:#7f1d1d; }
+    .programm .marke.offen { background:#475569;color:#e2e8f0; }
+
+    /* Im Modell hat jeder Aufruf, der noch nicht zu Ende ist, einen Rahmen mit seinen Variablen */
+    .rahmenreihe { display:flex;flex-wrap:wrap;gap:10px;margin:12px 0;align-items:flex-start; }
+    .rahmen { border:2px solid #94a3b8;border-radius:10px;padding:8px 12px 10px;background:#f8fafc;min-width:150px;max-width:100%; }
+    .demo .breit .rahmen { flex:1 1 118px;min-width:118px;max-width:230px;padding:8px 10px 10px; }
+    .rahmen.wartend { border-color:#60a5fa;background:#eff6ff; }
+    .rahmen.weg { border-style:dashed;opacity:.6; }
+    .rahmen h4 { margin:0 0 4px;font-size:.95rem;color:var(--muted);font-weight:600; }
+    .rahmen h4 code { color:#111827; }
+    .rahmen .status { display:block;font-size:.84rem;color:#1e40af;font-weight:600;margin-bottom:4px; }
+    .rahmen .status.laeuft { color:#92400e; }
+    .rahmen .leer { color:var(--muted);font-size:.9rem; }
+    .rahmen .variable { display:flex;flex-wrap:wrap;gap:6px;align-items:flex-end;margin:6px 0; }
+    .rahmen .kasten { min-width:70px;display:flex;justify-content:space-between;gap:14px;background:#fff;border:2px solid var(--neu);border-radius:8px;padding:6px 10px;font-family:Consolas,"Courier New",monospace;font-size:1rem; }
+    .rahmen .kasten.neu { background:var(--highlight);border-color:var(--aktiv); }
+    .rueckgabe { border:2px dashed var(--accent);border-radius:8px;padding:8px 12px;margin:10px 0;background:#f0fdfa;font-family:Consolas,"Courier New",monospace;font-weight:600; }
+    .rueckgabe span { font-family:"Segoe UI",system-ui,sans-serif;font-weight:400;color:var(--muted);margin-right:8px; }
+
+    /* Schritt 4: der Baum der Aufrufe als eingerückte Zeilen */
+    .baum { background:#f8fafc;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-family:Consolas,"Courier New",monospace;font-size:.95rem;line-height:1.45;white-space:pre;overflow-x:auto;margin:12px 0; }
+
+    /* Schritt 5: drei Stangen, die Scheiben liegen als Balken übereinander */
+    .hanoi { display:flex;gap:12px;margin:12px 0 0;align-items:flex-end; }
+    .hanoi.namen { margin:0 0 12px; }
+    .stange { flex:1;min-width:70px;max-width:220px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-height:132px;border-bottom:5px solid #475569;padding-bottom:2px;position:relative; }
+    .stange::before { content:"";position:absolute;bottom:0;top:8px;width:6px;background:#cbd5e1;border-radius:3px;z-index:0; }
+    .stange .scheibe { height:22px;border-radius:6px;margin-top:3px;background:var(--neu);color:#fff;font-weight:700;font-size:.85rem;text-align:center;line-height:22px;z-index:1; }
+    .stange .scheibe.neu { background:#b45309; }
+    .stangenname { flex:1;min-width:70px;max-width:220px;text-align:center;font-weight:600;color:var(--muted); }
+
+    /* Quiz */
+    .qfrage { border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:12px 0;background:#fff; }
+    .qfrage h3 { margin:0 0 8px;font-size:1rem; }
+    .qwahl { display:grid;gap:6px; }
+    .qwahl button { text-align:left;font-weight:400; }
+    .qwahl button.richtig { background:var(--an-bg);border-color:var(--an); }
+    .qwahl button.falsch { background:#fef2f2;border-color:var(--rot); }
+    .qloesung { margin-top:8px;padding:8px 12px;border-radius:8px;background:#f8fafc;border-left:4px solid var(--accent); }
+    @media (max-width:800px) {
+      .demo { grid-template-columns:minmax(0,1fr); }
+    }
+    @media (max-width:600px) {
+      table.text th,table.text td { padding:6px 6px; }
+      .feld { grid-template-columns:1fr;gap:2px; }
+      .feld .was { margin-top:6px; }
+      .programm { font-size:.9rem; }
+      .programm li .nr { width:2em;padding-right:.6em; }
+      .programm .marke { margin-left:.6em; }
+    }
 
     /* Reiter und Stufen: sichtbar ist immer nur eine Stufe */
     .tabs { display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px; }
     .tab:hover { background:#ecfdf5; }
-    .tab.active { border-color:var(--accent); }
+    .tab.active { background:var(--accent);color:#fff;border-color:var(--accent); }
     .stufe { display:none; }
     .stufe.active { display:block; }
-    .schritte { justify-content:space-between;margin:0 0 24px; }
-
-    /* Programm mit Zeilennummern. Gelb: Hier steht der Lauf. */
-    .programm { margin:12px 0;background:#1e293b;border-radius:8px;padding:10px 0;font-family:Consolas,"Courier New",monospace;font-size:1rem;line-height:1.7;list-style:none;overflow-x:auto; }
-    .programm li { margin:0;padding:1px 14px 1px 0;color:#e2e8f0;border-left:4px solid transparent;white-space:pre; }
-    .programm li .nr { display:inline-block;width:2.6em;padding-right:.9em;text-align:right;color:#64748b;user-select:none; }
-    .programm li.aktuell { background:#334155;border-left-color:var(--aktiv);font-weight:700; }
-
-    /* Jede Funktion, die gerade läuft, hat einen Rahmen mit ihren Variablen */
-    .rahmenreihe { display:flex;flex-wrap:wrap;gap:12px;margin:12px 0;align-items:flex-start; }
-    .rahmen { border:2px solid #94a3b8;border-radius:10px;padding:8px 12px 10px;background:#f8fafc;min-width:200px; }
-    .rahmen.weg { border-style:dashed;opacity:.6; }
-    .rahmen h4 { margin:0 0 6px;font-size:.95rem;color:var(--muted);font-weight:600; }
-    .rahmen h4 code { color:#111827; }
-    .rahmen .leer { color:var(--muted);font-size:.9rem; }
-    .kasten { display:flex;justify-content:space-between;gap:14px;align-items:center;background:#fff;border:2px solid var(--blau);border-radius:8px;padding:6px 10px;margin:6px 0;font-family:Consolas,"Courier New",monospace;font-size:1.02rem; }
-    .kasten.neu { background:var(--aktiv-bg);border-color:var(--aktiv); }
-    .kasten .feld { display:flex;gap:3px;flex-wrap:wrap; }
-    .kasten .feld span { min-width:2.1em;text-align:center;border:1px solid #cbd5e1;border-radius:5px;padding:2px 4px;background:#fff; }
-    .kasten .feld span.m { background:#d1fae5;border-color:var(--accent);font-weight:700; }
-    .kasten.tot { border-style:dashed;border-color:#9ca3af;color:var(--muted);background:#f3f4f6; }
-    .rahmen.frei { border-color:var(--accent);background:#f0fdfa; }
-    /* Türme von Hanoi: drei Stangen, die Scheiben liegen als Balken übereinander */
-    .hanoi { display:flex;gap:12px;margin:12px 0;align-items:flex-end; }
-    .stange { flex:1;min-width:90px;max-width:220px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-height:132px;border-bottom:5px solid #475569;padding-bottom:2px;position:relative; }
-    .stange::before { content:"";position:absolute;bottom:0;top:8px;width:6px;background:#cbd5e1;border-radius:3px;z-index:0; }
-    .stange .scheibe { height:22px;border-radius:6px;margin-top:3px;background:var(--blau);color:#fff;font-weight:700;font-size:.85rem;text-align:center;line-height:22px;z-index:1; }
-    .stange .scheibe.neu { background:#b45309; }
-    .stangenname { flex:1;min-width:90px;max-width:220px;text-align:center;font-weight:600;color:var(--muted); }
-    .tabellenrahmen { overflow-x:auto;margin:12px 0; }
-    .tabellenrahmen td, .tabellenrahmen th { text-align:center; }
-    .tabellenrahmen td:first-child, .tabellenrahmen th:first-child { text-align:left; }
-    .baum { background:#f8fafc;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-family:Consolas,"Courier New",monospace;font-size:.95rem;line-height:1.45;white-space:pre;overflow-x:auto;margin:12px 0; }
+    .nav { display:flex;justify-content:space-between;gap:10px;margin:6px 0 18px; }
+    .zurueck { display:inline-block;margin:4px 0 24px;color:var(--muted);font-size:.95rem; }
   </style>
 </head>
 <body>
@@ -75,535 +123,845 @@
 
   <div class="hero">
     <h1>Rekursion in Go</h1>
-    <p>Eine Funktion, die sich selbst aufruft, heißt rekursiv. Die Seite führt die rekursiven Funktionen des Kurstexts Aufruf für Aufruf aus: Fakultät, Fibonacci-Zahlen und die Türme von Hanoi.</p>
-    <p>Kurstext v3.0.6, Abschnitt 7.5, Seiten 185–193.</p>
+    <p>Eine Funktion darf sich selbst aufrufen.<br>
+    Die Lektion zeigt Aufruf für Aufruf, was dabei geschieht, warum eine solche Funktion ein Ende braucht und wann sie viel mehr rechnet als eine Schleife.<br>
+    Am Ende löst eine Funktion mit zehn Zeilen die Türme von Hanoi.</p>
   </div>
 
-  <div class="tabs">
-    <button type="button" class="tab active" data-stufe="0">Worum es geht</button>
-    <button type="button" class="tab" data-stufe="1">1 Iterativ und rekursiv</button>
-    <button type="button" class="tab" data-stufe="2">2 Endrekursion</button>
-    <button type="button" class="tab" data-stufe="3">3 Fibonacci-Zahlen</button>
-    <button type="button" class="tab" data-stufe="4">4 Türme von Hanoi</button>
-    <button type="button" class="tab" data-stufe="5">5 Terminierung</button>
-    <button type="button" class="tab" data-stufe="6">6 Bezug zum Kurstext</button>
+  <div class="tabs" id="tabs">
+    <button type="button" class="tab active" data-stufe="0">Wo wir stehen</button>
+    <button type="button" class="tab" data-stufe="1">Worum es geht</button>
+    <button type="button" class="tab" data-stufe="2">1 Eine Funktion ruft sich selbst auf</button>
+    <button type="button" class="tab" data-stufe="3">2 Rechnen auf dem Rückweg</button>
+    <button type="button" class="tab" data-stufe="4">3 Wenn die Rekursion nicht endet</button>
+    <button type="button" class="tab" data-stufe="5">4 Zwei Aufrufe: Fibonacci-Zahlen</button>
+    <button type="button" class="tab" data-stufe="6">5 Türme von Hanoi</button>
+    <button type="button" class="tab" data-stufe="7">6 Quiz</button>
+    <button type="button" class="tab" data-stufe="8">7 Selbst ausprobieren</button>
+    <button type="button" class="tab" data-stufe="9">8 Bezug zum Kurstext</button>
   </div>
 
-  <!-- ===================== Worum es geht ===================== -->
   <section class="stufe active" id="stufe-0">
-  <div class="card">
-    <h3>Worum es geht</h3>
-    <p>Funktionen lagern eine Berechnung aus. Ein Programm verwendet sie aus zwei Gründen: Es braucht die gleiche Berechnung an mehreren Stellen, und es wird durch Funktionen übersichtlich.</p>
-    <p>Eine Funktion darf andere Funktionen aufrufen, und sie darf sich selbst aufrufen. Ruft eine Funktion in ihrem Rumpf sich selbst auf, heißt das <strong>direkte Rekursion</strong>. Rekursion gliedert das Problem und weniger das Programm: Die Funktion führt eine Aufgabe auf eine kleinere Aufgabe der gleichen Art zurück.</p>
-
-    <h3>Was aus früheren Kapiteln dazugehört</h3>
-    <ul>
-      <li><strong>Abschnitt 2.6, Rekursion ohne Go:</strong> Die Lektion <a href="../kap2-grundlagen/go_k2_unterprogramme_funktionen_interaktiv.html#rekursion">Unterprogramme und Funktionen</a> zeigt in Schritt 4 eine rekursive Definition.</li>
-      <li><strong>Abschnitt 3.4, Funktionen:</strong> Jeder Aufruf hat eigene Parameter und eigene lokale Variablen. Das trägt die ganze Rekursion.</li>
-      <li><strong>Abschnitt 5.5.3.3, Fakultät mit einer Schleife:</strong> Die Fakultät kommt im Kurstext schon bei den Schleifen vor. Die Lektion <a href="../kap5-anweisungen/go_k5_for_klausel_interaktiv.html">for-Anweisung mit for-Klausel</a> gehört dazu.</li>
-      <li><strong>Abschnitt 7.1, Funktionen in Go:</strong> Die Lektion <a href="go_k7_funktionen_interaktiv.html">Funktionen in Go</a> zeigt Aufruf und Rückgabe mit Rahmen wie diese Seite.</li>
-    </ul>
-
-    <h3>Die Schritte</h3>
-    <ul>
-      <li><strong>Schritt 1:</strong> Die Fakultät als Schleife und als rekursive Funktion. Du führst <code>fakultätRek(4)</code> Aufruf für Aufruf aus.</li>
-      <li><strong>Schritt 2:</strong> Die endrekursive Funktion rechnet auf dem Hinweg und reicht das Ergebnis nur noch zurück.</li>
-      <li><strong>Schritt 3:</strong> Die rekursive Funktion für die Fibonacci-Zahlen ruft sich zweimal auf. Du zählst die Aufrufe.</li>
-      <li><strong>Schritt 4:</strong> Die Türme von Hanoi, mit einer Funktion von sieben Zeilen.</li>
-      <li><strong>Schritt 5:</strong> Wann eine Rekursion endet, und wie man das zeigt.</li>
-    </ul>
-  </div>
-  <div class="zeile schritte">
-    <button type="button" disabled>Zurück</button>
-    <button type="button" class="haupt" data-gehe="1">Weiter zu Schritt 1</button>
-  </div>
+    <div class="card">
+      <h2>Wo wir stehen</h2>
+      <p>In der Lektion <a href="go_k7_funktionen_interaktiv.html">Funktionen in Go</a> hat <code>main</code> eigene Funktionen aufgerufen: <code>note</code>, <code>summe</code> und <code>kulanz</code>.<br>
+      Jeder Aufruf hatte im Modell einen Rahmen mit eigenen Variablen.<br>
+      In dieser Lektion ruft eine Funktion sich selbst auf.<br>
+      Beantworte die drei Fragen, bevor du weitergehst.<br>
+      Fällt dir eine Antwort nicht ein, führt dich der Hinweis zum passenden Schritt.</p>
+      <div class="frage"><strong>Was du schon kennst</strong>
+        <ol>
+          <li>Die Funktion <code>zeigeNote(p int)</code> wird mit <code>zeigeNote(x)</code> aufgerufen.<br>
+          Was geschieht beim Aufruf mit dem Argument <code>x</code>?
+            <details><summary>Auflösung</summary>Der Parameter <code>p</code> entsteht als neue Variable der Funktion.<br>
+            Er bekommt eine Kopie des Werts von <code>x</code>.<br>
+            Danach sind <code>p</code> und <code>x</code> zwei getrennte Variablen.<br>
+            Das zeigen Schritt 2 und Schritt 6 der Lektion <a href="go_k7_funktionen_interaktiv.html#parameter">Funktionen in Go</a>.</details></li>
+          <li>In <code>main</code> steht die Zeile <code>n := note(18)</code>.<br>
+          Wohin kehrt das Programm zurück, wenn <code>note</code> eine return-Anweisung ausführt?
+            <details><summary>Auflösung</summary>Zu der Zeile mit dem Aufruf.<br>
+            Der Aufruf <code>note(18)</code> hat dort den Rückgabewert, und die Zeile läuft damit zu Ende: <code>n</code> bekommt den Wert.<br>
+            Das zeigt Schritt 3 der Lektion <a href="go_k7_funktionen_interaktiv.html#rueckgabe">Funktionen in Go</a>.</details></li>
+          <li>Was zeigt ein Rahmen in den Demos der Lektion zu den Funktionen?
+            <details><summary>Auflösung</summary>Eine Funktion, die gerade läuft, mit ihren Variablen.<br>
+            Der Rahmen entsteht beim Aufruf und verschwindet, wenn die Funktion zu Ende ist.<br>
+            Die Rahmen sind ein Modell: Der Rechner zeichnet keine Rahmen, er hält aber für jeden Aufruf Speicherplatz für dessen Variablen bereit.<br>
+            Das zeigt Schritt 1 der Lektion <a href="go_k7_funktionen_interaktiv.html#deklaration">Funktionen in Go</a>.</details></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" disabled>Zurück</button>
+      <button type="button" class="knopf aktiv" data-gehe="1">Weiter zu „Worum es geht“</button>
+    </div>
   </section>
 
-  <!-- ===================== Schritt 1 ===================== -->
   <section class="stufe" id="stufe-1">
-  <div class="card">
-    <h3>Schritt 1: Iterativ und rekursiv</h3>
-    <div class="frage"><strong>Erst vorhersagen, dann ausprobieren</strong>
-      <ol>
-        <li>Die Funktion <code>fakultätRek</code> ruft für <code>n</code> größer als 1 sich selbst mit <code>n-1</code> auf. Wie oft läuft die Funktion beim Aufruf <code>fakultätRek(4)</code> insgesamt?
-          <details><summary>Auflösung</summary>Viermal: mit den Argumenten 4, 3, 2 und 1.</details></li>
-      </ol>
+    <div class="card">
+      <h2>Worum es geht</h2>
+      <p>Eine Funktion darf jede Funktion aufrufen.<br>
+      <code>main</code> ruft <code>summe</code> auf, und <code>summe</code> könnte wiederum <code>note</code> aufrufen.<br>
+      Eine Funktion darf auch sich selbst aufrufen.<br>
+      Eine solche Funktion heißt <strong>rekursiv</strong>, und der Aufruf heißt <strong>rekursiver Aufruf</strong>.</p>
+      <p>Wozu das gut ist, zeigt eine Rechnung.<br>
+      Gesucht ist die Summe der Zahlen von 1 bis 4:</p>
+      <pre>Summe bis 4  =  4 + Summe bis 3
+Summe bis 3  =  3 + Summe bis 2
+Summe bis 2  =  2 + Summe bis 1
+Summe bis 1  =  1 + Summe bis 0
+Summe bis 0  =  0</pre>
+      <p>Jede Zeile führt die Aufgabe auf eine kleinere Aufgabe der gleichen Art zurück.<br>
+      Nur die letzte Zeile kennt ihr Ergebnis sofort.<br>
+      Genau so arbeitet eine rekursive Funktion: Sie erledigt einen kleinen Teil selbst und ruft für den Rest sich selbst auf, mit einem kleineren Argument.</p>
+      <p>Die Idee kennst du aus Kapitel 2.<br>
+      Die Lektion <a href="../kap2-grundlagen/go_k2_unterprogramme_funktionen_interaktiv.html#rekursion">Unterprogramme und Funktionen</a> zeigt in Schritt 4 eine rekursive Definition ohne Go.</p>
+
+      <h3>Wie die Lektion vorgeht</h3>
+      <p>Die Lektion hat sieben Schritte.<br>
+      In den Schritten 1 bis 5 probierst du zuerst etwas aus.<br>
+      Danach erklärt der Text, was du gesehen hast, und „Teste dich“ fragt es ab.</p>
+      <ul>
+        <li><strong>Schritt 1, Eine Funktion ruft sich selbst auf:</strong> <code>countdown</code> zählt herunter, und jeder Aufruf hat einen eigenen Rahmen.</li>
+        <li><strong>Schritt 2, Rechnen auf dem Rückweg:</strong> <code>summeBis</code> berechnet die Summe der Zahlen von 1 bis <code>n</code>, zuerst rekursiv, dann mit einer Schleife.</li>
+        <li><strong>Schritt 3, Wenn die Rekursion nicht endet:</strong> was eine rekursive Funktion braucht, damit sie zu einem Ende kommt.</li>
+        <li><strong>Schritt 4, Zwei Aufrufe: Fibonacci-Zahlen:</strong> eine Funktion, die sich zweimal aufruft und dabei sehr viel rechnet.</li>
+        <li><strong>Schritt 5, Türme von Hanoi:</strong> eine Aufgabe, die rekursiv kurz und mit Schleifen schwer zu lösen ist.</li>
+        <li><strong>Schritt 6, Quiz:</strong> fünf Fragen zu dieser Lektion.</li>
+        <li><strong>Schritt 7, Selbst ausprobieren:</strong> Programme, die du änderst und ausführst, dazu eine eigene rekursive Funktion.</li>
+      </ul>
+
+      <div class="hinweis">Auf dieser HTML-Seite läuft kein Go.<br>
+      Der Browser stellt nach, was das Programm tut.<br>
+      Die Programme und ihre Ausgaben sind mit Go 1.26 geprüft.<br>
+      Die Demos lassen die Zeilen <code>package main</code> und <code>import "fmt"</code> weg.</div>
     </div>
-    <p>Die Fakultät n! einer natürlichen Zahl n ≥ 1 hat zwei Definitionen:</p>
-    <ul>
-      <li><strong>Als Produkt:</strong> n! = 1 · 2 · 3 · … · n</li>
-      <li><strong>Rekursiv:</strong> 1! = 1 und (n + 1)! = (n + 1) · n!</li>
-    </ul>
-
-    <h3>Iterativ</h3>
-    <p>Aus der ersten Definition wird eine Schleife. Die Variable <code>fac</code> beginnt mit 1 und wird nacheinander mit 2, 3, … n multipliziert. Eine Funktion ohne Selbstaufruf heißt <strong>iterativ</strong>.</p>
-    <pre class="code-block">func fakultätIte(n int) int {
-    fac := 1
-    for i := 2; i &lt;= n; i++ {
-        fac = fac * i
-    }
-    return fac
-}</pre>
-
-    <h3>Rekursiv</h3>
-    <p>Aus der zweiten Definition wird eine Funktion, die sich selbst aufruft. Sie hat zwei Zweige:</p>
-    <ul>
-      <li><strong>Der kleinste Wert:</strong> Für <code>n</code> gleich 1 liefert sie 1 und ruft sich nicht mehr auf.</li>
-      <li><strong>Alle anderen Werte:</strong> Sie ruft sich mit dem Argument <code>n-1</code> auf und multipliziert das Ergebnis mit <code>n</code>.</li>
-    </ul>
-
-    <ol class="programm" id="f-programm"></ol>
-    <div class="zeile">
-      <button type="button" class="haupt" id="f-weiter">nächste Anweisung</button>
-      <button type="button" id="f-zurueck">eine Anweisung zurück</button>
-      <button type="button" id="f-vorn">von vorn</button>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="0">Zurück zu „Wo wir stehen“</button>
+      <button type="button" class="knopf aktiv" data-gehe="2">Weiter zu Schritt 1</button>
     </div>
-    <div class="rahmenreihe" id="f-bild"></div>
-    <p><strong>Ausgabe</strong></p>
-    <div class="konsole" id="f-ausgabe"></div>
-    <div class="auskunft" id="f-urteil"></div>
-    <p>Jeder Aufruf hat einen eigenen Rahmen mit einem eigenen <code>n</code>. Ein Aufruf, der auf das Ergebnis eines anderen wartet, bleibt stehen. Sein <code>n</code> muss so lange gespeichert bleiben.</p>
-
-    <h3>Was gegen dieses Beispiel spricht</h3>
-    <ul>
-      <li><strong>Speicher:</strong> Die rekursive Funktion hat keine Variablen <code>i</code> und <code>fac</code>. Sie spart trotzdem keinen Speicher, denn für jeden wartenden Aufruf bleibt ein Wert von <code>n</code> gespeichert.</li>
-      <li><strong>Tabelle:</strong> Eine Funktion für die Fakultät nimmt man in der Praxis aus einer Tabelle. Die Werte wachsen so schnell, dass nur wenige in einen Ganzzahltyp passen.</li>
-    </ul>
-  </div>
-  <div class="zeile schritte">
-    <button type="button" data-gehe="0">Zurück zu „Worum es geht“</button>
-    <button type="button" class="haupt" data-gehe="2">Weiter zu Schritt 2</button>
-  </div>
   </section>
 
-  <!-- ===================== Schritt 2 ===================== -->
   <section class="stufe" id="stufe-2">
-  <div class="card">
-    <h3>Schritt 2: Endrekursion</h3>
-    <div class="frage"><strong>Erst vorhersagen, dann ausprobieren</strong>
-      <ol>
-        <li>In <code>fakultätRek</code> steht <code>return n * fakultätRek(n-1)</code>. Was muss der Aufruf noch tun, nachdem der rekursive Aufruf sein Ergebnis geliefert hat?
-          <details><summary>Auflösung</summary>Er muss das Ergebnis mit <code>n</code> multiplizieren. Der rekursive Aufruf ist dort also nicht die letzte Operation.</details></li>
-      </ol>
-    </div>
-    <p>Eine Funktion ist <strong>endrekursiv</strong>, englisch tail recursion, wenn zwei Bedingungen erfüllt sind:</p>
-    <ul>
-      <li>Ein Aufruf ruft die Funktion höchstens einmal rekursiv auf.</li>
-      <li>Dieser rekursive Aufruf ist die letzte Operation des Aufrufs.</li>
-    </ul>
-    <p>Nach dem rekursiven Aufruf ist dann nichts mehr zu tun. Der Aufrufer gibt das Ergebnis unverändert weiter und braucht dafür keinen seiner Werte mehr. Dafür muss der letzte Aufruf das fertige Ergebnis schon in der Hand haben.</p>
-    <p>Die endrekursive Fakultät braucht eine Hilfsfunktion <code>iter</code> mit zwei Parametern: <code>k</code> zählt herunter, <code>e</code> trägt das Zwischenergebnis. Jeder Aufruf multipliziert erst <code>k</code> in das Zwischenergebnis und ruft dann <code>iter</code> mit <code>k-1</code> auf.</p>
+    <div class="card">
+      <h2>Schritt 1: Eine Funktion ruft sich selbst auf</h2>
+      <h3>Ausprobieren: Zeile für Zeile</h3>
+      <p>Die Funktion <code>countdown</code> zählt von <code>n</code> herunter und gibt am Ende „Start“ aus.<br>
+      In Zeile 6 ruft sie sich selbst auf.<br>
+      Klicke auf „Nächster Schritt“ und beobachte die Rahmen unter dem Programm.<br>
+      Achte darauf, wie viele Rahmen entstehen und welcher Wert von <code>n</code> in jedem steht.</p>
+      <div class="demo">
+        <ol class="programm" id="a-programm"></ol>
+        <div>
+          <div class="zeile">
+            <button type="button" class="aktiv" data-abl="a" data-tu="weiter" id="a-weiter">Nächster Schritt</button>
+            <button type="button" data-abl="a" data-tu="zurueck" id="a-zurueck">Einen Schritt zurück</button>
+            <button type="button" data-abl="a" data-tu="vorn">Von vorn</button>
+          </div>
+          <div class="auskunft" id="a-text"></div>
+          <p class="unterschrift">Ausgabe</p>
+          <div class="konsole" id="a-ausgabe"></div>
+        </div>
+        <div class="rahmenreihe breit" id="a-bild"></div>
+      </div>
+      <p class="legende">Gelb markiert ist die Zeile, die das Programm gerade ausführt.<br>
+      Ein grüner Strich links zeigt, dass die Zeile schon gelaufen ist.<br>
+      Ein blauer Strich zeigt eine Zeile, in der ein Aufruf auf das Ende eines anderen wartet.<br>
+      Jeder Rahmen steht für einen Aufruf, der noch nicht zu Ende ist.<br>
+      Die Rahmen stehen in der Reihenfolge der Aufrufe, der jüngste steht rechts.<br>
+      Ein blauer Rahmen wartet, ein gestrichelter gehört zu einem Aufruf, der eben zu Ende gegangen ist.</p>
 
-    <ol class="programm" id="e-programm"></ol>
-    <div class="zeile">
-      <button type="button" class="haupt" id="e-weiter">nächste Anweisung</button>
-      <button type="button" id="e-zurueck">eine Anweisung zurück</button>
-      <button type="button" id="e-vorn">von vorn</button>
-    </div>
-    <div class="rahmenreihe" id="e-bild"></div>
-    <p><strong>Ausgabe</strong></p>
-    <div class="konsole" id="e-ausgabe"></div>
-    <div class="auskunft" id="e-urteil"></div>
+      <h3>Der rekursive Aufruf</h3>
+      <p>In Zeile 6 steht im Rumpf von <code>countdown</code> der Aufruf <code>countdown(n - 1)</code>.<br>
+      Für Go ist das ein Aufruf wie jeder andere.<br>
+      Das Programm springt an den Anfang des Funktionsrumpfs, und der Parameter <code>n</code> bekommt den Wert des Arguments.<br>
+      Der Aufrufer wartet in Zeile 6, bis der Aufruf beendet ist.</p>
 
-    <h3>Der Unterschied zu Schritt 1</h3>
-    <ul>
-      <li><strong><code>fakultätRek</code> rechnet auf dem Rückweg:</strong> Erst steigt die Funktion bis <code>n</code> gleich 1 ab. Die Multiplikationen laufen danach, eine in jedem wartenden Aufruf.</li>
-      <li><strong><code>iter</code> rechnet auf dem Hinweg:</strong> Bei <code>k</code> gleich 1 steht das ganze Ergebnis in <code>e</code>. Auf dem Rückweg reicht jeder Aufruf den Wert 24 nur weiter.</li>
-    </ul>
-    <p>Das <code>else</code> nach dem <code>return</code> ist in <code>iter</code> überflüssig, weil die Funktion im if-Zweig schon endet. Im Kurstext steht es der Klarheit wegen.</p>
-  </div>
-  <div class="zeile schritte">
-    <button type="button" data-gehe="1">Zurück zu Schritt 1</button>
-    <button type="button" class="haupt" data-gehe="3">Weiter zu Schritt 3</button>
-  </div>
+      <h3>Jeder Aufruf hat ein eigenes n</h3>
+      <p>Ein Parameter entsteht bei jedem Aufruf neu.<br>
+      Das gilt auch, wenn die Funktion sich selbst aufruft.<br>
+      Beim Aufruf <code>countdown(3)</code> gibt es deshalb vier Variablen mit dem Namen <code>n</code>, eine je Aufruf, mit den Werten 3, 2, 1 und 0.<br>
+      Im Modell hat jeder Aufruf einen eigenen Rahmen.<br>
+      Solange ein Aufruf wartet, bleibt sein Rahmen mit seinem <code>n</code> stehen.<br>
+      Den Rahmen kennst du aus Schritt 1 der Lektion <a href="go_k7_funktionen_interaktiv.html#deklaration">Funktionen in Go</a>.<br>
+      Dort steht auch, was am Modell nicht wörtlich zu nehmen ist: Der Rechner zeichnet keine Rahmen, er hält für jeden Aufruf Speicherplatz bereit.</p>
+
+      <h3>Die zwei Teile einer rekursiven Funktion</h3>
+      <p>Jede rekursive Funktion hat zwei Teile:</p>
+      <ul>
+        <li><strong>Der Zweig ohne Aufruf:</strong> Für mindestens einen Wert ruft die Funktion sich nicht mehr auf.<br> Bei <code>countdown</code> ist das der Zweig für <code>n == 0</code> in Zeile 3.</li>
+        <li><strong>Der rekursive Aufruf mit einem kleineren Argument:</strong> Jeder Aufruf kommt dem Zweig ohne Aufruf näher.<br> Bei <code>countdown</code> ist das der Aufruf mit <code>n - 1</code> in Zeile 6.</li>
+      </ul>
+      <p>Die if-Anweisung entscheidet bei jedem Aufruf, welcher der beiden Teile läuft.</p>
+
+      <div class="frage"><strong>Teste dich</strong>
+        <ol>
+          <li>Wie viele Rahmen für <code>countdown</code> gibt es beim Aufruf <code>countdown(5)</code> in dem Moment, in dem „Start“ erscheint?
+            <details><summary>Auflösung</summary>Sechs, mit <code>n</code> gleich 5, 4, 3, 2, 1 und 0.<br>
+            Fünf dieser Aufrufe warten in Zeile 6, der sechste gibt „Start“ aus.<br>
+            Dazu kommt der Rahmen von <code>main</code>.</details></li>
+          <li>In der Funktion <code>hoch</code> steht die Ausgabe hinter dem rekursiven Aufruf.<br>
+          Was gibt <code>hoch(2)</code> aus?
+            <pre>func hoch(n int) {
+    if n == 0 {
+        fmt.Println("Start")
+    } else {
+        hoch(n - 1)
+        fmt.Println(n)
+    }
+}</pre>
+            <details><summary>Auflösung</summary><code>Start</code>, dann <code>1</code>, dann <code>2</code>.<br>
+            Jeder Aufruf ruft zuerst den nächsten auf und wartet.<br>
+            Seine eigene Zahl gibt er erst aus, wenn der Aufruf zurückgekehrt ist.<br>
+            Der letzte Aufruf kommt deshalb zuerst an die Reihe.</details></li>
+          <li>Was gibt <code>countdown(0)</code> aus, und wie oft läuft die Funktion dabei?
+            <details><summary>Auflösung</summary>Nur <code>Start</code>, und die Funktion läuft einmal.<br>
+            Die Bedingung <code>n == 0</code> ergibt sofort <code>true</code>.<br>
+            Einen rekursiven Aufruf gibt es nicht.</details></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="1">Zurück zu „Worum es geht“</button>
+      <button type="button" class="knopf aktiv" data-gehe="3">Weiter zu Schritt 2</button>
+    </div>
   </section>
 
-  <!-- ===================== Schritt 3 ===================== -->
   <section class="stufe" id="stufe-3">
-  <div class="card">
-    <h3>Schritt 3: Fibonacci-Zahlen</h3>
-    <div class="frage"><strong>Erst vorhersagen, dann ausprobieren</strong>
-      <ol>
-        <li><code>fibonacciRek(5)</code> ruft <code>fibonacciRek(4)</code> und <code>fibonacciRek(3)</code> auf. Wie oft läuft die Funktion insgesamt mit dem Argument 3?
-          <details><summary>Auflösung</summary>Zweimal: einmal direkt aus dem Aufruf mit 5 und einmal aus dem Aufruf mit 4. Wähle unten n = 5 und sieh dir den Baum an.</details></li>
-      </ol>
+    <div class="card">
+      <h2>Schritt 2: Rechnen auf dem Rückweg</h2>
+      <h3>Ausprobieren: Zeile für Zeile</h3>
+      <p>Die Funktion <code>summeBis</code> liefert die Summe der Zahlen von 1 bis <code>n</code>.<br>
+      Sie rechnet wie die fünf Zeilen aus „Worum es geht“: <code>n</code> plus die Summe bis <code>n - 1</code>.<br>
+      Beobachte, wann der Kasten „Rückgabe“ zum ersten Mal erscheint und welche Werte er danach zeigt.<br>
+      Wähle danach das Programm „mit Schleife“ und vergleiche die Rahmen.</p>
+      <div class="zeile" id="b-wahl"></div>
+      <div class="demo">
+        <ol class="programm" id="b-programm"></ol>
+        <div>
+          <div class="zeile">
+            <button type="button" class="aktiv" data-abl="b" data-tu="weiter" id="b-weiter">Nächster Schritt</button>
+            <button type="button" data-abl="b" data-tu="zurueck" id="b-zurueck">Einen Schritt zurück</button>
+            <button type="button" data-abl="b" data-tu="vorn">Von vorn</button>
+          </div>
+          <div id="b-rueck"></div>
+          <div class="auskunft" id="b-text"></div>
+          <p class="unterschrift">Ausgabe</p>
+          <div class="konsole" id="b-ausgabe"></div>
+        </div>
+        <div class="rahmenreihe breit" id="b-bild"></div>
+      </div>
+      <p class="legende">Der gestrichelte Kasten „Rückgabe“ zeigt den Wert, den ein Aufruf an seinen Aufrufer zurückgibt.<br>
+      Ein gelb hinterlegter Kasten in einem Rahmen ist im letzten Schritt entstanden oder hat sich geändert.<br>
+      Das Schild hinter einer Zeile zeigt das Ergebnis einer Bedingung in Grün oder Rot.</p>
+
+      <h3>Hinweg und Rückweg</h3>
+      <p>Der Ablauf von <code>summeBis(4)</code> hat zwei Hälften:</p>
+      <ul>
+        <li><strong>Der Hinweg:</strong> Jeder Aufruf braucht für <code>n + summeBis(n-1)</code> erst den Wert des rekursiven Aufrufs.<br> Er ruft die Funktion auf und wartet in Zeile 5.<br> Auf dem Hinweg rechnet noch niemand.</li>
+        <li><strong>Der Rückweg:</strong> Der Aufruf mit <code>n</code> gleich 0 gibt 0 zurück, ohne Aufruf.<br> Jetzt kann der Aufruf davor rechnen und selbst zurückgeben, danach der Aufruf vor ihm.<br> Die Rückgaben sind der Reihe nach 0, 1, 3, 6 und 10.</li>
+      </ul>
+
+      <h3>Die wartenden Aufrufe behalten ihr n</h3>
+      <p>Auf dem Rückweg rechnet jeder Aufruf mit seinem eigenen <code>n</code>.<br>
+      Der Aufruf <code>summeBis(3)</code> rechnet 3 + 3, weil in seinem Rahmen die 3 steht und der rekursive Aufruf 3 geliefert hat.<br>
+      Deshalb muss der Rechner das <code>n</code> jedes wartenden Aufrufs aufbewahren.<br>
+      Bei <code>summeBis(4)</code> sind das vier Werte, bei <code>summeBis(1000)</code> tausend.</p>
+
+      <h3>Iterativ und rekursiv</h3>
+      <p>Die gleiche Summe berechnet auch eine Schleife:</p>
+      <pre>func summeBisIter(n int) int {
+    s := 0
+    for i := 1; i &lt;= n; i++ {
+        s += i
+    }
+    return s
+}</pre>
+      <p>Eine Funktion, die mit einer Schleife arbeitet und sich nicht selbst aufruft, heißt <strong>iterativ</strong>.<br>
+      Beide Funktionen liefern das gleiche Ergebnis.<br>
+      Sie unterscheiden sich im Speicherbedarf:</p>
+      <ul>
+        <li><strong>Iterativ:</strong> ein Aufruf mit drei Variablen, <code>n</code>, <code>s</code> und <code>i</code>, gleichgültig wie groß <code>n</code> ist.</li>
+        <li><strong>Rekursiv:</strong> <code>n + 1</code> Aufrufe, und jeder wartende Aufruf bewahrt sein <code>n</code> auf.</li>
+      </ul>
+      <p>Für die Summe ist die Schleife die bessere Wahl.<br>
+      Die rekursive Funktion zeigt hier nur, wie Rekursion abläuft.<br>
+      Aufgaben, bei denen Rekursion die bessere Wahl ist, zeigen Schritt 5 und die Programmierübung <a href="go_k7_quicksort_programmieruebung.html">Quicksort</a>.</p>
+
+      <div class="frage"><strong>Teste dich</strong>
+        <ol>
+          <li><code>main</code> ruft <code>summeBis(6)</code> auf.<br>
+          Wie viele Aufrufe warten, während der Aufruf mit <code>n</code> gleich 0 läuft, und welchen Wert gibt der Aufruf mit <code>n</code> gleich 5 zurück?
+            <details><summary>Auflösung</summary>Sechs Aufrufe von <code>summeBis</code> warten, mit <code>n</code> von 6 bis 1, dazu <code>main</code>.<br>
+            Der Aufruf mit <code>n</code> gleich 5 gibt 15 zurück: 5 plus die 10, die <code>summeBis(4)</code> liefert.</details></li>
+          <li>Die Fakultät von <code>n</code> ist das Produkt der Zahlen von 1 bis <code>n</code>, die Fakultät von 0 ist 1.<br>
+          Aus <code>summeBis</code> soll die Funktion <code>fakultaet</code> werden.<br>
+          Welche zwei Zeilen im Rumpf ändern sich?
+            <details><summary>Auflösung</summary>Zeile 3 und Zeile 5:
+            <pre>func fakultaet(n int) int {
+    if n == 0 {
+        return 1
+    }
+    return n * fakultaet(n-1)
+}</pre>
+            Der Zweig ohne Aufruf liefert 1 statt 0, und aus dem Plus wird ein Mal.<br>
+            <code>fakultaet(5)</code> liefert 120.</details></li>
+          <li>Wie viele Rahmen zeigt die Demo höchstens zugleich für <code>summeBisIter(4)</code>, und wie viele für <code>summeBis(4)</code>?<br>
+          Zähle <code>main</code> nicht mit.
+            <details><summary>Auflösung</summary>Einen für <code>summeBisIter(4)</code> und fünf für <code>summeBis(4)</code>, mit <code>n</code> von 4 bis 0.</details></li>
+        </ol>
+      </div>
     </div>
-    <p>Die Fibonacci-Zahlen sind rekursiv definiert: Fibo(1) = 1, Fibo(2) = 1 und Fibo(n + 2) = Fibo(n) + Fibo(n + 1). Die Folge beginnt mit 1, 1, 2, 3, 5, 8.</p>
-
-    <h3>Iterativ</h3>
-    <p>Die Schleife merkt sich die letzte und die vorletzte Zahl. Die Zuweisung an <code>letzte</code> überschreibt die bisherige letzte Zahl. Die zweite Zuweisung gewinnt sie als Differenz zurück.</p>
-    <pre class="code-block">func fibonacciIter(n int) int {
-    if n &lt;= 2 {
-        return 1
-    }
-    vorletzte := 1
-    letzte := 1
-    for i := 3; i &lt;= n; i++ {
-        letzte = vorletzte + letzte
-        vorletzte = letzte - vorletzte
-    }
-    return letzte
-}</pre>
-
-    <h3>Rekursiv</h3>
-    <p>Die rekursive Funktion ist kürzer und folgt der Definition Wort für Wort:</p>
-    <pre class="code-block">func fibonacciRek(n int) int {
-    if n &lt;= 2 {
-        return 1
-    } else {
-        return fibonacciRek(n-1) + fibonacciRek(n-2)
-    }
-}</pre>
-    <p>Die Funktion enthält zwei rekursive Aufrufe. Danach unterscheidet man zwei Arten:</p>
-    <ul>
-      <li><strong>Lineare Rekursion:</strong> Ein Aufruf ruft die Funktion höchstens einmal auf, wie bei der Fakultät. Die Zahl der Aufrufe wächst linear mit der Rekursionstiefe.</li>
-      <li><strong>Kaskadenartige Rekursion:</strong> Ein Aufruf ruft die Funktion mehrmals auf, wie hier. Die Zahl der Aufrufe wächst exponentiell mit der Rekursionstiefe.</li>
-    </ul>
-    <p>Wähle ein Argument. Die Seite zählt die Aufrufe von <code>fibonacciRek</code>.</p>
-    <div class="zeile" id="fi-wahl"></div>
-    <div class="auskunft" id="fi-urteil"></div>
-    <div class="tabellenrahmen"><table class="text" id="fi-tabelle"></table></div>
-    <div class="baum" id="fi-baum"></div>
-    <p>Die Funktion rechnet viel, und sie rechnet das Gleiche mehrmals: Für das gleiche Argument läuft sie immer wieder, obwohl der Wert schon einmal berechnet war. Die rekursive Funktion ist elegant geschrieben und nicht effizient.</p>
-  </div>
-  <div class="zeile schritte">
-    <button type="button" data-gehe="2">Zurück zu Schritt 2</button>
-    <button type="button" class="haupt" data-gehe="4">Weiter zu Schritt 4</button>
-  </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="2">Zurück zu Schritt 1</button>
+      <button type="button" class="knopf aktiv" data-gehe="4">Weiter zu Schritt 3</button>
+    </div>
   </section>
 
-  <!-- ===================== Schritt 4 ===================== -->
   <section class="stufe" id="stufe-4">
-  <div class="card">
-    <h3>Schritt 4: Türme von Hanoi</h3>
-    <div class="frage"><strong>Erst vorhersagen, dann ausprobieren</strong>
-      <ol>
-        <li>Zwei Scheiben liegen auf Stange 1 und sollen nach Stange 3. Welche drei Züge braucht es?
-          <details><summary>Auflösung</summary>Die kleine Scheibe von 1 nach 2, die große von 1 nach 3, die kleine von 2 nach 3.</details></li>
-      </ol>
-    </div>
-    <p>Auf einer Stange liegen n Scheiben verschiedener Größe, die größte unten. Alle Scheiben sollen auf eine andere Stange. Eine dritte Stange hilft. Zwei Regeln gelten:</p>
-    <ul>
-      <li>Ein Zug nimmt die oberste Scheibe einer Stange und legt sie oben auf eine andere Stange.</li>
-      <li>Nie liegt eine größere Scheibe auf einer kleineren.</li>
-    </ul>
+    <div class="card">
+      <h2>Schritt 3: Wenn die Rekursion nicht endet</h2>
+      <h3>Ausprobieren: vier Programme</h3>
+      <p>Das erste Programm ist <code>summeBis</code> aus Schritt 2.<br>
+      In den drei anderen ist jeweils eine Stelle geändert.<br>
+      Wähle ein Programm und überlege zuerst, mit welchen Argumenten die Funktion nacheinander läuft.</p>
+      <div class="zeile" id="x-knoepfe"></div>
+      <ol class="programm" id="x-programm"></ol>
+      <div class="feld" id="x-feld"></div>
+      <div class="auskunft" id="x-text"></div>
+      <p class="legende">Gelb markiert ist die Zeile, auf die es im gewählten Programm ankommt.<br>
+      Von der Meldung zeigt die Demo die ersten drei Zeilen.<br>
+      Die zweite nennt Adressen, die bei jedem Lauf anders sind, hier steht dafür „…“.</p>
 
-    <h3>Die Zerlegung</h3>
-    <p>Irgendwann muss die größte Scheibe zur Zielstange. Dafür müssen alle anderen Scheiben auf der dritten Stange liegen. Daraus folgen drei Teile:</p>
-    <ul>
-      <li>n − 1 Scheiben von der Startstange zur dritten Stange bewegen,</li>
-      <li>die größte Scheibe von der Startstange zur Zielstange bewegen,</li>
-      <li>n − 1 Scheiben von der dritten Stange zur Zielstange bewegen.</li>
-    </ul>
-    <p>Der erste und der dritte Teil sind die gleiche Aufgabe mit einer Scheibe weniger. Das ist der rekursive Aufruf.</p>
-    <pre class="code-block">func move(start, ziel, n int) {
-    if n == 1 {
-        fmt.Println("Zug von", start, "nach", ziel)
+      <h3>Zwei Bedingungen für das Ende</h3>
+      <p>Dass die rekursiven Aufrufe zu einem Ende kommen, heißt <strong>Terminierung</strong>.<br>
+      Dafür muss die Funktion zwei Bedingungen erfüllen, die beiden Teile aus Schritt 1:</p>
+      <ul>
+        <li><strong>Es gibt einen Zweig ohne Aufruf.</strong><br> Fehlt er, ruft jeder Aufruf den nächsten auf, ohne Ende.</li>
+        <li><strong>Jeder rekursive Aufruf kommt dem Zweig ohne Aufruf näher.</strong><br> Mit <code>n+1</code> statt <code>n-1</code> entfernt sich das Argument von der 0.</li>
+      </ul>
+      <p>Auch das Argument des ersten Aufrufs zählt.<br>
+      <code>summeBis(-1)</code> ruft <code>summeBis(-2)</code> auf, dann <code>summeBis(-3)</code>.<br>
+      Das Argument wird immer kleiner, erreicht die 0 aber nie.<br>
+      Mit der Bedingung <code>n &lt;= 0</code> statt <code>n == 0</code> endet die Funktion für jedes Argument.</p>
+
+      <h3>Was Go tut, wenn die Rekursion nicht endet</h3>
+      <p>Go übersetzt alle vier Programme.<br>
+      Der Compiler prüft nicht, ob eine Rekursion endet.<br>
+      Der Fehler zeigt sich erst beim Ausführen.<br>
+      Jeder wartende Aufruf belegt Speicher, im Modell seinen Rahmen.<br>
+      Go bricht das Programm ab, wenn der Speicher für die wartenden Aufrufe über eine Grenze von 1 000 000 000 Bytes wachsen müsste, also über etwa ein Gigabyte.<br>
+      Die Meldung nennt das <code>stack overflow</code>.<br>
+      Mit <code>stack</code> ist der Speicherbereich gemeint, in dem der Rechner die Variablen der laufenden Aufrufe ablegt.<br>
+      Hinter den drei Zeilen der Meldung folgt eine lange Liste der wartenden Aufrufe.</p>
+      <p>Eine Schleife, die nicht endet, läuft immer weiter.<br>
+      Eine Rekursion, die nicht endet, bricht nach kurzer Zeit ab, weil ihr der Speicher ausgeht.</p>
+
+      <div class="frage"><strong>Teste dich</strong>
+        <ol>
+          <li>Gegeben ist diese Funktion:
+            <pre>func zaehle(n int) {
+    if n == 0 {
+        fmt.Println("fertig")
     } else {
-        move(start, 6-start-ziel, n-1)
-        fmt.Println("Zug von", start, "nach", ziel)
-        move(6-start-ziel, ziel, n-1)
+        zaehle(n - 2)
     }
 }</pre>
-    <p>Die Stangen heißen 1, 2 und 3. Ihre Summe ist 6. Die Differenz <code>6 - start - ziel</code> ist deshalb immer die Nummer der dritten Stange.</p>
-
-    <p>Wähle die Zahl der Scheiben. Die Demo führt <code>move(1, 3, n)</code> Zug für Zug aus.</p>
-    <div class="zeile" id="h-wahl"></div>
-    <div class="zeile">
-      <button type="button" class="haupt" id="h-weiter">nächster Zug</button>
-      <button type="button" id="h-zurueck">einen Zug zurück</button>
-      <button type="button" id="h-vorn">von vorn</button>
-    </div>
-    <div class="hanoi" id="h-bild"></div>
-    <div class="hanoi"><span class="stangenname">Stange 1</span><span class="stangenname">Stange 2</span><span class="stangenname">Stange 3</span></div>
-    <p><strong>Ausgabe</strong></p>
-    <div class="konsole" id="h-ausgabe"></div>
-    <div class="auskunft" id="h-urteil"></div>
-
-    <h3>Indirekte Rekursion</h3>
-    <p>Im Kurstext steht vor <code>move</code> ein Programm mit sechs Funktionen, eine für jedes Paar von Stangen: <code>moveAB</code>, <code>moveAC</code>, <code>moveBA</code>, <code>moveBC</code>, <code>moveCA</code> und <code>moveCB</code>.</p>
-    <pre class="code-block">func moveAB(n int) {
-    if n == 1 {
-        fmt.Println("Zug von A nach B")
-    } else {
-        moveAC(n - 1)
-        fmt.Println("Zug von A nach B")
-        moveCB(n - 1)
+          Endet der Aufruf?
+            <ol type="a">
+              <li><code>zaehle(6)</code></li>
+              <li><code>zaehle(5)</code></li>
+            </ol>
+            <details><summary>Auflösung</summary>a) Ja. Die Argumente sind 6, 4, 2 und 0, und das Programm gibt <code>fertig</code> aus.<br>
+            b) Nein. Die Argumente sind 5, 3, 1, −1, −3 und so weiter. Die 0 wird übersprungen, und Go bricht mit <code>stack overflow</code> ab.</details></li>
+          <li>Endet der Aufruf <code>halb(8)</code>, und was liefert er?
+            <pre>func halb(n int) int {
+    if n &lt;= 1 {
+        return 0
     }
+    return 1 + halb(n/2)
 }</pre>
-    <p>Keine dieser Funktionen ruft sich selbst auf. <code>moveAB</code> ruft aber <code>moveAC</code> auf, und <code>moveAC</code> ruft wieder <code>moveAB</code> auf. Ein solcher Selbstaufruf über einen Umweg heißt <strong>indirekte Rekursion</strong>. Sie ist schwerer zu erkennen als die direkte, weil sich viele Funktionen im Kreis aufrufen können.</p>
-  </div>
-  <div class="zeile schritte">
-    <button type="button" data-gehe="3">Zurück zu Schritt 3</button>
-    <button type="button" class="haupt" data-gehe="5">Weiter zu Schritt 5</button>
-  </div>
+            <details><summary>Auflösung</summary>Ja, er liefert 3.<br>
+            Die Argumente sind 8, 4, 2 und 1.<br>
+            Bei 1 greift der Zweig ohne Aufruf, und auf dem Rückweg kommt dreimal 1 dazu.</details></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="3">Zurück zu Schritt 2</button>
+      <button type="button" class="knopf aktiv" data-gehe="5">Weiter zu Schritt 4</button>
+    </div>
   </section>
 
-  <!-- ===================== Schritt 5 ===================== -->
   <section class="stufe" id="stufe-5">
-  <div class="card">
-    <h3>Schritt 5: Terminierung</h3>
-    <div class="frage"><strong>Erst vorhersagen, dann ausprobieren</strong>
-      <ol>
-        <li>Die Funktion <code>zahlenfolge</code> ruft sich für ein gerades <code>n</code> mit <code>n / 2</code> auf und für ein ungerades <code>n</code> mit <code>n + 1</code>. Welche Argumente entstehen nach dem Aufruf mit 7?
-          <details><summary>Auflösung</summary>7, 8, 4, 2, 1. Bei 1 endet die Funktion.</details></li>
-      </ol>
-    </div>
-    <p><strong>Terminierung</strong> heißt: Die rekursiven Aufrufe kommen zu einem Ende. Dafür braucht es zweierlei:</p>
-    <ul>
-      <li><strong>Ein Ende:</strong> Für mindestens einen Wert ruft die Funktion sich nicht mehr auf. Bei indirekter Rekursion gilt das für mindestens eine der beteiligten Funktionen.</li>
-      <li><strong>Ein Abstieg:</strong> Jeder rekursive Aufruf bekommt ein Argument, das kleiner ist als das eigene. So kommt die Funktion dem Ende mit jedem Aufruf näher.</li>
-    </ul>
-    <p>In den Schritten 1 bis 4 war das Argument eine natürliche Zahl, und der rekursive Aufruf bekam <code>n-1</code> oder <code>n-2</code>. Bei 1 war Schluss.</p>
-
-    <h3>Wenn das Argument nicht immer kleiner wird</h3>
-    <p>„Kleiner“ muss nicht die Ordnung der Zahlen sein. Es genügt, dass irgendeine Größe mit jedem Aufruf kleiner wird und nicht endlos kleiner werden kann. Die Funktion <code>zahlenfolge</code> zeigt das:</p>
-    <pre class="code-block">func zahlenfolge(n int) {
-    fmt.Printf("%v, ", n)
-    if n == 1 {
-        fmt.Println("Ende")
-    } else if n%2 == 0 { // n gerade
-        zahlenfolge(n / 2)
-    } else { // n ungerade und n &gt;= 3
-        zahlenfolge(n + 1)
+    <div class="card">
+      <h2>Schritt 4: Zwei Aufrufe: Fibonacci-Zahlen</h2>
+      <h3>Ausprobieren: Aufrufe zählen</h3>
+      <p>Die Fibonacci-Zahlen beginnen mit 1 und 1.<br>
+      Jede weitere Zahl ist die Summe der beiden Zahlen davor: 1, 1, 2, 3, 5, 8, 13.<br>
+      Die Funktion <code>fibo</code> liefert die Fibonacci-Zahl mit der Nummer <code>n</code>.<br>
+      In Zeile 5 ruft sie sich zweimal auf.</p>
+      <pre>func fibo(n int) int {
+    if n &lt;= 2 {
+        return 1
     }
+    return fibo(n-1) + fibo(n-2)
 }</pre>
-    <p>Bei einem ungeraden <code>n</code> wird das Argument um 1 größer. Die Funktion endet trotzdem. Das zeigt eine <strong>Abstiegsfunktion</strong> f<sub>A</sub>. Sie ordnet jedem Argument eine natürliche Zahl zu:</p>
-    <ul>
-      <li>f<sub>A</sub>(n) = n, falls n gerade ist,</li>
-      <li>f<sub>A</sub>(n) = n + 2, falls n ungerade und mindestens 3 ist,</li>
-      <li>f<sub>A</sub>(1) = 1.</li>
-    </ul>
-    <p>Zu zeigen ist: Ruft die Funktion mit dem Argument n sich selbst mit dem Argument m auf, dann ist f<sub>A</sub>(n) größer als f<sub>A</sub>(m). Die Werte von f<sub>A</sub> sind natürliche Zahlen, und eine Folge natürlicher Zahlen kann nicht endlos kleiner werden. Also endet die Funktion.</p>
-    <p>Wähle einen Anfangswert. Die Tabelle zeigt zu jedem Aufruf das Argument und den Wert der Abstiegsfunktion.</p>
-    <div class="zeile" id="z-wahl"></div>
-    <p><strong>Ausgabe</strong></p>
-    <div class="konsole" id="z-ausgabe"></div>
-    <div class="tabellenrahmen"><table class="text" id="z-tabelle"></table></div>
-    <div class="auskunft" id="z-urteil"></div>
-    <p>Im Kurstext wird der Abstieg für vier Fälle nachgerechnet: n gerade und n/2 gerade, n gerade und n/2 ungerade mit n ≥ 6, n = 2, und n ungerade. Eine solche Abstiegsfunktion zu finden ist oft schwer.</p>
+      <p>Wähle ein Argument.<br>
+      Die Demo zählt, wie oft <code>fibo</code> dafür läuft.<br>
+      Beobachte, wie die Zahl der Aufrufe wächst, wenn <code>n</code> um 1 steigt.</p>
+      <div class="zeile" id="fi-wahl"></div>
+      <div class="auskunft" id="fi-text"></div>
+      <div class="tabellenrahmen"><table class="text zahlen" id="fi-tabelle"></table></div>
+      <div class="baum" id="fi-baum"></div>
+      <p class="legende">Der Baum zeigt jeden Aufruf in einer Zeile.<br>
+      Eingerückt unter einem Aufruf stehen die zwei Aufrufe, die er selbst ausführt.<br>
+      Die Demo zeigt den Baum bis <code>n</code> gleich 6.</p>
 
-    <h3>Was geschieht, wenn eine Rekursion nicht endet</h3>
-    <p>Fehlt der Zweig ohne rekursiven Aufruf, ruft die Funktion sich immer weiter auf. Jeder Aufruf belegt Speicher. Go bricht das Programm ab, sobald der Speicher für die Aufrufe verbraucht ist:</p>
-    <pre class="code-block">func ohneEnde(n int) int {
-    return n * ohneEnde(n-1)
+      <h3>Lineare und kaskadenartige Rekursion</h3>
+      <p>Nach der Zahl der rekursiven Aufrufe unterscheidet man zwei Arten:</p>
+      <ul>
+        <li><strong>Lineare Rekursion:</strong> Ein Aufruf ruft die Funktion höchstens einmal auf, wie bei <code>countdown</code> und <code>summeBis</code>.<br> Für das Argument <code>n</code> läuft <code>summeBis</code> genau <code>n + 1</code>-mal.</li>
+        <li><strong>Kaskadenartige Rekursion:</strong> Ein Aufruf ruft die Funktion mehrmals auf, wie bei <code>fibo</code>.<br> Die Zahl der Aufrufe wächst dann sehr schnell.</li>
+      </ul>
+
+      <h3>Die Funktion rechnet das Gleiche mehrmals</h3>
+      <p><code>fibo(5)</code> ruft <code>fibo(4)</code> und <code>fibo(3)</code> auf.<br>
+      <code>fibo(4)</code> ruft selbst noch einmal <code>fibo(3)</code> auf.<br>
+      Kein Aufruf weiß, was ein anderer schon berechnet hat.<br>
+      Deshalb läuft die Funktion für das gleiche Argument immer wieder.<br>
+      Für <code>fibo(10)</code> sind es 109 Aufrufe, für <code>fibo(40)</code> mehr als 200 Millionen.<br>
+      Was ein so schnelles Wachstum für die Laufzeit bedeutet, zeigt der Exkurs <a href="../exkurse/exkurs_laufzeit_wachstum.html">Laufzeit und Datenmenge</a>.</p>
+
+      <h3>Mit einer Schleife</h3>
+      <p>Die iterative Funktion merkt sich die zwei letzten Zahlen und rückt in jedem Durchlauf um eine Zahl weiter:</p>
+      <pre>func fiboSchleife(n int) int {
+    a, b := 1, 1
+    for i := 3; i &lt;= n; i++ {
+        a, b = b, a+b
+    }
+    return b
 }</pre>
-    <div class="konsole">runtime: goroutine stack exceeds 1000000000-byte limit
-fatal error: stack overflow</div>
+      <p>Die Tupel-Zuweisung in Zeile 4 kennst du aus der Lektion <a href="../kap5-anweisungen/go_k5_zuweisung_interaktiv.html#tupel">Zuweisungen</a>.<br>
+      Für <code>n</code> gleich 40 läuft der Schleifenrumpf 38-mal.<br>
+      Die rekursive Funktion folgt der Definition Wort für Wort und ist leichter zu lesen.<br>
+      Die iterative ist um ein Vielfaches schneller.</p>
 
-    <h3>Nächste Schritte</h3>
-    <ul>
-      <li><strong>Programmieren:</strong> Die Programmierübung <a href="go_k7_bubblesort_rekursiv_programmieruebung.html">Bubble Sort rekursiv</a> ersetzt die äußere Schleife des Sortierprogramms durch einen rekursiven Aufruf.</li>
-      <li><strong>Laufzeit:</strong> Der Exkurs <a href="../exkurse/exkurs_laufzeit_wachstum.html">Laufzeit und Datenmenge</a> zeigt, was lineares und exponentielles Wachstum bedeuten.</li>
-      <li><strong>Kapitel 9:</strong> Rekursive Funktionen bearbeiten dort rekursive Datenstrukturen, zum Beispiel binäre Bäume.</li>
-      <li><strong>Quiz:</strong> Das <a href="169-201_go_k7_funktionen_zeiger_rekursion_quiz.html">Quiz zu Funktionen, Zeigern und Rekursion</a> fragt den Stoff von Kapitel 7 ab.</li>
-    </ul>
-  </div>
-  <div class="zeile schritte">
-    <button type="button" data-gehe="4">Zurück zu Schritt 4</button>
-  </div>
+      <div class="frage"><strong>Teste dich</strong>
+        <ol>
+          <li>Wie oft läuft die Funktion bei <code>fibo(5)</code> mit dem Argument 2?
+            <details><summary>Auflösung</summary>Dreimal.<br>
+            <code>fibo(5)</code> ruft <code>fibo(4)</code> und <code>fibo(3)</code> auf.<br>
+            <code>fibo(4)</code> ruft <code>fibo(3)</code> und <code>fibo(2)</code> auf, und jedes der zwei <code>fibo(3)</code> ruft <code>fibo(2)</code> einmal auf.<br>
+            Wähle in der Demo <code>n = 5</code> und zähle im Baum nach.</details></li>
+          <li>Welche Schreibweise ist für <code>n</code> gleich 30 schneller, <code>fibo</code> oder <code>fiboSchleife</code>?
+            <details><summary>Auflösung</summary><code>fiboSchleife</code>.<br>
+            Ihr Schleifenrumpf läuft 28-mal.<br>
+            <code>fibo</code> läuft für das gleiche Ergebnis 1 664 079-mal.</details></li>
+          <li>Ist die Funktion <code>hoch</code> aus Schritt 1 linear oder kaskadenartig rekursiv?
+            <details><summary>Auflösung</summary>Linear.<br>
+            Jeder Aufruf von <code>hoch</code> ruft die Funktion höchstens einmal auf.<br>
+            Ob die Ausgabe vor oder hinter dem Aufruf steht, spielt dafür keine Rolle.</details></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="4">Zurück zu Schritt 3</button>
+      <button type="button" class="knopf aktiv" data-gehe="6">Weiter zu Schritt 5</button>
+    </div>
   </section>
 
   <section class="stufe" id="stufe-6">
-  <div class="card">
-    <h3>Schritt 6: Bezug zum Kurstext</h3>
-    <p>Die Tabelle nennt zu jedem Schritt den Abschnitt und die Seiten des Kurstexts zum Nachlesen. Sie trennt, was aus dem Kurstext stammt und was die Lektion dazugibt.</p>
+    <div class="card">
+      <h2>Schritt 5: Türme von Hanoi</h2>
+      <h3>Ausprobieren: Zug für Zug</h3>
+      <p>Auf Stange 1 liegen Scheiben verschiedener Größe, die größte unten.<br>
+      Alle Scheiben sollen nach Stange 3.<br>
+      Ein Zug bewegt eine einzige Scheibe, und nie darf eine größere Scheibe auf einer kleineren liegen.<br>
+      Wähle die Zahl der Scheiben und führe die Züge aus.<br>
+      Achte darauf, wo die kleineren Scheiben liegen, wenn die größte wandert.</p>
+      <div class="zeile" id="h-wahl"></div>
+      <div class="zeile">
+        <button type="button" class="aktiv" data-hanoi="weiter" id="h-weiter">Nächster Zug</button>
+        <button type="button" data-hanoi="zurueck" id="h-zurueck">Einen Zug zurück</button>
+        <button type="button" data-hanoi="vorn">Von vorn</button>
+      </div>
+      <div class="hanoi" id="h-bild"></div>
+      <div class="hanoi namen"><span class="stangenname">Stange 1</span><span class="stangenname">Stange 2</span><span class="stangenname">Stange 3</span></div>
+      <div class="auskunft" id="h-text"></div>
+      <p class="unterschrift">Ausgabe</p>
+      <div class="konsole" id="h-ausgabe"></div>
+      <p class="legende">Die Zahl auf einer Scheibe ist ihre Größe, 1 ist die kleinste.<br>
+      Braun gefärbt ist die Scheibe, die der letzte Zug bewegt hat.</p>
 
-    <div class="tabellenrahmen">
-    <table class="text">
-      <tr><th>Schritt</th><th>Abschnitt im Kurstext</th><th>Was aus dem Kurstext stammt</th><th>Was nicht im Kurstext steht</th></tr>
-      <tr><td>1 Iterativ und rekursiv</td><td>7.5, Seite 185<br>7.5.1, Seiten 185–187</td><td>Die zwei Funktionen zur Fakultät stammen aus dem Kurstext.</td><td>Die Funktion <code>main</code> ist eine Ergänzung. Mit Go 1.26 nachgerechnet: 20! passt noch in <code>int64</code>, 21! nicht mehr.</td></tr>
-      <tr><td>2 Endrekursion</td><td>7.5.2, Seiten 187–188</td><td>Die zwei Funktionen stammen aus dem Kurstext.</td><td>Die Funktion <code>main</code> ist eine Ergänzung.</td></tr>
-      <tr><td>3 Fibonacci-Zahlen</td><td>7.5.3, Seiten 188–189</td><td>Die zwei Funktionen stammen aus dem Kurstext.</td><td>Die Zahlen der Aufrufe und der Baum stehen nicht im Kurstext, sie sind mit Go 1.26 gezählt.</td></tr>
-      <tr><td>4 Türme von Hanoi</td><td>7.5.4, Seiten 189–191</td><td>Die Funktionen und die Ausgabe für vier Scheiben stammen aus dem Kurstext.</td><td>Die Zahl der Züge, 2<sup>n</sup> − 1, steht nicht im Kurstext.</td></tr>
-      <tr><td>5 Terminierung</td><td>7.5.5, Seiten 191–193</td><td>Die Funktion <code>zahlenfolge</code>, die Abstiegsfunktion und die Folgen für 9 und 22 stammen aus dem Kurstext.</td><td>Die Funktion <code>ohneEnde</code> und die Meldung von Go sind eine Ergänzung, geprüft mit Go 1.26.</td></tr>
-    </table>
+      <h3>Die Aufgabe und ihre zwei Regeln</h3>
+      <ul>
+        <li><strong>Ein Zug:</strong> Er nimmt die oberste Scheibe einer Stange und legt sie oben auf eine andere Stange.</li>
+        <li><strong>Die Ordnung:</strong> Nie liegt eine größere Scheibe auf einer kleineren.</li>
+      </ul>
+
+      <h3>Die Zerlegung in drei Teile</h3>
+      <p>Irgendwann muss die größte Scheibe von der Startstange zur Zielstange.<br>
+      Das geht nur, wenn alle kleineren Scheiben auf der dritten Stange liegen.<br>
+      Daraus ergeben sich drei Teile:</p>
+      <ol>
+        <li>Die <code>n - 1</code> kleineren Scheiben von der Startstange zur dritten Stange bewegen.</li>
+        <li>Die größte Scheibe von der Startstange zur Zielstange bewegen.</li>
+        <li>Die <code>n - 1</code> kleineren Scheiben von der dritten Stange zur Zielstange bewegen.</li>
+      </ol>
+      <p>Teil 1 und Teil 3 sind die gleiche Aufgabe mit einer Scheibe weniger.<br>
+      Das sind die zwei rekursiven Aufrufe.<br>
+      Bei einer einzigen Scheibe ist nichts zu zerlegen: Das ist der Zweig ohne Aufruf.</p>
+
+      <h3>Die Funktion bewege</h3>
+      <pre>func bewege(start, ziel, n int) {
+    if n == 1 {
+        fmt.Println("Scheibe 1 von", start, "nach", ziel)
+    } else {
+        hilf := 6 - start - ziel
+        bewege(start, hilf, n-1)
+        fmt.Println("Scheibe", n, "von", start, "nach", ziel)
+        bewege(hilf, ziel, n-1)
+    }
+}</pre>
+      <p>Der Aufruf <code>bewege(1, 3, n)</code> bringt <code>n</code> Scheiben von Stange 1 nach Stange 3.<br>
+      Die Stangen haben die Nummern 1, 2 und 3, ihre Summe ist 6.<br>
+      <code>6 - start - ziel</code> ist deshalb immer die Nummer der dritten Stange.<br>
+      Die Zeilen 6, 7 und 8 sind die drei Teile der Zerlegung.<br>
+      Die Funktion ist kaskadenartig rekursiv wie <code>fibo</code>.<br>
+      Jede zusätzliche Scheibe verdoppelt die Zahl der Züge und fügt einen hinzu: 1, 3, 7, 15.</p>
+
+      <h3>Kurz mit Rekursion, schwer mit Schleifen</h3>
+      <p>Bei <code>summeBis</code> und <code>fibo</code> war die Schleife die bessere Wahl.<br>
+      Hier ist es umgekehrt.<br>
+      Die rekursive Funktion schreibt die Zerlegung in drei Zeilen hin.<br>
+      Eine Lösung nur mit Schleifen verlangt viel mehr Überlegung, denn das Programm müsste selbst festhalten, welche Teilaufgaben noch offen sind.<br>
+      Bei der Rekursion übernehmen das die wartenden Aufrufe.</p>
+
+      <div class="frage"><strong>Teste dich</strong>
+        <ol>
+          <li>Vier Scheiben brauchen 15 Züge.<br>
+          Wie viele Züge braucht <code>bewege(1, 3, 5)</code>?
+            <details><summary>Auflösung</summary>31.<br>
+            Erst wandern vier Scheiben zur dritten Stange, das sind 15 Züge.<br>
+            Dann wandert die größte Scheibe, ein Zug.<br>
+            Zuletzt wandern die vier Scheiben zur Zielstange, noch einmal 15 Züge.</details></li>
+          <li>Welcher Aufruf bewegt bei <code>bewege(1, 3, 4)</code> die größte Scheibe, und der wievielte Zug ist das?
+            <details><summary>Auflösung</summary>Der erste Aufruf selbst, <code>bewege(1, 3, 4)</code>, in seiner Zeile 7.<br>
+            Davor läuft der rekursive Aufruf aus Zeile 6 mit sieben Zügen.<br>
+            Die größte Scheibe wandert also im achten Zug.</details></li>
+          <li>Auf welche Stange bringt bei <code>bewege(1, 3, 4)</code> der Aufruf in Zeile 6 die drei kleineren Scheiben?
+            <details><summary>Auflösung</summary>Auf Stange 2.<br>
+            <code>hilf</code> hat den Wert 6 − 1 − 3 = 2, und Zeile 6 ruft <code>bewege(1, 2, 3)</code> auf.</details></li>
+        </ol>
+      </div>
     </div>
-
-    <h3>Wo das Thema im Kurstext noch vorkommt</h3>
-    <ul>
-      <li><strong>Abschnitt 2.6, Seiten 15–17, Rekursion:</strong> Ein Unterprogramm ruft sich selbst auf, ohne Go. Lektion: <a href="../kap2-grundlagen/go_k2_unterprogramme_funktionen_interaktiv.html#rekursion">Unterprogramme und Funktionen</a>, Schritt 4.</li>
-      <li><strong>Abschnitt 4.3.8, Seiten 78–84, Überlauf:</strong> Warum 21! nicht mehr in <code>int64</code> passt. Lektion: <a href="../kap4-primitive-datentypen/go_k4_overflow_interaktiv.html">Überlauf bei Ganzzahlen in Go</a>.</li>
-      <li><strong>Abschnitt 8.4.1, Seiten 221–225, binäre Suche:</strong> Listing 8.1 sucht rekursiv. Lektion: <a href="../kap8-verbund/go_k8_binaere_suche_interaktiv.html">Binäre Suche in einem Verbund-Array</a>.</li>
-      <li><strong>Abschnitt 9.3, Seite 237, binäre Bäume:</strong> Suchen und Einfügen im Baum sind rekursiv. Lektion: <a href="../kap9-dynamische-datenstrukturen/go_k9_binaere_suchbaeume_interaktiv.html">Binäre Suchbäume in Go</a>.</li>
-    </ul>
-  </div>
-  <div class="zeile schritte">
-    <button type="button" data-gehe="5">Zurück zu Schritt 5</button>
-    <button type="button" disabled>Weiter</button>
-  </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="5">Zurück zu Schritt 4</button>
+      <button type="button" class="knopf aktiv" data-gehe="7">Weiter zu Schritt 6</button>
+    </div>
   </section>
+
+  <section class="stufe" id="stufe-7">
+    <div class="card">
+      <h2>Schritt 6: Quiz</h2>
+      <p>Fünf Fragen zu dieser Lektion.<br>
+      Wähle jeweils eine Antwort.<br>
+      Darunter erfährst du sofort, ob sie stimmt und warum.</p>
+      <div id="quiz"></div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="6">Zurück zu Schritt 5</button>
+      <button type="button" class="knopf aktiv" data-gehe="8">Weiter zu Schritt 7</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-8">
+    <div class="card">
+      <h2>Schritt 7: Selbst ausprobieren</h2>
+      <p>Hier findest du vier Programme mit den Funktionen dieser Lektion.<br>
+      Wähle ein Programm, überlege dir vorab die Ausgabe und führe das Programm dann aus.</p>
+      <p>Im Programm „Gerüst für potenz“ fehlt der Rumpf einer rekursiven Funktion.<br>
+      <code>potenz(basis, n)</code> soll <code>basis</code> hoch <code>n</code> liefern, vorerst liefert sie 0.</p>
+      <p>Vorschläge zum Ausprobieren:</p>
+      <ul>
+        <li><strong>Potenz:</strong> Schreibe im Gerüst den Rumpf von <code>potenz</code>, rekursiv und ohne Schleife.<br> Überlege zuerst die zwei Teile: Jede Zahl hoch 0 ist 1, und <code>basis</code> hoch <code>n</code> ist <code>basis</code> mal <code>basis</code> hoch <code>n - 1</code>.<br> Das fertige Programm gibt 1024, 81 und 1 aus.</li>
+        <li><strong>Reihenfolge:</strong> Vertausche in „countdown“ die Zeilen mit <code>fmt.Println(n)</code> und <code>countdown(n - 1)</code>.<br> Was gibt das Programm jetzt aus?</li>
+        <li><strong>Ohne Ende:</strong> Rufe in „summeBis“ die Funktion mit dem Argument −1 auf und lies die ersten Zeilen der Meldung.<br> Ändere danach die Bedingung so, dass die Funktion für jedes Argument endet.</li>
+        <li><strong>Warten:</strong> Lass „fibo“ bis 40 statt bis 10 laufen.<br> Die letzten Zeilen erscheinen merklich langsamer.<br> Schreibe <code>fiboSchleife</code> aus Schritt 4 dazu und vergleiche.</li>
+        <li><strong>Fakultät:</strong> Schreibe die Funktion <code>fakultaet</code> aus „Teste dich“ zu Schritt 2 und gib <code>fakultaet(10)</code> aus.<br> Das Ergebnis ist 3628800.</li>
+      </ul>
+      <div id="werkstatt"></div>
+      <p>Die Lektion speichert deine Eingaben nicht.<br>
+      Wenn du die HTML-Seite neu lädst, erscheint wieder das ursprüngliche Programm.</p>
+
+      <h3>Nächste Schritte</h3>
+      <ul>
+        <li><strong>Programmieren:</strong> In der Programmierübung <a href="go_k7_bubblesort_rekursiv_programmieruebung.html">Bubble Sort rekursiv</a> ersetzt du die äußere Schleife des Sortierprogramms durch einen rekursiven Aufruf.</li>
+        <li><strong>Programmieren:</strong> Die Programmierübung <a href="go_k7_quicksort_programmieruebung.html">Quicksort</a> zeigt ein Sortierverfahren, das sich wie <code>bewege</code> zweimal selbst aufruft.</li>
+        <li><strong>Kapitel 8:</strong> Die Lektion <a href="../kap8-verbund/go_k8_binaere_suche_interaktiv.html">Binäre Suche</a> sucht rekursiv in einem sortierten Array und halbiert dabei mit jedem Aufruf den Suchbereich.</li>
+        <li><strong>Quiz:</strong> <a href="169-201_go_k7_funktionen_zeiger_rekursion_quiz.html">Quiz zu Funktionen, Zeigern und Rekursion</a>.</li>
+      </ul>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="7">Zurück zu Schritt 6</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-9">
+    <div class="card">
+      <h2>Schritt 8: Bezug zum Kurstext</h2>
+      <p>Die Lektion folgt Abschnitt 7.5 des Kurstexts.<br>
+      Sie verwendet eigene Beispiele statt der Beispiele des Kurstexts und lässt einige Stücke aus.<br>
+      Die Tabelle nennt zu jedem Schritt den Abschnitt und die Seiten im Kurstext zum Nachlesen.<br>
+      Zudem zeigt sie, was aus dem Kurstext stammt und was die Lektion ergänzt.</p>
+      <div class="tabellenrahmen">
+      <table class="text">
+        <tr><th>Schritt</th><th>Abschnitt im Kurstext</th><th>Was aus dem Kurstext stammt</th><th>Was nicht im Kurstext steht</th></tr>
+        <tr><td>Wo wir stehen und Worum es geht</td><td>3.4, Seiten 37–41<br>7.1, Seiten 163–165<br>7.2, Seiten 169–170<br>7.5, Seite 185<br>2.6, Seiten 15–17</td><td>Im Kurstext steht, dass eine Funktion sich selbst aufrufen darf und dass Rekursion ein Problem auf ein kleineres der gleichen Art zurückführt.</td><td>Die fünf Zeilen zur Summe bis 4 und die Fragen zum Vorwissen ergänzt die Lektion.</td></tr>
+        <tr><td>1 Eine Funktion ruft sich selbst auf</td><td>7.5, Seite 185<br>7.5.1, Seiten 185–187</td><td>Der rekursive Aufruf stammt aus dem Kurstext, ebenso, dass die Werte jedes wartenden Aufrufs gespeichert bleiben.<br>Im Kurstext heißt der Selbstaufruf im eigenen Rumpf direkte Rekursion.</td><td>Die Funktion <code>countdown</code>, die Demo im Einzelschritt und das Modell mit einem Rahmen je Aufruf ergänzt die Lektion.<br>Die Bezeichnung „Zweig ohne Aufruf“ ist ein Wort dieser Lektion.</td></tr>
+        <tr><td>2 Rechnen auf dem Rückweg</td><td>7.5.1, Seiten 185–187</td><td>Der Begriff iterativ und der Vergleich einer iterativen mit einer rekursiven Funktion stammen aus dem Kurstext, auch der Hinweis auf den Speicher der rekursiven Funktion.<br>Im Kurstext ist das Beispiel die Fakultät mit <code>fakultätIte</code> und <code>fakultätRek</code>.</td><td>Die Funktionen <code>summeBis</code> und <code>summeBisIter</code> und die Wörter Hinweg und Rückweg ergänzt die Lektion.</td></tr>
+        <tr><td>3 Wenn die Rekursion nicht endet</td><td>7.5.5, Seiten 191–193</td><td>Der Begriff Terminierung und die zwei Voraussetzungen stammen aus dem Kurstext: ein Wert ohne rekursiven Aufruf und ein Argument, das kleiner wird.</td><td>Die vier Programme und die Meldung <code>stack overflow</code> von Go 1.26 ergänzt die Lektion.</td></tr>
+        <tr><td>4 Zwei Aufrufe: Fibonacci-Zahlen</td><td>7.5.3, Seiten 188–189</td><td>Die Fibonacci-Zahlen, die rekursive Funktion mit zwei Aufrufen und die Begriffe lineare und kaskadenartige Rekursion stammen aus dem Kurstext.<br>Dort heißen die Funktionen <code>fibonacciRek</code> und <code>fibonacciIter</code>.</td><td>Die Zahlen der Aufrufe und der Baum sind mit Go 1.26 gezählt.<br><code>fiboSchleife</code> mit der Tupel-Zuweisung ist ein eigenes Beispiel. Im Kurstext gewinnt die Schleife die vorletzte Zahl über eine Differenz zurück.</td></tr>
+        <tr><td>5 Türme von Hanoi</td><td>7.5.4, Seiten 189–191</td><td>Die Aufgabe, die Zerlegung in drei Teile und die Rechnung <code>6 - start - ziel</code> stammen aus dem Kurstext, ebenso, dass eine iterative Lösung viel Überlegung verlangt.<br>Dort heißt die Funktion <code>move</code> und gibt „Zug von 1 nach 3“ aus.</td><td>Die Funktion <code>bewege</code> mit der Variable <code>hilf</code> und der Nummer der Scheibe in der Ausgabe ist ein eigenes Beispiel.<br>Die Zahlen der Züge ergänzt die Lektion.</td></tr>
+        <tr><td>6 Quiz</td><td>7.5, Seiten 185–193</td><td>Rekursiver Aufruf, Terminierung und kaskadenartige Rekursion stammen aus dem Kurstext.</td><td>Die fünf Fragen sind eigene Beispiele.</td></tr>
+        <tr><td>7 Selbst ausprobieren</td><td>7.5.1, Seiten 185–187</td><td>Iterative und rekursive Funktionen stammen aus dem Kurstext.</td><td>Die vier Programme und die Funktion <code>potenz</code> sind eigene Beispiele.</td></tr>
+      </table>
+      </div>
+
+      <h3>Was im Kurstext steht und die Lektion auslässt</h3>
+      <ul>
+        <li><strong>Abschnitt 7.5.1, Seiten 185–187, die Fakultät:</strong> als Schleife in <code>fakultätIte</code> und rekursiv in <code>fakultätRek</code>.<br> Die Lektion fragt die Fakultät nur in „Teste dich“ zu Schritt 2 ab.</li>
+        <li><strong>Abschnitt 7.5.2, Seiten 187–188, Endrekursion:</strong> Der rekursive Aufruf ist die letzte Operation eines Aufrufs.<br> Im Kurstext steht dazu die dritte Schreibweise der Fakultät: <code>fakultätEnd</code> mit der Hilfsfunktion <code>iter</code>.</li>
+        <li><strong>Abschnitt 7.5.4, Seiten 189–191, indirekte Rekursion:</strong> Mehrere Funktionen rufen sich im Kreis auf.<br> Im Kurstext lösen sechs Funktionen von <code>moveAB</code> bis <code>moveCB</code> die Türme von Hanoi.</li>
+        <li><strong>Abschnitt 7.5.5, Seiten 191–193, Abstiegsfunktion:</strong> Die Funktion <code>zahlenfolge</code> endet, obwohl ihr Argument manchmal größer wird.<br> Im Kurstext zeigt das eine Abstiegsfunktion mit einem Beweis in vier Fällen.</li>
+      </ul>
+
+      <h3>Wo das Thema im Kurstext noch vorkommt</h3>
+      <ul>
+        <li><strong>Abschnitt 2.6, Seiten 15–17, Rekursion ohne Go:</strong> Lektion: <a href="../kap2-grundlagen/go_k2_unterprogramme_funktionen_interaktiv.html#rekursion">Unterprogramme und Funktionen</a>, Schritt 4.</li>
+        <li><strong>Abschnitt 7.1, Seiten 163–165, Funktionen:</strong> Lektion: <a href="go_k7_funktionen_interaktiv.html">Funktionen in Go</a>.</li>
+        <li><strong>Abschnitt 8.4.1, Seiten 221–225, binäre Suche:</strong> Listing 8.1 sucht rekursiv. Lektion: <a href="../kap8-verbund/go_k8_binaere_suche_interaktiv.html">Binäre Suche</a>.</li>
+        <li><strong>Abschnitt 9.3, Seiten 237–244, binäre Bäume:</strong> Suchen und Einfügen im Baum sind rekursiv. Lektion: <a href="../kap9-dynamische-datenstrukturen/go_k9_binaere_suchbaeume_interaktiv.html">Binäre Suchbäume</a>.</li>
+      </ul>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="8">Zurück zu Schritt 7</button>
+      <button type="button" class="knopf" data-gehe="0">Zum Anfang</button>
+    </div>
+  </section>
+
+  <a class="zurueck" href="../index.html">← Zurück zur Startseite</a>
 
 </div>
 
 <script src="../kurslotse.js"></script>
+<script src="../ausprobieren.js"></script>
 <script>
 (function () {
-  'use strict';
   const el = id => document.getElementById(id);
-  const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-  const c = t => '<code>' + esc(t) + '</code>';
   const NL = String.fromCharCode(10);
-  const goArray = a => '[' + a.join(' ') + ']';     // so gibt fmt.Println ein Array aus
+  const TAB = String.fromCharCode(9);
+  const V4 = '    ';                                                  // Einrückung in den Demos
+  const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  // Ein Programm als nummerierte Liste. Eine Zeile: html schon maskiert, k Klasse (war, aktuell, wartet)
+  const liste = zeilen => zeilen.map((z, i) => '<li class="' + (z.k || '') + '"><span class="nr">' + (i + 1) + '</span>' + z.html + '</li>').join('');
+  const schlicht = (zeilen, markiert) => liste(zeilen.map((t, i) => ({ html: esc(t), k: i + 1 === markiert ? 'aktuell' : '' })));
 
-  // ---------- Reiter ----------
-  // Jeder Schritt hat eine eigene Adresse, zum Beispiel …html#fakultaet
-  const ANKER = ['worum', 'fakultaet', 'endrekursion', 'fibonacci', 'hanoi', 'terminierung', 'kurstext'];
-  const SCHRITTE = ['Worum es geht', 'Schritt 1: Iterativ und rekursiv', 'Schritt 2: Endrekursion', 'Schritt 3: Fibonacci-Zahlen', 'Schritt 4: Türme von Hanoi', 'Schritt 5: Terminierung', 'Schritt 6: Bezug zum Kurstext'];
-  let stufe = 0;
-  let angemeldet = false;   // der Kurslotse kennt die Seite erst nach Kurslotse.einrichten
-  const melde = gewechselt => { if (angemeldet) { if (gewechselt) Kurslotse.schrittGewechselt(); else Kurslotse.standGeaendert(); } };
-  function zeigeStufe(nummer, nachOben) {
-    const gewechselt = nummer !== stufe;
-    stufe = nummer;
-    document.querySelectorAll('.stufe').forEach(s => s.classList.toggle('active', s.id === 'stufe-' + nummer));
-    document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', Number(t.dataset.stufe) === nummer));
-    if (gewechselt) melde(true);   // die Antworten gehören zum Schritt davor
-    if (nachOben) { history.replaceState(null, '', '#' + ANKER[nummer]); (function () { const r = document.querySelector('.tabs'); if (r && r.getBoundingClientRect().top < 0) r.scrollIntoView({ behavior: 'smooth', block: 'start' }); })(); }
+  // ---------- Schritt 1 und 2: Einzelschritt mit einem Rahmen je Aufruf ----------
+  // Ein Schritt: z Zeile, t Satz, r Rahmen, a Ausgabe bis hier, wartet Zeilen mit einem wartenden Aufruf,
+  // rueck Wert im Kasten „Rückgabe“, schild Text hinter der Zeile, art Farbe des Schilds (offen, wahr, falsch).
+  // Ein Rahmen: { name, titel, vars, weg, warte }. titel: der Aufruf mit Argument, zum Beispiel countdown(3). warte: Zeile, in der der Aufruf wartet, oder 0.
+  // Eine Variable: { n Name, w Wert, neu }. Ausgaben aus Läufen mit Go 1.26.10.
+  const R = (name, vars, weg, warte, titel) => ({ name: name, vars: vars || [], weg: !!weg, warte: warte || 0, titel: titel || '' });
+  const V = (n, w, neu) => ({ n: n, w: w, neu: !!neu });
+  function ablauf(fn) {
+    const s = [], aus = [];
+    fn((z, t, r, mehr) => s.push(Object.assign({ z: z, t: t, r: r, a: aus.join(NL), wartet: [], rueck: '', schild: '', art: 'offen' }, mehr || {})), aus);
+    return s;
   }
-  const stufeAusAdresse = () => Math.max(0, ANKER.indexOf(location.hash.slice(1)));
-  document.querySelectorAll('[data-stufe], [data-gehe]').forEach(k => k.addEventListener('click', () => zeigeStufe(Number(k.dataset.stufe !== undefined ? k.dataset.stufe : k.dataset.gehe), true)));
-  window.addEventListener('hashchange', () => zeigeStufe(stufeAusAdresse(), false));
-
-  // ---------- Ein Programm Anweisung für Anweisung ----------
-  // lauf: Liste von Zuständen. Ein Zustand: z (Nummer der Zeile), satz, rahmen, aus (Ausgabe bis hierher).
-  // rahmen: Liste von { name, weg, vars }. vars: Liste von { n (Name), w (Wert oder Array), neu, m (hervorgehobene Indizes) }.
-  function wertText(v) { return Array.isArray(v.w) ? goArray(v.w) : String(v.w); }
-  function rahmenText(rahmen) {
-    return rahmen.map(r => (r.weg ? 'Die Funktion ' + r.name + ' ist beendet, ihr Rahmen ist gestrichelt' :
-      (r.titel ? r.titel : 'Funktion ' + r.name) + ': ' + (r.vars.length ? r.vars.map(v => v.n + ' = ' + wertText(v) + (v.tot ? ' (unerreichbar)' : '')).join(', ') : 'keine Variable'))).join('. ') + '.';
+  // Die Rahmen von main und der Aufruf-Kette fn(oben) bis fn(bis). Alle Aufrufe außer dem jüngsten warten in Zeile zRek, main wartet in Zeile zMain.
+  // o.neu: Der jüngste Rahmen ist eben entstanden. o.weg: Der jüngste Aufruf ist eben zu Ende gegangen.
+  function kette(fn, oben, bis, zRek, zMain, o) {
+    o = o || {};
+    const r = [R('main', [], false, zMain)];
+    for (let n = oben; n >= bis; n--) r.push(R(fn, [V('n', n, n === bis && o.neu)], n === bis && o.weg, n > bis ? zRek : 0, fn + '(' + n + ')'));
+    return r;
   }
-  function ablauf(kurz, zeilen, lauf, anfang) {
-    const D = { stand: 0, lauf: lauf, zeilen: zeilen, anfang: anfang };
-    function zeichne() {
-      const z = D.stand ? lauf[D.stand - 1] : null;
-      el(kurz + '-programm').innerHTML = zeilen.map((t, k) => '<li class="' + (z && k + 1 === z.z ? 'aktuell' : '') + '"><span class="nr">' + (k + 1) + '</span>' + esc(t) + '</li>').join('');
-      el(kurz + '-bild').innerHTML = (z ? z.rahmen : [{ name: 'main', vars: [] }]).map(r =>
-        '<div class="rahmen' + (r.weg ? ' weg' : '') + (r.titel ? ' frei' : '') + '"><h4>' + (r.titel ? esc(r.titel) : 'Funktion ' + c(r.name) + (r.weg ? ', beendet' : '')) + '</h4>' +
-        (r.vars.length ? r.vars.map(v => '<div class="kasten' + (v.neu ? ' neu' : '') + (v.tot ? ' tot' : '') + '"><span>' + esc(v.n) + '</span>' +
-          (Array.isArray(v.w) ? '<span class="feld">' + v.w.map((w, i) => '<span class="' + (v.m && v.m.indexOf(i) >= 0 ? 'm' : '') + '">' + w + '</span>').join('') + '</span>' : '<strong>' + esc(v.w) + '</strong>') + '</div>').join('') :
-          '<div class="leer">' + (r.weg ? 'Ihre Bezeichner gelten nicht mehr.' : r.titel ? 'keine Variable' : 'noch keine Variable') + '</div>') + '</div>').join('');
-      if (el(kurz + '-ausgabe')) el(kurz + '-ausgabe').textContent = z ? z.aus : '';
-      el(kurz + '-urteil').innerHTML = '<p>' + esc(z ? z.satz : anfang) + '</p>' + (D.stand === lauf.length ? '<p>Das Programm ist zu Ende.</p>' : '');
-      el(kurz + '-weiter').disabled = D.stand === lauf.length;
-      el(kurz + '-zurueck').disabled = D.stand === 0;
-      melde(false);
+
+  const ZEILEN_A = ['func countdown(n int) {', V4 + 'if n == 0 {', V4 + V4 + 'fmt.Println("Start")', V4 + '} else {', V4 + V4 + 'fmt.Println(n)', V4 + V4 + 'countdown(n - 1)', V4 + '}', '}', '',
+    'func main() {', V4 + 'countdown(3)', '}'];
+  const BAU_A = () => ablauf((S, aus) => {
+    const N = 3, K = (bis, o) => kette('countdown', N, bis, 6, 11, o);
+    const warten = n => n < N ? [11, 6] : [11];
+    S(10, 'Das Programm beginnt mit main. Die Zeilen 1 bis 8 deklarieren die Funktion countdown nur.', [R('main')]);
+    S(11, 'main ruft countdown(3) auf. Im Modell entsteht ein Rahmen für diesen Aufruf, und der Parameter n bekommt den Wert 3. main wartet in Zeile 11.', K(3, { neu: true }), { schild: 'Aufruf' });
+    for (let n = N; n >= 1; n--) {
+      S(2, 'Die Bedingung n == 0, also ' + n + ' == 0, ergibt false. Es läuft der else-Zweig.', K(n), { wartet: warten(n), schild: 'Bedingung: false', art: 'falsch' });
+      aus.push(String(n));
+      S(5, 'fmt.Println gibt den Wert von n aus: ' + n + '.', K(n), { wartet: warten(n) });
+      S(6, 'Der Aufruf countdown(' + n + ') ruft countdown(' + (n - 1) + ') auf: die gleiche Funktion mit einem kleineren Argument. Es entsteht ein neuer Rahmen mit einem eigenen n. Der Aufruf countdown(' + n + ') wartet in Zeile 6 und behält sein n.' +
+        (n < N ? ' Jetzt warten ' + (N - n + 1) + ' Aufrufe von countdown.' : ''), K(n - 1, { neu: true }), { wartet: [11], schild: 'Aufruf' });
     }
-    el(kurz + '-weiter').addEventListener('click', () => { if (D.stand < lauf.length) { D.stand++; zeichne(); } });
-    el(kurz + '-zurueck').addEventListener('click', () => { if (D.stand > 0) { D.stand--; zeichne(); } });
-    el(kurz + '-vorn').addEventListener('click', () => { D.stand = 0; zeichne(); });
-    D.zeichne = zeichne;
-    return D;
+    S(2, 'Die Bedingung n == 0, also 0 == 0, ergibt true.', K(0), { wartet: [11, 6], schild: 'Bedingung: true', art: 'wahr' });
+    aus.push('Start');
+    S(3, 'Das ist der Zweig ohne Aufruf. fmt.Println gibt Start aus, und die Funktion ruft sich nicht mehr auf. Von hier an geht es zurück.', K(0), { wartet: [11, 6] });
+    for (let n = 0; n <= N; n++) {
+      S(8, 'Der Aufruf countdown(' + n + ') ist zu Ende, sein Rahmen verschwindet. ' + (n < N ? 'Das Programm kehrt zu Zeile 6 im Aufruf countdown(' + (n + 1) + ') zurück. Hinter Zeile 6 hat dieser Aufruf nichts mehr zu tun.' : 'Das Programm kehrt zu Zeile 11 in main zurück.'),
+        K(n, { weg: true }), { wartet: warten(n), schild: 'zurück zu Zeile ' + (n < N ? 6 : 11) });
+    }
+    S(12, 'main ist zu Ende. countdown ist viermal gelaufen, mit n gleich 3, 2, 1 und 0. Jeder Aufruf hatte einen eigenen Rahmen mit einem eigenen n.', [R('main', [], true)]);
+  });
+
+  const ZEILEN_B1 = ['func summeBis(n int) int {', V4 + 'if n == 0 {', V4 + V4 + 'return 0', V4 + '}', V4 + 'return n + summeBis(n-1)', '}', '',
+    'func main() {', V4 + 'fmt.Println(summeBis(4))', '}'];
+  const BAU_B1 = () => ablauf((S, aus) => {
+    const N = 4, K = (bis, o) => kette('summeBis', N, bis, 5, 9, o);
+    S(8, 'Das Programm beginnt mit main.', [R('main')]);
+    S(9, 'Das Argument von fmt.Println ist der Aufruf summeBis(4). Zuerst läuft summeBis. Es entsteht ein Rahmen, und n bekommt den Wert 4. main wartet in Zeile 9.', K(4, { neu: true }), { schild: 'Aufruf' });
+    for (let n = N; n >= 1; n--) {
+      S(2, 'Die Bedingung n == 0, also ' + n + ' == 0, ergibt false. Das Programm läuft hinter der if-Anweisung weiter.', K(n), { wartet: n < N ? [9, 5] : [9], schild: 'Bedingung: false', art: 'falsch' });
+      S(5, 'Für n + summeBis(n-1), also ' + n + ' + summeBis(' + (n - 1) + '), braucht der Aufruf erst den Wert von summeBis(' + (n - 1) + '). Er ruft die Funktion auf und wartet in Zeile 5. Gerechnet hat er noch nichts. Sein n bleibt im Rahmen stehen.' +
+        (n < N ? ' Jetzt warten ' + (N - n + 1) + ' Aufrufe von summeBis.' : ''), K(n - 1, { neu: true }), { wartet: [9], schild: 'Aufruf' });
+    }
+    S(2, 'Die Bedingung n == 0, also 0 == 0, ergibt true.', K(0), { wartet: [9, 5], schild: 'Bedingung: true', art: 'wahr' });
+    S(3, 'Das ist der Zweig ohne Aufruf. Die return-Anweisung beendet den Aufruf summeBis(0) und gibt 0 zurück. Hier endet der Hinweg, von hier an geht es zurück.', K(0, { weg: true }), { wartet: [9, 5], rueck: '0', schild: 'zurück zu Zeile 5' });
+    let w = 0;
+    for (let n = 1; n <= N; n++) {
+      const neu = n + w;
+      S(5, 'Zurück im Aufruf summeBis(' + n + '): summeBis(' + (n - 1) + ') hat ' + w + ' geliefert. Der Aufruf rechnet mit seinem eigenen n: ' + n + ' + ' + w + ' = ' + neu + '. Er gibt ' + neu + ' zurück und ist damit zu Ende.',
+        K(n, { weg: true }), { wartet: [9], rueck: String(neu), schild: n + ' + ' + w + ' = ' + neu });
+      w = neu;
+    }
+    aus.push('10');
+    S(9, 'Zurück in main: Der Aufruf summeBis(4) hat den Wert 10, und fmt.Println gibt 10 aus. Die Rückgaben waren der Reihe nach 0, 1, 3, 6 und 10.', [R('main')]);
+    S(10, 'main ist zu Ende. summeBis ist fünfmal gelaufen, mit n gleich 4, 3, 2, 1 und 0.', [R('main', [], true)]);
+  });
+  const ZEILEN_B2 = ['func summeBisIter(n int) int {', V4 + 's := 0', V4 + 'for i := 1; i <= n; i++ {', V4 + V4 + 's += i', V4 + '}', V4 + 'return s', '}', '',
+    'func main() {', V4 + 'fmt.Println(summeBisIter(4))', '}'];
+  const BAU_B2 = () => ablauf((S, aus) => {
+    const M = R('main', [], false, 10), F = vars => [M, R('summeBisIter', vars, false, 0, 'summeBisIter(4)')];
+    S(9, 'Das Programm beginnt mit main.', [R('main')]);
+    S(10, 'Das Argument von fmt.Println ist der Aufruf summeBisIter(4). Es entsteht ein Rahmen, und n bekommt den Wert 4. main wartet in Zeile 10.', F([V('n', 4, true)]), { schild: 'Aufruf' });
+    S(2, 'Die Funktion bekommt die lokale Variable s mit dem Wert 0.', F([V('n', 4), V('s', 0, true)]), { wartet: [10] });
+    let s = 0;
+    for (let i = 1; i <= 5; i++) {
+      const b = i <= 4;
+      S(3, (i === 1 ? 'Die Laufvariable i entsteht mit dem Wert 1. ' : 'i++ erhöht i auf ' + i + '. ') + 'Die Schleifenbedingung i <= n, also ' + i + ' <= 4, ergibt ' + b + '.' + (b ? '' : ' Die Schleife ist zu Ende.'),
+        F([V('n', 4), V('s', s), V('i', i, true)]), { wartet: [10], schild: 'Bedingung: ' + b, art: b ? 'wahr' : 'falsch' });
+      if (b) {
+        s += i;
+        S(4, 's wächst um i, also um ' + i + ', von ' + (s - i) + ' auf ' + s + '. Es bleibt bei dem einen Rahmen.', F([V('n', 4), V('s', s, true), V('i', i)]), { wartet: [10] });
+      }
+    }
+    S(6, 'Die return-Anweisung beendet summeBisIter und gibt den Wert von s zurück, also 10. Die Funktion hat sich kein einziges Mal selbst aufgerufen.', [M, R('summeBisIter', [], true, 0, 'summeBisIter(4)')], { wartet: [10], rueck: '10', schild: 'zurück zu Zeile 10' });
+    aus.push('10');
+    S(10, 'Zurück in main: Der Aufruf summeBisIter(4) hat den Wert 10, und fmt.Println gibt 10 aus.', [R('main')]);
+    S(11, 'main ist zu Ende. Neben main gab es die ganze Zeit nur einen Rahmen, mit den drei Variablen n, s und i.', [R('main', [], true)]);
+  });
+  const ABL = {
+    a: { programme: [{ name: 'countdown', zeilen: ZEILEN_A, bau: BAU_A }], p: 0, k: 0 },
+    b: { programme: [{ name: 'rekursiv', zeilen: ZEILEN_B1, bau: BAU_B1 }, { name: 'mit Schleife', zeilen: ZEILEN_B2, bau: BAU_B2 }], p: 0, k: 0 }
+  };
+  const schritte = P => P.s || (P.s = P.bau());
+  const variableHtml = v => '<div class="variable"><div class="kasten' + (v.neu ? ' neu' : '') + '"><span>' + esc(v.n) + '</span><b>' + esc(v.w) + '</b></div></div>';
+  function rahmenHtml(r) {
+    return '<div class="rahmen' + (r.weg ? ' weg' : r.warte ? ' wartend' : '') + '"><h4>' + (r.titel ? 'Aufruf <code>' + esc(r.titel) + '</code>' : 'Funktion <code>' + esc(r.name) + '</code>') + (r.weg ? ', beendet' : '') + '</h4>' +
+      (r.weg ? '' : r.warte ? '<span class="status">wartet in Zeile ' + r.warte + '</span>' : '<span class="status laeuft">läuft</span>') +
+      (r.vars.length ? r.vars.map(variableHtml).join('') : '<span class="leer">' + (r.weg ? 'Seine Variablen gibt es nicht mehr.' : 'keine Variablen') + '</span>') + '</div>';
   }
-  function standAblauf(D) {
-    const z = D.stand ? D.lauf[D.stand - 1] : null;
-    return [
-      z ? 'Ausgeführt sind ' + D.stand + ' von ' + D.lauf.length + ' Schritten der Demo. Hervorgehoben ist Zeile ' + z.z + ': ' + D.zeilen[z.z - 1].trim() : 'Noch ist keine Anweisung der Demo ausgeführt.',
-      'Die Seite sagt dazu: ' + (z ? z.satz : D.anfang),
-      z ? 'Die Rahmen mit den Variablen: ' + rahmenText(z.rahmen) : 'Zu sehen ist ein leerer Rahmen für die Funktion main.',
-      z && z.aus ? 'Die Ausgabe bisher: ' + z.aus.split(NL).join(' | ') : 'Ausgegeben ist noch nichts.',
-      D.stand === D.lauf.length ? 'Das Programm ist zu Ende.' : 'Als Nächstes folgt: ' + D.zeilen[D.lauf[D.stand].z - 1].trim(),
-      'Handgriffe: „nächste Anweisung“, „eine Anweisung zurück“, „von vorn“. Das Programm und seine Werte lassen sich nicht ändern.'
-    ];
+  function zeigeAblauf(id) {
+    const A = ABL[id], P = A.programme[A.p], s = schritte(P), e = s[A.k];
+    const war = s.slice(0, A.k).map(x => x.z);
+    if (el(id + '-wahl')) el(id + '-wahl').innerHTML = A.programme.map((q, i) => '<button type="button" class="wahl' + (i === A.p ? ' gewaehlt' : '') + '" data-abl="' + id + '" data-programm="' + i + '">' + esc(q.name) + '</button>').join('');
+    el(id + '-programm').innerHTML = liste(P.zeilen.map((t, i) => {
+      const hier = i + 1 === e.z;
+      return { html: esc(t) + (hier && e.schild ? '<span class="marke ' + e.art + '">' + esc(e.schild) + '</span>' : ''),
+        k: hier ? 'aktuell' : e.wartet.indexOf(i + 1) >= 0 ? 'wartet' : war.indexOf(i + 1) >= 0 ? 'war' : '' };
+    }));
+    el(id + '-bild').innerHTML = e.r.map(rahmenHtml).join('');
+    if (el(id + '-rueck')) el(id + '-rueck').innerHTML = e.rueck ? '<div class="rueckgabe"><span>Rückgabe</span>' + esc(e.rueck) + '</div>' : '';
+    el(id + '-text').innerHTML = '<p><strong>Zeile ' + e.z + ':</strong> ' + esc(e.t) + '</p>';
+    el(id + '-ausgabe').textContent = e.a;
+    el(id + '-weiter').disabled = A.k === s.length - 1;
+    el(id + '-zurueck').disabled = A.k === 0;
   }
-  // Ein Knopf mit data-kopiere legt den Text eines Programms in die Zwischenablage
-  document.querySelectorAll('[data-kopiere]').forEach(k => k.addEventListener('click', () => {
-    navigator.clipboard.writeText(el(k.dataset.kopiere).textContent).then(() => { k.textContent = 'Kopiert'; setTimeout(() => { k.textContent = 'Programm kopieren'; }, 1500); });
-  }));
-  const V = (n, w, neu, m) => ({ n: n, w: w, neu: !!neu, m: m });
-  const R = (name, vars) => ({ name: name, vars: vars || [] });
-  const WEG = name => ({ name: name, weg: true, vars: [] });
-  const FREI = (titel, vars) => ({ titel: titel, vars: vars || [] });
+  function tuAblauf(id, was) {
+    const A = ABL[id], n = schritte(A.programme[A.p]).length;
+    if (was === 'weiter' && A.k < n - 1) A.k++;
+    else if (was === 'zurueck' && A.k > 0) A.k--;
+    else if (was === 'vorn') A.k = 0;
+    zeigeAblauf(id);
+  }
+  const nummeriert = zeilen => zeilen.map((t, i) => (i + 1) + ': ' + t.trim()).filter(t => !/^[0-9]+: $/.test(t)).join(' | ');
+  const rahmenSatz = r => (r.titel ? 'Aufruf ' + r.titel : 'Funktion ' + r.name) + (r.weg ? ', gestrichelt, eben beendet, ohne Variablen' :
+    (r.warte ? ', blau, wartet in Zeile ' + r.warte : ', läuft') + (r.vars.length ? ', mit ' + r.vars.map(v => v.n + ' = ' + v.w + (v.neu ? ' (gelb, eben entstanden oder geändert)' : '')).join(', ') : ', ohne Variablen'));
+  function ablaufStand(id) {
+    const A = ABL[id], P = A.programme[A.p], s = schritte(P), e = s[A.k], ende = s[s.length - 1];
+    return [A.programme.length > 1 ? 'Gewählt ist das Programm „' + P.name + '“. Wählbar sind nur die Programme ' + A.programme.map(q => '„' + q.name + '“').join(', ') + '.' : 'Die Demo zeigt ein einziges Programm.',
+      'Das Programm hat diese Zeilen, ohne package und import: ' + nummeriert(P.zeilen),
+      'Der Lauf steht bei Zeile ' + e.z + ', auf der Seite gelb markiert. Das ist Schritt ' + (A.k + 1) + ' von ' + s.length + ' dieses Programms.' + (e.schild ? ' Hinter der Zeile steht das Schild „' + e.schild + '“.' : '') +
+        (e.wartet.length ? ' Mit einem blauen Strich markiert ist Zeile ' + e.wartet.join(' und Zeile ') + ': Dort warten Aufrufe auf das Ende eines anderen Aufrufs.' : ''),
+      'Zu diesem Schritt sagt die Seite: ' + e.t,
+      'Die Rahmen des Modells, von links nach rechts in der Reihenfolge der Aufrufe: ' + e.r.map(rahmenSatz).join(' ; ') + '.',
+      e.rueck ? 'Der Kasten „Rückgabe“ zeigt den Wert ' + e.rueck + '.' : 'Der Kasten „Rückgabe“ ist nicht zu sehen.',
+      e.a ? 'Die Ausgabe zeigt: ' + e.a.split(NL).join(' ; ') + '.' : 'Die Ausgabe ist noch leer.',
+      A.k === s.length - 1 ? 'Der Lauf ist zu Ende.' : 'Der Lauf ist noch nicht zu Ende. Am Ende gibt das Programm aus: ' + ende.a.split(NL).join(' ; ') + '.',
+      'Die Programme und das Argument lassen sich hier nicht ändern. Handgriffe: ' + (A.programme.length > 1 ? 'ein Programm wählen, ' : '') + '„Nächster Schritt“, „Einen Schritt zurück“, „Von vorn“.'];
+  }
 
-  // ---------- Schritt 1: fakultätRek(4) ----------
-  const DF = (function () {
-    const zeilen = ['func fakultätRek(n int) int {', '    if n == 1 {', '        return 1', '    } else {', '        return n * fakultätRek(n-1)', '    }', '}', '', 'func main() {', '    fmt.Println(fakultätRek(4))', '}'];
-    const lauf = [], N = 4, name = n => 'fakultätRek, Aufruf mit n = ' + n;
-    // stapel(bis, neu): die Rahmen der Aufrufe von n = 4 bis n = bis
-    const stapel = (bis, neu, extra) => {
-      const r = [R('main')];
-      for (let n = N; n >= bis; n--) r.push(R(name(n), [V('n', n, n === bis && neu)].concat(n === bis && extra ? [extra] : [])));
-      return r;
-    };
-    lauf.push({ z: 10, satz: 'main ruft fakultätRek(4) auf. Der Aufruf bekommt einen Rahmen mit dem Parameter n gleich 4.', rahmen: stapel(4, true), aus: '' });
-    for (let n = N; n > 1; n--) {
-      lauf.push({ z: 5, satz: 'n ist ' + n + ' und nicht 1, es gilt der else-Zweig. Für n * fakultätRek(n-1) braucht der Aufruf erst den Wert von fakultätRek(' + (n - 1) + '). Er ruft die Funktion auf und wartet. Sein n bleibt gespeichert.' +
-        (n === N ? '' : ' Jetzt warten ' + (N - n + 1) + ' Aufrufe.'), rahmen: stapel(n - 1, true), aus: '' });
-    }
-    lauf.push({ z: 3, satz: 'n ist 1. Die Bedingung n == 1 ist erfüllt. Der Aufruf gibt 1 zurück und ruft die Funktion nicht mehr auf. Von hier an geht es zurück.', rahmen: stapel(1, false, V('Rückgabe', 1, 1)), aus: '' });
-    let wert = 1;
-    for (let n = 2; n <= N; n++) {
-      const neu = n * wert;
-      const r = stapel(n, false, V('Rückgabe', neu, 1)); r.push(WEG(name(n - 1)));
-      lauf.push({ z: 5, satz: 'Zurück im Aufruf mit n gleich ' + n + ': fakultätRek(' + (n - 1) + ') hat ' + wert + ' geliefert. Der Aufruf rechnet ' + n + ' * ' + wert + ' = ' + neu + ' und gibt ' + neu + ' zurück.', rahmen: r, aus: '' });
-      wert = neu;
-    }
-    lauf.push({ z: 10, satz: 'Zurück in main: fakultätRek(4) hat 24 geliefert. fmt.Println gibt 24 aus. Die Funktion ist viermal gelaufen.', rahmen: [R('main'), WEG(name(4))], aus: '24' });
-    return ablauf('f', zeilen, lauf, 'Noch ist keine Anweisung ausgeführt. Das Programm beginnt in main, in Zeile 10.');
-  })();
+  // ---------- Schritt 3: ein Programm wählen ----------
+  // Ein Eintrag: knopf, zeilen des Programms, marke gelbe Zeile, felder [was, wie, rot], text.
+  // Ausgabe und Meldung aus Läufen mit Go 1.26.10. Die zweite Zeile der Meldung nennt Adressen, die Seite kürzt sie.
+  const UEBERLAUF = 'runtime: goroutine stack exceeds 1000000000-byte limit' + NL + 'runtime: sp=… stack=[…]' + NL + 'fatal error: stack overflow';
+  const mainMit = arg => ['', 'func main() {', V4 + 'fmt.Println(summeBis(' + arg + '))', '}'];
+  const ENDE = [
+    { knopf: 'summeBis aus Schritt 2', zeilen: ZEILEN_B1, marke: 2, felder: [['Ausgabe', '10']],
+      text: 'Die Funktion läuft mit den Argumenten 4, 3, 2, 1 und 0. Bei 0 greift der Zweig ohne Aufruf in Zeile 2 und 3. Jeder rekursive Aufruf bekommt ein Argument, das um 1 kleiner ist, und kommt der 0 damit näher.' },
+    { knopf: 'Zweig ohne Aufruf fehlt', zeilen: ['func summeBis(n int) int {', V4 + 'return n + summeBis(n-1)', '}'].concat(mainMit('4')), marke: 2, felder: [['Abbruch zur Laufzeit', UEBERLAUF, true]],
+      text: 'Go übersetzt das Programm. Die Funktion läuft mit den Argumenten 4, 3, 2, 1, 0, −1, −2 und so weiter. Kein Aufruf kehrt zurück, jeder wartet in Zeile 2 auf den nächsten. Go bricht das Programm ab, sobald der Speicher für die wartenden Aufrufe verbraucht ist.' },
+    { knopf: 'n+1 statt n-1', zeilen: ZEILEN_B1.slice(0, 4).concat([V4 + 'return n + summeBis(n+1)', '}'], mainMit('4')), marke: 5, felder: [['Abbruch zur Laufzeit', UEBERLAUF, true]],
+      text: 'Den Zweig ohne Aufruf gibt es, aber kein Aufruf erreicht ihn. Die Funktion läuft mit den Argumenten 4, 5, 6, 7 und so weiter. Das Argument entfernt sich mit jedem Aufruf von der 0.' },
+    { knopf: 'summeBis(-1)', zeilen: ZEILEN_B1.slice(0, 6).concat(mainMit('-1')), marke: 9, felder: [['Abbruch zur Laufzeit', UEBERLAUF, true]],
+      text: 'Die Funktion ist die gleiche wie in Schritt 2, nur das Argument in main ist ein anderes. Die Funktion läuft mit den Argumenten −1, −2, −3 und so weiter. Das Argument wird kleiner, aber die 0 liegt in der anderen Richtung. Mit der Bedingung n <= 0 in Zeile 2 liefert summeBis(-1) den Wert 0.' }
+  ];
+  const WAHL = { x: { liste: ENDE, i: 0, code: false } };
+  function zeigeWahl(id) {
+    const W = WAHL[id], x = W.liste[W.i];
+    el(id + '-knoepfe').innerHTML = W.liste.map((y, i) => '<button type="button" class="wahl' + (W.code ? ' code' : '') + (i === W.i ? ' gewaehlt' : '') + '" data-wahl="' + id + '" data-nr="' + i + '">' + esc(y.knopf) + '</button>').join('');
+    el(id + '-programm').innerHTML = schlicht(x.zeilen, x.marke);
+    el(id + '-feld').innerHTML = x.felder.map(f => '<span class="was">' + esc(f[0]) + '</span><span class="wie' + (f[2] ? ' fehler' : '') + '">' + esc(f[1]) + '</span>').join('');
+    el(id + '-text').innerHTML = '<p>' + esc(x.text) + '</p>';
+  }
+  function wahlStand(id, wort) {
+    const W = WAHL[id], x = W.liste[W.i];
+    return ['Gewählt ist ' + wort + ' „' + x.knopf + '“. Die Zeilen des Programms: ' + nummeriert(x.zeilen) + '. Gelb markiert ist Zeile ' + x.marke + '.',
+      x.felder.map(f => f[0] + ': ' + f[1].split(NL).join(' ; ')).join('. ') + '.',
+      'Dazu sagt die Seite: ' + x.text,
+      'Wählbar sind nur ' + W.liste.map(y => '„' + y.knopf + '“').join(', ') + '. Ein Eingabefeld gibt es nicht.'];
+  }
 
-  // ---------- Schritt 2: fakultätEnd(4) ----------
-  const DE = (function () {
-    const zeilen = ['func fakultätEnd(n int) int {', '    return iter(n, 1)', '}', '', 'func iter(k, e int) int {', '    if k == 1 {', '        return e', '    } else {', '        return iter(k-1, e*k)', '    }', '}', '', 'func main() {', '    fmt.Println(fakultätEnd(4))', '}'];
-    const lauf = [], paare = [[4, 1], [3, 4], [2, 12], [1, 24]], name = p => 'iter, Aufruf mit k = ' + p[0];
-    const stapel = (bis, neu, rueck) => {
-      const r = [R('main'), R('fakultätEnd', [V('n', 4)])];
-      for (let i = 0; i <= bis; i++) r.push(R(name(paare[i]), [V('k', paare[i][0], i === bis && neu), V('e', paare[i][1], i === bis && neu)].concat(i === bis && rueck ? [V('Rückgabe', 24, 1)] : [])));
-      return r;
-    };
-    lauf.push({ z: 14, satz: 'main ruft fakultätEnd(4) auf.', rahmen: [R('main'), R('fakultätEnd', [V('n', 4, 1)])], aus: '' });
-    lauf.push({ z: 2, satz: 'fakultätEnd ruft iter(4, 1) auf: k beginnt mit n, das Zwischenergebnis e beginnt mit 1.', rahmen: stapel(0, true), aus: '' });
-    for (let i = 0; i < 3; i++) {
-      const p = paare[i], q = paare[i + 1];
-      lauf.push({ z: 9, satz: 'k ist ' + p[0] + ' und nicht 1. Der Aufruf rechnet erst die Argumente aus: k-1 ist ' + q[0] + ', e*k ist ' + p[1] + ' * ' + p[0] + ' = ' + q[1] + '. Dann ruft er iter(' + q[0] + ', ' + q[1] + ') auf. Danach hat er nichts mehr zu rechnen.', rahmen: stapel(i + 1, true), aus: '' });
-    }
-    lauf.push({ z: 7, satz: 'k ist 1. Das ganze Ergebnis steht schon in e. Der Aufruf gibt 24 zurück.', rahmen: stapel(3, false, true), aus: '' });
-    for (let i = 2; i >= 0; i--) {
-      const r = stapel(i, false, true); r.push(WEG(name(paare[i + 1])));
-      lauf.push({ z: 9, satz: 'Zurück im Aufruf mit k gleich ' + paare[i][0] + ': Der rekursive Aufruf hat 24 geliefert. Der Aufruf gibt 24 unverändert weiter. Seine Werte k und e braucht er dafür nicht mehr.', rahmen: r, aus: '' });
-    }
-    lauf.push({ z: 2, satz: 'Zurück in fakultätEnd: iter(4, 1) hat 24 geliefert. Die Funktion gibt 24 zurück.', rahmen: [R('main'), R('fakultätEnd', [V('n', 4), V('Rückgabe', 24, 1)]), WEG(name(paare[0]))], aus: '' });
-    lauf.push({ z: 14, satz: 'Zurück in main: fmt.Println gibt 24 aus.', rahmen: [R('main'), WEG('fakultätEnd')], aus: '24' });
-    return ablauf('e', zeilen, lauf, 'Noch ist keine Anweisung ausgeführt. Das Programm beginnt in main, in Zeile 14.');
-  })();
-
-  // ---------- Schritt 3: Aufrufe von fibonacciRek zählen ----------
-  let fiWahl = 5;
-  function fibo(n) {
-    // liefert Wert, Zahl der Aufrufe je Argument und den Baum der Aufrufe als Zeilen
+  // ---------- Schritt 4: Aufrufe von fibo zählen ----------
+  // Wert, Zahl der Aufrufe je Argument und der Baum der Aufrufe als Zeilen. Die Zahlen stimmen mit einer Zählung in Go 1.26.10 überein.
+  let fiWahl = 4;
+  function fiboLauf(n) {
     const zahl = {}, baum = [];
     function f(k, einzug) {
       zahl[k] = (zahl[k] || 0) + 1;
-      baum.push(einzug + 'fibonacciRek(' + k + ')' + (k <= 2 ? ' liefert 1' : ''));
-      return k <= 2 ? 1 : f(k - 1, einzug + '    ') + f(k - 2, einzug + '    ');
+      baum.push(einzug + 'fibo(' + k + ')' + (k <= 2 ? '  liefert 1' : ''));
+      return k <= 2 ? 1 : f(k - 1, einzug + V4) + f(k - 2, einzug + V4);
     }
     const wert = f(n, '');
     return { wert: wert, zahl: zahl, baum: baum, alle: baum.length };
   }
   function fiSaetze() {
-    const e = fibo(fiWahl), doppelt = Object.keys(e.zahl).filter(k => e.zahl[k] > 1).length;
-    return ['fibonacciRek(' + fiWahl + ') liefert ' + e.wert + '. Die Funktion läuft dafür ' + e.alle + '-mal.',
-      fiWahl <= 2 ? 'Für n kleiner oder gleich 2 gibt es keinen rekursiven Aufruf.' : 'fibonacciIter(' + fiWahl + ') liefert den gleichen Wert mit ' + (fiWahl - 2) + (fiWahl === 3 ? ' Durchlauf' : ' Durchläufen') + ' der Schleife.',
-      doppelt ? 'Für ' + doppelt + (doppelt === 1 ? ' Argument' : ' verschiedene Argumente') + ' läuft die Funktion mehr als einmal.' : ''].filter(Boolean);
+    const e = fiboLauf(fiWahl), doppelt = Object.keys(e.zahl).filter(k => e.zahl[k] > 1).length;
+    return ['fibo(' + fiWahl + ') liefert ' + e.wert + '. Die Funktion läuft dafür ' + e.alle + '-mal.',
+      fiWahl <= 2 ? 'Für n kleiner oder gleich 2 greift der Zweig ohne Aufruf. Einen rekursiven Aufruf gibt es nicht.' : 'fiboSchleife(' + fiWahl + ') liefert den gleichen Wert mit ' + (fiWahl - 2) + (fiWahl === 3 ? ' Durchlauf' : ' Durchläufen') + ' der Schleife.',
+      doppelt ? 'Für ' + (doppelt === 1 ? 'ein Argument' : doppelt + ' verschiedene Argumente') + ' läuft die Funktion mehr als einmal.' : ''].filter(Boolean);
   }
-  function zeichneFibo() {
-    el('fi-wahl').innerHTML = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(n => '<button type="button" class="code' + (n === fiWahl ? ' gewaehlt' : '') + '" data-n="' + n + '">n = ' + n + '</button>').join('');
-    const e = fibo(fiWahl);
-    el('fi-urteil').innerHTML = fiSaetze().map(t => '<p>' + esc(t) + '</p>').join('');
+  function zeigeFibo() {
+    el('fi-wahl').innerHTML = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(n => '<button type="button" class="wahl code' + (n === fiWahl ? ' gewaehlt' : '') + '" data-fibo="' + n + '">n = ' + n + '</button>').join('');
+    const e = fiboLauf(fiWahl);
+    el('fi-text').innerHTML = fiSaetze().map(t => '<p>' + esc(t) + '</p>').join('');
     const args = Object.keys(e.zahl).map(Number).sort((a, b) => b - a);
-    el('fi-tabelle').innerHTML = '<thead><tr><th>Argument</th>' + args.map(k => '<th>' + k + '</th>').join('') + '</tr></thead><tbody><tr><td>Zahl der Aufrufe mit diesem Argument</td>' + args.map(k => '<td>' + e.zahl[k] + '</td>').join('') + '</tr></tbody>';
-    el('fi-baum').textContent = fiWahl <= 6 ? e.baum.join(NL) : 'Der Baum der Aufrufe hat ' + e.alle + ' Zeilen. Die Seite zeigt ihn bis n = 6.';
-    melde(false);
+    el('fi-tabelle').innerHTML = '<tr><th>Argument</th>' + args.map(k => '<th>' + k + '</th>').join('') + '</tr><tr><td>Zahl der Aufrufe mit diesem Argument</td>' + args.map(k => '<td>' + e.zahl[k] + '</td>').join('') + '</tr>';
+    el('fi-baum').textContent = fiWahl <= 6 ? e.baum.join(NL) : 'Der Baum der Aufrufe hat ' + e.alle + ' Zeilen. Die Demo zeigt ihn bis n = 6.';
   }
-  el('fi-wahl').addEventListener('click', ev => { const k = ev.target.closest('button'); if (k) { fiWahl = Number(k.dataset.n); zeichneFibo(); } });
+  function fiboStand() {
+    const e = fiboLauf(fiWahl), args = Object.keys(e.zahl).map(Number).sort((a, b) => b - a);
+    return ['Gewählt ist n = ' + fiWahl + '.'].concat(fiSaetze(), ['Zahl der Aufrufe je Argument: ' + args.map(k => 'Argument ' + k + ': ' + e.zahl[k]).join(', ') + '.',
+      fiWahl <= 6 ? 'Die Seite zeigt den Baum der Aufrufe als eingerückte Zeilen, ' + e.alle + ' Zeilen: ' + e.baum.map(z => z.trim()).join(' | ') + '.' : 'Den Baum der Aufrufe zeigt die Seite nur bis n = 6.',
+      'Handgriffe: ein Argument von 1 bis 10 wählen. Andere Werte lassen sich nicht eingeben.']);
+  }
 
-  // ---------- Schritt 4: Türme von Hanoi ----------
+  // ---------- Schritt 5: Türme von Hanoi ----------
+  // Die Züge in der Reihenfolge, in der bewege(1, 3, n) sie ausgibt. Mit Go 1.26.10 verglichen für 1 bis 5 Scheiben.
   const H = { n: 3, stand: 0, zuege: [] };
   function hanoiZuege(n) {
     const z = [];
-    (function move(start, ziel, k) {
+    (function bewege(start, ziel, k) {
       if (k === 1) z.push({ von: start, nach: ziel, scheibe: 1 });
-      else { move(start, 6 - start - ziel, k - 1); z.push({ von: start, nach: ziel, scheibe: k }); move(6 - start - ziel, ziel, k - 1); }
+      else { const hilf = 6 - start - ziel; bewege(start, hilf, k - 1); z.push({ von: start, nach: ziel, scheibe: k }); bewege(hilf, ziel, k - 1); }
     })(1, 3, n);
     return z;
   }
@@ -613,110 +971,199 @@ fatal error: stack overflow</div>
     for (let i = 0; i < H.stand; i++) s[H.zuege[i].nach - 1].push(s[H.zuege[i].von - 1].pop());
     return s;
   }
-  const scheibenName = k => k === 1 ? 'die kleinste Scheibe' : k === H.n ? 'die größte Scheibe' : 'Scheibe ' + k;
+  const zugZeile = z => 'Scheibe ' + z.scheibe + ' von ' + z.von + ' nach ' + z.nach;
   function hanoiSatz() {
-    if (!H.stand) return 'Noch ist kein Zug ausgeführt. ' + (H.n === 1 ? 'Die eine Scheibe liegt' : 'Alle ' + H.n + ' Scheiben liegen') + ' auf Stange 1. move(1, 3, ' + H.n + ') braucht ' + H.zuege.length + (H.zuege.length === 1 ? ' Zug.' : ' Züge.');
+    if (!H.stand) return 'Noch ist kein Zug ausgeführt. ' + (H.n === 1 ? 'Die eine Scheibe liegt' : 'Alle ' + H.n + ' Scheiben liegen') + ' auf Stange 1. bewege(1, 3, ' + H.n + ') braucht ' + H.zuege.length + (H.zuege.length === 1 ? ' Zug.' : ' Züge.');
     const z = H.zuege[H.stand - 1];
-    return 'Zug ' + H.stand + ' von ' + H.zuege.length + ': ' + scheibenName(z.scheibe).replace(/^d/, 'D') + ' geht von Stange ' + z.von + ' nach Stange ' + z.nach + '. Diese Zeile gibt der Aufruf move(' + z.von + ', ' + z.nach + ', ' + z.scheibe + ') aus.' +
-      (z.scheibe === H.n && H.n > 1 ? ' Das ist der mittlere Zug: Davor lagen die ' + (H.n - 1) + ' kleineren Scheiben auf Stange 2, danach wandern sie nach Stange 3.' : '') +
+    return 'Zug ' + H.stand + ' von ' + H.zuege.length + ': Scheibe ' + z.scheibe + ' geht von Stange ' + z.von + ' nach Stange ' + z.nach + '. Diese Zeile gibt der Aufruf bewege(' + z.von + ', ' + z.nach + ', ' + z.scheibe + ') aus.' +
+      (z.scheibe === H.n && H.n > 1 ? ' Das ist der mittlere Zug mit der größten Scheibe: Davor sind die ' + (H.n - 1 === 1 ? 'kleinere Scheibe' : (H.n - 1) + ' kleineren Scheiben') + ' nach Stange 2 gewandert, danach ' + (H.n - 1 === 1 ? 'wandert sie' : 'wandern sie') + ' nach Stange 3.' : '') +
       (H.stand === H.zuege.length ? ' Alle Scheiben liegen auf Stange 3.' : '');
   }
-  function zeichneHanoi() {
-    el('h-wahl').innerHTML = [1, 2, 3, 4].map(n => '<button type="button" class="code' + (n === H.n ? ' gewaehlt' : '') + '" data-n="' + n + '">' + n + (n === 1 ? ' Scheibe' : ' Scheiben') + '</button>').join('');
+  function zeigeHanoi() {
+    el('h-wahl').innerHTML = [1, 2, 3, 4].map(n => '<button type="button" class="wahl' + (n === H.n ? ' gewaehlt' : '') + '" data-hanoi="' + n + '">' + n + (n === 1 ? ' Scheibe' : ' Scheiben') + '</button>').join('');
     const s = hanoiStangen(), letzter = H.stand ? H.zuege[H.stand - 1] : null;
     el('h-bild').innerHTML = s.map((st, i) => '<div class="stange">' + st.slice().reverse().map((k, j) =>
       '<div class="scheibe' + (letzter && letzter.nach === i + 1 && j === 0 ? ' neu' : '') + '" style="width:' + (30 + k * 17) + '%">' + k + '</div>').join('') + '</div>').join('');
-    el('h-ausgabe').textContent = H.zuege.slice(0, H.stand).map(z => 'Zug von ' + z.von + ' nach ' + z.nach).join(NL);
-    el('h-urteil').innerHTML = '<p>' + esc(hanoiSatz()) + '</p>';
+    el('h-ausgabe').textContent = H.zuege.slice(0, H.stand).map(zugZeile).join(NL);
+    el('h-text').innerHTML = '<p>' + esc(hanoiSatz()) + '</p>';
     el('h-weiter').disabled = H.stand === H.zuege.length;
     el('h-zurueck').disabled = H.stand === 0;
-    melde(false);
   }
-  function hanoiNeu(n) { H.n = n; H.stand = 0; H.zuege = hanoiZuege(n); zeichneHanoi(); }
-  el('h-wahl').addEventListener('click', ev => { const k = ev.target.closest('button'); if (k) hanoiNeu(Number(k.dataset.n)); });
-  el('h-weiter').addEventListener('click', () => { if (H.stand < H.zuege.length) { H.stand++; zeichneHanoi(); } });
-  el('h-zurueck').addEventListener('click', () => { if (H.stand > 0) { H.stand--; zeichneHanoi(); } });
-  el('h-vorn').addEventListener('click', () => { H.stand = 0; zeichneHanoi(); });
+  function tuHanoi(was) {
+    if (was === 'weiter') { if (H.stand < H.zuege.length) H.stand++; }
+    else if (was === 'zurueck') { if (H.stand > 0) H.stand--; }
+    else if (was === 'vorn') H.stand = 0;
+    else { H.n = Number(was); H.stand = 0; H.zuege = hanoiZuege(H.n); }
+    zeigeHanoi();
+  }
+  function hanoiStand() {
+    const s = hanoiStangen();
+    return ['Gewählt sind ' + H.n + (H.n === 1 ? ' Scheibe' : ' Scheiben') + '. Die Demo führt bewege(1, 3, ' + H.n + ') aus, das sind ' + H.zuege.length + (H.zuege.length === 1 ? ' Zug.' : ' Züge.'),
+      'Ausgeführt sind ' + H.stand + ' von ' + H.zuege.length + ' Zügen.', 'Die Seite sagt dazu: ' + hanoiSatz(),
+      'Die Stangen, von unten nach oben, 1 ist die kleinste Scheibe: ' + s.map((st, i) => 'Stange ' + (i + 1) + ': ' + (st.length ? st.join(', ') : 'leer')).join('; ') + '.',
+      H.stand ? 'Die Ausgabe bisher: ' + H.zuege.slice(0, H.stand).map(zugZeile).join(' | ') : 'Ausgegeben ist noch nichts.',
+      H.stand < H.zuege.length ? 'Der nächste Zug bewegt Scheibe ' + H.zuege[H.stand].scheibe + ' von Stange ' + H.zuege[H.stand].von + ' nach Stange ' + H.zuege[H.stand].nach + '.' : 'Alle Züge sind ausgeführt.',
+      'Handgriffe: 1 bis 4 Scheiben wählen, „Nächster Zug“, „Einen Zug zurück“, „Von vorn“. Der Student kann keine Scheibe selbst bewegen.'];
+  }
 
-  // ---------- Schritt 5: zahlenfolge und Abstiegsfunktion ----------
-  const ANFAENGE = [9, 22, 7, 27, 16, 1];
-  let zWahl = 9;
-  const fA = n => n === 1 ? 1 : n % 2 === 0 ? n : n + 2;
-  function folge(n) { const f = [n]; while (n !== 1) { n = n % 2 === 0 ? n / 2 : n + 1; f.push(n); } return f; }
-  function zSaetze() {
-    const f = folge(zWahl), steigt = f.filter((n, i) => i > 0 && n > f[i - 1]).length;
-    return ['zahlenfolge(' + zWahl + ') läuft ' + f.length + '-mal, mit den Argumenten ' + f.join(', ') + '.',
-      steigt ? 'Das Argument wird ' + steigt + '-mal größer, jedes Mal nach einer ungeraden Zahl.' : 'Das Argument wird hier nie größer.',
-      f.length > 1 ? 'Die Werte der Abstiegsfunktion sind ' + f.map(fA).join(', ') + '. Jeder Wert ist kleiner als der davor.' : 'Bei 1 gibt es keinen rekursiven Aufruf.'];
+  // ---------- Reiter ----------
+  // Jede Stufe hat eine eigene Adresse, zum Beispiel …interaktiv.html#rueckweg
+  const ANKER = ['stand', 'worum', 'selbst', 'rueckweg', 'ende', 'fibonacci', 'hanoi', 'quiz', 'ausprobieren', 'kurstext'];
+  const ALTE_ANKER = { fakultaet: 3, endrekursion: 9, terminierung: 4 };   // Reiter der früheren Lektion
+  let aktuell = 0;                                                     // Nummer der sichtbaren Stufe
+  function zeigeStufe(nummer, nachOben) {
+    const gewechselt = nummer !== aktuell;
+    aktuell = nummer;
+    if (gewechselt) Kurslotse.schrittGewechselt();                     // die Antworten gehören zum Schritt davor
+    document.querySelectorAll('.stufe').forEach(s => s.classList.toggle('active', s.id === 'stufe-' + nummer));
+    document.querySelectorAll('.tab').forEach(k => k.classList.toggle('active', Number(k.dataset.stufe) === nummer));
+    if (nachOben) {
+      history.replaceState(null, '', '#' + ANKER[nummer]);
+      (function () { const r = document.querySelector('.tabs'); if (r && r.getBoundingClientRect().top < 0) r.scrollIntoView({ behavior: 'smooth', block: 'start' }); })();
+    }
   }
-  function zeichneFolge() {
-    el('z-wahl').innerHTML = ANFAENGE.map(n => '<button type="button" class="code' + (n === zWahl ? ' gewaehlt' : '') + '" data-n="' + n + '">zahlenfolge(' + n + ')</button>').join('');
-    const f = folge(zWahl);
-    el('z-ausgabe').textContent = f.join(', ') + ', Ende';
-    el('z-tabelle').innerHTML = '<thead><tr><th>Aufruf</th>' + f.map((n, i) => '<th>' + (i + 1) + '</th>').join('') + '</tr></thead><tbody><tr><td>Argument n</td>' + f.map(n => '<td>' + n + '</td>').join('') +
-      '</tr><tr><td>Abstiegsfunktion f<sub>A</sub>(n)</td>' + f.map(n => '<td>' + fA(n) + '</td>').join('') + '</tr></tbody>';
-    el('z-urteil').innerHTML = zSaetze().map(t => '<p>' + esc(t) + '</p>').join('');
-    melde(false);
+  function stufeAusAdresse() {
+    const a = location.hash.slice(1);
+    return ALTE_ANKER[a] !== undefined ? ALTE_ANKER[a] : Math.max(0, ANKER.indexOf(a));
   }
-  el('z-wahl').addEventListener('click', ev => { const k = ev.target.closest('button'); if (k) { zWahl = Number(k.dataset.n); zeichneFolge(); } });
+  window.addEventListener('hashchange', () => zeigeStufe(stufeAusAdresse(), false));
+
+  // ---------- Bedienung ----------
+  document.addEventListener('click', ev => {
+    const t = ev.target;
+    let k;
+    if ((k = t.closest('[data-stufe], [data-gehe]'))) {
+      zeigeStufe(Number(k.dataset.stufe !== undefined ? k.dataset.stufe : k.dataset.gehe), true);
+      return;
+    }
+    if ((k = t.closest('[data-abl]'))) {
+      const id = k.dataset.abl;
+      if (k.dataset.programm !== undefined) { ABL[id].p = Number(k.dataset.programm); ABL[id].k = 0; zeigeAblauf(id); }
+      else tuAblauf(id, k.dataset.tu);
+    }
+    else if ((k = t.closest('[data-wahl]'))) { WAHL[k.dataset.wahl].i = Number(k.dataset.nr); zeigeWahl(k.dataset.wahl); }
+    else if ((k = t.closest('[data-fibo]'))) { fiWahl = Number(k.dataset.fibo); zeigeFibo(); }
+    else if ((k = t.closest('[data-hanoi]'))) tuHanoi(k.dataset.hanoi);
+    else return;
+    Kurslotse.standGeaendert();
+  });
+
+  // ---------- Schritt 7: selbst ausprobieren ----------
+  // Eingerückt mit einem Tabulator wie im Editor. Was Go 1.26.10 ausgibt.
+  const GO = zeilen => 'package main' + NL + NL + 'import "fmt"' + NL + NL + zeilen.map(z => z.replace(/^( {4})+/, m => TAB.repeat(m.length / 4)) + NL).join('');
+  const F_FIBO = ['func fibo(n int) int {', V4 + 'if n <= 2 {', V4 + V4 + 'return 1', V4 + '}', V4 + 'return fibo(n-1) + fibo(n-2)', '}'];
+  const probe = Ausprobieren.einrichten({
+    ziel: el('werkstatt'),
+    reiter: document.querySelector('.tab[data-stufe="8"]'),
+    fassungen: [
+      { name: 'countdown', code: GO(ZEILEN_A), ergebnis: { ausgabe: ['3', '2', '1', 'Start'].join(NL) + NL } },
+      { name: 'summeBis', code: GO(ZEILEN_B1.slice(0, 6).concat([''], ZEILEN_B2.slice(0, 7), ['', 'func main() {', V4 + 'fmt.Println(summeBis(4), summeBisIter(4))', V4 + 'fmt.Println(summeBis(100), summeBisIter(100))', '}'])),
+        ergebnis: { ausgabe: '10 10' + NL + '5050 5050' + NL } },
+      { name: 'fibo', code: GO(F_FIBO.concat(['', 'func main() {', V4 + 'for n := 1; n <= 10; n++ {', V4 + V4 + 'fmt.Println(n, fibo(n))', V4 + '}', '}'])),
+        ergebnis: { ausgabe: ['1 1', '2 1', '3 2', '4 3', '5 5', '6 8', '7 13', '8 21', '9 34', '10 55'].join(NL) + NL } },
+      { name: 'Gerüst für potenz', code: GO(['func potenz(basis, n int) int {', V4 + 'return 0 // hier fehlen der Zweig ohne Aufruf und der rekursive Aufruf', '}', '',
+          'func main() {', V4 + 'fmt.Println(potenz(2, 10))', V4 + 'fmt.Println(potenz(3, 4))', V4 + 'fmt.Println(potenz(7, 0))', '}']),
+        ergebnis: { ausgabe: '0' + NL + '0' + NL + '0' + NL } }
+    ],
+    beiAenderung: () => { if (aktuell === 8) Kurslotse.standGeaendert(); }
+  });
+
+  // ---------- Schritt 6: Quiz ----------
+  // f: Frage, c: Code zur Frage, a: Antworten, r: Index der richtigen Antwort, l: Begründung. Ausgaben aus Läufen mit Go 1.26.10.
+  const FRAGEN = [
+    { f: 'Was gibt das Programm aus? fmt.Print gibt aus, ohne die Zeile zu wechseln.', c: 'func zeige(n int) {' + NL + V4 + 'if n > 0 {' + NL + V4 + V4 + 'zeige(n - 1)' + NL + V4 + V4 + 'fmt.Print(n, " ")' + NL + V4 + '}' + NL + '}' + NL + NL + 'func main() {' + NL + V4 + 'zeige(3)' + NL + '}', a: ['3 2 1', '1 2 3', '3', '0 1 2 3'], r: 1,
+      l: 'Jeder Aufruf ruft zuerst zeige(n - 1) auf und wartet. Seine Zahl gibt er erst nach der Rückkehr aus. Der Aufruf mit n gleich 0 gibt nichts aus, danach folgen auf dem Rückweg 1, 2 und 3.' },
+    { f: 'Welchen Wert liefert doppelt(5)?', c: 'func doppelt(n int) int {' + NL + V4 + 'if n == 0 {' + NL + V4 + V4 + 'return 0' + NL + V4 + '}' + NL + V4 + 'return 2 + doppelt(n-1)' + NL + '}', a: ['5', '7', '10', '32'], r: 2,
+      l: 'Die Funktion läuft mit den Argumenten 5, 4, 3, 2, 1 und 0. Der Aufruf mit 0 liefert 0, und auf dem Rückweg addiert jeder der fünf anderen Aufrufe eine 2.' },
+    { f: 'Welcher Aufruf endet nicht?', c: 'func h(n int) int {' + NL + V4 + 'if n == 1 {' + NL + V4 + V4 + 'return 1' + NL + V4 + '}' + NL + V4 + 'return n * h(n-2)' + NL + '}', a: ['h(1)', 'h(5)', 'h(6)', 'h(7)'], r: 2,
+      l: 'Das Argument sinkt mit jedem Aufruf um 2. Von 5 und von 7 aus erreicht es die 1. Von 6 aus folgen 4, 2, 0 und −2: Die 1 wird übersprungen, und Go bricht mit stack overflow ab.' },
+    { f: 'Wie oft läuft die Funktion fibo aus Schritt 4 für den Aufruf fibo(6) insgesamt?', a: ['6-mal', '8-mal', '15-mal', '25-mal'], r: 2,
+      l: 'fibo(6) ruft fibo(5) und fibo(4) auf. fibo(5) braucht 9 Aufrufe, fibo(4) braucht 5, dazu kommt der Aufruf fibo(6) selbst: 9 + 5 + 1 = 15. Die 8 ist der Wert von fibo(6), nicht die Zahl der Aufrufe.' },
+    { f: 'Welche Funktionen dieser Lektion sind kaskadenartig rekursiv, rufen sich in einem Aufruf also mehr als einmal selbst auf?', a: ['nur fibo', 'fibo und bewege', 'summeBis und fibo', 'countdown, summeBis, fibo und bewege'], r: 1,
+      l: 'fibo ruft sich in einer Zeile zweimal auf, bewege in zwei Zeilen je einmal. countdown und summeBis rufen sich je Aufruf höchstens einmal auf, sie sind linear rekursiv.' }
+  ];
+  const Q = { wahl: [] };
+  function zeichneQuiz() {
+    el('quiz').innerHTML = FRAGEN.map((q, i) => {
+      const w = Q.wahl[i];
+      return '<div class="qfrage"><h3>Frage ' + (i + 1) + ': ' + esc(q.f) + '</h3>' + (q.c ? '<pre>' + esc(q.c) + '</pre>' : '') + '<div class="qwahl">' +
+        q.a.map((t, k) => '<button type="button" data-frage="' + i + '" data-antwort="' + k + '" class="' + (w === undefined ? '' : k === q.r ? 'richtig' : k === w ? 'falsch' : '') + '"' + (w === undefined ? '' : ' disabled') + '>' + 'ABCD'[k] + ') ' + esc(t) + '</button>').join('') + '</div>' +
+        (w === undefined ? '' : '<div class="qloesung">' + (w === q.r ? 'Richtig. ' : 'Falsch, richtig ist ' + 'ABCD'[q.r] + '. ') + esc(q.l) + '</div>') + '</div>';
+    }).join('');
+  }
+  el('quiz').addEventListener('click', ev => {
+    const k = ev.target.closest('[data-frage]');
+    if (!k || Q.wahl[k.dataset.frage] !== undefined) return;
+    Q.wahl[k.dataset.frage] = Number(k.dataset.antwort);
+    zeichneQuiz();
+    Kurslotse.standGeaendert();
+  });
+  function quizStand() {
+    const t = ['Der Schritt zeigt fünf Fragen mit je vier Antworten. Nach einem Klick auf eine Antwort steht darunter, ob sie stimmt und warum. Eine Antwort lässt sich nicht ändern, bis die Seite neu geladen wird.'];
+    FRAGEN.forEach((q, i) => {
+      const w = Q.wahl[i];
+      t.push('Frage ' + (i + 1) + ': ' + q.f + (q.c ? ' Code: ' + q.c.split(NL).map(z => z.trim()).filter(Boolean).join(' ; ') : '') + ' Antworten: ' + q.a.map((x, k) => 'ABCD'[k] + ') ' + x).join(', ') + '. ' +
+        (w === undefined ? 'Noch nicht beantwortet. Die Lösung nennt die Leiste nicht, sie gibt einen Hinweis.' : 'Gewählt: ' + 'ABCD'[w] + ', ' + (w === q.r ? 'richtig.' : 'falsch, richtig ist ' + 'ABCD'[q.r] + '.') + ' Begründung auf der Seite: ' + q.l));
+    });
+    return t;
+  }
+  zeichneQuiz();
 
   // ---------- Kurslotse ----------
-  // Der Dialog selbst steht in kurslotse.js. Hier steht, was nur diese Seite weiß: der Stand der Demo in Sätzen.
-  function standSaetze() {
-    if (stufe === 6) return ['Dieser Schritt hat keine Demo. Er ordnet die Schritte der Lektion dem Kurstext zu.'];
-    if (stufe === 0) return ['Dieser Schritt hat keine Demo. In diesem Schritt lässt sich nichts ausprobieren.'];
-    if (stufe === 1 || stufe === 2) return standAblauf(stufe === 1 ? DF : DE).concat('Jeder Aufruf hat einen eigenen Rahmen. Die Rahmen stehen in der Reihenfolge der Aufrufe nebeneinander, der jüngste Aufruf steht zuletzt.');
-    if (stufe === 3) {
-      const e = fibo(fiWahl), args = Object.keys(e.zahl).map(Number).sort((a, b) => b - a);
-      return ['Gewählt ist n = ' + fiWahl + '.'].concat(fiSaetze(), ['Zahl der Aufrufe je Argument: ' + args.map(k => 'Argument ' + k + ': ' + e.zahl[k]).join(', ') + '.',
-        fiWahl <= 6 ? 'Die Seite zeigt den Baum der Aufrufe als eingerückte Zeilen, ' + e.alle + ' Zeilen.' : 'Den Baum der Aufrufe zeigt die Seite nur bis n = 6.',
-        'Handgriffe: ein Argument von 1 bis 10 wählen. Andere Werte lassen sich nicht eingeben.']);
-    }
-    if (stufe === 4) {
-      const s = hanoiStangen();
-      return ['Gewählt sind ' + H.n + (H.n === 1 ? ' Scheibe' : ' Scheiben') + '. Die Demo führt move(1, 3, ' + H.n + ') aus, das sind ' + H.zuege.length + (H.zuege.length === 1 ? ' Zug.' : ' Züge.'),
-        'Ausgeführt sind ' + H.stand + ' von ' + H.zuege.length + ' Zügen.', 'Die Seite sagt dazu: ' + hanoiSatz(),
-        'Die Stangen, von unten nach oben, 1 ist die kleinste Scheibe: ' + s.map((st, i) => 'Stange ' + (i + 1) + ': ' + (st.length ? st.join(', ') : 'leer')).join('; ') + '.',
-        H.stand ? 'Die Ausgabe bisher: ' + H.zuege.slice(0, H.stand).map(z => 'Zug von ' + z.von + ' nach ' + z.nach).join(' | ') : 'Ausgegeben ist noch nichts.',
-        H.stand < H.zuege.length ? 'Der nächste Zug geht von Stange ' + H.zuege[H.stand].von + ' nach Stange ' + H.zuege[H.stand].nach + '.' : 'Alle Züge sind ausgeführt.',
-        'Handgriffe: 1 bis 4 Scheiben wählen, „nächster Zug“, „einen Zug zurück“, „von vorn“. Der Student kann keine Scheibe selbst bewegen.'];
-    }
-    return ['Gewählt ist zahlenfolge(' + zWahl + '). Die Ausgabe: ' + folge(zWahl).join(', ') + ', Ende'].concat(zSaetze(),
-      ['Handgriffe: einen von sechs Anfangswerten wählen: ' + ANFAENGE.join(', ') + '. Andere Werte lassen sich nicht eingeben.']);
+  // Der Dialog selbst steht in kurslotse.js. Hier steht, was nur diese Seite weiß.
+  const SCHRITTE = ['Wo wir stehen', 'Worum es geht', 'Schritt 1: Eine Funktion ruft sich selbst auf', 'Schritt 2: Rechnen auf dem Rückweg', 'Schritt 3: Wenn die Rekursion nicht endet', 'Schritt 4: Zwei Aufrufe: Fibonacci-Zahlen', 'Schritt 5: Türme von Hanoi', 'Schritt 6: Quiz', 'Schritt 7: Selbst ausprobieren', 'Schritt 8: Bezug zum Kurstext'];
+  const LAUF = { 2: 'a', 3: 'b' };
+
+  // Der Stand der Demo in Sätzen, wie ihn das Sprachmodell lesen soll
+  function stand() {
+    if (aktuell === 0) return ['Dieser Schritt hat keine Demo. Er stellt drei Fragen zum Vorwissen aus der Lektion „Funktionen in Go“, jede mit einer aufklappbaren Auflösung.'];
+    if (aktuell === 1) return ['Dieser Schritt hat keine Demo. Der Codeblock mit den fünf Zeilen zur Summe bis 4 ist fest, in diesem Schritt lässt sich nichts ausprobieren.'];
+    if (LAUF[aktuell]) return ablaufStand(LAUF[aktuell]);
+    if (aktuell === 4) return wahlStand('x', 'das Programm');
+    if (aktuell === 5) return fiboStand();
+    if (aktuell === 6) return hanoiStand();
+    if (aktuell === 7) return quizStand();
+    if (aktuell === 8) return probe.stand();
+    return ['Dieser Schritt hat keine Demo. Er ordnet die Schritte der Lektion dem Kurstext zu.'];
   }
-  function kurzStand() {
-    if (stufe === 1 || stufe === 2) { const D = stufe === 1 ? DF : DE; return D.stand ? 'Schritt ' + D.stand + ' von ' + D.lauf.length : 'nichts ausgeführt'; }
-    if (stufe === 3) return 'n = ' + fiWahl;
-    if (stufe === 4) return H.n + (H.n === 1 ? ' Scheibe' : ' Scheiben') + ', Zug ' + H.stand + ' von ' + H.zuege.length;
-    if (stufe === 5) return 'zahlenfolge(' + zWahl + ')';
+  // Der Stand in einer Zeile, sie steht über dem Eingabefeld des Dialogs
+  function kurz() {
+    if (LAUF[aktuell]) { const A = ABL[LAUF[aktuell]], P = A.programme[A.p]; return P.name + ', Zeile ' + schritte(P)[A.k].z; }
+    if (aktuell === 4) return ENDE[WAHL.x.i].knopf;
+    if (aktuell === 5) return 'n = ' + fiWahl;
+    if (aktuell === 6) return H.n + (H.n === 1 ? ' Scheibe' : ' Scheiben') + ', Zug ' + H.stand + ' von ' + H.zuege.length;
+    if (aktuell === 7) return Q.wahl.filter(w => w !== undefined).length + ' von ' + FRAGEN.length + ' Fragen beantwortet';
+    if (aktuell === 8) return probe.kurz();
     return '';
   }
-  // Die Programme der zwei Demos stehen in Listen und nicht in pre
-  function programmZeilen() {
-    const D = stufe === 1 ? DF : stufe === 2 ? DE : null;
-    if (!D) return [];
-    const jetzt = D.stand ? D.lauf[D.stand - 1].z : 0;
-    return D.zeilen.map((t, i) => (i + 1) + '  ' + t + (i + 1 === jetzt ? '   // hier steht der Lauf' : ''));
+  // Die Programme der Demos stehen in Listen und nicht in pre. Die Seite liefert die Zeilen deshalb selbst, dazu die festen Codeblöcke des Schritts.
+  function zeilen() {
+    if (aktuell === 8) return probe.zeilen();
+    const fest = Array.from(el('stufe-' + aktuell).querySelectorAll('pre')).reduce((z, p) => z.concat(p.textContent.split(NL), ['']), []);
+    let demo = [];
+    if (LAUF[aktuell]) { const A = ABL[LAUF[aktuell]]; demo = A.programme[A.p].zeilen.map((t, i) => (i + 1) + '  ' + t); }
+    if (aktuell === 4) demo = ENDE[WAHL.x.i].zeilen.map((t, i) => (i + 1) + '  ' + t);
+    return demo.length ? ['Programm der Demo, mit Zeilennummern:'].concat(demo, ['', 'Feste Codeblöcke im Text des Schritts:'], fest) : fest;
   }
 
-  DF.zeichne(); DE.zeichne(); zeichneFibo(); hanoiNeu(3); zeichneFolge();
+  ['a', 'b'].forEach(zeigeAblauf);
+  zeigeWahl('x');
+  zeigeFibo();
+  tuHanoi('3');
   zeigeStufe(stufeAusAdresse(), false);
   Kurslotse.einrichten({
     titel: 'Rekursion in Go',
-    thema: 'Rekursion, direkte und indirekte Rekursion, iterativ, Endrekursion, lineare und kaskadenartige Rekursion, Fakultät, Fibonacci-Zahlen, Türme von Hanoi, Terminierung, Abstiegsfunktion',
+    thema: 'Rekursion, rekursiver Aufruf, Zweig ohne Aufruf, iterativ und rekursiv, Terminierung, stack overflow, lineare und kaskadenartige Rekursion, Fibonacci-Zahlen, Türme von Hanoi',
     bezug: 'Kurstext v3.0.6, Abschnitt 7.5, Seiten 185–193',
     beschreibung: '../kurslotse/kap7-funktionen-zeiger/go_k7_rekursion_interaktiv.md',
-    reiter: () => ANKER[stufe],
-    schritt: () => SCHRITTE[stufe],
-    sichtbar: () => el('stufe-' + stufe),
-    text: '.card > h3, .card > p:not(.quelle), .card > ul, .card > .frage, .hinweis, table.text',
-    zeilen: programmZeilen,
-    zeilenTitel: 'Programm der Demo:',
-    stand: standSaetze,
-    kurz: kurzStand,
-    beispiel: 'Warum braucht die Funktion den Fall n == 1?'
+    reiter: () => ANKER[aktuell],
+    schritt: () => SCHRITTE[aktuell],
+    sichtbar: () => el('stufe-' + aktuell),
+    stand: stand,
+    kurz: kurz,
+    zeilen: zeilen,
+    beispiel: 'Warum wartet der Aufruf summeBis(4) in Zeile 5?'
   });
-  angemeldet = true;
 })();
 </script>
 </body>

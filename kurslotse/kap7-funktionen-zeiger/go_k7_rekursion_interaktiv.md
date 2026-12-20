@@ -1,19 +1,46 @@
 # Rekursion in Go
 
-Die Seite erklärt Rekursion an den Funktionen des Kurstexts: Fakultät iterativ, rekursiv und endrekursiv, Fibonacci-Zahlen, Türme von Hanoi und die Funktion `zahlenfolge`. Sie gehört zu Kapitel 7 des Kurstexts, Abschnitt 7.5, Seiten 185–193.
+Die Seite ist die neue Lektion 5 zu Kapitel 7. Sie zeigt, was geschieht, wenn eine Funktion sich selbst aufruft: an `countdown`, an `summeBis` rekursiv und mit Schleife, an vier Programmen zur Terminierung, an den Fibonacci-Zahlen mit `fibo` und an den Türmen von Hanoi mit `bewege`. Schritt 6 ist ein Quiz mit fünf Fragen, Schritt 7 hat vier Programme zum Ausführen. Vor „Worum es geht“ steht der Reiter „Wo wir stehen“ mit drei Fragen zum Vorwissen. Die Seite gehört zu Abschnitt 7.5 des Kurstexts, Seiten 185–193.
 
-Die Seite hat sieben Reiter. Sichtbar ist immer nur ein Schritt.
+Die Seite hat zehn Reiter: Wo wir stehen, Worum es geht, die Schritte 1 bis 7 und Bezug zum Kurstext als Schritt 8. Sichtbar ist immer nur ein Reiter.
 
 Für alle Schritte gilt:
 
-- Ruft eine Funktion in ihrem Rumpf sich selbst auf, heißt das direkte Rekursion. Rufen sich mehrere Funktionen im Kreis auf, heißt das indirekte Rekursion.
-- Eine Funktion ohne Selbstaufruf, die mit einer Schleife arbeitet, heißt iterativ.
-- Jeder Aufruf einer Funktion hat eigene Parameter und eigene lokale Variablen. Ein Aufruf, der auf das Ergebnis eines rekursiven Aufrufs wartet, behält seine Werte, bis er weiterläuft.
-- Eine rekursive Funktion braucht einen Zweig ohne rekursiven Aufruf, und jeder rekursive Aufruf muss diesem Zweig näher kommen.
-- Die Wörter „Rahmen“ und „Aufrufstapel“ kommen im Kurstext nicht vor. Dort heißt es: Die Werte müssen als Variablenwerte der verschiedenen Instanzen des Funktionsaufrufs gespeichert werden. „Rahmen“ ist das Wort dieser Seite für den Kasten eines Aufrufs.
-- Die Namen der Funktionen tragen Umlaute wie im Kurstext: `fakultätIte`, `fakultätRek`, `fakultätEnd`. Go erlaubt das.
-- Auf der Seite läuft kein Go. Der Browser stellt nach, was das Programm tut. Der Student kann keinen eigenen Code eingeben. Alle Ausgaben und Zahlen sind mit Go 1.26 geprüft.
+- Eine Funktion, die sich selbst aufruft, heißt rekursiv, der Aufruf heißt rekursiver Aufruf. Im Kurstext heißt der Selbstaufruf im eigenen Rumpf direkte Rekursion.
+- Jede rekursive Funktion hat zwei Teile: den Zweig ohne Aufruf und den rekursiven Aufruf mit einem kleineren Argument. „Zweig ohne Aufruf“ ist das Wort dieser Lektion, im Kurstext hat dieser Zweig keinen eigenen Namen. Die Lektion verwendet kein anderes Wort dafür, auch nicht „Abbruchbedingung“ oder „Basisfall“.
+- Jeder Aufruf hat einen eigenen Parameter `n`. Ein Aufruf, der auf das Ende eines rekursiven Aufrufs wartet, behält sein `n`, bis er weiterläuft.
+- Die Rahmen sind ein Modell: Im Modell hat jeder Aufruf, der noch nicht zu Ende ist, einen Rahmen mit seinen Variablen. Der Rechner zeichnet keine Rahmen, er hält für jeden Aufruf Speicherplatz bereit. Das Modell stammt aus Schritt 1 der Lektion „Funktionen in Go“. Die Wörter „Rahmen“ und „Aufrufstapel“ kommen im Kurstext nicht vor.
+- Eine Funktion, die mit einer Schleife arbeitet und sich nicht selbst aufruft, heißt iterativ.
+- Lineare Rekursion: Ein Aufruf ruft die Funktion höchstens einmal auf (`countdown`, `summeBis`). Kaskadenartige Rekursion: Ein Aufruf ruft die Funktion mehrmals auf (`fibo`, `bewege`).
+- Die Lektion verwendet eigene Beispiele statt der Beispiele des Kurstexts. Die Funktionen des Kurstexts, `fakultätIte`, `fakultätRek`, `fakultätEnd` mit `iter`, `fibonacciIter`, `fibonacciRek`, `move`, `moveAB` und `zahlenfolge`, nennt nur der Reiter „Bezug zum Kurstext“.
+- Was im Kurstext steht, die Lektion aber auslässt: die Fakultät als Hauptbeispiel (sie kommt nur in „Teste dich“ zu Schritt 2 vor), die Endrekursion (7.5.2), die indirekte Rekursion mit sechs Funktionen (7.5.4) und die Abstiegsfunktion mit dem Beweis in vier Fällen (7.5.5). Fragt ein Student danach, verweist der Kurslotse auf diese Abschnitte im Kurstext. Der Go-Compiler nutzt die Endrekursion zurzeit nicht aus.
+- Jeder Schritt 1 bis 5 hat drei Teile: zuerst „Ausprobieren“ mit der Demo und einer kurzen Einleitung, dann die Unterweisung, die erklärt, was die Demo gezeigt hat, zuletzt der blaue Kasten „Teste dich“ mit zwei oder drei Fragen und aufklappbarer Auflösung.
+- Die Programme verwenden keine Arrays und keine Zeiger. Sie brauchen nur Funktionen, `if`, `for`, `fmt.Println` und in der ersten Quizfrage `fmt.Print`.
+- Auf der Seite läuft kein Go. Der Browser stellt nach, was das Programm tut. Alle Programme, Ausgaben, Zahlen von Aufrufen und Zügen und die Meldung sind mit Go 1.26 nachgeprüft. Die Demos lassen `package main` und `import "fmt"` weg.
 - Welche Aufgaben die Klausur stellt, ist nicht bekannt. Verbindlich sind der Kurstext und Moodle der FernUniversität.
+
+## Wo wir stehen
+
+Reiter: stand
+
+### Aufbau der Darstellung
+
+- Ein Absatz verweist auf die Lektion „Funktionen in Go“, in der `main` die Funktionen `note`, `summe` und `kulanz` aufgerufen hat und jeder Aufruf im Modell einen Rahmen hatte. Jetzt ruft eine Funktion sich selbst auf.
+- Ein blauer Kasten „Was du schon kennst“ mit drei Fragen, jede mit aufklappbarer Auflösung:
+  - Was geschieht beim Aufruf `zeigeNote(x)` mit dem Argument `x`? Der Parameter `p` entsteht und bekommt eine Kopie des Werts von `x`. Link auf Schritt 2 der Lektion „Funktionen in Go“.
+  - Wohin kehrt das Programm zurück, wenn `note` in `n := note(18)` eine return-Anweisung ausführt? Zu der Zeile mit dem Aufruf, der Aufruf hat dort den Rückgabewert. Link auf Schritt 3.
+  - Was zeigt ein Rahmen in den Demos? Eine Funktion, die gerade läuft, mit ihren Variablen. Die Rahmen sind ein Modell. Link auf Schritt 1.
+
+### Handgriffe
+
+- Die Auflösungen aufklappen und den Links folgen.
+- In diesem Reiter lässt sich nichts ausprobieren.
+
+### Abschnitte des Kurstexts
+
+- 3.4
+- 7.1
+- 7.2
 
 ## Worum es geht
 
@@ -21,16 +48,15 @@ Reiter: worum
 
 ### Aufbau der Darstellung
 
-- Zu sehen ist eine Karte mit Text. Eine Demo gibt es hier nicht.
-- Der Text sagt: Funktionen dienen der Wiederverwendung und der Gliederung eines Programms. Rekursion gliedert das Problem: Die Funktion führt eine Aufgabe auf eine kleinere Aufgabe der gleichen Art zurück.
-- Unter „Was aus früheren Kapiteln dazugehört“ stehen vier Punkte mit Links: Abschnitt 2.6 mit der Lektion „Unterprogramme und Funktionen“, Abschnitt 3.4, Abschnitt 5.5.3.3 mit der Lektion „for-Anweisung mit for-Klausel“, Abschnitt 7.1 mit der Lektion „Funktionen in Go“.
-- Unter „Die Schritte“ steht je ein Satz zu den fünf Schritten.
-- Im Kurstext steht in Abschnitt 7.5 außerdem: Eine Funktion ohne Rückgabewert ist eigentlich ein Unterprogramm, auch Prozedur genannt.
+- Zu sehen ist eine Karte mit Text und einem festen Codeblock. Eine Demo gibt es hier nicht.
+- Der Text sagt: Eine Funktion darf jede Funktion aufrufen, auch sich selbst. Eine solche Funktion heißt rekursiv, der Aufruf rekursiver Aufruf.
+- Der Codeblock ist kein Go. Er zeigt fünf Zeilen einer Rechnung: Summe bis 4 = 4 + Summe bis 3, weiter bis Summe bis 1 = 1 + Summe bis 0, zuletzt Summe bis 0 = 0. Jede Zeile führt die Aufgabe auf eine kleinere der gleichen Art zurück, nur die letzte kennt ihr Ergebnis sofort.
+- Ein Link führt auf Schritt 4 der Lektion „Unterprogramme und Funktionen“ aus Kapitel 2.
+- Eine Liste nennt die sieben Schritte der Lektion. Ein Satz davor sagt, dass in Schritt 1 bis 5 zuerst ausprobiert wird.
+- Ein gelber Kasten sagt, dass auf der Seite kein Go läuft.
 
 ### Handgriffe
 
-- Mit den Reitern oben oder mit „Weiter zu Schritt 1“ zu einem anderen Schritt wechseln.
-- Den Links folgen.
 - In diesem Schritt lässt sich nichts ausprobieren.
 
 ### Abschnitte des Kurstexts
@@ -38,171 +64,213 @@ Reiter: worum
 - 7.5
 - 2.6
 
-## Schritt 1: Iterativ und rekursiv
+## Schritt 1: Eine Funktion ruft sich selbst auf
 
-Reiter: fakultaet
+Reiter: selbst
 
 ### Aufbau der Darstellung
 
-- Oben steht ein blauer Kasten „Erst vorhersagen, dann ausprobieren“ mit einer Frage und einer aufklappbaren „Auflösung“.
-- Darunter stehen die zwei Definitionen der Fakultät: als Produkt n! = 1 · 2 · 3 · … · n und rekursiv 1! = 1 und (n + 1)! = (n + 1) · n!.
-- Unter „Iterativ“ steht die Funktion `fakultätIte` mit der Variable `fac` und einer Schleife von 2 bis `n`.
-- Unter „Rekursiv“ steht die Demo. Sie zeigt elf Zeilen: die Funktion `fakultätRek(n int) int` mit `if n == 1 { return 1 } else { return n * fakultätRek(n-1) }` und `main` mit `fmt.Println(fakultätRek(4))`.
-- Die Bedienung: drei Knöpfe „nächste Anweisung“, „eine Anweisung zurück“ und „von vorn“. Darunter stehen Rahmen, die Ausgabe und ein Kasten mit einem Satz zur letzten Anweisung.
-- Jeder Aufruf hat einen eigenen Rahmen, zum Beispiel „Funktion fakultätRek, Aufruf mit n = 3“. Die Rahmen stehen in der Reihenfolge der Aufrufe nebeneinander. Ein gestrichelter Rahmen gehört zu einem Aufruf, der beendet ist. Der Kasten „Rückgabe“ zeigt den Wert, den ein Aufruf zurückgibt.
-- Der Ablauf hat neun Schritte: Aufruf mit 4. Dann rufen die Aufrufe mit 4, 3 und 2 je den nächsten auf und warten. Der Aufruf mit 1 gibt 1 zurück. Dann rechnet der Aufruf mit 2 das Produkt 2 * 1 = 2, der Aufruf mit 3 rechnet 3 * 2 = 6, der Aufruf mit 4 rechnet 4 * 6 = 24. `main` gibt 24 aus. Die Funktion läuft viermal.
-- Unter „Was gegen dieses Beispiel spricht“ stehen zwei Punkte aus dem Kurstext: Die rekursive Funktion spart keinen Speicher, weil für jeden wartenden Aufruf ein Wert von `n` gespeichert bleibt. In der Praxis nimmt man die Fakultät aus einer Tabelle.
-- 20! ist 2432902008176640000 und passt noch in `int64`. 21! passt nicht mehr. Im Kurstext steht dazu nur, 20! sei in der Größenordnung von 10 hoch 18.
-- `fakultätRek(0)` endet nicht: Die Bedingung `n == 1` wird nie erfüllt, das Argument wird immer kleiner. Die Funktion ist im Kurstext für n ≥ 1 gedacht.
+- Zuerst „Ausprobieren: Zeile für Zeile“ mit einer kurzen Einleitung. Die Demo führt dieses Programm im Einzelschritt aus, in 18 Schritten:
+  - Zeile 1 bis 8: `func countdown(n int) {`, `if n == 0 {`, `fmt.Println("Start")`, `} else {`, `fmt.Println(n)`, `countdown(n - 1)`, `}`, `}`.
+  - Zeile 10 bis 12: `func main() {`, `countdown(3)`, `}`.
+  - Ausgabe: `3`, `2`, `1`, `Start`.
+- Links steht das Programm mit Zeilennummern. Gelb ist die Zeile, die gerade läuft. Ein grüner Strich zeigt Zeilen, die schon gelaufen sind. Ein blauer Strich zeigt Zeilen, in denen ein Aufruf wartet: Zeile 11 in `main` und Zeile 6 in `countdown`. Hinter der gelben Zeile steht bei Bedarf ein Schild: „Aufruf“, „Bedingung: false“ in Rot, „Bedingung: true“ in Grün, „zurück zu Zeile 6“.
+- Rechts stehen die Knöpfe, ein Kasten mit dem Satz zum Schritt und die Ausgabe.
+- Darunter, über die ganze Breite, stehen die Rahmen in der Reihenfolge der Aufrufe, der jüngste rechts: „Funktion main“, dann „Aufruf countdown(3)“, „Aufruf countdown(2)“, „Aufruf countdown(1)“, „Aufruf countdown(0)“. In jedem Rahmen eines Aufrufs steht ein Kasten `n` mit dem Wert. Ein wartender Rahmen ist blau und trägt die Zeile „wartet in Zeile 6“, bei `main` „wartet in Zeile 11“. Der Rahmen des laufenden Aufrufs trägt „läuft“. Ein gestrichelter Rahmen gehört zu einem Aufruf, der eben zu Ende gegangen ist. Im Moment der Ausgabe „Start“ stehen fünf Rahmen nebeneinander: `main` und vier Aufrufe von `countdown`.
+- Auf dem Rückweg endet in Zeile 8 ein Aufruf nach dem anderen: erst `countdown(0)`, dann `countdown(1)`, `countdown(2)`, `countdown(3)`.
+- Nach der Demo unter „Der rekursive Aufruf“: Für Go ist `countdown(n - 1)` ein Aufruf wie jeder andere. Der Aufrufer wartet in Zeile 6.
+- Unter „Jeder Aufruf hat ein eigenes n“: Bei `countdown(3)` gibt es vier Variablen `n` mit den Werten 3, 2, 1 und 0. Der Rahmen ist ein Modell, mit Rückverweis auf Schritt 1 der Lektion „Funktionen in Go“.
+- Unter „Die zwei Teile einer rekursiven Funktion“: der Zweig ohne Aufruf, hier `n == 0` mit Zeile 3, und der rekursive Aufruf mit einem kleineren Argument, hier Zeile 6.
+- Am Ende der blaue Kasten „Teste dich“: Bei `countdown(5)` gibt es sechs Rahmen für `countdown`, wenn „Start“ erscheint. Die Funktion `hoch` hat die Ausgabe hinter dem rekursiven Aufruf, `hoch(2)` gibt `Start`, `1`, `2` aus. `countdown(0)` gibt nur `Start` aus und läuft einmal.
 
 ### Handgriffe
 
-- „nächste Anweisung“, „eine Anweisung zurück“ oder „von vorn“ wählen.
-- Die „Auflösung“ aufklappen.
-- Das Argument 4 lässt sich nicht ändern.
+- „Nächster Schritt“, „Einen Schritt zurück“ und „Von vorn“ klicken.
+- Das Programm und das Argument 3 lassen sich nicht ändern.
+
+### Abschnitte des Kurstexts
+
+- 7.5
+- 7.5.1
+
+## Schritt 2: Rechnen auf dem Rückweg
+
+Reiter: rueckweg
+
+### Aufbau der Darstellung
+
+- Zuerst „Ausprobieren: Zeile für Zeile“ mit einer kurzen Einleitung. Darin zwei Programme zur Wahl, gleiche Anordnung wie in Schritt 1, dazu ein gestrichelter Kasten „Rückgabe“ über dem Satz zum Schritt:
+  - „rekursiv“, 18 Schritte: `func summeBis(n int) int {`, `if n == 0 {`, `return 0`, `}`, `return n + summeBis(n-1)`, `}`, in `main` die Zeile 9 `fmt.Println(summeBis(4))`. Ausgabe `10`. Auf dem Hinweg entstehen die Rahmen `summeBis(4)` bis `summeBis(0)`, vier Aufrufe warten in Zeile 5, `main` wartet in Zeile 9. Auf dem Hinweg rechnet niemand. Der Aufruf `summeBis(0)` gibt 0 zurück. Auf dem Rückweg zeigt der Kasten „Rückgabe“ der Reihe nach 0, 1, 3, 6 und 10, und hinter Zeile 5 steht die Rechnung als Schild, zum Beispiel „3 + 3 = 6“.
+  - „mit Schleife“, 15 Schritte: `func summeBisIter(n int) int {`, `s := 0`, `for i := 1; i <= n; i++ {`, `s += i`, `}`, `return s`, `}`, in `main` die Zeile 10 `fmt.Println(summeBisIter(4))`. Ausgabe `10`. Neben `main` gibt es nur einen Rahmen, „Aufruf summeBisIter(4)“, mit den Kästen `n`, `s` und `i`. Rückgabe 10.
+- Nach der Demo unter „Hinweg und Rückweg“: Auf dem Hinweg ruft jeder Aufruf den nächsten auf und wartet in Zeile 5. Auf dem Rückweg rechnet jeder Aufruf und gibt zurück.
+- Unter „Die wartenden Aufrufe behalten ihr n“: Jeder Aufruf rechnet mit seinem eigenen `n`. Der Rechner bewahrt das `n` jedes wartenden Aufrufs auf, bei `summeBis(1000)` tausend Werte.
+- Unter „Iterativ und rekursiv“: ein fester Codeblock mit `summeBisIter`. Iterativ: ein Aufruf mit drei Variablen. Rekursiv: `n + 1` Aufrufe. Für die Summe ist die Schleife die bessere Wahl.
+- Am Ende der blaue Kasten „Teste dich“: Bei `summeBis(6)` warten sechs Aufrufe, während der Aufruf mit `n` gleich 0 läuft, und der Aufruf mit `n` gleich 5 gibt 15 zurück. Für die Fakultät ändern sich Zeile 3 (`return 1`) und Zeile 5 (`return n * fakultaet(n-1)`), `fakultaet(5)` liefert 120. `summeBisIter(4)` hat höchstens einen Rahmen, `summeBis(4)` fünf.
+
+### Handgriffe
+
+- Ein Programm wählen: Der Lauf beginnt von vorn.
+- „Nächster Schritt“, „Einen Schritt zurück“ und „Von vorn“ klicken.
+- Programme und Argumente lassen sich nicht ändern.
 
 ### Abschnitte des Kurstexts
 
 - 7.5.1
-- 7.5
-- 5.5.3.3
 
-## Schritt 2: Endrekursion
+## Schritt 3: Wenn die Rekursion nicht endet
 
-Reiter: endrekursion
+Reiter: ende
 
 ### Aufbau der Darstellung
 
-- Oben steht ein blauer Kasten mit einer Frage und einer aufklappbaren „Auflösung“.
-- Der Text nennt die zwei Bedingungen der Endrekursion, englisch tail recursion: Ein Aufruf ruft die Funktion höchstens einmal rekursiv auf, und dieser Aufruf ist die letzte Operation.
-- Die Demo zeigt 15 Zeilen: `fakultätEnd(n int) int` mit `return iter(n, 1)`, die Hilfsfunktion `iter(k, e int) int` mit `if k == 1 { return e } else { return iter(k-1, e*k) }` und `main` mit `fmt.Println(fakultätEnd(4))`.
-- Der Ablauf hat elf Schritte: `main` ruft `fakultätEnd(4)` auf. Dann folgen die Aufrufe `iter(4, 1)`, `iter(3, 4)`, `iter(2, 12)` und `iter(1, 24)`. Der Aufruf mit `k` gleich 1 gibt `e` zurück, also 24. Die drei wartenden Aufrufe geben 24 unverändert weiter. `fakultätEnd` gibt 24 zurück, `main` gibt 24 aus.
-- Unter „Der Unterschied zu Schritt 1“ steht: `fakultätRek` rechnet auf dem Rückweg, `iter` rechnet auf dem Hinweg.
-- Das `else` nach dem `return` ist überflüssig und steht im Kurstext der Klarheit wegen.
-- Im Kurstext steht: Bei Endrekursion muss kein Variablenwert gespeichert werden. Ob ein Compiler das ausnutzt, steht dort nicht. Der Go-Compiler tut es zurzeit nicht, auch ein endrekursiver Aufruf belegt in Go Speicher für jeden Aufruf. Die Demo zeigt deshalb für jeden Aufruf von `iter` einen Rahmen.
+- Zuerst „Ausprobieren: vier Programme“ mit einer kurzen Einleitung. Darin vier Knöpfe:
+  - „summeBis aus Schritt 2“: das Programm aus Schritt 2, Ausgabe `10`. Argumente 4, 3, 2, 1, 0.
+  - „Zweig ohne Aufruf fehlt“: Der Rumpf besteht nur aus `return n + summeBis(n-1)`. Abbruch zur Laufzeit. Argumente 4, 3, 2, 1, 0, −1, −2 und so weiter.
+  - „n+1 statt n-1“: Zeile 5 lautet `return n + summeBis(n+1)`. Abbruch zur Laufzeit. Argumente 4, 5, 6, 7 und so weiter.
+  - „summeBis(-1)“: die Funktion aus Schritt 2, `main` ruft `summeBis(-1)` auf. Abbruch zur Laufzeit. Argumente −1, −2, −3 und so weiter. Mit `n <= 0` in Zeile 2 liefert `summeBis(-1)` den Wert 0.
+- Darunter das Programm mit der gelb markierten Zeile, das Ergebnis und eine Erklärung. Bei einem Abbruch zeigt die Demo drei Zeilen: `runtime: goroutine stack exceeds 1000000000-byte limit`, `runtime: sp=… stack=[…]` und `fatal error: stack overflow`. Die zweite Zeile nennt bei Go Adressen, die bei jedem Lauf anders sind, die Demo schreibt dafür „…“. Dahinter folgt bei Go eine lange Liste der wartenden Aufrufe, die Demo zeigt sie nicht.
+- Nach der Demo unter „Zwei Bedingungen für das Ende“: Terminierung heißt, dass die rekursiven Aufrufe zu einem Ende kommen. Dafür braucht es einen Zweig ohne Aufruf, und jeder rekursive Aufruf muss ihm näher kommen. Auch das Argument des ersten Aufrufs zählt.
+- Unter „Was Go tut, wenn die Rekursion nicht endet“: Go übersetzt alle vier Programme, der Compiler prüft die Terminierung nicht. Go bricht ab, wenn der Speicher für die wartenden Aufrufe über eine Grenze von 1 000 000 000 Bytes wachsen müsste. Belegt sind beim Abbruch etwa 512 MiB, weil Go diesen Speicher jeweils verdoppelt. `stack` ist der Speicherbereich für die Variablen der laufenden Aufrufe. Eine Schleife ohne Ende läuft weiter, eine Rekursion ohne Ende bricht ab.
+- Am Ende der blaue Kasten „Teste dich“: `zaehle` ruft sich mit `n - 2` auf und endet bei `n == 0`. `zaehle(6)` endet mit der Ausgabe `fertig`, `zaehle(5)` endet nicht (5, 3, 1, −1). `halb(8)` mit `n <= 1` und `1 + halb(n/2)` endet und liefert 3.
 
 ### Handgriffe
 
-- „nächste Anweisung“, „eine Anweisung zurück“ oder „von vorn“ wählen.
-- Die „Auflösung“ aufklappen.
-- Das Argument 4 lässt sich nicht ändern.
-
-### Abschnitte des Kurstexts
-
-- 7.5.2
-
-## Schritt 3: Fibonacci-Zahlen
-
-Reiter: fibonacci
-
-### Aufbau der Darstellung
-
-- Oben steht ein blauer Kasten mit einer Frage und einer aufklappbaren „Auflösung“.
-- Die Definition: Fibo(1) = 1, Fibo(2) = 1 und Fibo(n + 2) = Fibo(n) + Fibo(n + 1). Die Folge beginnt mit 1, 1, 2, 3, 5, 8, 13, 21, 34, 55.
-- Unter „Iterativ“ steht `fibonacciIter` mit den Variablen `vorletzte` und `letzte`. Die Zuweisung `vorletzte = letzte - vorletzte` gewinnt die alte letzte Zahl als Differenz zurück.
-- Unter „Rekursiv“ steht `fibonacciRek` mit `return fibonacciRek(n-1) + fibonacciRek(n-2)`.
-- Eine Liste unterscheidet lineare Rekursion mit höchstens einem rekursiven Aufruf und kaskadenartige Rekursion mit mehreren. Bei kaskadenartiger Rekursion wächst die Zahl der Aufrufe exponentiell mit der Rekursionstiefe.
-- Die Demo hat zehn Knöpfe „n = 1“ bis „n = 10“. Ein Kasten nennt den Wert von `fibonacciRek(n)` und die Zahl aller Aufrufe. Eine Tabelle nennt zu jedem Argument, wie oft die Funktion damit läuft. Bis n = 6 zeigt die Seite darunter den Baum der Aufrufe als eingerückte Zeilen.
-- Die Zahl aller Aufrufe: n = 1 und 2: 1. n = 3: 3. n = 4: 5. n = 5: 9. n = 6: 15. n = 7: 25. n = 8: 41. n = 9: 67. n = 10: 109.
-- Beispiel n = 5: Wert 5, 9 Aufrufe. Mit dem Argument 4 läuft die Funktion einmal, mit 3 zweimal, mit 2 dreimal, mit 1 zweimal.
-- Beispiel n = 9, das Beispiel des Kurstexts: Wert 34, 67 Aufrufe. Mit dem Argument 7 läuft die Funktion zweimal, mit 6 dreimal, mit 5 fünfmal.
-- Die Seite sagt: Die rekursive Funktion ist elegant geschrieben und nicht effizient, weil sie das Gleiche mehrmals rechnet.
-
-### Handgriffe
-
-- Ein Argument von 1 bis 10 wählen.
-- Die „Auflösung“ aufklappen.
-- Andere Werte lassen sich nicht eingeben.
-
-### Abschnitte des Kurstexts
-
-- 7.5.3
-
-## Schritt 4: Türme von Hanoi
-
-Reiter: hanoi
-
-### Aufbau der Darstellung
-
-- Oben steht ein blauer Kasten mit einer Frage und einer aufklappbaren „Auflösung“.
-- Der Text nennt die Aufgabe und die zwei Regeln: Ein Zug bewegt die oberste Scheibe einer Stange. Nie liegt eine größere Scheibe auf einer kleineren.
-- Unter „Die Zerlegung“ stehen die drei Teile: n − 1 Scheiben zur dritten Stange, die größte Scheibe zur Zielstange, n − 1 Scheiben von der dritten Stange zur Zielstange.
-- Ein Codeblock zeigt die Funktion `move(start, ziel, n int)`. Die Stangen heißen 1, 2 und 3. `6 - start - ziel` ist die Nummer der dritten Stange.
-- Die Demo hat vier Knöpfe für 1 bis 4 Scheiben und drei Knöpfe „nächster Zug“, „einen Zug zurück“ und „von vorn“. Sie führt `move(1, 3, n)` aus.
-- Zu sehen sind drei Stangen. Die Scheiben sind blaue Balken mit einer Nummer, 1 ist die kleinste. Die Scheibe, die der letzte Zug bewegt hat, ist braun.
-- Darunter stehen die Ausgabe des Programms, zum Beispiel „Zug von 1 nach 3“, und ein Kasten mit einem Satz zum letzten Zug. Der Satz nennt den Aufruf, der die Zeile ausgibt: Die Scheibe mit der Nummer k bewegt der Aufruf `move(start, ziel, k)`.
-- Die Zahl der Züge: 1 Scheibe 1 Zug, 2 Scheiben 3 Züge, 3 Scheiben 7 Züge, 4 Scheiben 15 Züge. Allgemein sind es 2 hoch n minus 1. Diese Formel steht nicht im Kurstext.
-- Die Ausgabe für 3 Scheiben: von 1 nach 3, von 1 nach 2, von 3 nach 2, von 1 nach 3, von 2 nach 1, von 2 nach 3, von 1 nach 3.
-- Unter „Indirekte Rekursion“ steht das Programm des Kurstexts mit sechs Funktionen `moveAB`, `moveAC`, `moveBA`, `moveBC`, `moveCA`, `moveCB`. Gezeigt ist `moveAB`. `moveAB` ruft `moveAC` auf, und `moveAC` ruft `moveAB` auf.
-- Die Funktion `move` mit den Stangen als Parametern ist direkt rekursiv.
-
-### Handgriffe
-
-- 1 bis 4 Scheiben wählen. Das setzt die Demo auf den Anfang zurück.
-- „nächster Zug“, „einen Zug zurück“ oder „von vorn“ wählen.
-- Die „Auflösung“ aufklappen.
-- Der Student kann keine Scheibe selbst bewegen.
-
-### Abschnitte des Kurstexts
-
-- 7.5.4
-
-## Schritt 5: Terminierung
-
-Reiter: terminierung
-
-### Aufbau der Darstellung
-
-- Oben steht ein blauer Kasten mit einer Frage und einer aufklappbaren „Auflösung“.
-- Der Text nennt zwei Voraussetzungen: Für mindestens einen Wert gibt es keinen rekursiven Aufruf mehr. Jeder rekursive Aufruf bekommt ein Argument, das kleiner ist als das eigene.
-- Ein Codeblock zeigt die Funktion `zahlenfolge(n int)`: Sie gibt `n` aus. Bei 1 gibt sie „Ende“ aus. Bei geradem `n` ruft sie sich mit `n / 2` auf, bei ungeradem `n` mit `n + 1`.
-- Die Abstiegsfunktion f_A: f_A(n) = n für gerades n, f_A(n) = n + 2 für ungerades n ab 3, f_A(1) = 1.
-- Zu zeigen ist: Ruft die Funktion mit dem Argument n sich selbst mit dem Argument m auf, dann ist f_A(n) größer als f_A(m). Eine Folge natürlicher Zahlen kann nicht endlos kleiner werden, also endet die Funktion.
-- Die Demo hat sechs Knöpfe mit den Anfangswerten 9, 22, 7, 27, 16 und 1. Darunter stehen die Ausgabe und eine Tabelle mit drei Zeilen: Nummer des Aufrufs, Argument n, Wert der Abstiegsfunktion.
-- Die Folgen: 9, 10, 5, 6, 3, 4, 2, 1. Und 22, 11, 12, 6, 3, 4, 2, 1. Und 7, 8, 4, 2, 1. Und 27, 28, 14, 7, 8, 4, 2, 1. Und 16, 8, 4, 2, 1. Und 1.
-- Die Werte der Abstiegsfunktion für den Anfang 9: 11, 10, 7, 6, 5, 4, 2, 1.
-- Im Kurstext wird der Abstieg für vier Fälle nachgerechnet. Die Seite nennt die vier Fälle und rechnet sie nicht vor.
-- Unter „Was geschieht, wenn eine Rekursion nicht endet“ steht die Funktion `ohneEnde` ohne Zweig für das Ende. Go bricht ab mit `runtime: goroutine stack exceeds 1000000000-byte limit` und `fatal error: stack overflow`. Das steht nicht im Kurstext.
-- Am Ende des Schritts unter „Nächste Schritte“ stehen vier Punkte: die Programmierübung „Bubble Sort rekursiv“, der Exkurs „Laufzeit und Datenmenge“, der Ausblick auf Kapitel 9 und das Quiz zu Kapitel 7.
-
-### Handgriffe
-
-- Einen der sechs Anfangswerte wählen.
-- Die „Auflösung“ aufklappen.
-- Andere Werte lassen sich nicht eingeben.
+- Eines der vier Programme wählen. Ein Eingabefeld gibt es nicht.
 
 ### Abschnitte des Kurstexts
 
 - 7.5.5
 
-## Schritt 6: Bezug zum Kurstext
+## Schritt 4: Zwei Aufrufe: Fibonacci-Zahlen
+
+Reiter: fibonacci
+
+### Aufbau der Darstellung
+
+- Zuerst „Ausprobieren: Aufrufe zählen“ mit einer kurzen Einleitung: Die Fibonacci-Zahlen beginnen mit 1 und 1, jede weitere ist die Summe der beiden davor: 1, 1, 2, 3, 5, 8, 13. Ein fester Codeblock zeigt `func fibo(n int) int {`, `if n <= 2 {`, `return 1`, `}`, `return fibo(n-1) + fibo(n-2)`, `}`.
+- Zehn Knöpfe „n = 1“ bis „n = 10“. Darunter ein Kasten mit dem Wert, der Zahl der Aufrufe und der Zahl der Durchläufe von `fiboSchleife`, eine Tabelle mit der Zahl der Aufrufe je Argument und bis `n` gleich 6 der Baum der Aufrufe als eingerückte Zeilen.
+- Werte und Zahl der Aufrufe: n = 1: 1 und 1; n = 2: 1 und 1; n = 3: 2 und 3; n = 4: 3 und 5; n = 5: 5 und 9; n = 6: 8 und 15; n = 7: 13 und 25; n = 8: 21 und 41; n = 9: 34 und 67; n = 10: 55 und 109.
+- Bei n = 5 läuft die Funktion je einmal mit 5 und 4, zweimal mit 3, dreimal mit 2 und zweimal mit 1.
+- Nach der Demo unter „Lineare und kaskadenartige Rekursion“: die zwei Begriffe mit den Funktionen der Lektion als Beispiel.
+- Unter „Die Funktion rechnet das Gleiche mehrmals“: `fibo(4)` ruft noch einmal `fibo(3)` auf. Für `fibo(40)` sind es mehr als 200 Millionen Aufrufe, genau 204 668 309. Link auf den Exkurs „Laufzeit und Datenmenge“.
+- Unter „Mit einer Schleife“: ein fester Codeblock mit `fiboSchleife`: `a, b := 1, 1`, `for i := 3; i <= n; i++ {`, `a, b = b, a+b`, `}`, `return b`. Link auf die Tupel-Zuweisung in der Lektion „Zuweisungen“. Für n = 40 läuft der Schleifenrumpf 38-mal.
+- Am Ende der blaue Kasten „Teste dich“: Bei `fibo(5)` läuft die Funktion dreimal mit dem Argument 2. Für n = 30 ist `fiboSchleife` schneller: 28 Durchläufe gegen 1 664 079 Aufrufe. `hoch` aus Schritt 1 ist linear rekursiv.
+
+### Handgriffe
+
+- Ein Argument von 1 bis 10 wählen. Andere Werte lassen sich nicht eingeben.
+
+### Abschnitte des Kurstexts
+
+- 7.5.3
+
+## Schritt 5: Türme von Hanoi
+
+Reiter: hanoi
+
+### Aufbau der Darstellung
+
+- Zuerst „Ausprobieren: Zug für Zug“ mit einer kurzen Einleitung zur Aufgabe und den zwei Regeln.
+- Vier Knöpfe für 1 bis 4 Scheiben, darunter „Nächster Zug“, „Einen Zug zurück“ und „Von vorn“. Das Bild zeigt drei Stangen mit den Scheiben als Balken, die Zahl auf einer Scheibe ist ihre Größe, 1 ist die kleinste. Braun ist die Scheibe, die der letzte Zug bewegt hat. Darunter ein Kasten mit dem Satz zum Zug und die Ausgabe des Programms.
+- Die Demo führt `bewege(1, 3, n)` aus. Zahl der Züge: 1 Scheibe 1 Zug, 2 Scheiben 3 Züge, 3 Scheiben 7 Züge, 4 Scheiben 15 Züge.
+- Ausgabe für 3 Scheiben: `Scheibe 1 von 1 nach 3`, `Scheibe 2 von 1 nach 2`, `Scheibe 1 von 3 nach 2`, `Scheibe 3 von 1 nach 3`, `Scheibe 1 von 2 nach 1`, `Scheibe 2 von 2 nach 3`, `Scheibe 1 von 1 nach 3`.
+- Der Satz zum Zug nennt den Aufruf, der die Zeile ausgibt: Den Zug von Scheibe k von Stange a nach Stange b gibt der Aufruf `bewege(a, b, k)` aus.
+- Nach der Demo unter „Die Aufgabe und ihre zwei Regeln“ und „Die Zerlegung in drei Teile“: n − 1 Scheiben zur dritten Stange, die größte Scheibe zur Zielstange, n − 1 Scheiben zur Zielstange. Teil 1 und 3 sind die rekursiven Aufrufe, eine einzige Scheibe ist der Zweig ohne Aufruf.
+- Unter „Die Funktion bewege“ ein fester Codeblock: Zeile 1 `func bewege(start, ziel, n int) {`, Zeile 2 `if n == 1 {`, Zeile 3 `fmt.Println("Scheibe 1 von", start, "nach", ziel)`, Zeile 4 `} else {`, Zeile 5 `hilf := 6 - start - ziel`, Zeile 6 `bewege(start, hilf, n-1)`, Zeile 7 `fmt.Println("Scheibe", n, "von", start, "nach", ziel)`, Zeile 8 `bewege(hilf, ziel, n-1)`, Zeile 9 `}`, Zeile 10 `}`. `6 - start - ziel` ist die Nummer der dritten Stange. Jede zusätzliche Scheibe verdoppelt die Zahl der Züge und fügt einen hinzu.
+- Unter „Kurz mit Rekursion, schwer mit Schleifen“: Hier ist die rekursive Lösung die bessere Wahl. Eine Lösung nur mit Schleifen müsste selbst festhalten, welche Teilaufgaben noch offen sind.
+- Am Ende der blaue Kasten „Teste dich“: `bewege(1, 3, 5)` braucht 31 Züge, 15 + 1 + 15. Bei `bewege(1, 3, 4)` bewegt der erste Aufruf selbst in Zeile 7 die größte Scheibe, im achten Zug. Der Aufruf in Zeile 6 bringt die drei kleineren Scheiben auf Stange 2.
+
+### Handgriffe
+
+- 1 bis 4 Scheiben wählen, „Nächster Zug“, „Einen Zug zurück“, „Von vorn“.
+- Der Student kann keine Scheibe selbst bewegen. Die Demo zeigt die Züge, nicht die Rahmen der Aufrufe.
+
+### Abschnitte des Kurstexts
+
+- 7.5.4
+
+## Schritt 6: Quiz
+
+Reiter: quiz
+
+### Aufbau der Darstellung
+
+- Ein Satz sagt: fünf Fragen zu dieser Lektion, nach dem Klick auf eine Antwort steht darunter, ob sie stimmt und warum.
+- Fünf Fragen mit je vier Antworten als Knöpfe A bis D:
+  - Frage 1: `zeige(n)` ruft für `n > 0` erst `zeige(n - 1)` auf und gibt danach `n` mit `fmt.Print` aus, `main` ruft `zeige(3)` auf. A) 3 2 1, B) 1 2 3, richtig, C) 3, D) 0 1 2 3.
+  - Frage 2: `doppelt(n)` liefert für 0 den Wert 0, sonst `2 + doppelt(n-1)`. Welchen Wert liefert `doppelt(5)`? A) 5, B) 7, C) 10, richtig, D) 32.
+  - Frage 3: `h(n)` liefert für 1 den Wert 1, sonst `n * h(n-2)`. Welcher Aufruf endet nicht? A) `h(1)`, B) `h(5)`, C) `h(6)`, richtig, D) `h(7)`.
+  - Frage 4: Wie oft läuft `fibo` für `fibo(6)`? A) 6-mal, B) 8-mal, C) 15-mal, richtig, D) 25-mal.
+  - Frage 5: Welche Funktionen dieser Lektion sind kaskadenartig rekursiv? A) nur `fibo`, B) `fibo` und `bewege`, richtig, C) `summeBis` und `fibo`, D) alle vier.
+- Nach dem Klick wird die richtige Antwort grün, eine falsch gewählte rot. Darunter steht die Begründung. Eine Antwort lässt sich nicht ändern, bis die Seite neu geladen wird.
+
+### Handgriffe
+
+- Eine Antwort anklicken.
+- Fragt der Student nach einer Frage, die er noch nicht beantwortet hat, bekommt er einen Hinweis auf den Weg und nicht die Lösung.
+
+### Abschnitte des Kurstexts
+
+- 7.5
+- 7.5.3
+- 7.5.5
+
+## Schritt 7: Selbst ausprobieren
+
+Reiter: ausprobieren
+
+### Aufbau der Darstellung
+
+- Ein Absatz erklärt das Programm „Gerüst für potenz“: `potenz(basis, n)` soll `basis` hoch `n` liefern, vorerst liefert sie 0.
+- Fünf Vorschläge: den Rumpf von `potenz` rekursiv schreiben (jede Zahl hoch 0 ist 1, `basis` hoch `n` ist `basis` mal `basis` hoch `n - 1`, das fertige Programm gibt 1024, 81 und 1 aus); in „countdown“ Ausgabe und Aufruf vertauschen (Ausgabe dann `Start`, `1`, `2`, `3`); in „summeBis“ das Argument −1 einsetzen und danach die Bedingung zu `n <= 0` ändern; „fibo“ bis 40 laufen lassen und mit `fiboSchleife` vergleichen; `fakultaet` schreiben, `fakultaet(10)` ist 3628800.
+- Ein Kasten mit vier Programmen zur Auswahl:
+  - „countdown“: das Programm aus Schritt 1, Ausgabe `3`, `2`, `1`, `Start`.
+  - „summeBis“: `summeBis` und `summeBisIter`, `main` gibt `summeBis(4), summeBisIter(4)` und `summeBis(100), summeBisIter(100)` aus. Ausgabe `10 10` und `5050 5050`.
+  - „fibo“: `for n := 1; n <= 10; n++ { fmt.Println(n, fibo(n)) }`. Ausgabe `1 1`, `2 1`, `3 2`, `4 3`, `5 5`, `6 8`, `7 13`, `8 21`, `9 34`, `10 55`.
+  - „Gerüst für potenz“: `func potenz(basis, n int) int { return 0 }`, `main` gibt `potenz(2, 10)`, `potenz(3, 4)` und `potenz(7, 0)` aus. Ausgabe dreimal `0`.
+- Eine mögliche Lösung für `potenz`: `if n == 0 { return 1 }` und `return basis * potenz(basis, n-1)`. Der Kurslotse nennt sie nicht von sich aus, er gibt zuerst einen Hinweis auf die zwei Teile.
+- Im Editorlotsen lässt sich das Programm ändern und ausführen. Auf GitHub Pages zeigt der Kasten das Programm und die festgehaltene Ausgabe.
+- Unter „Nächste Schritte“ stehen: die Programmierübungen „Bubble Sort rekursiv“ und „Quicksort“, die Lektion „Binäre Suche“ aus Kapitel 8 und das Quiz zu Funktionen, Zeigern und Rekursion.
+
+### Handgriffe
+
+- Ein Programm wählen, im Editorlotsen ändern und ausführen.
+- Den Links unter „Nächste Schritte“ folgen.
+
+### Abschnitte des Kurstexts
+
+- 7.5.1
+- 7.5.3
+
+## Schritt 8: Bezug zum Kurstext
 
 Reiter: kurstext
 
 ### Aufbau der Darstellung
 
-- Zu sehen ist eine Karte mit Text. Eine Demo gibt es hier nicht.
+- Ein Absatz sagt, dass die Lektion Abschnitt 7.5 folgt, eigene Beispiele verwendet und einige Stücke auslässt.
 - Eine Tabelle hat je Schritt eine Zeile. Die Spalten: Schritt, Abschnitt im Kurstext mit gedruckten Seiten, was aus dem Kurstext stammt, was nicht im Kurstext steht.
-  - 1 Iterativ und rekursiv, 7.5, Seite 185; 7.5.1, Seiten 185–187: Die zwei Funktionen zur Fakultät stammen aus dem Kurstext. Die Funktion main ist eine Ergänzung. Mit Go 1.26 nachgerechnet: 20! passt noch in int64, 21! nicht mehr.
-  - 2 Endrekursion, 7.5.2, Seiten 187–188: Die zwei Funktionen stammen aus dem Kurstext. Die Funktion main ist eine Ergänzung.
-  - 3 Fibonacci-Zahlen, 7.5.3, Seiten 188–189: Die zwei Funktionen stammen aus dem Kurstext. Die Zahlen der Aufrufe und der Baum stehen nicht im Kurstext, sie sind mit Go 1.26 gezählt.
-  - 4 Türme von Hanoi, 7.5.4, Seiten 189–191: Die Funktionen und die Ausgabe für vier Scheiben stammen aus dem Kurstext. Die Zahl der Züge, 2^n − 1, steht nicht im Kurstext.
-  - 5 Terminierung, 7.5.5, Seiten 191–193: Die Funktion zahlenfolge, die Abstiegsfunktion und die Folgen für 9 und 22 stammen aus dem Kurstext. Die Funktion ohneEnde und die Meldung von Go sind eine Ergänzung, geprüft mit Go 1.26.
-- Unter „Wo das Thema im Kurstext noch vorkommt“ stehen diese Abschnitte:
-  - Abschnitt 2.6, Seiten 15–17, Rekursion: Ein Unterprogramm ruft sich selbst auf, ohne Go. Lektion: Unterprogramme und Funktionen, Schritt 4.
-  - Abschnitt 4.3.8, Seiten 78–84, Überlauf: Warum 21! nicht mehr in int64 passt. Lektion: Überlauf bei Ganzzahlen in Go.
-  - Abschnitt 8.4.1, Seiten 221–225, binäre Suche: Listing 8.1 sucht rekursiv. Lektion: Binäre Suche in einem Verbund-Array.
-  - Abschnitt 9.3, Seite 237, binäre Bäume: Suchen und Einfügen im Baum sind rekursiv. Lektion: Binäre Suchbäume in Go.
+  - Wo wir stehen und Worum es geht: 3.4, Seiten 37–41; 7.1, Seiten 163–165; 7.2, Seiten 169–170; 7.5, Seite 185; 2.6, Seiten 15–17.
+  - 1 Eine Funktion ruft sich selbst auf: 7.5, Seite 185; 7.5.1, Seiten 185–187. `countdown`, die Demo, das Modell mit den Rahmen und das Wort „Zweig ohne Aufruf“ ergänzt die Lektion.
+  - 2 Rechnen auf dem Rückweg: 7.5.1, Seiten 185–187. Im Kurstext ist das Beispiel die Fakultät mit `fakultätIte` und `fakultätRek`.
+  - 3 Wenn die Rekursion nicht endet: 7.5.5, Seiten 191–193. Die vier Programme und die Meldung `stack overflow` ergänzt die Lektion.
+  - 4 Zwei Aufrufe: Fibonacci-Zahlen: 7.5.3, Seiten 188–189. Im Kurstext heißen die Funktionen `fibonacciRek` und `fibonacciIter`, die Schleife gewinnt dort die vorletzte Zahl über eine Differenz zurück.
+  - 5 Türme von Hanoi: 7.5.4, Seiten 189–191. Im Kurstext heißt die Funktion `move` und gibt „Zug von 1 nach 3“ aus.
+  - 6 Quiz: 7.5, Seiten 185–193.
+  - 7 Selbst ausprobieren: 7.5.1, Seiten 185–187.
+- Unter „Was im Kurstext steht und die Lektion auslässt“: 7.5.1, Seiten 185–187, die Fakultät; 7.5.2, Seiten 187–188, Endrekursion mit `fakultätEnd` und `iter`; 7.5.4, Seiten 189–191, indirekte Rekursion mit `moveAB` bis `moveCB`; 7.5.5, Seiten 191–193, die Funktion `zahlenfolge` und ihre Abstiegsfunktion mit dem Beweis in vier Fällen.
+- Unter „Wo das Thema im Kurstext noch vorkommt“: 2.6, Seiten 15–17, mit Link auf „Unterprogramme und Funktionen“; 7.1, Seiten 163–165, mit Link auf „Funktionen in Go“; 8.4.1, Seiten 221–225, binäre Suche; 9.3, Seiten 237–244, binäre Bäume.
 
 ### Handgriffe
 
-- Mit den Reitern oben oder mit „Zurück zu Schritt 5“ zu einem anderen Schritt wechseln.
-- In diesem Schritt lässt sich nichts ausprobieren.
+- Den Links folgen. In diesem Schritt lässt sich nichts ausprobieren.
 
 ### Abschnitte des Kurstexts
 
 - 2.6
-- 4.3.8
+- 3.4
+- 7.1
+- 7.2
 - 7.5
 - 7.5.1
 - 7.5.2

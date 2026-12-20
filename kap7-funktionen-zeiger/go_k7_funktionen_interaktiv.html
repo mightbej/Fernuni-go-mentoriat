@@ -3,652 +3,1248 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Funktionen in Go: Rückgaben und Wertübergabe</title>
+  <meta name="abschnitt" content="7.1">
+  <title>Funktionen in Go</title>
   <link rel="stylesheet" href="../stil.css">
   <style>
-    :root { --line:#e5e7eb;--muted:#4b5563;--accent:#0f766e;--blau:#1e40af;--aktiv:#fbbf24;--aktiv-bg:#fef3c7; }
-    .hero p + p { margin-top:8px;font-size:.95rem; }
-    button { border:1px solid var(--line);border-radius:8px;padding:9px 14px;font-weight:600;cursor:pointer;font-size:.95rem;background:#f3f4f6;color:#111827;font-family:inherit; }
-    button:hover { background:#e5e7eb; }
-    button.haupt { background:var(--accent);color:#fff;border-color:var(--accent); }
-    button.haupt:hover { background:#0d5f59; }
-    button.gewaehlt { border-color:var(--accent);background:#ecfdf5; }
-    button:disabled { opacity:.5;cursor:default; }
-    button:focus-visible, a:focus-visible { outline:2px solid var(--accent);outline-offset:2px; }
-    button.code { font-family:Consolas,"Courier New",monospace;text-align:left; }
-    .zeile { display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0; }
-    .spalte { display:flex;flex-direction:column;gap:6px;align-items:flex-start;margin:10px 0; }
-    .quelle { color:var(--muted);font-size:.88rem;margin:8px 0 0; }
-    li { margin:6px 0; }
-    pre.code-block { margin:12px 0;line-height:1.5; }
+    :root { --bg:#f7f9fc;--card:#fff;--text:#1f2937;--muted:#4b5563;--line:#e5e7eb;--accent:#0f766e;--an:#0f766e;--an-bg:#d1fae5;--neu:#1e40af;--neu-bg:#dbeafe;--rot:#dc2626;--highlight:#fef3c7;--aktiv:#fbbf24; }
+    .container { max-width:1200px; }
+    .hero p { opacity:.96; }
+    h3 { margin:18px 0 8px; }
+    code { color:inherit;font-family:Consolas,"Courier New",monospace;font-size:.92rem; }
+    pre { margin:10px 0;background:#1e293b;color:#e2e8f0;border-radius:8px;padding:14px;font-family:Consolas,monospace;font-size:.95rem;line-height:1.5;white-space:pre;overflow-x:auto; }
     .hinweis { margin:12px 0; }
     .frage { border-left:4px solid #1e40af;background:#eff6ff;border-radius:8px;padding:12px 14px;margin:12px 0; }
     .frage ol { margin:6px 0 0; }
-    .auskunft { border-left:4px solid var(--accent);background:#f0fdfa;border-radius:8px;padding:12px 14px;margin:12px 0;min-height:3.2em; }
-    .auskunft.fehler { border-left-color:#b91c1c;background:#fef2f2; }
-    .auskunft p { margin:0 0 8px; } .auskunft p:last-child { margin-bottom:0; }
-    table.text td, table.text th { font-size:.95rem; }
-    .konsole { background:#111827;color:#f9fafb;border-radius:8px;padding:10px 14px;font-family:Consolas,"Courier New",monospace;white-space:pre-wrap;min-height:1.6em; }
+    .frage li { margin:6px 0; }
+    button { border:1px solid var(--line);border-radius:8px;padding:9px 14px;font-weight:600;cursor:pointer;font-size:.95rem;background:#f3f4f6;color:#111827;font-family:inherit; }
+    button:hover { background:#e5e7eb; }
+    button.aktiv { background:var(--accent);color:#fff;border-color:var(--accent); }
+    button.wahl.gewaehlt { background:var(--an-bg);border-color:var(--an); }
+    button:disabled { opacity:.5;cursor:default; }
+    button.code { font-family:Consolas,monospace;white-space:pre;text-align:left; }
+    button:focus-visible,a:focus-visible { outline:2px solid var(--accent);outline-offset:2px; }
+    .zeile { display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0; }
+    .tabellenrahmen { overflow-x:auto; }
+    table.text { margin:12px 0;font-size:.95rem; }
+    table.text th,table.text td { vertical-align:top; }
+    table.text th { font-weight:600; }
+    table.text td code { white-space:nowrap; }
+    .legende { color:var(--muted);font-size:.88rem;margin-top:8px; }
+    .konsole { background:#111827;color:#f9fafb;border-radius:8px;padding:10px 14px;font-family:Consolas,"Courier New",monospace;white-space:pre;overflow-x:auto;min-height:1.6em;margin:8px 0; }
+    .unterschrift { font-weight:600;margin:10px 0 0; }
+    .auskunft { border-left:4px solid var(--accent);background:#f0fdfa;border-radius:8px;padding:12px 14px;margin:12px 0; }
+    .auskunft p { margin:0 0 6px; } .auskunft p:last-child { margin-bottom:0; }
+    .feld { display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:12px 0;padding:12px 14px;background:#f8fafc;border:1px solid var(--line);border-radius:8px;font-size:.95rem; }
+    .feld .was { color:var(--muted); }
+    .feld .wie { font-family:Consolas,"Courier New",monospace;font-weight:600;white-space:pre-wrap;overflow-wrap:anywhere; }
+    .feld .wie.fehler { color:#b91c1c; }
 
-    /* Reiter und Stufen: sichtbar ist immer nur eine Stufe */
-    .tabs { display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px; }
-    .tab:hover { background:#ecfdf5; }
-    .tab.active { border-color:var(--accent); }
-    .stufe { display:none; }
-    .stufe.active { display:block; }
-    .schritte { justify-content:space-between;margin:0 0 24px; }
+    /* Demo im Einzelschritt: links das Programm, rechts Knöpfe, Rahmen, Satz und Ausgabe */
+    .demo { display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;align-items:start;margin:12px 0; }
+    .demo > div > :first-child { margin-top:0; }
 
-    /* Programm mit Zeilennummern. Gelb: Hier steht der Lauf. */
-    .programm { margin:12px 0;background:#1e293b;border-radius:8px;padding:10px 0;font-family:Consolas,"Courier New",monospace;font-size:1rem;line-height:1.7;list-style:none;overflow-x:auto; }
-    .programm li { margin:0;padding:1px 14px 1px 0;color:#e2e8f0;border-left:4px solid transparent;white-space:pre; }
+    /* Programm mit Zeilennummern. Grüner Strich: schon gelaufen. Gelb: hier steht der Lauf. Blauer Strich: Hier wartet eine Funktion auf das Ende eines Aufrufs. */
+    .programm { margin:0;background:#1e293b;border-radius:8px;padding:10px 0;font-family:Consolas,"Courier New",monospace;font-size:.98rem;line-height:1.6;list-style:none;overflow-x:auto; }
+    .programm li { margin:0;padding:1px 14px 1px 0;color:#e2e8f0;border-left:4px solid transparent;white-space:pre;min-height:1.6em; }
     .programm li .nr { display:inline-block;width:2.6em;padding-right:.9em;text-align:right;color:#64748b;user-select:none; }
+    .programm li.war { border-left-color:#34d399; }
+    .programm li.wartet { border-left-color:#60a5fa;background:#1e3a5f; }
     .programm li.aktuell { background:#334155;border-left-color:var(--aktiv);font-weight:700; }
+    .programm .marke { display:inline-block;margin-left:1.2em;padding:0 8px;border-radius:999px;font-size:.82rem;font-weight:700;line-height:1.6;font-family:"Segoe UI",system-ui,sans-serif; }
+    .programm .marke.wahr { background:#bbf7d0;color:#14532d; }
+    .programm .marke.falsch { background:#fecaca;color:#7f1d1d; }
+    .programm .marke.offen { background:#475569;color:#e2e8f0; }
 
-    /* Jede Funktion, die gerade läuft, hat einen Rahmen mit ihren Variablen */
+    /* Im Modell hat jede Funktion, die gerade läuft, einen Rahmen mit ihren Variablen */
     .rahmenreihe { display:flex;flex-wrap:wrap;gap:12px;margin:12px 0;align-items:flex-start; }
-    .rahmen { border:2px solid #94a3b8;border-radius:10px;padding:8px 12px 10px;background:#f8fafc;min-width:200px; }
+    .rahmen { border:2px solid #94a3b8;border-radius:10px;padding:8px 12px 10px;background:#f8fafc;min-width:170px;max-width:100%; }
     .rahmen.weg { border-style:dashed;opacity:.6; }
     .rahmen h4 { margin:0 0 6px;font-size:.95rem;color:var(--muted);font-weight:600; }
     .rahmen h4 code { color:#111827; }
     .rahmen .leer { color:var(--muted);font-size:.9rem; }
-    .kasten { display:flex;justify-content:space-between;gap:14px;align-items:center;background:#fff;border:2px solid var(--blau);border-radius:8px;padding:6px 10px;margin:6px 0;font-family:Consolas,"Courier New",monospace;font-size:1.02rem; }
-    .kasten.neu { background:var(--aktiv-bg);border-color:var(--aktiv); }
-    .kasten .feld { display:flex;gap:3px;flex-wrap:wrap; }
-    .kasten .feld span { min-width:2.1em;text-align:center;border:1px solid #cbd5e1;border-radius:5px;padding:2px 4px;background:#fff; }
-    .kasten .feld span.m { background:#d1fae5;border-color:var(--accent);font-weight:700; }
-      .tabellenrahmen { overflow-x:auto;margin:12px 0; }
+    .rahmen .variable { display:flex;flex-wrap:wrap;gap:6px;align-items:flex-end;margin:6px 0; }
+    .rahmen .variable .name { font-family:Consolas,"Courier New",monospace;font-weight:700;padding:0 4px 8px 0; }
+    .rahmen .kasten { min-width:90px;display:flex;justify-content:space-between;gap:14px;background:#fff;border:2px solid var(--neu);border-radius:8px;padding:6px 10px;font-family:Consolas,"Courier New",monospace;font-size:1rem; }
+    .rahmen .kasten.neu { background:var(--highlight);border-color:var(--aktiv); }
+    .element { display:flex;flex-direction:column;align-items:center;gap:2px; }
+    .element .index { font-family:Consolas,monospace;font-size:.8rem;color:var(--muted); }
+    .element .wert { min-width:38px;padding:6px 4px;text-align:center;font-family:Consolas,"Courier New",monospace;font-size:1rem;font-weight:700;background:#fff;color:#111827;border:2px solid var(--neu);border-radius:8px; }
+    .element.dran .wert { background:var(--highlight);border-color:var(--aktiv); }
+    .element.neu .wert { background:var(--an-bg);border-color:var(--accent); }
+    .rueckgabe { border:2px dashed var(--accent);border-radius:8px;padding:8px 12px;margin:10px 0;background:#f0fdfa;font-family:Consolas,"Courier New",monospace;font-weight:600; }
+    .rueckgabe span { font-family:"Segoe UI",system-ui,sans-serif;font-weight:400;color:var(--muted);margin-right:8px; }
+
+    /* Quiz */
+    .qfrage { border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:12px 0;background:#fff; }
+    .qfrage h3 { margin:0 0 8px;font-size:1rem; }
+    .qwahl { display:grid;gap:6px; }
+    .qwahl button { text-align:left;font-weight:400; }
+    .qwahl button.richtig { background:var(--an-bg);border-color:var(--an); }
+    .qwahl button.falsch { background:#fef2f2;border-color:var(--rot); }
+    .qloesung { margin-top:8px;padding:8px 12px;border-radius:8px;background:#f8fafc;border-left:4px solid var(--accent); }
+    @media (max-width:800px) {
+      .demo { grid-template-columns:minmax(0,1fr); }
+    }
+    @media (max-width:600px) {
+      table.text th,table.text td { padding:6px 6px; }
+      .feld { grid-template-columns:1fr;gap:2px; }
+      .feld .was { margin-top:6px; }
+      .programm { font-size:.9rem; }
+      .programm li .nr { width:2em;padding-right:.6em; }
+      .programm .marke { margin-left:.6em; }
+    }
+
+    /* Reiter und Stufen: sichtbar ist immer nur eine Stufe */
+    .tabs { display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px; }
+    .tab:hover { background:#ecfdf5; }
+    .tab.active { background:var(--accent);color:#fff;border-color:var(--accent); }
+    .stufe { display:none; }
+    .stufe.active { display:block; }
+    .nav { display:flex;justify-content:space-between;gap:10px;margin:6px 0 18px; }
+    .zurueck { display:inline-block;margin:4px 0 24px;color:var(--muted);font-size:.95rem; }
   </style>
 </head>
 <body>
 <div class="container">
 
   <div class="hero">
-    <h1>Funktionen in Go: Rückgaben und Wertübergabe</h1>
-    <p>Eine Funktion in Go kann mehrere Werte zurückgeben, zum Beispiel ein Ergebnis und einen Fehler. Jedes Argument bekommt sie als Kopie. Die Seite zeigt beides an den Programmen des Kurstexts.</p>
-    <p>Kurstext v3.0.6, Abschnitt 7.1 und 7.2, Seiten 163–170.</p>
+    <h1>Funktionen in Go</h1>
+    <p>Eine Funktion gibt einem Programmstück einen Namen.<br>
+    Die Lektion zeigt, wie du eine Funktion deklarierst und aufrufst.<br>
+    Du siehst, wie Werte in eine Funktion hinein- und wieder herausgelangen.<br>
+    Am Schluss steht, warum eine Funktion nur mit Kopien arbeitet.<br>
+    Am Ende wertet dein Programm die Punktzahlen der sechs Einsendeaufgaben mit eigenen Funktionen aus.</p>
   </div>
 
-  <div class="tabs">
-    <button type="button" class="tab active" data-stufe="0">Worum es geht</button>
-    <button type="button" class="tab" data-stufe="1">1 Mehrere Rückgaben</button>
-    <button type="button" class="tab" data-stufe="2">2 Signatur</button>
-    <button type="button" class="tab" data-stufe="3">3 Rückgabe-Tupel</button>
-    <button type="button" class="tab" data-stufe="4">4 Fehler melden</button>
-    <button type="button" class="tab" data-stufe="5">5 Kopie des Arguments</button>
-    <button type="button" class="tab" data-stufe="6">6 Bezug zum Kurstext</button>
+  <div class="tabs" id="tabs">
+    <button type="button" class="tab active" data-stufe="0">Wo wir stehen</button>
+    <button type="button" class="tab" data-stufe="1">Worum es geht</button>
+    <button type="button" class="tab" data-stufe="2">1 Deklaration und Aufruf</button>
+    <button type="button" class="tab" data-stufe="3">2 Parameter und Argument</button>
+    <button type="button" class="tab" data-stufe="4">3 Rückgabe</button>
+    <button type="button" class="tab" data-stufe="5">4 Mehrere Rückgaben</button>
+    <button type="button" class="tab" data-stufe="6">5 Fehler als Rückgabe</button>
+    <button type="button" class="tab" data-stufe="7">6 Das Argument ist eine Kopie</button>
+    <button type="button" class="tab" data-stufe="8">7 Fallstricke</button>
+    <button type="button" class="tab" data-stufe="9">8 Quiz</button>
+    <button type="button" class="tab" data-stufe="10">9 Selbst ausprobieren</button>
+    <button type="button" class="tab" data-stufe="11">10 Bezug zum Kurstext</button>
   </div>
 
-  <!-- ===================== Worum es geht ===================== -->
   <section class="stufe active" id="stufe-0">
-  <div class="card">
-    <h3>Worum es geht</h3>
-    <p>Aus Kapitel 3 kennst du die Funktion mit Parametern und einem Rückgabewert. In Abschnitt 7.1 und 7.2 des Kurstexts kommen drei Stücke dazu:</p>
-    <ul>
-      <li><strong>Mehrere Rückgaben:</strong> Eine Funktion liefert zwei oder mehr Werte zurück, zum Beispiel Quotient und Rest einer Division.</li>
-      <li><strong>Fehler als Rückgabe:</strong> Viele Funktionen der Standardbibliothek liefern ein Ergebnis und dazu einen Wert vom Typ <code>error</code>.</li>
-      <li><strong>Wertübergabe:</strong> Eine Funktion bekommt von jedem Argument eine Kopie. Bei einem Array ist das eine Kopie aller Elemente.</li>
-    </ul>
-
-    <h3>Was aus früheren Kapiteln dazugehört</h3>
-    <ul>
-      <li><strong>Abschnitt 2.6, Unterprogramm und Funktion:</strong> Die Lektion <a href="../kap2-grundlagen/go_k2_unterprogramme_funktionen_interaktiv.html">Unterprogramme und Funktionen</a> zeigt Aufruf, Rücksprung und Parameter ohne Go.</li>
-      <li><strong>Abschnitt 3.4, Funktionen in einem Go-Programm:</strong> Dort stehen Deklaration, Parameter, Argument und die return-Anweisung. Zwei Quizseiten fragen das ab: <a href="../kap3-einfuehrung/go_funktionen_im_programm_quiz.html">Funktionen im Programm</a> und <a href="../kap3-einfuehrung/go_parameter_argument_quiz.html">Parameter und Argument</a>.</li>
-      <li><strong>Abschnitt 5.3.2, Tupel-Zuweisung:</strong> Die Lektion <a href="../kap5-anweisungen/go_k5_zuweisungen_interaktiv.html">Zuweisungen in Go</a> zeigt <code>a, b = b, a</code>. Mit einer Tupel-Zuweisung nimmt ein Programm mehrere Rückgaben entgegen.</li>
-      <li><strong>Kapitel 6, Arrays:</strong> Schritt 5 übergibt ein Array an eine Funktion. Die Lektion dazu heißt <a href="../kap6-arrays/go_k6_arrays_interaktiv.html">Arrays in Go</a>.</li>
-    </ul>
-
-    <h3>Die Schritte</h3>
-    <ul>
-      <li><strong>Schritt 1:</strong> Die Funktion <code>divMitRest</code> gibt zwei Werte zurück. Du führst einen Aufruf Anweisung für Anweisung aus.</li>
-      <li><strong>Schritt 2:</strong> Die Signatur ist der Typ einer Funktion. Du vergleichst sieben Funktionen.</li>
-      <li><strong>Schritt 3:</strong> Acht Zeilen verwenden die zwei Rückgaben. Zwei davon übersetzt Go nicht.</li>
-      <li><strong>Schritt 4:</strong> <code>fmt.Scan</code> meldet einen Fehler als zweite Rückgabe. Die Funktion <code>safeAdd</code> tut das Gleiche bei einem Überlauf.</li>
-      <li><strong>Schritt 5:</strong> Listing 7.1 übergibt ein Array. Du siehst, dass die Funktion eine Kopie bearbeitet.</li>
-    </ul>
-  </div>
-  <div class="zeile schritte">
-    <button type="button" disabled>Zurück</button>
-    <button type="button" class="haupt" data-gehe="1">Weiter zu Schritt 1</button>
-  </div>
-  </section>
-
-  <!-- ===================== Schritt 1 ===================== -->
-  <section class="stufe" id="stufe-1">
-  <div class="card">
-    <h3>Schritt 1: Mehrere Rückgaben</h3>
-    <div class="frage"><strong>Erst vorhersagen, dann ausprobieren</strong>
-      <ol>
-        <li>Was gibt <code>fmt.Println(17 / 3, 17 % 3)</code> aus?
-          <details><summary>Auflösung</summary><code>5 2</code>. Die 3 passt fünfmal in die 17, und es bleibt der Rest 2.</details></li>
-      </ol>
-    </div>
-    <p>Eine Funktionsdeklaration besteht in Go aus vier Teilen:</p>
-    <ul>
-      <li>dem Schlüsselwort <code>func</code>,</li>
-      <li>einem Funktionsnamen,</li>
-      <li>einer Liste mit Parametern in runden Klammern,</li>
-      <li>einer Liste mit Rückgaben in runden Klammern. Diese Liste darf fehlen.</li>
-    </ul>
-    <p>Eine Funktion, die mehrere Werte zurückliefert, heißt <strong>mehrwertige Funktion</strong>. Die Funktion <code>divMitRest</code> liefert den Ganzzahlquotienten und den Divisionsrest:</p>
-    <pre class="code-block">func divMitRest(x int, y int) (int, int) {
-    return x / y, x % y
-}</pre>
-    <p>Die Rückgabeliste <code>(int, int)</code> legt fest: Die Funktion liefert zwei Werte vom Typ <code>int</code>. Die return-Anweisung hat deshalb zwei Ausdrücke, getrennt durch ein Komma.</p>
-
-    <h3>Benannte Rückgaben</h3>
-    <p>Die Rückgaben dürfen Namen tragen wie die Parameter. Für jede benannte Rückgabe legt Go im Rumpf eine Variable an und gibt ihr den Null-Wert ihres Typs. Der Rumpf weist diesen Variablen die Ergebnisse zu.</p>
-    <p>Eine return-Anweisung ohne Ausdrücke heißt <strong>blankes return</strong>. Sie gibt die Werte der benannten Rückgaben zurück. Die Demo führt dieses Programm aus:</p>
-
-    <ol class="programm" id="d-programm"></ol>
-    <div class="zeile">
-      <button type="button" class="haupt" id="d-weiter">nächste Anweisung</button>
-      <button type="button" id="d-zurueck">eine Anweisung zurück</button>
-      <button type="button" id="d-vorn">von vorn</button>
-    </div>
-    <div class="rahmenreihe" id="d-bild"></div>
-    <p><strong>Ausgabe</strong></p>
-    <div class="konsole" id="d-ausgabe"></div>
-    <div class="auskunft" id="d-urteil"></div>
-
-    <h3>Kürzer geschrieben</h3>
-    <p>Haben aufeinanderfolgende Parameter oder Rückgaben den gleichen Typ, steht der Typ nur einmal, wie bei einer Variablendeklaration:</p>
-    <pre class="code-block">func divMitRest(x, y int) (q, r int) {
-    // ...
-}</pre>
-    <div class="hinweis"><strong>Hinweis 7.1 des Kurstexts:</strong> Namen für die Rückgaben sagen, was welcher Wert bedeutet. Das hilft, wenn mehrere Rückgaben den gleichen Typ haben. Ein blankes return ist kurz. In einer langen Funktion sieht man ihm aber nicht an, welche Werte zurückgehen. Es soll deshalb selten stehen. Auch mit benannten Rückgaben darf man <code>return q, r</code> schreiben.</div>
-  </div>
-  <div class="zeile schritte">
-    <button type="button" data-gehe="0">Zurück zu „Worum es geht“</button>
-    <button type="button" class="haupt" data-gehe="2">Weiter zu Schritt 2</button>
-  </div>
-  </section>
-
-  <!-- ===================== Schritt 2 ===================== -->
-  <section class="stufe" id="stufe-2">
-  <div class="card">
-    <h3>Schritt 2: Signatur</h3>
-    <div class="frage"><strong>Erst vorhersagen, dann ausprobieren</strong>
-      <ol>
-        <li>Die Funktionen <code>add(a, b int) int</code> und <code>sub(x int, y int) (int)</code> rechnen verschieden und nennen ihre Parameter verschieden. Was haben sie gemeinsam?
-          <details><summary>Auflösung</summary>Beide nehmen zwei <code>int</code> und liefern einen <code>int</code>. Sie haben die gleiche Signatur.</details></li>
-      </ol>
-    </div>
-    <p>Die Folge der Parameter-Typen und die Folge der Rückgabe-Typen bilden zusammen die <strong>Signatur</strong> einer Funktion. In Go heißt die Signatur auch <strong>Typ der Funktion</strong>.</p>
-    <p>Für die Signatur zählen nur die Typen und ihre Reihenfolge. Es zählen nicht:</p>
-    <ul>
-      <li>der Name der Funktion,</li>
-      <li>die Namen der Parameter und der Rückgaben,</li>
-      <li>die Schreibweise, zum Beispiel <code>a, b int</code> oder <code>x int, y int</code>.</li>
-    </ul>
-    <p>Wähle eine Funktion. Die Seite zeigt ihre Signatur und nennt die Funktionen mit der gleichen Signatur.</p>
-    <div class="spalte" id="sig-wahl"></div>
-    <div class="auskunft" id="sig-urteil"></div>
-
-    <h3>Zwei Schreibweisen</h3>
-    <ul>
-      <li><strong>Eine Zeile:</strong> Besteht der Rumpf aus einer einzigen Anweisung, darf die ganze Deklaration in einer Zeile stehen. Das ist üblich.</li>
-      <li><strong>Klammern um die Rückgabe:</strong> Hat eine Funktion nur eine Rückgabe ohne Namen, dürfen die Klammern der Rückgabeliste fehlen. Die Klammern in <code>sub(x int, y int) (int)</code> sind überflüssig.</li>
-    </ul>
-  </div>
-  <div class="zeile schritte">
-    <button type="button" data-gehe="1">Zurück zu Schritt 1</button>
-    <button type="button" class="haupt" data-gehe="3">Weiter zu Schritt 3</button>
-  </div>
-  </section>
-
-  <!-- ===================== Schritt 3 ===================== -->
-  <section class="stufe" id="stufe-3">
-  <div class="card">
-    <h3>Schritt 3: Rückgabe-Tupel</h3>
-    <div class="frage"><strong>Erst vorhersagen, dann ausprobieren</strong>
-      <ol>
-        <li><code>divMitRest(100, 17)</code> liefert 5 und 15. Was liefert <code>divMitRest(divMitRest(100, 17))</code>?
-          <details><summary>Auflösung</summary>0 und 5. Der äußere Aufruf bekommt 5 und 15 als Argumente. Die 15 passt nullmal in die 5, und es bleibt der Rest 5.</details></li>
-      </ol>
-    </div>
-    <p>Der Aufruf einer mehrwertigen Funktion liefert ein <strong>Tupel</strong> von Werten. <code>divMitRest(17, 3)</code> liefert das Paar aus 5 und 2. Mit diesem Paar kann das Programm vier Arten von Anweisungen bilden:</p>
-    <ul>
-      <li><strong>Weiterreichen:</strong> Das Paar geht als zwei Argumente an eine andere Funktion. Anzahl und Typen müssen passen.</li>
-      <li><strong>Zuweisen:</strong> Eine Tupel-Zuweisung nimmt alle Rückgaben entgegen. Links stehen so viele Variablen, wie die Funktion Werte liefert.</li>
-      <li><strong>Einen Wert verwerfen:</strong> An der Stelle eines Werts, den das Programm nicht braucht, steht der leere Bezeichner <code>_</code>.</li>
-      <li><strong>Alles verwerfen:</strong> Der Aufruf steht allein als Anweisung.</li>
-    </ul>
-    <p>Alle acht Zeilen der Demo verwenden diese Funktion:</p>
-    <pre class="code-block">func divMitRest(x, y int) (q, r int) { q = x / y; r = x % y; return }
-func add(a, b int) int { return a + b }</pre>
-    <p>Wähle eine Zeile. Die Seite zeigt die Ausgabe oder die Meldung des Compilers.</p>
-    <div class="spalte" id="tu-wahl"></div>
-    <p><strong>Ausgabe</strong></p>
-    <div class="konsole" id="tu-ausgabe"></div>
-    <div class="auskunft" id="tu-urteil"></div>
-  </div>
-  <div class="zeile schritte">
-    <button type="button" data-gehe="2">Zurück zu Schritt 2</button>
-    <button type="button" class="haupt" data-gehe="4">Weiter zu Schritt 4</button>
-  </div>
-  </section>
-
-  <!-- ===================== Schritt 4 ===================== -->
-  <section class="stufe" id="stufe-4">
-  <div class="card">
-    <h3>Schritt 4: Fehler melden</h3>
-    <div class="frage"><strong>Erst vorhersagen, dann ausprobieren</strong>
-      <ol>
-        <li>Ein Programm liest mit <code>fmt.Scan(&amp;a, &amp;b, &amp;c)</code> drei ganze Zahlen. Der Benutzer gibt <code>7</code> und dann <code>ups</code> ein. Welche Werte haben <code>a</code>, <code>b</code> und <code>c</code> danach?
-          <details><summary>Auflösung</summary>7, 0 und 0. Die erste Eingabe ist gelesen. Bei der zweiten bricht <code>fmt.Scan</code> ab, <code>b</code> und <code>c</code> behalten ihren Null-Wert.</details></li>
-      </ol>
-    </div>
-    <p>Viele Funktionen der Standardbibliothek haben zwei Rückgaben und folgen einem Muster:</p>
-    <ul>
-      <li><strong>Erste Rückgabe:</strong> der Nutzwert, zum Beispiel ein berechnetes Ergebnis.</li>
-      <li><strong>Zweite Rückgabe:</strong> ein Wert vom Typ <code>error</code>. Er sagt, ob ein Fehler aufgetreten ist.</li>
-    </ul>
-    <p><code>error</code> ist ein vorgegebener Typ. Der Wert <code>nil</code> bedeutet: Es liegt kein Fehler vor. Jeder andere Wert trägt eine Meldung, die <code>fmt.Println</code> ausgeben kann. Ein <code>error</code> ist dabei kein <code>string</code>.</p>
-
-    <h3>Das Beispiel des Kurstexts: fmt.Scan</h3>
-    <pre class="code-block">var a, b, c, n int
-var err error
-n, err = fmt.Scan(&amp;a, &amp;b, &amp;c)
-if err != nil {
-    fmt.Println("Fehler:", err)
+    <div class="card">
+      <h2>Wo wir stehen</h2>
+      <p>In der Lektion <a href="../kap6-arrays/go_k6_arrays_interaktiv.html#durchlaufen">Arrays in Go</a> hat dein Programm die Summe und die beste Punktzahl von sechs Einsendeaufgaben berechnet.<br>
+      Beide Schleifen standen in <code>main</code>.<br>
+      In dieser Lektion bekommt jedes dieser Programmstücke einen eigenen Namen.<br>
+      Beantworte die drei Fragen, bevor du weitergehst.<br>
+      Fällt dir eine Antwort nicht ein, führt dich der Hinweis zur passenden Lektion.</p>
+      <div class="frage"><strong>Was du schon kennst</strong>
+        <ol>
+          <li>Die Variable <code>summe</code> wird in einem Block deklariert, also zwischen <code>{</code> und <code>}</code>.<br>
+          Wo gilt ihr Name?
+            <details><summary>Auflösung</summary>Von der Deklaration bis zum Ende dieses Blocks.<br>
+            Hinter der schließenden Klammer kennt Go den Namen nicht mehr.<br>
+            Das zeigt Schritt 3 der Lektion <a href="../kap5-anweisungen/go_k5_variablen_interaktiv.html#gueltigkeit">Variablen</a>.</details></li>
+          <li>Was gibt das Programm mit diesen Zeilen im Rumpf von <code>main</code> aus?
+            <pre>punkte := [6]int{18, 25, 9, 30, 22, 14}
+summe := 0
+for _, v := range punkte {
+    summe += v
 }
-fmt.Println("Anzahl gültiger Eingaben:", n)
-fmt.Println("Eingaben:", a, b, c)</pre>
-    <p><code>fmt.Scan</code> liefert zwei Werte. Der erste ist ein <code>int</code> und zählt die gelesenen Eingaben. Der zweite ist ein <code>error</code>. Die Tupel-Zuweisung legt die zwei Werte in <code>n</code> und <code>err</code> ab. Was <code>&amp;a</code> bedeutet, zeigt die Lektion <a href="go_k7_zeiger_interaktiv.html">Zeiger in Go</a>.</p>
-    <div class="zeile" id="sc-wahl">
-      <button type="button" class="code" data-fall="0">Eingaben: 6, -8, 23</button>
-      <button type="button" class="code" data-fall="1">Eingaben: 7, ups</button>
+fmt.Println(summe)</pre>
+            <details><summary>Auflösung</summary>118.<br>
+            Die Schleife addiert alle sechs Elemente.<br>
+            Das zeigt Schritt 4 der Lektion <a href="../kap6-arrays/go_k6_arrays_interaktiv.html#range">Arrays in Go</a>.</details></li>
+          <li>Was liefert <code>len(punkte)</code> für dieses Array?
+            <details><summary>Auflösung</summary>6, die Länge des Arrays.<br>
+            Das zeigt Schritt 2 der Lektion <a href="../kap6-arrays/go_k6_arrays_interaktiv.html#index">Arrays in Go</a>.</details></li>
+        </ol>
+      </div>
     </div>
-    <p><strong>Ausgabe</strong></p>
-    <div class="konsole" id="sc-ausgabe"></div>
-    <div class="auskunft" id="sc-urteil"></div>
-
-    <h3>Eine eigene Funktion mit Fehler: safeAdd</h3>
-    <p>Die Lektion <a href="../kap4-primitive-datentypen/go_k4_overflow_interaktiv.html">Überlauf bei Ganzzahlen</a> zeigt: Passt eine Summe nicht in den Typ, rechnet Go ohne Meldung mit dem falschen Wert weiter. Die Funktion <code>safeAdd</code> prüft vor der Addition, ob die Summe in <code>int32</code> passt. Sie folgt dem Muster: erst der Nutzwert, dann der Fehler.</p>
-    <pre class="code-block">// liefert die Summe von a und b
-// und meldet einen Fehler, wenn sie nicht in int32 passt
-func safeAdd(a, b int32) (int32, error) {
-    if b &gt; 0 &amp;&amp; a &gt; math.MaxInt32-b {
-        return 0, errors.New("Summe ist zu groß für int32")
-    }
-    if b &lt; 0 &amp;&amp; a &lt; math.MinInt32-b {
-        return 0, errors.New("Summe ist zu klein für int32")
-    }
-    return a + b, nil
-}</pre>
-    <p>Die Funktion hat drei return-Anweisungen:</p>
-    <ul>
-      <li><strong>Zu groß:</strong> Die Summe läge über <code>math.MaxInt32</code>, also über 2147483647. Die Funktion liefert 0 und einen Fehler.</li>
-      <li><strong>Zu klein:</strong> Die Summe läge unter <code>math.MinInt32</code>, also unter −2147483648. Die Funktion liefert 0 und einen Fehler.</li>
-      <li><strong>Passt:</strong> Die Funktion liefert die Summe und <code>nil</code>.</li>
-    </ul>
-    <p>Die Bedingung fragt nicht <code>a + b &gt; math.MaxInt32</code>. Diese Summe wäre selbst schon übergelaufen. Die Funktion stellt die Ungleichung um und rechnet <code>math.MaxInt32 - b</code>. Diese Differenz passt immer in <code>int32</code>, wenn <code>b</code> positiv ist.</p>
-    <p>So ruft ein Programm die Funktion auf:</p>
-    <pre class="code-block">summe, err := safeAdd(a, b)
-if err != nil {
-    fmt.Println("Fehler:", err)
-} else {
-    fmt.Println("Summe:", summe)
-}</pre>
-    <p>Wähle zwei Werte für <code>a</code> und <code>b</code>:</p>
-    <div class="spalte" id="sa-wahl"></div>
-    <p><strong>Ausgabe</strong></p>
-    <div class="konsole" id="sa-ausgabe"></div>
-    <div class="auskunft" id="sa-urteil"></div>
-    <div class="hinweis"><code>safeAdd</code> steht nicht im Kurstext. Die Funktion ist ein Beispiel des Mentors. Sie braucht die Pakete <code>math</code> und <code>errors</code>. <code>errors.New</code> erzeugt aus einem String einen Wert vom Typ <code>error</code>. Im Kurstext kommt <code>errors.New</code> nicht vor.</div>
-  </div>
-  <div class="zeile schritte">
-    <button type="button" data-gehe="3">Zurück zu Schritt 3</button>
-    <button type="button" class="haupt" data-gehe="5">Weiter zu Schritt 5</button>
-  </div>
+    <div class="nav">
+      <button type="button" class="knopf" disabled>Zurück</button>
+      <button type="button" class="knopf aktiv" data-gehe="1">Weiter zu „Worum es geht“</button>
+    </div>
   </section>
 
-  <!-- ===================== Schritt 5 ===================== -->
+  <section class="stufe" id="stufe-1">
+    <div class="card">
+      <h2>Worum es geht</h2>
+      <p>Das Programm aus der Lektion zu den Arrays berechnet die Summe der Punktzahlen in <code>main</code>.<br>
+      Nun kommt ein zweiter Kurs mit eigenen Punktzahlen hinzu.<br>
+      Mit dem, was du bisher kennst, steht die Schleife dann zweimal im Programm:</p>
+      <pre>punkte := [6]int{18, 25, 9, 30, 22, 14}
+mathe := [6]int{12, 30, 21, 8, 27, 16}
+
+summe := 0
+for _, v := range punkte {
+    summe += v
+}
+fmt.Println(summe)
+
+summe = 0
+for _, v := range mathe {
+    summe += v
+}
+fmt.Println(summe)</pre>
+      <p>Wer später etwas an der Rechnung ändert, muss das an jeder dieser Stellen tun.<br>
+      Eine <strong>Funktion</strong> gibt dem Programmstück einen Namen.<br>
+      Es steht dann nur einmal im Programm, und <code>main</code> ruft es über diesen Namen auf:</p>
+      <pre>fmt.Println(summe(punkte))    // 118
+fmt.Println(summe(mathe))     // 114</pre>
+      <p>Funktionen benutzt du schon seit dem ersten Programm.<br>
+      <code>fmt.Println</code> und <code>len</code> sind Funktionen, die andere geschrieben haben.<br>
+      Auch <code>main</code> ist eine Funktion: Mit ihr beginnt jedes Go-Programm.<br>
+      In dieser Lektion schreibst du eigene.</p>
+
+      <h3>Wie die Lektion vorgeht</h3>
+      <p>Die Lektion hat neun Schritte.<br>
+      In den Schritten 1 bis 7 probierst du zuerst etwas aus.<br>
+      Danach erklärt der Text, was du gesehen hast, und „Teste dich“ fragt es ab.</p>
+      <ul>
+        <li><strong>Schritt 1, Deklaration und Aufruf:</strong> wie eine Funktion entsteht und wann ihr Rumpf läuft.</li>
+        <li><strong>Schritt 2, Parameter und Argument:</strong> wie ein Wert in die Funktion hineinkommt.</li>
+        <li><strong>Schritt 3, Rückgabe:</strong> wie ein Wert aus der Funktion zurückkommt.</li>
+        <li><strong>Schritt 4, Mehrere Rückgaben:</strong> eine Funktion, die zwei Werte liefert.</li>
+        <li><strong>Schritt 5, Fehler als Rückgabe:</strong> wie eine Funktion meldet, dass etwas nicht geklappt hat.</li>
+        <li><strong>Schritt 6, Das Argument ist eine Kopie:</strong> warum eine Funktion die Variablen von <code>main</code> nicht ändert.</li>
+        <li><strong>Schritt 7, Fallstricke:</strong> vier Fehler, die am Anfang oft vorkommen.</li>
+        <li><strong>Schritt 8, Quiz:</strong> fünf Fragen zu dieser Lektion.</li>
+        <li><strong>Schritt 9, Selbst ausprobieren:</strong> Programme zu den Punktzahlen, die du änderst und ausführst.</li>
+      </ul>
+
+      <div class="hinweis">Auf dieser HTML-Seite läuft kein Go.<br>
+      Der Browser stellt nach, was das Programm tut.<br>
+      Die Programme und ihre Ausgaben sind mit Go 1.26 geprüft.<br>
+      Die Demos lassen die Zeilen <code>package main</code> und <code>import "fmt"</code> weg.</div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="0">Zurück zu „Wo wir stehen“</button>
+      <button type="button" class="knopf aktiv" data-gehe="2">Weiter zu Schritt 1</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-2">
+    <div class="card">
+      <h2>Schritt 1: Deklaration und Aufruf</h2>
+      <h3>Ausprobieren: Zeile für Zeile</h3>
+      <p>Das Programm hat zwei Funktionen: <code>begruesse</code> und <code>main</code>.<br>
+      Klicke auf „Nächster Schritt“ und beobachte, welche Zeile gelb wird.<br>
+      Achte darauf, wo das Programm beginnt und wohin es nach Zeile 8 springt.<br>
+      Was dabei geschieht, erklärt der Text unter der Demo.</p>
+      <div class="demo">
+        <ol class="programm" id="a-programm"></ol>
+        <div>
+          <div class="zeile">
+            <button type="button" class="aktiv" data-abl="a" data-tu="weiter" id="a-weiter">Nächster Schritt</button>
+            <button type="button" data-abl="a" data-tu="zurueck" id="a-zurueck">Einen Schritt zurück</button>
+            <button type="button" data-abl="a" data-tu="vorn">Von vorn</button>
+          </div>
+          <div class="rahmenreihe" id="a-bild"></div>
+          <div class="auskunft" id="a-text"></div>
+          <p class="unterschrift">Ausgabe</p>
+          <div class="konsole" id="a-ausgabe"></div>
+        </div>
+      </div>
+      <p class="legende">Gelb markiert ist die Zeile, die das Programm gerade ausführt.<br>
+      Ein grüner Strich links zeigt, dass die Zeile schon gelaufen ist.<br>
+      Ein blauer Strich zeigt die Zeile, in der eine Funktion auf das Ende eines Aufrufs wartet.<br>
+      Jeder Rahmen steht für eine Funktion, die gerade läuft.<br>
+      Ein gestrichelter Rahmen gehört zu einer Funktion, die eben zu Ende gegangen ist.</p>
+
+      <h3>Die Funktionsdeklaration</h3>
+      <p>Eine <strong>Funktionsdeklaration</strong> legt fest, wie die Funktion heißt und was sie tut.<br>
+      Sie besteht aus vier Teilen:</p>
+      <pre>func begruesse() {
+    fmt.Println("Hallo!")
+}</pre>
+      <ul>
+        <li><strong>Das Schlüsselwort <code>func</code>:</strong> Damit beginnt jede Funktionsdeklaration.</li>
+        <li><strong>Der Name:</strong> hier <code>begruesse</code>.<br> Für ihn gelten die gleichen Regeln wie für den Namen einer Variable.</li>
+        <li><strong>Die Parameterliste in runden Klammern:</strong> Hier ist sie leer.<br> Was in ihr stehen kann, zeigt Schritt 2.</li>
+        <li><strong>Der Funktionsrumpf:</strong> ein Block mit den Anweisungen der Funktion.</li>
+      </ul>
+      <p>Die Deklaration steht außerhalb von <code>main</code>, davor oder dahinter.<br>
+      Die Reihenfolge der Funktionen im Programm spielt keine Rolle.</p>
+
+      <h3>Der Funktionsaufruf</h3>
+      <p>Die Deklaration allein führt nichts aus.<br>
+      Der Funktionsrumpf läuft erst bei einem <strong>Funktionsaufruf</strong>: dem Namen der Funktion mit runden Klammern dahinter, hier <code>begruesse()</code>.<br>
+      Beim Aufruf springt das Programm in den Funktionsrumpf.<br>
+      Am Ende des Rumpfs kehrt es zurück und läuft hinter dem Aufruf weiter.<br>
+      Eine Funktion lässt sich beliebig oft aufrufen.</p>
+
+      <h3>Das Modell mit den Rahmen</h3>
+      <p>Die Rahmen neben dem Programm sind ein Modell.<br>
+      Im Modell bekommt jede Funktion beim Aufruf einen Rahmen, und der Rahmen verschwindet, wenn die Funktion zu Ende ist.<br>
+      Der Rechner zeichnet keine Rahmen.<br>
+      Er hält aber für jeden Aufruf Speicherplatz für die Variablen dieser Funktion bereit und gibt ihn am Ende des Aufrufs wieder frei.<br>
+      In diesem Schritt sind die Rahmen noch leer, denn keine der beiden Funktionen hat eine Variable.</p>
+
+      <div class="frage"><strong>Teste dich</strong>
+        <ol>
+          <li>In welcher Reihenfolge führt das Programm der Demo die Zeilen 7 bis 9 und 2 bis 4 aus, bis „Mitte“ erscheint?
+            <details><summary>Auflösung</summary>7, 8, 2, 3, 4, 9.<br>
+            Zeile 8 ruft <code>begruesse</code> auf, das Programm springt in den Rumpf.<br>
+            Nach Zeile 4 kehrt es hinter den Aufruf zurück, und Zeile 9 gibt „Mitte“ aus.</details></li>
+          <li>Was gibt das Programm aus, wenn du in <code>main</code> die Zeilen 8 und 10 löschst?
+            <details><summary>Auflösung</summary>Nur <code>Anfang</code>, <code>Mitte</code> und <code>Ende</code>.<br>
+            Go übersetzt das Programm trotzdem.<br>
+            Eine Funktion, die niemand aufruft, läuft nie.</details></li>
+          <li>Wie oft gibt dieses Programm <code>Hallo!</code> aus?
+            <pre>func hallo() {
+    fmt.Println("Hallo!")
+}
+
+func main() {
+    for i := 0; i &lt; 3; i++ {
+        hallo()
+    }
+}</pre>
+            <details><summary>Auflösung</summary>Dreimal.<br>
+            Der Schleifenrumpf läuft dreimal, und jeder Durchlauf ruft <code>hallo</code> einmal auf.</details></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="1">Zurück zu „Worum es geht“</button>
+      <button type="button" class="knopf aktiv" data-gehe="3">Weiter zu Schritt 2</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-3">
+    <div class="card">
+      <h2>Schritt 2: Parameter und Argument</h2>
+      <h3>Ausprobieren: Zeile für Zeile</h3>
+      <p>Die Funktion <code>zeigeNote</code> gibt zu einer Punktzahl aus, ob die Aufgabe bestanden ist.<br>
+      Bestanden ist eine Einsendeaufgabe ab 15 von 30 Punkten.<br>
+      <code>main</code> ruft die Funktion dreimal auf, jedes Mal mit einer anderen Punktzahl.<br>
+      Beobachte, was im Rahmen von <code>zeigeNote</code> steht.</p>
+      <div class="demo">
+        <ol class="programm" id="b-programm"></ol>
+        <div>
+          <div class="zeile">
+            <button type="button" class="aktiv" data-abl="b" data-tu="weiter" id="b-weiter">Nächster Schritt</button>
+            <button type="button" data-abl="b" data-tu="zurueck" id="b-zurueck">Einen Schritt zurück</button>
+            <button type="button" data-abl="b" data-tu="vorn">Von vorn</button>
+          </div>
+          <div class="rahmenreihe" id="b-bild"></div>
+          <div class="auskunft" id="b-text"></div>
+          <p class="unterschrift">Ausgabe</p>
+          <div class="konsole" id="b-ausgabe"></div>
+        </div>
+      </div>
+      <p class="legende">Im Rahmen einer Funktion stehen ihre Variablen als Kästen.<br>
+      Ein gelb hinterlegter Kasten ist im letzten Schritt entstanden oder hat sich geändert.<br>
+      Das Schild hinter einer Zeile zeigt das Ergebnis einer Bedingung in Grün oder Rot.</p>
+
+      <h3>Der Parameter</h3>
+      <p>In der Parameterliste von <code>zeigeNote</code> steht <code>p int</code>.<br>
+      <code>p</code> ist ein <strong>Parameter</strong>: eine Variable der Funktion, die ihren Wert beim Aufruf bekommt.<br>
+      Wie bei jeder Variable steht hinter dem Namen der Typ.</p>
+      <ul>
+        <li><strong>Mehrere Parameter:</strong> Sie stehen durch Kommas getrennt in der Liste, zum Beispiel <code>(p int, name string)</code>.</li>
+        <li><strong>Gleicher Typ:</strong> Haben aufeinanderfolgende Parameter den gleichen Typ, genügt der Typ einmal.<br> <code>(a, b int)</code> bedeutet das Gleiche wie <code>(a int, b int)</code>.</li>
+      </ul>
+
+      <h3>Das Argument</h3>
+      <p>Im Aufruf <code>zeigeNote(18)</code> steht in den Klammern ein <strong>Argument</strong>.<br>
+      Der Parameter steht also in der Deklaration, das Argument im Aufruf.<br>
+      Beim Aufruf geschieht zweierlei:</p>
+      <ul>
+        <li><strong>Der Parameter entsteht:</strong> Die Funktion bekommt eine neue Variable <code>p</code>.</li>
+        <li><strong>Der Wert wird übergeben:</strong> <code>p</code> bekommt den Wert des Arguments.</li>
+      </ul>
+      <p>Das Argument darf ein beliebiger Ausdruck mit passendem Typ sein: ein Literal wie <code>18</code>, eine Variable wie <code>x</code> oder eine Rechnung wie <code>x + 3</code>.<br>
+      Go berechnet den Ausdruck und übergibt den Wert.<br>
+      Anzahl und Typen der Argumente müssen zur Parameterliste passen, sonst übersetzt Go das Programm nicht.</p>
+
+      <h3>Der Parameter gilt nur in der Funktion</h3>
+      <p>Ein Parameter ist eine lokale Variable der Funktion.<br>
+      Sein Name gilt nur im Funktionsrumpf.<br>
+      Am Ende des Aufrufs gibt es die Variable nicht mehr, und der nächste Aufruf legt eine neue an.<br>
+      In <code>main</code> kennt Go den Namen <code>p</code> nicht.</p>
+
+      <div class="frage"><strong>Teste dich</strong>
+        <ol>
+          <li>Welchen Wert hat <code>p</code> beim zweiten Aufruf in der Demo, und woher kommt er?
+            <details><summary>Auflösung</summary>25.<br>
+            Zeile 11 ruft <code>zeigeNote(25)</code> auf, und <code>p</code> bekommt den Wert des Arguments.<br>
+            Mit dem <code>p</code> des ersten Aufrufs hat diese Variable nichts zu tun.</details></li>
+          <li>Was meldet Go zu dem Aufruf <code>zeigeNote("18")</code>?
+            <details><summary>Auflösung</summary><code>cannot use "18" (untyped string constant) as int value in argument to zeigeNote</code>.<br>
+            Der Parameter hat den Typ <code>int</code>, das Argument ist ein String.<br>
+            Go übersetzt das Programm nicht.</details></li>
+          <li>In <code>main</code> steht hinter den Aufrufen die Zeile <code>fmt.Println(p)</code>.<br>
+          Übersetzt Go das Programm?
+            <details><summary>Auflösung</summary>Nein, Go meldet <code>undefined: p</code>.<br>
+            <code>p</code> gilt nur im Rumpf von <code>zeigeNote</code>.</details></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="2">Zurück zu Schritt 1</button>
+      <button type="button" class="knopf aktiv" data-gehe="4">Weiter zu Schritt 3</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-4">
+    <div class="card">
+      <h2>Schritt 3: Rückgabe</h2>
+      <h3>Ausprobieren: Zeile für Zeile</h3>
+      <p><code>zeigeNote</code> hat die Note selbst ausgegeben.<br>
+      Die Funktion <code>note</code> gibt nichts aus, sie liefert die Note an <code>main</code> zurück.<br>
+      Die Note aus einer Punktzahl kennst du aus der Lektion <a href="../kap5-anweisungen/go_k5_switch_anweisung_interaktiv.html#ausprobieren">Die switch-Anweisung</a>.<br>
+      Dort stand die switch-Anweisung in <code>main</code>.<br>
+      Die Funktion <code>summe</code> liefert die Summe der sechs Punktzahlen.<br>
+      Beobachte den gestrichelten Kasten „Rückgabe“: Er zeigt den Wert, der zu <code>main</code> zurückgeht.</p>
+      <div class="demo">
+        <ol class="programm" id="c-programm"></ol>
+        <div>
+          <div class="zeile">
+            <button type="button" class="aktiv" data-abl="c" data-tu="weiter" id="c-weiter">Nächster Schritt</button>
+            <button type="button" data-abl="c" data-tu="zurueck" id="c-zurueck">Einen Schritt zurück</button>
+            <button type="button" data-abl="c" data-tu="vorn">Von vorn</button>
+          </div>
+          <div class="rahmenreihe" id="c-bild"></div>
+          <div id="c-rueck"></div>
+          <div class="auskunft" id="c-text"></div>
+          <p class="unterschrift">Ausgabe</p>
+          <div class="konsole" id="c-ausgabe"></div>
+        </div>
+      </div>
+      <p class="legende">Über jedem Element eines Arrays steht sein Index.<br>
+      Gelb markiert ist das Element, das die Schleife gerade liest.<br>
+      Grün hinterlegt sind die Elemente eines Arrays, das im letzten Schritt entstanden ist.</p>
+
+      <h3>Rückgabe-Typ und return</h3>
+      <p>Eine Funktion kann einen Wert berechnen und an die Stelle des Aufrufs zurückliefern.<br>
+      Dieser Wert heißt <strong>Rückgabewert</strong>.<br>
+      Dafür braucht die Deklaration zwei Dinge:</p>
+      <pre>func note(p int) string {
+    …
+    return "bestanden"
+}</pre>
+      <ul>
+        <li><strong>Der Rückgabe-Typ:</strong> Er steht hinter der Parameterliste, hier <code>string</code>.<br> Er bestimmt, welchen Typ der Rückgabewert hat.</li>
+        <li><strong>Die return-Anweisung:</strong> Hinter <code>return</code> steht ein Ausdruck vom Rückgabe-Typ.<br> Die Anweisung beendet die Funktion sofort und liefert den Wert des Ausdrucks zurück.</li>
+      </ul>
+      <p>Eine Funktion darf mehrere return-Anweisungen haben, ausgeführt wird bei jedem Aufruf genau eine.<br>
+      In <code>note</code> läuft Zeile 8 nur, wenn keiner der beiden case-Abschnitte gepasst hat.<br>
+      Die Typen der Parameter und die Rückgabe-Typen zusammen bilden die <strong>Signatur</strong> der Funktion.<br>
+      Die Namen zählen nicht dazu.</p>
+
+      <h3>Der Aufruf ist ein Ausdruck</h3>
+      <p>Ein Aufruf einer Funktion mit Rückgabewert ist ein Ausdruck.<br>
+      Er hat den Rückgabe-Typ der Funktion und darf überall stehen, wo ein Wert dieses Typs stehen darf:</p>
+      <ul>
+        <li><strong>Rechts in einer Zuweisung oder Deklaration:</strong> <code>n := note(18)</code></li>
+        <li><strong>Als Argument eines anderen Aufrufs:</strong> <code>fmt.Println(summe(punkte))</code></li>
+        <li><strong>In einer Rechnung:</strong> <code>summe(punkte) / 6</code></li>
+        <li><strong>In einer Bedingung:</strong> <code>if summe(punkte) &gt;= 90 { … }</code></li>
+      </ul>
+
+      <h3>Aus einer Schleife wird eine Funktion</h3>
+      <p>Der Rumpf von <code>summe</code> ist die Schleife aus der Lektion zu den Arrays.<br>
+      Neu ist nur das Drumherum: Das Array kommt als Parameter <code>a</code> hinein, und das Ergebnis geht mit <code>return s</code> hinaus.<br>
+      Der Typ eines Parameters darf also auch ein Array-Typ sein.<br>
+      Die Funktion rechnet mit jedem Array vom Typ <code>[6]int</code>, das <code>main</code> ihr übergibt.</p>
+
+      <div class="frage"><strong>Teste dich</strong>
+        <ol>
+          <li>Welchen Typ und welchen Wert hat der Ausdruck <code>summe(punkte) / 6</code>?
+            <details><summary>Auflösung</summary>Den Typ <code>int</code> und den Wert 19.<br>
+            <code>summe</code> liefert einen <code>int</code>, hier 118.<br>
+            Die Division zweier ganzer Zahlen ist ganzzahlig, 118 / 6 ergibt 19.</details></li>
+          <li>In <code>main</code> steht <code>summe(punkte)</code> als eigene Zeile, ohne Zuweisung und ohne <code>fmt.Println</code>.<br>
+          Was geschieht mit dem Rückgabewert?
+            <details><summary>Auflösung</summary>Er geht verloren.<br>
+            Go übersetzt das Programm, die Funktion rechnet, aber niemand nimmt den Wert 118 entgegen.<br>
+            Die Zeile gibt nichts aus.</details></li>
+          <li>Was meldet Go zu dieser Funktion?
+            <pre>func note(p int) string {
+    if p &gt;= 15 {
+        return "bestanden"
+    }
+}</pre>
+            <details><summary>Auflösung</summary><code>missing return</code>.<br>
+            Für eine Punktzahl unter 15 erreicht die Funktion ihr Ende ohne return-Anweisung.<br>
+            Go verlangt, dass jeder Weg durch eine Funktion mit Rückgabe-Typ bei einem <code>return</code> endet.</details></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="3">Zurück zu Schritt 2</button>
+      <button type="button" class="knopf aktiv" data-gehe="5">Weiter zu Schritt 4</button>
+    </div>
+  </section>
+
   <section class="stufe" id="stufe-5">
-  <div class="card">
-    <h3>Schritt 5: Kopie des Arguments</h3>
-    <div class="frage"><strong>Erst vorhersagen, dann ausprobieren</strong>
-      <ol>
-        <li>Die Funktion <code>negToZeroValue</code> setzt in ihrem Parameter <code>a</code> alle negativen Elemente auf 0. <code>main</code> ruft <code>negToZeroValue(nums)</code> auf. Ändert sich das Array <code>nums</code>?
-          <details><summary>Auflösung</summary>Nein. <code>a</code> ist eine Kopie von <code>nums</code>. Die Funktion ändert nur die Kopie.</details></li>
-      </ol>
+    <div class="card">
+      <h2>Schritt 4: Mehrere Rückgaben</h2>
+      <h3>Ausprobieren: vier Aufrufe</h3>
+      <p>Die Funktion <code>kleinsteUndBeste</code> liefert zwei Werte zugleich: die kleinste und die beste Punktzahl.</p>
+      <pre>func kleinsteUndBeste(a [6]int) (int, int) {
+    kleinste, beste := a[0], a[0]
+    for _, v := range a {
+        if v &lt; kleinste {
+            kleinste = v
+        }
+        if v &gt; beste {
+            beste = v
+        }
+    }
+    return kleinste, beste
+}</pre>
+      <p>Wähle, wie <code>main</code> die Funktion aufruft.<br>
+      Überlege zuerst, was das Programm ausgibt oder ob Go es übersetzt.</p>
+      <div class="zeile" id="m-knoepfe"></div>
+      <ol class="programm" id="m-programm"></ol>
+      <div class="feld" id="m-feld"></div>
+      <div class="auskunft" id="m-text"></div>
+      <p class="legende">Die Zeilen stehen im Rumpf von <code>main</code>.<br>
+      Gelb markiert ist die Zeile mit dem Aufruf.<br>
+      Meldungen erscheinen ohne Zeilen- und Spaltennummer.</p>
+
+      <h3>Zwei Rückgabe-Typen</h3>
+      <p>Eine Funktion in Go kann mehrere Werte zurückliefern.<br>
+      Die Rückgabe-Typen stehen dann in runden Klammern hinter der Parameterliste, hier <code>(int, int)</code>.<br>
+      Hinter <code>return</code> steht für jeden Rückgabe-Typ ein Ausdruck, durch Kommas getrennt.<br>
+      Die Reihenfolge zählt: Der erste Wert ist hier die kleinste Punktzahl, der zweite die beste.</p>
+
+      <h3>Die Werte entgegennehmen</h3>
+      <p>Der Aufruf liefert zwei Werte, deshalb müssen links zwei Variablen stehen.<br>
+      Das ist die Tupel-Zuweisung aus der Lektion <a href="../kap5-anweisungen/go_k5_zuweisung_interaktiv.html#tupel">Zuweisungen</a>: Der erste Wert geht an die erste Variable, der zweite an die zweite.</p>
+      <ul>
+        <li><strong>Beide Werte:</strong> <code>k, b := kleinsteUndBeste(punkte)</code></li>
+        <li><strong>Nur einer wird gebraucht:</strong> Für den anderen steht der leere Bezeichner <code>_</code>, wie bei der range-Klausel.</li>
+        <li><strong>Direkt weitergeben:</strong> Der Aufruf darf allein als Argument eines anderen Aufrufs stehen.<br> <code>fmt.Println</code> bekommt dann beide Werte.</li>
+      </ul>
+
+      <div class="frage"><strong>Teste dich</strong>
+        <ol>
+          <li>Was gibt das Programm aus?
+            <pre>w := [6]int{4, 8, 2, 9, 5, 7}
+k, _ := kleinsteUndBeste(w)
+fmt.Println(k)</pre>
+            <details><summary>Auflösung</summary>2.<br>
+            Der erste Rückgabewert ist die kleinste Zahl des Arrays.<br>
+            Den zweiten, die 9, verwirft der leere Bezeichner.</details></li>
+          <li>Warum übersetzt Go die Zeile <code>x := kleinsteUndBeste(punkte)</code> nicht?
+            <details><summary>Auflösung</summary>Die Funktion liefert zwei Werte, links steht nur eine Variable.<br>
+            Go meldet <code>assignment mismatch: 1 variable but kleinsteUndBeste returns 2 values</code>.<br>
+            Go entscheidet nicht selbst, welcher Wert wegfallen soll.</details></li>
+        </ol>
+      </div>
     </div>
-    <p>In Go bekommt eine Funktion von jedem Argument eine <strong>Kopie des Werts</strong>. Diese Art der Übergabe heißt <strong>call-by-value</strong>. Go kennt nur diese eine Art.</p>
-    <p>Bei einem <code>int</code> fällt das kaum auf. Bei einem Array hat es zwei Folgen:</p>
-    <ul>
-      <li><strong>Aufwand:</strong> Bei jedem Aufruf kopiert der Rechner das ganze Array. Bei einem Array vom Typ <code>[1000][1000]int</code> sind das 1.000.000 Elemente. Das kostet Rechenzeit und Speicherplatz.</li>
-      <li><strong>Wirkung:</strong> Was die Funktion am Array ändert, ändert sie an ihrer Kopie. Das Array des Aufrufers bleibt, wie es war. Die Funktion hat keinen Zugriff darauf.</li>
-    </ul>
-    <p>Die Demo führt Listing 7.1 aus. Die Funktion gibt ihre geänderte Kopie zurück, und <code>main</code> legt sie in <code>posNums</code> ab.</p>
-
-    <ol class="programm" id="k-programm"></ol>
-    <div class="zeile">
-      <button type="button" class="haupt" id="k-weiter">nächste Anweisung</button>
-      <button type="button" id="k-zurueck">eine Anweisung zurück</button>
-      <button type="button" id="k-vorn">von vorn</button>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="4">Zurück zu Schritt 3</button>
+      <button type="button" class="knopf aktiv" data-gehe="6">Weiter zu Schritt 5</button>
     </div>
-    <div class="rahmenreihe" id="k-bild"></div>
-    <p><strong>Ausgabe</strong></p>
-    <div class="konsole" id="k-ausgabe"></div>
-    <div class="auskunft" id="k-urteil"></div>
-
-    <h3>Was daran stört</h3>
-    <p>Die Funktion erfüllt die Aufgabe, aber auf einem Umweg: Das Array wird zweimal kopiert, einmal beim Aufruf und einmal bei der Rückgabe. Praktischer wäre eine Funktion, die das Array des Aufrufers selbst ändert.</p>
-    <p>Sprachen wie Pascal haben dafür eine zweite Art von Parametern, die Referenzparameter. Die Übergabe heißt dort <strong>call-by-reference</strong>. Go hat sie nicht. In Go übergibt man der Funktion einen <strong>Zeiger</strong> auf das Array.</p>
-
-    <h3>Nächste Schritte</h3>
-    <ul>
-      <li><strong>Zeiger:</strong> Die Lektion <a href="go_k7_zeiger_interaktiv.html">Zeiger in Go</a> beginnt mit dem gleichen Array und der Funktion <code>negToZeroPointer</code>.</li>
-      <li><strong>Wie teuer die Kopie ist:</strong> Der Exkurs <a href="go_k7_kopier_problem_interaktiv.html">Das Kopier-Problem</a> zählt, wie viele Elemente eine Funktion <code>swap</code> beim Sortieren kopiert.</li>
-      <li><strong>Programmieren:</strong> Die Programmierübung <a href="go_k7_bubblesort_funktionen_programmieruebung.html">Bubble Sort mit Funktionen</a> zerlegt das Sortierprogramm aus Kapitel 6 in Funktionen.</li>
-      <li><strong>Quiz:</strong> Das <a href="169-201_go_k7_funktionen_zeiger_rekursion_quiz.html">Quiz zu Funktionen, Zeigern und Rekursion</a> fragt den Stoff von Kapitel 7 ab.</li>
-    </ul>
-    <p class="quelle">Listing 7.1, <code>array_per_wert.go</code>, aus dem Kurstext zum Modul 63811 „Einführung in die imperative Programmierung“ der FernUniversität in Hagen, Abschnitt 7.2, Seiten 169–170, ohne die Zeilen mit <code>package</code> und <code>import</code> und ohne Kommentare.</p>
-  </div>
-  <div class="zeile schritte">
-    <button type="button" data-gehe="4">Zurück zu Schritt 4</button>
-  </div>
   </section>
 
   <section class="stufe" id="stufe-6">
-  <div class="card">
-    <h3>Schritt 6: Bezug zum Kurstext</h3>
-    <p>Die Tabelle nennt zu jedem Schritt den Abschnitt und die Seiten des Kurstexts zum Nachlesen. Sie trennt, was aus dem Kurstext stammt und was die Lektion dazugibt.</p>
+    <div class="card">
+      <h2>Schritt 5: Fehler als Rückgabe</h2>
+      <h3>Ausprobieren: drei Eingaben</h3>
+      <p>Das Programm liest mit <code>fmt.Scan</code> zwei ganze Zahlen von der Tastatur.<br>
+      <code>fmt.Scan</code> liefert zwei Werte zurück, und das Programm gibt sie aus.<br>
+      Wähle, was der Benutzer eintippt.</p>
+      <ol class="programm" id="e-programm"></ol>
+      <div class="zeile" id="e-knoepfe"></div>
+      <div class="feld" id="e-feld"></div>
+      <div class="auskunft" id="e-text"></div>
+      <p class="legende">Die Zeilen stehen im Rumpf von <code>main</code>.<br>
+      Das Zeichen <code>&amp;</code> vor <code>a</code> und <code>b</code> erklärt die Lektion <a href="go_k7_zeiger_interaktiv.html">Zeiger</a>.</p>
 
-    <div class="tabellenrahmen">
-    <table class="text">
-      <tr><th>Schritt</th><th>Abschnitt im Kurstext</th><th>Was aus dem Kurstext stammt</th><th>Was nicht im Kurstext steht</th></tr>
-      <tr><td>1 Mehrere Rückgaben</td><td>7.1, Seiten 163–164</td><td>Die Funktion <code>divMitRest</code> stammt aus dem Kurstext. Die Funktion <code>main</code> setzt zwei Zeilen aus Abschnitt 7.1.1 ein.</td><td>Die Demo gibt die Lektion dazu.</td></tr>
-      <tr><td>2 Signatur</td><td>7.1, Seiten 164–165</td><td>Die sieben Funktionen stammen aus dem Kurstext.</td><td>Die Schreibweise des Typs, zum Beispiel <code>func(int, int) int</code>, steht nicht im Kurstext. So gibt <code>fmt.Printf</code> mit <code>%T</code> den Typ einer Funktion aus.</td></tr>
-      <tr><td>3 Rückgabe-Tupel</td><td>7.1.1, Seite 166</td><td>Die Zeilen 1 bis 4 stammen aus dem Kurstext. Dort steht in Zeile 3 und 4 eine Zuweisung mit <code>=</code>, weil die Variablen schon deklariert sind.</td><td>Die Zeilen 5 bis 8 und die Meldungen des Compilers sind eine Ergänzung, geprüft mit Go 1.26.</td></tr>
-      <tr><td>4 Fehler melden</td><td>7.1.2, Seiten 166–168</td><td>Das Programm mit <code>fmt.Scan</code> und seine zwei Ausgaben stammen aus dem Kurstext.</td><td>Die Funktion <code>safeAdd</code> ist eine Ergänzung, ausgeführt mit Go 1.26.</td></tr>
-      <tr><td>5 Kopie des Arguments</td><td>7.2, Seiten 169–170: Listing 7.1</td><td>Listing 7.1 stammt aus dem Kurstext.</td><td>Die Lektion lässt die Zeilen mit <code>package</code> und <code>import</code> und die Kommentare weg.</td></tr>
-    </table>
+      <h3>Der Typ error</h3>
+      <p>Eine Funktion kann scheitern: Die Eingabe passt nicht, oder eine Datei fehlt.<br>
+      In Go meldet die Funktion das über einen zusätzlichen Rückgabewert.<br>
+      Er hat den Typ <code>error</code> und steht nach Konvention an letzter Stelle.</p>
+      <ul>
+        <li><strong>Kein Fehler:</strong> Der Wert ist <code>nil</code>.<br> <code>fmt.Println</code> gibt ihn als <code>&lt;nil&gt;</code> aus.</li>
+        <li><strong>Ein Fehler:</strong> Der Wert beschreibt, was nicht geklappt hat, hier <code>expected integer</code>.</li>
+      </ul>
+
+      <h3>fmt.Scan liefert zwei Werte</h3>
+      <p><code>fmt.Scan</code> liefert zuerst die Zahl der Eingaben, die es lesen konnte, und danach den Fehler.<br>
+      Beim ersten Wert, der nicht passt, bricht <code>fmt.Scan</code> ab.<br>
+      Die übrigen Variablen behalten ihren Wert.</p>
+      <p>Ein Programm prüft den Fehler meist sofort mit einer if-Anweisung:</p>
+      <pre>n, err := fmt.Scan(&amp;a, &amp;b)
+if err != nil {
+    fmt.Println("Eingabe ungültig:", err)
+    return
+}
+fmt.Println(n, "Zahlen gelesen, Summe:", a+b)</pre>
+      <p>Das <code>return</code> ohne Wert beendet <code>main</code> und damit das Programm.<br>
+      Im Zahlenraten stand <code>fmt.Scan(&amp;geratenZahl)</code> als eigene Zeile.<br>
+      Dort gingen beide Rückgabewerte verloren.</p>
+
+      <div class="frage"><strong>Teste dich</strong>
+        <ol>
+          <li>Welchen Wert hat <code>err</code> nach der Eingabe <code>12 5</code>?
+            <details><summary>Auflösung</summary><code>nil</code>.<br>
+            Beide Eingaben sind ganze Zahlen, <code>fmt.Scan</code> meldet keinen Fehler.<br>
+            <code>n</code> hat den Wert 2.</details></li>
+          <li>Der Benutzer tippt <code>5 x 7</code>.<br>
+          Was gibt das Programm der Demo für <code>n</code> aus, und welchen Wert hat <code>b</code>?
+            <details><summary>Auflösung</summary><code>n</code> ist 1, und <code>b</code> bleibt 0.<br>
+            Die erste Eingabe ist eine ganze Zahl, <code>a</code> bekommt den Wert 5.<br>
+            Bei <code>x</code> hört <code>fmt.Scan</code> auf und liest die 7 nicht mehr.</details></li>
+        </ol>
+      </div>
     </div>
-
-    <h3>Wo das Thema im Kurstext noch vorkommt</h3>
-    <ul>
-      <li><strong>Abschnitt 2.6, Seiten 15–17, Unterprogramme und Funktionen:</strong> Aufruf, Parameter und Rückgabe ohne Go. Lektion: <a href="../kap2-grundlagen/go_k2_unterprogramme_funktionen_interaktiv.html#funktion">Unterprogramme und Funktionen</a>, Schritt 3.</li>
-      <li><strong>Abschnitt 3.4, Seiten 37–41, Funktionen in einem Go-Programm:</strong> Parameter, Rückgabewert und <code>return</code> an Listing 3.3. Eine Lektion zu diesem Abschnitt gibt es nicht. Die Lektion <a href="../kap3-einfuehrung/go_k3_fehlersuche_interaktiv.html#quader">Fehlersuche: drei Go-Programme mit mehreren Fehlern</a> übt sie in Schritt 1.</li>
-      <li><strong>Abschnitt 4.3.8, Seiten 78–84, Überlauf:</strong> Den Überlauf meldet <code>safeAdd</code>. Lektion: <a href="../kap4-primitive-datentypen/go_k4_overflow_interaktiv.html#vorbeugen">Überlauf bei Ganzzahlen in Go</a>, Schritt 5.</li>
-    </ul>
-  </div>
-  <div class="zeile schritte">
-    <button type="button" data-gehe="5">Zurück zu Schritt 5</button>
-    <button type="button" disabled>Weiter</button>
-  </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="5">Zurück zu Schritt 4</button>
+      <button type="button" class="knopf aktiv" data-gehe="7">Weiter zu Schritt 6</button>
+    </div>
   </section>
+
+  <section class="stufe" id="stufe-7">
+    <div class="card">
+      <h2>Schritt 6: Das Argument ist eine Kopie</h2>
+      <h3>Ausprobieren: Zeile für Zeile</h3>
+      <p>Drei Programme ändern in einer Funktion den Wert ihres Parameters.<br>
+      <code>verdopple</code> verdoppelt eine Zahl.<br>
+      <code>kulanz</code> hebt jede Punktzahl unter 10 auf 10 an.<br>
+      Beobachte bei jedem Programm beide Rahmen: Was ändert sich in der Funktion, und was in <code>main</code>?</p>
+      <div class="zeile" id="k-wahl"></div>
+      <div class="demo">
+        <ol class="programm" id="k-programm"></ol>
+        <div>
+          <div class="zeile">
+            <button type="button" class="aktiv" data-abl="k" data-tu="weiter" id="k-weiter">Nächster Schritt</button>
+            <button type="button" data-abl="k" data-tu="zurueck" id="k-zurueck">Einen Schritt zurück</button>
+            <button type="button" data-abl="k" data-tu="vorn">Von vorn</button>
+          </div>
+          <div class="rahmenreihe" id="k-bild"></div>
+          <div id="k-rueck"></div>
+          <div class="auskunft" id="k-text"></div>
+          <p class="unterschrift">Ausgabe</p>
+          <div class="konsole" id="k-ausgabe"></div>
+        </div>
+      </div>
+      <p class="legende">Gelb markiert ist das Element, das die Schleife gerade prüft, grün das Element, das die Zeile geändert hat.<br>
+      Grün sind auch alle Elemente eines Arrays, das im letzten Schritt entstanden ist.</p>
+
+      <h3>Go übergibt eine Kopie</h3>
+      <p>Beim Aufruf bekommt der Parameter den Wert des Arguments.<br>
+      Danach sind Parameter und Argument zwei getrennte Variablen.<br>
+      Eine Zuweisung an den Parameter ändert nur ihn.<br>
+      Diese Art der Übergabe heißt Wertübergabe, englisch <strong>call-by-value</strong>.<br>
+      Go übergibt jedes Argument so.</p>
+      <p>In <code>verdopple</code> wird aus <code>n</code> die Zahl 42.<br>
+      <code>x</code> in <code>main</code> behält den Wert 21.</p>
+
+      <h3>Auch ein Array wird kopiert</h3>
+      <p>Für ein Array gilt das Gleiche.<br>
+      Beim Aufruf <code>kulanz(punkte)</code> kopiert Go alle sechs Elemente in den Parameter <code>a</code>.<br>
+      Die Funktion ändert das Element mit dem Index 2 in ihrer Kopie.<br>
+      Das Array <code>punkte</code> in <code>main</code> bleibt unverändert.</p>
+      <p>Das kennst du schon von der range-Klausel.<br>
+      Auch dort ist <code>v</code> eine Kopie des Elements, und eine Zuweisung an <code>v</code> ändert das Array nicht.<br>
+      Das stand bei den Fallstricken der Lektion <a href="../kap6-arrays/go_k6_arrays_interaktiv.html#fallstricke">Arrays in Go</a>.</p>
+
+      <h3>Der Ausweg: das Ergebnis zurückgeben</h3>
+      <p>Soll <code>main</code> das geänderte Array bekommen, gibt die Funktion es zurück, und <code>main</code> weist es zu:</p>
+      <pre>punkte = kulanz(punkte)</pre>
+      <p>Das Programm kopiert dabei zweimal: beim Aufruf sechs Elemente in den Parameter, bei der Zuweisung sechs Elemente zurück nach <code>punkte</code>.<br>
+      Bei sechs Elementen fällt das nicht ins Gewicht.<br>
+      Wie eine Funktion das Array von <code>main</code> ohne Kopie ändert, zeigt die Lektion <a href="go_k7_zeiger_interaktiv.html">Zeiger</a>.</p>
+
+      <div class="frage"><strong>Teste dich</strong>
+        <ol>
+          <li>Was gibt <code>main</code> im Programm „kulanz ohne Rückgabe“ in Zeile 13 aus?
+            <details><summary>Auflösung</summary><code>in main:   [18 25 9 30 22 14]</code>.<br>
+            <code>kulanz</code> hat nur ihre Kopie geändert.<br>
+            Das Element mit dem Index 2 hat in <code>main</code> weiter den Wert 9.</details></li>
+          <li>Wie viele Elemente kopiert das Programm bei <code>punkte = kulanz(punkte)</code>?
+            <details><summary>Auflösung</summary>Zwölf.<br>
+            Sechs Elemente gehen beim Aufruf in den Parameter <code>a</code>.<br>
+            Sechs Elemente kommen mit der Zuweisung in das Array <code>punkte</code> zurück.</details></li>
+          <li>Was gibt das Programm aus?
+            <pre>func setzeNull(n int) {
+    n = 0
+}
+
+func main() {
+    x := 7
+    setzeNull(x)
+    fmt.Println(x)
+}</pre>
+            <details><summary>Auflösung</summary>7.<br>
+            <code>n</code> ist eine Kopie von <code>x</code>.<br>
+            Die Zuweisung <code>n = 0</code> ändert nur die Kopie.</details></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="6">Zurück zu Schritt 5</button>
+      <button type="button" class="knopf aktiv" data-gehe="8">Weiter zu Schritt 7</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-8">
+    <div class="card">
+      <h2>Schritt 7: Fallstricke</h2>
+      <h3>Ausprobieren: was Go dazu sagt</h3>
+      <p>Wähle ein Programm.<br>
+      Überlege zuerst, ob Go das Programm übersetzt und was es ausgibt.<br>
+      Warum Go so reagiert, erklärt der Text unter der Demo.</p>
+      <div class="zeile" id="f-knoepfe"></div>
+      <ol class="programm" id="f-programm"></ol>
+      <div class="feld" id="f-feld"></div>
+      <div class="auskunft" id="f-text"></div>
+      <p class="legende">Gelb markiert ist die Zeile, auf die es im gewählten Programm ankommt.<br>
+      Meldungen erscheinen ohne Zeilen- und Spaltennummer.</p>
+
+      <h3>Die Rückgabe nicht zugewiesen</h3>
+      <p>Go erlaubt es, einen Rückgabewert zu übergehen.<br>
+      Das Programm läuft, aber das Ergebnis der Funktion ist verloren.<br>
+      Dieser Fehler ist tückisch, weil Go nichts meldet.</p>
+
+      <h3>return fehlt</h3>
+      <p>Hat eine Funktion einen Rückgabe-Typ, muss jeder Weg durch den Rumpf bei einer return-Anweisung enden.<br>
+      Sonst übersetzt Go das Programm nicht.</p>
+
+      <h3>Zwei Rückgaben, eine Variable</h3>
+      <p>Die Zahl der Variablen links muss zur Zahl der Rückgabewerte passen.<br>
+      Für einen Wert, den du nicht brauchst, steht <code>_</code>.</p>
+
+      <h3>Eine Variable der Funktion gilt in main nicht</h3>
+      <p>Jede Funktion hat ihre eigenen Variablen.<br>
+      Ein Name aus dem Rumpf einer Funktion gilt in keiner anderen Funktion.<br>
+      Werte gelangen nur auf zwei Wegen von einer Funktion zur anderen: als Argument hinein und als Rückgabewert hinaus.</p>
+
+      <div class="frage"><strong>Teste dich</strong>
+        <ol>
+          <li>Gegeben ist diese Funktion:
+            <pre>func quadrat(n int) int {
+    return n * n
+}</pre>
+          Übersetzt Go das Programm mit der Zeile in <code>main</code>, und was gibt es aus?
+            <ol type="a">
+              <li><code>fmt.Println(quadrat(3) + quadrat(4))</code></li>
+              <li><code>var t string = quadrat(4)</code></li>
+              <li><code>quadrat(4)</code></li>
+            </ol>
+            <details><summary>Auflösung</summary>a) Go übersetzt das Programm, es gibt 25 aus.<br>
+            b) Go übersetzt das Programm nicht und meldet <code>cannot use quadrat(4) (value of type int) as string value in variable declaration</code>.<br>
+            c) Go übersetzt das Programm, die Zeile gibt nichts aus. Der Wert 16 geht verloren.</details></li>
+          <li>Was meldet Go zu dieser Funktion?
+            <pre>func zeige(n int) {
+    return n
+}</pre>
+            <details><summary>Auflösung</summary><code>too many return values</code>.<br>
+            Die Funktion hat keinen Rückgabe-Typ und darf deshalb keinen Wert zurückliefern.<br>
+            Richtig ist <code>func zeige(n int) int</code>.</details></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="7">Zurück zu Schritt 6</button>
+      <button type="button" class="knopf aktiv" data-gehe="9">Weiter zu Schritt 8</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-9">
+    <div class="card">
+      <h2>Schritt 8: Quiz</h2>
+      <p>Fünf Fragen zu dieser Lektion.<br>
+      Wähle jeweils eine Antwort.<br>
+      Darunter erfährst du sofort, ob sie stimmt und warum.</p>
+      <div id="quiz"></div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="8">Zurück zu Schritt 7</button>
+      <button type="button" class="knopf aktiv" data-gehe="10">Weiter zu Schritt 9</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-10">
+    <div class="card">
+      <h2>Schritt 9: Selbst ausprobieren</h2>
+      <p>Hier findest du vier Programme zu den Punktzahlen der sechs Einsendeaufgaben.<br>
+      Wähle ein Programm, überlege dir vorab die Ausgabe oder die Meldung von Go und führe das Programm dann aus.</p>
+      <p>Das Programm „Punkte auswerten“ ruft die drei Funktionen aus dieser Lektion auf: <code>summe</code>, <code>kleinsteUndBeste</code> und <code>note</code>.<br>
+      Im Programm „Gerüst für zwei Funktionen“ fehlen zwei Funktionsrümpfe.<br>
+      Beide Funktionen liefern vorerst 0.</p>
+      <p>Vorschläge zum Ausprobieren:</p>
+      <ul>
+        <li><strong>Durchschnitt:</strong> Schreibe im Gerüst den Rumpf von <code>durchschnitt</code>.<br> Die Funktion soll den Durchschnitt der sechs Punktzahlen als <code>float64</code> liefern, hier 19.666666666666668.<br> Wie du eine ganze Zahl in eine Gleitkommazahl umwandelst, zeigt die Lektion <a href="../kap4-primitive-datentypen/go_k4_konvertierung_interaktiv.html#konvertierung">Typkonvertierung</a>.</li>
+        <li><strong>Zählen:</strong> Schreibe den Rumpf von <code>anzahlAb</code>.<br> Die Funktion soll zählen, wie viele Punktzahlen mindestens <code>grenze</code> betragen.<br> Für die Grenze 15 ist das Ergebnis 4.</li>
+        <li><strong>Eine Funktion benutzt eine andere:</strong> Rufe in <code>durchschnitt</code> die Funktion <code>summe</code> auf, statt die Schleife noch einmal zu schreiben.<br> Kopiere <code>summe</code> dazu aus „Punkte auswerten“.</li>
+        <li><strong>Ohne Zuweisung:</strong> Ersetze in „Kulanz“ die Zeile <code>punkte = kulanz(punkte)</code> durch <code>kulanz(punkte)</code>.<br> Was gibt das Programm jetzt aus?</li>
+        <li><strong>Reparieren:</strong> Ändere das Programm „return fehlt“ so, dass Go es übersetzt.</li>
+      </ul>
+      <div id="werkstatt"></div>
+      <p>Die Lektion speichert deine Eingaben nicht.<br>
+      Wenn du die HTML-Seite neu lädst, erscheint wieder das ursprüngliche Programm.</p>
+
+      <h3>Nächste Schritte</h3>
+      <ul>
+        <li><strong>Programmieren:</strong> In der Programmierübung <a href="go_k7_bubblesort_funktionen_programmieruebung.html">Bubble Sort mit Funktionen</a> zerlegst du das Sortierprogramm aus Kapitel 6 in Funktionen.</li>
+        <li><strong>Exkurs:</strong> Wie viel ein Programm kopiert, wenn es ein Array oft übergibt, zählt der Exkurs <a href="go_k7_kopier_problem_interaktiv.html">Das Kopier-Problem</a>.</li>
+        <li><strong>Nächste Lektion:</strong> <a href="go_k7_zeiger_interaktiv.html">Zeiger</a>.<br> Dort ändert <code>kulanz</code> das Array von <code>main</code>, ohne es zu kopieren.</li>
+        <li><strong>Quiz:</strong> <a href="169-201_go_k7_funktionen_zeiger_rekursion_quiz.html">Quiz zu Funktionen, Zeigern und Rekursion</a>.</li>
+      </ul>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="9">Zurück zu Schritt 8</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-11">
+    <div class="card">
+      <h2>Schritt 10: Bezug zum Kurstext</h2>
+      <p>Die Lektion folgt den Abschnitten 2.6, 3.4, 7.1 und 7.2 des Kurstexts.<br>
+      Sie verwendet eigene Beispiele statt der Beispiele des Kurstexts und ergänzt die Fallstricke.<br>
+      Die Tabelle nennt zu jedem Schritt den Abschnitt und die Seiten im Kurstext zum Nachlesen.<br>
+      Zudem zeigt sie, was aus dem Kurstext stammt und was die Lektion ergänzt.</p>
+      <div class="tabellenrahmen">
+      <table class="text">
+        <tr><th>Schritt</th><th>Abschnitt im Kurstext</th><th>Was aus dem Kurstext stammt</th><th>Was nicht im Kurstext steht</th></tr>
+        <tr><td>Wo wir stehen und Worum es geht</td><td>3.4, Seiten 37–41: Block und Gültigkeitsbereich<br>6.2, Seiten 156–159: Durchlaufen<br>2.6, Seiten 15–17</td><td>Dass eine Funktion ein Programmstück unter einem Namen zusammenfasst und mehrfach verwendbar macht, steht im Kurstext.</td><td>Die Punktzahlen aus zwei Kursen und die Fragen zum Vorwissen ergänzt die Lektion.</td></tr>
+        <tr><td>1 Deklaration und Aufruf</td><td>2.6, Seiten 15–17<br>3.4, Seiten 37–41</td><td>Funktionsdeklaration, Funktionsrumpf und Funktionsaufruf stammen aus dem Kurstext, ebenso, dass das Programm nach dem Aufruf hinter ihm weiterläuft.<br>Im Kurstext zeigt Listing 3.3 die Deklaration an der Berechnung eines Rechtecks und eines Quaders.</td><td>Die Funktion <code>begruesse</code>, die Demo im Einzelschritt und das Modell mit einem Rahmen je Funktion ergänzt die Lektion.</td></tr>
+        <tr><td>2 Parameter und Argument</td><td>2.6, Seiten 15–17<br>3.4, Seiten 37–41</td><td>Parameter, Argument, die Parameterliste mit Typen und der Parameter als lokale Variable stammen aus dem Kurstext.</td><td>Die Funktion <code>zeigeNote</code> und die Meldungen von Go 1.26 ergänzt die Lektion.</td></tr>
+        <tr><td>3 Rückgabe</td><td>3.4, Seiten 37–41<br>7.1, Seiten 163–165</td><td>Rückgabe-Typ, return-Anweisung, der Aufruf als Ausdruck und der Begriff Signatur stammen aus dem Kurstext.<br>Dort stehen sieben Funktionen mit ihren Signaturen.</td><td>Die Funktionen <code>note</code> und <code>summe</code> und der Kasten „Rückgabe“ der Demo sind eigene Beispiele.<br>Im Kurstext stehen zusätzlich benannte Rückgabewerte und das <code>return</code> ohne Ausdruck. Hinweis 7.1 rät dort zur Zurückhaltung, die Lektion lässt beides aus.</td></tr>
+        <tr><td>4 Mehrere Rückgaben</td><td>7.1, Seiten 163–164<br>7.1.1, Seite 166<br>5.3.2, Seiten 128–129: Tupel-Zuweisung</td><td>Mehrere Rückgabe-Typen in Klammern, die Tupel-Zuweisung des Ergebnisses und der leere Bezeichner stammen aus dem Kurstext.<br>Dort liefert die Funktion <code>divMitRest</code> den Quotienten und den Rest einer Division.</td><td>Die Funktion <code>kleinsteUndBeste</code> und die vier Aufrufe der Demo ergänzt die Lektion.<br>Im Kurstext steht zusätzlich das Ergebnis einer Funktion als Argumentliste einer anderen Funktion mit zwei Parametern. Die Lektion zeigt das nur mit <code>fmt.Println</code>.</td></tr>
+        <tr><td>5 Fehler als Rückgabe</td><td>7.1.2, Seiten 166–168</td><td>Der Typ <code>error</code>, der Wert <code>nil</code> und ein Programm, das die zwei Rückgabewerte von <code>fmt.Scan</code> ausgibt, stammen aus dem Kurstext.</td><td>Die Prüfung mit <code>if err != nil</code> und die Eingabe <code>7 ups</code> stehen auch im Kurstext, auf Seite 167.<br>Die zwei anderen Eingaben der Demo sind eigene Beispiele.</td></tr>
+        <tr><td>6 Das Argument ist eine Kopie</td><td>7.2, Seiten 169–170</td><td>Die Wertübergabe, call-by-value, auch für Arrays, stammt aus dem Kurstext.<br>Dort setzt die Funktion <code>negToZeroValue</code> in Listing 7.1 die negativen Elemente eines Arrays auf 0 und gibt das Array zurück.</td><td>Die Funktionen <code>verdopple</code> und <code>kulanz</code>, die Demo mit zwei Rahmen und der Vergleich mit <code>v</code> in der range-Klausel ergänzt die Lektion.</td></tr>
+        <tr><td>7 Fallstricke</td><td>3.4, Seiten 37–41<br>7.1.1, Seite 166</td><td>Dass eine lokale Variable nur in ihrer Funktion gilt und die Zahl der Variablen zur Zahl der Rückgabewerte passen muss, steht im Kurstext.</td><td>Die vier Programme und die Meldungen von Go 1.26 ergänzt die Lektion.</td></tr>
+        <tr><td>8 Quiz</td><td>3.4, 7.1 und 7.2</td><td>Deklaration, Aufruf, Rückgabe und Wertübergabe stammen aus dem Kurstext.</td><td>Die fünf Fragen sind eigene Beispiele.</td></tr>
+        <tr><td>9 Selbst ausprobieren</td><td>7.1, Seiten 163–165<br>7.2, Seiten 169–170<br>4.7, Seiten 109–111: Typkonvertierung</td><td>Funktionen mit Parametern und Rückgabewerten und die Typkonvertierung stammen aus dem Kurstext.</td><td>Die vier Programme sind eigene Beispiele.</td></tr>
+      </table>
+      </div>
+
+      <h3>Wo das Thema im Kurstext noch vorkommt</h3>
+      <ul>
+        <li><strong>Abschnitt 2.6, Seiten 15–17, Unterprogramme und Funktionen:</strong> Aufruf, Parameter und Rückgabe ohne Go.</li>
+        <li><strong>Abschnitt 3.4, Seiten 37–41, Funktionen in einem Go-Programm:</strong> Parameter, Rückgabewert und <code>return</code> an Listing 3.3.</li>
+        <li><strong>Abschnitt 5.1.3, Seiten 119–120, Gültigkeitsbereich:</strong> Lektion: <a href="../kap5-anweisungen/go_k5_variablen_interaktiv.html#gueltigkeit">Variablen</a>, Schritt 3.</li>
+        <li><strong>Abschnitte 7.3 bis 7.4.1, Seiten 171–180, Zeiger:</strong> Eine Funktion ändert eine Variable von <code>main</code> über ihre Adresse. Lektion: <a href="go_k7_zeiger_interaktiv.html">Zeiger</a>.</li>
+        <li><strong>Abschnitt 7.5, Seiten 185–193, Rekursion:</strong> Eine Funktion ruft sich selbst auf. Lektion: <a href="go_k7_rekursion_interaktiv.html">Rekursion</a>.</li>
+      </ul>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="10">Zurück zu Schritt 9</button>
+      <button type="button" class="knopf" data-gehe="0">Zum Anfang</button>
+    </div>
+  </section>
+
+  <a class="zurueck" href="../index.html">← Zurück zur Startseite</a>
 
 </div>
 
 <script src="../kurslotse.js"></script>
+<script src="../ausprobieren.js"></script>
 <script>
 (function () {
-  'use strict';
   const el = id => document.getElementById(id);
-  const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-  const c = t => '<code>' + esc(t) + '</code>';
   const NL = String.fromCharCode(10);
-  const goArray = a => '[' + a.join(' ') + ']';     // so gibt fmt.Println ein Array aus
+  const BS = String.fromCharCode(92);
+  const TAB = String.fromCharCode(9);
+  const V4 = '    ';                                                  // Einrückung in den Demos
+  const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const goArray = a => '[' + a.join(' ') + ']';                      // so gibt fmt.Println ein Array aus
+  // Ein Programm als nummerierte Liste. Eine Zeile: html schon maskiert, k Klasse (war, aktuell, wartet)
+  const liste = zeilen => zeilen.map((z, i) => '<li class="' + (z.k || '') + '"><span class="nr">' + (i + 1) + '</span>' + z.html + '</li>').join('');
+  const schlicht = (zeilen, markiert) => liste(zeilen.map((t, i) => ({ html: esc(t), k: i + 1 === markiert ? 'aktuell' : '' })));
+  const PUNKTE = [18, 25, 9, 30, 22, 14];
+  const LITERAL = 'punkte := [6]int{18, 25, 9, 30, 22, 14}';
+
+  // ---------- Schritt 1, 2, 3 und 6: Einzelschritt mit Rahmen ----------
+  // Ein Schritt: z Zeile, t Satz, r Rahmen, a Ausgabe bis hier, wartet Zeilen mit einem wartenden Aufruf,
+  // rueck Wert im Kasten „Rückgabe“, schild Text hinter der Zeile, art Farbe des Schilds (offen, wahr, falsch).
+  // Ein Rahmen: { name, weg, vars }. Eine Variable: { n Name, w Wert oder Array, neu, dran Index des gelben Elements, gruen Index des grünen Elements }.
+  // Ausgaben aus Läufen mit Go 1.26.10.
+  const R = (name, vars, weg) => ({ name: name, vars: vars || [], weg: !!weg });
+  const V = (n, w, neu, dran, gruen) => ({ n: n, w: Array.isArray(w) ? w.slice() : w, neu: !!neu, dran: dran === undefined ? -1 : dran, gruen: gruen === undefined ? -1 : gruen });
+  function ablauf(fn) {
+    const s = [], aus = [];
+    fn((z, t, r, mehr) => s.push(Object.assign({ z: z, t: t, r: r, a: aus.join(NL), wartet: [], rueck: '', schild: '', art: 'offen' }, mehr || {})), aus);
+    return s;
+  }
+  const ZEILEN_A = ['func begruesse() {', V4 + 'fmt.Println("Hallo!")', V4 + 'fmt.Println("Schön, dass du da bist.")', '}', '',
+    'func main() {', V4 + 'fmt.Println("Anfang")', V4 + 'begruesse()', V4 + 'fmt.Println("Mitte")', V4 + 'begruesse()', V4 + 'fmt.Println("Ende")', '}'];
+  const BAU_A = () => ablauf((S, aus) => {
+    const M = R('main'), B = R('begruesse');
+    S(6, 'Jedes Go-Programm beginnt mit der Funktion main. Die Zeilen 1 bis 4 hat das Programm nicht ausgeführt. Sie deklarieren die Funktion begruesse nur.', [M]);
+    aus.push('Anfang');
+    S(7, 'fmt.Println gibt Anfang aus.', [M]);
+    [8, 10].forEach((z, nr) => {
+      S(z, 'main ruft begruesse auf. ' + (nr ? 'Es ist der zweite Aufruf, und im Modell entsteht ein neuer Rahmen.' : 'Im Modell entsteht ein Rahmen für begruesse.') + ' main wartet in Zeile ' + z + ', bis begruesse zu Ende ist.', [M, B], { schild: 'Aufruf' });
+      aus.push('Hallo!');
+      S(2, 'Das Programm ist in den Funktionsrumpf von begruesse gesprungen. fmt.Println gibt Hallo! aus.', [M, B], { wartet: [z] });
+      aus.push('Schön, dass du da bist.');
+      S(3, 'fmt.Println gibt die zweite Zeile der Begrüßung aus.', [M, B], { wartet: [z] });
+      S(4, 'Die schließende Klammer beendet begruesse. Das Programm kehrt zu Zeile ' + z + ' zurück und läuft dahinter weiter.', [M, R('begruesse', [], true)], { wartet: [z], schild: 'zurück zu Zeile ' + z });
+      aus.push(nr ? 'Ende' : 'Mitte');
+      S(z + 1, 'main läuft hinter dem Aufruf weiter. fmt.Println gibt ' + (nr ? 'Ende' : 'Mitte') + ' aus.', [M]);
+    });
+    S(12, 'Mit dem Ende von main endet das Programm. begruesse ist zweimal gelaufen, obwohl ihr Funktionsrumpf nur einmal im Programm steht.', [R('main', [], true)]);
+  });
+
+  const ZEILEN_B = ['func zeigeNote(p int) {', V4 + 'if p >= 15 {', V4 + V4 + 'fmt.Println(p, "Punkte: bestanden")', V4 + '} else {', V4 + V4 + 'fmt.Println(p, "Punkte: nicht bestanden")', V4 + '}', '}', '',
+    'func main() {', V4 + 'zeigeNote(18)', V4 + 'zeigeNote(25)', V4 + 'x := 9', V4 + 'zeigeNote(x)', '}'];
+  const BAU_B = () => ablauf((S, aus) => {
+    let mv = [];
+    const M = () => R('main', mv);
+    S(9, 'Das Programm beginnt mit main. Die Deklaration von zeigeNote in den Zeilen 1 bis 7 führt nichts aus.', [M()]);
+    [{ z: 10, arg: '18', p: 18 }, { z: 11, arg: '25', p: 25 }, { z: 13, arg: 'x', p: 9 }].forEach(c => {
+      if (c.z === 13) { mv = [V('x', 9, true)]; S(12, 'main bekommt die Variable x mit dem Wert 9. Sie steht im Rahmen von main.', [M()]); mv = [V('x', 9)]; }
+      const b = c.p >= 15;
+      S(c.z, 'main ruft zeigeNote auf. Im Rahmen von zeigeNote entsteht der Parameter p. Er bekommt den Wert des Arguments' + (c.arg === 'x' ? ' x, also 9. x und p sind zwei Variablen mit dem gleichen Wert.' : ' ' + c.arg + '.'), [M(), R('zeigeNote', [V('p', c.p, true)])], { schild: 'Aufruf' });
+      S(2, 'Die Bedingung p >= 15, also ' + c.p + ' >= 15, ergibt ' + b + '.', [M(), R('zeigeNote', [V('p', c.p)])], { wartet: [c.z], schild: 'Bedingung: ' + b, art: b ? 'wahr' : 'falsch' });
+      aus.push(c.p + ' Punkte: ' + (b ? 'bestanden' : 'nicht bestanden'));
+      S(b ? 3 : 5, 'fmt.Println gibt den Wert von p und den Text aus.', [M(), R('zeigeNote', [V('p', c.p)])], { wartet: [c.z] });
+      S(7, 'zeigeNote ist zu Ende. Den Parameter p gibt es nicht mehr. Das Programm kehrt zu Zeile ' + c.z + ' zurück.', [M(), R('zeigeNote', [], true)], { wartet: [c.z], schild: 'zurück zu Zeile ' + c.z });
+    });
+    S(14, 'main ist zu Ende. Jeder der drei Aufrufe hatte ein eigenes p: erst 18, dann 25, dann 9.', [R('main', [], true)]);
+  });
+
+  const ZEILEN_C = ['func note(p int) string {', V4 + 'switch {', V4 + 'case p >= 25:', V4 + V4 + 'return "sehr gut"', V4 + 'case p >= 15:', V4 + V4 + 'return "bestanden"', V4 + '}', V4 + 'return "nicht bestanden"', '}', '',
+    'func summe(a [6]int) int {', V4 + 's := 0', V4 + 'for _, v := range a {', V4 + V4 + 's += v', V4 + '}', V4 + 'return s', '}', '',
+    'func main() {', V4 + LITERAL, V4 + 'n := note(18)', V4 + 'fmt.Println(n)', V4 + 'fmt.Println(summe(punkte))', '}'];
+  const BAU_C = () => ablauf((S, aus) => {
+    let mv = [];
+    const M = () => R('main', mv);
+    S(19, 'Das Programm beginnt mit main. Die Deklarationen von note und summe führen nichts aus.', [M()]);
+    mv = [V('punkte', PUNKTE, true)];
+    S(20, 'main bekommt das Array punkte mit den sechs Punktzahlen.', [M()]);
+    mv = [V('punkte', PUNKTE)];
+    S(21, 'Rechts vom := steht der Aufruf note(18). Bevor n einen Wert bekommen kann, muss die Funktion laufen. Der Parameter p bekommt den Wert 18.', [M(), R('note', [V('p', 18, true)])], { schild: 'Aufruf' });
+    S(3, 'Die switch-Anweisung prüft den ersten case-Ausdruck. p >= 25, also 18 >= 25, ergibt false.', [M(), R('note', [V('p', 18)])], { wartet: [21], schild: 'false', art: 'falsch' });
+    S(5, 'Der zweite case-Ausdruck p >= 15, also 18 >= 15, ergibt true.', [M(), R('note', [V('p', 18)])], { wartet: [21], schild: 'true', art: 'wahr' });
+    S(6, 'Die return-Anweisung beendet note und liefert den String "bestanden" zurück. Zeile 8 läuft nicht mehr.', [M(), R('note', [], true)], { wartet: [21], rueck: '"bestanden"', schild: 'zurück zu Zeile 21' });
+    mv = [V('punkte', PUNKTE), V('n', '"bestanden"', true)];
+    S(21, 'Der Aufruf note(18) hat den Wert "bestanden". Die kurze Variablendeklaration gibt ihn an n.', [M()]);
+    mv = [V('punkte', PUNKTE), V('n', '"bestanden"')];
+    aus.push('bestanden');
+    S(22, 'fmt.Println gibt den Wert von n aus.', [M()]);
+    S(23, 'Das Argument von fmt.Println ist der Aufruf summe(punkte). Zuerst läuft summe. Der Parameter a bekommt eine Kopie des Arrays punkte. Mehr dazu zeigt Schritt 6.', [M(), R('summe', [V('a', PUNKTE, true)])], { schild: 'Aufruf' });
+    S(12, 'summe bekommt die lokale Variable s mit dem Wert 0.', [M(), R('summe', [V('a', PUNKTE), V('s', 0, true)])], { wartet: [23] });
+    let s = 0;
+    PUNKTE.forEach((v, i) => {
+      s += v;
+      S(14, 'Schleifendurchlauf ' + (i + 1) + ' von 6: v hat den Wert von a[' + i + '], also ' + v + '. s wächst von ' + (s - v) + ' auf ' + s + '.', [M(), R('summe', [V('a', PUNKTE, false, i), V('s', s, true), V('v', v, true)])], { wartet: [23] });
+    });
+    S(16, 'Die return-Anweisung beendet summe und liefert den Wert von s zurück, also 118. Die Variablen a, s und v gibt es danach nicht mehr.', [M(), R('summe', [], true)], { wartet: [23], rueck: '118', schild: 'zurück zu Zeile 23' });
+    aus.push('118');
+    S(23, 'Der Aufruf summe(punkte) hat den Wert 118. Er ist das Argument von fmt.Println, und fmt.Println gibt 118 aus.', [M()]);
+    S(24, 'main ist zu Ende.', [R('main', [], true)]);
+  });
+
+  const ZEILEN_K1 = ['func verdopple(n int) {', V4 + 'n = n * 2', V4 + 'fmt.Println("in verdopple:", n)', '}', '',
+    'func main() {', V4 + 'x := 21', V4 + 'verdopple(x)', V4 + 'fmt.Println("in main:", x)', '}'];
+  const BAU_K1 = () => ablauf((S, aus) => {
+    S(6, 'Das Programm beginnt mit main.', [R('main')]);
+    S(7, 'main bekommt die Variable x mit dem Wert 21.', [R('main', [V('x', 21, true)])]);
+    const M = R('main', [V('x', 21)]);
+    S(8, 'main ruft verdopple auf. Der Parameter n entsteht und bekommt eine Kopie des Werts von x. Jetzt gibt es zwei Variablen mit dem Wert 21.', [M, R('verdopple', [V('n', 21, true)])], { schild: 'Aufruf' });
+    S(2, 'Die Zuweisung n = n * 2 ändert n auf 42. x im Rahmen von main bleibt 21.', [M, R('verdopple', [V('n', 42, true)])], { wartet: [8] });
+    aus.push('in verdopple: 42');
+    S(3, 'fmt.Println gibt den Wert von n aus: 42.', [M, R('verdopple', [V('n', 42)])], { wartet: [8] });
+    S(4, 'verdopple ist zu Ende. n gibt es nicht mehr, und mit n ist auch der Wert 42 verschwunden.', [M, R('verdopple', [], true)], { wartet: [8], schild: 'zurück zu Zeile 8' });
+    aus.push('in main: 21');
+    S(9, 'fmt.Println gibt den Wert von x aus: 21. Die Funktion hat nur ihre Kopie geändert.', [M]);
+    S(10, 'main ist zu Ende.', [R('main', [], true)]);
+  });
+  // Die Schleife von kulanz, für beide Programme gleich: Zeile 3 prüft, Zeile 4 ändert
+  function kulanzSchleife(S, M, a, wartet) {
+    a.forEach((w, i) => {
+      const b = w < 10;
+      S(3, 'Die Schleife ist beim Index ' + i + '. Die Bedingung a[' + i + '] < 10, also ' + w + ' < 10, ergibt ' + b + '.' + (b ? '' : ' Das Element bleibt, wie es ist.'), [M, R('kulanz', [V('a', a, false, i), V('i', i, true)])], { wartet: [wartet], schild: 'Bedingung: ' + b, art: b ? 'wahr' : 'falsch' });
+      if (b) {
+        a[i] = 10;
+        S(4, 'a[' + i + '] bekommt den Wert 10. Das Element ändert sich im Rahmen von kulanz. Im Rahmen von main steht an dieser Stelle weiter die 9.', [M, R('kulanz', [V('a', a, false, -1, i), V('i', i)])], { wartet: [wartet] });
+      }
+    });
+  }
+  const KULANZ_KOPF = [V4 + 'for i := range a {', V4 + V4 + 'if a[i] < 10 {', V4 + V4 + V4 + 'a[i] = 10', V4 + V4 + '}', V4 + '}'];
+  const ZEILEN_K2 = ['func kulanz(a [6]int) {'].concat(KULANZ_KOPF, [V4 + 'fmt.Println("in kulanz:", a)', '}', '', 'func main() {', V4 + LITERAL, V4 + 'kulanz(punkte)', V4 + 'fmt.Println("in main:  ", punkte)', '}']);
+  const BAU_K2 = () => ablauf((S, aus) => {
+    S(10, 'Das Programm beginnt mit main.', [R('main')]);
+    S(11, 'main bekommt das Array punkte mit den sechs Punktzahlen.', [R('main', [V('punkte', PUNKTE, true)])]);
+    const M = R('main', [V('punkte', PUNKTE)]), a = PUNKTE.slice();
+    S(12, 'main ruft kulanz auf. Der Parameter a entsteht, und Go kopiert alle sechs Elemente von punkte hinein. Das Array gibt es jetzt zweimal.', [M, R('kulanz', [V('a', a, true)])], { schild: 'Aufruf: 6 Elemente kopiert' });
+    kulanzSchleife(S, M, a, 12);
+    aus.push('in kulanz: ' + goArray(a));
+    S(7, 'fmt.Println gibt die Kopie aus. In ihr steht an der Stelle mit dem Index 2 die 10.', [M, R('kulanz', [V('a', a)])], { wartet: [12] });
+    S(8, 'kulanz ist zu Ende. Den Parameter a gibt es nicht mehr, und mit ihm ist die geänderte Kopie verschwunden.', [M, R('kulanz', [], true)], { wartet: [12], schild: 'zurück zu Zeile 12' });
+    aus.push('in main:   ' + goArray(PUNKTE));
+    S(13, 'fmt.Println gibt punkte aus. Das Array von main ist unverändert, an der Stelle mit dem Index 2 steht weiter die 9.', [M]);
+    S(14, 'main ist zu Ende.', [R('main', [], true)]);
+  });
+  const ZEILEN_K3 = ['func kulanz(a [6]int) [6]int {'].concat(KULANZ_KOPF, [V4 + 'return a', '}', '', 'func main() {', V4 + LITERAL, V4 + 'punkte = kulanz(punkte)', V4 + 'fmt.Println(punkte)', '}']);
+  const BAU_K3 = () => ablauf((S, aus) => {
+    S(10, 'Das Programm beginnt mit main.', [R('main')]);
+    S(11, 'main bekommt das Array punkte mit den sechs Punktzahlen.', [R('main', [V('punkte', PUNKTE, true)])]);
+    const M = R('main', [V('punkte', PUNKTE)]), a = PUNKTE.slice();
+    S(12, 'Rechts vom = steht der Aufruf kulanz(punkte). Der Parameter a entsteht, und Go kopiert alle sechs Elemente von punkte hinein.', [M, R('kulanz', [V('a', a, true)])], { schild: 'Aufruf: 6 Elemente kopiert' });
+    kulanzSchleife(S, M, a, 12);
+    S(7, 'Die return-Anweisung beendet kulanz und liefert das geänderte Array zurück.', [M, R('kulanz', [], true)], { wartet: [12], rueck: goArray(a), schild: 'zurück zu Zeile 12' });
+    S(12, 'Der Aufruf hat den Wert ' + goArray(a) + '. Die Zuweisung kopiert die sechs Elemente nach punkte. Jetzt steht auch im Rahmen von main die 10.', [R('main', [V('punkte', a, false, -1, 2)])], { schild: 'Zuweisung: 6 Elemente kopiert' });
+    aus.push(goArray(a));
+    S(13, 'fmt.Println gibt das geänderte Array aus.', [R('main', [V('punkte', a)])]);
+    S(14, 'main ist zu Ende. Das Programm hat zwölf Elemente kopiert: sechs beim Aufruf und sechs bei der Zuweisung.', [R('main', [], true)]);
+  });
+  const ABL = {
+    a: { programme: [{ name: 'begruesse', zeilen: ZEILEN_A, bau: BAU_A }], p: 0, k: 0 },
+    b: { programme: [{ name: 'zeigeNote', zeilen: ZEILEN_B, bau: BAU_B }], p: 0, k: 0 },
+    c: { programme: [{ name: 'note und summe', zeilen: ZEILEN_C, bau: BAU_C }], p: 0, k: 0 },
+    k: { programme: [{ name: 'verdopple', zeilen: ZEILEN_K1, bau: BAU_K1 }, { name: 'kulanz ohne Rückgabe', zeilen: ZEILEN_K2, bau: BAU_K2 }, { name: 'kulanz mit Rückgabe', zeilen: ZEILEN_K3, bau: BAU_K3 }], p: 0, k: 0 }
+  };
+  const schritte = P => P.s || (P.s = P.bau());
+  function variableHtml(v) {
+    if (Array.isArray(v.w)) {
+      return '<div class="variable"><span class="name">' + esc(v.n) + '</span>' + v.w.map((w, i) =>
+        '<div class="element' + (i === v.dran ? ' dran' : '') + (i === v.gruen || v.neu ? ' neu' : '') + '"><span class="index">' + i + '</span><div class="wert">' + esc(w) + '</div></div>').join('') + '</div>';
+    }
+    return '<div class="variable"><div class="kasten' + (v.neu ? ' neu' : '') + '"><span>' + esc(v.n) + '</span><b>' + esc(v.w) + '</b></div></div>';
+  }
+  function zeigeAblauf(id) {
+    const A = ABL[id], P = A.programme[A.p], s = schritte(P), e = s[A.k];
+    const war = s.slice(0, A.k).map(x => x.z);
+    if (el(id + '-wahl')) el(id + '-wahl').innerHTML = A.programme.map((q, i) => '<button type="button" class="wahl' + (i === A.p ? ' gewaehlt' : '') + '" data-abl="' + id + '" data-programm="' + i + '">' + esc(q.name) + '</button>').join('');
+    el(id + '-programm').innerHTML = liste(P.zeilen.map((t, i) => {
+      const hier = i + 1 === e.z;
+      return { html: esc(t) + (hier && e.schild ? '<span class="marke ' + e.art + '">' + esc(e.schild) + '</span>' : ''),
+        k: hier ? 'aktuell' : e.wartet.indexOf(i + 1) >= 0 ? 'wartet' : war.indexOf(i + 1) >= 0 ? 'war' : '' };
+    }));
+    el(id + '-bild').innerHTML = e.r.map(r => '<div class="rahmen' + (r.weg ? ' weg' : '') + '"><h4>Funktion <code>' + esc(r.name) + '</code>' + (r.weg ? ', beendet' : '') + '</h4>' +
+      (r.vars.length ? r.vars.map(variableHtml).join('') : '<span class="leer">' + (r.weg ? 'Ihre Variablen gibt es nicht mehr.' : 'keine Variablen') + '</span>') + '</div>').join('');
+    if (el(id + '-rueck')) el(id + '-rueck').innerHTML = e.rueck ? '<div class="rueckgabe"><span>Rückgabe</span>' + esc(e.rueck) + '</div>' : '';
+    el(id + '-text').innerHTML = '<p><strong>Zeile ' + e.z + ':</strong> ' + esc(e.t) + '</p>';
+    el(id + '-ausgabe').textContent = e.a;
+    el(id + '-weiter').disabled = A.k === s.length - 1;
+    el(id + '-zurueck').disabled = A.k === 0;
+  }
+  function tuAblauf(id, was) {
+    const A = ABL[id], n = schritte(A.programme[A.p]).length;
+    if (was === 'weiter' && A.k < n - 1) A.k++;
+    else if (was === 'zurueck' && A.k > 0) A.k--;
+    else if (was === 'vorn') A.k = 0;
+    zeigeAblauf(id);
+  }
+  const wertText = v => Array.isArray(v.w) ? goArray(v.w) + (v.dran >= 0 ? ' (gelb markiert: Index ' + v.dran + ')' : '') + (v.gruen >= 0 ? ' (grün markiert: Index ' + v.gruen + ')' : '') : String(v.w);
+  const nummeriert = zeilen => zeilen.map((t, i) => (i + 1) + ': ' + t.trim()).filter(t => !/^\d+: $/.test(t)).join(' | ');
+  function ablaufStand(id) {
+    const A = ABL[id], P = A.programme[A.p], s = schritte(P), e = s[A.k], ende = s[s.length - 1];
+    return [A.programme.length > 1 ? 'Gewählt ist das Programm „' + P.name + '“. Wählbar sind nur die Programme ' + A.programme.map(q => '„' + q.name + '“').join(', ') + '.' : 'Die Demo zeigt ein einziges Programm.',
+      'Das Programm hat diese Zeilen, ohne package und import: ' + nummeriert(P.zeilen),
+      'Der Lauf steht bei Zeile ' + e.z + ', auf der Seite gelb markiert. Das ist Schritt ' + (A.k + 1) + ' von ' + s.length + ' dieses Programms.' + (e.schild ? ' Hinter der Zeile steht das Schild „' + e.schild + '“.' : '') +
+        (e.wartet.length ? ' Mit einem blauen Strich markiert ist Zeile ' + e.wartet.join(', ') + ': Dort wartet die aufrufende Funktion.' : ''),
+      'Zu diesem Schritt sagt die Seite: ' + e.t,
+      'Die Rahmen des Modells: ' + e.r.map(r => r.weg ? 'Funktion ' + r.name + ', gestrichelt, eben beendet, ohne Variablen' : 'Funktion ' + r.name + (r.vars.length ? ' mit ' + r.vars.map(v => v.n + ' = ' + wertText(v) + (v.neu ? ' (gelb, eben entstanden oder geändert)' : '')).join(', ') : ' ohne Variablen')).join(' ; ') + '.',
+      e.rueck ? 'Der Kasten „Rückgabe“ zeigt den Wert ' + e.rueck + '.' : 'Der Kasten „Rückgabe“ ist nicht zu sehen.',
+      e.a ? 'Die Ausgabe zeigt: ' + e.a.split(NL).join(' ; ') + '.' : 'Die Ausgabe ist noch leer.',
+      A.k === s.length - 1 ? 'Der Lauf ist zu Ende.' : 'Der Lauf ist noch nicht zu Ende. Am Ende gibt das Programm aus: ' + ende.a.split(NL).join(' ; ') + '.',
+      'Die Programme lassen sich hier nicht ändern. Handgriffe: ' + (A.programme.length > 1 ? 'ein Programm wählen, ' : '') + '„Nächster Schritt“, „Einen Schritt zurück“, „Von vorn“.'];
+  }
+
+  // ---------- Schritt 4, 5 und 7: eine Möglichkeit wählen ----------
+  // Ein Eintrag: knopf, zeilen des Programms, marke gelbe Zeile, felder [was, wie, rot], text.
+  // Ausgaben und Meldungen aus Läufen mit Go 1.26.10. Die Seite zeigt Meldungen ohne Zeilen- und Spaltennummer.
+  const MEHR = [
+    { knopf: 'k, b := kleinsteUndBeste(punkte)', zeilen: [LITERAL, 'k, b := kleinsteUndBeste(punkte)', 'fmt.Println(k, b)'], marke: 2, felder: [['Ausgabe', '9 30']],
+      text: 'Links stehen zwei Variablen für zwei Rückgabewerte. k bekommt den ersten Wert, die kleinste Punktzahl 9. b bekommt den zweiten, die beste Punktzahl 30.' },
+    { knopf: '_, b := kleinsteUndBeste(punkte)', zeilen: [LITERAL, '_, b := kleinsteUndBeste(punkte)', 'fmt.Println(b)'], marke: 2, felder: [['Ausgabe', '30']],
+      text: 'Der leere Bezeichner _ steht für den ersten Rückgabewert. Er wird verworfen. b bekommt den zweiten Wert, die beste Punktzahl 30.' },
+    { knopf: 'fmt.Println(kleinsteUndBeste(punkte))', zeilen: [LITERAL, 'fmt.Println(kleinsteUndBeste(punkte))'], marke: 2, felder: [['Ausgabe', '9 30']],
+      text: 'Der Aufruf steht allein als Argument von fmt.Println. Beide Rückgabewerte gehen der Reihe nach an fmt.Println. Die Ausgabe ist die gleiche wie mit k und b.' },
+    { knopf: 'x := kleinsteUndBeste(punkte)', zeilen: [LITERAL, 'x := kleinsteUndBeste(punkte)', 'fmt.Println(x)'], marke: 2, felder: [['Meldung des Compilers', 'assignment mismatch: 1 variable but kleinsteUndBeste returns 2 values', true]],
+      text: 'Die Funktion liefert zwei Werte, links steht nur eine Variable. Go übersetzt das Programm nicht. Wer nur einen Wert braucht, schreibt für den anderen den leeren Bezeichner _.' }
+  ];
+  const SCAN_ZEILEN = ['var a, b int', 'n, err := fmt.Scan(&a, &b)', 'fmt.Println(n, err)', 'fmt.Println(a, b)'];
+  const SCAN = [
+    { knopf: 'Eingabe: 6 8', zeilen: SCAN_ZEILEN, marke: 2, felder: [['Eingabe', '6 8'], ['Ausgabe', '2 <nil>' + NL + '6 8']],
+      text: 'Beide Eingaben sind ganze Zahlen. fmt.Scan liefert die Zahl 2 für zwei gelesene Eingaben und als Fehler den Wert nil. fmt.Println gibt nil als <nil> aus. a hat den Wert 6, b den Wert 8.' },
+    { knopf: 'Eingabe: 7 ups', zeilen: SCAN_ZEILEN, marke: 2, felder: [['Eingabe', '7 ups'], ['Ausgabe', '1 expected integer' + NL + '7 0']],
+      text: 'Die erste Eingabe ist eine ganze Zahl, die zweite nicht. fmt.Scan liefert die Zahl 1 und einen Fehler mit dem Text expected integer, auf Deutsch: ganze Zahl erwartet. a hat den Wert 7, b behält den Null-Wert 0.' },
+    { knopf: 'Eingabe: ups 7', zeilen: SCAN_ZEILEN, marke: 2, felder: [['Eingabe', 'ups 7'], ['Ausgabe', '0 expected integer' + NL + '0 0']],
+      text: 'Schon die erste Eingabe ist keine ganze Zahl. fmt.Scan hört dort auf und liefert die Zahl 0 und den Fehler. Die 7 liest es nicht mehr. a und b behalten den Null-Wert 0.' }
+  ];
+  const FALLEN = [
+    { knopf: 'Rückgabe nicht zugewiesen', zeilen: ['func verdoppelt(n int) int {', V4 + 'return n * 2', '}', '', 'func main() {', V4 + 'x := 21', V4 + 'verdoppelt(x)', V4 + 'fmt.Println(x)', '}'], marke: 7, felder: [['Ausgabe', '21']],
+      text: 'Go übersetzt das Programm und meldet nichts. verdoppelt rechnet 42 aus und liefert den Wert zurück, aber Zeile 7 nimmt ihn nicht entgegen. x bleibt 21. Richtig ist x = verdoppelt(x).' },
+    { knopf: 'return fehlt', zeilen: ['func note(p int) string {', V4 + 'if p >= 15 {', V4 + V4 + 'return "bestanden"', V4 + '}', '}', '', 'func main() {', V4 + 'fmt.Println(note(18))', '}'], marke: 5, felder: [['Meldung des Compilers', 'missing return', true]],
+      text: 'Für eine Punktzahl unter 15 erreicht die Funktion Zeile 5 ohne return-Anweisung. Go prüft das beim Übersetzen und nennt die schließende Klammer der Funktion. Dass main hier 18 übergibt, spielt keine Rolle. Vor Zeile 5 fehlt zum Beispiel return "nicht bestanden".' },
+    { knopf: 'Zwei Rückgaben, eine Variable', zeilen: ['func geordnet(a, b int) (int, int) {', V4 + 'if a > b {', V4 + V4 + 'return b, a', V4 + '}', V4 + 'return a, b', '}', '', 'func main() {', V4 + 'q := geordnet(7, 3)', V4 + 'fmt.Println(q)', '}'], marke: 9, felder: [['Meldung des Compilers', 'assignment mismatch: 1 variable but geordnet returns 2 values', true]],
+      text: 'geordnet liefert die zwei Zahlen in aufsteigender Reihenfolge, also zwei Werte. Links steht nur die Variable q. Mit k, g := geordnet(7, 3) übersetzt Go das Programm, und fmt.Println(k, g) gibt 3 7 aus.' },
+    { knopf: 'Variable der Funktion in main', zeilen: ['func summe(a [6]int) int {', V4 + 's := 0', V4 + 'for _, v := range a {', V4 + V4 + 's += v', V4 + '}', V4 + 'return s', '}', '', 'func main() {', V4 + LITERAL, V4 + 'summe(punkte)', V4 + 'fmt.Println(s)', '}'], marke: 12, felder: [['Meldung des Compilers', 'undefined: s', true]],
+      text: 's ist eine lokale Variable von summe. In main kennt Go den Namen nicht. Der Wert kommt nur als Rückgabewert nach main: fmt.Println(summe(punkte)).' }
+  ];
+  const WAHL = { m: { liste: MEHR, i: 0, code: true }, e: { liste: SCAN, i: 0, code: false }, f: { liste: FALLEN, i: 0, code: false } };
+  function zeigeWahl(id) {
+    const W = WAHL[id], x = W.liste[W.i];
+    el(id + '-knoepfe').innerHTML = W.liste.map((y, i) => '<button type="button" class="wahl' + (W.code ? ' code' : '') + (i === W.i ? ' gewaehlt' : '') + '" data-wahl="' + id + '" data-nr="' + i + '">' + esc(y.knopf) + '</button>').join('');
+    el(id + '-programm').innerHTML = schlicht(x.zeilen, x.marke);
+    el(id + '-feld').innerHTML = x.felder.map(f => '<span class="was">' + esc(f[0]) + '</span><span class="wie' + (f[2] ? ' fehler' : '') + '">' + esc(f[1]) + '</span>').join('');
+    el(id + '-text').innerHTML = '<p>' + esc(x.text) + '</p>';
+  }
+  function wahlStand(id, wort) {
+    const W = WAHL[id], x = W.liste[W.i];
+    return ['Gewählt ist ' + wort + ' „' + x.knopf + '“. Die Zeilen des Programms: ' + nummeriert(x.zeilen) + '. Gelb markiert ist Zeile ' + x.marke + '.',
+      x.felder.map(f => f[0] + ': ' + f[1].split(NL).join(' ; ')).join('. ') + '.',
+      'Dazu sagt die Seite: ' + x.text,
+      'Wählbar sind nur ' + W.liste.map(y => '„' + y.knopf + '“').join(', ') + '. Ein Eingabefeld gibt es nicht.'];
+  }
 
   // ---------- Reiter ----------
-  // Jeder Schritt hat eine eigene Adresse, zum Beispiel …interaktiv.html#tupel
-  const ANKER = ['worum', 'rueckgaben', 'signatur', 'tupel', 'fehler', 'kopie', 'kurstext'];
-  const SCHRITTE = ['Worum es geht', 'Schritt 1: Mehrere Rückgaben', 'Schritt 2: Signatur', 'Schritt 3: Rückgabe-Tupel', 'Schritt 4: Fehler melden', 'Schritt 5: Kopie des Arguments', 'Schritt 6: Bezug zum Kurstext'];
-  let stufe = 0;
-  let angemeldet = false;   // der Kurslotse kennt die Seite erst nach Kurslotse.einrichten
-  const melde = gewechselt => { if (angemeldet) { if (gewechselt) Kurslotse.schrittGewechselt(); else Kurslotse.standGeaendert(); } };
+  // Jede Stufe hat eine eigene Adresse, zum Beispiel …interaktiv.html#kopie
+  const ANKER = ['stand', 'worum', 'deklaration', 'parameter', 'rueckgabe', 'tupel', 'fehler', 'kopie', 'fallstricke', 'quiz', 'ausprobieren', 'kurstext'];
+  const ALTE_ANKER = { rueckgaben: 5, signatur: 4 };                   // Reiter der früheren Lektion
+  let aktuell = 0;                                                     // Nummer der sichtbaren Stufe
   function zeigeStufe(nummer, nachOben) {
-    const gewechselt = nummer !== stufe;
-    stufe = nummer;
+    const gewechselt = nummer !== aktuell;
+    aktuell = nummer;
+    if (gewechselt) Kurslotse.schrittGewechselt();                     // die Antworten gehören zum Schritt davor
     document.querySelectorAll('.stufe').forEach(s => s.classList.toggle('active', s.id === 'stufe-' + nummer));
-    document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', Number(t.dataset.stufe) === nummer));
-    if (gewechselt) melde(true);   // die Antworten gehören zum Schritt davor
-    if (nachOben) { history.replaceState(null, '', '#' + ANKER[nummer]); (function () { const r = document.querySelector('.tabs'); if (r && r.getBoundingClientRect().top < 0) r.scrollIntoView({ behavior: 'smooth', block: 'start' }); })(); }
+    document.querySelectorAll('.tab').forEach(k => k.classList.toggle('active', Number(k.dataset.stufe) === nummer));
+    if (nachOben) {
+      history.replaceState(null, '', '#' + ANKER[nummer]);
+      (function () { const r = document.querySelector('.tabs'); if (r && r.getBoundingClientRect().top < 0) r.scrollIntoView({ behavior: 'smooth', block: 'start' }); })();
+    }
   }
-  const stufeAusAdresse = () => Math.max(0, ANKER.indexOf(location.hash.slice(1)));
-  document.querySelectorAll('[data-stufe], [data-gehe]').forEach(k => k.addEventListener('click', () => zeigeStufe(Number(k.dataset.stufe !== undefined ? k.dataset.stufe : k.dataset.gehe), true)));
+  function stufeAusAdresse() {
+    const a = location.hash.slice(1);
+    return ALTE_ANKER[a] !== undefined ? ALTE_ANKER[a] : Math.max(0, ANKER.indexOf(a));
+  }
   window.addEventListener('hashchange', () => zeigeStufe(stufeAusAdresse(), false));
 
-  // ---------- Ein Programm Anweisung für Anweisung ----------
-  // lauf: Liste von Zuständen. Ein Zustand: z (Nummer der Zeile), satz, rahmen, aus (Ausgabe bis hierher).
-  // rahmen: Liste von { name, weg, vars }. vars: Liste von { n (Name), w (Wert oder Array), neu, m (hervorgehobene Indizes) }.
-  function wertText(v) { return Array.isArray(v.w) ? goArray(v.w) : String(v.w); }
-  function rahmenText(rahmen) {
-    return rahmen.map(r => (r.weg ? 'Die Funktion ' + r.name + ' ist beendet, ihre Variablen gibt es nicht mehr' :
-      'Funktion ' + r.name + ': ' + (r.vars.length ? r.vars.map(v => v.n + ' = ' + wertText(v)).join(', ') : 'noch keine Variable'))).join('. ') + '.';
-  }
-  function ablauf(kurz, zeilen, lauf, anfang) {
-    const D = { stand: 0, lauf: lauf, zeilen: zeilen, anfang: anfang };
-    function zeichne() {
-      const z = D.stand ? lauf[D.stand - 1] : null;
-      el(kurz + '-programm').innerHTML = zeilen.map((t, k) => '<li class="' + (z && k + 1 === z.z ? 'aktuell' : '') + '"><span class="nr">' + (k + 1) + '</span>' + esc(t) + '</li>').join('');
-      el(kurz + '-bild').innerHTML = (z ? z.rahmen : [{ name: 'main', vars: [] }]).map(r =>
-        '<div class="rahmen' + (r.weg ? ' weg' : '') + '"><h4>Funktion ' + c(r.name) + (r.weg ? ', beendet' : '') + '</h4>' +
-        (r.vars.length ? r.vars.map(v => '<div class="kasten' + (v.neu ? ' neu' : '') + '"><span>' + esc(v.n) + '</span>' +
-          (Array.isArray(v.w) ? '<span class="feld">' + v.w.map((w, i) => '<span class="' + (v.m && v.m.indexOf(i) >= 0 ? 'm' : '') + '">' + w + '</span>').join('') + '</span>' : '<strong>' + esc(v.w) + '</strong>') + '</div>').join('') :
-          '<div class="leer">' + (r.weg ? 'Ihre Bezeichner gelten nicht mehr.' : 'noch keine Variable') + '</div>') + '</div>').join('');
-      el(kurz + '-ausgabe').textContent = z ? z.aus : '';
-      el(kurz + '-urteil').innerHTML = '<p>' + esc(z ? z.satz : anfang) + '</p>' + (D.stand === lauf.length ? '<p>Das Programm ist zu Ende.</p>' : '');
-      el(kurz + '-weiter').disabled = D.stand === lauf.length;
-      el(kurz + '-zurueck').disabled = D.stand === 0;
-      melde(false);
+  // ---------- Bedienung ----------
+  document.addEventListener('click', ev => {
+    const t = ev.target;
+    let k;
+    if ((k = t.closest('[data-stufe], [data-gehe]'))) {
+      zeigeStufe(Number(k.dataset.stufe !== undefined ? k.dataset.stufe : k.dataset.gehe), true);
+      return;
     }
-    el(kurz + '-weiter').addEventListener('click', () => { if (D.stand < lauf.length) { D.stand++; zeichne(); } });
-    el(kurz + '-zurueck').addEventListener('click', () => { if (D.stand > 0) { D.stand--; zeichne(); } });
-    el(kurz + '-vorn').addEventListener('click', () => { D.stand = 0; zeichne(); });
-    D.zeichne = zeichne;
-    return D;
-  }
-  function standAblauf(D) {
-    const z = D.stand ? D.lauf[D.stand - 1] : null;
-    return [
-      z ? 'Ausgeführt sind ' + D.stand + ' von ' + D.lauf.length + ' Schritten der Demo. Hervorgehoben ist Zeile ' + z.z + ': ' + D.zeilen[z.z - 1].trim() : 'Noch ist keine Anweisung der Demo ausgeführt.',
-      'Die Seite sagt dazu: ' + (z ? z.satz : D.anfang),
-      z ? 'Die Rahmen mit den Variablen: ' + rahmenText(z.rahmen) : 'Zu sehen ist ein leerer Rahmen für die Funktion main.',
-      z && z.aus ? 'Die Ausgabe bisher: ' + z.aus.split(NL).join(' | ') : 'Ausgegeben ist noch nichts.',
-      D.stand === D.lauf.length ? 'Das Programm ist zu Ende.' : 'Als Nächstes folgt: ' + D.zeilen[D.lauf[D.stand].z - 1].trim(),
-      'Handgriffe: „nächste Anweisung“, „eine Anweisung zurück“, „von vorn“. Das Programm und seine Werte lassen sich nicht ändern.'
-    ];
-  }
-  const V = (n, w, neu, m) => ({ n: n, w: w, neu: !!neu, m: m });
-
-  // ---------- Schritt 1: divMitRest(17, 3) ----------
-  const D1 = ablauf('d', [
-    'func divMitRest(x int, y int) (q int, r int) {', '    q = x / y', '    r = x % y', '    return', '}', '',
-    'func main() {', '    gquot, rest := divMitRest(17, 3)', '    fmt.Println(gquot, rest)', '}'
-  ], [
-    { z: 8, satz: 'main ruft divMitRest(17, 3) auf. Die Argumente 17 und 3 gehen an die Parameter x und y. Für die benannten Rückgaben q und r legt Go zwei Variablen an, beide mit dem Null-Wert 0.',
-      rahmen: [{ name: 'main', vars: [] }, { name: 'divMitRest', vars: [V('x', 17, 1), V('y', 3, 1), V('q', 0, 1), V('r', 0, 1)] }], aus: '' },
-    { z: 2, satz: 'q = x / y rechnet 17 / 3. Die Division zweier int schneidet ab: q bekommt den Wert 5.',
-      rahmen: [{ name: 'main', vars: [] }, { name: 'divMitRest', vars: [V('x', 17), V('y', 3), V('q', 5, 1), V('r', 0)] }], aus: '' },
-    { z: 3, satz: 'r = x % y rechnet den Rest von 17 durch 3: r bekommt den Wert 2.',
-      rahmen: [{ name: 'main', vars: [] }, { name: 'divMitRest', vars: [V('x', 17), V('y', 3), V('q', 5), V('r', 2, 1)] }], aus: '' },
-    { z: 4, satz: 'Das blanke return gibt die Werte der benannten Rückgaben zurück: 5 und 2. Welche Werte das sind, steht nicht in dieser Zeile, es steht oben in der Rückgabeliste.',
-      rahmen: [{ name: 'main', vars: [] }, { name: 'divMitRest', vars: [V('x', 17), V('y', 3), V('q', 5, 1), V('r', 2, 1)] }], aus: '' },
-    { z: 8, satz: 'Zurück in main: Die Tupel-Zuweisung legt die zwei Rückgaben in den neuen Variablen gquot und rest ab. Die Funktion divMitRest ist beendet, ihre vier Variablen gibt es nicht mehr.',
-      rahmen: [{ name: 'main', vars: [V('gquot', 5, 1), V('rest', 2, 1)] }, { name: 'divMitRest', weg: true, vars: [] }], aus: '' },
-    { z: 9, satz: 'fmt.Println gibt die zwei Werte aus.',
-      rahmen: [{ name: 'main', vars: [V('gquot', 5), V('rest', 2)] }], aus: '5 2' }
-  ], 'Noch ist keine Anweisung ausgeführt. Das Programm beginnt in main, in Zeile 8.');
-
-  // ---------- Schritt 2: Signatur ----------
-  const FUNKTIONEN = [
-    { name: 'add', code: 'func add(a, b int) int { return a + b }', par: 'int, int', rueck: 'int', typ: 'func(int, int) int' },
-    { name: 'sub', code: 'func sub(x int, y int) (int) { return x - y }', par: 'int, int', rueck: 'int', typ: 'func(int, int) int' },
-    { name: 'div', code: 'func div(a, b int) float64 { return float64(a) / float64(b) }', par: 'int, int', rueck: 'float64', typ: 'func(int, int) float64' },
-    { name: 'divMitRest', code: 'func divMitRest(x, y int) (q, r int) { q = x / y; r = x % y; return }', par: 'int, int', rueck: 'int, int', typ: 'func(int, int) (int, int)' },
-    { name: 'zweimal', code: 'func zweimal(s string, i int) (string, int) { return s + s, 2 * i }', par: 'string, int', rueck: 'string, int', typ: 'func(string, int) (string, int)' },
-    { name: 'dreimal', code: 'func dreimal(s string, i int) (string, int) { return s + s + s, 3 * i }', par: 'string, int', rueck: 'string, int', typ: 'func(string, int) (string, int)' },
-    { name: 'wechsel', code: 'func wechsel(s string, i int) (int, string) { return i, s }', par: 'string, int', rueck: 'int, string', typ: 'func(string, int) (int, string)' }
-  ];
-  let sigWahl = 0;
-  function sigSatz() {
-    const f = FUNKTIONEN[sigWahl], gleich = FUNKTIONEN.filter(g => g !== f && g.typ === f.typ).map(g => g.name);
-    const fast = FUNKTIONEN.filter(g => g !== f && g.typ !== f.typ && g.par === f.par).map(g => g.name);
-    return ['Die Funktion ' + f.name + ' hat die Parameter-Typen ' + f.par + ' und ' + (f.rueck.indexOf(',') < 0 ? 'den Rückgabe-Typ ' : 'die Rückgabe-Typen ') + f.rueck + '.',
-      'Ihr Typ ist ' + f.typ + '.',
-      gleich.length ? 'Die gleiche Signatur hat ' + gleich.join(' und ') + '.' : 'Keine andere der sieben Funktionen hat die gleiche Signatur.',
-      fast.length ? 'Die gleichen Parameter-Typen, aber andere Rückgabe-Typen ' + (fast.length === 1 ? 'hat ' : 'haben ') + fast.join(' und ') + '.' : ''].filter(Boolean);
-  }
-  function zeichneSig() {
-    el('sig-wahl').innerHTML = FUNKTIONEN.map((f, i) => '<button type="button" class="code' + (i === sigWahl ? ' gewaehlt' : '') + '" data-i="' + i + '">' + esc(f.code) + '</button>').join('');
-    const s = sigSatz(), f = FUNKTIONEN[sigWahl];
-    el('sig-urteil').innerHTML = '<p>' + esc(s[0]) + '</p><p>Ihr Typ ist ' + c(f.typ) + '.</p>' + s.slice(2).map(t => '<p>' + esc(t) + '</p>').join('') +
-      (f.name === 'wechsel' ? '<p>Die Rückgabe-Typen von ' + c('wechsel') + ' sind die gleichen wie bei ' + c('zweimal') + ', aber in anderer Reihenfolge. Die Reihenfolge gehört zur Signatur.</p>' : '');
-    melde(false);
-  }
-  el('sig-wahl').addEventListener('click', ev => { const k = ev.target.closest('button'); if (k) { sigWahl = Number(k.dataset.i); zeichneSig(); } });
-
-  // ---------- Schritt 3: acht Zeilen mit dem Rückgabe-Tupel ----------
-  const TUPEL = [
-    { code: 'fmt.Println(divMitRest(17, 3))', aus: '5 2', satz: 'Die zwei Rückgaben gehen als zwei Argumente an fmt.Println. Das geht, weil fmt.Println beliebig viele Argumente annimmt.' },
-    { code: 'gquot, rest := divMitRest(17, 3); fmt.Println(gquot, rest)', aus: '5 2', satz: 'Die Tupel-Zuweisung nimmt beide Rückgaben entgegen: gquot bekommt 5, rest bekommt 2.' },
-    { code: 'gquot, _ := divMitRest(50, 7); fmt.Println(gquot)', aus: '7', satz: 'Der leere Bezeichner _ nimmt die zweite Rückgabe auf, den Rest 1. Das Programm verwirft sie.' },
-    { code: 'gquot, rest := divMitRest(divMitRest(100, 17)); fmt.Println(gquot, rest)', aus: '0 5', satz: 'Der innere Aufruf liefert 5 und 15. Diese zwei Werte sind die Argumente des äußeren Aufrufs. divMitRest(5, 15) liefert 0 und 5.' },
-    { code: 'fmt.Println(add(divMitRest(17, 3)))', aus: '7', satz: 'divMitRest liefert 5 und 2. add nimmt zwei int entgegen, Anzahl und Typen passen. add(5, 2) liefert 7.' },
-    { code: 'divMitRest(17, 3)', aus: '', satz: 'Go übersetzt die Zeile. Der Aufruf steht allein als Anweisung, beide Rückgaben sind verworfen. Das Programm gibt nichts aus.' },
-    { code: 'gquot := divMitRest(17, 3)', fehler: true, aus: 'assignment mismatch: 1 variable but divMitRest returns 2 values', satz: 'Go übersetzt die Zeile nicht. Links steht eine Variable, die Funktion liefert zwei Werte. Wer einen Wert nicht braucht, schreibt an seine Stelle den leeren Bezeichner _.' },
-    { code: 'fmt.Println(1 + divMitRest(17, 3))', fehler: true, aus: 'multiple-value divMitRest(17, 3) (value of type (q int, r int)) in single-value context', satz: 'Go übersetzt die Zeile nicht. Der Operator + braucht rechts einen einzelnen Wert. Der Aufruf liefert zwei.' }
-  ];
-  let tuWahl = 0;
-  function zeichneTupel() {
-    el('tu-wahl').innerHTML = TUPEL.map((t, i) => '<button type="button" class="code' + (i === tuWahl ? ' gewaehlt' : '') + '" data-i="' + i + '">' + (i + 1) + '  ' + esc(t.code) + '</button>').join('');
-    const t = TUPEL[tuWahl];
-    el('tu-ausgabe').textContent = t.aus;
-    el('tu-urteil').className = 'auskunft' + (t.fehler ? ' fehler' : '');
-    el('tu-urteil').innerHTML = '<p>' + esc(t.satz) + '</p>';
-    melde(false);
-  }
-  el('tu-wahl').addEventListener('click', ev => { const k = ev.target.closest('button'); if (k) { tuWahl = Number(k.dataset.i); zeichneTupel(); } });
-
-  // ---------- Schritt 4: fmt.Scan und safeAdd ----------
-  const SCAN = [
-    { name: '6, -8, 23', aus: 'Anzahl gültiger Eingaben: 3' + NL + 'Eingaben: 6 -8 23', satz: 'Alle drei Eingaben sind ganze Zahlen. fmt.Scan liefert 3 und nil. Die Bedingung err != nil ist nicht erfüllt, die Zeile mit „Fehler:“ läuft nicht.' },
-    { name: '7, ups', aus: 'Fehler: expected integer' + NL + 'Anzahl gültiger Eingaben: 1' + NL + 'Eingaben: 7 0 0', satz: 'Die zweite Eingabe ist keine ganze Zahl. fmt.Scan bricht ab und fragt die dritte Eingabe nicht mehr ab. Es liefert 1 und einen Fehler mit der Meldung „expected integer“. b und c behalten den Null-Wert 0.' }
-  ];
-  let scWahl = 0;
-  function zeichneScan() {
-    document.querySelectorAll('#sc-wahl button').forEach(k => k.classList.toggle('gewaehlt', Number(k.dataset.fall) === scWahl));
-    el('sc-ausgabe').textContent = SCAN[scWahl].aus;
-    el('sc-urteil').innerHTML = '<p>' + esc(SCAN[scWahl].satz) + '</p>';
-    melde(false);
-  }
-  el('sc-wahl').addEventListener('click', ev => { const k = ev.target.closest('button'); if (k) { scWahl = Number(k.dataset.fall); zeichneScan(); } });
-
-  const MAX = 2147483647, MIN = -2147483648;
-  const PAARE = [[17, 4], [2000000000, 147483647], [2000000000, 147483648], [2147483647, 1], [-2000000000, -147483649], [-5, 3]];
-  let saWahl = 0;
-  // Rechnet wie safeAdd und sagt, welche Bedingung entschieden hat
-  function safeAdd(a, b) {
-    const s = [];
-    if (b > 0) {
-      s.push('b ist positiv. Die erste Bedingung prüft a > math.MaxInt32 - b, also ' + a + ' > ' + (MAX - b) + '.');
-      if (a > MAX - b) return { fehler: 'Summe ist zu groß für int32', s: s.concat('Das ist erfüllt. Die Funktion liefert 0 und einen Fehler.'), roh: a + b - 4294967296 };
-      s.push('Das ist nicht erfüllt. Die zweite Bedingung scheitert schon an b < 0.');
-    } else if (b < 0) {
-      s.push('b ist negativ. Die erste Bedingung scheitert schon an b > 0. Die zweite prüft a < math.MinInt32 - b, also ' + a + ' < ' + (MIN - b) + '.');
-      if (a < MIN - b) return { fehler: 'Summe ist zu klein für int32', s: s.concat('Das ist erfüllt. Die Funktion liefert 0 und einen Fehler.'), roh: a + b + 4294967296 };
-      s.push('Das ist nicht erfüllt.');
+    if ((k = t.closest('[data-abl]'))) {
+      const id = k.dataset.abl;
+      if (k.dataset.programm !== undefined) { ABL[id].p = Number(k.dataset.programm); ABL[id].k = 0; zeigeAblauf(id); }
+      else tuAblauf(id, k.dataset.tu);
     }
-    return { summe: a + b, s: s.concat('Die Funktion liefert die Summe ' + (a + b) + ' und nil.') };
-  }
-  function saSaetze() {
-    const p = PAARE[saWahl], e = safeAdd(p[0], p[1]);
-    return ['Aufruf safeAdd(' + p[0] + ', ' + p[1] + ').'].concat(e.s, e.fehler ? ['Ohne die Prüfung ergäbe a + b in int32 den falschen Wert ' + e.roh + '.'] : []);
-  }
-  function zeichneSafe() {
-    el('sa-wahl').innerHTML = PAARE.map((p, i) => '<button type="button" class="code' + (i === saWahl ? ' gewaehlt' : '') + '" data-i="' + i + '">a = ' + p[0] + ', b = ' + p[1] + '</button>').join('');
-    const p = PAARE[saWahl], e = safeAdd(p[0], p[1]);
-    el('sa-ausgabe').textContent = e.fehler ? 'Fehler: ' + e.fehler : 'Summe: ' + e.summe;
-    el('sa-urteil').className = 'auskunft' + (e.fehler ? ' fehler' : '');
-    el('sa-urteil').innerHTML = saSaetze().map(t => '<p>' + esc(t) + '</p>').join('');
-    melde(false);
-  }
-  el('sa-wahl').addEventListener('click', ev => { const k = ev.target.closest('button'); if (k) { saWahl = Number(k.dataset.i); zeichneSafe(); } });
+    else if ((k = t.closest('[data-wahl]'))) { WAHL[k.dataset.wahl].i = Number(k.dataset.nr); zeigeWahl(k.dataset.wahl); }
+    else return;
+    Kurslotse.standGeaendert();
+  });
 
-  // ---------- Schritt 5: Listing 7.1 ----------
-  const NUMS = [8, -5, 6, -3, -7, 1, -4, 3, -9, 2];
-  const D5 = (function () {
-    const zeilen = ['func negToZeroValue(a [10]int) [10]int {', '    for i := range a {', '        if a[i] < 0 {', '            a[i] = 0', '        }', '    }', '    return a', '}', '',
-      'func main() {', '    nums := [10]int{8, -5, 6, -3, -7, 1, -4, 3, -9, 2}', '    fmt.Println(nums)', '    posNums := negToZeroValue(nums)', '    fmt.Println(nums)', '    fmt.Println(posNums)', '}'];
-    const lauf = [], a = NUMS.slice(), erste = goArray(NUMS);
-    lauf.push({ z: 11, satz: 'main legt das Array nums mit zehn Elementen an.', rahmen: [{ name: 'main', vars: [V('nums', NUMS, 1)] }], aus: '' });
-    lauf.push({ z: 12, satz: 'fmt.Println gibt nums aus.', rahmen: [{ name: 'main', vars: [V('nums', NUMS)] }], aus: erste });
-    lauf.push({ z: 13, satz: 'main ruft negToZeroValue(nums) auf. Der Parameter a ist eine neue Variable. Der Rechner kopiert alle zehn Elemente von nums nach a. Von hier an gibt es zwei Arrays mit den gleichen Werten.',
-      rahmen: [{ name: 'main', vars: [V('nums', NUMS)] }, { name: 'negToZeroValue', vars: [V('a', a.slice(), 1)] }], aus: erste });
-    let vorher = 0;
-    for (let i = 0; i < a.length; i++) {
-      if (a[i] >= 0) continue;
-      const alt = a[i]; a[i] = 0;
-      lauf.push({ z: 4, satz: (i - vorher > 0 ? 'Die Schleife ist bei i gleich ' + i + ' angekommen. ' : '') + 'a[' + i + '] ist ' + alt + ', also kleiner als 0. Die Zuweisung setzt a[' + i + '] auf 0. Das Element nums[' + i + '] in main behält den Wert ' + alt + '.',
-        rahmen: [{ name: 'main', vars: [V('nums', NUMS)] }, { name: 'negToZeroValue', vars: [V('a', a.slice(), 0, [i]), V('i', i)] }], aus: erste });
-      vorher = i + 1;
-    }
-    lauf.push({ z: 7, satz: 'Die Schleife ist zu Ende, das letzte Element 2 ist nicht negativ. return a gibt den Wert von a zurück, also das ganze Array.',
-      rahmen: [{ name: 'main', vars: [V('nums', NUMS)] }, { name: 'negToZeroValue', vars: [V('a', a.slice(), 1)] }], aus: erste });
-    lauf.push({ z: 13, satz: 'Zurück in main: Die Rückgabe wird in die neue Variable posNums kopiert, wieder alle zehn Elemente. Die Funktion negToZeroValue ist beendet, ihr Array a gibt es nicht mehr.',
-      rahmen: [{ name: 'main', vars: [V('nums', NUMS), V('posNums', a.slice(), 1)] }, { name: 'negToZeroValue', weg: true, vars: [] }], aus: erste });
-    lauf.push({ z: 14, satz: 'fmt.Println gibt nums aus. Das Array ist unverändert: Die Funktion hatte keinen Zugriff darauf.',
-      rahmen: [{ name: 'main', vars: [V('nums', NUMS), V('posNums', a.slice())] }], aus: erste + NL + erste });
-    lauf.push({ z: 15, satz: 'fmt.Println gibt posNums aus. Dort stehen fünf Nullen an den Stellen der fünf negativen Werte.',
-      rahmen: [{ name: 'main', vars: [V('nums', NUMS), V('posNums', a.slice())] }], aus: erste + NL + erste + NL + goArray(a) });
-    return ablauf('k', zeilen, lauf, 'Noch ist keine Anweisung ausgeführt. Das Programm beginnt in main, in Zeile 11.');
-  })();
+  // ---------- Schritt 9: selbst ausprobieren ----------
+  // Eingerückt mit einem Tabulator wie im Editor. Was Go 1.26.10 meldet oder ausgibt.
+  const GO = zeilen => 'package main' + NL + NL + 'import "fmt"' + NL + NL + zeilen.map(z => z.replace(/^( {4})+/, m => TAB.repeat(m.length / 4)) + NL).join('');
+  const F_NOTE = ZEILEN_C.slice(0, 9), F_SUMME = ZEILEN_C.slice(10, 17);
+  const F_KB = ['func kleinsteUndBeste(a [6]int) (int, int) {', V4 + 'kleinste, beste := a[0], a[0]', V4 + 'for _, v := range a {', V4 + V4 + 'if v < kleinste {', V4 + V4 + V4 + 'kleinste = v', V4 + V4 + '}', V4 + V4 + 'if v > beste {', V4 + V4 + V4 + 'beste = v', V4 + V4 + '}', V4 + '}', V4 + 'return kleinste, beste', '}'];
+  const probe = Ausprobieren.einrichten({
+    ziel: el('werkstatt'),
+    reiter: document.querySelector('.tab[data-stufe="10"]'),
+    fassungen: [
+      { name: 'Punkte auswerten', code: GO(F_NOTE.concat([''], F_SUMME, [''], F_KB, ['', 'func main() {', V4 + LITERAL, V4 + 'fmt.Println("Summe:", summe(punkte))', V4 + 'k, b := kleinsteUndBeste(punkte)', V4 + 'fmt.Println("Kleinste:", k, "Beste:", b)',
+          V4 + 'for i, p := range punkte {', V4 + V4 + 'fmt.Println("Aufgabe", i+1, p, note(p))', V4 + '}', '}'])),
+        ergebnis: { ausgabe: ['Summe: 118', 'Kleinste: 9 Beste: 30', 'Aufgabe 1 18 bestanden', 'Aufgabe 2 25 sehr gut', 'Aufgabe 3 9 nicht bestanden', 'Aufgabe 4 30 sehr gut', 'Aufgabe 5 22 bestanden', 'Aufgabe 6 14 nicht bestanden'].join(NL) + NL } },
+      { name: 'Gerüst für zwei Funktionen', code: GO(['func durchschnitt(a [6]int) float64 {', V4 + 'return 0 // hier fehlt die Rechnung', '}', '', 'func anzahlAb(a [6]int, grenze int) int {', V4 + 'return 0 // hier fehlt die Schleife', '}', '',
+          'func main() {', V4 + LITERAL, V4 + 'fmt.Println("Durchschnitt:", durchschnitt(punkte))', V4 + 'fmt.Println("Ab 15 Punkten:", anzahlAb(punkte, 15))', '}']),
+        ergebnis: { ausgabe: 'Durchschnitt: 0' + NL + 'Ab 15 Punkten: 0' + NL } },
+      { name: 'Kulanz', code: GO(ZEILEN_K3), ergebnis: { ausgabe: '[18 25 10 30 22 14]' + NL } },
+      { name: 'return fehlt', code: GO(FALLEN[1].zeilen), ergebnis: { meldungen: ['.' + BS + 'main.go:9:1: missing return'] } }
+    ],
+    beiAenderung: () => { if (aktuell === 10) Kurslotse.standGeaendert(); }
+  });
+
+  // ---------- Schritt 8: Quiz ----------
+  // f: Frage, c: Code zur Frage, a: Antworten, r: Index der richtigen Antwort, l: Begründung. Ausgaben aus Läufen mit Go 1.26.10.
+  const FRAGEN = [
+    { f: 'Was gibt das Programm aus?', c: 'func plusEins(n int) int {' + NL + V4 + 'return n + 1' + NL + '}' + NL + NL + 'func main() {' + NL + V4 + 'x := 5' + NL + V4 + 'plusEins(x)' + NL + V4 + 'fmt.Println(x)' + NL + '}', a: ['5', '6', 'nichts', 'Go übersetzt das Programm nicht.'], r: 0,
+      l: 'plusEins liefert 6 zurück, aber main nimmt den Wert nicht entgegen. x bleibt 5. Richtig wäre x = plusEins(x).' },
+    { f: 'In main steht die Zeile l, b := masse(3). Welche Deklaration passt dazu?', a: ['func masse(n int) int', 'func masse(n int) (int, int)', 'func masse(l, b int) int', 'func masse() (int, int)'], r: 1,
+      l: 'Der Aufruf hat ein Argument, also braucht die Funktion einen Parameter. Links stehen zwei Variablen, also liefert sie zwei Werte. Beides trifft nur auf B zu.' },
+    { f: 'Was gibt das Programm aus?', c: 'func erste(a [3]int) {' + NL + V4 + 'a[0] = 99' + NL + '}' + NL + NL + 'func main() {' + NL + V4 + 'w := [3]int{1, 2, 3}' + NL + V4 + 'erste(w)' + NL + V4 + 'fmt.Println(w)' + NL + '}', a: ['[99 2 3]', '[1 2 3]', '[99 99 99]', 'Go übersetzt das Programm nicht.'], r: 1,
+      l: 'Der Parameter a ist eine Kopie des Arrays w. Die Zuweisung a[0] = 99 ändert nur die Kopie, und die verschwindet am Ende der Funktion.' },
+    { f: 'Was gibt das Programm aus? fmt.Print gibt aus, ohne die Zeile zu wechseln.', c: 'func a() {' + NL + V4 + 'fmt.Print("A")' + NL + '}' + NL + NL + 'func b() {' + NL + V4 + 'fmt.Print("B")' + NL + V4 + 'a()' + NL + '}' + NL + NL + 'func main() {' + NL + V4 + 'b()' + NL + V4 + 'a()' + NL + '}', a: ['AB', 'BA', 'BAA', 'ABA'], r: 2,
+      l: 'main ruft zuerst b auf. b gibt B aus und ruft a auf, a gibt A aus. Danach kehrt das Programm über b nach main zurück, und main ruft a auf: noch ein A.' },
+    { f: 'Welchen Wert hat y?', c: 'func f(n int) int {' + NL + V4 + 'if n > 10 {' + NL + V4 + V4 + 'return 10' + NL + V4 + '}' + NL + V4 + 'return n' + NL + '}' + NL + NL + 'func main() {' + NL + V4 + 'y := f(7) + f(12)' + NL + V4 + 'fmt.Println(y)' + NL + '}', a: ['19', '17', '20', '10'], r: 1,
+      l: 'f(7) liefert 7, denn 7 > 10 ergibt false. f(12) liefert 10, die erste return-Anweisung beendet die Funktion. 7 + 10 ergibt 17.' }
+  ];
+  const Q = { wahl: [] };
+  function zeichneQuiz() {
+    el('quiz').innerHTML = FRAGEN.map((q, i) => {
+      const w = Q.wahl[i];
+      return '<div class="qfrage"><h3>Frage ' + (i + 1) + ': ' + esc(q.f) + '</h3>' + (q.c ? '<pre>' + esc(q.c) + '</pre>' : '') + '<div class="qwahl">' +
+        q.a.map((t, k) => '<button type="button" data-frage="' + i + '" data-antwort="' + k + '" class="' + (w === undefined ? '' : k === q.r ? 'richtig' : k === w ? 'falsch' : '') + '"' + (w === undefined ? '' : ' disabled') + '>' + 'ABCD'[k] + ') ' + esc(t) + '</button>').join('') + '</div>' +
+        (w === undefined ? '' : '<div class="qloesung">' + (w === q.r ? 'Richtig. ' : 'Falsch, richtig ist ' + 'ABCD'[q.r] + '. ') + esc(q.l) + '</div>') + '</div>';
+    }).join('');
+  }
+  el('quiz').addEventListener('click', ev => {
+    const k = ev.target.closest('[data-frage]');
+    if (!k || Q.wahl[k.dataset.frage] !== undefined) return;
+    Q.wahl[k.dataset.frage] = Number(k.dataset.antwort);
+    zeichneQuiz();
+    Kurslotse.standGeaendert();
+  });
+  function quizStand() {
+    const t = ['Der Schritt zeigt fünf Fragen mit je vier Antworten. Nach einem Klick auf eine Antwort steht darunter, ob sie stimmt und warum. Eine Antwort lässt sich nicht ändern, bis die Seite neu geladen wird.'];
+    FRAGEN.forEach((q, i) => {
+      const w = Q.wahl[i];
+      t.push('Frage ' + (i + 1) + ': ' + q.f + (q.c ? ' Code: ' + q.c.split(NL).map(z => z.trim()).filter(Boolean).join(' ; ') : '') + ' Antworten: ' + q.a.map((x, k) => 'ABCD'[k] + ') ' + x).join(', ') + '. ' +
+        (w === undefined ? 'Noch nicht beantwortet. Die Lösung nennt die Leiste nicht, sie gibt einen Hinweis.' : 'Gewählt: ' + 'ABCD'[w] + ', ' + (w === q.r ? 'richtig.' : 'falsch, richtig ist ' + 'ABCD'[q.r] + '.') + ' Begründung auf der Seite: ' + q.l));
+    });
+    return t;
+  }
+  zeichneQuiz();
 
   // ---------- Kurslotse ----------
-  // Der Dialog selbst steht in kurslotse.js. Hier steht, was nur diese Seite weiß: der Stand der Demo in Sätzen.
-  function standSaetze() {
-    if (stufe === 6) return ['Dieser Schritt hat keine Demo. Er ordnet die Schritte der Lektion dem Kurstext zu.'];
-    if (stufe === 0) return ['Dieser Schritt hat keine Demo. In diesem Schritt lässt sich nichts ausprobieren.'];
-    if (stufe === 1) return standAblauf(D1);
-    if (stufe === 2) return ['Gewählt ist: ' + FUNKTIONEN[sigWahl].code, 'Die Seite sagt dazu: ' + sigSatz().join(' '),
-      'Handgriffe: eine der sieben Funktionen wählen. Eine eigene Funktion lässt sich nicht eingeben.'];
-    if (stufe === 3) { const t = TUPEL[tuWahl]; return ['Gewählt ist Zeile ' + (tuWahl + 1) + ': ' + t.code,
-      t.fehler ? 'Go übersetzt die Zeile nicht. Die Meldung des Compilers: ' + t.aus : (t.aus ? 'Die Ausgabe: ' + t.aus : 'Das Programm gibt nichts aus.'),
-      'Die Seite sagt dazu: ' + t.satz, 'Handgriffe: eine der acht Zeilen wählen. Eine eigene Zeile lässt sich nicht eingeben.']; }
-    if (stufe === 4) { const p = PAARE[saWahl], e = safeAdd(p[0], p[1]); return [
-      'Im Beispiel mit fmt.Scan ist gewählt: Eingaben ' + SCAN[scWahl].name + '. Die Ausgabe: ' + SCAN[scWahl].aus.split(NL).join(' | '),
-      'Die Seite sagt dazu: ' + SCAN[scWahl].satz,
-      'Bei safeAdd ist gewählt: a = ' + p[0] + ', b = ' + p[1] + '. Die Ausgabe: ' + (e.fehler ? 'Fehler: ' + e.fehler : 'Summe: ' + e.summe),
-      'Die Seite sagt dazu: ' + saSaetze().join(' '),
-      'Handgriffe: eine von zwei Eingaben für fmt.Scan wählen, eines von sechs Wertepaaren für safeAdd wählen. Eigene Werte lassen sich nicht eingeben.']; }
-    return standAblauf(D5);
+  // Der Dialog selbst steht in kurslotse.js. Hier steht, was nur diese Seite weiß.
+  const SCHRITTE = ['Wo wir stehen', 'Worum es geht', 'Schritt 1: Deklaration und Aufruf', 'Schritt 2: Parameter und Argument', 'Schritt 3: Rückgabe', 'Schritt 4: Mehrere Rückgaben', 'Schritt 5: Fehler als Rückgabe', 'Schritt 6: Das Argument ist eine Kopie', 'Schritt 7: Fallstricke', 'Schritt 8: Quiz', 'Schritt 9: Selbst ausprobieren', 'Schritt 10: Bezug zum Kurstext'];
+  const LAUF = { 2: 'a', 3: 'b', 4: 'c', 7: 'k' }, WAEHLEN = { 5: ['m', 'der Aufruf'], 6: ['e', 'die Eingabe'], 8: ['f', 'das Programm'] };
+
+  // Der Stand der Demo in Sätzen, wie ihn das Sprachmodell lesen soll
+  function stand() {
+    if (aktuell === 0) return ['Dieser Schritt hat keine Demo. Er stellt drei Fragen zum Vorwissen aus den Lektionen „Variablen“ und „Arrays in Go“, jede mit einer aufklappbaren Auflösung.'];
+    if (aktuell === 1) return ['Dieser Schritt hat keine Demo. Die zwei Codeblöcke sind fest, in diesem Schritt lässt sich nichts ausprobieren.'];
+    if (LAUF[aktuell]) return ablaufStand(LAUF[aktuell]);
+    if (WAEHLEN[aktuell]) return wahlStand(WAEHLEN[aktuell][0], WAEHLEN[aktuell][1]);
+    if (aktuell === 9) return quizStand();
+    if (aktuell === 10) return probe.stand();
+    return ['Dieser Schritt hat keine Demo. Er ordnet die Schritte der Lektion dem Kurstext zu.'];
   }
-  function kurzStand() {
-    if (stufe === 1) return D1.stand ? 'Zeile ' + D1.lauf[D1.stand - 1].z : 'nichts ausgeführt';
-    if (stufe === 2) return FUNKTIONEN[sigWahl].name;
-    if (stufe === 3) return 'Zeile ' + (tuWahl + 1);
-    if (stufe === 4) return 'Scan: ' + SCAN[scWahl].name + '; safeAdd(' + PAARE[saWahl].join(', ') + ')';
-    if (stufe === 5) return D5.stand ? 'Schritt ' + D5.stand + ' von ' + D5.lauf.length : 'nichts ausgeführt';
+  // Der Stand in einer Zeile, sie steht über dem Eingabefeld des Dialogs
+  function kurz() {
+    if (LAUF[aktuell]) { const A = ABL[LAUF[aktuell]], P = A.programme[A.p]; return P.name + ', Zeile ' + schritte(P)[A.k].z; }
+    if (WAEHLEN[aktuell]) { const W = WAHL[WAEHLEN[aktuell][0]]; return W.liste[W.i].knopf; }
+    if (aktuell === 9) return Q.wahl.filter(w => w !== undefined).length + ' von ' + FRAGEN.length + ' Fragen beantwortet';
+    if (aktuell === 10) return probe.kurz();
     return '';
   }
-  // Die Programme der zwei Demos stehen in Listen und nicht in pre
-  function programmZeilen() {
-    const D = stufe === 1 ? D1 : stufe === 5 ? D5 : null;
-    if (!D) return [];
-    const jetzt = D.stand ? D.lauf[D.stand - 1].z : 0;
-    return D.zeilen.map((t, i) => (i + 1) + '  ' + t + (i + 1 === jetzt ? '   // hier steht der Lauf' : ''));
+  // Die Programme der Demos stehen in Listen und nicht in pre. Die Seite liefert die Zeilen deshalb selbst, dazu die festen Codeblöcke des Schritts.
+  function zeilen() {
+    if (aktuell === 10) return probe.zeilen();
+    const fest = Array.from(el('stufe-' + aktuell).querySelectorAll('pre')).reduce((z, p) => z.concat(p.textContent.split(NL), ['']), []);
+    let demo = [];
+    if (LAUF[aktuell]) { const A = ABL[LAUF[aktuell]]; demo = A.programme[A.p].zeilen.map((t, i) => (i + 1) + '  ' + t); }
+    if (WAEHLEN[aktuell]) { const W = WAHL[WAEHLEN[aktuell][0]]; demo = W.liste[W.i].zeilen.map((t, i) => (i + 1) + '  ' + t); }
+    return demo.length ? ['Programm der Demo, mit Zeilennummern:'].concat(demo, ['', 'Feste Codeblöcke im Text des Schritts:'], fest) : fest;
   }
 
-  D1.zeichne(); zeichneSig(); zeichneTupel(); zeichneScan(); zeichneSafe(); D5.zeichne();
+  ['a', 'b', 'c', 'k'].forEach(zeigeAblauf);
+  ['m', 'e', 'f'].forEach(zeigeWahl);
   zeigeStufe(stufeAusAdresse(), false);
   Kurslotse.einrichten({
-    titel: 'Funktionen in Go: Rückgaben und Wertübergabe',
-    thema: 'mehrwertige Funktion, benannte Rückgabe, blankes return, Signatur, Rückgabe-Tupel, error, nil, call-by-value',
-    bezug: 'Kurstext v3.0.6, Abschnitt 7.1 und 7.2, Seiten 163–170',
+    titel: 'Funktionen in Go',
+    thema: 'Funktion, Funktionsdeklaration, Funktionsaufruf, Funktionsrumpf, Parameter, Argument, Rückgabewert, Rückgabe-Typ, return, Signatur, mehrere Rückgabewerte, Typ error, Wertübergabe, call-by-value, Array als Argument',
+    bezug: 'Kurstext v3.0.6, Abschnitte 2.6, 3.4, 7.1 und 7.2, Seiten 15–17, 37–41 und 163–170',
     beschreibung: '../kurslotse/kap7-funktionen-zeiger/go_k7_funktionen_interaktiv.md',
-    reiter: () => ANKER[stufe],
-    schritt: () => SCHRITTE[stufe],
-    sichtbar: () => el('stufe-' + stufe),
-    text: '.card > h3, .card > p:not(.quelle), .card > ul, .card > .frage, .hinweis, table.text',
-    zeilen: programmZeilen,
-    zeilenTitel: 'Programm der Demo:',
-    stand: standSaetze,
-    kurz: kurzStand,
-    beispiel: 'Was ist ein blankes return?'
+    reiter: () => ANKER[aktuell],
+    schritt: () => SCHRITTE[aktuell],
+    sichtbar: () => el('stufe-' + aktuell),
+    stand: stand,
+    kurz: kurz,
+    zeilen: zeilen,
+    beispiel: 'Warum ändert kulanz das Array von main nicht?'
   });
-  angemeldet = true;
 })();
 </script>
 </body>

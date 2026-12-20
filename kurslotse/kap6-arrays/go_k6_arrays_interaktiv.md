@@ -149,11 +149,16 @@ Reiter: range
 - Darunter die gleiche Anordnung wie in Schritt 3. Hinter der Zeile mit `range` steht ein graues Schild „range: Index 0“ bis „range: Index 5“, zuletzt ein rotes Schild „range: kein weiteres Element“.
 - Nach der Demo unter „Die range-Klausel“: Ein Codeblock zeigt `for i, v := range punkte {`. Eine Liste erklärt: rechts von `range` das Array, `i` der Index vom Typ `int`, `v` vom Element-Typ mit dem Wert von `punkte[i]`. Beide gelten nur im Schleifenrumpf. `v` steht für „value“. Anfang, Bedingung und Schrittweite ergeben sich aus dem Array.
 - Unter „Eine Variable weglassen“: nur der Wert mit `for _, v := range punkte`, denn eine ungenutzte Variable übersetzt Go nicht; nur der Index mit `for i := range punkte`, passend, wenn die Schleife die Elemente ändert.
-- Am Ende der blaue Kasten „Teste dich“: Nur die Werte von `w` ausgeben mit `for _, v := range w {`. Zu `for i, v := range punkte { summe += v }` meldet Go `declared and not used: i`.
+- Danach ein zweiter Block „Ausprobieren: Wert oder Index ändern“ mit einer kurzen Einleitung. Beide Programme wollen jede Punktzahl verdoppeln. Darin zwei Programme zur Wahl:
+  - „v = v * 2“: `for _, v := range punkte {`, `v = v * 2`, `}`, `fmt.Println(punkte)`. Der Kasten `v` zeigt den verdoppelten Wert, das Array bleibt unverändert. Ausgabe `[18 25 9 30 22 14]`.
+  - „punkte[j] = punkte[j] * 2“: `for j := range punkte {`, `punkte[j] = punkte[j] * 2`, `}`, `fmt.Println(punkte)`. Das geänderte Element wird grün. Ausgabe `[36 50 18 60 44 28]`.
+- Nach dieser Demo unter „Wert oder Index“: `v` ist eine eigene Variable mit einer Kopie des Elements, `v = v * 2` ändert nur die Kopie. `punkte[j]` ist das Element im Array selbst. Regel: Zum Lesen genügt `v`, zum Ändern braucht die Schleife den Index. Ein Satz verweist auf Kapitel 7: Auch eine Funktion bekommt nur eine Kopie ihres Arguments. Ein Absatz sagt: Über einen String liefert die range-Klausel den Index des Bytes, an dem ein Zeichen beginnt, für `"Tür"` die Indizes 0, 1 und 3, weil das ü zwei Bytes belegt. Link auf die Lektion „Strings in Go“.
+- Thomas' Anlass für diesen Block: In Sitzung 6 am 19.12.2026 bereitete den Studenten Schwierigkeiten, dass `v` eine Kopie ist. Fragt ein Student nach Slices, wie in Thomas' Programm `range_beispiel.go` mit `[][]int`: Die Lektion bleibt bei Arrays, der Gedanke ist der gleiche.
+- Am Ende der blaue Kasten „Teste dich“: Nur die Werte von `w` ausgeben mit `for _, v := range w {`. Zu `for i, v := range punkte { summe += v }` meldet Go `declared and not used: i`. `m := [3]int{5, 7, 9}` mit `for _, v := range m { v = v + 1 }` gibt `[5 7 9]` aus, mit `for i := range m { m[i] = m[i] + 1 }` stünde `[6 8 10]` im Array. Mit `v = 0` übersetzt Go die Schleife nicht (`declared and not used: v`), das sagt die Auflösung auch. Befund des Lektorats vom 2026-12-20, vorher stand dort `v = 0`.
 
 ### Handgriffe
 
-- Ein Programm wählen: Der Lauf beginnt bei Zeile 1.
+- In jeder der zwei Demos ein Programm wählen: Der Lauf beginnt bei Zeile 1.
 - „Nächster Schritt“, „Einen Schritt zurück“ und „Von vorn“ klicken. Werte und Programme lassen sich nicht ändern.
 
 ### Abschnitte des Kurstexts
@@ -176,7 +181,7 @@ Reiter: fallstricke
   - „Andere Länge“: `var punkte [6]int = [4]int{18, 25, 9, 30}`. Meldung `cannot use [4]int{…} (value of type [4]int) as [6]int value in variable declaration`.
 - Darunter das Programm mit der gelb markierten Zeile, die Art des Ergebnisses (Meldung des Compilers, Abbruch zur Laufzeit oder Ausgabe), das Ergebnis und eine Erklärung.
 - Unter „Ein Index außerhalb des Arrays“: Ist der Index eine Konstante, übersetzt der Compiler das Programm nicht. Ist er eine Variable, übersetzt Go das Programm, und es bricht zur Laufzeit ab. Go prüft jeden Zugriff.
-- Unter „v ist eine Kopie“: Eine Zuweisung an `v` ändert das Array nicht, richtig ist `punkte[i] += 2`.
+- Unter „v ist eine Kopie“: Ein Satz verweist auf die Demo „Wert oder Index ändern“ in Schritt 4. Eine Zuweisung an `v` ändert das Array nicht, richtig ist `punkte[i] += 2`.
 - Unter „Die Länge ist eine Konstante“: Eine Variable als Länge übersetzt Go nicht. `[4]int` passt nicht in `[6]int`. Ein Literal darf nicht mehr Werte nennen, als das Array Elemente hat.
 - Am Ende der blaue Kasten „Teste dich“: Mit `a := [3]int{1, 2, 3}` meldet `a[3]` beim Übersetzen `invalid argument: index 3 out of bounds [0:3]`, `a[k+1]` mit `k := 2` bricht ab mit `index out of range [3] with length 3`, `a[len(a)-1]` gibt 3 aus. `for _, v := range punkte { v = 0 }` übersetzt Go nicht, Meldung `declared and not used: v`; richtig ist `for i := range punkte { punkte[i] = 0 }`.
 
@@ -231,7 +236,7 @@ Reiter: ausprobieren
   - „Bonuspunkte“: `for i := range punkte { punkte[i] += 2 }`. Ausgabe `[20 27 11 32 24 16]`.
   - „Länge aus einer Variable“: `n := 6`, `var punkte [n]int`, `fmt.Println(n, punkte)`. Go übersetzt das Programm nicht und meldet in Zeile 7 `invalid array length n`.
 - Im Editorlotsen lässt sich das Programm ändern und ausführen. Auf GitHub Pages zeigt der Kasten das Programm und die festgehaltene Ausgabe, dazu die Knöpfe „Diese Lektion im Editorlotsen öffnen“ und „Dieses Programm kopieren“.
-- Unter „Nächste Schritte“ stehen: die nächste Lektion „Speichermodell: Arrays“, die Lektion „Zweidimensionale Arrays“ für ein Array aus Arrays, danach die Programmierübung „Sortieren mit Bubble Sort“ und das Quiz zu den Arrays.
+- Unter „Nächste Schritte“ stehen: die nächste Lektion „Speichermodell: Arrays“, die Lektion „Zweidimensionale Arrays“ für ein Array aus Arrays, danach die Programmierübung „Sortieren mit Bubble Sort“, die Lektion „Funktionen in Go“ aus Kapitel 7, in der aus der Summe und der besten Punktzahl zwei Funktionen werden, und das Quiz zu den Arrays.
 
 ### Handgriffe
 
