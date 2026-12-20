@@ -50,7 +50,7 @@ Reiter: worum
 - Zu sehen ist eine Karte mit Text. Eine Demo gibt es hier nicht.
 - Der Text erklärt: Der Prozessor führt nur Befehle seiner Maschinensprache aus, jeder Prozessortyp hat eine eigene. Ein Programm in einer höheren Sprache wie Go übersetzt meist der Compiler in Maschinensprache, den zweiten Weg ohne Übersetzung zeigt Schritt 3. Fehler fallen beim Übersetzen oder erst beim Lauf auf.
 - Ein Bild zeigt vier Stationen nebeneinander, mit Pfeilen von links nach rechts: Programm in höherer Sprache, Compiler, Programm in Maschinensprache, Prozessor. Der Compiler ist gelb hervorgehoben.
-- Ein Satz sagt, dass in Schritt 1 bis 5 zuerst mit der Demo ausprobiert wird, danach erklärt der Text, was der Student gesehen hat, und „Teste dich“ fragt es ab. Eine Liste nennt die sieben Schritte der Lektion, darunter Schritt 6 „Quiz“ und Schritt 7 „Compiler oder Laufzeit?“.
+- Ein Satz sagt, dass in Schritt 1 bis 5 zuerst mit der Demo ausprobiert wird, danach erklärt der Text, was der Student gesehen hat, und „Teste dich“ fragt es ab. Eine Liste nennt die acht Schritte der Lektion, darunter Schritt 6 „Quiz“, Schritt 7 „Compiler oder Laufzeit?“ und Schritt 8, den Bezug zum Kurstext.
 
 ### Handgriffe
 
@@ -209,7 +209,7 @@ Reiter: quiz
 
 ### Aufbau der Darstellung
 
-- Ein Satz sagt: vier Fragen zu dieser Lektion, nach dem Klick steht darunter, ob die Antwort stimmt und warum.
+- Ein Satz sagt: Nach dem Klick steht darunter, ob die Antwort stimmt und warum.
 - Vier Fragen mit je vier Antworten als Knöpfe A bis D:
   - Frage 1: Was unterscheidet die strukturierte von der frühen imperativen Programmierung? B) Sie ersetzt Sprünge mit GOTO durch Blöcke und Schleifen, richtig.
   - Frage 2: Warum muss der Prozessor bei jedem Befehl neu berechnen, wo der nächste beginnt? A) Weil die Befehle verschieden lang sind, richtig.

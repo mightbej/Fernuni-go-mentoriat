@@ -22,7 +22,7 @@ Reiter: worum
 - Eine Liste nennt drei Gründe für Unterprogramme: Übersicht, weniger Fehler, Wiederverwendung.
 - Im Bild stehen vier Kästen. Oben im gestrichelten Rahmen „Prozessor“ stehen Steuerwerk und Rechenwerk, darunter Speicherwerk und Ein- und Ausgabe. Das Steuerwerk ist gelb hervorgehoben: Der Aufruf eines Unterprogramms ändert, welche Anweisung als nächste an der Reihe ist.
 - Den Namen von Neumann nennt der Kurstext nicht. Die Zuordnung zu den Werken ist eine Zutat der Seite.
-- Darunter steht, was die vier Schritte zeigen.
+- Darunter steht, was die fünf Schritte zeigen; Schritt 5 ist der Bezug zum Kurstext.
 
 ### Handgriffe
 
@@ -172,8 +172,8 @@ Reiter: kurstext
   - 3 Funktion, 2.6, Seiten 16–17: Das Beispiel mit dem Sinus, die zwei Schreibweisen und das Wort Funktionswert stammen aus dem Kurstext. Dort steht auch, dass Go jedes Unterprogramm Funktion nennt. Der Ausdruck 2 · sin(x) + 1 und die Werte von x sind eigene Beispiele. Die Lektion rechnet x in Grad, damit die Sinus-Werte glatt sind.
   - 4 Rekursion, 2.6, Seite 17: Die Regel für die Dezimaldarstellung, die Länge l(d) und das Beispiel 48 stammen aus dem Kurstext. Die Erklärung der Zeichen in der Regel, die Prüfung von 483 und 04 und die Beispiele 7 und 1613 gibt die Lektion dazu.
 - Unter „Wo das Thema im Kurstext noch vorkommt“ stehen diese Abschnitte:
-  - Abschnitt 3.1, Seite 21, Pakete: Bibliotheken heißen in Go Pakete. Eine Lektion zu diesem Abschnitt gibt es nicht.
-  - Abschnitt 3.4, Seiten 37–41, Funktionen in einem Go-Programm: Parameter, Argument und return an Listing 3.3. Eine Lektion zu diesem Abschnitt gibt es nicht. Die Lektion Fehlersuche: drei Go-Programme mit mehreren Fehlern zeigt Listing 3.3 in Schritt 1.
+  - Abschnitt 3.1, Seite 21, Pakete: Bibliotheken heißen in Go Pakete. Lektion: Das erste eigene Programm, Schritt 1.
+  - Abschnitt 3.4, Seiten 37–41, Funktionen in einem Go-Programm: Parameter, Argument und return an Listing 3.3. Lektion: Funktionen in Go. Die Lektion Fehlersuche: drei Go-Programme mit mehreren Fehlern zeigt Listing 3.3 in Schritt 1.
   - Abschnitt 4.3.7.2.1, Seiten 72–74, XOR: Go schreibt XOR mit dem Operator ^. Lektion: Rechenwerk, Schritt 1.
   - Abschnitt 4.3.8, Seiten 78–84, Überlauf: Warum das Vertauschen mit Minus und Plus bei großen Zahlen scheitert. Lektion: Überlauf bei Ganzzahlen in Go.
   - Abschnitt 5.3.2, Seiten 128–129, Vertauschen in Go: Die Tupel-Zuweisung n, m = m, n. Lektion: Zuweisungen in Go: Überblick, Schritt 4.

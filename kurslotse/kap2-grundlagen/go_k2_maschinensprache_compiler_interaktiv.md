@@ -22,7 +22,7 @@ Reiter: worum
 
 - Zu sehen ist eine Karte mit Text. Eine Demo gibt es hier nicht.
 - Ein Bild zeigt vier Stationen nebeneinander, mit Pfeilen von links nach rechts: Programm in höherer Sprache, Compiler, Programm in Maschinensprache, Prozessor. Der Compiler ist gelb hervorgehoben.
-- Darunter steht, was die vier Schritte zeigen.
+- Darunter steht, was die fünf Schritte zeigen; Schritt 5 ist der Bezug zum Kurstext.
 - Darunter steht in einem dunklen Kasten das Programm aus Abschnitt 2.5.
 
 ### Handgriffe
@@ -181,10 +181,10 @@ Reiter: kurstext
   - 4 Fehler, 2.7, Seite 19: Syntaxfehler, semantische Fehler, Spezifikation und Nichtterminierung stammen aus dem Kurstext. Die drei fehlerhaften Programme und die Eingaben sind eigene Beispiele. Das Halteproblem am Ende des Abschnitts lässt die Lektion aus.
 - Unter „Wo das Thema im Kurstext noch vorkommt“ stehen diese Abschnitte:
   - Abschnitt 2.5, Seiten 13–14, Flussdiagramm und Struktogramm: Das Beispielprogramm zum größten gemeinsamen Teiler. Lektion: Größter gemeinsamer Teiler.
-  - Abschnitt 3.2, Seiten 22–24, go run: Der Befehl übersetzt ein Go-Programm und startet es gleich danach. Eine Lektion zu diesem Abschnitt gibt es nicht.
+  - Abschnitt 3.2, Seiten 22–24, go run: Der Befehl übersetzt ein Go-Programm und startet es gleich danach. Lektion: Das erste eigene Programm, Schritt 1.
   - Abschnitt 3.3.2, Seiten 27–29, die erste Meldung des Compilers: Steht die Klammer { in einer neuen Zeile, lehnt der Compiler das Programm mit syntax error ab. Lektion: Fehlersuche: drei kurze Go-Programme, Schritt 3.
   - Abschnitt 3.3.4, Seiten 30–32, Token in Go: Die Regeln für Namen und die 25 Schlüsselwörter. Lektion: Bezeichner und Schlüsselwörter in Go.
-  - Abschnitt 3.3.6, Seiten 35–36, Punkt vor Strich: In Go wird wie in x ← a + 2 · b zuerst multipliziert. Eine Lektion zu diesem Abschnitt gibt es nicht.
+  - Abschnitt 3.3.6, Seiten 35–36, Punkt vor Strich: In Go wird wie in x ← a + 2 · b zuerst multipliziert. Lektion: Das erste eigene Programm, Schritt 4.
   - Fehler in Go-Programmen suchen: Die Lektionen Fehlersuche: drei kurze Go-Programme und Fehlersuche: drei Go-Programme mit mehreren Fehlern üben das an Programmen aus Kapitel 3. Die zweite zeigt in Schritt 2 auch einen semantischen Fehler, den der Compiler nicht meldet.
   - Abschnitt 5.5.3, Seiten 137–138, Endlosschleife: Lektion: for-Anweisung mit Bedingung in Go, Schritt 1.
   - Abschnitt 7.5.5, Seiten 191–193, Terminierung: Wann rekursive Aufrufe zu einem Ende kommen. Lektion: Rekursion in Go, Schritt 3, „Wenn die Rekursion nicht endet“.

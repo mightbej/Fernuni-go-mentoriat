@@ -22,7 +22,7 @@ Reiter: worum
 - Der Text erklärt das Wort „imperativ“: Es kommt vom lateinischen imperare, befehlen. In einer Sprache wie Go heißt ein Befehl Anweisung.
 - Befehl und Anweisung meinen dasselbe auf zwei Ebenen: „Befehl“ sagt man, wenn man nah an der Hardware programmiert, „Anweisung“ in einer höheren Programmiersprache wie Go.
 - Eine Liste nennt die zwei Teile eines imperativen Programms: die einzelne Anweisung und die Reihenfolge der Anweisungen.
-- Eine zweite Liste sagt, was die drei Schritte der Seite zeigen.
+- Eine zweite Liste sagt, was die vier Schritte der Seite zeigen; Schritt 4 ist der Bezug zum Kurstext.
 
 ### Handgriffe
 
@@ -147,7 +147,7 @@ Reiter: kurstext
   - Abschnitt 2.5, Seiten 13–14, Flussdiagramm und Struktogramm: Das Beispielprogramm zum größten gemeinsamen Teiler. Lektion: Größter gemeinsamer Teiler.
   - Abschnitt 2.7, Seiten 17–18, Maschinensprache: Maschinensprache ist imperativ und arbeitet mit Sprungbefehlen. Lektion: Höhere und niedrigere Programmiersprachen, Schritt 1.
   - Abschnitt 3.3.2, Seiten 27–29, Anweisungen der Reihe nach: Die Anweisungen im Rumpf von main laufen in ihrer Reihenfolge ab. Das Semikolon am Ende einer Anweisung setzt der Compiler meist selbst. Lektion: Fehlersuche: drei kurze Go-Programme, Schritt 3.
-  - Abschnitt 3.4, Seite 39, Block: Eine Folge von Anweisungen in geschweiften Klammern heißt Block. Der Rumpf einer Funktion ist ein Block. Eine Lektion zu diesem Abschnitt gibt es nicht.
+  - Abschnitt 3.4, Seite 39, Block: Eine Folge von Anweisungen in geschweiften Klammern heißt Block. Der Rumpf einer Funktion ist ein Block. Lektion: Variablen in Go, Schritt 3.
   - Abschnitt 5.5.1, Seiten 129–132, Verzweigung: Go schreibt if und else. Lektion: if-Anweisung in Go.
   - Abschnitt 5.5.3 und 5.5.3.1, Seiten 137–142, WHILE und REPEAT-UNTIL: Go schreibt die WHILE-Schleife als for mit einer Bedingung. Wie man in Go eine Schleife mindestens einmal durchläuft, steht auf Seite 141 unter Sprachvergleich 5.14. Lektion: for-Anweisung mit Bedingung in Go.
   - Abschnitt 5.5.3.2, Seiten 142–146, FOR-Schleife: In Abschnitt 2.1 wird sie nur genannt. Lektion: for-Anweisung mit for-Klausel in Go.
