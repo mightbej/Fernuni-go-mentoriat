@@ -50,7 +50,7 @@ Reiter: worum
 
 - Zu sehen ist eine Karte mit Text. Eine Demo gibt es hier nicht.
 - Der Text sagt: `byte` ist nur einer von mehreren Ganzzahl-Typen. Go kennt Typen mit 8, 16, 32 und 64 Bit, mit und ohne Vorzeichen. Für jede Variable entscheidet man, welcher Typ passt.
-- Unter „Wie die Lektion vorgeht“ sagt ein Satz, dass in jedem Schritt mit Demo zuerst ausprobiert wird, danach erklärt der Text, was der Student gesehen hat, und „Teste dich“ fragt es ab. Darunter nennt eine Liste die sieben Schritte der Lektion. Ein Satz sagt, dass Schritt 2, 3 und 5 dieselbe Variable `a` zeigen.
+- Unter „Wie die Lektion vorgeht“ sagt ein Satz, dass in jedem Schritt mit Demo zuerst ausprobiert wird, danach erklärt der Text, was der Student gesehen hat, und „Teste dich“ fragt es ab. Darunter nennt eine Liste die acht Schritte der Lektion, Schritt 8 ist der Bezug zum Kurstext. Ein Satz sagt, dass Schritt 2, 3 und 5 dieselbe Variable `a` zeigen.
 
 ### Handgriffe
 
@@ -188,7 +188,7 @@ Reiter: quiz
 
 ### Aufbau der Darstellung
 
-- Ein Satz sagt: vier Fragen zu dieser Lektion, nach dem Klick auf eine Antwort steht darunter, ob sie stimmt und warum.
+- Ein Satz sagt: Nach dem Klick auf eine Antwort steht darunter, ob sie stimmt und warum.
 - Vier Fragen mit je vier Antworten als Knöpfe A bis D:
   - Frage 1: Wertebereich von `int16`? A) −32.768 bis 32.767, richtig, B) 0 bis 65.535, C) −32.767 bis 32.767, D) −65.536 bis 65.535.
   - Frage 2: Wert von 1000 0010 als `int8`? A) 130, B) −2, C) −126, richtig, D) −130.

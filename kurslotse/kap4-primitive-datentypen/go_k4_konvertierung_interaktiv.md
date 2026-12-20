@@ -50,7 +50,7 @@ Reiter: worum
 
 - Zu sehen ist eine Karte mit Text. Eine Demo gibt es hier nicht.
 - Der Text erklärt am Beispiel von Noten, dass ein Programm oft mit Werten verschiedener Typen rechnet: Die Summe ist eine ganze Zahl, der Durchschnitt eine Gleitkommazahl. Go wandelt den Wert einer Variable nie von selbst in einen anderen Typ um. Eine Typkonvertierung macht aus einem Wert einen Wert eines anderen Typs, in Go steht sie immer ausdrücklich im Programm.
-- Unter „Wie die Lektion vorgeht“ sagt ein Satz, dass in jedem Schritt mit Demo zuerst ausprobiert wird, danach erklärt der Text, was der Student gesehen hat, und „Teste dich“ fragt es ab. Darunter nennt eine Liste die acht Schritte der Lektion.
+- Unter „Wie die Lektion vorgeht“ sagt ein Satz, dass in jedem Schritt mit Demo zuerst ausprobiert wird, danach erklärt der Text, was der Student gesehen hat, und „Teste dich“ fragt es ab. Darunter nennt eine Liste die neun Schritte der Lektion, Schritt 9 ist der Bezug zum Kurstext.
 
 ### Handgriffe
 
@@ -206,7 +206,7 @@ Reiter: quiz
 
 ### Aufbau der Darstellung
 
-- Ein Satz sagt: vier Fragen zu dieser Lektion, nach dem Klick auf eine Antwort steht darunter, ob sie stimmt und warum.
+- Ein Satz sagt: Nach dem Klick auf eine Antwort steht darunter, ob sie stimmt und warum.
 - Vier Fragen mit je vier Antworten als Knöpfe A bis D:
   - Frage 1: `var a int = 9`, `var b int = 4`, `fmt.Println(float64(a) / float64(b))`. A) 2, B) 2.25, richtig, C) 2.0, D) Go übersetzt das Programm nicht.
   - Frage 2: `i` ist `int` mit Wert 3, `x` ist `float64` mit Wert 1.5. Welchen Ausdruck übersetzt Go nicht? A) `x * 2`, B) `float64(i) * x`, C) `i * x`, richtig, D) `i * int(x)`.

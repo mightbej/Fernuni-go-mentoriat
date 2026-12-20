@@ -46,7 +46,7 @@ Reiter: worum
 
 - Zu sehen ist eine Karte mit Text. Eine Demo gibt es hier nicht.
 - Der Text nennt Fragen, die ein Programm mit wahr oder falsch beantwortet: volljährig, Öffnungszeit, Schaltjahr. Für diese Werte hat Go den Typ `bool`, ein Wert dieses Typs heißt Wahrheitswert.
-- Unter „Wie die Lektion vorgeht“ sagt ein Satz, dass in jedem Schritt mit Demo zuerst ausprobiert wird, danach erklärt der Text, was der Student gesehen hat, und „Teste dich“ fragt es ab. Darunter nennt eine Liste die acht Schritte der Lektion.
+- Unter „Wie die Lektion vorgeht“ sagt ein Satz, dass in jedem Schritt mit Demo zuerst ausprobiert wird, danach erklärt der Text, was der Student gesehen hat, und „Teste dich“ fragt es ab. Darunter nennt eine Liste die neun Schritte der Lektion; Schritt 8 nennt vier kleine Programme, darunter das Schaltjahr, Schritt 9 ist der Bezug zum Kurstext.
 
 ### Handgriffe
 
@@ -190,7 +190,7 @@ Reiter: quiz
 
 ### Aufbau der Darstellung
 
-- Ein Satz sagt: vier Fragen zu dieser Lektion, nach dem Klick auf eine Antwort steht darunter, ob sie stimmt und warum.
+- Ein Satz sagt: Nach dem Klick auf eine Antwort steht darunter, ob sie stimmt und warum.
 - Vier Fragen mit je vier Antworten als Knöpfe A bis D: zu `x > 10 && x < 12` mit x gleich 12; welche Zeile Go nicht übersetzt; was bei `10/x > 1 || x == 0` mit x gleich 0 geschieht; was `a || b && !a` mit a gleich true und b gleich false ausgibt.
 - Nach dem Klick wird die richtige Antwort grün, eine falsch gewählte rot. Darunter steht die Begründung. Eine Antwort lässt sich nicht ändern, bis die Seite neu geladen wird.
 - Die übergreifenden Quizseiten stehen nicht hier, sondern unter „Nächste Schritte“ in Schritt 8.

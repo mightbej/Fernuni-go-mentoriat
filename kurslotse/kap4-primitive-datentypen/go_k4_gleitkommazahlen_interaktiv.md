@@ -50,7 +50,7 @@ Reiter: worum
 - Zu sehen ist eine Karte mit Text. Eine Demo gibt es hier nicht.
 - Der Text nennt Beispiele für Größen, die keine ganzen Zahlen sind: ein Radius von 2,5 Metern, eine Temperatur von −0,5 Grad, die Kreiszahl π. Eine Gleitkommazahl ist eine Näherung einer reellen Zahl.
 - Er nennt die Typen `float32` und `float64`, `float64` für die Praxis, und dass 0.1 + 0.2 nicht genau 0.3 ergibt.
-- Unter „Wie die Lektion vorgeht“ sagt ein Satz, dass in jedem Schritt mit Demo zuerst ausprobiert wird, danach erklärt der Text, was der Student gesehen hat, und „Teste dich“ fragt es ab. Darunter nennt eine Liste die zehn Schritte der Lektion.
+- Unter „Wie die Lektion vorgeht“ sagt ein Satz, dass in jedem Schritt mit Demo zuerst ausprobiert wird, danach erklärt der Text, was der Student gesehen hat, und „Teste dich“ fragt es ab. Darunter nennt eine Liste die elf Schritte der Lektion, Schritt 11 ist der Bezug zum Kurstext.
 
 ### Handgriffe
 
@@ -247,7 +247,7 @@ Reiter: quiz
 
 ### Aufbau der Darstellung
 
-- Ein Satz sagt: vier Fragen zu dieser Lektion, nach dem Klick auf eine Antwort steht darunter, ob sie stimmt und warum.
+- Ein Satz sagt: Nach dem Klick auf eine Antwort steht darunter, ob sie stimmt und warum.
 - Vier Fragen mit je vier Antworten als Knöpfe A bis D:
   - Frage 1: Welches der vier Literale ist kein Gleitkomma-Literal? A) `2.5e3`, B) `.5`, C) `25`, richtig, D) `7.`.
   - Frage 2: `var q float64 = 10`, `fmt.Println(q / 4)`. A) 2, B) 2.5, richtig, C) 2.50, D) Go übersetzt das Programm nicht.

@@ -176,7 +176,7 @@ Reiter: kurstext
   - Abschnitt 3.4, Seiten 37–41, Funktionen in einem Go-Programm: Parameter, Argument und return an Listing 3.3. Eine Lektion zu diesem Abschnitt gibt es nicht. Die Lektion Fehlersuche: drei Go-Programme mit mehreren Fehlern zeigt Listing 3.3 in Schritt 1.
   - Abschnitt 4.3.7.2.1, Seiten 72–74, XOR: Go schreibt XOR mit dem Operator ^. Lektion: Rechenwerk, Schritt 1.
   - Abschnitt 4.3.8, Seiten 78–84, Überlauf: Warum das Vertauschen mit Minus und Plus bei großen Zahlen scheitert. Lektion: Überlauf bei Ganzzahlen in Go.
-  - Abschnitt 5.3.2, Seiten 128–129, Vertauschen in Go: Die Tupel-Zuweisung n, m = m, n. Lektion: Zuweisungen in Go, Schritt 4.
+  - Abschnitt 5.3.2, Seiten 128–129, Vertauschen in Go: Die Tupel-Zuweisung n, m = m, n. Lektion: Zuweisungen in Go: Überblick, Schritt 4.
   - Abschnitt 7.1 und 7.2, Seiten 163–170, Funktionen und Übergabe der Argumente: In Go bekommt ein Parameter eine Kopie des Arguments. Lektion: Funktionen in Go.
   - Abschnitt 7.5, Seiten 185–193, Rekursion: Lektion: Rekursion in Go.
 

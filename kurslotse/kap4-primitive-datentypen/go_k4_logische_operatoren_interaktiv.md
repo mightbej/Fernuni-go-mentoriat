@@ -140,7 +140,7 @@ Reiter: kurstext
   - 2 Strings vergleichen, 4.5.2, Seiten 96–98: Die fünf Beispiele der ersten Reihe stammen aus dem Kurstext. Dort steht auch, dass Kleinbuchstaben höher gewertet werden als Großbuchstaben und diese höher als Ziffern. Die Nummern der Zeichen und die Beispiele mit Umlauten gibt die Lektion dazu.
   - 3 Vergleiche verknüpfen, 4.1.2, Seiten 50–52: Bindungsstärken; 4.5.2, Seiten 96–98: Klammerung: Die Tabelle der Bindungsstärken und die zwei Zeilen zur Klammerung stammen aus dem Kurstext. Die Bereichsprüfung mit x, der Ausdruck 0 <= x <= 9 und die Meldung des Compilers gibt die Lektion dazu.
 - Unter „Wo das Thema im Kurstext noch vorkommt“ stehen diese Abschnitte:
-  - Abschnitt 3.3.6, Seiten 35–36, Bindungsstärken: Dort steht zum ersten Mal, dass Punkt vor Strich gilt. Eine Lektion gibt es nicht, dazu gibt es das Quiz Auswertungsreihenfolge und Bindungsstärken.
+  - Abschnitt 3.3.6, Seiten 35–36, Bindungsstärken: Dort steht zum ersten Mal, dass Punkt vor Strich gilt. Lektion: Das erste eigene Programm, Schritt 4. Dazu gibt es das Quiz Auswertungsreihenfolge und Bindungsstärken.
   - Abschnitt 4.5.1, Seiten 93–96, Kurzschluss-Auswertung: Lektion: Wahrheitswerte und Kurzschluss-Auswertung.
   - Abschnitt 5.5.1, Seiten 129–132, Bedingung: Lektion: if-Anweisung in Go.
 

@@ -52,7 +52,7 @@ Reiter: worum
 - Zu sehen ist eine Karte mit Text. Eine Demo gibt es hier nicht.
 - Der Text knüpft an die Lektion „Das erste eigene Programm“ an und sagt, was diese Lektion zeigt: wo der Wert einer Variable liegt, wie viel Platz er braucht und warum dasselbe Bitmuster je nach Typ etwas anderes bedeutet.
 - Ein Absatz sagt, dass die Lektion ein Modell des Hauptspeichers verwendet, das den echten Rechner vereinfacht.
-- Unter „Wie die Lektion vorgeht“ sagt ein Satz, dass in jedem Schritt mit Demo zuerst ausprobiert wird, danach erklärt der Text, was der Student gesehen hat, und „Teste dich“ fragt es ab. Darunter nennt eine Liste die fünf Schritte.
+- Unter „Wie die Lektion vorgeht“ sagt ein Satz, dass in jedem Schritt mit Demo zuerst ausprobiert wird, danach erklärt der Text, was der Student gesehen hat, und „Teste dich“ fragt es ab. Darunter nennt eine Liste die sechs Schritte, Schritt 6 ist der Bezug zum Kurstext.
 
 ### Handgriffe
 
@@ -171,7 +171,7 @@ Reiter: quiz
 
 ### Aufbau der Darstellung
 
-- Ein Satz sagt: vier Fragen zu dieser Lektion, nach dem Klick auf eine Antwort steht darunter, ob sie stimmt und warum.
+- Ein Satz sagt: Nach dem Klick auf eine Antwort steht darunter, ob sie stimmt und warum.
 - Vier Fragen mit je vier Antworten als Knöpfe A bis D: was der Typ einer Variable im Modell festlegt; was `var p int8 = 5`, `var q int8`, `q = p`, `p = p + 1`, `fmt.Println(p, q)` ausgibt; wo im Modell der Wert einer Variable steht; welchen Wert 1000 0000 als `uint8` und als `int8` hat.
 - Nach dem Klick wird die richtige Antwort grün, eine falsch gewählte rot. Darunter steht die Begründung. Eine Antwort lässt sich nicht ändern, bis die Seite neu geladen wird.
 - Die übergreifenden Quizseiten stehen nicht hier, sondern unter „Nächste Schritte“ in Schritt 5.

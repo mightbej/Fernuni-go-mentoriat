@@ -143,7 +143,7 @@ Reiter: kurstext
 - Zu sehen ist eine Karte mit Text. Eine Demo gibt es hier nicht.
 - Eine Tabelle hat je Schritt eine Zeile. Die Spalten: Schritt, Abschnitt im Kurstext mit gedruckten Seiten, was aus dem Kurstext stammt, was nicht im Kurstext steht.
   - 1 Vier Gatter, 4.3.7.2.1, Seiten 72–74: bit-weise Operatoren: Die Gatter AND, OR, XOR und NOT entsprechen den bit-weisen Operatoren des Kurstexts. Die Verdrahtung mit Schaltern steht nicht im Kurstext.
-  - 2 Eine Stelle des Addierers, kein Abschnitt: Aus dem Kurstext stammt nichts. Die Stelle des Addierers aus Schaltern ist eine Ergänzung des Mentors.
+  - 2 Eine Stelle des Addierers, kein Abschnitt: Aus dem Kurstext stammt nichts. Die Stelle des Addierers aus Schaltern ergänzt die Lektion.
   - 3 Das Relais, kein Abschnitt: Aus dem Kurstext stammt nichts. Das Relais steht nicht im Kurstext.
   - 4 Vom Relais zum Prozessor, kein Abschnitt: Aus dem Kurstext stammt nichts. Voreingestellt ist der AMD Ryzen 9 7950X von 2022: rund 13,1 Milliarden Transistoren, Takt bis 5,7 Gigahertz, Startpreis 699 US-Dollar. Der Preis von 3 Euro für einen Schalter ist eine Annahme.
 - Unter „Wo das Thema im Kurstext noch vorkommt“ stehen diese Abschnitte:

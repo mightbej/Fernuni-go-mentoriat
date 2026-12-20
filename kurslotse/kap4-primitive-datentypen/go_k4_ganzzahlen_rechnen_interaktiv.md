@@ -47,7 +47,7 @@ Reiter: worum
 
 - Zu sehen ist eine Karte mit Text. Eine Demo gibt es hier nicht.
 - Der Text sagt: Die vorige Lektion zeigte die Typen für ganze Zahlen, diese zeigt, wie Go mit ihnen rechnet. Die Division zweier ganzer Zahlen liefert eine ganze Zahl, den Rest liefert ein eigener Operator. Am Ende rechnet der Student Sekunden in Stunden, Minuten und Sekunden um.
-- Unter „Wie die Lektion vorgeht“ sagt ein Satz, dass in jedem Schritt mit Demo zuerst ausprobiert wird, danach erklärt der Text, was der Student gesehen hat, und „Teste dich“ fragt es ab. Darunter nennt eine Liste die sieben Schritte der Lektion.
+- Unter „Wie die Lektion vorgeht“ sagt ein Satz, dass in jedem Schritt mit Demo zuerst ausprobiert wird, danach erklärt der Text, was der Student gesehen hat, und „Teste dich“ fragt es ab. Darunter nennt eine Liste die acht Schritte der Lektion, Schritt 8 ist der Bezug zum Kurstext.
 
 ### Handgriffe
 
@@ -176,7 +176,7 @@ Reiter: quiz
 
 ### Aufbau der Darstellung
 
-- Ein Satz sagt: vier Fragen zu dieser Lektion, nach dem Klick auf eine Antwort steht darunter, ob sie stimmt und warum.
+- Ein Satz sagt: Nach dem Klick auf eine Antwort steht darunter, ob sie stimmt und warum.
 - Vier Fragen mit je vier Antworten als Knöpfe A bis D:
   - Frage 1: `fmt.Println(19 / 4, 19 % 4)`. A) 4 3, richtig, B) 4.75 3, C) 5 -1, D) 4 0.75.
   - Frage 2: Welchen Wert hat `2 + 10 % 4 * 3`? A) 12, B) 0, C) 8, richtig, D) 6.

@@ -48,7 +48,7 @@ Reiter: worum
 
 - Ein Text sagt, dass der Student sein erstes eigenes Programm schreibt.
 - Darunter steht ein festes Programm zum Einkauf: `hefte := 3`, `preis := 2`, `versand := 4`, `gesamt := 0`, `gesamt = hefte*preis + versand`, `fmt.Println("Gesamtpreis:", gesamt)`. Darunter seine Ausgabe `Gesamtpreis: 10`. Es ist ein eigenes Beispiel der Lektion. Schritt 4 wertet seinen Ausdruck aus.
-- Ein Satz sagt, dass in Schritt 1 bis 6 zuerst mit der Demo ausprobiert wird, danach erklärt der Text, was der Student gesehen hat, und „Teste dich“ fragt es ab. Eine Liste nennt die acht Schritte der Lektion.
+- Ein Satz sagt, dass in Schritt 1 bis 6 zuerst mit der Demo ausprobiert wird, danach erklärt der Text, was der Student gesehen hat, und „Teste dich“ fragt es ab. Eine Liste nennt die neun Schritte der Lektion, Schritt 9 ist der Bezug zum Kurstext.
 
 ### Handgriffe
 
@@ -226,7 +226,7 @@ Reiter: quiz
 
 ### Aufbau der Darstellung
 
-- Ein Satz sagt: vier Fragen zu dieser Lektion, nach dem Klick auf eine Antwort steht darunter, ob sie stimmt und warum.
+- Ein Satz sagt: Nach dem Klick auf eine Antwort steht darunter, ob sie stimmt und warum.
 - Vier Fragen mit je vier Antworten als Knöpfe A bis D:
   - Frage 1: `x := 4`, `x = x + x*2`, `fmt.Println(x)`. A) 16, B) 12, richtig, C) 8, D) Go übersetzt das Programm nicht.
   - Frage 2: Welchen Typ bekommt `n` bei `n := 7.0`? A) `int`, B) `float64`, richtig, C) `string`, D) Go übersetzt die Zeile nicht. Der Punkt macht den Typ `float64`, auch wenn hinter dem Punkt nur eine Null steht.

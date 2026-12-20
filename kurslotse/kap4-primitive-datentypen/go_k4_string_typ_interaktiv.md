@@ -46,7 +46,7 @@ Reiter: worum
 
 - Zu sehen ist eine Karte mit Text. Eine Demo gibt es hier nicht.
 - Der Text erklärt: Ein String ist eine Folge von Zeichen beliebiger Länge, im Speicher eine Reihe von Bytes. Seine Größe ist anders als bei `byte` oder `int` nicht fest.
-- Unter „Wie die Lektion vorgeht“ sagt ein Satz, dass in jedem Schritt mit Demo zuerst ausprobiert wird, danach erklärt der Text, was der Student gesehen hat, und „Teste dich“ fragt es ab. Darunter nennt eine Liste die acht Schritte der Lektion. Ein Satz sagt, dass Schritt 2, 3 und 6 denselben String zeigen.
+- Unter „Wie die Lektion vorgeht“ sagt ein Satz, dass in jedem Schritt mit Demo zuerst ausprobiert wird, danach erklärt der Text, was der Student gesehen hat, und „Teste dich“ fragt es ab. Darunter nennt eine Liste die neun Schritte der Lektion, Schritt 9 ist der Bezug zum Kurstext. Ein Satz sagt, dass Schritt 2, 3 und 6 denselben String zeigen.
 
 ### Handgriffe
 
@@ -210,7 +210,7 @@ Reiter: quiz
 
 ### Aufbau der Darstellung
 
-- Ein Satz sagt: vier Fragen zu dieser Lektion, nach dem Klick steht darunter, ob die Antwort stimmt und warum.
+- Ein Satz sagt: Nach dem Klick steht darunter, ob die Antwort stimmt und warum.
 - Vier Fragen mit je vier Antworten als Knöpfe A bis D:
   - Frage 1: `len("Glück")`? A) 5, B) 4, C) 10, D) 6, richtig.
   - Frage 2: `var s string = "Go"`, `fmt.Println(s[1])`. A) o, B) 111, richtig, C) 1, D) Go übersetzt das Programm nicht.

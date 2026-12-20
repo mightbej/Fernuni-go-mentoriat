@@ -48,7 +48,7 @@ Reiter: worum
 - Zu sehen ist eine Karte mit Text. Eine Demo gibt es hier nicht.
 - Der Text erklärt, wozu man einzelne Bits braucht: Ein Byte kann acht Schalter speichern, und ein Programm soll einen davon einschalten, ohne die anderen zu verändern.
 - Eine Tabelle nennt die sieben Operatoren mit Name: `a & b` AND, `a | b` OR, `a ^ b` XOR, `a &^ b` AND NOT oder bit-clear, `^a` NOT, `a << n` und `a >> n`.
-- Unter „Wie die Lektion vorgeht“ sagt ein Satz, dass in jedem Schritt mit Demo zuerst ausprobiert wird, danach erklärt der Text, was der Student gesehen hat, und „Teste dich“ fragt es ab. Darunter nennt eine Liste die acht Schritte der Lektion.
+- Unter „Wie die Lektion vorgeht“ sagt ein Satz, dass in jedem Schritt mit Demo zuerst ausprobiert wird, danach erklärt der Text, was der Student gesehen hat, und „Teste dich“ fragt es ab. Darunter nennt eine Liste die neun Schritte der Lektion, Schritt 9 ist der Bezug zum Kurstext.
 
 ### Handgriffe
 
@@ -199,7 +199,7 @@ Reiter: quiz
 
 ### Aufbau der Darstellung
 
-- Ein Satz sagt: vier Fragen zu dieser Lektion, nach dem Klick auf eine Antwort steht darunter, ob sie stimmt und warum.
+- Ein Satz sagt: Nach dem Klick auf eine Antwort steht darunter, ob sie stimmt und warum.
 - Vier Fragen mit je vier Antworten als Knöpfe A bis D:
   - Frage 1: `a & b` für 0101 1100 und 0011 0110. A) 0001 0100, also 20, richtig, B) 126, C) 106, D) 163.
   - Frage 2: `fmt.Println(5 ^ 2)`. A) 25, B) 7, richtig, C) 10, D) Go übersetzt das Programm nicht.

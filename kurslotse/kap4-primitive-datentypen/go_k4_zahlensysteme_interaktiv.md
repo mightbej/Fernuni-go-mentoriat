@@ -129,8 +129,8 @@ Reiter: kurstext
   - 2 Literale in Go, 4.3.1, Seiten 59–61: Hinweis 4.6: Die fehlerhaften Literale _42, 42_, 4__2 und 0_x42 nennt der Kurstext. Die Meldungen des Compilers, die Literale 08 und 0b102 und der Rat, eine Oktalzahl mit 0o zu schreiben, gibt die Lektion dazu.
   - 3 Ausgabe mit Printf, 4.3.2, Seiten 62–63; 4.2, Seiten 53–58: fmt.Printf: Die Werte 78 und 163 und die drei Zeilen mit fmt.Printf stammen aus dem Kurstext. Die Werte 42, 255 und 62 sind eigene Beispiele.
 - Unter „Wo das Thema im Kurstext noch vorkommt“ stehen diese Abschnitte:
-  - Abschnitt 3.3.5, Seiten 33–35, Fußnote 14: Der Wert 10 ließe sich auch als 0b1010 oder 0xA schreiben. Eine Lektion zu diesem Abschnitt gibt es nicht.
-  - Abschnitt 4.2, Seiten 53–58, fmt.Printf: Eine Lektion dazu gibt es noch nicht.
+  - Abschnitt 3.3.5, Seiten 33–35, Fußnote 14: Der Wert 10 ließe sich auch als 0b1010 oder 0xA schreiben. Lektion: Das erste eigene Programm, Schritt 4.
+  - Abschnitt 4.2, Seiten 53–58, fmt.Printf: Lektion: Formatierte Ausgabe mit fmt.Printf.
   - Abschnitt 4.3.3, Seite 63, Literal und Wert: Lektion: Speichermodell, Schritt 2.
 
 ### Handgriffe

@@ -25,7 +25,7 @@ Reiter: worum
 - Oben stehen die zwei Regeln der Kurzschluss-Auswertung für `a && b` und `a || b`.
 - Darunter steht, was sich dadurch am Programm ändert: Eine Division rechts findet nicht statt, ein Funktionsaufruf rechts unterbleibt.
 - Eine Liste nennt zwei frühere Stellen des Kurstexts: Abschnitt 3.3.3 mit dem Typ `bool` und Abschnitt 4.1 mit Operatoren und Ausdrücken.
-- Eine zweite Liste sagt, was die drei Schritte der Seite zeigen.
+- Eine zweite Liste sagt, was die vier Schritte der Seite zeigen; Schritt 4 ist der Bezug zum Kurstext.
 
 ### Handgriffe
 
@@ -137,7 +137,7 @@ Reiter: kurstext
   - 3 Die Funktion, die nicht aufgerufen wird, 4.5.1, Seiten 95–96: Listing 4.2: Listing 4.2 mit true && f() und true || f() stammt aus dem Kurstext. Die übrigen Programme sind für die Lektion gebaut.
 - Unter „Wo das Thema im Kurstext noch vorkommt“ stehen diese Abschnitte:
   - Abschnitt 2.3, Seiten 10–11, Abkürzen: Dort steht das Beispiel a > b ∧ c/d ≥ 0 mit d = 0 zum ersten Mal, ohne Go. Schritt 2 dieser Lektion zeigt es in Go. Eine Lektion zu diesem Teil von Abschnitt 2.3 gibt es nicht.
-  - Abschnitt 3.3.3, Seiten 29–30, bool: Der Typ bool mit den Werten true und false. Eine Lektion zu diesem Abschnitt gibt es nicht.
+  - Abschnitt 3.3.3, Seiten 29–30, bool: Der Typ bool mit den Werten true und false. Lektion: Wahrheitswerte in Go, Schritt 1.
   - Abschnitt 5.5.1, Seiten 129–132, Bedingung: Wo ein Wahrheitswert gebraucht wird. Lektion: if-Anweisung in Go.
 
 ### Handgriffe

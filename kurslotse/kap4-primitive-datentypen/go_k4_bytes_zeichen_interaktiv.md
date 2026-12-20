@@ -46,7 +46,7 @@ Reiter: worum
 
 - Zu sehen ist eine Karte mit Text. Eine Demo gibt es hier nicht.
 - Der Text erklärt `byte` als Alias für `uint8` und wann man im Quelltext `byte` und wann `uint8` schreibt. Das steht in Abschnitt 4.3.6, die HTML-Seite nennt den Abschnitt erst im Reiter „Bezug zum Kurstext“.
-- Unter „Wie die Lektion vorgeht“ sagt ein Satz, dass in jedem Schritt mit Demo zuerst ausprobiert wird, danach erklärt der Text, was der Student gesehen hat, und „Teste dich“ fragt es ab. Darunter nennt eine Liste die acht Schritte der Lektion, darunter Schritt 7 „Quiz“. Ein Satz sagt, dass Schritt 1 bis 4 und 6 dasselbe Byte zeigen.
+- Unter „Wie die Lektion vorgeht“ sagt ein Satz, dass in jedem Schritt mit Demo zuerst ausprobiert wird, danach erklärt der Text, was der Student gesehen hat, und „Teste dich“ fragt es ab. Darunter nennt eine Liste die neun Schritte der Lektion, darunter Schritt 7 „Quiz“ und Schritt 9, den Bezug zum Kurstext; Schritt 8 nennt vier kleine Programme. Ein Satz sagt, dass Schritt 1 bis 4 und 6 dasselbe Byte zeigen.
 
 ### Handgriffe
 
@@ -201,7 +201,7 @@ Reiter: quiz
 
 ### Aufbau der Darstellung
 
-- Ein Satz sagt: vier Fragen zu dieser Lektion, nach dem Klick auf eine Antwort steht darunter, ob sie stimmt und warum.
+- Ein Satz sagt: Nach dem Klick auf eine Antwort steht darunter, ob sie stimmt und warum.
 - Vier Fragen mit je vier Antworten als Knöpfe A bis D:
   - Frage 1: Welchen Wert hat das Byte 0010 0100? A) 36, richtig, B) 18, C) 24, D) 72.
   - Frage 2: Welche Zeile übersetzt Go nicht? Die Zeile steht im Rumpf von main, danach folgt fmt.Println(b). Ohne diesen Zusatz meldete Go bei jeder Zeile „declared and not used: b“. A) `var b byte = 0xff`, B) `var b byte = 0b1_0000_0000`, richtig, weil 256, C) `var b byte = 0o377`, D) `var b byte = 'z'`.
