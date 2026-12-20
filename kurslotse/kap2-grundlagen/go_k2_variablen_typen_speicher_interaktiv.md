@@ -23,7 +23,7 @@ Reiter: worum
 - Der Kasten „Speicherwerk“ ist gelb hervorgehoben, weil die Seite zu Abschnitt 2.2 gehört. Die Kästen lassen sich nicht anklicken.
 - Die Aufteilung in vier Werke geht auf John von Neumann zurück. Der Kurstext nennt den Namen von Neumann nicht.
 - Unter dem Bild steht ein Link auf den Exkurs „Speichern und Rechnen im Rechner“. Dort arbeiten die vier Werke an einer Zuweisung zusammen.
-- Darunter steht, was die vier Schritte der Seite zeigen.
+- Darunter steht, was die fünf Schritte der Seite zeigen; Schritt 5 ist der Bezug zum Kurstext.
 
 ### Handgriffe
 
@@ -198,8 +198,8 @@ Reiter: kurstext
   - 3 Zusammengesetzte Typen, 2.2, Seite 9: Der Vektor und der Datenverbund mit Vorname, Nachname, Adresse und Telefonnummer stammen aus dem Kurstext. Dort ist auch die Adresse ein zusammengesetzter Typ. Die fünf Messwerte und die Werte der Person sind eigene Beispiele.
   - 4 Eine Variable ist Speicherplatz, 2.2, Seiten 9–10; 2.4, Seite 12: Die binären Speicherelemente, das Beschreiben und das Lesen je nach Typ stammen aus Abschnitt 2.2. Die Deklaration mit Name, Typ, Speicherplatz und Anfangswert stammt aus Abschnitt 2.4. Die Variable aus acht Speicherelementen, die Werte 65, 97 und 17 und das Lesen als Zeichen sind eigene Beispiele.
 - Unter „Wo das Thema im Kurstext noch vorkommt“ stehen diese Abschnitte:
-  - Abschnitt 3.3.3, Seiten 29–30, die erste Variable in Go: var tempC float64 in Listing 3.2, mit Typ, Null-Wert und der Konstante nullpunkt. Eine Lektion zu diesem Abschnitt gibt es nicht.
-  - Abschnitt 3.3.5, Seiten 33–35, Zuweisung: Go schreibt die Zuweisung mit =. Lektion: Zuweisungen in Go, Schritt 1.
+  - Abschnitt 3.3.3, Seiten 29–30, die erste Variable in Go: var tempC float64 in Listing 3.2, mit Typ, Null-Wert und der Konstante nullpunkt. Lektion: Das erste eigene Programm, Schritt 3.
+  - Abschnitt 3.3.5, Seiten 33–35, Zuweisung: Go schreibt die Zuweisung mit =. Lektion: Zuweisungen in Go: Überblick, Schritt 1.
   - Abschnitt 4.3.1, Seiten 59–61, Literale: Wie Go ganze Zahlen als Literale schreibt. Lektion: Zahlensysteme in Go, Schritt 2.
   - Abschnitt 4.3.4, Seite 63, Ganzzahl-Typen: Wie viele Bit ein Typ von Go belegt. Lektion: Speichermodell.
   - Abschnitt 4.6.2.2, Seiten 107–108, Konkatenation: Go hängt zwei Strings mit + aneinander. Lektion: Strings in Go, Schritt 4.

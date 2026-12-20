@@ -9,10 +9,10 @@ Für alle Schritte gilt:
 - Jeder Schritt mit Demo hat seit dem Umbau vom 2026-12-09 drei Teile: zuerst „Ausprobieren“ mit der Demo und einer kurzen Einleitung, dann die Unterweisung, zuletzt den blauen Kasten „Teste dich“.
 - Die beiden Operanden eines binären Operators müssen denselben Typ haben, das Ergebnis hat wieder diesen Typ. Ein Integer-Literal nimmt den Typ des anderen Operanden an. Das steht in den Abschnitten 4.1 und 4.3.7.
 - Der Ganzzahlquotient entsteht in Go durch Abschneiden der Nachkommastellen, also in Richtung null, nicht durch Abrunden. Der Rest hat das Vorzeichen des Dividenden, und es gilt a = q * b + r mit |r| < |b|. Das steht in Abschnitt 4.3.7.1.
-- Der Kurstext sagt in Abschnitt 4.3.7.1, dass der Divisor 0 zu einer Fehlermeldung führt, und zeigt in Abschnitt 4.1.2 auf Seite 52 die Meldung `division by zero` des Compilers bei einem konstanten Ausdruck. Go 1.26 meldet bei der Konstante 0 `invalid operation: division by zero`. Dass das Programm bei einer Variable mit dem Wert 0 beim Lauf mit `panic: runtime error: integer divide by zero` abbricht, ergänzt die Lektion. Die Meldungen sind mit Go nachgeprüft.
+- Der Kurstext sagt in Abschnitt 4.3.7.1, dass der Divisor 0 zu einer Fehlermeldung führt, und zeigt in Abschnitt 4.1.2 auf Seite 52 die Meldung `division by zero` des Compilers bei einem konstanten Ausdruck. Go meldet bei der Konstante 0 `invalid operation: division by zero`. Dass das Programm bei einer Variable mit dem Wert 0 beim Lauf mit `panic: runtime error: integer divide by zero` abbricht, ergänzt die Lektion. Die Meldungen sind mit Go nachgeprüft.
 - Der Kurstext nennt für `fmt.Printf` die Verben `%d`, `%b`, `%o`, `%O`, `%x`, `%X`, `%f`, `%v` und `%q`, die Mindestbreite in Abschnitt 4.2.1, das Flag 0 bei `%08b` in Abschnitt 4.3.7.2.1 und `%3v` in Abschnitt 4.3.7.2.2. Die Lektion verwendet nur `%d` und `%v` mit Mindestbreite und Flag 0.
 - Die Schachteln in Schritt 3 sind ein Bild für die Division mit nichtnegativen Zahlen. Sie stehen nicht im Kurstext, und Go kennt sie nicht.
-- Auf der Seite läuft kein Go. Der Browser rechnet. Alle Programme, Ausgaben und Meldungen sind mit Go 1.26.10 nachgeprüft.
+- Auf der Seite läuft kein Go. Der Browser rechnet.
 - Welche Aufgaben die Klausur stellt, ist nicht bekannt. Verbindlich sind der Kurstext und Moodle der FernUniversität.
 
 ## Wo wir stehen
@@ -47,8 +47,7 @@ Reiter: worum
 
 - Zu sehen ist eine Karte mit Text. Eine Demo gibt es hier nicht.
 - Der Text sagt: Die vorige Lektion zeigte die Typen für ganze Zahlen, diese zeigt, wie Go mit ihnen rechnet. Die Division zweier ganzer Zahlen liefert eine ganze Zahl, den Rest liefert ein eigener Operator. Am Ende rechnet der Student Sekunden in Stunden, Minuten und Sekunden um.
-- Unter „Wie die Lektion vorgeht“ sagt ein Satz, dass in jedem Schritt mit Demo zuerst ausprobiert wird, danach erklärt der Text, was der Student gesehen hat, und „Teste dich“ fragt es ab. Darunter nennt eine Liste die sieben Schritte der Lektion.
-- Ein gelber Kasten sagt, dass auf der Seite kein Go läuft.
+- Unter „Wie die Lektion vorgeht“ sagt ein Satz, dass in jedem Schritt mit Demo zuerst ausprobiert wird, danach erklärt der Text, was der Student gesehen hat, und „Teste dich“ fragt es ab. Darunter nennt eine Liste die acht Schritte der Lektion, Schritt 8 ist der Bezug zum Kurstext.
 
 ### Handgriffe
 
@@ -177,7 +176,7 @@ Reiter: quiz
 
 ### Aufbau der Darstellung
 
-- Ein Satz sagt: vier Fragen zu dieser Lektion, nach dem Klick auf eine Antwort steht darunter, ob sie stimmt und warum.
+- Ein Satz sagt: Nach dem Klick auf eine Antwort steht darunter, ob sie stimmt und warum.
 - Vier Fragen mit je vier Antworten als Knöpfe A bis D:
   - Frage 1: `fmt.Println(19 / 4, 19 % 4)`. A) 4 3, richtig, B) 4.75 3, C) 5 -1, D) 4 0.75.
   - Frage 2: Welchen Wert hat `2 + 10 % 4 * 3`? A) 12, B) 0, C) 8, richtig, D) 6.

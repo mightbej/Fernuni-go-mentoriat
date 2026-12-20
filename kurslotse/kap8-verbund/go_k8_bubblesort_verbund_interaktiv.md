@@ -1,25 +1,57 @@
 # Bubblesort auf einem Verbund-Array
 
-Die Seite erklärt die Funktion `bubblesort` aus Listing 8.2 des Kurstexts: Sie sortiert ein Array von Verbünden des Typs `person` aufsteigend nach dem Feld `name`. Die Seite gehört zu Kapitel 8 des Kurstexts, Abschnitt 8.4.2, Seiten 225–226.
+Die Seite ist die Lektion zu Bubblesort im Neuaufbau von Kapitel 8. Sie erklärt das Sortieren aus Abschnitt 8.4.2 des Kurstexts, Seiten 225–226, an einem eigenen Beispiel: Die Funktion `sortiereNachName` sortiert einen Kurs mit zehn Studenten aufsteigend nach dem Feld `name`. Listing 8.2 mit dem Typ `person` und der Funktion `bubblesort` nennt nur der Reiter „Bezug zum Kurstext“.
 
-Die Seite hat sechs Reiter. Sichtbar ist immer nur ein Schritt.
+Die Seite hat acht Reiter: Wo wir stehen, Worum es geht, die Schritte 1 bis 5 und Bezug zum Kurstext als Schritt 6. Sichtbar ist immer nur ein Reiter.
 
 Für alle Schritte gilt:
 
-- Der Typ ist `person` mit den Feldern `name string` und `telefonnummer int`, wie in Listing 8.1.
-- Das Telefonbuch der Seite: `telbuch := [10]person{{"Meier", 4711}, {"Schulz", 1234}, {"Becker", 5522}, {"Wagner", 9081}, {"Arnold", 3310}, {"Koch", 7745}, {"Zimmer", 2063}, {"Fischer", 6398}, {"Lange", 8127}, {"Huber", 4456}}`.
-- Die Funktion: `func bubblesort(a *[10]person)` mit einer äußeren Schleife `for n := len(a); n > 1; n--`, einer inneren Schleife `for i := 0; i < n-1; i++`, dem Vergleich `a[i].name > a[i+1].name` und dem Tausch `a[i], a[i+1] = a[i+1], a[i]`. Der Aufruf lautet `bubblesort(&telbuch)`.
-- `a` ist ein Zeiger auf das Array. `len(a)` liefert auch für einen Zeiger auf ein Array dessen Länge. `a[i]` ist die Kurzschreibweise für `(*a)[i]`, das ist Hinweis 7.4 des Kurstexts.
-- Die Tupel-Zuweisung vertauscht zwei ganze Verbünde. Name und Telefonnummer bleiben zusammen.
-- Das Telefonbuch der Seite braucht 45 Vergleiche und 24 Vertauschungen. Vertauschungen je Durchgang: 6, 6, 5, 4, 2, 1, 0, 0, 0. Nach dem sechsten Durchgang ist das Array sortiert.
-- Sortiert lautet das Telefonbuch: Arnold 3310, Becker 5522, Fischer 6398, Huber 4456, Koch 7745, Lange 8127, Meier 4711, Schulz 1234, Wagner 9081, Zimmer 2063.
-- Go vergleicht zwei Strings Byte für Byte. Großbuchstaben haben kleinere Werte als Kleinbuchstaben. Ein Umlaut belegt zwei Bytes mit Werten über 127.
-- In den Programmierübungen zu Kapitel 6 und 7 heißt das Verfahren „Bubble Sort“ und sortiert ein Array vom Typ `[10]int`. Im Kurstext heißt es „Bubblesort“. Gemeint ist das gleiche Verfahren.
-- Die binäre Suche aus Abschnitt 8.4.1 setzt ein sortiertes Array voraus. Die Lektion „Binäre Suche in einem Verbund-Array“ erklärt sie, mit dem gleichen Telefonbuch in sortierter Form.
-- Auf der Seite läuft kein Go. Der Browser stellt nach, was das Programm tut. Der Student kann keinen eigenen Code eingeben. Alle Ausgaben, Meldungen und Zahlen sind mit Go 1.26 geprüft.
-- Die Seite verwendet keine Slices. Der Kurs arbeitet mit Arrays. `sort.Slice` und das Paket `sort` kommen im Kurs nicht vor.
-- Zu den Aufgaben unter „Zum Weiterdenken“ gibt es auf der Seite keine Lösung. Fragt der Student danach, bekommt er einen Hinweis auf den Weg und nicht das fertige Programm.
+- Der Typ: `type student struct { name string; matrikel int; punkte [6]int }`, wie in der Lektion „Verbund“. Das Feld `punkte` behält bei allen zehn Studenten den Null-Wert. Die Bilder der Seite lassen es weg.
+- Der Kurs vor dem Sortieren: Index 0 Meier 4711, 1 Schulz 1234, 2 Becker 5522, 3 Wagner 9081, 4 Arnold 3310, 5 Koch 7745, 6 Zimmer 2063, 7 Fischer 6398, 8 Lange 8127, 9 Huber 4456. Im Programm steht er als `kurs := [10]student{{name: "Meier", matrikel: 4711}, …}`.
+- Der Kurs nach dem Sortieren: Arnold 3310, Becker 5522, Fischer 6398, Huber 4456, Koch 7745, Lange 8127, Meier 4711, Schulz 1234, Wagner 9081, Zimmer 2063. Das ist der Kurs der Lektion „Binäre Suche in einem Verbund-Array“.
+- Die Funktion, mit den Zeilennummern der Seite:
+  - 1: `func sortiereNachName(kurs *[10]student) {`
+  - 2: `for n := len(kurs); n > 1; n-- {`
+  - 3: `for i := 0; i < n-1; i++ {`
+  - 4: `if kurs[i].name > kurs[i+1].name {`
+  - 5: `kurs[i], kurs[i+1] = kurs[i+1], kurs[i]`
+  - 6 bis 9: die schließenden Klammern
+- Der Aufruf lautet `sortiereNachName(&kurs)`. Der Parameter `kurs` ist ein Zeiger auf das Array von `main`. Er heißt wie die Variable in `main`, ist aber eine eigene Variable mit dem Typ `*[10]student`. `kurs[i].name` ist die Kurzschreibweise für `(*kurs)[i].name`. `len(kurs)` liefert für den Zeiger die Länge des Arrays, 10.
+- Die Tupel-Zuweisung in Zeile 5 vertauscht zwei ganze Verbünde. Name, Matrikelnummer und Punktzahlen bleiben zusammen.
+- Gezählt: 45 Vergleiche und 24 Vertauschungen. Die Vertauschungen je Durchgang: 6, 6, 5, 4, 2, 1, 0, 0, 0. Nach dem sechsten Durchgang ist das Array sortiert, die letzten drei Durchgänge vertauschen nichts.
+- Der erste Durchgang im Einzelnen: i = 0 Meier und Schulz, kein Tausch. i = 1 Schulz und Becker, Tausch. i = 2 Schulz und Wagner, kein Tausch. i = 3 Wagner und Arnold, Tausch. i = 4 Wagner und Koch, Tausch. i = 5 Wagner und Zimmer, kein Tausch. i = 6 Zimmer und Fischer, Tausch. i = 7 Zimmer und Lange, Tausch. i = 8 Zimmer und Huber, Tausch.
+- An ihren Platz kommen der Reihe nach: Zimmer (Index 9), Wagner (8), Schulz (7), Meier (6), Lange (5), Koch (4), Huber (3), Fischer (2), Becker (1) und damit Arnold (0).
+- Go vergleicht zwei Strings Byte für Byte. Großbuchstaben haben die Werte 65 bis 90, Kleinbuchstaben 97 bis 122, ein Umlaut belegt zwei Bytes, das erste hat den Wert 195. Die zehn Namen haben einen großen Anfangsbuchstaben und keine Umlaute, die Reihenfolge von Go ist deshalb die alphabetische.
+- Zwei Verbünde lassen sich nicht mit `>` oder `<` vergleichen. Die Meldung von Go: `invalid operation: kurs[0] > kurs[1] (operator > not defined on struct)`.
+- Die Rahmen neben dem Programm in Schritt 3 sind das Modell aus Schritt 1 der Lektion „Funktionen“. Der Rechner zeichnet keine Rahmen, er hält aber für jeden Aufruf Speicherplatz bereit. Adressen und Zellen des Hauptspeichers zeigt diese Lektion nicht.
+- Die Schreibweise O(n²) steht nicht im Kurstext. Dort heißt die Laufzeit „quadratisch“.
+- Die Schritte 1 bis 4 haben drei Teile: zuerst „Ausprobieren“ mit der Demo, dann die Unterweisung, zuletzt der blaue Kasten „Teste dich“ mit zwei oder drei Fragen und aufklappbarer Auflösung.
+- Auf der Seite läuft kein Go. Der Browser stellt nach, was das Programm tut. Die Demos lassen `package main`, `import "fmt"` und die Deklaration des Typs `student` weg und deuten das Literal des Arrays nur an.
+- Die Seite verwendet keine Slices. Der Kurs arbeitet mit Arrays.
+- Zu den Vorschlägen in „Selbst ausprobieren“ gibt es auf der Seite keine Lösung. Fragt der Student danach, bekommt er einen Hinweis auf den Weg und nicht das fertige Programm.
 - Welche Aufgaben die Klausur stellt, ist nicht bekannt. Verbindlich sind der Kurstext und Moodle der FernUniversität.
+
+## Wo wir stehen
+
+Reiter: stand
+
+### Aufbau der Darstellung
+
+- Ein Absatz verweist auf die Programmierübung „Bubble Sort mit Zeigern“ und die Lektion „Verbund“. Diese Lektion bringt beides zusammen.
+- Ein blauer Kasten „Was du schon kennst“ mit drei Fragen, jede mit aufklappbarer Auflösung:
+  - Wie viele Paare vergleicht der erste Durchgang von Bubble Sort bei zehn Zahlen, und welche Zahl steht danach an ihrem Platz? Neun Paare, die größte Zahl steht am Index 9. Link auf die Programmierübung „Sortieren mit Bubble Sort“.
+  - Warum ist das Array von `main` nach `swap(&a, 3)` verändert, obwohl `swap(pa *[10]int, i int)` keinen Rückgabewert hat? `pa` enthält die Adresse des Arrays, eine Kopie gibt es nicht. Link auf die Programmierübung „Bubble Sort mit Zeigern“.
+  - Was vertauscht `kurs[0], kurs[1] = kurs[1], kurs[0]`? Zwei ganze Verbünde. Link auf Schritt 4 der Lektion „Verbund“.
+
+### Handgriffe
+
+- Die Auflösungen aufklappen und den Links folgen.
+- In diesem Reiter lässt sich nichts ausprobieren.
+
+### Abschnitte des Kurstexts
+
+- 7.3
+- 8.2.3
 
 ## Worum es geht
 
@@ -27,19 +59,20 @@ Reiter: worum
 
 ### Aufbau der Darstellung
 
-- Zu sehen ist eine Karte mit Text. Eine Demo gibt es hier nicht.
-- Der Text nennt den Anlass: Die binäre Suche braucht ein sortiertes Array. Das Wort „binäre Suche“ verlinkt die Lektion „Binäre Suche in einem Verbund-Array“.
-- Unter „Was dazugehört“ stehen Links auf die Programmierübungen „Sortieren mit Bubble Sort“ und „Bubble Sort mit Zeigern“, auf die Lektionen „Verbund-Variablen und Feld-Variablen“, „Zeiger in Go“ und „Strings: Bytes und Zeichen“ und auf den Exkurs „Das Kopier-Problem“.
+- Zu sehen ist eine Karte mit Text und einem festen Codeblock. Eine Demo gibt es hier nicht.
+- Der Text nennt den Anlass: Die binäre Suche setzt ein sortiertes Array voraus. Neu gegenüber den Programmierübungen zu Kapitel 6 und 7 ist, dass ein Element ein Verbund ist und nur ein Feld verglichen wird.
+- Der Codeblock zeigt den Typ `student` und den Kurs vor dem Sortieren.
+- Ein Absatz sagt, dass das Feld `punkte` den Null-Wert behält und die Bilder es weglassen.
+- Eine Liste nennt die sechs Schritte der Lektion, Schritt 6 ist der Bezug zum Kurstext.
 
 ### Handgriffe
 
-- Mit den Reitern oben oder mit „Weiter zu Schritt 1“ zu einem anderen Schritt wechseln.
 - In diesem Schritt lässt sich nichts ausprobieren.
 
 ### Abschnitte des Kurstexts
 
-- 8.4.2
 - 8.4.1
+- 8.4.2
 
 ## Schritt 1: Namen vergleichen
 
@@ -47,26 +80,26 @@ Reiter: vergleich
 
 ### Aufbau der Darstellung
 
-- Oben steht ein blauer Kasten „Erst vorhersagen, dann ausprobieren“ mit einer Frage und einer aufklappbaren „Auflösung“.
-- Ein Codeblock zeigt den Typ `person` und das Telefonbuch mit zehn Einträgen.
-- Fünf Knöpfe wählen einen Vergleich. Darunter stehen die Ausgabe oder die Meldung des Compilers und ein Kasten mit einem Satz.
-- Vergleich 1: `"Meier" > "Becker"` ist `true`, M hat den Wert 77, B den Wert 66.
-- Vergleich 2: `"Mai" > "Maier"` ist `false`, der kürzere String ist der kleinere.
-- Vergleich 3: `"meier" > "Zimmer"` ist `true`, m hat den Wert 109, Z den Wert 90.
-- Vergleich 4: `"Müller" > "Muster"` ist `true`, das ü belegt die Bytes 195 und 188, u hat den Wert 117.
-- Vergleich 5: `telbuch[0] > telbuch[1]` übersetzt Go nicht. Die Meldung: `invalid operation: telbuch[0] > telbuch[1] (operator > not defined on struct)`. Verbünde lassen sich mit `==` und `!=` vergleichen, nicht mit `>` oder `<`.
-- Ein gelber Kasten sagt: „Alphabetisch“ stimmt, solange alle Namen gleich geschrieben sind, mit großem Anfangsbuchstaben und ohne Umlaute.
+- Oben steht „Ausprobieren: fünf Vergleiche“. Fünf Knöpfe untereinander zeigen je eine Zeile:
+  - `fmt.Println("Meier" > "Becker")` gibt `true` aus. M hat den Wert 77, B den Wert 66.
+  - `fmt.Println("Mai" > "Maier")` gibt `false` aus. Der kürzere String ist der kleinere.
+  - `fmt.Println("meier" > "Zimmer")` gibt `true` aus. m hat den Wert 109, Z den Wert 90.
+  - `fmt.Println("Müller" > "Muster")` gibt `true` aus. Das ü belegt zwei Bytes mit den Werten 195 und 188, u hat den Wert 117.
+  - `fmt.Println(kurs[0] > kurs[1])` übersetzt Go nicht. Die Meldung: `invalid operation: kurs[0] > kurs[1] (operator > not defined on struct)`.
+- Unter den Knöpfen stehen die Ausgabe oder Meldung und ein Kasten mit der Erklärung.
+- Die Unterweisung: „Byte für Byte“ mit den Werten der Buchstaben. „Verbünde haben keine Reihenfolge“: Das Programm nennt das Feld, nach dem es ordnet, `kurs[0].name > kurs[1].name`.
+- Ein gelber Kasten sagt, dass die Reihenfolge im Kurstext „alphabetisch“ heißt und das für gleich geschriebene Namen ohne Umlaute stimmt.
+- „Teste dich“ hat drei Fragen: `"Koch" > "Kohl"` (`false`, c hat den Wert 99, h den Wert 104), `"Lang" > "Lange"` (`false`), wo Öztürk nach dem Sortieren steht (am Ende, hinter Zimmer).
 
 ### Handgriffe
 
-- Einen der fünf Vergleiche wählen.
-- Die „Auflösung“ aufklappen.
-- Einen eigenen Vergleich kann der Student nicht eingeben.
+- Eine der fünf festen Zeilen wählen.
+- Eine eigene Zeile lässt sich hier nicht eingeben, das geht in Schritt 5.
 
 ### Abschnitte des Kurstexts
 
+- 4.5.2
 - 8.4.2
-- 4.6
 
 ## Schritt 2: Die Funktion
 
@@ -74,22 +107,23 @@ Reiter: funktion
 
 ### Aufbau der Darstellung
 
-- Oben steht ein blauer Kasten mit einer Frage und einer aufklappbaren „Auflösung“.
-- Ein Codeblock zeigt `bubblesort` aus Listing 8.2, unverändert.
-- Eine Liste erklärt sechs Stellen: den Parameter `a *[10]person`, `len(a)`, `a[i].name`, die innere Schleife, die äußere Schleife und die Tupel-Zuweisung.
-- `n` ist die Zahl der Elemente, die noch zu sortieren sind. Nach jedem Durchgang steht ein weiteres Element an seinem Platz.
-- Ein gelber Kasten sagt, was ohne Verbünde wäre: zwei Arrays, eines für Namen und eines für Nummern, und bei jedem Tausch zwei Vertauschungen.
-- Eine Demo gibt es hier nicht.
+- Oben steht „Ausprobieren: die Teile der Funktion“. Fünf Knöpfe wählen einen Teil: „Der Parameter“ (Zeile 1), „Die äußere Schleife“ (Zeilen 2 und 8), „Die innere Schleife“ (Zeilen 3 und 7), „Der Vergleich“ (Zeilen 4 und 6), „Die Vertauschung“ (Zeile 5).
+- Darunter steht die Funktion mit Zeilennummern. Die Zeilen des gewählten Teils sind gelb.
+- Ein Feld nennt zwei Angaben zum Teil, ein Kasten erklärt ihn in einigen Sätzen.
+- Die Unterweisung: „Ein Zeiger auf das Array“ mit dem Aufruf, der Kurzschreibweise und `len(kurs)`. „Zwei Schleifen“: Die innere Schleife ist ein Durchgang, die äußere zählt in `n`, wie viele Elemente noch zu sortieren sind. „Ein Feld vergleichen, den ganzen Verbund vertauschen“.
+- Ein gelber Kasten sagt, was ohne Verbünde nötig wäre: mehrere Arrays, in denen das Programm bei jedem Tausch gleichzeitig vertauschen müsste. Der Hinweis steht auch im Kurstext, auf Seite 226.
+- „Teste dich“ hat drei Fragen: welche Paare die innere Schleife bei `n` gleich 4 vergleicht (0 und 1, 1 und 2, 2 und 3), was mit dem Parameter `kurs [10]student` statt `*[10]student` nach dem Aufruf im Array von `main` stünde (das unsortierte Array, die Funktion sortierte nur eine Kopie), was geschieht, wenn in Zeile 4 `matrikel` statt `name` steht (die Funktion sortiert nach der Matrikelnummer).
 
 ### Handgriffe
 
-- Die „Auflösung“ aufklappen.
-- In diesem Schritt lässt sich nichts ausprobieren.
+- Einen der fünf Teile wählen.
+- Ein Eingabefeld gibt es nicht.
 
 ### Abschnitte des Kurstexts
 
 - 8.4.2
 - 7.4
+- 8.2.3
 
 ## Schritt 3: Durchgang für Durchgang
 
@@ -97,22 +131,19 @@ Reiter: durchgang
 
 ### Aufbau der Darstellung
 
-- Oben steht ein blauer Kasten mit einer Frage und einer aufklappbaren „Auflösung“.
-- Die Demo zeigt die neun Zeilen der Funktion `bubblesort`.
-- Darunter stehen die drei Knöpfe „nächste Anweisung“, „eine Anweisung zurück“ und „von vorn“, Rahmen für `main` und `bubblesort`, der Hauptspeicher und ein Kasten mit einem Satz. Eine Ausgabe gibt es nicht.
-- Ein Element des Arrays steht im Bild als `{Name Telefonnummer}`, zum Beispiel `{Meier 4711}`.
-- Im Rahmen von `bubblesort` steht kein Array. Dort stehen der Zeiger `a` mit dem Wert „Adresse von telbuch“ und die Variablen `n` und `i`.
-- Im Hauptspeicher: `telbuch` ab Zelle 100, `a` in den Zellen 400 bis 407 mit dem Inhalt 100, `n` ab 408, `i` ab 416. Die Adressen sind erfunden. Wie viele Zellen ein `string` belegt, sagt die Seite nicht.
-- Die Demo hat 21 Schritte: den Aufruf, den Beginn der äußeren Schleife, neun Vergleiche des ersten Durchgangs, das Ende des ersten Durchgangs, je einen Schritt für die acht weiteren Durchgänge und die Rückkehr.
-- Der erste Durchgang: kein Tausch bei i = 0, 2 und 5, Tausch bei i = 1, 3, 4, 6, 7 und 8. Danach steht Zimmer am Index 9.
-- Der Kasten nennt nach jedem Schritt die Zahl der Vergleiche und Vertauschungen bisher. Am Ende sind es 45 und 24.
-- Grün sind die zwei Elemente des letzten Vergleichs oder, nach einem ganzen Durchgang, die Elemente an ihrem endgültigen Platz.
+- Oben steht „Ausprobieren: den Kurs sortieren“. Ein Streifen zeigt das Array `kurs` von `main`: je Student den Index, den Namen und die Matrikelnummer. Gelb sind die zwei Studenten des letzten Vergleichs, unter ihnen stehen „i“ und „i+1“. Grün sind die Studenten an ihrem endgültigen Platz.
+- Die Demo zeigt links ein Programm mit 15 Zeilen: in Zeile 1 bis 9 `sortiereNachName`, in Zeile 11 bis 15 `main`. `main` legt in Zeile 12 den Kurs an, ruft in Zeile 13 `sortiereNachName(&kurs)` auf und gibt in Zeile 14 `kurs[0].name` und `kurs[9].name` aus. Die Ausgabe: `Arnold Zimmer`.
+- Rechts stehen die Knöpfe „Nächster Schritt“, „Einen Schritt zurück“ und „Von vorn“, darunter die Rahmen, ein Kasten mit einem Satz zur Zeile, ein Feld mit „Vergleiche bisher“ und „Vertauschungen bisher“ und die Ausgabe.
+- Die Rahmen: `main` mit `kurs` („zehn Studenten“), `sortiereNachName` mit dem Zeiger `kurs` („Adresse des Arrays“), `n` und im ersten Durchgang `i`. Im Rahmen der Funktion steht kein Array. Nach dem Ende der Funktion ist ihr Rahmen gestrichelt.
+- Gelb ist die Zeile, die das Programm gerade ausführt. Ein grüner Strich zeigt eine Zeile, die schon gelaufen ist. Ein blauer Strich zeigt Zeile 13, in der `main` auf das Ende des Aufrufs wartet. Hinter der Zeile steht ein Schild: „Aufruf“, „vertauscht“, „Bedingung: false“, „ganzer Durchgang“ oder „zurück zu Zeile 13“.
+- Die Demo hat 25 Schritte: der Beginn von `main`, das Anlegen des Kurses, der Aufruf, `n` bekommt 10, die neun Vergleiche des ersten Durchgangs einzeln, das Ende des ersten Durchgangs, je ein Schritt für die Durchgänge mit `n` von 9 bis 2, das Ende der Funktion, die Ausgabe und das Ende von `main`.
+- Die Unterweisung: „Das Array gibt es nur einmal“ mit dem Rückverweis auf das Modell der Lektion „Funktionen“. „Was ein Durchgang erreicht“: Jeder Durchgang bringt den größten der übrigen Namen an seinen Platz. Der Kurs ist schon nach dem sechsten Durchgang sortiert, die Funktion bemerkt das nicht.
+- „Teste dich“ hat drei Fragen: wie oft der erste Durchgang bei Wolf, Adam, Berg vertauscht (zweimal, danach Adam, Berg, Wolf), warum der zweite Durchgang den letzten Index nicht mehr vergleicht, wie viele Arrays vom Typ `[10]student` es während `sortiereNachName(&kurs2)` gibt (zwei, `kurs` und `kurs2` im Rahmen von `main`).
 
 ### Handgriffe
 
-- „nächste Anweisung“, „eine Anweisung zurück“ oder „von vorn“ wählen.
-- Die „Auflösung“ aufklappen.
-- Das Telefonbuch lässt sich nicht ändern.
+- „Nächster Schritt“, „Einen Schritt zurück“ oder „Von vorn“ wählen.
+- Das Programm und der Kurs lassen sich hier nicht ändern, das geht in Schritt 5.
 
 ### Abschnitte des Kurstexts
 
@@ -125,20 +156,16 @@ Reiter: aufwand
 
 ### Aufbau der Darstellung
 
-- Oben steht ein blauer Kasten mit einer Frage und einer aufklappbaren „Auflösung“.
-- Der Text nennt die Formel: (n − 1) + (n − 2) + … + 1 = n · (n − 1) / 2 Vergleiche.
-- Eine Tabelle nennt 45 Vergleiche für 10 Elemente, 4950 für 100 und 499500 für 1000.
-- Bubblesort hat quadratische Laufzeit. Die Zahl der Vertauschungen kann im ungünstigsten Fall genauso groß werden.
-- Unter „Zum Weiterdenken“ stehen drei Aufgaben ohne Lösung: den Abbruch einbauen, wenn ein Durchgang ohne Vertauschung bleibt, nach dem Feld `telefonnummer` sortieren, absteigend sortieren. Die erste ist die Übungsaufgabe des Kurstexts.
-- Zur ersten Aufgabe: Der Weg führt über eine Variable vom Typ `bool`, die sich merkt, ob im Durchgang vertauscht wurde. Mit dem Abbruch läuft nach dem sechsten Durchgang noch der siebte, er bleibt ohne Vertauschung. Der achte und der neunte Durchgang entfallen, das spart 3 von 45 Vergleichen.
-- Zur zweiten Aufgabe: Es ändert sich nur der Vergleich, `a[i].telefonnummer > a[i+1].telefonnummer`.
-- Zur dritten Aufgabe: Das Zeichen `>` im Vergleich entscheidet.
-- Eine Demo gibt es hier nicht.
-- Am Ende des Schritts unter „Nächste Schritte“ stehen Links auf die Programmierübung „Ein Telefonbuch als Verbund-Array“, auf die Lektion „Verkettete Listen in Go“ und auf die vier Programmierübungen der Reihe Bubble Sort.
+- Oben steht „Ausprobieren: die Tabelle lesen“. Die Tabelle nennt die Zahl der Vergleiche: 10 Elemente 45, 20 Elemente 190, 100 Elemente 4.950, 1.000 Elemente 499.500.
+- „Die Formel“: Der erste Durchgang vergleicht n − 1 Paare, der zweite n − 2, der letzte eines, zusammen n · (n − 1) / 2. Das Beispiel: 10 · 9 / 2 = 45.
+- „Quadratische Laufzeit“: Doppelt so viele Elemente brauchen rund viermal so viele Vergleiche. Die Zahl der Vertauschungen kann im ungünstigsten Fall genauso groß werden, der Kurs aus Schritt 3 braucht 24.
+- „Sortieren und Suchen“: Die binäre Suche braucht für tausend sortierte Elemente höchstens zehn Blicke, das Sortieren davor fast eine halbe Million Vergleiche. Es lohnt sich, wenn ein Programm einmal sortiert und oft sucht. Ein Link führt zum Exkurs „Wie die Laufzeit mit der Datenmenge wächst“.
+- „Teste dich“ hat zwei Fragen: Vergleiche bei fünf Elementen (zehn), Vergleiche und Vertauschungen bei einem schon sortierten Array mit zehn Elementen (45 und keine).
+- Eine Demo zum Klicken gibt es hier nicht.
 
 ### Handgriffe
 
-- Die „Auflösung“ aufklappen. Den Links folgen.
+- Die Auflösungen aufklappen. Den Links folgen.
 - In diesem Schritt lässt sich nichts ausprobieren.
 
 ### Abschnitte des Kurstexts
@@ -146,7 +173,35 @@ Reiter: aufwand
 - 8.4.2
 - 8.4.1
 
-## Schritt 5: Bezug zum Kurstext
+## Schritt 5: Selbst ausprobieren
+
+Unten führt „Weiter zu Schritt 6“ zum Bezug zum Kurstext.
+
+Reiter: ausprobieren
+
+### Aufbau der Darstellung
+
+- Ein Editor mit zwei Programmen, die der Student ändert und ausführt. Zum Ausführen braucht er den Editorlotsen oder kopiert das Programm in seine Go-Installation.
+  - „Kurs sortieren“: der Typ `student`, `sortiereNachName` und `main` mit dem unsortierten Kurs. `main` gibt nach dem Sortieren in einer Schleife je Student Name und Matrikelnummer aus, zehn Zeilen von `Arnold 3310` bis `Zimmer 2063`.
+  - „Vergleiche zählen“: `sortiereNachName` zählt in `vergleiche` und `vertauschungen` und gibt am Ende `45 Vergleiche, 24 Vertauschungen` aus. `main` gibt danach `Arnold Zimmer` aus.
+- Fünf Vorschläge: den Abbruch einbauen, nach dem Feld `matrikel` sortieren, absteigend sortieren, die Funktion zweimal aufrufen, in Zeile 4 `kurs[i] > kurs[i+1]` schreiben und die Meldung lesen.
+- Zum Abbruch: Im Kurstext ist das eine Übungsaufgabe. Kommt in einem Durchgang keine Vertauschung vor, kann die äußere Schleife enden. Bei diesem Kurs laufen dann sieben Durchgänge mit 42 Vergleichen, das spart 3 von 45. Der siebte Durchgang ist der erste ohne Vertauschung. Der Kurslotse gibt Hinweise auf den Weg, etwa eine Variable vom Typ `bool`, und schreibt das Programm nicht hin.
+- Zum anderen Feld: Es ändert sich nur der Vergleich in Zeile 4. Zu absteigend: Aus `>` wird `<`.
+- Zum zweiten Aufruf: Er gibt `45 Vergleiche, 0 Vertauschungen` aus.
+- Unter „Nächste Schritte“ stehen Links auf die Lektion „Binäre Suche in einem Verbund-Array“, auf die Programmierübung „Ein Telefonbuch als Verbund-Array“, als Ausblick auf Kapitel 9 auf die Lektion „Verkettete Listen“ und auf die Reihe zu Bubble Sort in Kapitel 6 und 7.
+
+### Handgriffe
+
+- Ein Programm wählen, ändern, ausführen und zurücksetzen.
+- Die Lektion speichert keine Eingaben.
+
+### Abschnitte des Kurstexts
+
+- 8.4.2
+- 8.4.1
+- 9.2
+
+## Schritt 6: Bezug zum Kurstext
 
 Reiter: kurstext
 
@@ -154,19 +209,16 @@ Reiter: kurstext
 
 - Zu sehen ist eine Karte mit Text. Eine Demo gibt es hier nicht.
 - Eine Tabelle hat je Schritt eine Zeile. Die Spalten: Schritt, Abschnitt im Kurstext mit gedruckten Seiten, was aus dem Kurstext stammt, was nicht im Kurstext steht.
-  - 1 Namen vergleichen, 8.4.1 und 8.4.2, Seiten 221–226: Der Typ person stammt aus Listing 8.1. Die zehn Einträge und die fünf Vergleiche sind eigene Beispiele, geprüft mit Go 1.26.
-  - 2 Die Funktion, 8.4.2, Seite 226: Listing 8.2: Listing 8.2 stammt unverändert aus dem Kurstext. Die Lektion gibt nichts dazu.
-  - 3 Durchgang für Durchgang, 8.4.2, Seite 226: Listing 8.2: Die Funktion aus Listing 8.2 stammt aus dem Kurstext. Die Zahl der Vergleiche und der Vertauschungen ist mit Go 1.26 gezählt. Die Adressen gehören zum Modell der Lektion.
-  - 4 Aufwand, 8.4.2, Seiten 225–226: Die Formel, die quadratische Laufzeit und die Übungsaufgabe zum Abbruch stehen im Kurstext. Die Tabelle und die zwei weiteren Aufgaben sind ergänzt.
-- Unter „Wo das Thema im Kurstext noch vorkommt“ stehen diese Abschnitte:
-  - Kapitel 6, Seiten 151–162, Bubble Sort auf einem Array aus Zahlen: Lektion: Sortieren mit Bubble Sort.
-  - Abschnitt 7.3, Seiten 171–172, Zeiger auf ein Array: Lektion: Bubble Sort mit Zeigern.
-  - Abschnitt 4.5.2, Seiten 96–98, Strings vergleichen: Lektion: Logische Operatoren und Vergleiche in Go, Schritt 2.
-  - Ohne Abschnitt im Kurstext, Laufzeit: Wie die Zahl der Schritte mit der Datenmenge wächst, zeigt der Exkurs Wie die Laufzeit mit der Datenmenge wächst.
+  - Wo wir stehen und Worum es geht: 8.4.1 und 8.4.2, Seiten 221–226, dazu Kapitel 6, Seiten 151–162, und 7.3, Seiten 171–172.
+  - 1 Namen vergleichen: 8.4.2, Seiten 225–226, und 4.5.2, Seiten 96–98. Die fünf Vergleiche sind eigene Beispiele.
+  - 2 Die Funktion: 8.4.2, Seite 226, Listing 8.2. Die zwei Schleifen, der Vergleich des Felds `name` und die Tupel-Zuweisung stammen aus Listing 8.2. Dort heißt die Funktion `bubblesort`, ihr Parameter `a` und der Typ `person` mit den Feldern `name` und `telefonnummer`.
+  - 3 Durchgang für Durchgang: 8.4.2, Seite 226. Der Einzelschritt mit Rahmen und Streifen ist ergänzt.
+  - 4 Aufwand: 8.4.2, Seiten 225–226. Die Formel und die quadratische Laufzeit stehen im Kurstext, die Tabelle ist ergänzt.
+  - 5 Selbst ausprobieren: Die Übungsaufgabe zum Abbruch steht im Kurstext, die Programme sind eigene Beispiele.
+- Unter „Wo das Thema im Kurstext noch vorkommt“ stehen: Kapitel 6 mit der Programmierübung „Sortieren mit Bubble Sort“, Abschnitt 7.3 mit der Programmierübung „Bubble Sort mit Zeigern“, Abschnitt 4.5.2 mit der Lektion „Logische Operatoren und Vergleiche in Go“, Abschnitt 8.4.1 mit der Lektion „Binäre Suche in einem Verbund-Array“ und der Exkurs „Wie die Laufzeit mit der Datenmenge wächst“.
 
 ### Handgriffe
 
-- Mit den Reitern oben oder mit „Zurück zu Schritt 4“ zu einem anderen Schritt wechseln.
 - In diesem Schritt lässt sich nichts ausprobieren.
 
 ### Abschnitte des Kurstexts

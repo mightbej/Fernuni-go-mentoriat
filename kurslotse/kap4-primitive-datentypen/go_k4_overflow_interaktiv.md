@@ -13,7 +13,7 @@ Für alle Schritte gilt:
 - Bei einem Typ mit Vorzeichen werden die verbliebenen Bits im Zweierkomplement gelesen. Das linke Bit zählt bei `int8` −128.
 - Der Typ eines Ergebnisses folgt aus den Operanden. `f + 80` hat den Typ von `f`. Wohin das Ergebnis geht, spielt keine Rolle.
 - Die Typen `uint8` und `int8` dienen nur dem Nachrechnen. In der Praxis steht meist `int`.
-- Auf der Seite läuft kein Go. Der Browser rechnet nach den Regeln von Go. Alle Programmzeilen und die Meldung des Compilers sind mit Go 1.26 nachgeprüft.
+- Auf der Seite läuft kein Go. Der Browser rechnet nach den Regeln von Go.
 - Schritt 2, 3 und 4 beginnen mit einem blauen Kasten mit Fragen. Unter jeder Frage steht eine aufklappbare „Auflösung“. Die Antwort ist verdeckt, bis der Student sie aufklappt.
 - Welche Aufgaben die Klausur stellt, ist nicht bekannt. Verbindlich sind der Kurstext und Moodle der FernUniversität.
 
@@ -166,7 +166,7 @@ Reiter: vorbeugen
 - Der Teil „Gefährdete Stellen erkennen“ nennt drei Stellen: das Produkt großer Zahlen, große Zwischenergebnisse wie die Summe für einen Durchschnitt und Ausdrücke aus mehreren Variablen.
 - Der Teil „Vor der Rechnung prüfen“ zeigt ein Programm: `var a, b int8 = 120, 20`, dann `if a > math.MaxInt8-b`. Ist die Bedingung wahr, gibt das Programm „Die Summe passt nicht in int8.“ aus, sonst `a + b`. Mit 120 und 20 erscheint die Meldung. Mit 100 und 20 erscheint 120.
 - Die Bedingung stellt `a + b > 127` so um, dass nichts überlaufen kann. Sie gilt für ein positives `b`. `math.MaxInt8` ist die Konstante 127.
-- Ein gelber Kasten sagt: Im Kurstext steht nur, dass man vor der Addition prüfen kann. Das Programm ist eine Ergänzung des Mentors.
+- Ein gelber Kasten sagt: Im Kurstext steht nur, dass man vor der Addition prüfen kann. Wie die Prüfung als Programm aussieht, ergänzt die Lektion.
 - Der Teil „Wenn kein Typ reicht“ nennt das Paket `math/big` aus dem Expertenwissen 4.15.
 - Am Ende des Schritts unter „Nächste Schritte“ steht ein Link auf die Seite „Funktionen in Go“ zu Kapitel 7. Dort wird aus der Prüfung die Funktion `safeAdd(a, b int32) (int32, error)`, die die Summe und einen Fehler zurückgibt.
 

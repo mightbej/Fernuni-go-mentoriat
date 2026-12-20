@@ -1,6 +1,7 @@
 // Von der verketteten Liste zur Blockchain
 //
-// Das Programm gehört zur Lektion „Von der verketteten Liste zur Blockchain“
+// Das Programm gehört zu den Lektionen „Blockchain: eine verkettete Liste mit
+// Fingerabdruck“ und „Vertiefung: Blockchain in Go“
 // im Mentoriat Imperative Programmierung. Es ist ein Modell: kein echtes Geld
 // und keine echte Blockchain. Es verwendet nur, was im Kurstext vorkommt:
 // Verbünde, Arrays, Zeiger, Funktionen mit zwei Rückgabewerten, uint32 und

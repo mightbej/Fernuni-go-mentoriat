@@ -13,7 +13,7 @@ Für alle Schritte gilt:
 - Bindungsstärken nach Abschnitt 4.1: `&`, `&^`, `<<` und `>>` binden so stark wie `*` und `/`, `|` und `^` so stark wie `+` und `-`. Gleich starke Operatoren wertet Go von links aus. Deshalb ist `b &^ 1<<5` dasselbe wie `(b &^ 1) << 5`, während `b | 1<<5` dasselbe ist wie `b | (1 << 5)`.
 - Jeder Schritt 1 bis 5 hat drei Teile: seit dem Umbau vom 2026-12-09 zuerst „Ausprobieren“ mit der Demo und einer kurzen Einleitung, dann die Unterweisung, zuletzt der blaue Kasten „Teste dich“ mit zwei Fragen und aufklappbarer Auflösung. Die Fragen nehmen andere Werte als Unterweisung und Demo.
 - Über den Kurstext hinaus zeigt die Lektion die Wahrheitstafel, das Wort „Maske“ für ein Bitmuster, das Umschalten mit `^`, das Prüfen eines Bits mit `&` und `!= 0` und das Beispiel, dass `'A'` und `'a'` sich nur in Bit 5 unterscheiden. Die arithmetische Verschiebung bei Typen mit Vorzeichen zeigt die Seite nicht, sie verweist dafür auf die Lektion „Bitverschiebung“.
-- Auf der Seite läuft kein Go. Der Browser rechnet. Alle Programme, Ausgaben und Meldungen sind mit Go 1.26 nachgeprüft.
+- Auf der Seite läuft kein Go. Der Browser rechnet.
 - Welche Aufgaben die Klausur stellt, ist nicht bekannt. Verbindlich sind der Kurstext und Moodle der FernUniversität.
 
 ## Wo wir stehen
@@ -48,8 +48,7 @@ Reiter: worum
 - Zu sehen ist eine Karte mit Text. Eine Demo gibt es hier nicht.
 - Der Text erklärt, wozu man einzelne Bits braucht: Ein Byte kann acht Schalter speichern, und ein Programm soll einen davon einschalten, ohne die anderen zu verändern.
 - Eine Tabelle nennt die sieben Operatoren mit Name: `a & b` AND, `a | b` OR, `a ^ b` XOR, `a &^ b` AND NOT oder bit-clear, `^a` NOT, `a << n` und `a >> n`.
-- Unter „Wie die Lektion vorgeht“ sagt ein Satz, dass in jedem Schritt mit Demo zuerst ausprobiert wird, danach erklärt der Text, was der Student gesehen hat, und „Teste dich“ fragt es ab. Darunter nennt eine Liste die acht Schritte der Lektion.
-- Ein gelber Kasten sagt, dass auf der Seite kein Go läuft.
+- Unter „Wie die Lektion vorgeht“ sagt ein Satz, dass in jedem Schritt mit Demo zuerst ausprobiert wird, danach erklärt der Text, was der Student gesehen hat, und „Teste dich“ fragt es ab. Darunter nennt eine Liste die neun Schritte der Lektion, Schritt 9 ist der Bezug zum Kurstext.
 
 ### Handgriffe
 
@@ -200,7 +199,7 @@ Reiter: quiz
 
 ### Aufbau der Darstellung
 
-- Ein Satz sagt: vier Fragen zu dieser Lektion, nach dem Klick auf eine Antwort steht darunter, ob sie stimmt und warum.
+- Ein Satz sagt: Nach dem Klick auf eine Antwort steht darunter, ob sie stimmt und warum.
 - Vier Fragen mit je vier Antworten als Knöpfe A bis D:
   - Frage 1: `a & b` für 0101 1100 und 0011 0110. A) 0001 0100, also 20, richtig, B) 126, C) 106, D) 163.
   - Frage 2: `fmt.Println(5 ^ 2)`. A) 25, B) 7, richtig, C) 10, D) Go übersetzt das Programm nicht.

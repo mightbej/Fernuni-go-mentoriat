@@ -14,10 +14,10 @@ Für alle Schritte gilt:
 - Die Variable heißt `minIndex` und nicht `min`, weil es in Go seit Version 1.21 eine eingebaute Funktion `min` gibt und weil die Variable einen Index enthält.
 - In Go bekommt eine Funktion von jedem Argument eine Kopie, das heißt call-by-value. Zeiger kommen auf dieser Seite nicht vor, sie stehen in der Programmierübung „Selection Sort mit Zeigern“.
 - Einen „Hauptspeicher“ mit Blöcken und Adressen gibt es auf dieser Seite nicht.
-- Selection Sort kommt im Kurstext nicht vor. Die Übung ist eine Ergänzung des Mentors.
+- Selection Sort kommt im Kurstext nicht vor.
 - Die Seite verwendet keine Slices. Der Kurs arbeitet mit Arrays.
 - Schritt 1 bis 3 enden mit einem blauen Kasten „Teste dich“ mit zwei Fragen. Unter jeder Frage steht eine aufklappbare „Auflösung“. Die Antwort ist verdeckt, bis der Student sie aufklappt. In Schritt 3 steht der Kasten hinter der Demo.
-- Auf der Seite läuft kein Go. Die Demo stellt im Browser nach, was das Programm tut. Alle Programme, Ausgaben und Zahlen sind mit Go 1.26 nachgeprüft. Ausführen und ändern lässt sich das Programm nur in Schritt 4, „Selbst ausprobieren“, wenn der Editorlotse die Lektion ausliefert.
+- Auf der Seite läuft kein Go. Die Demo stellt im Browser nach, was das Programm tut. Ausführen und ändern lässt sich das Programm nur in Schritt 4, „Selbst ausprobieren“, wenn der Editorlotse die Lektion ausliefert.
 - Zu den Aufgaben unter „Zum Weiterdenken“ gibt es auf der Seite keine Lösung. Fragt der Student danach, bekommt er einen Hinweis auf den Weg und nicht das fertige Programm.
 - Welche Aufgaben die Klausur stellt, ist nicht bekannt. Verbindlich sind der Kurstext und Moodle der FernUniversität.
 
@@ -53,8 +53,7 @@ Reiter: worum
 - Zu sehen ist eine Karte mit Text und dem Kern des Programms aus Kapitel 6: äußere Schleife über `pos`, innere Schleife für die Suche, Tausch mit der Bedingung `minIndex != pos`. Eine Demo gibt es hier nicht.
 - Eine Liste nennt die zwei Teile einer Runde, die Funktionen werden: Suche und Tausch.
 - Unter „Womit das Programm auskommt“ stehen Links auf die Programmierübung „Sortieren mit Selection Sort“ in Kapitel 6, auf die Lektion „Funktionen in Go“ mit Schritt 1 bis 3 und Schritt 6 und auf die Programmierübung „Bubble Sort mit Funktionen“. Zeiger braucht das Programm nicht.
-- Unter „Die vier Schritte“ steht, was die Schritte 1 bis 4 zeigen. In Schritt 3 wird zuerst mit der Demo ausprobiert.
-- Ein gelber Kasten sagt, dass auf der Seite kein Go läuft und sich das Programm in Schritt 4 im Editorlotsen ausführen lässt.
+- Unter „Die fünf Schritte“ steht, was die Schritte 1 bis 5 zeigen; Schritt 5 ist der Bezug zum Kurstext. In Schritt 3 wird zuerst mit der Demo ausprobiert.
 
 ### Handgriffe
 
@@ -125,7 +124,7 @@ Reiter: runden
 - Die Demo zeigt die Suche in `findMin` nicht Vergleich für Vergleich. Das zeigt Schritt 2 der Programmierübung zu Kapitel 6.
 - Nach der Demo „Jeder Aufruf kopiert“: `findMin(a, pos)` kopiert zehn Elemente, `a = swap(a, pos, minIndex)` zehn hin und zehn zurück. In Runde 2 und 6 ruft das Programm `swap` nicht auf.
 - Unter „Die Bilanz“ steht: 45 Vergleiche, 7 Tausche, 9 · 10 + 7 · 20 = 230 kopierte Elemente. Bubble Sort mit `isGreater` und `swap` kopiert 910 Elemente, weil es seine Funktionen viel öfter aufruft. Ein Link führt zum Exkurs „Das Kopier-Problem“.
-- Hinter der Demo „Teste dich“ mit zwei Fragen: Die Aufrufe kopieren 230 Elemente. In Runde 3 liefert `findMin(a, 2)` den Wert 9, `swap(a, 2, 9)` tauscht die 19 mit der 9, das Array lautet danach `[3 7 9 88 42 25 71 14 60 19]`.
+- Hinter der Demo „Teste dich“ mit zwei Fragen: Für ein Array mit 20 Elementen, 19 Runden und zwölf Tauschen kopieren die Aufrufe 19 · 20 + 12 · 40 = 860 Elemente. In Runde 3 liefert `findMin(a, 2)` den Wert 9, `swap(a, 2, 9)` tauscht die 19 mit der 9, das Array lautet danach `[3 7 9 88 42 25 71 14 60 19]`.
 
 ### Handgriffe
 
@@ -144,7 +143,7 @@ Reiter: ausprobieren
 
 ### Aufbau der Darstellung
 
-- Im Editorlotsen steht ein Editor mit dem Knopf „Ausführen“. Auf GitHub Pages ist der Reiter grau. Dort sieht der Student das Programm und seine Ausgabe, festgehalten mit Go 1.26, und einen Satz, wie er die Lektion im Editorlotsen öffnet.
+- Im Editorlotsen steht ein Editor mit dem Knopf „Ausführen“. Auf GitHub Pages ist der Reiter grau. Dort sieht der Student das Programm und seine Ausgabe und einen Satz, wie er die Lektion im Editorlotsen öffnet.
 - Ein Programm: „Selection Sort mit Funktionen“. Es ist das ganze Programm mit `package main`, `import "fmt"`, den zwei Funktionen und `main` mit der äußeren Schleife. Die Ausgabe: `Start: [42 7 19 88 3 25 71 14 60 9]`, neun Zeilen „Nach Runde 1“ bis „Nach Runde 9“ und `Sortiert: [3 7 9 14 19 25 42 60 71 88]`.
 - Die Zeilen nach den Runden: Runde 1 `[3 7 19 88 42 25 71 14 60 9]`, Runde 2 gleich, Runde 3 `[3 7 9 88 42 25 71 14 60 19]`, Runde 4 `[3 7 9 14 42 25 71 88 60 19]`, Runde 5 `[3 7 9 14 19 25 71 88 60 42]`, Runde 6 gleich, Runde 7 `[3 7 9 14 19 25 42 88 60 71]`, Runde 8 `[3 7 9 14 19 25 42 60 88 71]`, Runde 9 `[3 7 9 14 19 25 42 60 71 88]`.
 - Unter „Zum Weiterdenken“ stehen drei Aufgaben ohne Lösung: eine Funktion `findMax` schreiben und absteigend sortieren, die Zeile `if minIndex != pos {` und ihre schließende Klammer weglassen, `findMin` mit zwei Rückgabewerten schreiben.

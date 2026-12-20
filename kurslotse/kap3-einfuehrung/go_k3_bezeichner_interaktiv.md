@@ -12,7 +12,7 @@ Für alle Schritte gilt:
 - Jede Auswahl der Seite setzt einen Namen oder eine Zeile in dieses Programm ein: Zeile 1 `package main`, Zeile 3 `import "fmt"`, Zeile 5 `func main() {`, Zeile 6 die Deklaration, Zeile 7 die Ausgabe, Zeile 8 `}`. Die Zeilennummern in den Meldungen des Compilers beziehen sich darauf.
 - Eine Meldung des Compilers hat die Form Datei, Zeile, Spalte, Text, zum Beispiel `.\main.go:6:9: syntax error: …`. Die Meldungen sind englisch. `unexpected` heißt unerwartet, `expected name` heißt: erwartet war ein Name.
 - Bei mehreren Fehlern zeigt die Seite nur die erste Meldung des Compilers.
-- Auf der Seite läuft kein Go. Der Browser zeigt, was Go 1.26 zu jeder festen Auswahl gemeldet oder ausgegeben hat. Der Student kann keinen eigenen Namen und keinen eigenen Code eingeben.
+- Auf der Seite läuft kein Go. Der Browser zeigt, was Go zu jeder festen Auswahl gemeldet oder ausgegeben hat. Der Student kann keinen eigenen Namen und keinen eigenen Code eingeben.
 - Regeln für gute Namen, zum Beispiel sprechende Namen oder die Schreibweise mit Binnenmajuskel, stehen in Abschnitt 3.3.4 nicht. Die Seite nennt nur die Konvention zum großen Anfangsbuchstaben.
 - Welche Aufgaben die Klausur stellt, ist nicht bekannt. Verbindlich sind der Kurstext und Moodle der FernUniversität.
 
@@ -149,7 +149,7 @@ Reiter: ausprobieren
 - Seit 2026-10-15. Ein kurzes Programm deklariert eine Variable und gibt sie aus, in Zeile 6 und 7 im Rumpf von `main`.
 - Sechs Programme zur Wahl: `größe` (zulässig), `2alter` (beginnt mit einer Ziffer), `mein-name` (Bindestrich), `func` (Schlüsselwort), `tempC und tempc` (deklariert ist `tempC`, ausgegeben `tempc`), `int als Name` (danach ist `int` kein Typ mehr).
 - Läuft die Lektion im Editorlotsen, steht das gewählte Programm in einem Editor. Der Student ändert es, zum Beispiel mit einem eigenen Namen, und wählt „Ausführen“. Der Editorlotse übersetzt das Programm und zeigt die Ausgabe oder die Meldung. Ein Link über dem Editor führt zurück zum Editor des Editorlotsen.
-- Auf GitHub Pages zeigt der Schritt das Programm und darunter, was Go 1.26.1 dazu meldet oder ausgibt, dazu wie der Student die Lektion im Editorlotsen öffnet.
+- Auf GitHub Pages zeigt der Schritt das Programm und darunter, was Go dazu meldet oder ausgibt, dazu wie der Student die Lektion im Editorlotsen öffnet.
 - Vorschläge: der eigene Vorname, `_`, `__` oder `x_1_`, ein Schlüsselwort wie `for` oder `range`.
 - Der Stand der Demo sagt, welches Programm gewählt ist, ob der Student es geändert hat und was der letzte Lauf ausgegeben oder gemeldet hat. Die Programmzeilen sind das Programm im Editor.
 - Zu einer Meldung erklärt die Antwort, welche Regel aus Schritt 1 bis 4 der Name verletzt.

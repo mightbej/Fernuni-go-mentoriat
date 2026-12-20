@@ -6,13 +6,13 @@ Die Seite hat sieben Reiter. Sichtbar ist immer nur ein Schritt.
 
 Für alle Schritte gilt:
 
-- Jeder Code auf der Seite ist Go. Ausgaben und Meldungen des Compilers stammen aus Läufen mit Go 1.26 und stehen fest auf der Seite.
+- Jeder Code auf der Seite ist Go. Ausgaben und Meldungen des Compilers stehen fest auf der Seite.
 - Auf der Seite läuft kein Go. Der Student kann keinen eigenen Code eingeben und kein Programm starten. Was sich einstellen lässt, steht unter „Handgriffe“.
 - Jede Demo behält ihren Stand, wenn der Student den Reiter wechselt.
 - Ein Programm einer Demo steht in einem dunklen Kasten mit Zeilennummern am linken Rand.
 - Ein grüner Strich links an einer Programmzeile bedeutet: Die Zeile wird ausgeführt. Eine blasse Programmzeile wird übersprungen.
 - Der if-Zweig ist der Block direkt hinter der Bedingung. Der else-Zweig ist der Block hinter `else`. Ein else-if-Zweig ist der Block hinter `else if` mit eigener Bedingung.
-- Schritt 1 bis 4 folgen dem Kurstext. Schritt 5 enthält Faustregeln des Mentors, die nicht im Kurstext stehen.
+- Schritt 1 bis 4 folgen dem Kurstext. Schritt 5 enthält Faustregeln aus der Praxis, die nicht im Kurstext stehen.
 
 ## Worum es geht
 
@@ -23,8 +23,7 @@ Reiter: worum
 - Zu sehen ist eine Karte mit Text. Eine Demo gibt es hier nicht.
 - Oben steht, was eine bedingte Anweisung ist: Ein Stück des Programms läuft nur, wenn eine Bedingung erfüllt ist. Das entscheidet sich erst, während das Programm läuft.
 - Eine Liste nennt drei frühere Stellen des Kurstexts: Abschnitt 2.1 mit `IF b THEN {…}` und dem Block, Abschnitt 2.5 mit Flussdiagramm und Struktogramm, Abschnitt 4.5 mit dem booleschen Ausdruck. Beim booleschen Ausdruck stehen Links auf die Lektionen „Logische Operatoren und Vergleiche in Go“ und „Wahrheitswerte und Kurzschluss-Auswertung“.
-- Eine zweite Liste sagt, was die fünf Schritte der Seite zeigen.
-- Ein gelber Kasten sagt, dass die Programme der Seite mit Go 1.26 ausgeführt sind.
+- Eine zweite Liste sagt, was die sechs Schritte der Seite zeigen; Schritt 6 ist der Bezug zum Kurstext.
 
 ### Handgriffe
 
@@ -163,7 +162,7 @@ Reiter: praxis
 ### Aufbau der Darstellung
 
 - Zu sehen ist eine Karte mit Text und Codeblöcken. Eine Demo gibt es hier nicht.
-- Oben sagt ein gelber Kasten: Die Faustregeln stammen vom Mentor und stehen nicht in Abschnitt 5.5.1 des Kurstexts. Go übersetzt in jedem Beispiel beide Programmstücke.
+- Oben sagt ein gelber Kasten: Die Faustregeln stehen nicht in Abschnitt 5.5.1 des Kurstexts. Go übersetzt in jedem Beispiel beide Programmstücke.
 - Stoff des Kurses ist, was im Kurstext steht: die if-Anweisung aus Abschnitt 5.5.1, wie sie Schritt 1 bis 4 zeigen. Die vier Faustregeln dieses Schritts sind Ratschläge zum Stil und gehören nicht zu diesem Stoff.
 - Welche Fragen das Quiz stellt, steht auf dieser Seite nicht.
 - Faustregel 1, die Ausnahme steht vor der Regel: In einer Kette steht die engste Bedingung oben. Das Beispiel prüft `punkte >= 50` vor `punkte >= 90`. Für 95 Punkte gibt es „Note: Ausreichend“ aus, der zweite Zweig kann nie laufen.
@@ -196,7 +195,7 @@ Reiter: kurstext
   - 2 else, 5.5.1, Seiten 129–132: Die if-Anweisung mit else stammt aus dem Kurstext. Das Programm mit alter ist ein eigenes Beispiel.
   - 3 else if, 5.5.1, Seiten 129–132: Die Kette mit else if stammt aus dem Kurstext. Das Programm mit punkte ist ein eigenes Beispiel.
   - 4 Schaltjahr, 5.5.1, Seiten 129–132: Listing 5.2 und Exkurs 5.8 zu fmt.Scan: Listing 5.2 zum Schaltjahr stammt aus dem Kurstext. Die falsche Reihenfolge mit vertauschten Zeilen 18, 20 und 22 gibt die Lektion dazu.
-  - 5 Aus der Praxis, 4.5, Seiten 93–98: &&, || und !: Die Operatoren für zusammengesetzte Bedingungen stammen aus Abschnitt 4.5. Die Faustregeln stammen aus der Praxis des Mentors.
+  - 5 Aus der Praxis, 4.5, Seiten 93–98: &&, || und !: Die Operatoren für zusammengesetzte Bedingungen stammen aus Abschnitt 4.5. Die Faustregeln ergänzt die Lektion.
 - Unter „Wo das Thema im Kurstext noch vorkommt“ stehen diese Abschnitte:
   - Abschnitt 2.1, Seiten 5–8, Sprünge und Schleifen: Ohne Kontrollanweisungen laufen die Anweisungen der Reihe nach. Bedingte Sprünge und Schleifen ändern diese Reihenfolge. Lektion: Imperative Programmierung, Schritt 3.
   - Abschnitt 2.5, Seiten 13–14, Flussdiagramm und Struktogramm: Die Verzweigung als Bild. Lektion: Größter gemeinsamer Teiler.

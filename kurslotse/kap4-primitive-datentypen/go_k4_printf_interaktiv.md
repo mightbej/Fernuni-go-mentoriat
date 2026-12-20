@@ -10,7 +10,6 @@ Für alle Schritte gilt:
 - Das Programm `kreisflaechen.go` hat 23 Zeilen: Zeile 3 bis 6 importieren `fmt` und `math`, Zeile 9 bis 11 die Funktion `kreisflaeche` mit `return math.Pi * r * r`, Zeile 13 bis 23 `main` mit den vier Variablen `r0` bis `r3` in Zeile 14 bis 17 und vier Aufrufen von `fmt.Println` in Zeile 19 bis 22. Die Radien sind 0.5, 2, 10 und 125, die Flächen 0.7853981633974483, 12.566370614359172, 314.1592653589793 und 49087.385212340516.
 - `math.Pi` ist die Kreiszahl π aus dem Paket `math`. Das Paket steht nicht in Abschnitt 4.2, die Lektion nimmt es nur für die Formel.
 - In Schritt 1 bis 3 sagt der Student erst vorher, was eine Ausgabe zeigt, und deckt sie danach auf. Steht im Stand der Demo, dass eine Ausgabe oder Antwort noch verdeckt ist, nennt die Antwort sie nicht. Sie fragt nach der Vermutung des Studenten und nennt den Satz auf der Seite, der weiterhilft.
-- Alle Ausgaben stammen von Go 1.26.
 - Der Student kennt bisher Kapitel 2 und 3 des Kurstexts und `fmt.Println`. Escape-Sequenzen im Einzelnen kommen erst in Abschnitt 4.6.1, Gleitkommazahlen in Abschnitt 4.4.
 - Im Kurstext stehen von den Verben nur `%v`, `%f` und `%%`, dazu Mindestbreite und Genauigkeit bei `%f`. Weitere Verben wie `%d` oder `%s` stehen nicht in Abschnitt 4.2. Nennt die Antwort eines, sagt sie, dass es nicht im Kurstext steht.
 - Welche Aufgaben die Klausur stellt, ist nicht bekannt. Verbindlich sind der Kurstext und Moodle der FernUniversität.

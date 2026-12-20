@@ -13,7 +13,7 @@ Für alle Schritte gilt:
 - Die Lektion verwendet eigene Beispiele statt Listing 5.6. Das Listing mit den Quadratzahlen nennt nur der Reiter „Bezug zum Kurstext“. Es steht ausführlich in der älteren Lektion „for-Anweisung mit for-Klausel in Go“.
 - Jeder Schritt 1 bis 5 hat drei Teile: seit dem Umbau vom 2026-12-09 zuerst „Ausprobieren“ mit der Demo und einer kurzen Einleitung, dann die Unterweisung, zuletzt der blaue Kasten „Teste dich“ mit zwei Fragen und aufklappbarer Auflösung. Die Fragen nehmen andere Werte als Unterweisung und Demo.
 - Die Programme verwenden nur, was bis zu dieser Lektion eingeführt ist: Variablen, Konstanten, Zuweisungen, `if`, `switch` und beide Formen von `for`. `break` kommt erst in der nächsten Lektion. Die Schleife ohne Schleifenbedingung zeigt die Seite deshalb nur als Text, nicht als Programm.
-- Auf der Seite läuft kein Go. Der Browser rechnet. Alle Programme, Ausgaben und Meldungen sind mit Go 1.26 nachgeprüft. Die Demos zeigen Meldungen des Compilers ohne Zeilen- und Spaltennummer.
+- Auf der Seite läuft kein Go. Der Browser rechnet. Die Demos zeigen Meldungen des Compilers ohne Zeilen- und Spaltennummer.
 - `for … range` kommt in dieser Lektion nicht vor. Der Kurstext behandelt diese dritte Art der for-Anweisung erst in Abschnitt 6.2.
 - Welche Aufgaben die Klausur stellt, ist nicht bekannt. Verbindlich sind der Kurstext und Moodle der FernUniversität.
 
@@ -52,8 +52,7 @@ Reiter: worum
 - Der Text sagt: Viele Schleifen zählen, sie haben einen Startwert, einen festen Schritt und einen Zielwert. In der for-Anweisung mit Bedingung stehen diese drei Teile an drei Stellen.
 - Der erste Codeblock zeigt `i := 1`, `for i <= 5 {`, `fmt.Println(i * 10)`, `i++`, `}`. Der zweite zeigt die gleiche Schleife mit for-Klausel: `for i := 1; i <= 5; i++ {`. Beide geben 10, 20, 30, 40 und 50 aus.
 - Am Ende der Lektion gibt das eigene Programm Fläche und Umfang für die Radien 1 bis 10 als Tabelle aus.
-- Unter „Wie die Lektion vorgeht“ sagt ein Satz, dass in jedem Schritt mit Demo zuerst ausprobiert wird, danach erklärt der Text, was der Student gesehen hat, und „Teste dich“ fragt es ab. Darunter nennt eine Liste die sieben Schritte der Lektion.
-- Ein gelber Kasten sagt, dass auf der Seite kein Go läuft.
+- Unter „Wie die Lektion vorgeht“ sagt ein Satz, dass in jedem Schritt mit Demo zuerst ausprobiert wird, danach erklärt der Text, was der Student gesehen hat, und „Teste dich“ fragt es ab. Darunter nennt eine Liste die acht Schritte der Lektion, Schritt 8 ist der Bezug zum Kurstext.
 
 ### Handgriffe
 
@@ -75,7 +74,7 @@ Reiter: form
 - Nach der Demo unter „Drei Teile“: Ein Codeblock zeigt das Schema `for Init-Anweisung; Schleifenbedingung; Post-Anweisung {` mit dem Schleifenrumpf.
 - Eine Liste erklärt die drei Teile am Beispiel `i := 1`, `i <= 5` und `i++`. „Init“ ist die Kurzform von „initial“, „Post“ bedeutet „danach“. Die Variable aus der Init-Anweisung heißt Laufvariable, manchmal Kontrollvariable.
 - Unter „Was Go an der for-Klausel verlangt“ drei Regeln mit Meldungen des Compilers: `var` in der Init-Anweisung (`syntax error: var declaration not allowed in for initializer`), kurze Variablendeklaration in der Post-Anweisung (`syntax error: cannot declare in post statement of for loop`), runde Klammern wie in Java und C (`syntax error: unexpected :=, expected )`). Ein Link führt zu Schritt 5 der Lektion „Zuweisungen“, den einfachen Anweisungen.
-- Am Ende der blaue Kasten „Teste dich“: Welche Teile hat `for k := 10; k > 0; k -= 3 {`? `k := 10`, `k > 0`, `k -= 3`, Ausgabe 10, 7, 4, 1. Übersetzt Go `for n := 0; n < 4; m := n {`? Nein, `syntax error: cannot declare in post statement of for loop`.
+- Am Ende der blaue Kasten „Teste dich“: Welche Teile hat `for k := 10; k > 0; k -= 3 {`? `k := 10`, `k > 0`, `k -= 3`, Ausgabe 10, 7, 4, 1. Übersetzt Go `for n := 0; n < 4; n += 2 {`? Ja, `n += 2` ist eine einfache Anweisung; der Rumpf läuft zweimal, für 0 und 2.
 
 ### Handgriffe
 
@@ -183,7 +182,7 @@ Reiter: quiz
 
 ### Aufbau der Darstellung
 
-- Ein Satz sagt: vier Fragen zu dieser Lektion, nach dem Klick auf eine Antwort steht darunter, ob sie stimmt und warum.
+- Ein Satz sagt: Nach dem Klick auf eine Antwort steht darunter, ob sie stimmt und warum.
 - Vier Fragen mit je vier Antworten als Knöpfe A bis D:
   - Frage 1: `for i := 2; i <= 8; i += 3 { fmt.Println(i) }`. A) 2, 5 und 8, richtig, B) 2 und 5, C) 2, 5, 8 und 11, D) 3, 6 und 9.
   - Frage 2: Wie oft wird bei `for i := 0; i < 4; i++` die Bedingung geprüft? A) dreimal, B) viermal, C) fünfmal, richtig, D) sechsmal.

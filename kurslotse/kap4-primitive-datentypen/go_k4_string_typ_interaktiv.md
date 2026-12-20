@@ -13,7 +13,7 @@ Für alle Schritte gilt:
 - Der Typ `rune` ist ein anderer Name für `int32` und steht für die Unicode-Nummer eines Zeichens. Ein Zeichen in einfachen Anführungszeichen wie `'ü'` steht für seine Nummer. Das steht so nicht im Kurstext, der Kurstext nennt `rune` nur als Nummer eines Zeichens und als Alias für `int32`.
 - Der Kurstext nennt für `fmt.Printf` die Verben `%d`, `%b`, `%o`, `%O`, `%x`, `%X`, `%f`, `%v` und `%q`. `%q` steht in Abschnitt 4.6.2 bei Strings, `%v` in Abschnitt 4.2 als Standardformat. `%s` und `%c` nennt der Kurstext nicht, `%x` nur für ganze Zahlen und mit `%#x` für einzelne Bytes eines Strings.
 - Teile eines Strings mit dem Slice-Ausdruck `s[low:high]`, den Typ `[]rune` und Schleifen zeigt diese Seite nicht. Das zeigt die Lektion „Strings: Bytes und Zeichen“.
-- Auf der Seite läuft kein Go. Der Browser rechnet. Alle Programme, Ausgaben und Meldungen sind mit Go 1.26 nachgeprüft.
+- Auf der Seite läuft kein Go. Der Browser rechnet.
 - Welche Aufgaben die Klausur stellt, ist nicht bekannt. Verbindlich sind der Kurstext und Moodle der FernUniversität.
 
 ## Wo wir stehen
@@ -46,8 +46,7 @@ Reiter: worum
 
 - Zu sehen ist eine Karte mit Text. Eine Demo gibt es hier nicht.
 - Der Text erklärt: Ein String ist eine Folge von Zeichen beliebiger Länge, im Speicher eine Reihe von Bytes. Seine Größe ist anders als bei `byte` oder `int` nicht fest.
-- Unter „Wie die Lektion vorgeht“ sagt ein Satz, dass in jedem Schritt mit Demo zuerst ausprobiert wird, danach erklärt der Text, was der Student gesehen hat, und „Teste dich“ fragt es ab. Darunter nennt eine Liste die acht Schritte der Lektion. Ein Satz sagt, dass Schritt 2, 3 und 6 denselben String zeigen.
-- Ein gelber Kasten sagt, dass auf der Seite kein Go läuft.
+- Unter „Wie die Lektion vorgeht“ sagt ein Satz, dass in jedem Schritt mit Demo zuerst ausprobiert wird, danach erklärt der Text, was der Student gesehen hat, und „Teste dich“ fragt es ab. Darunter nennt eine Liste die neun Schritte der Lektion, Schritt 9 ist der Bezug zum Kurstext. Ein Satz sagt, dass Schritt 2, 3 und 6 denselben String zeigen.
 
 ### Handgriffe
 
@@ -211,7 +210,7 @@ Reiter: quiz
 
 ### Aufbau der Darstellung
 
-- Ein Satz sagt: vier Fragen zu dieser Lektion, nach dem Klick steht darunter, ob die Antwort stimmt und warum.
+- Ein Satz sagt: Nach dem Klick steht darunter, ob die Antwort stimmt und warum.
 - Vier Fragen mit je vier Antworten als Knöpfe A bis D:
   - Frage 1: `len("Glück")`? A) 5, B) 4, C) 10, D) 6, richtig.
   - Frage 2: `var s string = "Go"`, `fmt.Println(s[1])`. A) o, B) 111, richtig, C) 1, D) Go übersetzt das Programm nicht.

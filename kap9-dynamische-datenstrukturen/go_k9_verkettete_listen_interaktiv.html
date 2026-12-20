@@ -3,751 +3,1394 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Verkettete Listen in Go</title>
+  <meta name="abschnitt" content="9.2">
+  <title>Verkettete Listen</title>
   <link rel="stylesheet" href="../stil.css">
   <style>
-    :root { --line:#e5e7eb;--muted:#4b5563;--accent:#0f766e;--blau:#1e40af;--aktiv:#fbbf24;--aktiv-bg:#fef3c7; }
-    .hero p + p { margin-top:8px;font-size:.95rem; }
-    button { border:1px solid var(--line);border-radius:8px;padding:9px 14px;font-weight:600;cursor:pointer;font-size:.95rem;background:#f3f4f6;color:#111827;font-family:inherit; }
-    button:hover { background:#e5e7eb; }
-    button.haupt { background:var(--accent);color:#fff;border-color:var(--accent); }
-    button.haupt:hover { background:#0d5f59; }
-    button.gewaehlt { border-color:var(--accent);background:#ecfdf5; }
-    button:disabled { opacity:.5;cursor:default; }
-    button:focus-visible, a:focus-visible { outline:2px solid var(--accent);outline-offset:2px; }
-    button.code { font-family:Consolas,"Courier New",monospace;text-align:left; }
-    .zeile { display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0; }
-    .spalte { display:flex;flex-direction:column;gap:6px;align-items:flex-start;margin:10px 0; }
-    .quelle { color:var(--muted);font-size:.88rem;margin:8px 0 0; }
-    li { margin:6px 0; }
-    pre.code-block { margin:12px 0;line-height:1.5; }
+    :root { --bg:#f7f9fc;--card:#fff;--text:#1f2937;--muted:#4b5563;--line:#e5e7eb;--accent:#0f766e;--an:#0f766e;--an-bg:#d1fae5;--neu:#1e40af;--neu-bg:#dbeafe;--rot:#dc2626;--highlight:#fef3c7;--aktiv:#fbbf24;--pfeil:#b45309; }
+    .container { max-width:1200px; }
+    .hero p { opacity:.96; }
+    h3 { margin:18px 0 8px; }
+    code { color:inherit;font-family:Consolas,"Courier New",monospace;font-size:.92rem; }
+    pre { margin:10px 0;background:#1e293b;color:#e2e8f0;border-radius:8px;padding:14px;font-family:Consolas,monospace;font-size:.95rem;line-height:1.5;white-space:pre;overflow-x:auto; }
     .hinweis { margin:12px 0; }
     .frage { border-left:4px solid #1e40af;background:#eff6ff;border-radius:8px;padding:12px 14px;margin:12px 0; }
     .frage ol { margin:6px 0 0; }
-    .auskunft { border-left:4px solid var(--accent);background:#f0fdfa;border-radius:8px;padding:12px 14px;margin:12px 0;min-height:3.2em; }
-    .auskunft.fehler { border-left-color:#b91c1c;background:#fef2f2; }
-    .auskunft p { margin:0 0 8px; } .auskunft p:last-child { margin-bottom:0; }
-    table.text td, table.text th { font-size:.95rem; }
-    .konsole { background:#111827;color:#f9fafb;border-radius:8px;padding:10px 14px;font-family:Consolas,"Courier New",monospace;white-space:pre-wrap;min-height:1.6em; }
+    .frage li { margin:6px 0; }
+    button { border:1px solid var(--line);border-radius:8px;padding:9px 14px;font-weight:600;cursor:pointer;font-size:.95rem;background:#f3f4f6;color:#111827;font-family:inherit; }
+    button:hover { background:#e5e7eb; }
+    button.aktiv { background:var(--accent);color:#fff;border-color:var(--accent); }
+    button.wahl.gewaehlt { background:var(--an-bg);border-color:var(--an); }
+    button:disabled { opacity:.5;cursor:default; }
+    button:focus-visible,a:focus-visible { outline:2px solid var(--accent);outline-offset:2px; }
+    .zeile { display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0; }
+    .tabellenrahmen { overflow-x:auto; }
+    table.text { margin:12px 0;font-size:.95rem; }
+    table.text th,table.text td { vertical-align:top; }
+    table.text th { font-weight:600; }
+    table.text td code { white-space:nowrap; }
+    .legende { color:var(--muted);font-size:.88rem;margin-top:8px; }
+    .konsole { background:#111827;color:#f9fafb;border-radius:8px;padding:10px 14px;font-family:Consolas,"Courier New",monospace;white-space:pre;overflow-x:auto;min-height:1.6em;margin:8px 0; }
+    .unterschrift { font-weight:600;margin:10px 0 0; }
+    .auskunft { border-left:4px solid var(--accent);background:#f0fdfa;border-radius:8px;padding:12px 14px;margin:12px 0; }
+    .auskunft p { margin:0 0 6px; } .auskunft p:last-child { margin-bottom:0; }
+    .feld { display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:12px 0;padding:12px 14px;background:#f8fafc;border:1px solid var(--line);border-radius:8px;font-size:.95rem; }
+    .feld .was { color:var(--muted); }
+    .feld .wie { font-family:Consolas,"Courier New",monospace;font-weight:600;white-space:pre-wrap;overflow-wrap:anywhere; }
+    .feld .wie.fehler { color:#b91c1c; }
+
+    /* Demo im Einzelschritt: oben das Programm, darunter Knöpfe, Kette, Satz und Ausgabe */
+    .demo { display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:start;margin:12px 0; }
+    .demo > div > :first-child { margin-top:0; }
+
+    /* Programm mit Zeilennummern. Grüner Strich: schon gelaufen. Gelb: hier steht der Lauf. */
+    .programm { margin:0;background:#1e293b;border-radius:8px;padding:10px 0;font-family:Consolas,"Courier New",monospace;font-size:.98rem;line-height:1.6;list-style:none;overflow-x:auto; }
+    .programm li { margin:0;padding:1px 14px 1px 0;color:#e2e8f0;border-left:4px solid transparent;white-space:pre;min-height:1.6em; }
+    .programm li .nr { display:inline-block;width:2.6em;padding-right:.9em;text-align:right;color:#64748b;user-select:none; }
+    .programm li.war { border-left-color:#34d399; }
+    .programm li.wartet { border-left-color:#60a5fa;background:#1e3a5f; }
+    .programm li.aktuell { background:#334155;border-left-color:var(--aktiv);font-weight:700; }
+    .programm .marke { display:inline-block;margin-left:1.2em;padding:0 8px;border-radius:999px;font-size:.82rem;font-weight:700;line-height:1.6;font-family:"Segoe UI",system-ui,sans-serif; }
+    .programm .marke.offen { background:#475569;color:#e2e8f0; }
+
+    /* ===== Kette: Anfang =====
+       Die Zeichnung einer Kette, ein Modell. Obere Reihe: links die Zeiger-Variable, die auf den Anfang zeigt, dahinter die Verbünde
+       in der Reihenfolge der Zeiger, am Ende nil. Untere Reihe: weitere Variablen und Verbünde, die nicht in der Kette hängen.
+       Ein Verbund ist ein Kasten mit einer Zeile je Feld. Ein orangefarbener Punkt steht für eine Adresse, von ihm geht der Pfeil aus.
+       Der gleiche Block steht in „Verkettete Listen“. */
+    .kettenbild { overflow-x:auto;margin:12px 0;padding:2px 0 6px; }
+    .kettenflaeche { position:relative;width:max-content;min-width:100%;display:flex;flex-direction:column;gap:38px;padding:8px 6px;box-sizing:border-box; }
+    .kettenreihe { display:flex;align-items:center;gap:42px;min-height:34px; }
+    .kettenreihe.unten { align-items:flex-start;gap:26px; }
+    .kpfeile { position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none; }
+    .kpfeile path.linie { fill:none;stroke:var(--pfeil);stroke-width:2.5; }
+    .kpfeile path.linie.frisch { stroke:var(--accent);stroke-width:3.5; }
+    .kpunkt { display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--pfeil);vertical-align:middle; }
+    .kzeiger,.kwert { display:flex;align-items:center;gap:10px;background:#fff;border:2px solid var(--pfeil);border-radius:8px;padding:6px 10px;font-family:Consolas,"Courier New",monospace;font-size:1rem;font-weight:700; }
+    .kwert { border-color:var(--neu); }
+    .kzeiger.neu,.kwert.neu { background:var(--highlight);border-color:var(--aktiv); }
+    .kzeiger.geaendert,.kwert.geaendert { background:var(--an-bg);border-color:var(--accent); }
+    .kzeiger b,.kwert b { font-weight:700; }
+    .knil { font-family:Consolas,"Courier New",monospace;font-weight:700;color:var(--muted);border:2px dashed #94a3b8;border-radius:8px;padding:5px 10px;background:#f8fafc; }
+    .kglied { display:flex;flex-direction:column;gap:2px;align-items:flex-start; }
+    .kglied > .ktitel { font-size:.82rem;color:var(--muted); }
+    .kglied .verbund { display:inline-flex;flex-direction:column;gap:3px;background:#fff;border:2px solid var(--neu);border-radius:8px;padding:5px;font-family:Consolas,"Courier New",monospace;font-size:.95rem; }
+    .kglied.neu .verbund { background:var(--highlight);border-color:var(--aktiv); }
+    .kglied.dran .verbund { border-color:var(--aktiv);box-shadow:0 0 0 3px var(--highlight); }
+    .kglied.blass { opacity:.45; }
+    .kglied .vfeld { display:flex;justify-content:space-between;gap:12px;align-items:center;border:1px solid #cbd5e1;border-radius:6px;padding:3px 8px;background:#fff; }
+    .kglied .vfeld > .fname { color:var(--muted); }
+    .kglied .vfeld > .fwert { font-weight:700; }
+    .kglied .vfeld.dran { background:var(--highlight);border-color:var(--aktiv); }
+    .kglied .vfeld.neu { background:var(--an-bg);border-color:var(--accent); }
+    .ktext { font-size:.86rem;color:var(--muted);align-self:center; }
+    .kleer { color:var(--muted);font-size:.9rem; }
+    /* ===== Kette: Ende ===== */
+
+    /* Schleifen eines Zeigers auf den eigenen Kasten brauchen Platz unter der letzten Reihe */
+    #z-kette .kettenflaeche,#x-kette .kettenflaeche { padding-bottom:38px; }
+
+    /* Schritt 1: ein Array als Reihe von Plätzen mit Index */
+    .arraybild { overflow-x:auto;margin:12px 0; }
+    .areihe { display:flex;align-items:flex-end;gap:6px;margin:8px 0;width:max-content; }
+    .areihe .atitel { width:4.6em;color:var(--muted);font-size:.9rem;padding-bottom:8px; }
+    .azelle { display:flex;flex-direction:column;align-items:center;gap:2px;font-family:Consolas,"Courier New",monospace; }
+    .azelle i { font-style:normal;font-size:.8rem;color:var(--muted); }
+    .azelle b { display:block;min-width:2.6em;text-align:center;border:2px solid var(--neu);border-radius:8px;padding:6px 4px;background:#fff;font-size:1rem; }
+    .azelle.frei b { border-style:dashed;border-color:#94a3b8;color:#94a3b8;background:#f8fafc; }
+    .azelle.neu b { background:var(--highlight);border-color:var(--aktiv); }
+    .azelle.gerueckt b { background:var(--an-bg);border-color:var(--accent); }
+
+    /* Quiz */
+    .qfrage { border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:12px 0;background:#fff; }
+    .qfrage h3 { margin:0 0 8px;font-size:1rem; }
+    .qwahl { display:grid;gap:6px; }
+    .qwahl button { text-align:left;font-weight:400; }
+    .qwahl button.richtig { background:var(--an-bg);border-color:var(--an); }
+    .qwahl button.falsch { background:#fef2f2;border-color:var(--rot); }
+    .qloesung { margin-top:8px;padding:8px 12px;border-radius:8px;background:#f8fafc;border-left:4px solid var(--accent); }
+    @media (max-width:600px) {
+      table.text th,table.text td { padding:6px 6px; }
+      .feld { grid-template-columns:1fr;gap:2px; }
+      .feld .was { margin-top:6px; }
+      .programm { font-size:.9rem; }
+      .programm li .nr { width:2em;padding-right:.6em; }
+      .programm .marke { margin-left:.6em; }
+      .kettenreihe { gap:34px; }
+      .frage li code { overflow-wrap:anywhere; }
+      .areihe .atitel { width:3.8em; }
+      .azelle b { min-width:2.1em; }
+    }
 
     /* Reiter und Stufen: sichtbar ist immer nur eine Stufe */
     .tabs { display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px; }
     .tab:hover { background:#ecfdf5; }
-    .tab.active { border-color:var(--accent); }
+    .tab.active { background:var(--accent);color:#fff;border-color:var(--accent); }
     .stufe { display:none; }
     .stufe.active { display:block; }
-    .schritte { justify-content:space-between;margin:0 0 24px; }
-
-    /* Programm mit Zeilennummern. Gelb: Hier steht der Lauf. */
-    .programm { margin:12px 0;background:#1e293b;border-radius:8px;padding:10px 0;font-family:Consolas,"Courier New",monospace;font-size:1rem;line-height:1.7;list-style:none;overflow-x:auto; }
-    .programm li { margin:0;padding:1px 14px 1px 0;color:#e2e8f0;border-left:4px solid transparent;white-space:pre; }
-    .programm li .nr { display:inline-block;width:2.6em;padding-right:.9em;text-align:right;color:#64748b;user-select:none; }
-    .programm li.aktuell { background:#334155;border-left-color:var(--aktiv);font-weight:700; }
-
-    /* Jede Funktion, die gerade läuft, hat einen Rahmen mit ihren Variablen */
-    .rahmenreihe { display:flex;flex-wrap:wrap;gap:12px;margin:12px 0;align-items:flex-start; }
-    .rahmen { border:2px solid #94a3b8;border-radius:10px;padding:8px 12px 10px;background:#f8fafc;min-width:200px; }
-    .rahmen.weg { border-style:dashed;opacity:.6; }
-    .rahmen h4 { margin:0 0 6px;font-size:.95rem;color:var(--muted);font-weight:600; }
-    .rahmen h4 code { color:#111827; }
-    .rahmen .leer { color:var(--muted);font-size:.9rem; }
-    .kasten { display:flex;justify-content:space-between;gap:14px;align-items:center;background:#fff;border:2px solid var(--blau);border-radius:8px;padding:6px 10px;margin:6px 0;font-family:Consolas,"Courier New",monospace;font-size:1.02rem; }
-    .kasten.neu { background:var(--aktiv-bg);border-color:var(--aktiv); }
-    .kasten .feld { display:flex;gap:3px;flex-wrap:wrap; }
-    .kasten .feld span { min-width:2.1em;text-align:center;border:1px solid #cbd5e1;border-radius:5px;padding:2px 4px;background:#fff; }
-    .kasten .feld span.m { background:#d1fae5;border-color:var(--accent);font-weight:700; }
-    .kasten .verbund { display:flex;flex-direction:column;gap:2px; }
-    .kasten .verbund > span { display:flex;justify-content:space-between;gap:14px;border:1px solid #cbd5e1;border-radius:5px;padding:2px 8px;background:#fff;font-size:.95rem; }
-    .kasten .verbund > span.m { background:#d1fae5;border-color:var(--accent); }
-    .kasten .verbund i { font-style:normal;color:var(--muted); }
-    .kasten:has(.verbund) { align-items:flex-start; }
-    /* Speichersicht einer Demo: je Variable ein Block mit Adressen, Typ und Inhalt */
-    .blockreihe { display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px; }
-    .block { border:2px solid var(--blau);border-radius:8px;background:#eff6ff;padding:6px 10px;min-width:150px;max-width:100%; }
-    .block.zeiger { border-color:#7c3aed;background:#f5f3ff; }
-    .block.neu { box-shadow:0 0 0 3px var(--aktiv); }
-    .block.tot { border-style:dashed;border-color:#9ca3af;background:#f3f4f6;color:var(--muted); }
-    .block .adr { font-size:.8rem;color:var(--muted); }
-    .block .wer { font-family:Consolas,"Courier New",monospace;font-weight:700; }
-    .block .wer i { font-style:normal;font-weight:400;color:var(--muted); }
-    .block .was { font-family:Consolas,"Courier New",monospace;font-size:.95rem;overflow-wrap:anywhere; }
-    .blockreihe .leer { color:var(--muted);font-size:.9rem; }
-    .kasten.tot { border-style:dashed;border-color:#9ca3af;color:var(--muted);background:#f3f4f6; }
-    .rahmen.frei { border-color:var(--accent);background:#f0fdfa; }
-    .tabellenrahmen { overflow-x:auto;margin:12px 0; }
-    /* Die Liste als Kette: der Kopf und je Element ein Kasten mit Wert und Anfangsadresse */
-    .kette { display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin:10px 0;font-family:Consolas,"Courier New",monospace; }
-    .wagen { border:2px solid var(--blau);border-radius:8px;background:#fff;padding:4px 9px;text-align:center;min-width:3.4em;font-weight:700; }
-    .wagen small { display:block;font-size:.72rem;font-weight:400;color:var(--muted); }
-    .wagen.kopf { border-color:#7c3aed;background:#f5f3ff; }
-    .wagen.neu { background:var(--aktiv-bg);border-color:var(--aktiv); }
-    .wagen.akt { box-shadow:0 0 0 3px var(--accent); }
-    .wagen.tot { border-style:dashed;border-color:#9ca3af;color:var(--muted);background:#f3f4f6; }
-    .pfeil { color:var(--muted); }
-    .kasten .feld span.frei { color:var(--muted);border-style:dashed; }
-    .kasten .feld span.neu { background:var(--aktiv-bg);border-color:var(--aktiv);font-weight:700; }
+    .nav { display:flex;justify-content:space-between;gap:10px;margin:6px 0 18px; }
+    .zurueck { display:inline-block;margin:4px 0 24px;color:var(--muted);font-size:.95rem; }
   </style>
 </head>
 <body>
 <div class="container">
 
   <div class="hero">
-    <h1>Verkettete Listen in Go</h1>
-    <p>In einem sortierten Array rücken beim Einfügen viele Elemente einen Platz weiter. In einer verketteten Liste ändern sich zwei Zeiger, und jedes Element bleibt an seinem Platz im Speicher.</p>
-    <p>Kurstext v3.0.6, Abschnitt 9.1 und 9.2, Seiten 227–236.</p>
+    <h1>Verkettete Listen</h1>
+    <p>Eine verkettete Liste wächst mit jedem Wert, der hinzukommt.<br>
+    Die Lektion zeigt, wie zwei Zuweisungen ein Element in eine sortierte Liste einfügen.<br>
+    Am Ende sucht deine Funktion einen Wert in der Liste.</p>
   </div>
 
-  <div class="tabs">
-    <button type="button" class="tab active" data-stufe="0">Worum es geht</button>
-    <button type="button" class="tab" data-stufe="1">1 Einfügen im Array</button>
-    <button type="button" class="tab" data-stufe="2">2 Zwei Zuweisungen</button>
-    <button type="button" class="tab" data-stufe="3">3 Der Typ der Liste</button>
-    <button type="button" class="tab" data-stufe="4">4 Durchlaufen</button>
-    <button type="button" class="tab" data-stufe="5">5 Einfügen</button>
-    <button type="button" class="tab" data-stufe="6">6 Liste und Array</button>
-    <button type="button" class="tab" data-stufe="7">7 Bezug zum Kurstext</button>
+  <div class="tabs" id="tabs">
+    <button type="button" class="tab active" data-stufe="0">Wo wir stehen</button>
+    <button type="button" class="tab" data-stufe="1">Worum es geht</button>
+    <button type="button" class="tab" data-stufe="2">1 Einfügen im Array</button>
+    <button type="button" class="tab" data-stufe="3">2 Zwei Zuweisungen</button>
+    <button type="button" class="tab" data-stufe="4">3 Der Typ der Liste</button>
+    <button type="button" class="tab" data-stufe="5">4 Durchlaufen</button>
+    <button type="button" class="tab" data-stufe="6">5 Einfügen</button>
+    <button type="button" class="tab" data-stufe="7">6 Fallstricke</button>
+    <button type="button" class="tab" data-stufe="8">7 Quiz</button>
+    <button type="button" class="tab" data-stufe="9">8 Selbst ausprobieren</button>
+    <button type="button" class="tab" data-stufe="10">9 Bezug zum Kurstext</button>
   </div>
 
   <section class="stufe active" id="stufe-0">
-  <div class="card">
-    <h3>Worum es geht</h3>
-    <p>Eine <strong>dynamische Datenstruktur</strong> ändert sich, während das Programm läuft: Sie wächst mit jedem Element, das dazukommt. Ein Array kann das nicht, seine Länge steht bei der Übersetzung fest.</p>
-    <p>Die erste dynamische Datenstruktur des Kurstexts ist die <strong>einfach verkettete Liste</strong>. Jedes Element ist ein Verbund mit einem Wert und einem Zeiger auf das nächste Element. Im Kurstext steht dafür ein Güterzug: Jeder Wagon hängt mit einer Kupplung am nächsten.</p>
-
-    <h3>Was dazugehört</h3>
-    <ul>
-      <li><strong>Abschnitt 8.3.1, rekursive Verbund-Typen:</strong> Die Lektion <a href="../kap8-verbund/go_k8_rekursive_verbunde_interaktiv.html">Rekursive Verbund-Typen</a> zeigt einen Verbund mit einem Zeiger auf den eigenen Typ und eine Schleife, die bis <code>nil</code> läuft. Darauf baut diese Lektion auf.</li>
-      <li><strong>Abschnitt 8.2.4, Zeiger auf Verbünde:</strong> Die Lektion <a href="../kap8-verbund/go_k8_zeiger_auf_verbund_interaktiv.html">Zeiger auf Verbünde</a> zeigt <code>&amp;person{…}</code> und die Kurzschreibweise <code>p.feld</code>.</li>
-      <li><strong>Abschnitt 7.4, Zeiger und <code>nil</code>:</strong> Die Lektion <a href="../kap7-funktionen-zeiger/go_k7_zeiger_interaktiv.html">Zeiger in Go</a>.</li>
-      <li><strong>Kapitel 6, Arrays:</strong> Die Lektion <a href="../kap6-arrays/go_k6_arrays_interaktiv.html">Arrays in Go</a>.</li>
-    </ul>
-
-    <h3>Die Schritte</h3>
-    <ul>
-      <li><strong>Schritt 1:</strong> Du fügst einen Wert in ein sortiertes Array ein und zählst, wie viele Elemente weiterrücken.</li>
-      <li><strong>Schritt 2:</strong> Du hängst ein Element in eine Kette ein. Zwei Zuweisungen genügen, ihre Reihenfolge entscheidet.</li>
-      <li><strong>Schritt 3:</strong> Die zwei Verbund-Typen der Liste und die Liste im Hauptspeicher.</li>
-      <li><strong>Schritt 4:</strong> Eine Schleife läuft von Element zu Element, bis der Zeiger <code>nil</code> ist.</li>
-      <li><strong>Schritt 5:</strong> Du baust mit <code>elementEinfügen</code> die Liste des Kurstexts auf, Wert für Wert.</li>
-      <li><strong>Schritt 6:</strong> Liste und Array im Vergleich.</li>
-    </ul>
-  </div>
-  <div class="zeile schritte">
-    <button type="button" disabled>Zurück</button>
-    <button type="button" class="haupt" data-gehe="1">Weiter zu Schritt 1</button>
-  </div>
+    <div class="card">
+      <h2>Wo wir stehen</h2>
+      <p>In der Lektion <a href="../kap8-verbund/go_k8_rekursive_verbunde_interaktiv.html">Rekursive Verbund-Typen</a> hast du aus drei Plätzen eine Kette gebaut.<br>
+      Eine Schleife ist dieser Kette von Platz zu Platz gefolgt.<br>
+      Diese Lektion macht aus der Kette eine Liste, in die eine Funktion neue Werte einfügt.<br>
+      Beantworte die drei Fragen, bevor du weitergehst.<br>
+      Fällt dir eine Antwort nicht ein, führt dich der Hinweis zur passenden Stelle.</p>
+      <div class="frage"><strong>Was du schon kennst</strong>
+        <ol>
+          <li>Der Zeiger <code>erster</code> zeigt auf den ersten Platz einer Kette vom Typ <code>platz</code>.<br>
+          Wie durchläuft eine Schleife diese Kette?
+            <details><summary>Auflösung</summary>Mit <code>for p := erster; p != nil; p = p.naechster</code>.<br>
+            <code>p</code> zeigt zuerst auf den ersten Platz.<br>
+            Nach jedem Schleifendurchlauf bekommt <code>p</code> die Adresse aus dem Feld <code>naechster</code>.<br>
+            Das zeigt Schritt 3 der Lektion <a href="../kap8-verbund/go_k8_rekursive_verbunde_interaktiv.html#folgen">Rekursive Verbund-Typen</a>.</details></li>
+          <li>Was liefert der Ausdruck <code>&amp;platz{name: "Ben"}</code>?
+            <details><summary>Auflösung</summary>Die Adresse eines neuen Verbunds vom Typ <code>platz</code>.<br>
+            Das Feld <code>naechster</code> nennt das Literal nicht, es bekommt den Null-Wert <code>nil</code>.<br>
+            Der Ausdruck hat den Typ <code>*platz</code>.<br>
+            Das zeigt Schritt 2 der Lektion <a href="../kap8-verbund/go_k8_rekursive_verbunde_interaktiv.html#kette">Rekursive Verbund-Typen</a>.</details></li>
+          <li>Woran erkennt die Schleife das Ende der Kette?
+            <details><summary>Auflösung</summary>Am Wert <code>nil</code>.<br>
+            Im Feld <code>naechster</code> des letzten Platzes steht <code>nil</code>.<br>
+            <code>p</code> bekommt diesen Wert, und die Bedingung <code>p != nil</code> ist falsch.<br>
+            Auch das zeigt Schritt 3 der Lektion <a href="../kap8-verbund/go_k8_rekursive_verbunde_interaktiv.html#folgen">Rekursive Verbund-Typen</a>.</details></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" disabled>Zurück</button>
+      <button type="button" class="knopf aktiv" data-gehe="1">Weiter zu „Worum es geht“</button>
+    </div>
   </section>
 
   <section class="stufe" id="stufe-1">
-  <div class="card">
-    <h3>Schritt 1: Einfügen im Array</h3>
-    <div class="frage"><strong>Erst vorhersagen, dann ausprobieren</strong>
-      <ol>
-        <li>Ein Array enthält sortiert die sechs Werte 3, 35, 42, 99, 111 und 176. Der Wert 1 soll dazu, das Array soll sortiert bleiben. Wie viele Elemente bekommen einen neuen Platz?
-          <details><summary>Auflösung</summary>Alle sechs. Jedes rückt einen Platz nach hinten, das letzte zuerst.</details></li>
-      </ol>
-    </div>
-    <p>Im Kurstext steht dafür ein Schrank mit Schubladen: In jeder Schublade liegen die Unterlagen einer Versicherung, sortiert nach der Versicherungsnummer. Kommt ein Vertrag mit einer kleinen Nummer dazu, wandern die Unterlagen aller größeren Nummern eine Schublade weiter.</p>
-    <p>Einem sortierten Array geht es genauso. Das Array hier hat acht Plätze, sechs sind belegt. Wähle den Wert, der dazukommt.</p>
-    <div class="zeile" id="a-wahl"></div>
-    <div id="a-bild"></div>
-    <div class="auskunft" id="a-urteil"></div>
+    <div class="card">
+      <h2>Worum es geht</h2>
+      <p>Ein Programm bekommt sechs Punktzahlen nacheinander: 18, 25, 9, 30, 22 und 14.<br>
+      Nach jeder Punktzahl sollen alle bisherigen Werte aufsteigend sortiert vorliegen.<br>
+      Am Ende stehen sie in der Reihenfolge 9, 14, 18, 22, 25, 30.</p>
+      <p>In einem Array kostet das Arbeit.<br>
+      Kommt ein kleiner Wert dazu, rücken alle größeren Werte einen Platz weiter.<br>
+      Außerdem steht die Länge eines Arrays schon im Typ fest.<br>
+      Das kennst du aus der Lektion <a href="../kap6-arrays/go_k6_arrays_interaktiv.html">Arrays in Go</a>.</p>
+      <p>Eine verkettete Liste vermeidet beides.<br>
+      Jeder Wert steht in einem eigenen Verbund, und ein Zeiger führt zum nächsten Verbund.<br>
+      Zum Einfügen genügen zwei Zuweisungen an Zeiger, ohne dass ein Wert seinen Platz wechselt.<br>
+      Die Liste wächst mit jedem Wert, während das Programm läuft.<br>
+      Eine solche Datenstruktur heißt dynamische Datenstruktur.</p>
+      <div class="tabellenrahmen"><table class="text">
+        <tr><th>Frage</th><th>Sortiertes Array</th><th>Sortierte verkettete Liste</th></tr>
+        <tr><td>Was geschieht beim Einfügen?</td><td>Die Werte hinter der Stelle rücken einen Platz weiter.</td><td>Zwei Zeiger bekommen einen neuen Wert.</td></tr>
+        <tr><td>Wie viele Werte passen hinein?</td><td>So viele, wie der Typ festlegt.</td><td>Beliebig viele, die Liste wächst mit jedem Element.</td></tr>
+        <tr><td>Wie erreicht das Programm den dritten Wert?</td><td>Ohne Umweg mit dem Index, <code>a[2]</code>.</td><td>Nur über die beiden Elemente davor.</td></tr>
+      </table></div>
 
-    <h3>Was daran stört</h3>
-    <ul>
-      <li><strong>Aufwand:</strong> Im ungünstigsten Fall rücken alle Elemente weiter, im Durchschnitt die Hälfte.</li>
-      <li><strong>Große Elemente:</strong> Ist jedes Element ein Verbund mit vielen Feldern, schreibt das Programm bei jedem Weiterrücken alle Felder neu.</li>
-      <li><strong>Feste Länge:</strong> Das Einfügen geht nur, solange das Array freie Plätze hat.</li>
-    </ul>
-    <p>Am Ende von Abschnitt 9.1 steht ein erster Ausweg: Im Array liegen nur der Schlüsselwert und ein Zeiger auf einen Verbund mit den übrigen Daten. Dann rücken nur diese kleinen Elemente weiter. Die verkettete Liste geht einen Schritt weiter und kommt ohne Weiterrücken aus.</p>
-  </div>
-  <div class="zeile schritte">
-    <button type="button" data-gehe="0">Zurück zu „Worum es geht“</button>
-    <button type="button" class="haupt" data-gehe="2">Weiter zu Schritt 2</button>
-  </div>
+      <h3>Wie die Lektion vorgeht</h3>
+      <p>Die Lektion hat neun Schritte.<br>
+      In den Schritten 1 bis 6 probierst du zuerst etwas aus.<br>
+      Danach erklärt der Text, was du gesehen hast, und „Teste dich“ fragt es ab.</p>
+      <ul>
+        <li><strong>Schritt 1, Einfügen im Array:</strong> wie viele Werte weiterrücken, wenn ein Wert in ein sortiertes Array kommt.</li>
+        <li><strong>Schritt 2, Zwei Zuweisungen:</strong> wie ein Element in eine Kette kommt und warum die Reihenfolge der Zuweisungen entscheidet.</li>
+        <li><strong>Schritt 3, Der Typ der Liste:</strong> die Typen <code>element</code> und <code>liste</code> sowie die leere Liste.</li>
+        <li><strong>Schritt 4, Durchlaufen:</strong> die Funktionen <code>ausgeben</code> und <code>laenge</code>.</li>
+        <li><strong>Schritt 5, Einfügen:</strong> die Funktion <code>einfuegen</code> mit den sechs Punktzahlen.</li>
+        <li><strong>Schritt 6, Fallstricke:</strong> drei Fehler, die beim Programmieren einer Liste leicht unterlaufen.</li>
+        <li><strong>Schritt 7, Quiz:</strong> fünf Fragen zu dieser Lektion.</li>
+        <li><strong>Schritt 8, Selbst ausprobieren:</strong> Programme, die du änderst und ausführst.</li>
+        <li><strong>Schritt 9, Bezug zum Kurstext:</strong> die Abschnitte und Seiten im Kurstext.</li>
+      </ul>
+
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="0">Zurück zu „Wo wir stehen“</button>
+      <button type="button" class="knopf aktiv" data-gehe="2">Weiter zu Schritt 1</button>
+    </div>
   </section>
 
   <section class="stufe" id="stufe-2">
-  <div class="card">
-    <h3>Schritt 2: Zwei Zuweisungen</h3>
-    <p>Im Kurstext steht für die verkettete Liste ein Güterzug. Auf jedem Wagon steht ein Container mit einer Nummer, und die Wagons sind nach dieser Nummer sortiert: 3, 35, 42, 99, 111, 176. Ein weiterer Container mit der Nummer 50 soll mit.</p>
-    <p>Ein Eisenbahner lädt dafür keinen Container um. Er trennt den Zug hinter dem Wagon 42, hängt einen Wagon mit dem neuen Container an und kuppelt den Rest des Zugs wieder an.</p>
-    <p>So übersetzt sich der Zug in das Programm:</p>
-    <ul>
-      <li><strong>Wagon:</strong> Ein Element der Liste.</li>
-      <li><strong>Containernummer:</strong> Der Wert des Elements.</li>
-      <li><strong>Kupplung:</strong> Ein Zeiger im Element. Er enthält die Adresse des nächsten Elements.</li>
-      <li><strong>Letzter Wagon:</strong> Sein Zeiger ist <code>nil</code>, es folgt kein Element.</li>
-    </ul>
-    <div class="frage"><strong>Erst vorhersagen, dann ausprobieren</strong>
-      <ol>
-        <li>Der neue Wagon 50 soll zwischen die Wagons 42 und 99. Im Programm sind dafür zwei Zeiger zu setzen. Angenommen, zuerst bekommt der Wagon 42 den neuen Wagon angekuppelt. Was geschieht im Programm mit dem Wagon 99?
-          <details><summary>Auflösung</summary>Das Programm findet ihn nicht mehr. Die Adresse des Wagons 99 stand nur im Zeiger des Wagons 42, und dort steht jetzt die Adresse des neuen Wagons. Bei der Eisenbahn stünde der Rest des Zugs noch auf dem Gleis. Im Speicher ist ein Element ohne Adresse nicht wiederzufinden.</details></li>
-      </ol>
-    </div>
-    <p>Die zwei Demos zeigen einen kurzen Zug als Kette mit den drei Elementen 35, 42 und 99. Das neue Element mit dem Wert 50 gehört hinter das Element 42. Der Zeiger <code>aktuelles</code> zeigt schon auf dieses Element.</p>
+    <div class="card">
+      <h2>Schritt 1: Einfügen im Array</h2>
+      <h3>Ausprobieren: ein Wert kommt hinzu</h3>
+      <p>Das Array <code>punkte</code> hat sechs Plätze, fünf davon sind belegt: 9, 18, 22, 25 und 30.<br>
+      Ein weiterer Wert soll hinzukommen, und das Array soll sortiert bleiben.<br>
+      Überlege zuerst, wie viele Werte dafür weiterrücken.<br>
+      Wähle dann einen Wert.</p>
+      <div class="zeile" id="a-knoepfe"></div>
+      <div class="arraybild" id="a-bild"></div>
+      <div class="feld" id="a-feld"></div>
+      <div class="auskunft" id="a-text"></div>
+      <p class="legende">Über jedem Platz steht sein Index.<br>
+      Gelb markiert ist der neue Wert.<br>
+      Grün sind die Werte, die einen Platz weitergerückt sind.<br>
+      Gestrichelt ist ein Platz, den das Programm noch nicht benutzt, dort steht der Null-Wert 0.</p>
 
-    <h3>Die Reihenfolge des Kurstexts</h3>
-    <ol class="programm" id="r-programm"></ol>
-    <div class="zeile">
-      <button type="button" class="haupt" id="r-weiter">nächste Anweisung</button>
-      <button type="button" id="r-zurueck">eine Anweisung zurück</button>
-      <button type="button" id="r-vorn">von vorn</button>
-    </div>
-    <div class="rahmenreihe" id="r-bild"></div>
-    <div id="r-speicher"></div>
-    <div class="auskunft" id="r-urteil"></div>
+      <h3>Platz schaffen</h3>
+      <p>Ein Array hat keine Lücke an der Stelle, an die der neue Wert gehört.<br>
+      Das Programm schafft sie, indem es Werte kopiert:</p>
+      <pre>punkte := [6]int{9, 18, 22, 25, 30}
+n := 5 // so viele Plätze sind belegt
+wert := 14
+i := n
+for i &gt; 0 &amp;&amp; punkte[i-1] &gt; wert {
+    punkte[i] = punkte[i-1]
+    i--
+}
+punkte[i] = wert
+fmt.Println(punkte)</pre>
+      <p>Die Schleife beginnt hinter dem letzten belegten Platz.<br>
+      Sie kopiert jeden Wert, der größer als der neue ist, einen Platz weiter.<br>
+      Der letzte Wert rückt zuerst, damit das Programm ihn nicht überschreibt.<br>
+      Danach ist der Platz mit dem Index <code>i</code> frei für den neuen Wert.<br>
+      Das Programm gibt <code>[9 14 18 22 25 30]</code> aus.</p>
 
-    <h3>Die umgekehrte Reihenfolge</h3>
-    <p>Hier stehen die Zeilen 2 und 3 in der anderen Reihenfolge.</p>
-    <ol class="programm" id="x-programm"></ol>
-    <div class="zeile">
-      <button type="button" class="haupt" id="x-weiter">nächste Anweisung</button>
-      <button type="button" id="x-zurueck">eine Anweisung zurück</button>
-      <button type="button" id="x-vorn">von vorn</button>
-    </div>
-    <div class="rahmenreihe" id="x-bild"></div>
-    <div id="x-speicher"></div>
-    <div class="auskunft" id="x-urteil"></div>
-    <div class="hinweis">Erst bekommt das neue Element seinen Nachfolger, dann wird es selbst angehängt. Wer zuerst <code>aktuelles.nächstes</code> überschreibt, verliert die Adresse des Rests der Kette.</div>
+      <h3>Was daran stört</h3>
+      <ul>
+        <li><strong>Aufwand:</strong> Im ungünstigsten Fall rücken alle Werte weiter, im Durchschnitt die Hälfte.</li>
+        <li><strong>Große Elemente:</strong> Ist jedes Element ein Verbund mit vielen Feldern, kopiert das Programm bei jedem Weiterrücken alle Felder.</li>
+        <li><strong>Feste Länge:</strong> Das Einfügen gelingt nur, solange das Array einen freien Platz hat.</li>
+      </ul>
+      <p>Die verkettete Liste kommt ohne Weiterrücken aus.<br>
+      Das zeigt der nächste Schritt.</p>
 
-    <h3>Die vier Zeiger des Kurstexts</h3>
-    <div class="tabellenrahmen"><table class="text">
-      <thead><tr><th>Zeiger im Kurstext</th><th>Ausdruck im Programm</th><th>Worauf der Zeiger zeigt</th></tr></thead>
-      <tbody>
-        <tr><td>z<sub>1</sub></td><td><code>aktuelles</code></td><td>Der Zeiger zeigt auf den Wagon, hinter den der neue Wagon gehört.</td></tr>
-        <tr><td>z<sub>2</sub></td><td><code>aktuelles.nächstes</code></td><td>Der Zeiger zeigt auf den Wagon, der bisher folgt.</td></tr>
-        <tr><td>z<sub>3</sub></td><td><code>neues</code></td><td>Der Zeiger zeigt auf den neuen Wagon.</td></tr>
-        <tr><td>z<sub>4</sub></td><td><code>neues.nächstes</code></td><td>Der Zeiger ist noch <code>nil</code> und bekommt den Wert von z<sub>2</sub>.</td></tr>
-      </tbody>
-    </table></div>
-  </div>
-  <div class="zeile schritte">
-    <button type="button" data-gehe="1">Zurück zu Schritt 1</button>
-    <button type="button" class="haupt" data-gehe="3">Weiter zu Schritt 3</button>
-  </div>
+      <div class="frage"><strong>Teste dich</strong>
+        <ol>
+          <li>Im Array stehen wieder 9, 18, 22, 25 und 30.<br>
+          Der Wert 5 soll dazukommen.<br>
+          Wie viele Werte rücken weiter?
+            <details><summary>Auflösung</summary>Alle fünf.<br>
+            Die 5 ist kleiner als jeder Wert im Array und gehört an den Index 0.<br>
+            Das ist der ungünstigste Fall.</details></li>
+          <li>Warum rückt die Schleife den letzten Wert zuerst weiter?
+            <details><summary>Auflösung</summary>Jede Zuweisung <code>punkte[i] = punkte[i-1]</code> überschreibt den Platz mit dem Index <code>i</code>.<br>
+            Hinter dem letzten Wert ist dieser Platz frei.<br>
+            Begänne die Schleife vorn, ginge der Wert dahinter verloren.</details></li>
+          <li>Das Array enthält jetzt sechs Werte, und <code>n</code> ist 6.<br>
+          Was geschieht, wenn das Programm mit den gleichen Zeilen einen siebten Wert einfügt?
+            <details><summary>Auflösung</summary>Das Programm bricht zur Laufzeit ab.<br>
+            Es greift auf den Index 6 zu, und den gibt es in einem Array mit sechs Plätzen nicht.<br>
+            Go meldet <code>panic: runtime error: index out of range [6] with length 6</code>.<br>
+            Die Länge <code>6</code> steht im Typ und lässt sich zur Laufzeit nicht ändern.</details></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="1">Zurück zu „Worum es geht“</button>
+      <button type="button" class="knopf aktiv" data-gehe="3">Weiter zu Schritt 2</button>
+    </div>
   </section>
 
   <section class="stufe" id="stufe-3">
-  <div class="card">
-    <h3>Schritt 3: Der Typ der Liste</h3>
-    <div class="frage"><strong>Erst vorhersagen, dann ausprobieren</strong>
-      <ol>
-        <li>Eine Liste enthält die Werte 2, 8, 12 und 17 in dieser Reihenfolge. Liegen ihre Elemente auch im Hauptspeicher in dieser Reihenfolge?
-          <details><summary>Auflösung</summary>Das muss nicht sein. Jedes Element liegt dort, wo beim Erzeugen Platz war. Die Reihenfolge der Liste steht allein in den Zeigern.</details></li>
-      </ol>
+    <div class="card">
+      <h2>Schritt 2: Zwei Zuweisungen</h2>
+      <h3>Ausprobieren: zwei Reihenfolgen</h3>
+      <p>Die Kette enthält die Werte 9 und 18, und <code>kopf</code> zeigt auf ihr erstes Element.<br>
+      Ein neues Element mit dem Wert 14 gehört zwischen die beiden.<br>
+      Dafür bekommen zwei Zeiger einen neuen Wert.<br>
+      Die zwei Programme unterscheiden sich nur in der Reihenfolge dieser Zuweisungen.<br>
+      Überlege zuerst, welche Reihenfolge die 18 erhält.</p>
+      <div class="zeile" id="z-knoepfe"></div>
+      <div class="demo">
+        <ol class="programm" id="z-programm"></ol>
+        <div>
+          <div class="zeile">
+            <button type="button" class="aktiv" data-abl="z" data-tu="weiter" id="z-weiter">Nächster Schritt</button>
+            <button type="button" data-abl="z" data-tu="zurueck" id="z-zurueck">Einen Schritt zurück</button>
+            <button type="button" data-abl="z" data-tu="vorn">Von vorn</button>
+          </div>
+          <div class="kettenbild" id="z-kette"></div>
+          <div class="auskunft" id="z-text"></div>
+          <p class="unterschrift">Ausgabe</p>
+          <div class="konsole" id="z-ausgabe"></div>
+        </div>
+      </div>
+      <p class="legende">Gelb markiert ist die Zeile, die das Programm gerade ausführt.<br>
+      Ein grüner Strich links zeigt, dass die Zeile schon gelaufen ist.<br>
+      Die Zeichnung ist ein Modell.<br>
+      In der oberen Reihe steht die Kette: links <code>kopf</code>, dahinter die Elemente, am Ende <code>nil</code>.<br>
+      In der unteren Reihe stehen die übrigen Variablen und das neue Element.<br>
+      Ein grüner Pfeil ist eben entstanden.<br>
+      Ein blasses Element erreicht das Programm nicht mehr.<br>
+      Adressen als Zahlen zeigt das Modell nicht, für jede Adresse steht ein Pfeil.</p>
+
+      <h3>Ein Element der Kette</h3>
+      <p>Jedes Element ist ein Verbund mit einem Wert und einem Zeiger auf das nächste Element:</p>
+      <pre>type element struct {
+    wert      int
+    naechstes *element
+}</pre>
+      <p>Der Typ ist ein rekursiver Verbund-Typ wie <code>platz</code> aus der letzten Lektion.<br>
+      An die Stelle des Namens tritt eine Zahl.</p>
+
+      <h3>Erst das neue Element, dann sein Vorgänger</h3>
+      <p>Der Zeiger <code>davor</code> zeigt auf das Element, hinter das das neue gehört.<br>
+      Zwei Zuweisungen hängen das neue Element ein:</p>
+      <pre>neu.naechstes = davor.naechstes
+davor.naechstes = neu</pre>
+      <p>Die erste Zuweisung gibt dem neuen Element seinen Nachfolger.<br>
+      Die zweite hängt das neue Element hinter <code>davor</code> ein.<br>
+      Kein Element wechselt dabei seinen Platz, nur zwei Zeiger ändern sich.</p>
+
+      <h3>Die andere Reihenfolge</h3>
+      <p>Die Adresse des Elements mit der 18 steht nur an einer Stelle: im Feld <code>davor.naechstes</code>.<br>
+      Überschreibst du dieses Feld zuerst, geht die Adresse verloren.<br>
+      Die zweite Zuweisung liest danach aus <code>davor.naechstes</code> die Adresse des neuen Elements.<br>
+      Das neue Element zeigt dann auf sich selbst.<br>
+      Das Programm gibt <code>9 14 14</code> aus, und die 18 erreicht es nicht mehr.<br>
+      Merke dir deshalb: Erst bekommt das neue Element seinen Nachfolger, dann wird es selbst eingehängt.</p>
+
+      <div class="frage"><strong>Teste dich</strong>
+        <ol>
+          <li>Eine Kette enthält 40 und 70, und <code>davor</code> zeigt auf das Element mit der 40.<br>
+          <code>neu</code> zeigt auf ein neues Element mit der 55.<br>
+          Welche Zuweisung steht zuerst?
+            <details><summary>Auflösung</summary><code>neu.naechstes = davor.naechstes</code>.<br>
+            Sie liest die Adresse des Elements mit der 70, solange sie noch in <code>davor.naechstes</code> steht.<br>
+            Danach folgt <code>davor.naechstes = neu</code>.</details></li>
+          <li>Beide Zuweisungen sind in der richtigen Reihenfolge gelaufen.<br>
+          Welchen Wert liefert <code>davor.naechstes.naechstes.wert</code>?
+            <details><summary>Auflösung</summary>70.<br>
+            <code>davor.naechstes</code> zeigt auf das neue Element mit der 55.<br>
+            Dessen Feld <code>naechstes</code> zeigt auf das Element mit der 70.</details></li>
+          <li>Eine Kette hat tausend Elemente, ein neues kommt hinter das zehnte.<br>
+          Wie viele Zeiger ändern sich, und wie viele Elemente müssten in einem Array mit tausend Elementen dafür weiterrücken?
+            <details><summary>Auflösung</summary>Zwei Zeiger: <code>neu.naechstes</code> und <code>davor.naechstes</code>.<br>
+            In der Kette rückt kein Element weiter.<br>
+            Im Array rücken die 990 Elemente hinter dem zehnten je einen Platz nach hinten.</details></li>
+        </ol>
+      </div>
     </div>
-    <p>Die Liste des Kurstexts braucht zwei Verbund-Typen:</p>
-    <pre class="code-block">// Verbund-Typ für ein Listen-Element
-type listenElement struct {
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="2">Zurück zu Schritt 1</button>
+      <button type="button" class="knopf aktiv" data-gehe="4">Weiter zu Schritt 3</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-4">
+    <div class="card">
+      <h2>Schritt 3: Der Typ der Liste</h2>
+      <h3>Ausprobieren: von der leeren Liste zu zwei Elementen</h3>
+      <p>Bisher war <code>kopf</code> eine Variable von <code>main</code>.<br>
+      Jetzt steht der Zeiger auf das erste Element in einem eigenen Verbund vom Typ <code>liste</code>.<br>
+      Die Funktion <code>vornEinfuegen</code> hängt ein neues Element an den Anfang.<br>
+      Überlege vor jedem Klick, welcher Zeiger sich ändert.</p>
+      <div class="demo">
+        <ol class="programm" id="t-programm"></ol>
+        <div>
+          <div class="zeile">
+            <button type="button" class="aktiv" data-abl="t" data-tu="weiter" id="t-weiter">Nächster Schritt</button>
+            <button type="button" data-abl="t" data-tu="zurueck" id="t-zurueck">Einen Schritt zurück</button>
+            <button type="button" data-abl="t" data-tu="vorn">Von vorn</button>
+          </div>
+          <div class="kettenbild" id="t-kette"></div>
+          <div class="auskunft" id="t-text"></div>
+          <p class="unterschrift">Ausgabe</p>
+          <div class="konsole" id="t-ausgabe"></div>
+        </div>
+      </div>
+      <p class="legende">Gelb markiert ist die Zeile, die das Programm gerade ausführt.<br>
+      Blau markiert ist der Aufruf in <code>main</code>, der auf das Ende der Funktion wartet.<br>
+      Links in der oberen Reihe steht der Verbund der Liste mit dem Feld <code>kopf</code>.<br>
+      In der unteren Reihe stehen die Variablen, geordnet nach Funktion, und das neue Element.</p>
+
+      <h3>Zwei Typen</h3>
+      <pre>type element struct {
+    wert      int
+    naechstes *element
+}
+
+type liste struct {
+    kopf *element
+}</pre>
+      <p>Der Typ <code>liste</code> hat ein einziges Feld.<br>
+      <code>kopf</code> zeigt auf das erste Element der Liste.<br>
+      Alle weiteren Elemente erreicht das Programm von dort über die Felder <code>naechstes</code>.</p>
+
+      <h3>Die leere Liste</h3>
+      <p><code>l := &amp;liste{}</code> legt einen Verbund vom Typ <code>liste</code> an und liefert seine Adresse.<br>
+      Das Feld <code>kopf</code> bekommt den Null-Wert <code>nil</code>.<br>
+      Eine Liste mit <code>kopf == nil</code> ist leer.<br>
+      Die Liste gibt es also schon, bevor sie ein Element enthält.</p>
+
+      <h3>Eine Funktion ändert den Kopf</h3>
+      <p>Wer vorn einfügt, ändert das Feld <code>kopf</code>.<br>
+      Die Funktion bekommt deshalb einen Zeiger auf die Liste, ihr Parameter hat den Typ <code>*liste</code>.<br>
+      Mit einem Parameter vom Typ <code>liste</code> bekäme sie eine Kopie des Verbunds.<br>
+      Sie änderte dann das Feld <code>kopf</code> der Kopie, und die Liste in <code>main</code> bliebe leer.<br>
+      Das kennst du aus Schritt 2 der Lektion <a href="../kap8-verbund/go_k8_zeiger_auf_verbund_interaktiv.html#parameter">Zeiger auf Verbünde</a>.</p>
+      <p>Auch <code>vornEinfuegen</code> hält die Reihenfolge aus Schritt 2 ein.<br>
+      Erst bekommt das neue Element seinen Nachfolger, dann zeigt <code>l.kopf</code> auf das neue Element.</p>
+
+      <div class="frage"><strong>Teste dich</strong>
+        <ol>
+          <li>Direkt nach <code>l := &amp;liste{}</code> läuft <code>for p := l.kopf; p != nil; p = p.naechstes { … }</code>.<br>
+          Wie oft läuft der Rumpf der Schleife?
+            <details><summary>Auflösung</summary>Keinmal.<br>
+            Das Literal nennt das Feld <code>kopf</code> nicht, es bekommt den Null-Wert <code>nil</code>.<br>
+            Die Bedingung <code>p != nil</code> ist schon zu Beginn <code>false</code>.</details></li>
+          <li>Was gibt das Programm aus?
+            <pre>l := &amp;liste{}
+vornEinfuegen(l, 5)
+vornEinfuegen(l, 7)
+vornEinfuegen(l, 3)
+fmt.Println(l.kopf.wert, l.kopf.naechstes.wert)</pre>
+            <details><summary>Auflösung</summary><code>3 7</code>.<br>
+            Jeder Aufruf hängt das neue Element an den Anfang.<br>
+            Die Liste enthält danach 3, 7 und 5 in dieser Reihenfolge.<br>
+            Sortiert ist sie nicht, das leistet erst <code>einfuegen</code> in Schritt 5.</details></li>
+          <li>Warum hat der Parameter von <code>vornEinfuegen</code> den Typ <code>*liste</code> und nicht <code>liste</code>?
+            <details><summary>Auflösung</summary>Die Funktion ändert das Feld <code>kopf</code>.<br>
+            Über den Zeiger ändert sie den Verbund, auf den auch <code>l</code> in <code>main</code> zeigt.<br>
+            Mit einer Kopie bliebe die Änderung in der Funktion.</details></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="3">Zurück zu Schritt 2</button>
+      <button type="button" class="knopf aktiv" data-gehe="5">Weiter zu Schritt 4</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-5">
+    <div class="card">
+      <h2>Schritt 4: Durchlaufen</h2>
+      <h3>Ausprobieren: vom Kopf bis nil</h3>
+      <p>Die Liste enthält die Werte 9, 18 und 25.<br>
+      Die Funktion <code>ausgeben</code> gibt alle Werte aus, die Funktion <code>laenge</code> zählt die Elemente.<br>
+      Wähle ein Programm und verfolge, wie der Zeiger <code>p</code> wandert.<br>
+      Überlege vorher, wie oft die Schleife ihre Bedingung prüft.</p>
+      <div class="zeile" id="d-knoepfe"></div>
+      <div class="demo">
+        <ol class="programm" id="d-programm"></ol>
+        <div>
+          <div class="zeile">
+            <button type="button" class="aktiv" data-abl="d" data-tu="weiter" id="d-weiter">Nächster Schritt</button>
+            <button type="button" data-abl="d" data-tu="zurueck" id="d-zurueck">Einen Schritt zurück</button>
+            <button type="button" data-abl="d" data-tu="vorn">Von vorn</button>
+          </div>
+          <div class="kettenbild" id="d-kette"></div>
+          <div class="auskunft" id="d-text"></div>
+          <p class="unterschrift">Ausgabe</p>
+          <div class="konsole" id="d-ausgabe"></div>
+        </div>
+      </div>
+      <p class="legende">Die Demo lässt außer den Typen auch die Funktion <code>vornEinfuegen</code> aus Schritt 3 weg.<br>
+      Das Element, auf das <code>p</code> zeigt, hat einen gelben Rand.<br>
+      Hinter der Zeile mit <code>for</code> steht, welcher Teil der for-Klausel an der Reihe ist.</p>
+
+      <h3>Vom Kopf bis nil</h3>
+      <pre>func ausgeben(l *liste) {
+    for p := l.kopf; p != nil; p = p.naechstes {
+        fmt.Println(p.wert)
+    }
+}</pre>
+      <p>Die Schleife stammt aus der Lektion <a href="../kap8-verbund/go_k8_rekursive_verbunde_interaktiv.html#folgen">Rekursive Verbund-Typen</a>.<br>
+      Sie beginnt bei <code>l.kopf</code> und folgt den Feldern <code>naechstes</code>.<br>
+      Sie endet, sobald <code>p</code> den Wert <code>nil</code> hat.<br>
+      Bei einer leeren Liste ist schon <code>l.kopf</code> gleich <code>nil</code>, und der Rumpf läuft kein einziges Mal.</p>
+
+      <h3>Zählen statt ausgeben</h3>
+      <pre>func laenge(l *liste) int {
+    n := 0
+    for p := l.kopf; p != nil; p = p.naechstes {
+        n++
+    }
+    return n
+}</pre>
+      <p>Die Länge der Liste steht in keinem Feld.<br>
+      Das Programm erfährt sie nur, indem es alle Elemente durchläuft.<br>
+      Bei einem Array liefert <code>len</code> die Länge sofort, denn sie steht im Typ.</p>
+
+      <h3>Kein Index</h3>
+      <p>In einem Array führt <code>a[2]</code> ohne Umweg zum dritten Element.<br>
+      In einer Liste führt der Weg dorthin über die zwei Elemente davor.<br>
+      Das Programm beginnt bei <code>l.kopf</code> und folgt zweimal dem Feld <code>naechstes</code>.<br>
+      Das ist der Preis für das einfache Einfügen.</p>
+
+      <div class="frage"><strong>Teste dich</strong>
+        <ol>
+          <li>Eine Liste enthält 40, 55, 70 und 85.<br>
+          Wie oft prüft <code>ausgeben</code> die Bedingung <code>p != nil</code>?
+            <details><summary>Auflösung</summary>Fünfmal.<br>
+            Viermal ist die Bedingung wahr, und der Rumpf gibt einen Wert aus.<br>
+            Beim fünften Mal ist <code>p</code> gleich <code>nil</code>, und die Schleife endet.</details></li>
+          <li>Was liefert <code>laenge(l)</code> für eine leere Liste?
+            <details><summary>Auflösung</summary><code>0</code>.<br>
+            <code>p</code> bekommt den Wert <code>nil</code> aus <code>l.kopf</code>.<br>
+            Die Bedingung ist sofort falsch, und <code>n</code> behält den Wert 0.</details></li>
+          <li>Welcher Ausdruck liefert den dritten Wert der Liste aus Frage 1?
+            <details><summary>Auflösung</summary><code>l.kopf.naechstes.naechstes.wert</code>.<br>
+            <code>l.kopf</code> zeigt auf das Element mit der 40, das Feld <code>naechstes</code> führt zur 55 und von dort zur 70.<br>
+            Der Ausdruck liefert 70.</details></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="4">Zurück zu Schritt 3</button>
+      <button type="button" class="knopf aktiv" data-gehe="6">Weiter zu Schritt 5</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-6">
+    <div class="card">
+      <h2>Schritt 5: Einfügen</h2>
+      <h3>Ausprobieren: sechs Punktzahlen</h3>
+      <p>Die Funktion <code>einfuegen</code> fügt einen Wert so ein, dass die Liste aufsteigend sortiert bleibt.<br>
+      Das Programm fügt die sechs Punktzahlen 18, 25, 9, 30, 22 und 14 ein.<br>
+      Jeder Aufruf läuft in der Demo in zwei Schritten ab: Erst sucht die Funktion die Stelle, dann hängt sie das Element ein.<br>
+      Überlege vor jedem Aufruf, zwischen welche Elemente der Wert gehört.</p>
+      <div class="demo">
+        <ol class="programm" id="e-programm"></ol>
+        <div>
+          <div class="zeile">
+            <button type="button" class="aktiv" data-abl="e" data-tu="weiter" id="e-weiter">Nächster Schritt</button>
+            <button type="button" data-abl="e" data-tu="zurueck" id="e-zurueck">Einen Schritt zurück</button>
+            <button type="button" data-abl="e" data-tu="vorn">Von vorn</button>
+          </div>
+          <div class="kettenbild" id="e-kette"></div>
+          <div class="auskunft" id="e-text"></div>
+          <p class="unterschrift">Ausgabe</p>
+          <div class="konsole" id="e-ausgabe"></div>
+        </div>
+      </div>
+      <p class="legende">Die Demo lässt außer den Typen auch die Funktion <code>ausgeben</code> aus Schritt 4 weg.<br>
+      Das Element, auf das <code>davor</code> zeigt, hat einen gelben Rand.<br>
+      Das neue Element steht zuerst in der unteren Reihe.<br>
+      Beim nächsten Aufruf zeigt die Zeichnung es in der oberen Reihe, in der Reihenfolge der Zeiger.<br>
+      Im Programm hat dabei kein Element seinen Platz gewechselt.</p>
+
+      <h3>Drei Fälle</h3>
+      <ul>
+        <li><strong>Anfang:</strong> Die Liste ist leer, oder der neue Wert ist kleiner als der Wert im ersten Element.<br> Dann zeigt <code>l.kopf</code> danach auf das neue Element.</li>
+        <li><strong>Mitte:</strong> Der neue Wert gehört zwischen zwei Elemente.<br> Dann folgen die zwei Zuweisungen aus Schritt 2.</li>
+        <li><strong>Ende:</strong> Der neue Wert ist größer als alle Werte der Liste.<br> Dieselben zwei Zuweisungen hängen ihn hinter das letzte Element, und sein Feld <code>naechstes</code> ist <code>nil</code>.</li>
+      </ul>
+      <p>Für den Anfang braucht die Funktion eigene Zeilen, denn vor dem ersten Element gibt es kein Element.<br>
+      Dort ändert sich das Feld <code>kopf</code> der Liste.<br>
+      Mitte und Ende kommen mit denselben Zeilen aus.</p>
+
+      <h3>Die Stelle suchen</h3>
+      <pre>davor := l.kopf
+for davor.naechstes != nil &amp;&amp; davor.naechstes.wert &lt; wert {
+    davor = davor.naechstes
+}</pre>
+      <p><code>davor</code> beginnt beim ersten Element.<br>
+      Der Zeiger rückt weiter, solange es einen Nachfolger gibt und dessen Wert kleiner ist als der neue Wert.<br>
+      Danach zeigt <code>davor</code> auf das Element, hinter das der neue Wert gehört.</p>
+      <p>In der Bedingung kommt es auf die Reihenfolge an.<br>
+      Go wertet <code>&amp;&amp;</code> von links nach rechts aus und hört auf, sobald das Ergebnis feststeht.<br>
+      Das Programm liest <code>davor.naechstes.wert</code> deshalb nur, wenn es einen Nachfolger gibt.<br>
+      Genauso schützt in Zeile 3 der Vergleich <code>l.kopf == nil</code> den Zugriff auf <code>l.kopf.wert</code>.<br>
+      Das steht in der Lektion <a href="../kap4-primitive-datentypen/go_k4_kurzschluss_interaktiv.html">Wahrheitswerte und Kurzschluss-Auswertung</a>.</p>
+
+      <h3>Suchen kostet, Einhängen nicht</h3>
+      <p>Zum Einhängen genügen immer zwei Zuweisungen.<br>
+      Die Stelle zu finden dauert länger: Im ungünstigsten Fall läuft <code>davor</code> durch die ganze Liste.<br>
+      Trotzdem ist die Liste dem Array hier überlegen, denn sie kopiert keinen einzigen Wert.</p>
+
+      <div class="frage"><strong>Teste dich</strong>
+        <ol>
+          <li>Eine Liste enthält 40, 55 und 70.<br>
+          Bei welchem Element bleibt <code>davor</code> im Aufruf <code>einfuegen(l, 60)</code> stehen?
+            <details><summary>Auflösung</summary>Beim Element mit der 55.<br>
+            Sein Nachfolger hat den Wert 70, und 70 ist nicht kleiner als 60.<br>
+            Das neue Element kommt zwischen 55 und 70.</details></li>
+          <li>Die Liste enthält wieder 40, 55 und 70.<br>
+          Welche Zeilen der Funktion laufen im Aufruf <code>einfuegen(l, 30)</code>?
+            <details><summary>Auflösung</summary>Die Zeilen 2 bis 6.<br>
+            30 ist kleiner als 40, die Bedingung in Zeile 3 ist wahr.<br>
+            Das neue Element kommt an den Anfang, und <code>return</code> beendet die Funktion.</details></li>
+          <li>Die Liste enthält wieder 40, 55 und 70.<br>
+          Wie oft läuft der Rumpf der Schleife im Aufruf <code>einfuegen(l, 90)</code>?
+            <details><summary>Auflösung</summary>Zweimal.<br>
+            <code>davor</code> rückt von der 40 zur 55 und von der 55 zur 70.<br>
+            Das Element mit der 70 hat keinen Nachfolger, und die Schleife endet.</details></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="5">Zurück zu Schritt 4</button>
+      <button type="button" class="knopf aktiv" data-gehe="7">Weiter zu Schritt 6</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-7">
+    <div class="card">
+      <h2>Schritt 6: Fallstricke</h2>
+      <h3>Ausprobieren: drei Fehler</h3>
+      <p>Jedes der drei Programme enthält einen Fehler, den Go beim Übersetzen nicht bemerkt.<br>
+      Überlege zuerst, ob das Programm abbricht oder ein falsches Ergebnis liefert.<br>
+      Wähle dann ein Programm.</p>
+      <div class="zeile" id="x-knoepfe"></div>
+      <ol class="programm" id="x-programm"></ol>
+      <div class="feld" id="x-feld"></div>
+      <div class="kettenbild" id="x-kette"></div>
+      <div class="auskunft" id="x-text"></div>
+      <p class="legende">Gelb markiert ist die Zeile mit dem Fehler.<br>
+      Die Zeichnung zeigt die Liste in dem Augenblick, in dem der Fehler sichtbar wird.<br>
+      Ein blasses Element erreicht das Programm nicht mehr.</p>
+
+      <h3>Ein Element zu weit</h3>
+      <p>Ein Feld-Zugriff über <code>nil</code> bricht das Programm ab.<br>
+      Nach einer Schleife mit der Bedingung <code>p != nil</code> ist <code>p</code> immer <code>nil</code>.<br>
+      Wer das letzte Element braucht, lässt die Schleife laufen, solange <code>p.naechstes != nil</code> gilt.<br>
+      Vorher prüft man, ob die Liste leer ist.</p>
+
+      <h3>Zwei Zuweisungen vertauscht</h3>
+      <p>Das ist der Fehler aus Schritt 2.<br>
+      Das Programm bricht nicht ab und meldet nichts.<br>
+      Es verliert einen Teil der Liste, und das neue Element zeigt auf sich selbst.<br>
+      Eine Schleife mit <code>p != nil</code> endet in einer solchen Liste nie.</p>
+
+      <h3>Den Kopf vergessen</h3>
+      <p>Ohne den Fall für den Anfang hängt die Funktion jeden Wert hinter ein Element.<br>
+      Ein Wert, der kleiner ist als alle anderen, kommt dann nie an den Anfang.<br>
+      Bei einer leeren Liste bricht diese Funktion sogar ab, denn <code>davor</code> ist dort <code>nil</code>.</p>
+
+      <div class="frage"><strong>Teste dich</strong>
+        <p>Bricht das Programm ab, läuft es falsch, oder ist alles in Ordnung?</p>
+        <ol>
+          <li><pre>l := &amp;liste{}
+p := l.kopf
+for p.naechstes != nil {
+    p = p.naechstes
+}
+fmt.Println(p.wert)</pre>
+            <details><summary>Auflösung</summary>Das Programm bricht ab.<br>
+            Die Liste ist leer, <code>p</code> ist <code>nil</code>.<br>
+            Schon die Bedingung greift über <code>nil</code> auf das Feld <code>naechstes</code> zu.<br>
+            Go meldet <code>panic: runtime error: invalid memory address or nil pointer dereference</code>.</details></li>
+          <li><pre>l := &amp;liste{}
+fmt.Println(laenge(l))</pre>
+            <details><summary>Auflösung</summary>Alles in Ordnung, das Programm gibt <code>0</code> aus.<br>
+            <code>laenge</code> prüft <code>p != nil</code>, bevor sie einem Zeiger folgt.<br>
+            Eine leere Liste ist kein Fehler.</details></li>
+          <li>Die Liste enthält 40 und 55.
+            <pre>neu := &amp;element{wert: 70}
+l.kopf = neu
+fmt.Println(laenge(l))</pre>
+            <details><summary>Auflösung</summary>Das Programm läuft falsch und gibt <code>1</code> aus.<br>
+            <code>l.kopf</code> zeigt jetzt auf das neue Element, und dessen Feld <code>naechstes</code> ist <code>nil</code>.<br>
+            Die Elemente mit der 40 und der 55 erreicht das Programm nicht mehr.<br>
+            Es fehlte die Zuweisung <code>neu.naechstes = l.kopf</code> davor, und sortiert wäre die Liste auch dann nicht.</details></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="6">Zurück zu Schritt 5</button>
+      <button type="button" class="knopf aktiv" data-gehe="8">Weiter zu Schritt 7</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-8">
+    <div class="card">
+      <h2>Schritt 7: Quiz</h2>
+      <p>Wähle jeweils eine Antwort.<br>
+      Darunter erfährst du sofort, ob sie stimmt und warum.<br>
+      Die Fragen verwenden die Typen <code>element</code> und <code>liste</code> sowie die Funktionen <code>einfuegen</code> und <code>laenge</code> dieser Lektion.</p>
+      <div id="quiz"></div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="7">Zurück zu Schritt 6</button>
+      <button type="button" class="knopf aktiv" data-gehe="9">Weiter zu Schritt 8</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-9">
+    <div class="card">
+      <h2>Schritt 8: Selbst ausprobieren</h2>
+      <p>Hier findest du fünf Programme.<br>
+      Wähle ein Programm, überlege dir vorab die Ausgabe oder die Meldung von Go und führe das Programm dann aus.</p>
+      <p>Im Programm „Gerüst: suchen und summieren“ sind zwei Funktionen noch unvollständig.<br>
+      <code>enthaelt(l *liste, wert int) bool</code> soll melden, ob ein Wert in der Liste steht.<br>
+      <code>summe(l *liste) int</code> soll alle Werte der Liste addieren.<br>
+      Bisher gibt das Programm <code>false</code>, <code>false</code> und <code>Summe: 0</code> aus.</p>
+      <p>Vorschläge zum Ausprobieren:</p>
+      <ul>
+        <li><strong>Suchen:</strong> Ergänze im Gerüst die Funktion <code>enthaelt</code> mit der Schleife aus Schritt 4.<br> Das Programm soll <code>enthaelt 22: true</code> und <code>enthaelt 20: false</code> ausgeben.</li>
+        <li><strong>Summieren:</strong> Ergänze im Gerüst die Funktion <code>summe</code>.<br> Die sechs Punktzahlen ergeben zusammen 118.</li>
+        <li><strong>Früher aufhören:</strong> Die Liste ist sortiert.<br> Ab welchem Element kann <code>enthaelt</code> aufhören, ohne das Ende der Liste zu erreichen?</li>
+        <li><strong>Gleiche Werte:</strong> Füge im Programm „Sortierte Liste“ die 18 ein zweites Mal ein.<br> Überlege vorher, ob die Liste das erlaubt.</li>
+        <li><strong>Reparieren:</strong> Behebe in jedem der drei fehlerhaften Programme den Fehler aus Schritt 6.</li>
+        <li><strong>Löschen:</strong> Schreibe eine Funktion, die das erste Element aus der Liste entfernt.<br> Welcher Zeiger bekommt einen neuen Wert, und was geschieht bei einer leeren Liste?</li>
+      </ul>
+      <div id="werkstatt"></div>
+      <p>Die Lektion speichert deine Eingaben nicht.<br>
+      Wenn du die HTML-Seite neu lädst, erscheint wieder das ursprüngliche Programm.</p>
+
+      <h3>Nächste Schritte</h3>
+      <ul>
+        <li><strong>Nächste Lektion:</strong> <a href="go_k9_binaere_suchbaeume_interaktiv.html">Binäre Suchbäume</a>.<br> Dort hat jeder Verbund zwei Zeiger, und auch das Suchen geht schnell.</li>
+        <li><strong>Exkurs:</strong> <a href="go_k9_blockchain_interaktiv.html">Blockchain: eine verkettete Liste mit Fingerabdruck</a>.<br> Jeder neue Block zeigt auf seinen Vorgänger und enthält dessen Fingerabdruck.</li>
+        <li><strong>Laufzeit:</strong> Der Exkurs <a href="../exkurse/exkurs_laufzeit_wachstum.html">Wie die Laufzeit mit der Datenmenge wächst</a>.</li>
+      </ul>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="8">Zurück zu Schritt 7</button>
+      <button type="button" class="knopf aktiv" data-gehe="10">Weiter zu Schritt 9</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-10">
+    <div class="card">
+      <h2>Schritt 9: Bezug zum Kurstext</h2>
+      <p>Die Lektion folgt den Abschnitten 9.1 und 9.2 des Kurstexts.<br>
+      Sie verwendet sechs Punktzahlen als eigenes Beispiel, im Kurstext steht an dieser Stelle ein Güterzug.<br>
+      Die Tabelle nennt zu jedem Schritt den Abschnitt und die Seiten im Kurstext zum Nachlesen.<br>
+      Zudem zeigt sie, was aus dem Kurstext stammt und was die Lektion ergänzt.</p>
+      <div class="tabellenrahmen">
+      <table class="text">
+        <tr><th>Schritt</th><th>Abschnitt im Kurstext</th><th>Was aus dem Kurstext stammt</th><th>Was nicht im Kurstext steht</th></tr>
+        <tr><td>Wo wir stehen und Worum es geht</td><td>8.3.1, Seiten 215–216<br>9.1, Seiten 227–229</td><td>Der rekursive Verbund-Typ, der Begriff der dynamischen Datenstruktur und der Vergleich mit dem Array stammen aus dem Kurstext.</td><td>Die Lektion ergänzt die sechs Punktzahlen, die Tabelle mit drei Fragen und die Fragen zum Vorwissen.</td></tr>
+        <tr><td>1 Einfügen im Array</td><td>9.1, Seiten 227–229</td><td>Dass beim Einfügen in ein sortiertes Array im Durchschnitt die Hälfte der Elemente weiterrückt, stammt aus dem Kurstext.<br>Dort stehen dafür ein Telefonbuch und ein Schrank mit Schubladen.</td><td>Das Array <code>punkte</code>, die Schleife zum Weiterrücken und der Abbruch beim siebten Wert sind eigene Beispiele.</td></tr>
+        <tr><td>2 Zwei Zuweisungen</td><td>9.2, Seiten 229–231</td><td>Die zwei Zuweisungen und ihre Reihenfolge stammen aus dem Kurstext, dort mit den Zeigern z<sub>1</sub> bis z<sub>4</sub> in Abbildung 9.3.</td><td>Die Kette mit 9, 14 und 18, das Programm mit der vertauschten Reihenfolge und die Zeichnung sind eigene Beispiele.</td></tr>
+        <tr><td>3 Der Typ der Liste</td><td>9.2, Seiten 233–235</td><td>Die zwei Verbund-Typen und die leere Liste stammen aus Listing 9.1 und dem Programm danach.<br>Dort heißen sie <code>listenElement</code> und <code>sortierteListe</code>.</td><td>Die Funktion <code>vornEinfuegen</code> und der Satz zum Parameter vom Typ <code>*liste</code> sind Ergänzungen.</td></tr>
+        <tr><td>4 Durchlaufen</td><td>9.2, Seite 233</td><td>Beide Funktionen stammen aus Listing 9.1.<br>Dort heißen sie <code>listeAusgeben</code> und <code>längeDerListe</code>.</td><td>Die Lektion schreibt die Schleife als for-Klausel und ergänzt die Ausführung im Einzelschritt.</td></tr>
+        <tr><td>5 Einfügen</td><td>9.2, Seiten 233–236</td><td>Die Funktion stammt aus Listing 9.1, dort heißt sie <code>elementEinfügen</code>.</td><td>Die Lektion kürzt die Funktion um die Meldungen und nennt die drei Fälle Anfang, Mitte und Ende.<br>Im Kurstext steht in der ersten Bedingung <code>&lt;=</code>, in der Lektion <code>&lt;</code>.</td></tr>
+        <tr><td>6 Fallstricke</td><td>9.2, Seiten 229–231</td><td>Dass der alte Wert des Zeigers verloren geht, wenn die Reihenfolge der zwei Zuweisungen nicht stimmt, stammt aus dem Kurstext.</td><td>Die drei Programme und ihre Ausgaben sind eigene Beispiele.</td></tr>
+        <tr><td>7 Quiz und 8 Selbst ausprobieren</td><td>9.2, Seiten 229–236</td><td>Das Suchen und das Löschen eines Elements werden im Kurstext als weitere Operationen genannt.</td><td>Die Fragen, die fünf Programme und die Funktionen <code>enthaelt</code> und <code>summe</code> sind eigene Beispiele.</td></tr>
+      </table>
+      </div>
+
+      <h3>Die Liste des Kurstexts</h3>
+      <p>In Listing 9.1 des Kurstexts, <code>sortierteListe.go</code>, heißen die zwei Typen so:</p>
+      <pre>type listenElement struct {
     wert     int
     nächstes *listenElement
 }
 
-// Verbund-Typ für eine Liste
 type sortierteListe struct {
     kopf *listenElement
 }</pre>
-    <ul>
-      <li><strong><code>listenElement</code>:</strong> Ein Element der Liste, im Bild des Kurstexts ein Wagon. Das Feld <code>wert</code> ist die Containernummer, das Feld <code>nächstes</code> die Kupplung. Der Typ ist ein rekursiver Verbund-Typ.</li>
-      <li><strong><code>sortierteListe</code>:</strong> Die Liste selbst, im Bild des Kurstexts die Lokomotive. Ihr einziges Feld <code>kopf</code> zeigt auf das erste Element. Bei einer leeren Liste ist <code>kopf</code> gleich <code>nil</code>.</li>
-    </ul>
-    <p>Eine leere Liste entsteht so:</p>
-    <pre class="code-block">liste := &amp;sortierteListe{} // leere Liste erzeugen</pre>
-    <p>Die Variable <code>liste</code> ist ein Zeiger auf einen Verbund ohne Namen. Einen solchen Verbund nennt der Kurstext anonyme Variable. Auch jedes Element der Liste ist eine anonyme Variable, erzeugt mit <code>&amp;listenElement{wert: neuerWert}</code>.</p>
+      <p>Das Programm des Kurstexts fügt nacheinander die Werte 8, 17, 12, 2, 23, 20, 17, 5 und 14 ein.<br>
+      Die Funktion <code>elementEinfügen</code> gibt bei jedem Wert aus, wohin er kommt.<br>
+      Die Liste darf gleiche Werte enthalten.</p>
 
-    <h3>Die Liste im Hauptspeicher</h3>
-    <p>Das Bild zeigt die Liste, nachdem das Programm des Kurstexts die Werte 8, 17, 12 und 2 eingefügt hat. Oben steht die Liste als Kette, darunter stehen die Blöcke im Hauptspeicher des Modells. Die Adressen sind erfunden.</p>
-    <div id="t-kette"></div>
-    <div class="blockreihe" id="t-speicher"></div>
-    <ul>
-      <li><strong>Größe:</strong> Ein <code>int</code> und ein Zeiger belegen im Modell je 8 Zellen. Ein <code>listenElement</code> belegt 16 Zellen, eine <code>sortierteListe</code> 8.</li>
-      <li><strong>Reihenfolge im Speicher:</strong> Die Elemente liegen in der Reihenfolge, in der sie erzeugt wurden: 8, 17, 12, 2.</li>
-      <li><strong>Reihenfolge der Liste:</strong> Sie ergibt sich aus den Zeigern. <code>kopf</code> enthält 248, dort liegt die 2. Deren Feld <code>nächstes</code> enthält 200, dort liegt die 8. So geht es weiter bis zum Element 17 mit <code>nil</code>.</li>
-    </ul>
-  </div>
-  <div class="zeile schritte">
-    <button type="button" data-gehe="2">Zurück zu Schritt 2</button>
-    <button type="button" class="haupt" data-gehe="4">Weiter zu Schritt 4</button>
-  </div>
+      <h3>Der Güterzug</h3>
+      <p>Im Kurstext steht für die verkettete Liste ein Güterzug mit sortierten Containern.<br>
+      So übersetzt sich das Bild in die Lektion:</p>
+      <ul>
+        <li><strong>Lokomotive:</strong> der Verbund vom Typ <code>liste</code> mit dem Feld <code>kopf</code>.</li>
+        <li><strong>Wagon:</strong> ein Element der Liste.</li>
+        <li><strong>Containernummer:</strong> der Wert des Elements.</li>
+        <li><strong>Kupplung:</strong> das Feld <code>naechstes</code>.</li>
+        <li><strong>Letzter Wagon:</strong> das Element, dessen Feld <code>naechstes</code> gleich <code>nil</code> ist.</li>
+      </ul>
+
+      <h3>Liste und Array</h3>
+      <p>Im Kurstext werden zwei Vorteile der Liste gegenüber dem Array genannt.<br>
+      Zeiger zu überschreiben kostet weniger, als ganze Datensätze zu verschieben.<br>
+      Außerdem belegt die Liste immer nur so viel Speicherplatz, wie sie gerade braucht.<br>
+      Das Suchen der Stelle bleibt aufwendig, im Durchschnitt führt es durch die halbe Liste.<br>
+      Deshalb folgt in Abschnitt 9.3 der binäre Suchbaum.</p>
+      <p>Die Liste dieser Lektion heißt genauer einfach verkettete Liste.<br>
+      In einer doppelt verketteten Liste hat jedes Element zusätzlich einen Zeiger auf seinen Vorgänger.<br>
+      Im Kurstext wird sie genannt und nicht weiter behandelt.</p>
+
+      <h3>Wo das Thema im Kurstext noch vorkommt</h3>
+      <ul>
+        <li><strong>Kapitel 6, Seiten 151–162, Arrays:</strong> Ein Array hat eine feste Länge. Lektion: <a href="../kap6-arrays/go_k6_arrays_interaktiv.html">Arrays in Go</a>.</li>
+        <li><strong>Abschnitte 7.3 und 7.4, Seiten 171–184, Zeiger und <code>nil</code>:</strong> Lektion: <a href="../kap7-funktionen-zeiger/go_k7_zeiger_interaktiv.html#adresse">Zeiger in Go</a>, Schritt 1.</li>
+        <li><strong>Abschnitt 8.2.4, Seiten 205–207, Zeiger auf Verbünde:</strong> Lektion: <a href="../kap8-verbund/go_k8_zeiger_auf_verbund_interaktiv.html">Zeiger auf Verbünde</a>.</li>
+        <li><strong>Abschnitt 8.3.1, Seiten 215–216, rekursive Verbund-Typen:</strong> Lektion: <a href="../kap8-verbund/go_k8_rekursive_verbunde_interaktiv.html">Rekursive Verbund-Typen</a>.</li>
+        <li><strong>Abschnitt 9.3, Seiten 237–244, binäre Suchbäume:</strong> Lektion: <a href="go_k9_binaere_suchbaeume_interaktiv.html">Binäre Suchbäume</a>.</li>
+      </ul>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="9">Zurück zu Schritt 8</button>
+      <button type="button" class="knopf" data-gehe="0">Zum Anfang</button>
+    </div>
   </section>
 
-  <section class="stufe" id="stufe-4">
-  <div class="card">
-    <h3>Schritt 4: Durchlaufen</h3>
-    <div class="frage"><strong>Erst vorhersagen, dann ausprobieren</strong>
-      <ol>
-        <li>In einem Array führt <code>a[2]</code> ohne Umweg zum dritten Element. Wie kommt ein Programm zum dritten Element einer verketteten Liste?
-          <details><summary>Auflösung</summary>Nur über die zwei Elemente davor. Es beginnt bei <code>kopf</code> und folgt zweimal dem Feld <code>nächstes</code>.</details></li>
-      </ol>
-    </div>
-    <p>Die Funktion <code>listeAusgeben</code> gibt alle Werte der Liste aus. Sie bekommt einen Zeiger auf die Liste. Ihre Variable <code>element</code> ist ein Zeiger, der von Element zu Element wandert.</p>
-    <p>Die Liste enthält hier die Werte 2, 8, 12 und 17, wie in Schritt 3.</p>
-    <ol class="programm" id="d-programm"></ol>
-    <div class="zeile">
-      <button type="button" class="haupt" id="d-weiter">nächste Anweisung</button>
-      <button type="button" id="d-zurueck">eine Anweisung zurück</button>
-      <button type="button" id="d-vorn">von vorn</button>
-    </div>
-    <div class="rahmenreihe" id="d-bild"></div>
-    <div id="d-speicher"></div>
-    <p><strong>Ausgabe</strong></p>
-    <div class="konsole" id="d-ausgabe"></div>
-    <div class="auskunft" id="d-urteil"></div>
-    <p>Die Funktion <code>längeDerListe</code> läuft auf die gleiche Art durch die Liste und zählt dabei:</p>
-    <pre class="code-block">// liefert die Länge der Liste (d.h. die Anzahl ihrer Elemente) zurück
-func längeDerListe(liste *sortierteListe) int {
-    länge := 0
-    element := liste.kopf
-    for element != nil {
-        länge++
-        element = element.nächstes
-    }
-    return länge
-}</pre>
-    <p>Wie lang die Liste ist, steht in keinem Feld. Das Programm erfährt es nur, indem es alle Elemente besucht.</p>
-    <p class="quelle">Listing 9.1, <code>sortierteListe.go</code>, aus dem Kurstext zum Modul 63811 „Einführung in die imperative Programmierung“ der FernUniversität in Hagen, Abschnitt 9.2, Seiten 233–234. Beide Funktionen stammen aus dem Listing.</p>
-  </div>
-  <div class="zeile schritte">
-    <button type="button" data-gehe="3">Zurück zu Schritt 3</button>
-    <button type="button" class="haupt" data-gehe="5">Weiter zu Schritt 5</button>
-  </div>
-  </section>
-
-  <section class="stufe" id="stufe-5">
-  <div class="card">
-    <h3>Schritt 5: Einfügen</h3>
-    <div class="frage"><strong>Erst vorhersagen, dann ausprobieren</strong>
-      <ol>
-        <li>Die Liste enthält 2, 8, 12, 17 und 23. Der Wert 20 soll dazu. Bei welchem Element bleibt der Zeiger <code>aktuelles</code> stehen?
-          <details><summary>Auflösung</summary>Beim Element 17. Sein Nachfolger 23 ist nicht kleiner als 20, also gehört das neue Element zwischen 17 und 23.</details></li>
-      </ol>
-    </div>
-    <p>Die Funktion <code>elementEinfügen</code> fügt einen Wert so ein, dass die Liste aufsteigend sortiert bleibt. Sie unterscheidet zwei Fälle:</p>
-    <ul>
-      <li><strong>Am Anfang:</strong> Die Liste ist leer, oder der neue Wert ist kleiner oder gleich dem Wert im Kopf. Dann wird das neue Element der Kopf der Liste.</li>
-      <li><strong>Weiter hinten:</strong> Der Zeiger <code>aktuelles</code> beginnt beim Kopf und rückt weiter, solange es einen Nachfolger gibt und dessen Wert kleiner ist als der neue Wert. Danach folgen die zwei Zuweisungen aus Schritt 2.</li>
-    </ul>
-    <pre class="code-block">func elementEinfügen(liste *sortierteListe, neuerWert int) {
-    if liste.kopf == nil || neuerWert &lt;= liste.kopf.wert {
-        // neues Element vor dem bisherigen Listen-Kopf einfügen
-        neues := &amp;listenElement{wert: neuerWert} // Element erzeugen
-        neues.nächstes = liste.kopf
-        liste.kopf = neues
-        return
-    }
-
-    aktuelles := liste.kopf
-    for aktuelles.nächstes != nil &amp;&amp;
-        aktuelles.nächstes.wert &lt; neuerWert {
-        aktuelles = aktuelles.nächstes
-    }
-
-    // neues Element zwischen dem aktuellen Element und
-    // seinem Nachfolger einfügen
-    neues := &amp;listenElement{wert: neuerWert} // Element erzeugen
-    neues.nächstes = aktuelles.nächstes
-    aktuelles.nächstes = neues
-}</pre>
-    <p>Im Kurstext meldet die Funktion mit <code>fmt.Printf</code> außerdem, wohin das Element kommt. Diese Zeilen fehlen hier, die Demo zeigt die Meldungen als Ausgabe.</p>
-    <div class="hinweis">In beiden Bedingungen kommt es auf die Reihenfolge an. Go wertet <code>||</code> und <code>&amp;&amp;</code> von links aus und hört auf, sobald das Ergebnis feststeht. So liest das Programm <code>liste.kopf.wert</code> nur, wenn <code>kopf</code> auf ein Element zeigt. Das steht in der Lektion <a href="../kap4-primitive-datentypen/go_k4_kurzschluss_interaktiv.html">Wahrheitswerte und Kurzschluss-Auswertung</a>.</div>
-
-    <h3>Die Liste des Kurstexts entsteht</h3>
-    <p>Das Programm fügt nacheinander die Werte 8, 17, 12, 2, 23, 20, 17, 5 und 14 ein. Eine Anweisung der Demo ist ein ganzer Aufruf. Gelb ist das neue Element, grün umrandet das Element, bei dem <code>aktuelles</code> stehen geblieben ist.</p>
-    <ol class="programm" id="e-programm"></ol>
-    <div class="zeile">
-      <button type="button" class="haupt" id="e-weiter">nächste Anweisung</button>
-      <button type="button" id="e-zurueck">eine Anweisung zurück</button>
-      <button type="button" id="e-vorn">von vorn</button>
-    </div>
-    <div class="rahmenreihe" id="e-bild"></div>
-    <div id="e-speicher"></div>
-    <p><strong>Ausgabe</strong></p>
-    <div class="konsole" id="e-ausgabe"></div>
-    <div class="auskunft" id="e-urteil"></div>
-    <p>Der Wert 17 kommt zweimal vor. Die Liste darf gleiche Werte enthalten. Das zweite Element 17 steht vor dem ersten, weil die Schleife nur weiterrückt, solange der Nachfolger kleiner ist.</p>
-  </div>
-  <div class="zeile schritte">
-    <button type="button" data-gehe="4">Zurück zu Schritt 4</button>
-    <button type="button" class="haupt" data-gehe="6">Weiter zu Schritt 6</button>
-  </div>
-  </section>
-
-  <section class="stufe" id="stufe-6">
-  <div class="card">
-    <h3>Schritt 6: Liste und Array</h3>
-    <div class="tabellenrahmen"><table class="text">
-      <thead><tr><th>Frage</th><th>Sortiertes Array</th><th>Sortierte verkettete Liste</th></tr></thead>
-      <tbody>
-        <tr><td>Was geschieht beim Einfügen?</td><td>Die Elemente hinter der Stelle rücken einen Platz weiter, im Durchschnitt die Hälfte.</td><td>Zwei Zeiger bekommen einen neuen Wert. Kein Element wechselt seinen Platz im Speicher.</td></tr>
-        <tr><td>Wie findet das Programm die Stelle?</td><td>Das Programm kann jeden Index ohne Umweg lesen. Deshalb geht die binäre Suche aus Abschnitt 8.4.1.</td><td>Das Programm läuft vom Kopf aus von Element zu Element, im Durchschnitt durch die halbe Liste.</td></tr>
-        <tr><td>Wie viele Elemente passen hinein?</td><td>Die Länge steht bei der Übersetzung fest.</td><td>Die Liste wächst mit jedem Element und belegt nur den Speicher, den sie gerade braucht.</td></tr>
-        <tr><td>Was kostet ein Element an Speicher?</td><td>Ein Element belegt nur seine eigenen Zellen.</td><td>Zu jedem Element kommt ein Zeiger, im Modell 8 Zellen.</td></tr>
-      </tbody>
-    </table></div>
-    <p>Das Einfügen selbst ist in der Liste billig, das Suchen der Stelle nicht. Im Kurstext folgt deshalb in Abschnitt 9.3 der binäre Suchbaum, in dem auch das Suchen schnell geht.</p>
-
-    <h3>Zum Weiterdenken</h3>
-    <p>Im Kurstext werden weitere Operationen genannt und nicht ausgeführt. Zu diesen Aufgaben gibt es hier keine Lösung.</p>
-    <ul>
-      <li><strong>Suchen:</strong> Schreibe eine Funktion <code>istWertInListe(liste *sortierteListe, suchwert int) bool</code>. Wann darf die Schleife in einer sortierten Liste vorzeitig aufhören?</li>
-      <li><strong>Löschen:</strong> Schreibe eine Funktion, die das erste Element mit einem bestimmten Wert aus der Liste nimmt. Welcher Zeiger bekommt einen neuen Wert, und welcher Fall braucht eine eigene Behandlung?</li>
-      <li><strong>Umdrehen:</strong> Schreibe eine Funktion, die die Liste umdreht: Das erste Element wird das letzte, das zweite das vorletzte.</li>
-    </ul>
-
-    <h3>Nächste Schritte</h3>
-    <ul>
-      <li><strong>Abschnitt 9.3:</strong> Die Lektion <a href="go_k9_binaere_suchbaeume_interaktiv.html">Binäre Suchbäume in Go</a>. Dort hat jeder Verbund zwei Zeiger.</li>
-      <li><strong>Exkurs:</strong> Die Lektion <a href="go_k9_blockchain_interaktiv.html">Blockchain: eine verkettete Liste mit Fingerabdruck</a> macht aus der Liste ein Kassenbuch: Jeder neue Block zeigt auf seinen Vorgänger und trägt dessen Fingerabdruck.</li>
-      <li><strong>Laufzeit:</strong> Der Exkurs <a href="../exkurse/exkurs_laufzeit_wachstum.html">Wie die Laufzeit mit der Datenmenge wächst</a>.</li>
-    </ul>
-  </div>
-  <div class="zeile schritte">
-    <button type="button" data-gehe="5">Zurück zu Schritt 5</button>
-  </div>
-  </section>
-
-  <section class="stufe" id="stufe-7">
-  <div class="card">
-    <h3>Schritt 7: Bezug zum Kurstext</h3>
-    <p>Die Tabelle nennt zu jedem Schritt den Abschnitt und die Seiten des Kurstexts zum Nachlesen. Sie trennt, was aus dem Kurstext stammt und was die Lektion dazugibt.</p>
-
-    <div class="tabellenrahmen">
-    <table class="text">
-      <tr><th>Schritt</th><th>Abschnitt im Kurstext</th><th>Was aus dem Kurstext stammt</th><th>Was nicht im Kurstext steht</th></tr>
-      <tr><td>1 Einfügen im Array</td><td>9.1, Seiten 227–229</td><td>Die Containernummern 3 bis 176 stammen aus Abbildung 9.2.</td><td>Das Array mit acht Plätzen ist ein eigenes Beispiel, geprüft mit Go 1.26.</td></tr>
-      <tr><td>2 Zwei Zuweisungen</td><td>9.2, Seiten 229–231: Abbildung 9.3</td><td>Der Güterzug und die drei Zeilen aus der Funktion <code>elementEinfügen</code> in Listing 9.1 stammen aus dem Kurstext.</td><td>Die umgekehrte Reihenfolge ist ein eigenes Beispiel, geprüft mit Go 1.26.</td></tr>
-      <tr><td>3 Der Typ der Liste</td><td>9.2, Seiten 231–233</td><td>Die zwei Typen und die leere Liste stammen aus Listing 9.1.</td><td>Die Adressen und die Größen in Zellen gehören zum Modell der Lektion.</td></tr>
-      <tr><td>4 Durchlaufen</td><td>9.2, Seiten 233–234: Listing 9.1</td><td>Beide Funktionen stammen aus Listing 9.1.</td><td>Die Ausführung Schritt für Schritt gibt die Lektion dazu.</td></tr>
-      <tr><td>5 Einfügen</td><td>9.2, Seiten 233–236: Listing 9.1</td><td>Die Funktion <code>elementEinfügen</code> stammt aus Listing 9.1.</td><td>Die Lektion kürzt die Funktion um die Meldungen. Die Meldungen in der Ausgabe stammen von Go 1.26. Im Kurstext steht an zwei Stellen „ans Ende hinter“ und „am Anfang einfügen vor“.</td></tr>
-      <tr><td>6 Liste und Array</td><td>9.2, Seiten 231–232</td><td>Die Tabelle fasst zusammen, was im Kurstext steht.</td><td>Die Zeile zum Speicher je Element ist eine Ergänzung.</td></tr>
-    </table>
-    </div>
-
-    <h3>Wo das Thema im Kurstext noch vorkommt</h3>
-    <ul>
-      <li><strong>Abschnitt 2.2, Seiten 8–10, Speicherplatz:</strong> Bei einfachen Typen ist die Zahl der Speicherelemente fest, bei zusammengesetzten Typen nicht immer. Lektion: <a href="../kap2-grundlagen/go_k2_variablen_typen_speicher_interaktiv.html#speicher">Variablen, Typen und Speicher</a>, Schritt 4.</li>
-      <li><strong>Kapitel 6, Seiten 151–162, Arrays:</strong> Ein Array hat eine feste Länge. Lektion: <a href="../kap6-arrays/go_k6_arrays_interaktiv.html">Arrays in Go</a>.</li>
-      <li><strong>Abschnitt 7.3 und 7.4, Seiten 171–184, Zeiger:</strong> Lektion: <a href="../kap7-funktionen-zeiger/go_k7_zeiger_interaktiv.html">Zeiger in Go</a>.</li>
-      <li><strong>Abschnitt 8.3.1, Seiten 215–216, rekursive Verbund-Typen:</strong> Ein Verbund hat ein Feld mit einem Zeiger auf den eigenen Typ. Lektion: <a href="../kap8-verbund/go_k8_rekursive_verbunde_interaktiv.html#kette">Rekursive Verbund-Typen in Go</a>, Schritt 4.</li>
-    </ul>
-  </div>
-  <div class="zeile schritte">
-    <button type="button" data-gehe="6">Zurück zu Schritt 6</button>
-    <button type="button" disabled>Weiter</button>
-  </div>
-  </section>
+  <a class="zurueck" href="../index.html">← Zurück zur Startseite</a>
 
 </div>
 
 <script src="../kurslotse.js"></script>
+<script src="../ausprobieren.js"></script>
 <script>
 (function () {
-  'use strict';
   const el = id => document.getElementById(id);
-  const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-  const c = t => '<code>' + esc(t) + '</code>';
   const NL = String.fromCharCode(10);
-  const goArray = a => '[' + a.join(' ') + ']';     // so gibt fmt.Println ein Array aus
+  const TAB = String.fromCharCode(9);
+  const V4 = '    ';                                                  // Einrückung in den Demos
+  const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  // Ein Programm als nummerierte Liste. Eine Zeile: html schon maskiert, k Klasse (war, aktuell, wartet)
+  const liste = zeilen => zeilen.map((z, i) => '<li class="' + (z.k || '') + '"><span class="nr">' + (i + 1) + '</span>' + z.html + '</li>').join('');
+  const schlicht = (zeilen, markiert) => liste(zeilen.map((t, i) => ({ html: esc(t), k: i + 1 === markiert ? 'aktuell' : '' })));
+
+  // ===== Kette: Anfang =====
+  // Die Zeichnung einer Kette. Der Block braucht nur el und esc und steht unverändert in „Verkettete Listen“.
+  // Eine Kette K: { oben: [Teile], unten: [Teile], leer: Text für die leere Zeichnung }.
+  // Ein Teil ist eines von:
+  //   { art: 'zeiger', n: Name, ziel: Kennung eines Verbunds, 'ende' (Pfeil zum nil am Ende der oberen Reihe) oder 'nil' (das Wort nil im Kasten), neu: gelb, geaendert: grün, frisch: Pfeil grün }
+  //   { art: 'glied', id: Kennung, was: Wort für den Text an das Sprachmodell, felder: [[Feldname, Wert]], ziel: wie beim Zeiger, zf: Name des Zeiger-Felds,
+  //     neu: Kasten gelb, dran: gelber Rand, blass: nicht mehr erreichbar, gruen und gelb: Listen von Feldnamen, frisch: Pfeil grün, titel: Aufschrift über dem Kasten }
+  //   { art: 'wert', n: Name, w: Wert, neu, geaendert }      eine Variable ohne Zeiger
+  //   { art: 'nil' }                                         das nil am Ende der oberen Reihe
+  //   { art: 'text', t: Text }                               eine Aufschrift
+  const KETTEN = {};
+  const kZiel = z => z === 'ende' ? 'nil' : 'g:' + z;
+  function kTeil(x) {
+    if (x.art === 'nil') return '<div class="knil" data-k="nil">nil</div>';
+    if (x.art === 'text') return '<span class="ktext">' + esc(x.t) + '</span>';
+    if (x.art === 'wert') return '<div class="kwert' + (x.neu ? ' neu' : x.geaendert ? ' geaendert' : '') + '"><span>' + esc(x.n) + '</span><b>' + esc(x.w) + '</b></div>';
+    const punkt = z => z === 'nil' ? '<b>nil</b>' : '<i class="kpunkt" data-kziel="' + esc(kZiel(z)) + '"' + (x.frisch ? ' data-frisch="1"' : '') + '></i>';
+    if (x.art === 'zeiger') return '<div class="kzeiger' + (x.neu ? ' neu' : x.geaendert ? ' geaendert' : '') + '"><span>' + esc(x.n) + '</span>' + punkt(x.ziel) + '</div>';
+    const gruen = x.gruen || [], gelb = x.gelb || [];
+    return '<div class="kglied' + (x.neu ? ' neu' : '') + (x.dran ? ' dran' : '') + (x.blass ? ' blass' : '') + '">' + (x.titel ? '<span class="ktitel">' + esc(x.titel) + '</span>' : '') +
+      '<div class="verbund" data-k="g:' + esc(x.id) + '">' + x.felder.map(f => '<div class="vfeld' + (gruen.indexOf(f[0]) >= 0 ? ' neu' : gelb.indexOf(f[0]) >= 0 ? ' dran' : '') + '"><span class="fname">' + esc(f[0]) + '</span><span class="fwert">' + esc(f[1]) + '</span></div>').join('') +
+      '<div class="vfeld' + (gruen.indexOf(x.zf) >= 0 ? ' neu' : gelb.indexOf(x.zf) >= 0 ? ' dran' : '') + '"><span class="fname">' + esc(x.zf) + '</span><span class="fwert">' + punkt(x.ziel) + '</span></div></div></div>';
+  }
+  function zeichneKette(id, K) {
+    KETTEN[id] = K;
+    const reihe = (teile, k) => teile && teile.length ? '<div class="kettenreihe' + k + '">' + teile.map(kTeil).join('') + '</div>' : '';
+    const h = reihe(K.oben, '') + reihe(K.unten, ' unten');
+    el(id).innerHTML = '<div class="kettenflaeche">' + (h || '<span class="kleer">' + esc(K.leer || 'noch keine Variablen') + '</span>') + '<svg class="kpfeile" aria-hidden="true"></svg></div>';
+    pfeileKette(id);
+  }
+  // Die Pfeile: von jedem Punkt zu seinem Ziel. Die Maße kommen aus dem Browser, deshalb zeichnet die Seite sie nach jedem Schritt,
+  // nach dem Wechsel des Reiters und nach einer Änderung der Fensterbreite neu. In einem versteckten Reiter sind alle Maße 0.
+  function pfeileKette(id) {
+    const fl = el(id).firstElementChild;
+    if (!fl) return;
+    const svg = fl.querySelector('svg'), f = fl.getBoundingClientRect();
+    let h = '';
+    if (f.width > 0) {
+      const alle = [];
+      fl.querySelectorAll('[data-kziel]').forEach(q => {
+        const z = fl.querySelector('[data-k="' + q.dataset.kziel + '"]');
+        if (!z) return;
+        const a = q.getBoundingClientRect(), b = z.getBoundingClientRect();
+        alle.push({ q: q, z: z, a: a, b: b, quer: q.closest('.kettenreihe') !== z.closest('.kettenreihe'), x: 0 });
+      });
+      // Führen mehrere Pfeile aus der anderen Reihe zum gleichen Kasten, verteilen sie sich über seine Breite.
+      alle.filter(p => p.quer).forEach(p => {
+        const gruppe = alle.filter(o => o.quer && o.z === p.z).sort((m, n) => m.a.left - n.a.left);
+        p.x = p.b.left + p.b.width * (gruppe.indexOf(p) + 1) / (gruppe.length + 1) - f.left;
+      });
+      alle.forEach(p => {
+        const a = p.a, b = p.b, ax = a.left + a.width / 2 - f.left, ay = a.top + a.height / 2 - f.top;
+        let d;
+        if (p.quer) {                                                             // andere Reihe: von oben oder von unten an den Kasten
+          const y2 = (a.top > b.top ? b.bottom + 3 : b.top - 3) - f.top, m = (y2 - ay) / 2;
+          d = 'M' + ax + ',' + ay + ' C' + ax + ',' + (ay + m) + ' ' + p.x + ',' + (y2 - m) + ' ' + p.x + ',' + y2;
+        } else if (b.left >= a.right) {                                           // gleiche Reihe, das Ziel steht rechts
+          const x2 = b.left - f.left - 3, by = b.top + b.height / 2 - f.top, m = (x2 - ax) / 2;
+          d = 'M' + ax + ',' + ay + ' C' + (ax + m) + ',' + ay + ' ' + (x2 - m) + ',' + by + ' ' + x2 + ',' + by;
+        } else {                                                                  // gleiche Reihe, das Ziel steht links oder ist der eigene Kasten: Bogen unter der Reihe
+          const x2 = b.left + b.width / 2 - f.left, y2 = b.bottom - f.top + 3, tief = Math.max(a.bottom, b.bottom) - f.top + 26;
+          d = 'M' + ax + ',' + ay + ' C' + ax + ',' + tief + ' ' + x2 + ',' + tief + ' ' + x2 + ',' + y2;
+        }
+        const frisch = p.q.dataset.frisch === '1';
+        h += '<path class="linie' + (frisch ? ' frisch' : '') + '" d="' + d + '" marker-end="url(#' + id + (frisch ? '-gruen' : '-spitze') + ')"/>';
+      });
+    }
+    const spitze = (name, farbe) => '<marker id="' + id + name + '" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="' + farbe + '"/></marker>';
+    svg.innerHTML = h ? '<defs>' + spitze('-spitze', '#b45309') + spitze('-gruen', '#0f766e') + '</defs>' + h : '';
+  }
+  const pfeileAlle = () => Object.keys(KETTEN).forEach(pfeileKette);
+  // Die Kette in Sätzen, für das Sprachmodell
+  function ketteText(K) {
+    const alle = (K.oben || []).concat(K.unten || []);
+    const nenne = z => z === 'nil' || z === 'ende' ? 'nil' : (g => g ? g.was : 'einen Verbund')(alle.filter(x => x.art === 'glied' && x.id === z)[0]);
+    const teil = x => x.art === 'nil' ? 'nil' : x.art === 'text' ? 'Aufschrift „' + x.t + '“' :
+      x.art === 'wert' ? 'Variable ' + x.n + ' = ' + x.w + (x.neu ? ' (gelb, eben entstanden)' : x.geaendert ? ' (grün, eben geändert)' : '') :
+      x.art === 'zeiger' ? 'Zeiger ' + x.n + (x.ziel === 'nil' ? ' = nil' : ' mit Pfeil zu ' + nenne(x.ziel)) + (x.neu ? ' (gelb, eben entstanden)' : x.geaendert ? ' (grün, eben geändert)' : '') :
+      x.was + ' {' + x.felder.map(f => f[0] + ': ' + f[1]).concat([x.zf + ': ' + (x.ziel === 'nil' || x.ziel === 'ende' ? 'nil' : 'Pfeil zu ' + nenne(x.ziel))]).join(', ') + '}' +
+        (x.neu ? ' (gelb, eben entstanden)' : '') + (x.dran ? ' (gelber Rand)' : '') + (x.blass ? ' (blass, nicht mehr erreichbar)' : '') +
+        ((x.gruen || []).length ? ' (grün, eben geändert: ' + x.gruen.join(', ') + ')' : '') + ((x.gelb || []).length ? ' (gelb, eben gelesen: ' + x.gelb.join(', ') + ')' : '');
+    if (!alle.length) return 'Die Zeichnung ist noch leer.';
+    return 'Obere Reihe von links nach rechts: ' + ((K.oben || []).map(teil).join(' → ') || 'leer') + '.' + ((K.unten || []).length ? ' Untere Reihe: ' + K.unten.map(teil).join(' ; ') + '.' : '');
+  }
+  // ===== Kette: Ende =====
+
+  // ---------- Die Daten des Beispiels ----------
+  const T_ELEMENT = ['type element struct {', V4 + 'wert      int', V4 + 'naechstes *element', '}'];
+  const T_LISTE = ['type liste struct {', V4 + 'kopf *element', '}'];
+  const TYPEN = T_ELEMENT.concat([''], T_LISTE);
+  const F_VORN = ['func vornEinfuegen(l *liste, wert int) {', V4 + 'neu := &element{wert: wert}', V4 + 'neu.naechstes = l.kopf', V4 + 'l.kopf = neu', '}'];
+  const F_AUSGEBEN = ['func ausgeben(l *liste) {', V4 + 'for p := l.kopf; p != nil; p = p.naechstes {', V4 + V4 + 'fmt.Println(p.wert)', V4 + '}', '}'];
+  const F_LAENGE = ['func laenge(l *liste) int {', V4 + 'n := 0', V4 + 'for p := l.kopf; p != nil; p = p.naechstes {', V4 + V4 + 'n++', V4 + '}', V4 + 'return n', '}'];
+  const SUCHEN = [V4 + 'davor := l.kopf', V4 + 'for davor.naechstes != nil && davor.naechstes.wert < wert {', V4 + V4 + 'davor = davor.naechstes', V4 + '}'];
+  const F_EINFUEGEN = ['func einfuegen(l *liste, wert int) {', V4 + 'neu := &element{wert: wert}', V4 + 'if l.kopf == nil || wert < l.kopf.wert {', V4 + V4 + 'neu.naechstes = l.kopf', V4 + V4 + 'l.kopf = neu', V4 + V4 + 'return', V4 + '}']
+    .concat(SUCHEN, [V4 + 'neu.naechstes = davor.naechstes', V4 + 'davor.naechstes = neu', '}']);
+  const PUNKTE = [18, 25, 9, 30, 22, 14];
+
+  // Teile der Kette. Ein Element hat die Kennung e und seinen Wert, der Verbund der Liste die Kennung L.
+  const EL = (w, ziel, m) => Object.assign({ art: 'glied', id: 'e' + w, was: 'Element mit dem Wert ' + w, felder: [['wert', String(w)]], zf: 'naechstes', ziel: ziel }, m || {});
+  const LI = (ziel, m) => Object.assign({ art: 'glied', id: 'L', was: 'Verbund der Liste', titel: 'liste', felder: [], zf: 'kopf', ziel: ziel }, m || {});
+  const ZG = (n, ziel, m) => Object.assign({ art: 'zeiger', n: n, ziel: ziel }, m || {});
+  const WT = (n, w, m) => Object.assign({ art: 'wert', n: n, w: String(w) }, m || {});
+  const TX = t => ({ art: 'text', t: t });
+  const NILK = { art: 'nil' };
+  const NEU = { neu: true };
+  // Die Elemente in der Reihenfolge der Zeiger. m: Markierungen je Wert
+  const ELEMENTE = (werte, m) => werte.map((w, i) => EL(w, i + 1 < werte.length ? 'e' + werte[i + 1] : 'ende', m && m[w]));
+  // Die obere Reihe einer Liste: Verbund der Liste, Elemente, nil. lm: Markierung des Verbunds der Liste
+  const REIHE = (werte, m, lm) => [LI(werte.length ? 'e' + werte[0] : 'ende', lm)].concat(ELEMENTE(werte, m), [NILK]);
+  const IN_MAIN = [TX('main:'), ZG('l', 'L')];
+
+  // ---------- Einzelschritt mit der Kette ----------
+  // Ein Schritt: z Zeile, t Satz, k Kette, a Ausgabe bis hier, schild Text hinter der Zeile, w Zeile des wartenden Aufrufs, kopf Aufschrift vor dem Satz, wenn der Schritt zwei Zeilen umfasst. Ausgaben aus Läufen mit Go 1.26.10.
+  function ablauf(fn) {
+    const s = [], aus = [];
+    fn((z, t, k, mehr) => s.push(Object.assign({ z: z, t: t, k: k, a: aus.join(NL), schild: '', w: 0 }, mehr || {})), aus);
+    return s;
+  }
+  const LEER = { oben: [], unten: [], leer: 'noch keine Variablen' };
+  const ZU_ENDE = { oben: [], unten: [], leer: 'main ist zu Ende, ihre Variablen gibt es nicht mehr.' };
+
+  // Schritt 2: ein Element kommt in die Kette. richtig: erst neu.naechstes, dann davor.naechstes
+  const Z_KOPF = [V4 + 'kopf := &element{wert: 9, naechstes: &element{wert: 18}}', V4 + 'davor := kopf', V4 + 'neu := &element{wert: 14}'];
+  const Z_ERST = V4 + 'neu.naechstes = davor.naechstes', Z_DANN = V4 + 'davor.naechstes = neu';
+  const Z_AUS = V4 + 'fmt.Println(kopf.wert, kopf.naechstes.wert, kopf.naechstes.naechstes.wert)';
+  const ZEILEN_Z = richtig => ['func main() {'].concat(Z_KOPF, richtig ? [Z_ERST, Z_DANN] : [Z_DANN, Z_ERST], [Z_AUS, '}']);
+  const BAU_Z = richtig => () => ablauf((S, aus) => {
+    const K = ZG('kopf', 'e9'), D = ZG('davor', 'e9'), N = ZG('neu', 'e14');
+    S(1, 'Das Programm beginnt mit main.', LEER);
+    S(2, 'Die Zeile legt zwei Elemente an. Das innere Literal liefert die Adresse des Elements mit der 18, sie kommt in das Feld naechstes des Elements mit der 9. kopf zeigt auf das Element mit der 9. Die Kette enthält 9 und 18.',
+      { oben: [ZG('kopf', 'e9', NEU), EL(9, 'e18', NEU), EL(18, 'ende', NEU), NILK], unten: [] });
+    S(3, 'davor bekommt die Adresse aus kopf. Der Zeiger zeigt auf das Element, hinter das die 14 gehört.', { oben: [K, EL(9, 'e18'), EL(18, 'ende'), NILK], unten: [ZG('davor', 'e9', NEU)] });
+    S(4, 'Das Literal legt das neue Element mit der 14 an. Sein Feld naechstes ist nil. neu zeigt auf das Element. Noch hängt es nicht in der Kette.',
+      { oben: [K, EL(9, 'e18'), EL(18, 'ende'), NILK], unten: [D, ZG('neu', 'e14', NEU), EL(14, 'nil', NEU)] });
+    if (richtig) {
+      S(5, 'Die Zuweisung liest davor.naechstes, die Adresse des Elements mit der 18. Das neue Element bekommt diese Adresse und zeigt jetzt auf seinen Nachfolger. An der Kette hat sich noch nichts geändert.',
+        { oben: [K, EL(9, 'e18', { gelb: ['naechstes'] }), EL(18, 'ende'), NILK], unten: [D, N, EL(14, 'e18', { gruen: ['naechstes'], frisch: true })] });
+      S(6, 'davor.naechstes bekommt die Adresse des neuen Elements. Die Kette führt jetzt von der 9 über die 14 zur 18. Kein Element hat seinen Platz gewechselt, zwei Zeiger haben sich geändert.',
+        { oben: [K, EL(9, 'e14', { gruen: ['naechstes'], frisch: true }), EL(18, 'ende'), NILK], unten: [D, N, EL(14, 'e18')] });
+      aus.push('9 14 18');
+      S(7, 'Die Ausgabe folgt den Zeigern: kopf.wert ist 9, kopf.naechstes.wert ist 14, kopf.naechstes.naechstes.wert ist 18. Die Zeichnung zeigt die Elemente jetzt in der Reihenfolge der Zeiger.',
+        { oben: [K].concat(ELEMENTE([9, 14, 18], { 9: { gelb: ['wert'] }, 14: { gelb: ['wert'] }, 18: { gelb: ['wert'] } }), [NILK]), unten: [D, N] });
+    } else {
+      S(5, 'davor.naechstes bekommt die Adresse des neuen Elements. Die Adresse des Elements mit der 18 stand nur in diesem Feld und ist jetzt überschrieben. Kein Zeiger zeigt mehr auf die 18.',
+        { oben: [K, EL(9, 'e14', { gruen: ['naechstes'], frisch: true }), EL(18, 'ende', { blass: true }), NILK], unten: [D, N, EL(14, 'nil')] });
+      S(6, 'Die Zuweisung liest davor.naechstes. Dort steht inzwischen die Adresse des neuen Elements. Das neue Element bekommt also seine eigene Adresse und zeigt auf sich selbst.',
+        { oben: [K, EL(9, 'e14', { gelb: ['naechstes'] }), EL(18, 'ende', { blass: true }), NILK], unten: [D, N, EL(14, 'e14', { gruen: ['naechstes'], frisch: true })] });
+      aus.push('9 14 14');
+      S(7, 'kopf.wert ist 9, kopf.naechstes.wert ist 14. kopf.naechstes.naechstes führt vom neuen Element wieder zum neuen Element, und dessen Wert ist 14. Die 18 erreicht das Programm nicht mehr. Go meldet keinen Fehler.',
+        { oben: [K, EL(9, 'e14', { gelb: ['wert'] }), EL(18, 'ende', { blass: true }), NILK], unten: [D, N, EL(14, 'e14', { gelb: ['wert'] })] });
+    }
+    S(8, 'main ist zu Ende.', ZU_ENDE);
+  });
+
+  // Schritt 3: die leere Liste und zwei Aufrufe von vornEinfuegen
+  const ZEILEN_T = F_VORN.concat(['', 'func main() {', V4 + 'l := &liste{}', V4 + 'fmt.Println(l.kopf == nil)', V4 + 'vornEinfuegen(l, 18)', V4 + 'vornEinfuegen(l, 9)', V4 + 'fmt.Println(l.kopf.wert, l.kopf.naechstes.wert)', '}']);
+  const BAU_T = () => ablauf((S, aus) => {
+    const F = (wert, rest) => IN_MAIN.concat([TX('vornEinfuegen:'), ZG('l', 'L'), WT('wert', wert)], rest || []);
+    S(7, 'Das Programm beginnt mit main.', LEER);
+    S(8, 'Das Literal mit & legt einen Verbund vom Typ liste an und liefert seine Adresse. Das Feld kopf bekommt den Null-Wert nil: Die Liste ist leer. l hat den Typ *liste.',
+      { oben: [LI('ende', NEU), NILK], unten: [TX('main:'), ZG('l', 'L', NEU)] });
+    aus.push('true');
+    S(9, 'l.kopf ist der Zeiger im Verbund der Liste. Er ist nil, und der Vergleich liefert true.', { oben: [LI('ende', { gelb: ['kopf'] }), NILK], unten: IN_MAIN });
+    S(1, 'main ruft vornEinfuegen auf. Der Parameter l bekommt eine Kopie des Zeigers aus main. Beide Zeiger zeigen auf denselben Verbund der Liste. wert bekommt 18.', { oben: [LI('ende'), NILK], unten: F(18) }, { w: 10 });
+    S(2, 'Das Literal legt ein Element mit dem Wert 18 an. Sein Feld naechstes ist nil. neu zeigt auf das Element. Noch hängt es nicht in der Liste.',
+      { oben: [LI('ende'), NILK], unten: F(18, [ZG('neu', 'e18', NEU), EL(18, 'nil', NEU)]) }, { w: 10 });
+    S(3, 'neu.naechstes bekommt den Wert von l.kopf. Die Liste ist leer, der Wert ist nil.',
+      { oben: [LI('ende', { gelb: ['kopf'] }), NILK], unten: F(18, [ZG('neu', 'e18'), EL(18, 'nil', { gruen: ['naechstes'] })]) }, { w: 10 });
+    S(4, 'l.kopf bekommt die Adresse des neuen Elements. Die Funktion ändert damit den Verbund, auf den auch l in main zeigt.',
+      { oben: [LI('e18', { gruen: ['kopf'], frisch: true })], unten: F(18, [ZG('neu', 'e18'), EL(18, 'nil')]) }, { w: 10 });
+    S(5, 'vornEinfuegen ist zu Ende, ihre Variablen l, wert und neu gibt es nicht mehr. Das Element bleibt erreichbar, denn l.kopf zeigt darauf. Die Zeichnung zeigt es jetzt in der oberen Reihe.', { oben: REIHE([18]), unten: IN_MAIN }, { w: 10 });
+    S(1, 'Der zweite Aufruf: l zeigt wieder auf den Verbund der Liste, wert bekommt 9.', { oben: REIHE([18]), unten: F(9) }, { w: 11 });
+    S(2, 'Ein neues Element mit dem Wert 9 entsteht. Sein Feld naechstes ist nil.', { oben: REIHE([18]), unten: F(9, [ZG('neu', 'e9', NEU), EL(9, 'nil', NEU)]) }, { w: 11 });
+    S(3, 'neu.naechstes bekommt den Wert von l.kopf, die Adresse des Elements mit der 18. Das neue Element zeigt jetzt auf das bisher erste Element.',
+      { oben: REIHE([18], null, { gelb: ['kopf'] }), unten: F(9, [ZG('neu', 'e9'), EL(9, 'e18', { gruen: ['naechstes'], frisch: true })]) }, { w: 11 });
+    S(4, 'l.kopf zeigt jetzt auf das neue Element. Das Element mit der 18 bleibt erreichbar, über das Feld naechstes des neuen Elements.',
+      { oben: [LI('e9', { gruen: ['kopf'], frisch: true }), EL(18, 'ende'), NILK], unten: F(9, [ZG('neu', 'e9'), EL(9, 'e18')]) }, { w: 11 });
+    S(5, 'Die Funktion ist zu Ende. In der Reihenfolge der Zeiger steht die 9 jetzt vor der 18.', { oben: REIHE([9, 18]), unten: IN_MAIN }, { w: 11 });
+    aus.push('9 18');
+    S(12, 'l.kopf zeigt auf das Element mit der 9. Dessen Feld naechstes zeigt auf das Element mit der 18.', { oben: REIHE([9, 18], { 9: { gelb: ['wert'] }, 18: { gelb: ['wert'] } }), unten: IN_MAIN });
+    S(13, 'main ist zu Ende.', ZU_ENDE);
+  });
+
+  // Schritt 4: ausgeben oder laenge über die Liste 9, 18, 25
+  const MAIN_D = letzte => ['', 'func main() {', V4 + 'l := &liste{}', V4 + 'vornEinfuegen(l, 25)', V4 + 'vornEinfuegen(l, 18)', V4 + 'vornEinfuegen(l, 9)', V4 + letzte, '}'];
+  const ZEILEN_D = zaehlen => (zaehlen ? F_LAENGE : F_AUSGEBEN).concat(MAIN_D(zaehlen ? 'fmt.Println(laenge(l))' : 'ausgeben(l)'));
+  const BAU_D = zaehlen => () => ablauf((S, aus) => {
+    const W = [9, 18, 25], name = zaehlen ? 'laenge' : 'ausgeben';
+    const m0 = zaehlen ? 9 : 7, kopfz = zaehlen ? 3 : 2, ruf = { w: m0 + 5 };
+    let n = 0;
+    const F = rest => IN_MAIN.concat([TX(name + ':'), ZG('l', 'L')], zaehlen ? [WT('n', n, rest.nNeu ? NEU : rest.nGruen ? { geaendert: true } : null)] : [], rest.p || []);
+    S(m0, 'Das Programm beginnt mit main.', LEER);
+    S(m0 + 1, 'Die leere Liste entsteht wie in Schritt 3.', { oben: [LI('ende', NEU), NILK], unten: [TX('main:'), ZG('l', 'L', NEU)] });
+    S(m0 + 2, 'vornEinfuegen aus Schritt 3 hängt die 25 an den Anfang.', { oben: REIHE([25], { 25: NEU }), unten: IN_MAIN });
+    S(m0 + 3, 'vornEinfuegen hängt die 18 vor die 25.', { oben: REIHE([18, 25], { 18: NEU }), unten: IN_MAIN });
+    S(m0 + 4, 'vornEinfuegen hängt die 9 vor die 18. Die Liste enthält 9, 18 und 25.', { oben: REIHE(W, { 9: NEU }), unten: IN_MAIN });
+    S(1, 'main ruft ' + name + ' auf. Der Parameter l zeigt auf denselben Verbund der Liste wie l in main.', { oben: REIHE(W), unten: IN_MAIN.concat([TX(name + ':'), ZG('l', 'L')]) }, ruf);
+    if (zaehlen) S(2, 'n zählt die Elemente und beginnt bei 0.', { oben: REIHE(W), unten: F({ nNeu: true }) }, ruf);
+    W.forEach((w, i) => {
+      const dran = {}, lesen = {};
+      dran[w] = { dran: true };
+      lesen[w] = { dran: true, gelb: ['wert'] };
+      const vorher = {};
+      if (i > 0) vorher[W[i - 1]] = { gelb: ['naechstes'] };
+      vorher[w] = { dran: true };
+      S(kopfz, i === 0 ? 'Die Schleife beginnt mit p := l.kopf. p bekommt die Adresse aus dem Feld kopf und zeigt auf das Element mit der 9. Die Bedingung p != nil ist wahr.' :
+        'p = p.naechstes: p bekommt die Adresse aus dem Feld naechstes des Elements mit der ' + W[i - 1] + ' und zeigt jetzt auf das Element mit der ' + w + '. Die Bedingung p != nil ist wahr.',
+        { oben: REIHE(W, vorher, i === 0 ? { gelb: ['kopf'] } : null), unten: F({ p: [ZG('p', 'e' + w, i === 0 ? NEU : { geaendert: true, frisch: true })] }) },
+        { w: m0 + 5, schild: i === 0 ? 'p := l.kopf' : 'p = p.naechstes' });
+      if (zaehlen) {
+        n++;
+        S(4, 'n++ erhöht den Zähler auf ' + n + '. Den Wert des Elements liest die Funktion nicht.', { oben: REIHE(W, dran), unten: F({ nGruen: true, p: [ZG('p', 'e' + w)] }) }, ruf);
+      } else {
+        aus.push(String(w));
+        S(3, 'p.wert ist der Wert im Element, auf das p zeigt: ' + w + '.', { oben: REIHE(W, lesen), unten: F({ p: [ZG('p', 'e' + w)] }) }, ruf);
+      }
+    });
+    const letztes = {};
+    letztes[25] = { gelb: ['naechstes'] };
+    S(kopfz, 'p = p.naechstes: Im Feld naechstes des Elements mit der 25 steht nil. p bekommt den Wert nil und zeigt auf kein Element mehr. Die Bedingung p != nil ist falsch, und die Schleife endet.',
+      { oben: REIHE(W, letztes), unten: F({ p: [ZG('p', 'nil', { geaendert: true })] }) }, { w: m0 + 5, schild: 'p = p.naechstes' });
+    if (zaehlen) {
+      S(6, 'return n liefert den Wert 3 an main zurück.', { oben: REIHE(W), unten: F({ p: [] }) }, ruf);
+      aus.push('3');
+      S(m0 + 5, 'laenge ist zu Ende. fmt.Println gibt den Rückgabewert aus.', { oben: REIHE(W), unten: IN_MAIN });
+    } else {
+      S(5, 'ausgeben ist zu Ende. Die Schleife hat jedes Element genau einmal besucht.', { oben: REIHE(W), unten: IN_MAIN.concat([TX(name + ':'), ZG('l', 'L')]) }, ruf);
+    }
+    S(m0 + 6, 'main ist zu Ende.', ZU_ENDE);
+  });
+
+  // Schritt 5: einfuegen mit den sechs Punktzahlen. Je Aufruf zwei Schritte: die Stelle finden, das Element einhängen.
+  const ZEILEN_E = F_EINFUEGEN.concat(['', 'func main() {', V4 + 'l := &liste{}'], PUNKTE.map(v => V4 + 'einfuegen(l, ' + v + ')'), [V4 + 'ausgeben(l)', '}']);
+  const FALL = {
+    18: ['Der erste Fall, Anfang: Die Liste ist leer, l.kopf == nil ist wahr. Den rechten Teil der Bedingung wertet Go nicht mehr aus. Das neue Element kommt an den Anfang.',
+      'neu.naechstes bekommt den Wert von l.kopf, hier nil. Danach zeigt l.kopf auf das neue Element. return in Zeile 6 beendet die Funktion.'],
+    25: ['Der Fall Ende: Die Bedingung in Zeile 3 ist falsch, denn die Liste ist nicht leer, und 25 ist nicht kleiner als 18. davor beginnt beim Element mit der 18. Es hat keinen Nachfolger, der Rumpf der Schleife läuft kein einziges Mal. Die 25 gehört ans Ende.',
+      'neu.naechstes bekommt den Wert von davor.naechstes, hier nil. Danach zeigt davor.naechstes auf das neue Element. Die 25 hängt hinter der 18.'],
+    9: ['Der Fall Anfang: 9 ist kleiner als der Wert im ersten Element, 18. Die Bedingung in Zeile 3 ist wahr. Das neue Element kommt an den Anfang.',
+      'neu.naechstes zeigt auf das bisher erste Element mit der 18. Danach zeigt l.kopf auf das neue Element. Hier ändert die Funktion das Feld kopf der Liste.'],
+    30: ['Der Fall Ende: davor beginnt bei der 9 und rückt zweimal weiter, zur 18 und zur 25. Das Element mit der 25 hat keinen Nachfolger, die Schleife endet. Die 30 gehört ans Ende.',
+      'neu.naechstes bekommt nil. Danach zeigt davor.naechstes auf das neue Element. Die 30 hängt hinter der 25.'],
+    22: ['Der Fall Mitte: davor rückt von der 9 zur 18. Der Nachfolger der 18 hat den Wert 25, und 25 ist nicht kleiner als 22. Die Schleife endet. Die 22 gehört zwischen 18 und 25.',
+      'neu.naechstes zeigt auf das Element mit der 25. Danach zeigt davor.naechstes auf das neue Element. Das sind die zwei Zuweisungen aus Schritt 2, in der richtigen Reihenfolge.'],
+    14: ['Der Fall Mitte: davor bleibt beim Element mit der 9, denn sein Nachfolger hat den Wert 18, und 18 ist nicht kleiner als 14. Der Rumpf der Schleife läuft kein einziges Mal. Die 14 gehört zwischen 9 und 18.',
+      'neu.naechstes zeigt auf das Element mit der 18. Danach zeigt davor.naechstes auf das neue Element. Kein Element hat seinen Platz gewechselt.']
+  };
+  const BAU_E = () => ablauf((S, aus) => {
+    S(16, 'Das Programm beginnt mit main.', LEER);
+    S(17, 'Die Liste ist leer, l.kopf ist nil.', { oben: [LI('ende', NEU), NILK], unten: [TX('main:'), ZG('l', 'L', NEU)] });
+    let vor = [];
+    PUNKTE.forEach((v, nr) => {
+      const ruf = { w: 18 + nr }, pos = vor.filter(x => x < v).length, vorn = pos === 0;
+      const davor = vorn ? null : vor[pos - 1], nach = pos < vor.length ? vor[pos] : null;
+      const F = neu => IN_MAIN.concat([TX('einfuegen:'), ZG('l', 'L'), WT('wert', v)], vorn ? [] : [ZG('davor', 'e' + davor)], [ZG('neu', 'e' + v, neu.neu ? NEU : null), neu]);
+      const m = {};
+      if (!vorn) m[davor] = { dran: true };
+      S(vorn ? 3 : 9, FALL[v][0], { oben: REIHE(vor, m), unten: F(EL(v, 'nil', NEU)) }, ruf);
+      const folge = (w, i) => i + 1 < vor.length ? 'e' + vor[i + 1] : 'ende';
+      const oben = vorn ? [LI('e' + v, { gruen: ['kopf'], frisch: true })].concat(ELEMENTE(vor), vor.length ? [NILK] : []) :
+        [LI('e' + vor[0])].concat(vor.map((w, i) => w === davor ? EL(w, 'e' + v, { dran: true, gruen: ['naechstes'], frisch: true }) : EL(w, folge(w, i))), nach !== null ? [NILK] : []);
+      S(vorn ? 5 : 13, FALL[v][1], { oben: oben, unten: F(EL(v, nach !== null ? 'e' + nach : 'nil', { gruen: ['naechstes'], frisch: true })) }, { w: 18 + nr, kopf: vorn ? 'Zeile 4 und 5' : 'Zeile 12 und 13' });
+      vor = vor.slice(0, pos).concat([v], vor.slice(pos));
+    });
+    vor.forEach(w => aus.push(String(w)));
+    S(24, 'ausgeben läuft durch die Liste wie in Schritt 4. Die sechs Punktzahlen erscheinen aufsteigend sortiert, obwohl das Programm sie in einer anderen Reihenfolge eingefügt hat.', { oben: REIHE(vor), unten: IN_MAIN });
+    S(25, 'main ist zu Ende.', ZU_ENDE);
+  });
+
+  const ABL = {
+    z: { programme: [{ name: 'Erst neu, dann davor', zeilen: ZEILEN_Z(true), bau: BAU_Z(true) }, { name: 'Erst davor, dann neu', zeilen: ZEILEN_Z(false), bau: BAU_Z(false) }], p: 0, k: 0,
+      ohne: 'package, import und die Deklaration des Typs element' },
+    t: { programme: [{ name: 'Leere Liste und vornEinfuegen', zeilen: ZEILEN_T, bau: BAU_T }], p: 0, k: 0, ohne: 'package, import und die Deklarationen der Typen element und liste' },
+    d: { programme: [{ name: 'ausgeben', zeilen: ZEILEN_D(false), bau: BAU_D(false) }, { name: 'laenge', zeilen: ZEILEN_D(true), bau: BAU_D(true) }], p: 0, k: 0,
+      ohne: 'package, import, die Deklarationen der Typen und die Funktion vornEinfuegen aus Schritt 3' },
+    e: { programme: [{ name: 'einfuegen mit sechs Punktzahlen', zeilen: ZEILEN_E, bau: BAU_E }], p: 0, k: 0, ohne: 'package, import, die Deklarationen der Typen und die Funktion ausgeben aus Schritt 4' }
+  };
+  const schritte = P => P.s || (P.s = P.bau());
+  function zeigeAblauf(id) {
+    const A = ABL[id], P = A.programme[A.p], s = schritte(P), e = s[A.k];
+    const war = s.slice(0, A.k).map(x => x.z);
+    if (A.programme.length > 1) el(id + '-knoepfe').innerHTML = A.programme.map((y, i) => '<button type="button" class="wahl' + (i === A.p ? ' gewaehlt' : '') + '" data-prog="' + id + '" data-nr="' + i + '">' + esc(y.name) + '</button>').join('');
+    el(id + '-programm').innerHTML = liste(P.zeilen.map((t, i) => {
+      const hier = i + 1 === e.z;
+      return { html: esc(t) + (hier && e.schild ? '<span class="marke offen">' + esc(e.schild) + '</span>' : ''), k: hier ? 'aktuell' : i + 1 === e.w ? 'wartet' : war.indexOf(i + 1) >= 0 ? 'war' : '' };
+    }));
+    zeichneKette(id + '-kette', e.k);
+    el(id + '-text').innerHTML = '<p><strong>' + (e.kopf || 'Zeile ' + e.z) + ':</strong> ' + esc(e.t) + '</p>';
+    el(id + '-ausgabe').textContent = e.a;
+    el(id + '-weiter').disabled = A.k === s.length - 1;
+    el(id + '-zurueck').disabled = A.k === 0;
+  }
+  function tuAblauf(id, was) {
+    const A = ABL[id], n = schritte(A.programme[A.p]).length;
+    if (was === 'weiter' && A.k < n - 1) A.k++;
+    else if (was === 'zurueck' && A.k > 0) A.k--;
+    else if (was === 'vorn') A.k = 0;
+    zeigeAblauf(id);
+  }
+  const nummeriert = zeilen => zeilen.map((t, i) => (i + 1) + ': ' + t.trim()).filter(t => !/^[0-9]+: $/.test(t)).join(' | ');
+  function ablaufStand(id) {
+    const A = ABL[id], P = A.programme[A.p], s = schritte(P), e = s[A.k], ende = s[s.length - 1];
+    return [A.programme.length > 1 ? 'Die Demo hat ' + A.programme.length + ' Programme zur Wahl: ' + A.programme.map(y => '„' + y.name + '“').join(' und ') + '. Gewählt ist „' + P.name + '“.' : 'Die Demo zeigt ein einziges Programm.',
+      'Das Programm hat diese Zeilen, ohne ' + A.ohne + ': ' + nummeriert(P.zeilen),
+      'Der Lauf steht bei Zeile ' + e.z + ', auf der Seite gelb markiert. Das ist Schritt ' + (A.k + 1) + ' von ' + s.length + ' dieses Programms.' +
+        (e.w ? ' Blau markiert ist Zeile ' + e.w + ', der Aufruf in main, der auf das Ende der Funktion wartet.' : '') +
+        (e.schild ? ' Hinter der Zeile steht das Schild „' + e.schild + '“: Dieser Teil der for-Klausel ist an der Reihe.' : ''),
+      'Zu diesem Schritt sagt die Seite: ' + e.t,
+      'Die Zeichnung der Kette, ein Modell: ' + ketteText(e.k),
+      'Ein Element steht als Kasten mit den Zeilen wert und naechstes da, der Verbund der Liste als Kasten mit der Zeile kopf. Adressen als Zahlen zeigt die Demo nicht. Für eine Adresse steht ein orangefarbener Punkt, von dem ein Pfeil zum Ziel führt. Am Ende der oberen Reihe steht nil. In der unteren Reihe stehen die Variablen der Funktionen und ein neues Element, solange es noch nicht in der oberen Reihe steht.',
+      e.a ? 'Die Ausgabe zeigt: ' + e.a.split(NL).join(' ; ') + '.' : 'Die Ausgabe ist noch leer.',
+      A.k === s.length - 1 ? 'Der Lauf ist zu Ende.' : 'Der Lauf ist noch nicht zu Ende. Am Ende gibt das Programm aus: ' + ende.a.split(NL).join(' ; ') + '.',
+      'Das Programm lässt sich hier nicht ändern. Handgriffe: ' + (A.programme.length > 1 ? 'ein Programm wählen, ' : '') + '„Nächster Schritt“, „Einen Schritt zurück“, „Von vorn“.'];
+  }
+
+  // ---------- Schritt 1: ein Wert kommt in das sortierte Array ----------
+  const ARRAY_VOR = [9, 18, 22, 25, 30], ARRAY_WERTE = [14, 20, 27, 35];
+  const aufzaehlung = w => w.length < 2 ? w.join('') : w.slice(0, -1).join(', ') + ' und ' + w[w.length - 1];
+  const ZAHLWORT = ['kein Wert', 'ein Wert', 'zwei Werte', 'drei Werte', 'vier Werte', 'fünf Werte'];
+  function arrayFall(v) {
+    const pos = ARRAY_VOR.filter(x => x < v).length, rest = ARRAY_VOR.slice(pos);
+    return { v: v, pos: pos, rest: rest, nach: ARRAY_VOR.slice(0, pos).concat([v], rest),
+      text: rest.length ? 'Die ' + v + ' gehört an den Index ' + pos + '. ' + (rest.length === 1 ? 'Dafür rückt die ' + rest[0] + ' einen Platz weiter.' : 'Dafür rücken die Werte ' + aufzaehlung(rest) + ' je einen Platz weiter, die ' + rest[rest.length - 1] + ' zuerst.') + ' Erst danach ist der Platz mit dem Index ' + pos + ' frei.' :
+        'Die ' + v + ' ist größer als alle Werte im Array. Kein Wert rückt weiter, und die ' + v + ' kommt an den freien Platz mit dem Index 5. Das ist der günstigste Fall.' };
+  }
+  function zeigeArray() {
+    const W = WAHL.a, x = arrayFall(W.liste[W.i]);
+    el('a-knoepfe').innerHTML = W.liste.map((v, i) => '<button type="button" class="wahl' + (i === W.i ? ' gewaehlt' : '') + '" data-wahl="a" data-nr="' + i + '">' + v + ' einfügen</button>').join('');
+    const reihe = (titel, werte, klasse) => '<div class="areihe"><span class="atitel">' + titel + '</span>' + [0, 1, 2, 3, 4, 5].map(i =>
+      '<span class="azelle ' + (werte[i] === undefined ? 'frei' : klasse(i)) + '"><i>' + i + '</i><b>' + (werte[i] === undefined ? 0 : werte[i]) + '</b></span>').join('') + '</div>';
+    el('a-bild').innerHTML = reihe('vorher', ARRAY_VOR, () => '') + reihe('nachher', x.nach, i => i === x.pos ? 'neu' : i > x.pos ? 'gerueckt' : '');
+    el('a-feld').innerHTML = '<span class="was">Neuer Wert</span><span class="wie">' + x.v + '</span><span class="was">Weitergerückt</span><span class="wie">' + ZAHLWORT[x.rest.length] + '</span>';
+    el('a-text').innerHTML = '<p>' + esc(x.text) + '</p>';
+  }
+  function arrayStand() {
+    const W = WAHL.a, x = arrayFall(W.liste[W.i]);
+    return ['Die Demo zeigt das Array punkte vom Typ [6]int als zwei Reihen von sechs Plätzen mit Index, „vorher“ und „nachher“. Vorher stehen an den Indizes 0 bis 4 die Werte ' + ARRAY_VOR.join(', ') + ', der Platz mit dem Index 5 ist frei und enthält den Null-Wert 0.',
+      'Gewählt ist „' + x.v + ' einfügen“. Nachher steht im Array: ' + x.nach.join(', ') + '. Der neue Wert steht am Index ' + x.pos + ' und ist gelb. Weitergerückt: ' + ZAHLWORT[x.rest.length] + (x.rest.length ? ' (' + x.rest.join(', ') + '), grün markiert.' : '.'),
+      'Dazu sagt die Seite: ' + x.text,
+      'Wählbar sind nur die Werte ' + W.liste.join(', ') + '. Ein Eingabefeld gibt es nicht.'];
+  }
+
+  // ---------- Schritt 6: drei Fallstricke ----------
+  // Ein Eintrag: knopf, zeilen, marke gelbe Zeile, main was main tut, felder [was, wie, rot], kette, text. Ausgaben und Abbrüche aus Läufen mit Go 1.26.10.
+  const LISTE_9_18 = V4 + 'l := &liste{kopf: &element{wert: 9, naechstes: &element{wert: 18}}}';
+  const F_LETZTER = ['func letzter(l *liste) int {', V4 + 'p := l.kopf', V4 + 'for p != nil {', V4 + V4 + 'p = p.naechstes', V4 + '}', V4 + 'return p.wert', '}'];
+  const F_VERTAUSCHT = F_EINFUEGEN.slice(0, 11).concat([V4 + 'davor.naechstes = neu', V4 + 'neu.naechstes = davor.naechstes', '}']);
+  const F_OHNE_KOPF = ['func einfuegen(l *liste, wert int) {', V4 + 'neu := &element{wert: wert}'].concat(SUCHEN, [V4 + 'neu.naechstes = davor.naechstes', V4 + 'davor.naechstes = neu', '}']);
+  const M_LETZTER = ['func main() {', LISTE_9_18, V4 + 'fmt.Println(letzter(l))', '}'];
+  const M_VERTAUSCHT = ['func main() {', LISTE_9_18, V4 + 'einfuegen(l, 14)', V4 + 'p := l.kopf', V4 + 'for i := 0; i < 5; i++ {', V4 + V4 + 'fmt.Println(p.wert)', V4 + V4 + 'p = p.naechstes', V4 + '}', '}'];
+  const M_OHNE_KOPF = ['func main() {', V4 + 'l := &liste{kopf: &element{wert: 18}}', V4 + 'einfuegen(l, 25)', V4 + 'einfuegen(l, 9)', V4 + 'ausgeben(l)', '}'];
+  const PANIK = 'panic: runtime error: invalid memory address or nil pointer dereference';
+  const FALLEN = [
+    { knopf: 'Ein Element zu weit', zeilen: F_LETZTER, marke: 6, main: 'main legt eine Liste mit 9 und 18 an und ruft fmt.Println(letzter(l)) auf.',
+      felder: [['Abbruch zur Laufzeit', PANIK, true]],
+      kette: { oben: REIHE([9, 18]), unten: [TX('letzter:'), ZG('l', 'L'), ZG('p', 'nil', { geaendert: true })] },
+      text: 'letzter soll den Wert des letzten Elements liefern. Die Schleife läuft, solange p != nil gilt. Nach ihr ist p also nil und zeigt auf kein Element. Der Zugriff p.wert in Zeile 6 folgt einem Zeiger, der nil ist, und das Programm bricht ab.' },
+    { knopf: 'Zuweisungen vertauscht', zeilen: F_VERTAUSCHT, marke: 12, main: 'main legt eine Liste mit 9 und 18 an, ruft einfuegen(l, 14) auf und gibt die ersten fünf Werte aus, die es über die Zeiger erreicht.',
+      felder: [['Ausgabe', ['9', '14', '14', '14', '14'].join(NL)]],
+      kette: { oben: [LI('e9'), EL(9, 'e14'), EL(14, 'e14', { gruen: ['naechstes'], frisch: true }), EL(18, 'ende', { blass: true }), NILK], unten: [] },
+      text: 'Die Zeilen 12 und 13 stehen in der falschen Reihenfolge. Zeile 12 überschreibt davor.naechstes, bevor Zeile 13 den alten Wert gelesen hat. Das neue Element zeigt auf sich selbst, und die 18 ist nicht mehr erreichbar. Das Programm läuft weiter und gibt immer wieder 14 aus. ausgeben(l) würde hier nie enden.' },
+    { knopf: 'Den Kopf vergessen', zeilen: F_OHNE_KOPF, marke: 3, main: 'main legt eine Liste mit der 18 an, ruft einfuegen(l, 25) und einfuegen(l, 9) auf und danach ausgeben(l).',
+      felder: [['Ausgabe', ['18', '9', '25'].join(NL)]],
+      kette: { oben: REIHE([18, 9, 25], { 9: { neu: true } }), unten: [] },
+      text: 'Der Funktion fehlt der Fall für den Anfang. davor beginnt beim ersten Element, und die Funktion hängt jeden Wert hinter ein Element. Die 9 landet deshalb hinter der 18, und die Liste ist nicht mehr sortiert. Bei einer leeren Liste wäre davor gleich nil, und schon die Bedingung der Schleife bräche das Programm ab.' }
+  ];
+  function zeigeFall() {
+    const W = WAHL.x, x = W.liste[W.i];
+    el('x-knoepfe').innerHTML = W.liste.map((y, i) => '<button type="button" class="wahl' + (i === W.i ? ' gewaehlt' : '') + '" data-wahl="x" data-nr="' + i + '">' + esc(y.knopf) + '</button>').join('');
+    el('x-programm').innerHTML = schlicht(x.zeilen, x.marke);
+    el('x-feld').innerHTML = '<span class="was">Was main tut</span><span class="wie" style="font-family:inherit;font-weight:400">' + esc(x.main) + '</span>' +
+      x.felder.map(f => '<span class="was">' + esc(f[0]) + '</span><span class="wie' + (f[2] ? ' fehler' : '') + '">' + esc(f[1]) + '</span>').join('');
+    zeichneKette('x-kette', x.kette);
+    el('x-text').innerHTML = '<p>' + esc(x.text) + '</p>';
+  }
+  function fallStand() {
+    const W = WAHL.x, x = W.liste[W.i];
+    return ['Gewählt ist das Programm „' + x.knopf + '“. Die Seite zeigt diese Funktion: ' + nummeriert(x.zeilen) + '. Gelb markiert ist Zeile ' + x.marke + ', die Zeile mit dem Fehler.',
+      x.main + ' ' + x.felder.map(f => f[0] + ': ' + f[1].split(NL).join(' ; ')).join('. ') + '.',
+      'Die Zeichnung zeigt die Liste in dem Augenblick, in dem der Fehler sichtbar wird, ein Modell: ' + ketteText(x.kette),
+      'Dazu sagt die Seite: ' + x.text,
+      'Wählbar sind nur ' + W.liste.map(y => '„' + y.knopf + '“').join(', ') + '. Ein Eingabefeld gibt es nicht. Die ganzen Programme stehen in Schritt 8 zum Ändern und Ausführen.'];
+  }
+  const WAHL = { a: { liste: ARRAY_WERTE, i: 0, zeige: zeigeArray }, x: { liste: FALLEN, i: 0, zeige: zeigeFall } };
 
   // ---------- Reiter ----------
-  // Jeder Schritt hat eine eigene Adresse, zum Beispiel …html#array
-  const ANKER = ['worum', 'array', 'zug', 'typ', 'durchlaufen', 'einfuegen', 'vergleich', 'kurstext'];
-  const SCHRITTE = ['Worum es geht', 'Schritt 1: Einfügen im Array', 'Schritt 2: Zwei Zuweisungen', 'Schritt 3: Der Typ der Liste', 'Schritt 4: Durchlaufen', 'Schritt 5: Einfügen', 'Schritt 6: Liste und Array', 'Schritt 7: Bezug zum Kurstext'];
-  let stufe = 0;
-  let angemeldet = false;   // der Kurslotse kennt die Seite erst nach Kurslotse.einrichten
-  const melde = gewechselt => { if (angemeldet) { if (gewechselt) Kurslotse.schrittGewechselt(); else Kurslotse.standGeaendert(); } };
+  // Jede Stufe hat eine eigene Adresse, zum Beispiel …interaktiv.html#einfuegen
+  const ANKER = ['stand', 'worum', 'array', 'zuweisungen', 'typ', 'durchlaufen', 'einfuegen', 'fallstricke', 'quiz', 'ausprobieren', 'kurstext'];
+  const ALTE_ANKER = { zug: 3, vergleich: 1 };                         // Reiter der früheren Lektion: der Güterzug und „Liste und Array“
+  const LAUF = { 3: 'z', 4: 't', 5: 'd', 6: 'e' }, WAEHLEN = { 2: 'a', 7: 'x' };
+  let aktuell = 0;                                                     // Nummer der sichtbaren Stufe
   function zeigeStufe(nummer, nachOben) {
-    const gewechselt = nummer !== stufe;
-    stufe = nummer;
+    const gewechselt = nummer !== aktuell;
+    aktuell = nummer;
+    if (gewechselt) Kurslotse.schrittGewechselt();                     // die Antworten gehören zum Schritt davor
     document.querySelectorAll('.stufe').forEach(s => s.classList.toggle('active', s.id === 'stufe-' + nummer));
-    document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', Number(t.dataset.stufe) === nummer));
-    if (gewechselt) melde(true);   // die Antworten gehören zum Schritt davor
-    if (nachOben) { history.replaceState(null, '', '#' + ANKER[nummer]); (function () { const r = document.querySelector('.tabs'); if (r && r.getBoundingClientRect().top < 0) r.scrollIntoView({ behavior: 'smooth', block: 'start' }); })(); }
+    document.querySelectorAll('.tab').forEach(k => k.classList.toggle('active', Number(k.dataset.stufe) === nummer));
+    pfeileAlle();                                                      // erst jetzt hat die Stufe Maße
+    if (nachOben) {
+      history.replaceState(null, '', '#' + ANKER[nummer]);
+      (function () { const r = document.querySelector('.tabs'); if (r && r.getBoundingClientRect().top < 0) r.scrollIntoView({ behavior: 'smooth', block: 'start' }); })();
+    }
   }
-  const stufeAusAdresse = () => Math.max(0, ANKER.indexOf(location.hash.slice(1)));
-  document.querySelectorAll('[data-stufe], [data-gehe]').forEach(k => k.addEventListener('click', () => zeigeStufe(Number(k.dataset.stufe !== undefined ? k.dataset.stufe : k.dataset.gehe), true)));
+  function stufeAusAdresse() {
+    const a = location.hash.slice(1);
+    return ALTE_ANKER[a] !== undefined ? ALTE_ANKER[a] : Math.max(0, ANKER.indexOf(a));
+  }
   window.addEventListener('hashchange', () => zeigeStufe(stufeAusAdresse(), false));
+  window.addEventListener('resize', pfeileAlle);
+  window.addEventListener('load', pfeileAlle);
 
-  // ---------- Ein Programm Anweisung für Anweisung ----------
-  // lauf: Liste von Zuständen. Ein Zustand: z (Nummer der Zeile), satz, rahmen, aus (Ausgabe bis hierher).
-  // rahmen: Liste von { name, weg, vars }. vars: Liste von { n (Name), w (Wert oder Array), neu, m (hervorgehobene Indizes) }.
-  // Ein Verbund als Wert: { f: [[Feldname, Wert], …] }. FELDER(namen, werte) baut ihn.
-  const istVerbund = w => w !== null && typeof w === 'object' && !Array.isArray(w) && w.f;
-  const FELDER = (namen, werte) => ({ f: namen.map((n, i) => [n, werte[i]]) });
-  function wertText(v) { return Array.isArray(v.w) ? goArray(v.w) : istVerbund(v.w) ? '{' + v.w.f.map(p => p[0] + ': ' + p[1]).join(', ') + '}' : String(v.w); }
-  function rahmenText(rahmen) {
-    return rahmen.map(r => (r.weg ? 'Die Funktion ' + r.name + ' ist beendet, ihr Rahmen ist gestrichelt' :
-      (r.titel ? r.titel : 'Funktion ' + r.name) + ': ' + (r.vars.length ? r.vars.map(v => v.n + ' = ' + wertText(v) + (v.tot ? ' (unerreichbar)' : '')).join(', ') : 'keine Variable'))).join('. ') + '.';
-  }
-  // Die Speichersicht einer Demo. speicher = { orte: { 'main.x': [Adresse, Typ, Zellen], … }, ziele: { 'Adresse von x': 100, … } }.
-  // Der Schlüssel eines Orts ist der Name der Funktion, ein Punkt und der Name der Variable. Variablen ohne gültigen
-  // Bezeichner haben den Schlüssel '~.Name'. Ein Ort darf eine Funktion der Nummer des Schritts sein.
-  function speicherBloecke(D) {
-    const z = D.stand ? D.lauf[D.stand - 1] : null, liste = [];
-    if (!z || !D.speicher) return liste;
-    z.rahmen.forEach(r => { if (r.weg) return; r.vars.forEach(v => {
-      let ort = D.speicher.orte[(r.titel ? '~' : r.name) + '.' + v.n];
-      if (typeof ort === 'function') ort = ort(D.stand);
-      if (!ort) return;
-      const ziel = D.speicher.ziele && D.speicher.ziele[v.w];
-      liste.push({ adr: ort[0], typ: ort[1], n: ort[2], name: r.titel ? 'ohne Namen' : v.n, wo: r.titel ? '' : r.name, neu: v.neu, tot: v.tot, zeiger: ort[1].charAt(0) === '*',
-        zellen: ort[2] === 1 ? 'Zelle ' + ort[0] : ort[2] ? 'Zellen ' + ort[0] + ' bis ' + (ort[0] + ort[2] - 1) : 'ab Zelle ' + ort[0],
-        wert: v.tot ? (v.totText || 'freigegeben') : ziel !== undefined ? String(ziel) : v.w === 'nil' ? 'nil' : istVerbund(v.w) ? '{' + v.w.f.map(p => p[0] + ': ' + (D.speicher.ziele && D.speicher.ziele[p[1]] !== undefined ? D.speicher.ziele[p[1]] : p[1])).join(', ') + '}' : wertText(v), ziel: ziel });
-    }); });
-    return liste.sort((a, b) => a.adr - b.adr);
-  }
-  const blockText = b => b.zellen + ': ' + (b.wo ? b.name + ' in ' + b.wo : b.name) + ', Typ ' + b.typ + ', Inhalt ' + b.wert + (b.ziel !== undefined ? ' (das ist die Adresse der Zelle ' + b.ziel + ')' : '');
-  function ablauf(kurz, zeilen, lauf, anfang, speicher) {
-    const D = { stand: 0, lauf: lauf, zeilen: zeilen, anfang: anfang, speicher: speicher };
-    function zeichne() {
-      const z = D.stand ? lauf[D.stand - 1] : null;
-      el(kurz + '-programm').innerHTML = zeilen.map((t, k) => '<li class="' + (z && k + 1 === z.z ? 'aktuell' : '') + '"><span class="nr">' + (k + 1) + '</span>' + esc(t) + '</li>').join('');
-      el(kurz + '-bild').innerHTML = (z ? z.rahmen : [{ name: 'main', vars: [] }]).map(r =>
-        '<div class="rahmen' + (r.weg ? ' weg' : '') + (r.titel ? ' frei' : '') + '"><h4>' + (r.titel ? esc(r.titel) : 'Funktion ' + c(r.name) + (r.weg ? ', beendet' : '')) + '</h4>' +
-        (r.vars.length ? r.vars.map(v => '<div class="kasten' + (v.neu ? ' neu' : '') + (v.tot ? ' tot' : '') + '"><span>' + esc(v.n) + '</span>' +
-          (istVerbund(v.w) ? '<span class="verbund">' + v.w.f.map((p, i) => '<span class="' + (v.m && v.m.indexOf(i) >= 0 ? 'm' : '') + '"><i>' + esc(p[0]) + '</i><b>' + esc(p[1]) + '</b></span>').join('') + '</span>' :
-          Array.isArray(v.w) ? '<span class="feld">' + v.w.map((w, i) => '<span class="' + (v.m && v.m.indexOf(i) >= 0 ? 'm' : '') + '">' + w + '</span>').join('') + '</span>' : '<strong>' + esc(v.w) + '</strong>') + '</div>').join('') :
-          '<div class="leer">' + (r.weg ? 'Ihre Bezeichner gelten nicht mehr.' : r.titel ? 'keine Variable' : 'noch keine Variable') + '</div>') + '</div>').join('');
-      if (el(kurz + '-speicher')) el(kurz + '-speicher').innerHTML = !speicher ? '' : '<p><strong>Hauptspeicher</strong></p><div class="blockreihe">' +
-        (speicherBloecke(D).map(b => '<div class="block' + (b.zeiger ? ' zeiger' : '') + (b.neu ? ' neu' : '') + (b.tot ? ' tot' : '') + '"><div class="adr">' + b.zellen + '</div><div class="wer">' + esc(b.name) + ' <i>' + esc(b.typ) + '</i></div><div class="was">' + esc(b.wert) + '</div>' +
-          (b.ziel !== undefined ? '<div class="adr">Adresse der Zelle ' + b.ziel + '</div>' : '') + '</div>').join('') || '<div class="leer">Noch ist keine Zelle belegt.</div>') + '</div>';
-      if (el(kurz + '-ausgabe')) el(kurz + '-ausgabe').textContent = z ? z.aus : '';
-      el(kurz + '-urteil').innerHTML = '<p>' + esc(z ? z.satz : anfang) + '</p>' + (D.stand === lauf.length ? '<p>Das Programm ist zu Ende.</p>' : '');
-      el(kurz + '-weiter').disabled = D.stand === lauf.length;
-      el(kurz + '-zurueck').disabled = D.stand === 0;
-      if (D.nach) D.nach(z);   // eigenes Bild der Seite zu diesem Zustand
-      melde(false);
+  // ---------- Bedienung ----------
+  document.addEventListener('click', ev => {
+    const t = ev.target;
+    let k;
+    if ((k = t.closest('[data-stufe], [data-gehe]'))) {
+      zeigeStufe(Number(k.dataset.stufe !== undefined ? k.dataset.stufe : k.dataset.gehe), true);
+      return;
     }
-    el(kurz + '-weiter').addEventListener('click', () => { if (D.stand < lauf.length) { D.stand++; zeichne(); } });
-    el(kurz + '-zurueck').addEventListener('click', () => { if (D.stand > 0) { D.stand--; zeichne(); } });
-    el(kurz + '-vorn').addEventListener('click', () => { D.stand = 0; zeichne(); });
-    D.zeichne = zeichne;
-    return D;
-  }
-  function standAblauf(D) {
-    const z = D.stand ? D.lauf[D.stand - 1] : null;
-    return [
-      z ? 'Ausgeführt sind ' + D.stand + ' von ' + D.lauf.length + ' Schritten der Demo. Hervorgehoben ist Zeile ' + z.z + ': ' + D.zeilen[z.z - 1].trim() : 'Noch ist keine Anweisung der Demo ausgeführt.',
-      'Die Seite sagt dazu: ' + (z ? z.satz : D.anfang),
-      z ? 'Die Rahmen mit den Variablen: ' + rahmenText(z.rahmen) : 'Zu sehen ist ein leerer Rahmen für die Funktion main.',
-      D.speicher ? (speicherBloecke(D).length ? 'Unter den Rahmen steht der Hauptspeicher des Modells als Reihe von Blöcken, die Adressen sind erfunden: ' + speicherBloecke(D).map(blockText).join(' ; ') + '.' : 'Im Hauptspeicher des Modells ist noch keine Zelle belegt.') : '',
-      z && z.aus ? 'Die Ausgabe bisher: ' + z.aus.split(NL).join(' | ') : 'Ausgegeben ist noch nichts.',
-      D.stand === D.lauf.length ? 'Das Programm ist zu Ende.' : 'Als Nächstes folgt: ' + D.zeilen[D.lauf[D.stand].z - 1].trim(),
-      'Handgriffe: „nächste Anweisung“, „eine Anweisung zurück“, „von vorn“. Das Programm und seine Werte lassen sich nicht ändern.'
-    ].filter(Boolean);
-  }
-  // Ein Knopf mit data-kopiere legt den Text eines Programms in die Zwischenablage
-  document.querySelectorAll('[data-kopiere]').forEach(k => k.addEventListener('click', () => {
-    navigator.clipboard.writeText(el(k.dataset.kopiere).textContent).then(() => { k.textContent = 'Kopiert'; setTimeout(() => { k.textContent = 'Programm kopieren'; }, 1500); });
-  }));
-  // ---------- Eine Auswahl fester Zeilen ----------
-  // liste: Einträge mit code, aus (Ausgabe oder Meldung), fehler, laufzeit, satz. Die Knöpfe stehen in kurz-wahl,
-  // die Ausgabe in kurz-ausgabe, der Satz in kurz-urteil.
-  function wahl(kurz, liste, mitNummer) {
-    const W = { i: 0, liste: liste };
-    W.zeichne = function () {
-      el(kurz + '-wahl').innerHTML = liste.map((x, k) => '<button type="button" class="code' + (k === W.i ? ' gewaehlt' : '') + '" data-i="' + k + '">' + (mitNummer ? (k + 1) + '  ' : '') + esc(x.code) + '</button>').join('');
-      const x = liste[W.i];
-      if (el(kurz + '-ausgabe')) el(kurz + '-ausgabe').textContent = x.aus || '';
-      el(kurz + '-urteil').className = 'auskunft' + (x.fehler ? ' fehler' : '');
-      el(kurz + '-urteil').innerHTML = (x.fehler ? '<p>' + (x.laufzeit ? 'Go übersetzt die Zeile, das Programm bricht aber ab.' : 'Go übersetzt die Zeile nicht.') + '</p>' : '') + '<p>' + esc(x.satz) + '</p>';
-      melde(false);
-    };
-    el(kurz + '-wahl').addEventListener('click', ev => { const k = ev.target.closest('button'); if (k) { W.i = Number(k.dataset.i); W.zeichne(); } });
-    return W;
-  }
-  function standWahl(W, was) {
-    const x = W.liste[W.i];
-    return ['Gewählt ist ' + (was || 'die Zeile') + ' ' + (W.i + 1) + ' von ' + W.liste.length + ': ' + x.code,
-      x.fehler ? (x.laufzeit ? 'Go übersetzt die Zeile, das Programm bricht aber ab. Die Meldung: ' : 'Go übersetzt die Zeile nicht. Die Meldung des Compilers: ') + x.aus : (x.aus ? 'Die Ausgabe: ' + x.aus.split(NL).join(' | ') : 'Das Programm gibt nichts aus.'),
-      'Die Seite sagt dazu: ' + x.satz, 'Handgriff: eine der ' + W.liste.length + ' festen Zeilen wählen. Eine eigene Zeile lässt sich nicht eingeben.'];
-  }
-  // Die Programmzeilen einer Demo für den Kurslotsen, mit der Stelle des Laufs
-  function zeilenVon(D) {
-    if (!D) return [];
-    const jetzt = D.stand ? D.lauf[D.stand - 1].z : 0;
-    return D.zeilen.map((t, i) => (i + 1) + '  ' + t + (i + 1 === jetzt ? '   // hier steht der Lauf' : ''));
-  }
-  const kurzVon = D => D.stand ? 'Schritt ' + D.stand + ' von ' + D.lauf.length : 'nichts ausgeführt';
-  const V = (n, w, neu, m) => ({ n: n, w: w, neu: !!neu, m: m });
-  const R = (name, vars) => ({ name: name, vars: vars || [] });
-  const WEG = name => ({ name: name, weg: true, vars: [] });
-  const FREI = (titel, vars) => ({ titel: titel, vars: vars || [] });
+    if ((k = t.closest('[data-abl]'))) tuAblauf(k.dataset.abl, k.dataset.tu);
+    else if ((k = t.closest('[data-prog]'))) { const A = ABL[k.dataset.prog]; A.p = Number(k.dataset.nr); A.k = 0; zeigeAblauf(k.dataset.prog); }
+    else if ((k = t.closest('[data-wahl]'))) { WAHL[k.dataset.wahl].i = Number(k.dataset.nr); WAHL[k.dataset.wahl].zeige(); }
+    else return;
+    Kurslotse.standGeaendert();
+  });
 
-  // ---------- Die Liste als Kette ----------
-  // E: je Anfangsadresse ein Element { w (Wert), n (Adresse des nächsten oder null) }. kopf: Adresse oder null.
-  const kopie = E => { const K = {}; Object.keys(E).forEach(a => { K[a] = { w: E[a].w, n: E[a].n }; }); return K; };
-  function erreichbar(kopf, E) { const weg = []; let a = kopf; while (a && weg.indexOf(a) < 0) { weg.push(a); a = E[a].n; } return { weg: weg, kreis: a }; }
-  function kette(k) {
-    const r = erreichbar(k.kopf, k.E), marke = k.marke || {};
-    const wagen = a => '<span class="wagen ' + (marke[a] || '') + '">' + k.E[a].w + '<small>ab ' + a + '</small></span>';
-    const rest = Object.keys(k.E).map(Number).filter(a => r.weg.indexOf(a) < 0 && !(k.lose && k.lose.indexOf(a) >= 0));
-    return '<div class="kette"><span class="wagen kopf">' + esc(k.name || 'kopf') + '<small>' + (k.kopf || 'nil') + '</small></span>' +
-      r.weg.map(a => '<span class="pfeil">→</span>' + wagen(a)).join('') + '<span class="pfeil">→ ' + (r.kreis ? 'wieder das Element ab ' + r.kreis + ', ohne Ende' : 'nil') + '</span></div>' +
-      (k.lose || []).map(a => '<div class="kette"><span class="pfeil">Noch nicht in der Kette:</span>' + wagen(a) + '<span class="pfeil">→ ' + (k.E[a].n || 'nil') + '</span></div>').join('') +
-      (rest.length ? '<div class="kette"><span class="pfeil">Kein Zeiger führt mehr hierher:</span>' + rest.map(a => '<span class="wagen tot">' + k.E[a].w + '<small>ab ' + a + '</small></span>').join('') + '</div>' : '');
+  // ---------- Schritt 8: selbst ausprobieren ----------
+  // Eingerückt mit einem Tabulator wie im Editor. Was Go 1.26.10 meldet oder ausgibt.
+  const GO = zeilen => 'package main' + NL + NL + 'import "fmt"' + NL + NL + zeilen.map(z => z.replace(/^( {4})+/, m => TAB.repeat(m.length / 4)) + NL).join('');
+  const SECHS = ['func main() {', V4 + 'l := &liste{}'].concat(PUNKTE.map(v => V4 + 'einfuegen(l, ' + v + ')'));
+  const F_ENTHAELT = ['func enthaelt(l *liste, wert int) bool {', V4 + '// Hier fehlt die Schleife über die Liste.', V4 + 'return false', '}'];
+  const F_SUMME = ['func summe(l *liste) int {', V4 + '// Hier fehlt die Schleife über die Liste.', V4 + 'return 0', '}'];
+  const probe = Ausprobieren.einrichten({
+    ziel: el('werkstatt'),
+    reiter: document.querySelector('.tab[data-stufe="9"]'),
+    fassungen: [
+      { name: 'Sortierte Liste', code: GO(TYPEN.concat([''], F_EINFUEGEN, [''], F_AUSGEBEN, [''], F_LAENGE, [''], SECHS, [V4 + 'ausgeben(l)', V4 + 'fmt.Println("Länge:", laenge(l))', '}'])),
+        ergebnis: { ausgabe: ['9', '14', '18', '22', '25', '30', 'Länge: 6'].join(NL) + NL } },
+      { name: 'Gerüst: suchen und summieren', code: GO(TYPEN.concat([''], F_EINFUEGEN, [''], F_ENTHAELT, [''], F_SUMME, [''], SECHS,
+        [V4 + 'fmt.Println("enthaelt 22:", enthaelt(l, 22))', V4 + 'fmt.Println("enthaelt 20:", enthaelt(l, 20))', V4 + 'fmt.Println("Summe:", summe(l))', '}'])),
+        ergebnis: { ausgabe: ['enthaelt 22: false', 'enthaelt 20: false', 'Summe: 0'].join(NL) + NL } },
+      { name: 'Ein Element zu weit', code: GO(TYPEN.concat([''], F_LETZTER, [''], M_LETZTER)), ergebnis: { ausgabe: '', abbruch: PANIK } },
+      { name: 'Zuweisungen vertauscht', code: GO(TYPEN.concat([''], F_VERTAUSCHT, [''], M_VERTAUSCHT)), ergebnis: { ausgabe: ['9', '14', '14', '14', '14'].join(NL) + NL } },
+      { name: 'Den Kopf vergessen', code: GO(TYPEN.concat([''], F_OHNE_KOPF, [''], F_AUSGEBEN, [''], M_OHNE_KOPF)), ergebnis: { ausgabe: ['18', '9', '25'].join(NL) + NL } }
+    ],
+    beiAenderung: () => { if (aktuell === 9) Kurslotse.standGeaendert(); }
+  });
+
+  // ---------- Schritt 7: Quiz ----------
+  // f: Frage, c: Code zur Frage, a: Antworten, r: Index der richtigen Antwort, l: Begründung. Ausgaben aus Läufen mit Go 1.26.10.
+  const FRAGEN = [
+    { f: 'davor zeigt auf ein Element der Liste, neu auf ein neues Element. Welche zwei Zuweisungen hängen das neue Element hinter davor ein?',
+      a: ['neu.naechstes = davor.naechstes, danach davor.naechstes = neu', 'davor.naechstes = neu, danach neu.naechstes = davor.naechstes', 'neu = davor.naechstes, danach davor = neu', 'davor.naechstes = neu.naechstes, danach neu.naechstes = davor'], r: 0,
+      l: 'Erst bekommt das neue Element seinen Nachfolger, dann wird es selbst eingehängt. In der umgekehrten Reihenfolge ist die Adresse des Nachfolgers überschrieben, bevor das Programm sie gelesen hat.' },
+    { f: 'Eine Liste enthält 12, 31 und 47. Bei welchem Element bleibt davor im Aufruf einfuegen(l, 35) stehen?', a: ['beim Element mit der 12', 'beim Element mit der 31', 'beim Element mit der 47', 'davor ist nil'], r: 1,
+      l: 'davor rückt weiter, solange der Nachfolger einen kleineren Wert hat als 35. Der Nachfolger der 31 hat den Wert 47, und 47 ist nicht kleiner als 35. Die 35 kommt zwischen 31 und 47.' },
+    { f: 'Was gibt das Programm aus?', c: 'l := &liste{}' + NL + 'einfuegen(l, 7)' + NL + 'einfuegen(l, 3)' + NL + 'einfuegen(l, 5)' + NL + 'fmt.Println(l.kopf.wert, laenge(l))', a: ['7 3', '3 3', '5 3', '3 1'], r: 1,
+      l: 'einfuegen hält die Liste sortiert: 3, 5, 7. l.kopf zeigt auf das Element mit dem kleinsten Wert, der 3. Die Liste hat drei Elemente.' },
+    { f: 'Was gibt das Programm aus?', c: 'func leeren(l liste) {' + NL + V4 + 'l.kopf = nil' + NL + '}' + NL + NL + 'func main() {' + NL + V4 + 'l := &liste{}' + NL + V4 + 'einfuegen(l, 40)' + NL + V4 + 'einfuegen(l, 55)' + NL + V4 + 'leeren(*l)' + NL + V4 + 'fmt.Println(laenge(l))' + NL + '}',
+      a: ['0', '1', '2', 'Das Programm bricht zur Laufzeit ab.'], r: 2,
+      l: 'Der Parameter von leeren hat den Typ liste. Die Funktion bekommt eine Kopie des Verbunds und setzt das Feld kopf der Kopie auf nil. Die Liste in main behält ihre zwei Elemente. Mit dem Parameter l *liste und dem Aufruf leeren(l) wäre die Ausgabe 0.' },
+    { f: 'Was gibt das Programm aus?', c: 'var l liste' + NL + 'fmt.Println(l.kopf == nil, laenge(&l))', a: ['true 0', 'false 0', 'true 1', 'Das Programm bricht zur Laufzeit ab.'], r: 0,
+      l: 'Ohne Anfangswert bekommt das Feld kopf den Null-Wert nil. Die Liste ist leer. laenge prüft p != nil, bevor sie einem Zeiger folgt, und liefert 0.' }
+  ];
+  const Q = { wahl: [] };
+  function zeichneQuiz() {
+    el('quiz').innerHTML = FRAGEN.map((q, i) => {
+      const w = Q.wahl[i];
+      return '<div class="qfrage"><h3>Frage ' + (i + 1) + ': ' + esc(q.f) + '</h3>' + (q.c ? '<pre>' + esc(q.c) + '</pre>' : '') + '<div class="qwahl">' +
+        q.a.map((t, k) => '<button type="button" data-frage="' + i + '" data-antwort="' + k + '" class="' + (w === undefined ? '' : k === q.r ? 'richtig' : k === w ? 'falsch' : '') + '"' + (w === undefined ? '' : ' disabled') + '>' + 'ABCD'[k] + ') ' + esc(t) + '</button>').join('') + '</div>' +
+        (w === undefined ? '' : '<div class="qloesung">' + (w === q.r ? 'Richtig. ' : 'Falsch, richtig ist ' + 'ABCD'[q.r] + '. ') + esc(q.l) + '</div>') + '</div>';
+    }).join('');
   }
-  function ketteText(k) {
-    const r = erreichbar(k.kopf, k.E);
-    const rest = Object.keys(k.E).map(Number).filter(a => r.weg.indexOf(a) < 0 && !(k.lose && k.lose.indexOf(a) >= 0));
-    return 'Die Kette im Bild, je Element der Wert und in Klammern die Anfangsadresse: ' + (k.name || 'kopf') + ' → ' + r.weg.map(a => k.E[a].w + ' (' + a + ')').join(' → ') + (r.weg.length ? ' → ' : '') + (r.kreis ? 'wieder das Element ab ' + r.kreis + ', die Kette hat kein Ende' : 'nil') + '.' +
-      (k.lose && k.lose.length ? ' Noch nicht in der Kette: das Element ' + k.lose.map(a => k.E[a].w + ' (' + a + ')').join(', ') + '.' : '') +
-      (rest.length ? ' Kein Zeiger führt mehr zu: ' + rest.map(a => k.E[a].w + ' (' + a + ')').join(', ') + '.' : '');
-  }
-  // Hängt das Bild der Kette über die Rahmen einer Demo. Jeder Zustand des Laufs trägt seine Kette in k.
-  function mitKette(D, kurz, k0) {
-    el(kurz + '-bild').insertAdjacentHTML('beforebegin', '<div id="' + kurz + '-kette"></div>');
-    D.k0 = k0;
-    D.nach = z => { el(kurz + '-kette').innerHTML = kette(z ? z.k : k0); };
-    D.kette = () => ketteText(D.stand ? D.lauf[D.stand - 1].k : k0);
-    return D;
-  }
-  const ADR = a => a ? 'Adresse ' + a : 'nil';
-  const ZIELE = {};
-  [120, 200, 216, 232, 248, 264, 280, 296, 312, 328].forEach(a => { ZIELE['Adresse ' + a] = a; });
-  const ELEMENT = (a, E, neu, m) => V('Element ab ' + a, FELDER(['wert', 'nächstes'], [E[a].w, ADR(E[a].n)]), neu, m);
-  const ORTE_E = {};
-  [200, 216, 232, 248, 264, 280, 296, 312, 328].forEach(a => { ORTE_E['~.Element ab ' + a] = [a, 'listenElement', 16]; });
-  const ANONYM = 'Anonyme Variablen, erzeugt mit &';
-
-  // ---------- Schritt 1: Einfügen im sortierten Array ----------
-  const VOR = [3, 35, 42, 99, 111, 176];
-  const WA = wahl('a', [200, 100, 40, 1].map(x => {
-    const i = VOR.filter(w => w <= x).length, n = VOR.length - i;
-    return { code: x + ' einfügen', x: x, i: i, n: n, satz: n === 0 ? 'Der Wert ' + x + ' ist größer als alle anderen. Er kommt auf den ersten freien Platz mit dem Index 6. Kein Element rückt weiter.' :
-      'Der Wert ' + x + ' gehört an den Index ' + i + '. Davor rücken ' + n + ' Elemente einen Platz nach hinten, das letzte zuerst: ' + VOR.slice(i).reverse().join(', ') + '. Das sind ' + n + ' Zuweisungen, bevor der Wert ' + x + ' selbst geschrieben wird.' };
-  }));
-  const zeichneWA = WA.zeichne;
-  WA.zeichne = function () {
-    const x = WA.liste[WA.i], nach = VOR.slice(0, x.i).concat([x.x], VOR.slice(x.i));
-    const reihe = (name, a, f) => '<div class="kasten"><span>' + name + '</span><span class="feld">' + [0, 1, 2, 3, 4, 5, 6, 7].map(k => '<span class="' + (a[k] === undefined ? 'frei' : f(k)) + '">' + (a[k] === undefined ? 'frei' : a[k]) + '</span>').join('') + '</span></div>';
-    el('a-bild').innerHTML = reihe('vorher', VOR, () => '') + reihe('nachher', nach, k => k === x.i ? 'neu' : k > x.i ? 'm' : '');
-    zeichneWA();
-  };
-
-  // ---------- Schritt 2: zwei Zuweisungen in beiden Reihenfolgen ----------
-  const E0 = { 200: { w: 35, n: 216 }, 216: { w: 42, n: 232 }, 232: { w: 99, n: null } };
-  function zug(kurz, zeilen, schritte) {
-    let E = kopie(E0);
-    const orte = { 'main.aktuelles': [100, '*listenElement', 8], 'main.neues': [108, '*listenElement', 8], '~.Element ab 200': ORTE_E['~.Element ab 200'], '~.Element ab 216': ORTE_E['~.Element ab 216'], '~.Element ab 232': ORTE_E['~.Element ab 232'], '~.Element ab 248': ORTE_E['~.Element ab 248'] };
-    const bild = (E, neuV, m, lose) => {
-      const r = erreichbar(200, E).weg;
-      return [R('main', [V('aktuelles', 'Adresse 216')].concat(E[248] ? [V('neues', 'Adresse 248', neuV === 'neues')] : [])),
-        FREI(ANONYM, Object.keys(E).map(Number).map(a => { const v = ELEMENT(a, E, neuV === a, m && m[a]); if (r.indexOf(a) < 0 && lose.indexOf(a) < 0) { v.tot = true; v.totText = 'nicht mehr erreichbar'; } return v; }))];
-    };
-    const lauf = schritte.map(s => { s.tu(E); const lose = s.lose || []; return { z: s.z, satz: s.satz, k: { name: 'Element 35 ist der Anfang', kopf: 200, E: kopie(E), marke: s.marke, lose: lose }, rahmen: bild(kopie(E), s.neu, s.m, lose), aus: '' }; });
-    const D = ablauf(kurz, zeilen, lauf, 'Noch ist keine Anweisung ausgeführt. Die Kette hat die Elemente 35, 42 und 99. aktuelles zeigt auf das Element 42.', { orte: orte, ziele: ZIELE });
-    lauf.forEach(z => { z.k.name = 'Anfang'; });
-    return mitKette(D, kurz, { name: 'Anfang', kopf: 200, E: kopie(E0), marke: { 216: 'akt' } });
-  }
-  const DR = zug('r', ['neues := &listenElement{wert: 50}', 'neues.nächstes = aktuelles.nächstes', 'aktuelles.nächstes = neues'], [
-    { z: 1, tu: E => { E[248] = { w: 50, n: null }; }, lose: [248], neu: 248, marke: { 216: 'akt', 248: 'neu' }, satz: 'Das neue Element entsteht ab Zelle 248. Sein Feld nächstes ist nil. neues enthält die Adresse 248. Zur Kette gehört das Element noch nicht.' },
-    { z: 2, tu: E => { E[248].n = 232; }, lose: [248], neu: 248, m: { 248: [1] }, marke: { 216: 'akt', 248: 'neu' }, satz: 'aktuelles.nächstes enthält die Adresse 232 des Elements 99. Diese Adresse steht jetzt auch im Feld nächstes des neuen Elements. Das Element 99 hat damit zwei Vorgänger: das Element 42 und das neue Element.' },
-    { z: 3, tu: E => { E[216].n = 248; }, neu: 216, m: { 216: [1] }, marke: { 216: 'akt', 248: 'neu' }, satz: 'Das Feld nächstes des Elements 42 bekommt die Adresse 248. Die Kette lautet 35, 42, 50, 99. Kein Element hat seinen Platz im Speicher gewechselt.' }
-  ]);
-  const DX = zug('x', ['neues := &listenElement{wert: 50}', 'aktuelles.nächstes = neues', 'neues.nächstes = aktuelles.nächstes'], [
-    { z: 1, tu: E => { E[248] = { w: 50, n: null }; }, lose: [248], neu: 248, marke: { 216: 'akt', 248: 'neu' }, satz: 'Das neue Element entsteht ab Zelle 248. Sein Feld nächstes ist nil.' },
-    { z: 2, tu: E => { E[216].n = 248; }, neu: 216, m: { 216: [1] }, marke: { 216: 'akt', 248: 'neu' }, satz: 'Das Feld nächstes des Elements 42 bekommt die Adresse 248. Vorher stand dort 232, die Adresse des Elements 99. Diese Adresse steht jetzt in keiner Variable und in keinem Feld mehr: Das Element 99 ist nicht mehr erreichbar.' },
-    { z: 3, tu: E => { E[248].n = 248; }, neu: 248, m: { 248: [1] }, marke: { 216: 'akt', 248: 'neu' }, satz: 'aktuelles.nächstes enthält jetzt die Adresse 248 des neuen Elements. Das neue Element bekommt also seine eigene Adresse als Nachfolger. Die Kette hat kein Ende mehr: Eine Schleife, die bis nil läuft, hört nie auf.' }
-  ]);
-
-  // ---------- Schritt 3 und 4: die Liste 2, 8, 12, 17 ----------
-  const E4 = { 200: { w: 8, n: 232 }, 216: { w: 17, n: null }, 232: { w: 12, n: 216 }, 248: { w: 2, n: 200 } };
-  const K4 = { kopf: 248, E: E4 };
-  el('t-kette').innerHTML = kette(K4);
-  el('t-speicher').innerHTML = '<div class="block zeiger"><div class="adr">Zellen 100 bis 107</div><div class="wer">liste <i>*sortierteListe</i></div><div class="was">120</div></div>' +
-    '<div class="block"><div class="adr">Zellen 120 bis 127</div><div class="wer">ohne Namen <i>sortierteListe</i></div><div class="was">{kopf: 248}</div></div>' +
-    [200, 216, 232, 248].map(a => '<div class="block"><div class="adr">Zellen ' + a + ' bis ' + (a + 15) + '</div><div class="wer">ohne Namen <i>listenElement</i></div><div class="was">{wert: ' + E4[a].w + ', nächstes: ' + (E4[a].n || 'nil') + '}</div></div>').join('');
-  const SPEICHER4 = 'Die Liste im Hauptspeicher des Modells, die Adressen sind erfunden: liste in den Zellen 100 bis 107 mit dem Inhalt 120. Ab Zelle 120 der Verbund vom Typ sortierteListe mit kopf 248. Die Elemente: ab 200 {wert: 8, nächstes: 232}, ab 216 {wert: 17, nächstes: nil}, ab 232 {wert: 12, nächstes: 216}, ab 248 {wert: 2, nächstes: 200}.';
-
-  const DD = (function () {
-    const zeilen = ['func listeAusgeben(liste *sortierteListe) {', '    element := liste.kopf', '    fmt.Printf("-> ")', '    for element != nil {', '        fmt.Printf("%d -> ", element.wert)', '        element = element.nächstes', '    }', '    fmt.Printf("nil\\n")', '}'];
-    const orte = Object.assign({ 'main.liste': [100, '*sortierteListe', 8], '~.Liste ab 120': [120, 'sortierteListe', 8], 'listeAusgeben.liste': [300, '*sortierteListe', 8], 'listeAusgeben.element': [308, '*listenElement', 8] }, ORTE_E);
-    const bild = (e, neu, m) => [R('main', [V('liste', 'Adresse 120')]), R('listeAusgeben', [V('liste', 'Adresse 120')].concat(e === undefined ? [] : [V('element', ADR(e), neu)])),
-      FREI(ANONYM, [V('Liste ab 120', FELDER(['kopf'], ['Adresse 248']), 0, m === 120 ? [0] : undefined)].concat([200, 216, 232, 248].map(a => ELEMENT(a, E4, 0, m === a ? [0] : m === -a ? [1] : undefined))))];
-    const lauf = [{ z: 1, satz: 'main ruft listeAusgeben(liste) auf. Der Parameter liste ist eine Kopie des Zeigers: In ihm steht die gleiche Adresse 120.', k: { kopf: 248, E: E4 }, rahmen: bild(), aus: '' },
-      { z: 2, satz: 'liste.kopf ist das Feld kopf des Verbunds, auf den liste zeigt. Es enthält die Adresse 248. element zeigt jetzt auf das erste Element der Liste.', k: { kopf: 248, E: E4, marke: { 248: 'akt' } }, rahmen: bild(248, 1, 120), aus: '' },
-      { z: 3, satz: 'Die Ausgabe beginnt mit einem Pfeil.', k: { kopf: 248, E: E4, marke: { 248: 'akt' } }, rahmen: bild(248), aus: '-> ' }];
-    let a = 248, aus = '-> ';
-    while (a) {
-      aus += E4[a].w + ' -> ';
-      lauf.push({ z: 5, satz: 'element ist nicht nil, die Bedingung der Schleife ist erfüllt. element.wert ist das Feld wert des Elements ab Zelle ' + a + ', also ' + E4[a].w + '.', k: { kopf: 248, E: E4, marke: { [a]: 'akt' } }, rahmen: bild(a, 0, a), aus: aus });
-      const n = E4[a].n;
-      lauf.push({ z: 6, satz: 'Der Rechner liest aus dem Element ab Zelle ' + a + ' das Feld nächstes' + (n ? ', die Adresse ' + n + ', und legt sie in element ab. element zeigt jetzt auf das Element ' + E4[n].w + '.' : '. Dort steht nil. element ist jetzt nil.'), k: { kopf: 248, E: E4, marke: n ? { [n]: 'akt' } : {} }, rahmen: bild(n, 1, -a), aus: aus });
-      a = n;
-    }
-    lauf.push({ z: 8, satz: 'element ist nil, die Bedingung der Schleife ist nicht mehr erfüllt. Die Funktion schließt die Zeile mit nil ab.', k: { kopf: 248, E: E4 }, rahmen: bild(null), aus: aus + 'nil' });
-    const D = ablauf('d', zeilen, lauf, 'Noch ist keine Anweisung ausgeführt. In main steht der Aufruf listeAusgeben(liste).', { orte: orte, ziele: ZIELE });
-    return mitKette(D, 'd', K4);
-  })();
-
-  // ---------- Schritt 5: die Liste des Kurstexts entsteht ----------
-  const WERTE = [8, 17, 12, 2, 23, 20, 17, 5, 14];
-  const DE = (function () {
-    const zeilen = ['liste := &sortierteListe{}'].concat(WERTE.map(w => 'elementEinfügen(liste, ' + w + ')'), ['fmt.Println("Länge der Liste:", längeDerListe(liste))']);
-    const orte = Object.assign({ 'main.liste': [100, '*sortierteListe', 8], '~.Liste ab 120': [120, 'sortierteListe', 8] }, ORTE_E);
-    const mal = ['nicht', 'einmal', 'zweimal', 'dreimal'];
-    let kopf = null; const E = {}, aus = [];
-    const bild = (neu, akt) => [R('main', [V('liste', 'Adresse 120', neu === 120)]), FREI(ANONYM, [V('Liste ab 120', FELDER(['kopf'], [ADR(kopf)]), neu === 120, akt === 120 ? [0] : undefined)].concat(Object.keys(E).map(Number).map(a => ELEMENT(a, E, a === neu, a === akt ? [1] : undefined))))];
-    const lauf = [{ z: 1, satz: 'liste zeigt auf einen Verbund vom Typ sortierteListe ab Zelle 120. Sein Feld kopf ist nil: Die Liste ist leer.', k: { kopf: null, E: {} }, rahmen: bild(120), aus: '' }];
-    WERTE.forEach((w, i) => {
-      const adr = 200 + 16 * i, marke = {}; let satz, akt = 120;
-      if (kopf === null || w <= E[kopf].w) {
-        aus.push(kopf === null ? 'Wert ' + w + ' in leere Liste einfügen' : 'Wert ' + w + ' am Anfang vor ' + E[kopf].w + ' einfügen');
-        satz = kopf === null ? 'Die Liste ist leer, kopf ist nil. Das neue Element entsteht ab Zelle ' + adr + '. Sein Feld nächstes bekommt den alten Wert von kopf, also nil. Dann bekommt kopf die Adresse ' + adr + '.' :
-          w + ' ist kleiner oder gleich ' + E[kopf].w + ', dem Wert im Kopf. Das neue Element entsteht ab Zelle ' + adr + ' und kommt an den Anfang: Sein Feld nächstes bekommt die Adresse ' + kopf + ' des bisherigen ersten Elements, dann bekommt kopf die Adresse ' + adr + '.';
-        E[adr] = { w: w, n: kopf }; kopf = adr;
-      } else {
-        let a = kopf, s = 0; const weg = [];
-        while (E[a].n && E[E[a].n].w < w) { a = E[a].n; s++; weg.push(E[a].w); }
-        const nach = E[a].n;
-        aus.push(nach ? 'Wert ' + w + ' zwischen ' + E[a].w + ' und ' + E[nach].w + ' einfügen' : 'Wert ' + w + ' am Ende hinter ' + E[a].w + ' einfügen');
-        satz = 'aktuelles beginnt beim ersten Element mit dem Wert ' + E[kopf].w + '. Die Schleife rückt ' + mal[s] + ' weiter' + (s ? ', zu ' + weg.join(', dann zu ') : '') + '. ' +
-          (nach ? 'Der Nachfolger ' + E[nach].w + ' ist nicht kleiner als ' + w + '.' : 'Das Element ' + E[a].w + ' hat keinen Nachfolger.') +
-          ' Das neue Element entsteht ab Zelle ' + adr + '. Sein Feld nächstes bekommt ' + (nach ? 'die Adresse ' + nach : 'nil') + ', dann bekommt das Feld nächstes des Elements ' + E[a].w + ' die Adresse ' + adr + '.';
-        E[adr] = { w: w, n: nach }; E[a].n = adr; marke[a] = 'akt'; akt = a;
-      }
-      marke[adr] = 'neu';
-      lauf.push({ z: i + 2, satz: satz, k: { kopf: kopf, E: kopie(E), marke: marke }, rahmen: bild(adr, akt), aus: aus.join(NL) });
+  el('quiz').addEventListener('click', ev => {
+    const k = ev.target.closest('[data-frage]');
+    if (!k || Q.wahl[k.dataset.frage] !== undefined) return;
+    Q.wahl[k.dataset.frage] = Number(k.dataset.antwort);
+    zeichneQuiz();
+    Kurslotse.standGeaendert();
+  });
+  function quizStand() {
+    const t = ['Der Schritt zeigt fünf Fragen mit je vier Antworten. Die Fragen verwenden die Typen element und liste und die Funktionen einfuegen und laenge der Lektion. Nach einem Klick auf eine Antwort steht darunter, ob sie stimmt und warum. Eine Antwort lässt sich nicht ändern, bis die Seite neu geladen wird.'];
+    FRAGEN.forEach((q, i) => {
+      const w = Q.wahl[i];
+      t.push('Frage ' + (i + 1) + ': ' + q.f + (q.c ? ' Code: ' + q.c.split(NL).map(z => z.trim()).filter(Boolean).join(' ; ') : '') + ' Antworten: ' + q.a.map((x, k) => 'ABCD'[k] + ') ' + x).join(', ') + '. ' +
+        (w === undefined ? 'Noch nicht beantwortet. Die Lösung nennt die Leiste nicht, sie gibt einen Hinweis.' : 'Gewählt: ' + 'ABCD'[w] + ', ' + (w === q.r ? 'richtig.' : 'falsch, richtig ist ' + 'ABCD'[q.r] + '.') + ' Begründung auf der Seite: ' + q.l));
     });
-    lauf.push({ z: 11, satz: 'längeDerListe läuft vom Kopf bis nil durch die Liste und zählt neun Elemente.', k: { kopf: kopf, E: kopie(E) }, rahmen: bild(), aus: aus.join(NL) + NL + 'Länge der Liste: 9' });
-    const D = ablauf('e', zeilen, lauf, 'Noch ist keine Anweisung ausgeführt. Die elf Zeilen stehen im Rumpf von main.', { orte: orte, ziele: ZIELE });
-    return mitKette(D, 'e', { kopf: null, E: {} });
-  })();
+    return t;
+  }
+  zeichneQuiz();
 
   // ---------- Kurslotse ----------
-  // Der Dialog selbst steht in kurslotse.js. Hier steht, was nur diese Seite weiß: der Stand der Demo in Sätzen.
-  function standSaetze() {
-    if (stufe === 7) return ['Dieser Schritt hat keine Demo. Er ordnet die Schritte der Lektion dem Kurstext zu.'];
-    if (stufe === 0 || stufe === 6) return ['Dieser Schritt hat keine Demo. In diesem Schritt lässt sich nichts ausprobieren.'];
-    if (stufe === 1) { const x = WA.liste[WA.i]; return ['Das Array hat acht Plätze. Vorher: 3, 35, 42, 99, 111, 176 und zwei freie Plätze.'].concat(standWahl(WA, 'der Wert'), ['Nachher: ' + VOR.slice(0, x.i).concat([x.x], VOR.slice(x.i)).join(', ') + ' und ein freier Platz. Gelb ist der neue Wert am Index ' + x.i + ', grün sind die ' + x.n + ' Elemente, die weitergerückt sind.']); }
-    if (stufe === 2) return ['Der Schritt hat zwei Demos mit den gleichen drei Anweisungen in verschiedener Reihenfolge.', 'Demo „Die Reihenfolge des Kurstexts“:'].concat(standAblauf(DR), [DR.kette(), 'Demo „Die umgekehrte Reihenfolge“:'], standAblauf(DX), [DX.kette(), 'In den Rahmen steht eine Adresse als „Adresse 216“, im Hauptspeicher darunter als Zahl. Ein gestrichelter Kasten ist ein Element, zu dem kein Zeiger mehr führt.']);
-    if (stufe === 3) return ['Dieser Schritt hat keine Demo, nur ein festes Bild.', ketteText(K4), SPEICHER4];
-    if (stufe === 4) return standAblauf(DD).concat([DD.kette(), 'Grün umrandet ist in der Kette das Element, auf das element zeigt.']);
-    return standAblauf(DE).concat([DE.kette(), 'Gelb ist in der Kette das neue Element. Grün umrandet ist das Element, bei dem aktuelles stehen geblieben ist. Eine Anweisung der Demo ist ein ganzer Aufruf von elementEinfügen.']);
-  }
-  const kurzStand = () => stufe === 1 ? WA.liste[WA.i].code : stufe === 2 ? 'Kurstext: ' + kurzVon(DR) + ', umgekehrt: ' + kurzVon(DX) : stufe === 4 ? kurzVon(DD) : stufe === 5 ? kurzVon(DE) : '';
-  const programmZeilen = () => stufe === 2 ? ['Die Reihenfolge des Kurstexts:'].concat(zeilenVon(DR), ['Die umgekehrte Reihenfolge:'], zeilenVon(DX)) : zeilenVon(stufe === 4 ? DD : stufe === 5 ? DE : null);
+  // Der Dialog selbst steht in kurslotse.js. Hier steht, was nur diese Seite weiß.
+  const SCHRITTE = ['Wo wir stehen', 'Worum es geht', 'Schritt 1: Einfügen im Array', 'Schritt 2: Zwei Zuweisungen', 'Schritt 3: Der Typ der Liste', 'Schritt 4: Durchlaufen', 'Schritt 5: Einfügen', 'Schritt 6: Fallstricke',
+    'Schritt 7: Quiz', 'Schritt 8: Selbst ausprobieren', 'Schritt 9: Bezug zum Kurstext'];
 
-  WA.zeichne(); DR.zeichne(); DX.zeichne(); DD.zeichne(); DE.zeichne();
+  // Der Stand der Demo in Sätzen, wie ihn das Sprachmodell lesen soll
+  function stand() {
+    if (aktuell === 0) return ['Dieser Schritt hat keine Demo. Er stellt drei Fragen zum Vorwissen aus der Lektion „Rekursive Verbund-Typen“, jede mit einer aufklappbaren Auflösung.'];
+    if (aktuell === 1) return ['Dieser Schritt hat keine Demo. Er zeigt eine Tabelle, die das sortierte Array und die sortierte verkettete Liste in drei Fragen gegenüberstellt. In diesem Schritt lässt sich nichts ausprobieren.'];
+    if (aktuell === 2) return arrayStand();
+    if (aktuell === 7) return fallStand();
+    if (LAUF[aktuell]) return ablaufStand(LAUF[aktuell]);
+    if (aktuell === 8) return quizStand();
+    if (aktuell === 9) return probe.stand();
+    return ['Dieser Schritt hat keine Demo. Er ordnet die Schritte der Lektion dem Kurstext zu und nennt die Typen listenElement und sortierteListe aus Listing 9.1 und den Güterzug des Kurstexts.'];
+  }
+  // Der Stand in einer Zeile, sie steht über dem Eingabefeld des Dialogs
+  function kurz() {
+    if (LAUF[aktuell]) { const A = ABL[LAUF[aktuell]], P = A.programme[A.p]; return P.name + ', Zeile ' + schritte(P)[A.k].z; }
+    if (aktuell === 2) return WAHL.a.liste[WAHL.a.i] + ' einfügen';
+    if (aktuell === 7) return WAHL.x.liste[WAHL.x.i].knopf;
+    if (aktuell === 8) return Q.wahl.filter(w => w !== undefined).length + ' von ' + FRAGEN.length + ' Fragen beantwortet';
+    if (aktuell === 9) return probe.kurz();
+    return '';
+  }
+  // Die Programme der Demos stehen in Listen und nicht in pre. Die Seite liefert die Zeilen deshalb selbst, dazu die festen Codeblöcke des Schritts.
+  function zeilen() {
+    if (aktuell === 9) return probe.zeilen();
+    const fest = Array.from(el('stufe-' + aktuell).querySelectorAll('pre')).reduce((z, p) => z.concat(p.textContent.split(NL), ['']), []);
+    let demo = [];
+    if (LAUF[aktuell]) { const A = ABL[LAUF[aktuell]]; demo = A.programme[A.p].zeilen.map((t, i) => (i + 1) + '  ' + t); }
+    if (aktuell === 7) { const W = WAHL.x; demo = W.liste[W.i].zeilen.map((t, i) => (i + 1) + '  ' + t); }
+    return demo.length ? ['Programm der Demo, mit Zeilennummern:'].concat(demo, ['', 'Feste Codeblöcke im Text des Schritts:'], fest) : fest;
+  }
+
+  ['z', 't', 'd', 'e'].forEach(zeigeAblauf);
+  zeigeArray();
+  zeigeFall();
   zeigeStufe(stufeAusAdresse(), false);
   Kurslotse.einrichten({
-    titel: 'Verkettete Listen in Go',
-    thema: 'dynamische Datenstruktur, einfach verkettete Liste, Listen-Element, Zeiger auf das nächste Element, nil, Einfügen in eine sortierte Liste',
-    bezug: 'Kurstext v3.0.6, Abschnitt 9.1 und 9.2, Seiten 227–236',
+    titel: 'Verkettete Listen',
+    thema: 'dynamische Datenstruktur, einfach verkettete Liste, Typen element und liste, kopf, leere Liste, Durchlaufen bis nil, sortiertes Einfügen mit zwei Zuweisungen, Reihenfolge der Zuweisungen, Vergleich mit dem Einfügen in ein Array',
+    bezug: 'Kurstext v3.0.6, Abschnitte 9.1 und 9.2, Seiten 227–236',
     beschreibung: '../kurslotse/kap9-dynamische-datenstrukturen/go_k9_verkettete_listen_interaktiv.md',
-    reiter: () => ANKER[stufe],
-    schritt: () => SCHRITTE[stufe],
-    sichtbar: () => el('stufe-' + stufe),
-    text: '.card > h3, .card > p:not(.quelle), .card > ul, .card > .frage, .hinweis, table.text, pre.code-block',
-    zeilen: programmZeilen,
-    zeilenTitel: 'Programm der Demo:',
-    stand: standSaetze,
-    kurz: kurzStand,
-    beispiel: 'Warum muss neues.nächstes zuerst gesetzt werden?'
+    reiter: () => ANKER[aktuell],
+    schritt: () => SCHRITTE[aktuell],
+    sichtbar: () => el('stufe-' + aktuell),
+    stand: stand,
+    kurz: kurz,
+    zeilen: zeilen,
+    beispiel: 'Warum muss neu.naechstes zuerst gesetzt werden?'
   });
-  angemeldet = true;
 })();
 </script>
 </body>

@@ -14,7 +14,7 @@ Für alle Schritte gilt:
 - Das linke Bit ist kein Minuszeichen. Das Vorzeichen folgt aus seiner negativen Wertigkeit.
 - Bitmuster schreibt die Seite in zwei Vierergruppen, zum Beispiel 1111 0111.
 - Im Kurstext steht zum Zweierkomplement nur die Wertigkeit −128 und die Tabelle mit dem Wert des linken Bits und dem Wert der rechten Bits. Die formale Definition gehört nach dem Kurstext in das Modul Computersysteme.
-- Auf der Seite läuft kein Go. Der Browser rechnet. Die Programmzeilen in Schritt 2 und 3 und die Meldung des Compilers sind mit Go 1.26 nachgeprüft.
+- Auf der Seite läuft kein Go. Der Browser rechnet.
 - Welche Aufgaben die Klausur stellt, ist nicht bekannt. Verbindlich sind der Kurstext und Moodle der FernUniversität.
 
 ## Worum es geht

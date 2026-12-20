@@ -13,7 +13,7 @@ Für alle Schritte gilt:
 - Bindungsstärke von stark nach schwach: einstellige Operatoren wie `!`, dann `*` und `/`, dann `+` und `-`, dann die sechs Vergleichsoperatoren, dann `&&`, dann `||`.
 - Go wandelt einen Wahrheitswert nie von selbst in eine Zahl um und umgekehrt.
 - Den Typ `bool`, die drei logischen Operatoren mit allen Kombinationen und die Kurzschluss-Auswertung zeigt eine andere HTML-Seite: „Wahrheitswerte und Kurzschluss-Auswertung“. Diese Seite hier erklärt die Kurzschluss-Auswertung nicht, sie nennt sie nur in Schritt 3.
-- Auf der Seite läuft kein Go. Werte und Meldungen des Compilers sind mit Go 1.26 nachgeprüft.
+- Auf der Seite läuft kein Go.
 - Welche Aufgaben die Klausur stellt, ist nicht bekannt. Verbindlich sind der Kurstext und Moodle der FernUniversität.
 
 ## Worum es geht
@@ -140,7 +140,7 @@ Reiter: kurstext
   - 2 Strings vergleichen, 4.5.2, Seiten 96–98: Die fünf Beispiele der ersten Reihe stammen aus dem Kurstext. Dort steht auch, dass Kleinbuchstaben höher gewertet werden als Großbuchstaben und diese höher als Ziffern. Die Nummern der Zeichen und die Beispiele mit Umlauten gibt die Lektion dazu.
   - 3 Vergleiche verknüpfen, 4.1.2, Seiten 50–52: Bindungsstärken; 4.5.2, Seiten 96–98: Klammerung: Die Tabelle der Bindungsstärken und die zwei Zeilen zur Klammerung stammen aus dem Kurstext. Die Bereichsprüfung mit x, der Ausdruck 0 <= x <= 9 und die Meldung des Compilers gibt die Lektion dazu.
 - Unter „Wo das Thema im Kurstext noch vorkommt“ stehen diese Abschnitte:
-  - Abschnitt 3.3.6, Seiten 35–36, Bindungsstärken: Dort steht zum ersten Mal, dass Punkt vor Strich gilt. Eine Lektion gibt es nicht, dazu gibt es das Quiz Auswertungsreihenfolge und Bindungsstärken.
+  - Abschnitt 3.3.6, Seiten 35–36, Bindungsstärken: Dort steht zum ersten Mal, dass Punkt vor Strich gilt. Lektion: Das erste eigene Programm, Schritt 4. Dazu gibt es das Quiz Auswertungsreihenfolge und Bindungsstärken.
   - Abschnitt 4.5.1, Seiten 93–96, Kurzschluss-Auswertung: Lektion: Wahrheitswerte und Kurzschluss-Auswertung.
   - Abschnitt 5.5.1, Seiten 129–132, Bedingung: Lektion: if-Anweisung in Go.
 

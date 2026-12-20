@@ -59,7 +59,6 @@ Reiter: worum
 - Eine Liste nennt, was am Programm mit Kopien stört: der Umweg über `a = swap(a, i)` und die 910 kopierten Elemente.
 - Unter „Womit das Programm auskommt“ stehen Links auf die Lektion „Zeiger in Go“, Schritt 1 zu Adresse und Zeiger-Typ, Schritt 3 mit `verdopple` und Schritt 4 mit `kulanz` und dem Parameter `pa *[6]int`, und auf den Exkurs „Das Kopier-Problem“.
 - Unter „Die fünf Schritte“ steht, dass in Schritt 1 und 3 zuerst mit der Demo ausprobiert wird. Eine Liste sagt, was die Schritte 1 bis 5 zeigen.
-- Ein gelber Kasten sagt, dass auf der Seite kein Go läuft.
 
 ### Handgriffe
 
@@ -78,7 +77,7 @@ Reiter: tausch
 
 ### Aufbau der Darstellung
 
-- Zuerst, gleich unter der Überschrift des Schritts, „Ausprobieren: ein Tausch über den Zeiger“ mit einer kurzen Einleitung: Die Demo führt einen einzigen Aufruf `swap(&a, 0)` aus. Was sich an der Funktion geändert hat, erklärt der Text unter der Demo. Ein zweiter Absatz stellt den Hauptspeicher als Modell vor und sagt, dass die Adressen erfunden sind.
+- Zuerst, gleich unter der Überschrift des Schritts, „Ausprobieren: ein Tausch über den Zeiger“ mit einer kurzen Einleitung: Die Demo führt einen einzigen Aufruf `swap(&a, 0)` aus. Ein zweiter Absatz stellt den Hauptspeicher als Modell vor und sagt, dass die Adressen erfunden sind.
 - Die Demo zeigt neun Zeilen als nummerierte Liste auf dunklem Grund: `swap` in den Zeilen 1 bis 3 und `main` in den Zeilen 5 bis 9 mit dem Array, dem Aufruf `swap(&a, 0)` und `fmt.Println(a)`.
 - Darunter stehen drei Knöpfe „nächste Anweisung“, „eine Anweisung zurück“ und „von vorn“, Rahmen mit Variablen, der Hauptspeicher mit Blöcken, die Ausgabe und ein Kasten mit einem Satz.
 - Die Demo hat 5 Schritte: `main` legt das Array an. `main` ruft `swap(&a, 0)` auf, `pa` bekommt die Adresse von `a`, `i` bekommt 0. Die Tupel-Zuweisung tauscht `a[0]` und `a[1]` im Array von `main`. Die Funktion endet ohne Rückgabe. `fmt.Println` gibt `[7 42 19 88 3 25 71 14 60 9]` aus. Kopiert wird kein Element.
@@ -159,7 +158,7 @@ Reiter: ausprobieren
 ### Aufbau der Darstellung
 
 - Der Reiter hieß früher „Das ganze Programm“ und „Selbst ausprobieren“. Die alte Adresse `#programm` führt hierher.
-- Im Editorlotsen steht ein Editor mit dem Knopf „Ausführen“. Auf GitHub Pages ist der Reiter grau. Dort sieht der Student das Programm und seine Ausgabe, festgehalten mit Go 1.26, und einen Satz, wie er die Lektion im Editorlotsen öffnet.
+- Im Editorlotsen steht ein Editor mit dem Knopf „Ausführen“. Auf GitHub Pages ist der Reiter grau. Dort sieht der Student das Programm und seine Ausgabe und einen Satz, wie er die Lektion im Editorlotsen öffnet.
 - Ein Programm: „Bubble Sort mit Zeigern“ mit den zwei Funktionen und `main` mit zwei Schleifen. In der inneren Schleife steht `if isGreater(&a, i) { swap(&a, i) }`. Die Ausgabe ist die gleiche wie im Programm mit Kopien: `Start:`, neun Zeilen „Nach Durchgang 1“ bis „Nach Durchgang 9“ und `Sortiert: [3 7 9 14 19 25 42 60 71 88]`.
 - Eine Tabelle „Die Bilanz“ vergleicht drei Programme: Kapitel 6 mit allem in `main`, Funktionen mit Wertübergabe, Funktionen mit Zeigern. Alle haben 45 Vergleiche und 23 Tausche. Kopierte Elemente: 0, 910 und 0.
 - Unter „Zum Weiterdenken“ stehen drei Aufgaben ohne Lösung: die lange Form `(*pa)[i]` schreiben, eine Funktion `sortiere(pa *[10]int)` schreiben, die Ausgabe von `fmt.Println(&a)` vorhersagen. Die Antwort auf die dritte steht im Kurstext in Abschnitt 7.4: `fmt.Println` gibt für die Adresse eines Arrays das Zeichen `&` und dahinter das Array aus. Der Aufruf zur zweiten lautet `sortiere(&a)`.

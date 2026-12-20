@@ -13,7 +13,7 @@ Für alle Schritte gilt:
 - Der Student kennt `if` und `switch` aus den Lektionen 4 und 5, `/`, `%` und Vergleiche aus Kapitel 4, `+=`, `/=`, `++` und `--` aus der Lektion „Zuweisungen“. Die for-Klausel kommt erst in der nächsten Lektion, `break` in Lektion 8. Die Programme der Lektion verwenden außer der for-Anweisung mit Bedingung nur Bekanntes, `float64(i)` aus der Lektion „Typkonvertierung“ eingeschlossen, und lesen keine Eingabe.
 - Jeder Schritt 1 bis 5 hat drei Teile: seit dem Umbau vom 2026-12-09 zuerst „Ausprobieren“ mit der Demo und einer kurzen Einleitung, dann die Unterweisung, zuletzt der blaue Kasten „Teste dich“ mit zwei Fragen und aufklappbarer Auflösung. Die Fragen nehmen andere Werte als Unterweisung und Demo.
 - Die Listings des Kurstexts (5.4 wiederholte Eingabe, 5.5 größter gemeinsamer Teiler) nennt nur der letzte Reiter. Die Lektion arbeitet mit eigenen Beispielen.
-- Auf der Seite läuft kein Go. Der Browser rechnet. Alle Programme, Ausgaben und Meldungen sind mit Go 1.26 nachgeprüft. Die Demos zeigen Meldungen des Compilers ohne Zeilen- und Spaltennummer.
+- Auf der Seite läuft kein Go. Der Browser rechnet. Die Demos zeigen Meldungen des Compilers ohne Zeilen- und Spaltennummer.
 - Welche Aufgaben die Klausur stellt, ist nicht bekannt. Verbindlich sind der Kurstext und Moodle der FernUniversität.
 
 ## Wo wir stehen
@@ -51,8 +51,7 @@ Reiter: worum
 
 - Zu sehen ist eine Karte mit Text. Eine Demo gibt es hier nicht.
 - Der Text sagt: Bisher läuft jede Zeile höchstens einmal, `if` und `switch` wiederholen nichts. Die Wiederholungsanweisung, kurz Schleife, führt einen Block aus, solange eine Bedingung erfüllt ist. In Go beginnt jede Schleife mit `for`, es gibt drei Arten. Diese Lektion zeigt die for-Anweisung mit Bedingung, die nächste die for-Klausel, die dritte Art kommt bei den Arrays. Am Ende berechnet der Student die Ziffernsumme einer Zahl.
-- Unter „Wie die Lektion vorgeht“ sagt ein Satz, dass in jedem Schritt mit Demo zuerst ausprobiert wird, danach erklärt der Text, was der Student gesehen hat, und „Teste dich“ fragt es ab. Darunter nennt eine Liste die sieben Schritte der Lektion.
-- Ein gelber Kasten sagt, dass auf der Seite kein Go läuft.
+- Unter „Wie die Lektion vorgeht“ sagt ein Satz, dass in jedem Schritt mit Demo zuerst ausprobiert wird, danach erklärt der Text, was der Student gesehen hat, und „Teste dich“ fragt es ab. Darunter nennt eine Liste die acht Schritte der Lektion, Schritt 8 ist der Bezug zum Kurstext.
 
 ### Handgriffe
 
@@ -177,7 +176,7 @@ Reiter: quiz
 
 ### Aufbau der Darstellung
 
-- Ein Satz sagt: vier Fragen zu dieser Lektion, nach dem Klick auf eine Antwort steht darunter, ob sie stimmt und warum.
+- Ein Satz sagt: Nach dem Klick auf eine Antwort steht darunter, ob sie stimmt und warum.
 - Vier Fragen mit je vier Antworten als Knöpfe A bis D:
   - Frage 1: `n := 10`, `schritte := 0`, `for n > 1 { n /= 2; schritte++ }`, `fmt.Println(n, schritte)`. A) 1 3, richtig, B) 0 4, C) 1 4, D) 2 3.
   - Frage 2: Der Rumpf ist viermal gelaufen, wie oft hat Go geprüft? A) 3-mal, B) 4-mal, C) 5-mal, richtig, D) Das hängt von der Bedingung ab.

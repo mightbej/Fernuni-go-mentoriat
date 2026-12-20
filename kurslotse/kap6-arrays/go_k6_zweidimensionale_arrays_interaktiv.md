@@ -14,7 +14,7 @@ Für alle Schritte gilt:
 - Was im Kurstext steht, die Lektion aber auslässt: Arrays mit mehr als zwei Dimensionen, die Ausgabe mit `fmt.Print` und dem Verb `%3v`.
 - Jeder Schritt 1 bis 3 hat drei Teile: zuerst „Ausprobieren“ mit der Demo und einer kurzen Einleitung, dann die Unterweisung, die erklärt, was die Demo gezeigt hat, zuletzt der blaue Kasten „Teste dich“ mit drei Fragen und aufklappbarer Auflösung. Die Fragen nehmen andere Werte als Unterweisung und Demo.
 - Die Programme verwenden nur, was bis zu dieser Lektion eingeführt ist: Variablen, Konstanten, Zuweisungen, `if`, `switch`, beide Formen von `for`, `break` und Arrays mit einer Dimension. Funktionen, Slices und `append` kommen nicht vor.
-- Auf der Seite läuft kein Go. Der Browser rechnet. Alle Programme, Ausgaben und Meldungen sind mit Go 1.26 nachgeprüft. Die Demos zeigen Meldungen ohne Zeilen- und Spaltennummer.
+- Auf der Seite läuft kein Go. Der Browser rechnet. Die Demos zeigen Meldungen ohne Zeilen- und Spaltennummer.
 - Die verschachtelten Schleifen bereiten die Programmierübung „Sortieren mit Bubble Sort“ vor.
 - Welche Aufgaben die Klausur stellt, ist nicht bekannt. Verbindlich sind der Kurstext und Moodle der FernUniversität.
 
@@ -51,8 +51,7 @@ Reiter: worum
 - Die Tabelle zeigt die Punktzahlen von Anna, Ben und Cem in den Aufgaben 1 bis 6.
 - Der erste Codeblock legt drei Arrays `anna`, `ben` und `cem` vom Typ `[6]int` an. Der Text sagt: Über jedes Array kann eine Schleife laufen, über die drei Namen nicht. Das ist das gleiche Problem wie bei `p1` bis `p6` in der Lektion „Arrays in Go“.
 - Der zweite Codeblock zeigt das Literal `punkte := [3][6]int{…}` über fünf Zeilen und die Ausgabe `[[18 25 9 30 22 14] [20 17 28 12 26 19] [11 30 24 27 8 21]]`.
-- Eine Liste nennt die fünf Schritte der Lektion. Ein Satz davor sagt, dass in Schritt 1 bis 3 zuerst ausprobiert wird, danach erklärt der Text, was zu sehen war, und „Teste dich“ fragt es ab.
-- Ein gelber Kasten sagt, dass auf der Seite kein Go läuft.
+- Eine Liste nennt die sechs Schritte der Lektion, Schritt 6 ist der Bezug zum Kurstext. Ein Satz davor sagt, dass in Schritt 1 bis 3 zuerst ausprobiert wird, danach erklärt der Text, was zu sehen war, und „Teste dich“ fragt es ab.
 
 ### Handgriffe
 
@@ -140,7 +139,7 @@ Reiter: quiz
 
 ### Aufbau der Darstellung
 
-- Ein Satz sagt: fünf Fragen zu dieser Lektion, nach dem Klick auf eine Antwort steht darunter, ob sie stimmt und warum.
+- Ein Satz sagt: Nach dem Klick auf eine Antwort steht darunter, ob sie stimmt und warum.
 - Fünf Fragen mit je vier Antworten als Knöpfe A bis D:
   - Frage 1: `t := [2][4]int{{1, 2}, {3}}`, `fmt.Println(t)`. A) `[[1 2] [3]]`, B) `[[1 2 0 0] [3 0 0 0]]`, richtig, C) `[[1 2 3 0] [0 0 0 0]]`, D) Go übersetzt das Programm nicht.
   - Frage 2: `var g [5][2]int`, `fmt.Println(len(g), len(g[0]))`. A) 2 5, B) 5 2, richtig, C) 10 10, D) 5 5.

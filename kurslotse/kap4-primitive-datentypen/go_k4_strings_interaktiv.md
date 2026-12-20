@@ -12,7 +12,7 @@ Für alle Schritte gilt:
 - Das rohe String-Literal steht zwischen Backquotes. Darin gibt es keine Escape-Sequenzen.
 - Ein einfaches Anführungszeichen `'…'` begrenzt in Go keinen String, sondern ein einzelnes Zeichen. Das kommt auf der Seite nicht vor.
 - Wie ein String als Folge von Bytes im Speicher liegt und was `len(s)`, `s[i]` und `s[low:high]` liefern, zeigt eine andere HTML-Seite: „Strings: Bytes und Zeichen“. Diese Seite hier nennt die Zahl der Bytes nur als Angabe.
-- Auf der Seite läuft kein Go. In Schritt 1 bis 3 rechnet der Browser nach den Regeln von Go. Die Programmzeilen und die Meldungen des Compilers sind mit Go 1.26 nachgeprüft.
+- Auf der Seite läuft kein Go. In Schritt 1 bis 3 rechnet der Browser nach den Regeln von Go.
 - Schritt 1 und 5 beginnen mit einem blauen Kasten mit Fragen. Unter jeder Frage steht eine aufklappbare „Auflösung“. Die Antwort ist verdeckt, bis der Student sie aufklappt.
 - Welche Aufgaben die Klausur stellt, ist nicht bekannt. Verbindlich sind der Kurstext und Moodle der FernUniversität.
 
@@ -171,7 +171,7 @@ Reiter: unveraenderbar
 - Der Ablauf: Nach Zeile 1 hat `a` den Wert „Sommer“. Nach Zeile 2 hat auch `b` den Wert „Sommer“. Nach Zeile 3 hat `a` den Wert „Sommerzeit“, `b` hat weiter „Sommer“. Zeile 4 gibt `Sommerzeit` aus, Zeile 5 gibt `Sommer` aus.
 - Die Verkettung ändert keinen String. Sie baut aus zwei Strings einen neuen und weist ihn `a` zu.
 - Der Teil „Was die Regel bringt“ nennt das Expertenwissen 4.19: Kopien eines Strings und Substrings können sich den gleichen Platz im Arbeitsspeicher teilen.
-- Am Ende des Schritts unter „Nächste Schritte“ stehen Links zu zwei Quizseiten und zu den Seiten „Strings: Bytes und Zeichen“ und „Zuweisungen in Go“. Welche Fragen die Quizseiten stellen, steht auf dieser Seite nicht.
+- Am Ende des Schritts unter „Nächste Schritte“ stehen Links zu zwei Quizseiten und zu den Seiten „Strings: Bytes und Zeichen“ und „Zuweisungen in Go: Überblick“. Welche Fragen die Quizseiten stellen, steht auf dieser Seite nicht.
 
 ### Handgriffe
 
@@ -202,7 +202,7 @@ Reiter: kurstext
 - Unter „Wo das Thema im Kurstext noch vorkommt“ stehen diese Abschnitte:
   - Abschnitt 2.2, Seiten 8–10, Konkatenation: Für Zeichenketten gibt es eigene Operationen, zum Beispiel das Aneinanderhängen. Lektion: Variablen, Typen und Speicher.
   - Abschnitt 3.3.7, Seite 36, Verkettung: Der Operator + mit zwei Strings in Listing 3.2. Lektion: Fehlersuche: drei kurze Go-Programme, Schritt 2.
-  - Abschnitt 5.3, Seiten 126–128, Zuweisung: a += "zeit". Lektion: Zuweisungen in Go.
+  - Abschnitt 5.3, Seiten 126–128, Zuweisung: a += "zeit". Lektion: Zuweisungen in Go: Überblick.
 
 ### Handgriffe
 

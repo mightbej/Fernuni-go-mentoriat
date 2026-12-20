@@ -11,7 +11,7 @@ Für Schritt 1 bis 3 gilt:
 - Solange Programm 1 zu sehen ist, soll der Student den Fehler selbst suchen. Fragt er in Programm 1 nach dem Fehler, bekommt er einen Hinweis auf die Zeile oder auf die Art des Fehlers und nicht die Lösung. Ab Programm 2 darf die Antwort den Fehler nennen.
 - Eine Meldung des Compilers hat die Form Datei, Zeile, Spalte, Text, zum Beispiel `.\main.go:10:28: syntax error: …`. Die Meldung nennt die Stelle, an der der Compiler nicht weiterkam. Der Fehler steht dort oder kurz davor.
 - Englische Wörter der Meldungen: `syntax error` heißt Syntaxfehler, `unexpected` unerwartet, `expected` erwartet, `literal` ein Wert, der wörtlich im Programm steht, `newline` Zeilenumbruch, `mismatched types` nicht zusammenpassende Typen, `argument list` Liste der Argumente.
-- Auf der Seite läuft kein Go. Der Browser zeigt, was Go 1.26 gemeldet oder ausgegeben hat. Der Student kann das Programm auf der Seite nicht ändern. Er kann jedes Programm kopieren und im eigenen Editor mit `go run` übersetzen.
+- Auf der Seite läuft kein Go. Der Browser zeigt, was Go gemeldet oder ausgegeben hat. Der Student kann das Programm auf der Seite nicht ändern. Er kann jedes Programm kopieren und im eigenen Editor mit `go run` übersetzen.
 - Welche Aufgaben die Klausur stellt, ist nicht bekannt. Verbindlich sind der Kurstext und Moodle der FernUniversität.
 
 ## Worum es geht
@@ -89,7 +89,7 @@ Reiter: klammer
 - Der Text erklärt den Grund: Der Compiler fügt am Ende einer Zeile selbst ein Semikolon ein, wenn dort eine Anweisung zu Ende sein könnte. Die Zeile `if x > 0` endet mit einem Literal, also setzt er eines.
 - Die genaue Regel aus Expertenwissen 3.5: Der Compiler fügt ein Semikolon ein, wenn die Zeile mit einem Bezeichner, einem Literal, einem der Schlüsselwörter `break`, `continue`, `fallthrough`, `return` oder einem der Zeichen `++`, `--`, `)`, `]`, `}` endet.
 - Ein gelber Kasten nennt die Faustregel: Eine öffnende Klammer steht nie am Anfang einer neuen Zeile.
-- Im Kurstext steht für diesen Fehler die Meldung `unexpected semicolon or newline before {`. Go 1.26 meldet ihn nach `if` mit dem Wortlaut der Demo.
+- Im Kurstext steht für diesen Fehler die Meldung `unexpected semicolon or newline before {`. Go meldet ihn nach `if` mit dem Wortlaut der Demo.
 - Unter dem Text steht ein Link auf die Lektion „if-Anweisung in Go“.
 - Am Ende des Schritts unter „Nächste Schritte“ stehen Links auf die zweite Lektion zur Fehlersuche und auf drei Quiz: „Implizite Semikolons“, „Parameter und Argument“, „Ausgabe und String-Verkettung“.
 
@@ -114,7 +114,7 @@ Reiter: kurstext
 - Schritt 3, Zeile 7 und 8, `{` in neuer Zeile: Abschnitt 3.3.2, Seiten 27–29, Expertenwissen 3.5, und Abschnitt 5.5.1, Seiten 129–132. Lektion „if-Anweisung in Go“, Schritt 1.
 - Unter „Was die Lektion voraussetzt“ steht Abschnitt 2.7, Seiten 17–19, mit der Lektion „Höhere und niedrigere Programmiersprachen“, Schritt 4.
 - Unter „Woher die Programme stammen“ steht: Schritt 1 ist ein eigenes Beispiel nach Listing 3.3, Schritt 2 nach Listing 3.2, Schritt 3 ein eigenes Beispiel.
-- Unter „Was über den Kurstext hinausgeht“ steht: Die drei Fehler stehen nicht im Kurstext. Für die Klammer in einer neuen Zeile nennt Abschnitt 3.3.2 die Meldung `unexpected semicolon or newline before {`, Go 1.26 meldet nach `if` `unexpected newline, expected { after if clause`.
+- Unter „Was über den Kurstext hinausgeht“ steht: Die drei Fehler stehen nicht im Kurstext. Für die Klammer in einer neuen Zeile nennt Abschnitt 3.3.2 die Meldung `unexpected semicolon or newline before {`, Go meldet nach `if` `unexpected newline, expected { after if clause`.
 
 ### Handgriffe
 

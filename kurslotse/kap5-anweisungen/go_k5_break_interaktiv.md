@@ -6,7 +6,7 @@ Die Seite hat sechs Reiter. Sichtbar ist immer nur ein Schritt.
 
 Für alle Schritte gilt:
 
-- Ausgaben und Meldungen des Compilers stammen aus Läufen mit Go 1.26 und stehen fest auf der Seite.
+- Ausgaben und Meldungen des Compilers stehen fest auf der Seite.
 - Auf der Seite läuft kein Go. Der Student kann keinen eigenen Code eingeben und kein Programm starten. Was sich einstellen lässt, steht unter „Handgriffe“.
 - Jede Demo behält ihren Stand, wenn der Student den Reiter wechselt.
 - `break` im Schleifenrumpf einer for-Anweisung verlässt den Schleifenrumpf sofort und beendet die for-Anweisung. Die Post-Anweisung läuft danach nicht mehr, und die Schleifenbedingung wird nicht mehr geprüft.
@@ -15,7 +15,7 @@ Für alle Schritte gilt:
 - `math.MaxInt` ist der größte Wert des Typs `int`: 9223372036854775807.
 - 20! = 2432902008176640000 passt noch in den Typ `int`. 21! passt nicht mehr.
 - Eine Flag-Variable ist eine Variable vom Typ `bool`, die einen Zustand festhält. Hier heißt sie `überlauf`.
-- Alle Schritte folgen dem Kurstext. Einen Reiter mit Faustregeln des Mentors hat diese Seite nicht, weil die Ratschläge zum Stil in Abschnitt 5.5.3.3 selbst stehen.
+- Alle Schritte folgen dem Kurstext. Einen Reiter mit Faustregeln hat diese Seite nicht, weil die Ratschläge zum Stil in Abschnitt 5.5.3.3 selbst stehen.
 
 ## Worum es geht
 
@@ -26,8 +26,7 @@ Reiter: worum
 - Zu sehen ist eine Karte mit Text und einem Codeblock. Eine Demo gibt es hier nicht.
 - Der Codeblock zeigt eine Schleife `for k := 1; k <= 5; k++ {` mit `if k == 3 { break }` und danach `fmt.Print(k, " ")`. Das Programm gibt `1 2` aus.
 - Eine Liste nennt drei frühere Abschnitte des Kurstexts: 5.5.3.2 mit der for-Klausel, 5.5.3.1 mit der Flag-Variable, 4.3.8 mit dem arithmetischen Überlauf.
-- Eine zweite Liste sagt, was die vier Schritte der Seite zeigen.
-- Ein gelber Kasten sagt, dass die Programme der Seite mit Go 1.26 ausgeführt sind.
+- Eine zweite Liste sagt, was die fünf Schritte der Seite zeigen; Schritt 5 ist der Bezug zum Kurstext.
 
 ### Handgriffe
 
@@ -177,7 +176,7 @@ Reiter: kurstext
 
 - Zu sehen ist eine Karte mit Text. Eine Demo gibt es hier nicht.
 - Eine Tabelle hat je Schritt eine Zeile. Die Spalten: Schritt, Abschnitt im Kurstext mit gedruckten Seiten, was aus dem Kurstext stammt, was nicht im Kurstext steht.
-  - 1 Fakultät und Überlauf, 5.5.3.3, Seiten 146–148: Die Fakultät mit der Prüfung vor jeder Multiplikation stammt aus dem Kurstext. Die Werte der Demo stammen aus einem Lauf mit Go 1.26.
+  - 1 Fakultät und Überlauf, 5.5.3.3, Seiten 146–148: Die Fakultät mit der Prüfung vor jeder Multiplikation stammt aus dem Kurstext. Was nicht im Kurstext steht: Nichts.
   - 2 break im Lauf, 5.5.3.3, Seiten 146–148: Listing 5.7: Listing 5.7 stammt aus dem Kurstext. Die Ausführung Anweisung für Anweisung gibt die Lektion dazu.
   - 3 Ohne break, 5.5.3.3, Seite 148: Der Kopf der Schleife mit der Flag-Variable stammt aus dem Kurstext. Den Schleifenrumpf hat die Lektion aus Listing 5.7 übernommen.
   - 4 Wann break passt, 5.5.3.3, Seiten 147–149: Der Rat, eine Schleife möglichst ohne break zu schreiben, stammt aus dem Kurstext. Die vier Programme der Demo und die Meldung des Compilers gibt die Lektion dazu. Dass break bei geschachtelten Schleifen nur die innere verlässt, steht nicht im Kurstext.

@@ -11,8 +11,8 @@ Für alle Schritte gilt:
 - `s[i]` liefert ein einzelnes Byte vom Typ `byte`. `byte` ist ein anderer Name für `uint8`.
 - `s[low:high]` liefert den Substring aus den Bytes mit Index `low` bis `high − 1`. Das Byte mit Index `high` gehört nicht mehr dazu. Der Substring hat `high − low` Bytes.
 - Der Index eines Strings beginnt bei 0.
-- Der Typ `[]rune` kommt in Abschnitt 4.6 des Kurstexts nicht vor. Er ist eine Ergänzung des Mentors. Stoff des Kurses ist, was im Kurstext steht.
-- In der Demo rechnet der Browser, nicht Go. Die Ausgaben der zwei festen Programme in Schritt 2 sind mit Go 1.26 nachgeprüft.
+- Der Typ `[]rune` kommt in Abschnitt 4.6 des Kurstexts nicht vor. Die Lektion ergänzt ihn. Stoff des Kurses ist, was im Kurstext steht.
+- In der Demo rechnet der Browser, nicht Go.
 - Auf der Seite läuft kein Go. Der Student kann keinen eigenen Code eingeben.
 - Schritt 1 und 2 beginnen mit einem blauen Kasten mit Fragen. Unter jeder Frage steht eine aufklappbare „Auflösung“. Die Antwort ist verdeckt, bis der Student sie aufklappt.
 
@@ -27,7 +27,7 @@ Reiter: worum
 - Der Teil „Was in Go Bytes zählt“ nennt `len(s)`, `s[i]` und `s[low:high]`.
 - Der Teil „Was Zeichen zählt“ nennt die Umwandlung in `[]rune`.
 - Eine Liste nennt drei frühere Stellen des Kurstexts: Abschnitt 3.3.7, Abschnitt 4.3.4 und Abschnitt 4.6.1.
-- Eine zweite Liste sagt, was die zwei Schritte der Seite zeigen.
+- Eine zweite Liste sagt, was die drei Schritte der Seite zeigen; Schritt 3 ist der Bezug zum Kurstext.
 
 ### Handgriffe
 
@@ -114,10 +114,10 @@ Reiter: kurstext
 - Zu sehen ist eine Karte mit Text. Eine Demo gibt es hier nicht.
 - Eine Tabelle hat je Schritt eine Zeile. Die Spalten: Schritt, Abschnitt im Kurstext mit gedruckten Seiten, was aus dem Kurstext stammt, was nicht im Kurstext steht.
   - 1 Ein String als Byte-Reihe, 4.6.2, Seiten 102–105: String-Datentyp; 4.6.2.1, Seiten 105–107: Zugriff auf Teile: Der String als Folge von Bytes, die Länge und der Zugriff mit einem Index stammen aus dem Kurstext. Die Zeilen mit []rune gehen über den Kurstext hinaus.
-  - 2 Mit Zeichen arbeiten, kein Abschnitt: Aus Abschnitt 4.6 stammt nichts. Der Typ []rune und die zwei Programme sind eine Ergänzung des Mentors.
+  - 2 Mit Zeichen arbeiten, kein Abschnitt: Aus Abschnitt 4.6 stammt nichts. Der Typ []rune und die zwei Programme ergänzt die Lektion.
 - Unter „Wo das Thema im Kurstext noch vorkommt“ stehen diese Abschnitte:
   - Abschnitt 2.2, Seiten 8–10, Zeichenketten: Variablen können auch Zeichenketten sein, mit eigenen Operationen. Lektion: Variablen, Typen und Speicher.
-  - Abschnitt 3.3.7, Seite 36, Strings: Eine Lektion gibt es nicht, dazu gibt es das Quiz Ausgabe und String-Verkettung.
+  - Abschnitt 3.3.7, Seite 36, Strings: Lektion: Fehlersuche: drei kurze Go-Programme, Schritt 2. Dazu gibt es das Quiz Ausgabe und String-Verkettung.
   - Abschnitt 4.6.1, Seiten 99–102, String-Literale: Lektion: Strings in Go.
 
 ### Handgriffe

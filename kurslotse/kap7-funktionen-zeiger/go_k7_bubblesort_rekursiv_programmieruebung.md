@@ -57,7 +57,6 @@ Reiter: worum
 - Der Text sagt: Die äußere Schleife wiederholt den gleichen Durchgang für einen immer kürzeren Anfang des Arrays. Das lässt sich rekursiv schreiben.
 - Unter „Womit das Programm auskommt“ stehen Links auf die Lektion „Rekursion in Go“, Schritt 1 und 2 und Schritt 3 „Wenn die Rekursion nicht endet“, auf die Programmierübung „Bubble Sort mit Zeigern“ und auf die Programmierübung „Sortieren mit Bubble Sort“ in Kapitel 6.
 - Unter „Die fünf Schritte“ steht, dass in Schritt 2 zuerst mit der Demo ausprobiert wird. Eine Liste sagt, was die Schritte 1 bis 5 zeigen.
-- Ein gelber Kasten sagt, dass auf der Seite kein Go läuft.
 
 ### Handgriffe
 
@@ -97,7 +96,7 @@ Reiter: funktion
 
 ### Aufbau der Darstellung
 
-- Zuerst, gleich unter der Überschrift des Schritts, „Ausprobieren: bubbleSort, Aufruf für Aufruf“ mit einer kurzen Einleitung: Die Demo führt `bubbleSort(&a, len(a))` aus. Wie die Funktion aufgebaut ist, erklärt der Text unter der Demo. Ein zweiter Absatz stellt den Hauptspeicher als Modell vor und sagt, dass die Adressen erfunden sind.
+- Zuerst, gleich unter der Überschrift des Schritts, „Ausprobieren: bubbleSort, Aufruf für Aufruf“ mit einer kurzen Einleitung: Die Demo führt `bubbleSort(&a, len(a))` aus. Ein zweiter Absatz stellt den Hauptspeicher als Modell vor und sagt, dass die Adressen erfunden sind.
 - Die Demo zeigt 17 Zeilen: `bubbleSort` in den Zeilen 1 bis 11 und `main` in den Zeilen 13 bis 17. `isGreater` und `swap` zeigt die Demo nicht.
 - Darunter stehen drei Knöpfe „nächste Anweisung“, „eine Anweisung zurück“ und „von vorn“, Rahmen mit Variablen, der Hauptspeicher mit Blöcken, die Ausgabe und ein Kasten mit einem Satz.
 - Jeder Aufruf von `bubbleSort` hat einen eigenen Rahmen mit `pa` und `n`, zum Beispiel „Funktion bubbleSort, Aufruf mit n = 8“. Die Rahmen stehen in der Reihenfolge der Aufrufe nebeneinander. Der Wert von `pa` steht in Worten da: „Adresse von a“.
@@ -151,7 +150,7 @@ Reiter: ausprobieren
 ### Aufbau der Darstellung
 
 - Der Reiter hieß früher „Das ganze Programm“ und „Selbst ausprobieren“. Die alte Adresse `#programm` führt hierher.
-- Im Editorlotsen steht ein Editor mit dem Knopf „Ausführen“. Auf GitHub Pages ist der Reiter grau. Dort sieht der Student das Programm und seine Ausgabe, festgehalten mit Go 1.26, und einen Satz, wie er die Lektion im Editorlotsen öffnet.
+- Im Editorlotsen steht ein Editor mit dem Knopf „Ausführen“. Auf GitHub Pages ist der Reiter grau. Dort sieht der Student das Programm und seine Ausgabe und einen Satz, wie er die Lektion im Editorlotsen öffnet.
 - Ein Programm: „Bubble Sort rekursiv“ mit `isGreater`, `swap`, `bubbleSort` und `main`.
 - Unter „Was gegenüber der Demo anders ist“: `bubbleSort` hat eine Zeile mehr, `fmt.Printf("n = %2d: %v\n", n, *pa)` gibt nach jedem Durchgang `n` und das Array aus. `*pa` ist das Array, auf das `pa` zeigt.
 - Die Ausgabe: `Start: [42 7 19 88 3 25 71 14 60 9]`, neun Zeilen von `n = 10:` bis `n =  2:` und `Sortiert: [3 7 9 14 19 25 42 60 71 88]`. Die neun Zeilen zeigen das Array wie „Nach Durchgang 1“ bis „Nach Durchgang 9“ im Programm mit zwei Schleifen.

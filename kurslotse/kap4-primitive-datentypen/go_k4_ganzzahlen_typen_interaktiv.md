@@ -16,7 +16,7 @@ Für alle Schritte gilt:
 - Der Kurstext nennt für `fmt.Printf` die Verben `%d`, `%b`, `%o`, `%O`, `%x`, `%X`, `%f`, `%v` und `%q`, das Flag `#` und in Abschnitt 4.3.7.2.1 `%08b`. Dass `%b` eine negative Zahl als Betrag mit Minus ausgibt, steht im Kurstext in Abschnitt 4.3.7.2.2, Expertenwissen 4.12, Seite 77: −13 erscheint als `-1101`. Dass die übrigen Verben der Tabelle es ebenso tun, ergänzt die Seite. Für `%c` und `%U` gilt es nicht, die Seite verwendet sie hier nicht.
 - Die Negation mit zwei Handgriffen, alle Bits umkehren und 1 addieren, steht nicht im Kurstext. Dort steht nur, dass die Negation technisch sehr einfach ist. Den Operator `^`, der alle Bits umkehrt, nennt der Kurstext in Abschnitt 4.3.7.2.1, die Seite verwendet ihn nicht.
 - Die Rechnung mit Division und Rest, die Operatoren und das Mischen von `int` und `int8` in einem Ausdruck behandelt die nächste Lektion „Rechnen mit Ganzzahlen“, nicht diese Seite.
-- Auf der Seite läuft kein Go. Der Browser rechnet. Alle Programme, Ausgaben und Meldungen sind mit Go 1.26 nachgeprüft.
+- Auf der Seite läuft kein Go. Der Browser rechnet.
 - Welche Aufgaben die Klausur stellt, ist nicht bekannt. Verbindlich sind der Kurstext und Moodle der FernUniversität.
 
 ## Wo wir stehen
@@ -50,8 +50,7 @@ Reiter: worum
 
 - Zu sehen ist eine Karte mit Text. Eine Demo gibt es hier nicht.
 - Der Text sagt: `byte` ist nur einer von mehreren Ganzzahl-Typen. Go kennt Typen mit 8, 16, 32 und 64 Bit, mit und ohne Vorzeichen. Für jede Variable entscheidet man, welcher Typ passt.
-- Unter „Wie die Lektion vorgeht“ sagt ein Satz, dass in jedem Schritt mit Demo zuerst ausprobiert wird, danach erklärt der Text, was der Student gesehen hat, und „Teste dich“ fragt es ab. Darunter nennt eine Liste die sieben Schritte der Lektion. Ein Satz sagt, dass Schritt 2, 3 und 5 dieselbe Variable `a` zeigen.
-- Ein gelber Kasten sagt, dass auf der Seite kein Go läuft.
+- Unter „Wie die Lektion vorgeht“ sagt ein Satz, dass in jedem Schritt mit Demo zuerst ausprobiert wird, danach erklärt der Text, was der Student gesehen hat, und „Teste dich“ fragt es ab. Darunter nennt eine Liste die acht Schritte der Lektion, Schritt 8 ist der Bezug zum Kurstext. Ein Satz sagt, dass Schritt 2, 3 und 5 dieselbe Variable `a` zeigen.
 
 ### Handgriffe
 
@@ -189,7 +188,7 @@ Reiter: quiz
 
 ### Aufbau der Darstellung
 
-- Ein Satz sagt: vier Fragen zu dieser Lektion, nach dem Klick auf eine Antwort steht darunter, ob sie stimmt und warum.
+- Ein Satz sagt: Nach dem Klick auf eine Antwort steht darunter, ob sie stimmt und warum.
 - Vier Fragen mit je vier Antworten als Knöpfe A bis D:
   - Frage 1: Wertebereich von `int16`? A) −32.768 bis 32.767, richtig, B) 0 bis 65.535, C) −32.767 bis 32.767, D) −65.536 bis 65.535.
   - Frage 2: Wert von 1000 0010 als `int8`? A) 130, B) −2, C) −126, richtig, D) −130.

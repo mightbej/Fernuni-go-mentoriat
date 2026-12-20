@@ -29,7 +29,7 @@ Reiter: worum
 - Der Teil „Das Modell dieser Lektion“ nennt die 8 Bit der Mantisse und die 52 gespeicherten Nachkommabits bei `float64` und die führende 1, die dazukommt und nicht gespeichert wird. Das Wort „normalisiert“ steht hier noch nicht, es kommt in Schritt 3.
 - Der Teil „Zwei Fehler“ erklärt Darstellungsfehler und Rundungsfehler.
 - Eine Liste nennt drei frühere Stellen des Kurstexts: Abschnitt 2.2, Abschnitt 3.3.3 und Abschnitt 4.3.5.
-- Eine zweite Liste sagt, was die fünf Schritte der Seite zeigen.
+- Eine zweite Liste sagt, was die sechs Schritte der Seite zeigen; Schritt 6 ist der Bezug zum Kurstext.
 
 ### Handgriffe
 
@@ -145,7 +145,7 @@ Reiter: float64
 - Eine Tabelle zeigt die gespeicherten Werte von `a`, `b`, `a + b` und `c` auf 22 Ziffern. Die Zeile `a + b` ist gelb unterlegt.
 - Darunter steht ein dunkler Codeblock mit vier Zeilen Go: die Deklaration der drei Variablen als `float64` und drei Ausgaben. Hinter `//` steht jeweils die Ausgabe.
 - Mit 0.1, 0.2 und 0.3: `a + b` ergibt 0.30000000000000004. `a + b == c` ergibt `false`. `math.Abs(a+b-c) < 1e-9` ergibt `true`.
-- Diese drei Ausgaben sind mit Go 1.26 nachgeprüft. Für andere Zahlen rechnet der Browser, mit derselben Darstellung wie `float64`.
+- Für andere Zahlen rechnet der Browser, mit derselben Darstellung wie `float64`.
 - Ein gelber Kasten sagt: `0.1 + 0.2 == 0.3` mit Literalen liefert in Go `true`, weil Go konstante Ausdrücke beim Übersetzen exakt ausrechnet. Der Fehler entsteht erst mit Variablen vom Typ `float64`.
 - Der Teil „Die Regel für den Vergleich“ sagt: Bei berechneten Näherungen prüft man, ob ihr Abstand kleiner ist als eine passende Fehlerschranke ε. `==` ist erlaubt und vergleicht gespeicherte Werte exakt. Für gezielt gewählte, genau darstellbare Eingabewerte kann das sinnvoll sein. Die Fehlerschranke muss zur Größenordnung und zur geforderten Genauigkeit passen. `math.Abs` liefert den Betrag einer Zahl.
 
@@ -174,7 +174,7 @@ Reiter: grenzen
 - Ein gelber Kasten unter der Tabelle nennt den aktuellen Stand und zeigt bei darstellbaren Werten, ob die Fehlerschranke 0,001 schon erreicht ist.
 - Nach Überlauf oder Unterlauf sind beide Rechenknöpfe gesperrt; „Zurück auf 1“ bleibt bedienbar. Beim Zurücksetzen wird die Tabelle geleert und der Startwert eingetragen.
 - Der Text trennt Go vom Modell: `float64` hat zusätzlich subnormale Zahlen unterhalb der normalisierten Werte; dort sinkt die Genauigkeit. Noch kleinere Ergebnisse runden auf 0. Positiver Überlauf kann +Inf liefern; es gibt keinen umlaufenden Exponenten wie im Zahlenkreis.
-- Zwei feste Codeblöcke zeigen mit Go geprüfte Beispiele. `gross * 2` bei `gross = 1e308` ergibt +Inf. `klein / 1e100` bei `klein = 1e-300` ergibt 0. Ein nicht darstellbarer konstanter Wert bei der Zuweisung `var x float64 = 1e400` wird schon beim Übersetzen abgelehnt.
+- Zwei feste Codeblöcke zeigen Beispiele. `gross * 2` bei `gross = 1e308` ergibt +Inf. `klein / 1e100` bei `klein = 1e-300` ergibt 0. Ein nicht darstellbarer konstanter Wert bei der Zuweisung `var x float64 = 1e400` wird schon beim Übersetzen abgelehnt.
 - Die eigene Halbierungsfolge erreicht 0,001 nach 10 Schritten mit 0,0009765625. Die Schranke 0,00001 liegt unter dem kleinsten positiven Modellwert. Ein Nullvergleich würde bis zum Unterlauf weiterrechnen. Die entstehende 0 beweist keine mathematisch exakte Rechnung.
 - Im zweiten Go-Beispiel ist h = 1e-20 positiv, aber `1+h == 1` ist true. Die kleine Änderung geht bei der Addition verloren. Das ist Rundung bei 1, kein Unterlauf von h. Der Fragekasten deckt diesen Unterschied auf.
 - Ratschläge: eine passende darstellbare Fehlerschranke wählen, unveränderte gespeicherte Ergebnisse erkennen, Wiederholungen begrenzen. Die Lektion führt keine Schleifensyntax ein.
@@ -207,7 +207,7 @@ Reiter: kurstext
 - Schritt 5 bezieht sich auf 4.4.5, Seiten 91–92: Grenzen der Genauigkeit und des Wertebereichs, Überlauf, Unterlauf und Abbruchgrenzen. Die konkrete Demo und die Go-Beispiele sind eigene Ergänzungen. Die Präzisierungen zu Go verweisen auf die offizielle Sprachspezifikation.
 - Unter „Wo das Thema im Kurstext noch vorkommt“ stehen diese Abschnitte:
   - Abschnitt 2.3, Seiten 10–11, FLOAT: Eine Gleitkommazahl ist eine Näherung einer reellen Zahl. Ihre Operationen arbeiten anders als die für ganze Zahlen, auch wenn sie gleich heißen. Lektion: Exkurs: Speichern und Rechnen im Rechner.
-  - Abschnitt 3.3.3, Seiten 29–30, float64: Die Variable tempC hat den Typ float64, eine Näherung der reellen Zahlen mit 64 Bit. Eine Lektion zu diesem Abschnitt gibt es nicht.
+  - Abschnitt 3.3.3, Seiten 29–30, float64: Die Variable tempC hat den Typ float64, eine Näherung der reellen Zahlen mit 64 Bit. Lektion: Gleitkommazahlen in Go, Schritt 1.
   - Abschnitt 4.7, Seiten 109–111, Typkonvertierung: Lektion: Typkonvertierung.
 
 ### Handgriffe

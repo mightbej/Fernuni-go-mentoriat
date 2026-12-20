@@ -16,7 +16,7 @@ Für alle Schritte gilt:
 - Was im Kurstext steht, die Lektion aber auslässt: die Fakultät als Hauptbeispiel (sie kommt nur in „Teste dich“ zu Schritt 2 vor), die Endrekursion (7.5.2), die indirekte Rekursion mit sechs Funktionen (7.5.4) und die Abstiegsfunktion mit dem Beweis in vier Fällen (7.5.5). Fragt ein Student danach, verweist der Kurslotse auf diese Abschnitte im Kurstext. Der Go-Compiler nutzt die Endrekursion zurzeit nicht aus.
 - Jeder Schritt 1 bis 5 hat drei Teile: zuerst „Ausprobieren“ mit der Demo und einer kurzen Einleitung, dann die Unterweisung, die erklärt, was die Demo gezeigt hat, zuletzt der blaue Kasten „Teste dich“ mit zwei oder drei Fragen und aufklappbarer Auflösung.
 - Die Programme verwenden keine Arrays und keine Zeiger. Sie brauchen nur Funktionen, `if`, `for`, `fmt.Println` und in der ersten Quizfrage `fmt.Print`.
-- Auf der Seite läuft kein Go. Der Browser stellt nach, was das Programm tut. Alle Programme, Ausgaben, Zahlen von Aufrufen und Zügen und die Meldung sind mit Go 1.26 nachgeprüft. Die Demos lassen `package main` und `import "fmt"` weg.
+- Auf der Seite läuft kein Go. Der Browser stellt nach, was das Programm tut. Die Demos lassen `package main` und `import "fmt"` weg.
 - Welche Aufgaben die Klausur stellt, ist nicht bekannt. Verbindlich sind der Kurstext und Moodle der FernUniversität.
 
 ## Wo wir stehen
@@ -53,7 +53,6 @@ Reiter: worum
 - Der Codeblock ist kein Go. Er zeigt fünf Zeilen einer Rechnung: Summe bis 4 = 4 + Summe bis 3, weiter bis Summe bis 1 = 1 + Summe bis 0, zuletzt Summe bis 0 = 0. Jede Zeile führt die Aufgabe auf eine kleinere der gleichen Art zurück, nur die letzte kennt ihr Ergebnis sofort.
 - Ein Link führt auf Schritt 4 der Lektion „Unterprogramme und Funktionen“ aus Kapitel 2.
 - Eine Liste nennt die sieben Schritte der Lektion. Ein Satz davor sagt, dass in Schritt 1 bis 5 zuerst ausprobiert wird.
-- Ein gelber Kasten sagt, dass auf der Seite kein Go läuft.
 
 ### Handgriffe
 
@@ -195,7 +194,7 @@ Reiter: quiz
 
 ### Aufbau der Darstellung
 
-- Ein Satz sagt: fünf Fragen zu dieser Lektion, nach dem Klick auf eine Antwort steht darunter, ob sie stimmt und warum.
+- Ein Satz sagt: Nach dem Klick auf eine Antwort steht darunter, ob sie stimmt und warum.
 - Fünf Fragen mit je vier Antworten als Knöpfe A bis D:
   - Frage 1: `zeige(n)` ruft für `n > 0` erst `zeige(n - 1)` auf und gibt danach `n` mit `fmt.Print` aus, `main` ruft `zeige(3)` auf. A) 3 2 1, B) 1 2 3, richtig, C) 3, D) 0 1 2 3.
   - Frage 2: `doppelt(n)` liefert für 0 den Wert 0, sonst `2 + doppelt(n-1)`. Welchen Wert liefert `doppelt(5)`? A) 5, B) 7, C) 10, richtig, D) 32.

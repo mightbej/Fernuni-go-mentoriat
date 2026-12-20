@@ -6,14 +6,14 @@ Die Seite hat sieben Reiter. Sichtbar ist immer nur ein Schritt.
 
 Für alle Schritte gilt:
 
-- Ausgaben und Meldungen des Compilers stammen aus Läufen mit Go 1.26 und stehen fest auf der Seite.
+- Ausgaben und Meldungen des Compilers stehen fest auf der Seite.
 - Auf der Seite läuft kein Go. Der Student kann keinen eigenen Code eingeben und kein Programm starten. Was sich einstellen lässt, steht unter „Handgriffe“.
 - Jede Demo behält ihren Stand, wenn der Student den Reiter wechselt.
 - Die for-Klausel steht zwischen `for` und `{`. Ihre drei Teile sind durch zwei Semikolons getrennt: Init-Anweisung, Schleifenbedingung, Post-Anweisung. In `for i := 1; i <= 10; i++ {` ist `i := 1` die Init-Anweisung, `i <= 10` die Schleifenbedingung und `i++` die Post-Anweisung.
 - Die Init-Anweisung läuft genau einmal am Anfang. Die Schleifenbedingung wird vor jedem Schleifendurchlauf geprüft, auch vor dem ersten. Die Post-Anweisung läuft nach jedem Schleifendurchlauf, also nach dem Schleifenrumpf.
 - Die Schleifenbedingung wird einmal öfter geprüft, als der Schleifenrumpf ausgeführt wird.
 - Die Laufvariable ist die Variable, die in der Init-Anweisung deklariert ist und in der Schleife zählt. Sie gilt nur in der for-Anweisung.
-- Schritt 1 bis 4 folgen dem Kurstext. Schritt 5 enthält Faustregeln des Mentors, die nicht im Kurstext stehen.
+- Schritt 1 bis 4 folgen dem Kurstext. Schritt 5 enthält Faustregeln aus der Praxis, die nicht im Kurstext stehen.
 
 ## Worum es geht
 
@@ -26,8 +26,7 @@ Reiter: worum
 - Der zweite Codeblock zeigt die gleiche Schleife mit for-Klausel: `for i := 1; i <= 10; i++ {`.
 - Beide Programme geben die Quadratzahlen 1, 4, 9 bis 100 aus.
 - Eine Liste nennt drei frühere Abschnitte des Kurstexts: 5.5.3.1 mit der for-Anweisung mit Bedingung, 5.4 mit den einfachen Anweisungen, 5.1.3 mit dem Gültigkeitsbereich.
-- Eine zweite Liste sagt, was die fünf Schritte der Seite zeigen.
-- Ein gelber Kasten sagt, dass die Programme der Seite mit Go 1.26 ausgeführt sind.
+- Eine zweite Liste sagt, was die sechs Schritte der Seite zeigen; Schritt 6 ist der Bezug zum Kurstext.
 
 ### Handgriffe
 
@@ -162,8 +161,8 @@ Reiter: praxis
 ### Aufbau der Darstellung
 
 - Zu sehen ist eine Karte mit Text und Codeblöcken. Eine Demo gibt es hier nicht.
-- Oben sagt ein gelber Kasten: Die Faustregeln stammen vom Mentor und stehen nicht in Abschnitt 5.5.3.2 des Kurstexts. Go übersetzt jedes Beispiel, auch die vier mit dem Kommentar „falsch“. `{ … }` steht für einen beliebigen Schleifenrumpf.
-- Stoff des Kurses ist, was im Kurstext steht: die for-Anweisung mit for-Klausel aus Abschnitt 5.5.3.2, wie sie Schritt 1 bis 4 zeigen. Die drei Faustregeln dieses Schritts sind Ratschläge des Mentors und gehören nicht zu diesem Stoff.
+- Oben sagt ein gelber Kasten: Die Faustregeln stehen nicht in Abschnitt 5.5.3.2 des Kurstexts. Go übersetzt jedes Beispiel, auch die vier mit dem Kommentar „falsch“. `{ … }` steht für einen beliebigen Schleifenrumpf.
+- Stoff des Kurses ist, was im Kurstext steht: die for-Anweisung mit for-Klausel aus Abschnitt 5.5.3.2, wie sie Schritt 1 bis 4 zeigen. Die drei Faustregeln dieses Schritts sind Ratschläge aus der Praxis und gehören nicht zu diesem Stoff.
 - Welche Fragen das Quiz stellt, steht auf dieser Seite nicht.
 - Welche Aufgaben die Klausur stellt, ist nicht bekannt: Es steht weder auf dieser Seite noch im Kurstext. Ob eine Faustregel in der Klausur vorkommt oder nicht, lässt sich deshalb nicht sagen. Verbindlich sind der Kurstext und Moodle der FernUniversität.
 - Zu jeder Faustregel stehen der falsche und der richtige Code schon auf der Seite. Ausprobieren oder umstellen lässt sich in diesem Schritt nichts.
@@ -194,10 +193,10 @@ Reiter: kurstext
   - 2 Der Ablauf, 5.5.3.2, Seiten 143–144: Listing 5.6: Listing 5.6 zu den Quadratzahlen stammt aus dem Kurstext. Das Programm mit i <= 3 gibt die Lektion dazu.
   - 3 Die Laufvariable, 5.5.3.2, Seiten 143–145: Expertenwissen 5.15: Dass die Laufvariable nur in der for-Anweisung gilt und einen kurzen Namen wie i bekommt, steht im Kurstext. Das Expertenwissen 5.15 zeigt Init- und Post-Anweisung mit mehreren Variablen. Die drei Programme der Demo und die Meldung des Compilers gibt die Lektion dazu.
   - 4 Eine Schleife, vier Schreibweisen, 5.5.3.2, Seiten 145–146: Expertenwissen 5.16: Dass Teile der for-Klausel fehlen dürfen, steht im Expertenwissen 5.16. Die vier Programme sind eigene Beispiele.
-  - 5 Aus der Praxis, kein Abschnitt: Aus dem Kurstext stammt nichts. Die Faustregeln stammen aus der Praxis des Mentors.
+  - 5 Aus der Praxis, kein Abschnitt: Aus dem Kurstext stammt nichts. Die Faustregeln ergänzt die Lektion.
 - Unter „Wo das Thema im Kurstext noch vorkommt“ stehen diese Abschnitte:
   - Abschnitt 2.1, Seiten 5–8, Sprünge und Schleifen: Ohne Kontrollanweisungen laufen die Anweisungen der Reihe nach. Bedingte Sprünge und Schleifen ändern diese Reihenfolge. Lektion: Imperative Programmierung, Schritt 3.
-  - Abschnitt 5.4, Seite 129, einfache Anweisungen: Was als Init-Anweisung und Post-Anweisung stehen darf. Lektion: Zuweisungen in Go, Schritt 5.
+  - Abschnitt 5.4, Seite 129, einfache Anweisungen: Was als Init-Anweisung und Post-Anweisung stehen darf. Lektion: Zuweisungen in Go: Überblick, Schritt 5.
   - Abschnitt 5.5.3.1, Seiten 138–142, for mit Bedingung: Lektion: for-Anweisung mit Bedingung in Go.
   - Abschnitt 6.2, Seiten 156–159, Arrays durchlaufen: Die for-Klausel zählt den Index eines Arrays hoch. Lektion: Arrays in Go.
 

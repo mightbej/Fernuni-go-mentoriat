@@ -17,7 +17,7 @@ Für alle Schritte gilt:
 - Ein Zeiger ist ein Kasten mit orangefarbenem Rand. In ihm steht „Adresse“, „Adresse von x“ oder `nil`. Von ihm geht ein orangefarbener Pfeil zu der Variable, deren Adresse er enthält. Der Pfeil ist ein Modell, im Rechner steht im Zeiger eine Zahl.
 - Adressen als Zahlen zeigt die Lektion nicht, auch keinen Hauptspeicher mit Zellen. Das zeigt die Lektion „Speichermodell: Zeiger“.
 - Jeder Schritt 1 bis 3 hat drei Teile: zuerst „Ausprobieren“ mit der Demo und einer kurzen Einleitung, dann die Unterweisung, zuletzt der blaue Kasten „Teste dich“ mit drei Fragen und aufklappbarer Auflösung. Die Fragen nehmen andere Werte als Unterweisung und Demo.
-- Auf der Seite läuft kein Go. Der Browser stellt nach, was das Programm tut. Alle Programme und Ausgaben sind mit Go 1.26 nachgeprüft. Die Demos lassen `package main` und `import "fmt"` weg.
+- Auf der Seite läuft kein Go. Der Browser stellt nach, was das Programm tut. Die Demos lassen `package main` und `import "fmt"` weg.
 - Welche Aufgaben die Klausur stellt, ist nicht bekannt. Verbindlich sind der Kurstext und Moodle der FernUniversität.
 
 ## Wo wir stehen
@@ -51,7 +51,6 @@ Reiter: worum
 - Zu sehen ist eine Karte mit Text und einem festen Codeblock mit `neuerZaehler`. Eine Demo gibt es hier nicht.
 - Der Text sagt: Bisher hat `main` eine Variable deklariert und ihre Adresse übergeben. Jetzt deklariert die Funktion die Variable und liefert ihre Adresse zurück. Das sieht nach einem Fehler aus, weil es lokale Variablen am Ende des Aufrufs bisher nicht mehr gab. In Go endet aber nur der Name `z`, die Variable bleibt bestehen, solange ein Zeiger auf sie zeigt.
 - Eine Liste nennt die fünf Schritte der Lektion.
-- Ein gelber Kasten sagt, dass auf der Seite kein Go läuft.
 
 ### Handgriffe
 
@@ -141,7 +140,7 @@ Reiter: quiz
 
 ### Aufbau der Darstellung
 
-- Ein Satz sagt: fünf Fragen zu dieser Lektion, nach dem Klick auf eine Antwort steht darunter, ob sie stimmt und warum.
+- Ein Satz sagt: Nach dem Klick auf eine Antwort steht darunter, ob sie stimmt und warum.
 - Fünf Fragen mit je vier Antworten als Knöpfe A bis D:
   - Frage 1: `func neu() *int { v := 3; return &v }`, `a := neu()`, `b := neu()`, `*a = *a + *b`, `fmt.Println(*a, *b)`. A) `6 6`, B) `6 3`, richtig, C) `3 3`, D) Go übersetzt das Programm nicht.
   - Frage 2: `c := neu()`, `d := c`, `*d = 10`, `fmt.Println(*c)`. A) 3, B) 10, richtig, C) 13, D) Das Programm bricht zur Laufzeit ab.

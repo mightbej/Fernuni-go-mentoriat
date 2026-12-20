@@ -17,7 +17,7 @@ Für alle Schritte gilt:
 - Die Lektion setzt aus der Lektion „Das erste eigene Programm“ Variablen mit `var x int = 5` und `x := 5`, die Zuweisung mit `=` und `fmt.Println` voraus. Den Null-Wert setzt sie nicht voraus: Schritt 1 nennt ihn, die Regeln dazu bringt erst die Lektion „Variablen“ in Kapitel 5. Wahrheitswerte als eigenes Thema kommen erst in der nächsten Lektion „Wahrheitswerte“, Zeichen in der Lektion „Bytes und Zeichen“.
 - Jeder Schritt 1 bis 3 hat drei Teile, Thomas' Beschluss vom 2026-11-04: seit dem Umbau vom 2026-12-09 zuerst „Ausprobieren“ mit der Demo und einer kurzen Einleitung, dann die Unterweisung, zuletzt den blauen Kasten „Teste dich“ mit zwei Fragen und aufklappbarer Auflösung. Die Fragen in „Teste dich“ nehmen andere Werte als Unterweisung und Demo.
 - Die Abschnitte des Kurstexts nennt die Seite nur im Reiter „Bezug zum Kurstext“, nicht im Text der Schritte.
-- Auf der Seite läuft kein Go. Der Browser stellt nach, was das Programm tut. In den Schritten 1 bis 3 kann der Student keinen eigenen Code eingeben. Alle Programme, Ausgaben und Meldungen sind mit Go 1.26 nachgeprüft.
+- Auf der Seite läuft kein Go. Der Browser stellt nach, was das Programm tut. In den Schritten 1 bis 3 kann der Student keinen eigenen Code eingeben.
 - Welche Aufgaben die Klausur stellt, ist nicht bekannt. Ob das Speichermodell in der Klausur vorkommt, lässt sich deshalb nicht sagen. Verbindlich sind der Kurstext und Moodle der FernUniversität.
 - Die Wörter „Zelle“ und „Namenstabelle im Modell“ gehören zum Modell der Seite. Im Kurstext heißt es in Abschnitt 2.2 „Speicherplatz“ und „Speicherelement“.
 
@@ -52,8 +52,7 @@ Reiter: worum
 - Zu sehen ist eine Karte mit Text. Eine Demo gibt es hier nicht.
 - Der Text knüpft an die Lektion „Das erste eigene Programm“ an und sagt, was diese Lektion zeigt: wo der Wert einer Variable liegt, wie viel Platz er braucht und warum dasselbe Bitmuster je nach Typ etwas anderes bedeutet.
 - Ein Absatz sagt, dass die Lektion ein Modell des Hauptspeichers verwendet, das den echten Rechner vereinfacht.
-- Unter „Wie die Lektion vorgeht“ sagt ein Satz, dass in jedem Schritt mit Demo zuerst ausprobiert wird, danach erklärt der Text, was der Student gesehen hat, und „Teste dich“ fragt es ab. Darunter nennt eine Liste die fünf Schritte.
-- Ein gelber Kasten sagt, dass auf der Seite kein Go läuft.
+- Unter „Wie die Lektion vorgeht“ sagt ein Satz, dass in jedem Schritt mit Demo zuerst ausprobiert wird, danach erklärt der Text, was der Student gesehen hat, und „Teste dich“ fragt es ab. Darunter nennt eine Liste die sechs Schritte, Schritt 6 ist der Bezug zum Kurstext.
 
 ### Handgriffe
 
@@ -172,7 +171,7 @@ Reiter: quiz
 
 ### Aufbau der Darstellung
 
-- Ein Satz sagt: vier Fragen zu dieser Lektion, nach dem Klick auf eine Antwort steht darunter, ob sie stimmt und warum.
+- Ein Satz sagt: Nach dem Klick auf eine Antwort steht darunter, ob sie stimmt und warum.
 - Vier Fragen mit je vier Antworten als Knöpfe A bis D: was der Typ einer Variable im Modell festlegt; was `var p int8 = 5`, `var q int8`, `q = p`, `p = p + 1`, `fmt.Println(p, q)` ausgibt; wo im Modell der Wert einer Variable steht; welchen Wert 1000 0000 als `uint8` und als `int8` hat.
 - Nach dem Klick wird die richtige Antwort grün, eine falsch gewählte rot. Darunter steht die Begründung. Eine Antwort lässt sich nicht ändern, bis die Seite neu geladen wird.
 - Die übergreifenden Quizseiten stehen nicht hier, sondern unter „Nächste Schritte“ in Schritt 5.

@@ -7,7 +7,7 @@ Die Seite hat zehn Reiter: Wo wir stehen, Worum es geht, die Schritte 1 bis 7 un
 Für alle Schritte gilt:
 
 - Die Programme in Schritt 1 bis 5 gehören zu keiner bestimmten Programmiersprache und sind kein Go, wie in Kapitel 2 des Kurstexts. Der Pfeil `←` bedeutet: Die Variable links bekommt den Wert, der rechts steht. `gib aus` schreibt einen Wert auf den Bildschirm.
-- Erst Schritt 7 zeigt Go-Programme. Ihre Meldungen und Ausgaben sind mit Go 1.26.10 nachgeprüft.
+- Erst Schritt 7 zeigt Go-Programme.
 - Das Beispiel in Schritt 2, 3 und 5 ist das Programm aus Abschnitt 2.5 des Kurstexts. Es berechnet den größten gemeinsamen Teiler von n und m und hat fünf Zeilen: `Eingabe n, m`, `WHILE n ≠ m`, `IF n > m THEN n ← n − m`, `ELSE m ← m − n`, `Ausgabe n`.
 - Die Maschinensprache in Schritt 2 und 3 ist ein Modell. Einen Prozessor mit genau diesen sieben Befehlen gibt es nicht. Namen echter Prozessoren, Assembler und Register kommen auf der Seite nicht vor.
 - Der Compiler in der Demo von Schritt 5 ist ebenfalls ein Modell: Er prüft nur die Syntax. Der Compiler von Go prüft mehr, zum Beispiel ob ein konstanter Wert zum Typ passt. Das zeigt Schritt 7.
@@ -50,8 +50,7 @@ Reiter: worum
 - Zu sehen ist eine Karte mit Text. Eine Demo gibt es hier nicht.
 - Der Text erklärt: Der Prozessor führt nur Befehle seiner Maschinensprache aus, jeder Prozessortyp hat eine eigene. Ein Programm in einer höheren Sprache wie Go übersetzt meist der Compiler in Maschinensprache, den zweiten Weg ohne Übersetzung zeigt Schritt 3. Fehler fallen beim Übersetzen oder erst beim Lauf auf.
 - Ein Bild zeigt vier Stationen nebeneinander, mit Pfeilen von links nach rechts: Programm in höherer Sprache, Compiler, Programm in Maschinensprache, Prozessor. Der Compiler ist gelb hervorgehoben.
-- Ein Satz sagt, dass in Schritt 1 bis 5 zuerst mit der Demo ausprobiert wird, danach erklärt der Text, was der Student gesehen hat, und „Teste dich“ fragt es ab. Eine Liste nennt die sieben Schritte der Lektion, darunter Schritt 6 „Quiz“ und Schritt 7 „Compiler oder Laufzeit?“.
-- Ein gelber Kasten sagt, dass auf der Seite kein Go läuft und die Go-Programme in Schritt 7 mit Go 1.26 geprüft sind.
+- Ein Satz sagt, dass in Schritt 1 bis 5 zuerst mit der Demo ausprobiert wird, danach erklärt der Text, was der Student gesehen hat, und „Teste dich“ fragt es ab. Eine Liste nennt die acht Schritte der Lektion, darunter Schritt 6 „Quiz“, Schritt 7 „Compiler oder Laufzeit?“ und Schritt 8, den Bezug zum Kurstext.
 
 ### Handgriffe
 
@@ -210,7 +209,7 @@ Reiter: quiz
 
 ### Aufbau der Darstellung
 
-- Ein Satz sagt: vier Fragen zu dieser Lektion, nach dem Klick steht darunter, ob die Antwort stimmt und warum.
+- Ein Satz sagt: Nach dem Klick steht darunter, ob die Antwort stimmt und warum.
 - Vier Fragen mit je vier Antworten als Knöpfe A bis D:
   - Frage 1: Was unterscheidet die strukturierte von der frühen imperativen Programmierung? B) Sie ersetzt Sprünge mit GOTO durch Blöcke und Schleifen, richtig.
   - Frage 2: Warum muss der Prozessor bei jedem Befehl neu berechnen, wo der nächste beginnt? A) Weil die Befehle verschieden lang sind, richtig.

@@ -14,7 +14,7 @@ Für alle Schritte gilt:
 - Die Lektion ist der Einstieg in Variablen, Thomas' Beschluss vom 2026-11-15. Sie zeigt nur `var x int = 5` mit Typ und Anfangswert, `x := 5` und die Zuweisung mit `=`. Den Null-Wert, `var` ohne Typ oder ohne Wert, `var ( … )`, die Deklaration mehrerer Variablen in einer Zeile, die doppelte Deklaration mit `:=` und alle übrigen Regeln lehrt erst die Lektion „Variablen“ in Kapitel 5. Fragt der Student danach, nennt die Leiste kurz die Antwort und verweist auf diese Lektion. Was im Hauptspeicher geschieht, zeigt die nächste Lektion „Speichermodell“.
 - Die Deklaration mit Typ und Anfangswert steht in Abschnitt 5.1.1, die kurze Deklaration mit `:=` in Abschnitt 5.1.2, nicht in Kapitel 3 des Kurstexts. Kapitel 3 nennt `:=` nur in einer Fußnote zu Hinweis 3.6. Die Meldung `declared and not used` steht in Abschnitt 5.1.5. Die Konstantendeklaration aus Abschnitt 3.3.3 nimmt die Seite nicht auf.
 - Die Seite verwendet eigene Beispiele, nicht die Listings 3.1 und 3.2 des Kurstexts.
-- Auf der Seite läuft kein Go. Alle Programme, Ausgaben und Meldungen sind mit Go 1.26 nachgeprüft.
+- Auf der Seite läuft kein Go.
 - Welche Aufgaben die Klausur stellt, ist nicht bekannt. Verbindlich sind der Kurstext und Moodle der FernUniversität.
 
 ## Wo wir stehen
@@ -48,8 +48,7 @@ Reiter: worum
 
 - Ein Text sagt, dass der Student sein erstes eigenes Programm schreibt.
 - Darunter steht ein festes Programm zum Einkauf: `hefte := 3`, `preis := 2`, `versand := 4`, `gesamt := 0`, `gesamt = hefte*preis + versand`, `fmt.Println("Gesamtpreis:", gesamt)`. Darunter seine Ausgabe `Gesamtpreis: 10`. Es ist ein eigenes Beispiel der Lektion. Schritt 4 wertet seinen Ausdruck aus.
-- Ein Satz sagt, dass in Schritt 1 bis 6 zuerst mit der Demo ausprobiert wird, danach erklärt der Text, was der Student gesehen hat, und „Teste dich“ fragt es ab. Eine Liste nennt die acht Schritte der Lektion.
-- Ein gelber Kasten sagt, dass auf der Seite kein Go läuft.
+- Ein Satz sagt, dass in Schritt 1 bis 6 zuerst mit der Demo ausprobiert wird, danach erklärt der Text, was der Student gesehen hat, und „Teste dich“ fragt es ab. Eine Liste nennt die neun Schritte der Lektion, Schritt 9 ist der Bezug zum Kurstext.
 
 ### Handgriffe
 
@@ -227,7 +226,7 @@ Reiter: quiz
 
 ### Aufbau der Darstellung
 
-- Ein Satz sagt: vier Fragen zu dieser Lektion, nach dem Klick auf eine Antwort steht darunter, ob sie stimmt und warum.
+- Ein Satz sagt: Nach dem Klick auf eine Antwort steht darunter, ob sie stimmt und warum.
 - Vier Fragen mit je vier Antworten als Knöpfe A bis D:
   - Frage 1: `x := 4`, `x = x + x*2`, `fmt.Println(x)`. A) 16, B) 12, richtig, C) 8, D) Go übersetzt das Programm nicht.
   - Frage 2: Welchen Typ bekommt `n` bei `n := 7.0`? A) `int`, B) `float64`, richtig, C) `string`, D) Go übersetzt die Zeile nicht. Der Punkt macht den Typ `float64`, auch wenn hinter dem Punkt nur eine Null steht.
@@ -287,7 +286,7 @@ Reiter: kurstext
   - 3 Variablen: 3.3.3, Seiten 29–30, 5.1.1, Seiten 114–116, und 5.1.2, Seiten 116–118. Aus 5.1.1 stammt die Deklaration mit Typ und Anfangswert, aus 5.1.2 die kurze Deklaration. Den Null-Wert und die übrigen Formen der Deklaration aus 3.3.3 und 5.1 zeigt erst die Lektion „Variablen“. Die Konstantendeklaration aus 3.3.3 nimmt die Lektion nicht auf.
   - 4 Rechnen und ausgeben: 2.3, Seiten 10–11, Ausdrücke und Zuweisungen, 3.3.5, Seiten 33–35, 3.3.6, Seiten 35–36, und 3.3.7, Seite 36.
   - 5 Bezeichner: 3.3.4, Seiten 30–32.
-  - 6 Fehler finden: 3.3.2 für die öffnende Klammer und ihre Meldung, 5.1.5, Seiten 122–123, für die ungenutzte Variable. Der Kurstext druckt dort den älteren Wortlaut `b declared but not used`, Go 1.26 meldet `declared and not used: b`. Wie man eine Meldung liest und dass die Spalte Bytes zählt, ergänzt die Lektion.
+  - 6 Fehler finden: 3.3.2 für die öffnende Klammer und ihre Meldung, 5.1.5, Seiten 122–123, für die ungenutzte Variable. Der Kurstext druckt dort den älteren Wortlaut `b declared but not used`, Go meldet `declared and not used: b`. Wie man eine Meldung liest und dass die Spalte Bytes zählt, ergänzt die Lektion.
   - 7 Quiz: 3.2 bis 3.3.7.
   - 8 Selbst ausprobieren: 3.3 bis 3.3.7. Ein Rechteck berechnet auch Listing 3.3 in Abschnitt 3.4, dort mit eigenen Funktionen.
 - Unter „Wo das Thema im Kurstext noch vorkommt“: 2.2 mit der Lektion „Speichermodell“, 2.6, Seiten 15–17, Unterprogramme und Funktionen, und 3.4 Funktionen, beide kommen im Mentoriat mit Kapitel 7, 4.1 mit der Lektion „Rechnen mit Ganzzahlen“, 4.2 mit der Lektion „Formatierte Ausgabe mit fmt.Printf“, 5.1 und 5.2 mit den Lektionen „Variablen in Go“ und „Konstanten in Go“.

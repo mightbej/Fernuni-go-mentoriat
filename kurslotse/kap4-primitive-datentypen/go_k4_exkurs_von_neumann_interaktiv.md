@@ -24,7 +24,7 @@ Reiter: worum
 - Die Tabelle hat drei Spalten: den Teil des Datentyps, ein Beispiel für `int8` und das Werk des Rechners, das dafür zuständig ist.
 - Erste Zeile der Tabelle: Der Wertebereich legt fest, welche Werte der Typ kennt. `int8` kennt die ganzen Zahlen von −128 bis 127. Das Speicherwerk hält den Wert als Bitmuster.
 - Zweite Zeile der Tabelle: Die Operationen legen fest, was man mit den Werten tun darf, zum Beispiel addieren, vergleichen oder den Rest einer Division bilden. Das Rechenwerk führt die Operation aus.
-- Unter der Tabelle steht, was die zwei Schritte der Seite zeigen.
+- Unter der Tabelle steht, was die drei Schritte der Seite zeigen; Schritt 3 ist der Bezug zum Kurstext.
 
 ### Handgriffe
 

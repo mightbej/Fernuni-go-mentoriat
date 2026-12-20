@@ -57,7 +57,7 @@ Reiter: worum
 - Der Text sagt: Jede der zwei Funktionen bekommt eine Kopie des Arrays, `swap` muss deshalb ihre geänderte Kopie zurückgeben.
 - Unter „Womit das Programm auskommt“ stehen Links auf die Programmierübung „Sortieren mit Bubble Sort“ in Kapitel 6 und auf die Lektion „Funktionen in Go“, Schritt 2 und 3 zu Parameter und Rückgabe und Schritt 6 zur Kopie mit `kulanz`. Zeiger braucht das Programm noch nicht.
 - Unter „Die fünf Schritte“ steht, dass der Student in Schritt 3 den Ablauf zuerst in der Demo ausprobiert. Danach erklärt der Text, und „Teste dich“ fragt den Inhalt ab. Eine Liste sagt, was die Schritte 1 bis 5 zeigen.
-- Ein gelber Kasten sagt: Die Funktionen machen das Programm lesbarer und nicht schneller. Auf der Seite läuft kein Go.
+- Ein gelber Kasten sagt: Die Funktionen machen das Programm lesbarer und nicht schneller.
 
 ### Handgriffe
 
@@ -120,7 +120,7 @@ Reiter: durchgang
 
 ### Aufbau der Darstellung
 
-- Zuerst, gleich unter der Überschrift des Schritts, „Ausprobieren: der erste Durchgang, Aufruf für Aufruf“ mit einer kurzen Einleitung: Die Demo führt den ersten Durchgang mit den zwei Funktionen aus. Was dabei kopiert wird, erklärt der Text unter der Demo.
+- Zuerst, gleich unter der Überschrift des Schritts, „Ausprobieren: der erste Durchgang, Aufruf für Aufruf“ mit einer kurzen Einleitung: Die Demo führt den ersten Durchgang mit den zwei Funktionen aus.
 - Die Demo zeigt 18 Zeilen als nummerierte Liste auf dunklem Grund: `isGreater` in den Zeilen 1 bis 3, `swap` in den Zeilen 5 bis 8 und `main` mit einer Schleife `for i := 0; i < len(a)-1; i++` in den Zeilen 10 bis 18. Das ist ein einziger Durchgang. Die Zeile, die zuletzt lief, ist hell unterlegt.
 - Darunter stehen drei Knöpfe „nächste Anweisung“, „eine Anweisung zurück“ und „von vorn“, Rahmen mit Variablen, die Ausgabe und ein Kasten mit einem Satz.
 - Jede laufende Funktion hat einen Rahmen. Im Rahmen von `isGreater` und von `swap` steht eine eigene Kopie des Arrays. Grün markiert sind die zwei Elemente des Paars.
@@ -148,7 +148,7 @@ Reiter: ausprobieren
 ### Aufbau der Darstellung
 
 - Der Reiter hieß früher „Das ganze Programm“ und „Selbst ausprobieren“. Die alte Adresse `#programm` führt hierher.
-- Im Editorlotsen steht ein Editor mit dem Knopf „Ausführen“. Auf GitHub Pages ist der Reiter grau. Dort sieht der Student das Programm und seine Ausgabe, festgehalten mit Go 1.26, und einen Satz, wie er die Lektion im Editorlotsen öffnet.
+- Im Editorlotsen steht ein Editor mit dem Knopf „Ausführen“. Auf GitHub Pages ist der Reiter grau. Dort sieht der Student das Programm und seine Ausgabe und einen Satz, wie er die Lektion im Editorlotsen öffnet.
 - Zwei Programme:
   - „Bubble Sort mit Funktionen“: das ganze Programm mit `isGreater`, `swap` und `main` mit zwei Schleifen. Die Laufvariable der äußeren Schleife heißt `durchgang`. Die Ausgabe: `Start: [42 7 19 88 3 25 71 14 60 9]`, neun Zeilen „Nach Durchgang 1“ bis „Nach Durchgang 9“ und `Sortiert: [3 7 9 14 19 25 42 60 71 88]`. Nach Durchgang 7 ist das Array sortiert, die Durchgänge 8 und 9 tauschen nichts mehr.
   - „Ohne die Zuweisung“: das gleiche Programm, aber mit `swap(a, i)` ohne `a =` und ohne die Ausgabe je Durchgang. Die Ausgabe: `Start: [42 7 19 88 3 25 71 14 60 9]` und `Sortiert: [42 7 19 88 3 25 71 14 60 9]`. Das Array bleibt unsortiert, Go meldet nichts.

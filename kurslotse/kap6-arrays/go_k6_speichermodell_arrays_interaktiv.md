@@ -14,11 +14,11 @@ Für alle Schritte gilt:
 - `int16` belegt 2 Zellen, `int32` 4 Zellen, `byte` 1 Zelle, `int` 8 Zellen. `byte` ist ein anderer Name für `uint8`.
 - Die Lektion nimmt `int16` statt `int`, damit ein ganzes Array in die Darstellung passt. Die Lektion „Arrays in Go“ arbeitet mit Punktzahlen vom Typ `int`, dort belegt jedes Element 8 Zellen.
 - Das Modell vereinfacht. Die Adressen sind erfunden. In Go ordnet der Compiler jedem Namen beim Übersetzen einen Typ und eine Adresse zu. Ein Wert aus mehreren Zellen steht im Modell so, dass die vorderen Bits in der Zelle mit der kleineren Adresse stehen. Ein echter Rechner mit Intel- oder AMD-Prozessor legt die Zellen in umgekehrter Reihenfolge ab. Das steht nicht auf der Seite und nicht im Kurstext.
-- Die Rechnung mit Adressen steht nicht im Kurstext. Sie ist eine Ergänzung des Mentors, die Seite sagt das. Im Kurstext steht zu Arrays im Speicher nur eine Fußnote in Kapitel 6: Die Länge eines Arrays ist nicht sein Speicherplatz. Zellen, Adressen und die Namenstabelle im Modell kommen in Kapitel 6 des Kurstexts nicht vor.
+- Die Rechnung mit Adressen steht nicht im Kurstext. Die Seite sagt das. Im Kurstext steht zu Arrays im Speicher nur eine Fußnote in Kapitel 6: Die Länge eines Arrays ist nicht sein Speicherplatz. Zellen, Adressen und die Namenstabelle im Modell kommen in Kapitel 6 des Kurstexts nicht vor.
 - Die Lektion setzt das Modell aus der Lektion „Speichermodell: Name, Typ und Adresse“ zu Kapitel 4 voraus, dazu aus der Lektion „Arrays in Go“ den Array-Typ, den Index ab 0 und `len`. Slices behandelt die Lektion nicht.
 - Jeder Schritt 1 bis 4 hat drei Teile: zuerst „Ausprobieren“ mit der Demo und einer kurzen Einleitung, dann die Unterweisung, die erklärt, was die Demo gezeigt hat, zuletzt den blauen Kasten „Teste dich“ mit Fragen und aufklappbarer Auflösung.
 - Die Abschnitte des Kurstexts nennt die Seite nur im Reiter „Bezug zum Kurstext“, nicht im Text der Schritte.
-- Auf der Seite läuft kein Go. Der Browser stellt nach, was das Programm tut. In den Schritten 1 bis 4 kann der Student keinen eigenen Code eingeben. Alle Programme, Ausgaben und Meldungen sind mit Go 1.26 nachgeprüft.
+- Auf der Seite läuft kein Go. Der Browser stellt nach, was das Programm tut. In den Schritten 1 bis 4 kann der Student keinen eigenen Code eingeben.
 - Welche Aufgaben die Klausur stellt, ist nicht bekannt. Verbindlich sind der Kurstext und Moodle der FernUniversität.
 
 ## Wo wir stehen
@@ -52,8 +52,8 @@ Reiter: worum
 - Der Text stellt die Frage der Lektion: Wie findet der Rechner das Element `a[2]`?
 - Ein Absatz erinnert an das Modell mit Zellen, Adressen und der Namenstabelle im Modell, mit dem Satz, dass es die Tabelle so nicht gibt.
 - Ein Satz sagt, warum die Lektion `int16` statt `int` nimmt.
-- Unter „Wie die Lektion vorgeht“ sagt ein Satz, dass in Schritt 1 bis 4 zuerst ausprobiert wird, danach erklärt der Text, was zu sehen war, und „Teste dich“ fragt es ab. Eine Liste nennt die sechs Schritte.
-- Ein gelber Kasten sagt, dass das Modell vereinfacht, dass die Rechnung mit Adressen eine Ergänzung des Mentors ist und nicht im Kurstext steht und dass auf der Seite kein Go läuft.
+- Unter „Wie die Lektion vorgeht“ sagt ein Satz, dass in Schritt 1 bis 4 zuerst ausprobiert wird, danach erklärt der Text, was zu sehen war, und „Teste dich“ fragt es ab. Eine Liste nennt die sieben Schritte, Schritt 7 ist der Bezug zum Kurstext.
+- Ein gelber Kasten sagt, dass das Modell vereinfacht und dass die Rechnung mit Adressen nicht im Kurstext steht.
 
 ### Handgriffe
 
@@ -196,7 +196,7 @@ Reiter: quiz
 
 ### Aufbau der Darstellung
 
-- Ein Satz sagt: fünf Fragen zu dieser Lektion, nach dem Klick auf eine Antwort steht darunter, ob sie stimmt und warum.
+- Ein Satz sagt: Nach dem Klick auf eine Antwort steht darunter, ob sie stimmt und warum.
 - Fünf Fragen mit je vier Antworten als Knöpfe A bis D: wie viele Zellen und Zeilen in der Namenstabelle `var w [6]int16` braucht; an welcher Adresse `w[4]` beginnt, wenn `w` an der Adresse 120 beginnt; warum das erste Element den Index 0 hat; was im Programm aus Schritt 3 mit `i := 6` in Zeile 5 geschieht; ob der Zugriff auf `a[499]` länger dauert als auf `a[0]`.
 - Nach dem Klick wird die richtige Antwort grün, eine falsch gewählte rot. Darunter steht die Begründung. Eine Antwort lässt sich nicht ändern, bis die Seite neu geladen wird.
 
@@ -243,7 +243,7 @@ Reiter: kurstext
 
 ### Aufbau der Darstellung
 
-- Ein Satz sagt, dass die Lektion zu Kapitel 6 und Abschnitt 6.1 gehört. Ein zweiter sagt, dass im Kurstext zu Arrays im Speicher nur eine Fußnote steht und die Rechnung mit Adressen eine Ergänzung des Mentors ist.
+- Ein Satz sagt, dass die Lektion zu Kapitel 6 und Abschnitt 6.1 gehört. Ein zweiter sagt, dass im Kurstext zu Arrays im Speicher nur eine Fußnote steht.
 - Eine Tabelle hat je Schritt eine Zeile. Die Spalten: Schritt, Abschnitt im Kurstext mit gedruckten Seiten, was aus dem Kurstext stammt, was nicht im Kurstext steht.
 - Aus dem Kurstext stammen: das Array als Folge von Elementen desselben Typs unter einem Namen, der Array-Typ mit Länge und Element-Typ und der Null-Wert der Elemente (Kapitel 6, Seiten 151–154); der Index ab 0, der Zugriff mit Index und die Meldungen bei ungültigem Index, beim Übersetzen für einen konstanten Index und zur Laufzeit für einen Index aus einer Variable (6.1, Seiten 154–155); die Größe von `int16`, `int32` und `byte` in Bit (4.3.4, Seite 63).
 - Nicht im Kurstext stehen: Zellen mit Adressen, die Namenstabelle im Modell, dass die Elemente lückenlos hintereinander liegen, die Zahl der Zellen eines Arrays, die Rechnung für die Adresse eines Elements, die Adresse ohne Prüfung, das Programm Zeile für Zeile, alle Fragen und Programme.

@@ -17,7 +17,7 @@ Für alle Schritte gilt:
 - Zeiger als Rückgabe, die Lebenszeit einer Variable und `new` stehen nicht mehr in dieser Lektion. Dafür gibt es die eigene Lektion „Zeiger als Rückgabe, Lebenszeit und new“, mit Link unter „Nächste Schritte“ in Schritt 7. Die alten Adressen `#rueckgabe`, `#lebenszeit` und `#new` führen auf Schritt 7.
 - Jeder Schritt 1 bis 5 hat drei Teile: zuerst „Ausprobieren“ mit der Demo und einer kurzen Einleitung, dann die Unterweisung, die erklärt, was die Demo gezeigt hat, zuletzt der blaue Kasten „Teste dich“ mit zwei oder drei Fragen und aufklappbarer Auflösung. Die Fragen nehmen andere Werte als Unterweisung und Demo.
 - Die Programme verwenden Arrays und keine Slices.
-- Auf der Seite läuft kein Go. Der Browser stellt nach, was das Programm tut. Alle Programme, Ausgaben und Meldungen sind mit Go 1.26 nachgeprüft. Die Demos zeigen Meldungen ohne Zeilen- und Spaltennummer und lassen `package main` und `import "fmt"` weg.
+- Auf der Seite läuft kein Go. Der Browser stellt nach, was das Programm tut. Die Demos zeigen Meldungen ohne Zeilen- und Spaltennummer und lassen `package main` und `import "fmt"` weg.
 - Welche Aufgaben die Klausur stellt, ist nicht bekannt. Verbindlich sind der Kurstext und Moodle der FernUniversität.
 
 ## Wo wir stehen
@@ -53,7 +53,6 @@ Reiter: worum
 - Ein Wert, der die Adresse einer Variable ist, heißt Zeiger, englisch pointer.
 - Unter „Ein Zeichen, das du schon benutzt hast“: Im Zahlenraten stand `fmt.Scan(&geratenZahl)`. `&geratenZahl` ist die Adresse der Variable. `fmt.Scan` bekommt die Adresse und legt die Eingabe in der Variable ab. Mit dem Wert allein ginge das nicht, denn der käme als Kopie an.
 - Eine Liste nennt die sieben Schritte der Lektion. Ein Satz davor sagt, dass in Schritt 1 bis 5 zuerst ausprobiert wird, danach erklärt der Text, was zu sehen war, und „Teste dich“ fragt es ab.
-- Ein gelber Kasten sagt, dass auf der Seite kein Go läuft.
 
 ### Handgriffe
 
@@ -199,7 +198,7 @@ Reiter: quiz
 
 ### Aufbau der Darstellung
 
-- Ein Satz sagt: fünf Fragen zu dieser Lektion, nach dem Klick auf eine Antwort steht darunter, ob sie stimmt und warum.
+- Ein Satz sagt: Nach dem Klick auf eine Antwort steht darunter, ob sie stimmt und warum.
 - Fünf Fragen mit je vier Antworten als Knöpfe A bis D:
   - Frage 1: `a := 3`, `b := a`, `p := &a`, `*p = 8`, `fmt.Println(a, b)`. A) `8 8`, B) `8 3`, richtig, C) `3 3`, D) `3 8`.
   - Frage 2: `wert` hat den Typ `float64`, der Aufruf heißt `halbiere(&wert)`. Welche Deklaration passt? A) `func halbiere(p float64)`, B) `func halbiere(p *float64)`, richtig, C) `func halbiere(p &float64)`, D) `func halbiere(*p float64)`.

@@ -25,7 +25,7 @@ Reiter: worum
 - Zu sehen sind zwei Karten. Die erste beschreibt das Vorgehen in vier Punkten: aufschreiben, was wir wollen, die Spezifikation in die Entwicklungsabteilung geben, spielen und prüfen, das Fehlende auf der nächsten Stufe festlegen.
 - Die zweite Karte „Die sechs Stufen“ ist eine Tabelle mit drei Spalten: Stufe, was am Spiel davor nicht gefallen hat, was die Stufe festlegt.
 - Die sechs Stufen: 1 Spielidee, 2 Zahlenbereich 1 bis 100, 3 höchstens 7 Versuche, 4 mehrere Runden und eine Wertung, 5 jeder Schritt des Ablaufs, 6 alles in Go.
-- Unter der Tabelle steht, dass das Spiel die Anweisungen aus Kapitel 5 des Kurstexts braucht und dass der letzte Reiter jede Anweisung einem Abschnitt zuordnet.
+- Unter der Tabelle steht, dass das Spiel die Anweisungen aus Kapitel 5 des Kurstexts und die Typkonvertierung aus Abschnitt 4.7 braucht und dass der letzte Reiter jede Anweisung einem Abschnitt zuordnet.
 
 ### Handgriffe
 
@@ -164,7 +164,7 @@ Reiter: programm
 - Der grüne Kasten legt fest: Der Ablauf aus Stufe 5 wird in Go geschrieben. Der Go-Compiler entscheidet nichts für uns.
 - Die Tabelle „Vom Ablauf zum Programm“ hat zwei Spalten: Schritt im Ablauf und Anweisung in Go. Sie hat neun Zeilen. Die Abschnitte des Kurstexts dazu stehen im Reiter „Bezug zum Kurstext“.
 - Die Zuordnung: Grenzen zu `const ( MAX_VERSUCHE = 7 … )`. Drei Werte über alle Runden zu `var ( … )` außerhalb von `main`. Wiederholung je Runde zu `for { … }`. Zufallszahl zu `zielZahl := rand.Intn(…)`. Schleife der Tipps zu `for versuchsZaehler < MAX_VERSUCHE { … }`. Vergleich zu `if … else if … else`. Verlassen der Schleife zu `break`. Durchschnitt zu `float64(gesamtVersuche) / float64(anzahlSiege)`. Wertung zu `switch { case durchschnitt <= 3.0: … }`.
-- Diese Stufe hat keine Spezifikation zum Kopieren. Das ganze Go-Programm steht auf der Seite „Programmierübung: Zahlenraten mit Statistik“, der Link steht unter der Tabelle.
+- Diese Stufe hat keine Spezifikation zum Kopieren. Das ganze Go-Programm steht auf der Seite „Programmierübung: Zahlenraten mit Statistik“, der Link steht unter „Nächste Schritte“.
 - Die zweite Karte „Was wir gesehen haben“ fasst zusammen: Auf jeder Stufe fiel eine Entscheidung, die vorher offen war. Das Go-Programm ist die Spezifikation, die nichts mehr offen lässt. Ein Satz verlinkt die Lektion „Binäre Suche in einem Verbund-Array“, dort kommt das Halbieren aus Stufe 3 wieder vor.
 - Am Ende steht ein Link zur Übung „Sortieren mit Bubble Sort“ in Kapitel 6.
 - Am Ende des Schritts unter „Nächste Schritte“ steht ein Link auf die Programmierübung „Zahlenraten mit Statistik“.

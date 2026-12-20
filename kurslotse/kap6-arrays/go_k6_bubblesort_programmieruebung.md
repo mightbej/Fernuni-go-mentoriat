@@ -12,7 +12,7 @@ Für alle Schritte gilt:
 - Ein Durchgang geht einmal von links nach rechts durch das Array. Danach steht der größte Wert des durchlaufenen Teils an dessen Ende.
 - Auf der Seite heißt es „Durchgang“. Im Englischen heißt das „pass“. Auch der Kurstext schreibt in Abschnitt 8.4.2 „Durchgang“.
 - Das Programm kommt ohne Funktionen aus. Es steht ganz in `main`.
-- Auf der Seite läuft kein Go. Die Demos stellen den Lauf im Browser nach. Alle Programme und Ausgaben sind mit Go 1.26 nachgeprüft. Ausführen und ändern lässt sich das Programm nur in Schritt 5, „Selbst ausprobieren“, wenn der Editorlotse die Lektion ausliefert.
+- Auf der Seite läuft kein Go. Die Demos stellen den Lauf im Browser nach. Ausführen und ändern lässt sich das Programm nur in Schritt 5, „Selbst ausprobieren“, wenn der Editorlotse die Lektion ausliefert.
 - Schritt 1 bis 4 enden mit einem blauen Kasten „Teste dich“ mit zwei oder drei Fragen. Unter jeder Frage steht eine aufklappbare „Auflösung“. Die Antwort ist verdeckt, bis der Student sie aufklappt. In Schritt 2 und 4 steht der Kasten hinter der Demo.
 - Die Lektionen, auf die die Seite verweist: „Arrays in Go“ zu Kapitel 6, „Die for-Anweisung mit for-Klausel“, „Die if-Anweisung“ und „Zuweisungen“ zu Kapitel 5.
 - Welche Aufgaben die Klausur stellt, ist nicht bekannt. Verbindlich sind der Kurstext und Moodle der FernUniversität.
@@ -51,8 +51,7 @@ Reiter: worum
 - Ein Codeblock zeigt das Array unsortiert und sortiert.
 - Der Teil „Die Idee von Bubble Sort“ nennt den einen Handgriff und das Bild der Luftblase: Ein großer Wert steigt Tausch für Tausch nach hinten auf.
 - Der Teil „Womit das Programm auskommt“ nennt vier Lektionen mit Links: „Arrays in Go“, „Die for-Anweisung mit for-Klausel“, „Die if-Anweisung“ und „Zuweisungen“ mit Schritt 4 zur Tupel-Zuweisung. Funktionen braucht das Programm nicht, sie kommen in Kapitel 7.
-- Ein Satz sagt, dass in Schritt 2 und 4 zuerst mit der Demo ausprobiert wird, danach erklärt der Text das Programm, und „Teste dich“ fragt es ab. Eine Liste sagt, was die Schritte 1 bis 5 zeigen.
-- Ein gelber Kasten sagt, dass auf der Seite kein Go läuft und sich das Programm in Schritt 5 im Editorlotsen ausführen lässt.
+- Ein Satz sagt, dass in Schritt 2 und 4 zuerst mit der Demo ausprobiert wird, danach erklärt der Text das Programm, und „Teste dich“ fragt es ab. Eine Liste sagt, was die Schritte 1 bis 6 zeigen; Schritt 6 ist der Bezug zum Kurstext.
 
 ### Handgriffe
 
@@ -95,7 +94,7 @@ Reiter: durchgang
 
 ### Aufbau der Darstellung
 
-- Zuerst, gleich unter der Überschrift des Schritts, „Ausprobieren: der erste Durchgang“ mit einer kurzen Einleitung: Die Demo zeigt den ersten Durchgang. Wie das Programm aufgebaut ist, erklärt der Text unter der Demo. Die Demo zeigt das Programm als nummerierte Liste mit acht Zeilen auf dunklem Grund. Die Zeile, die zuletzt lief, ist hell unterlegt: Zeile 4 mit `if`, wenn nicht getauscht wurde, Zeile 5 mit dem Tausch, wenn getauscht wurde.
+- Zuerst, gleich unter der Überschrift des Schritts, „Ausprobieren: der erste Durchgang“ mit einer kurzen Einleitung: Die Demo zeigt den ersten Durchgang. Die Demo zeigt das Programm als nummerierte Liste mit acht Zeilen auf dunklem Grund. Die Zeile, die zuletzt lief, ist hell unterlegt: Zeile 4 mit `if`, wenn nicht getauscht wurde, Zeile 5 mit dem Tausch, wenn getauscht wurde.
 - Darunter stehen vier Knöpfe: „nächster Vergleich“, „ein Vergleich zurück“, „Durchgang zu Ende“ und „von vorn“.
 - Das Array steht als Reihe von zehn Kästen da, über jedem Kasten sein Index.
 - Farben: Gelb sind zwei Nachbarn, die verglichen und nicht getauscht wurden. Rot sind zwei Nachbarn, die getauscht wurden. Grün ist ein Wert, der an seinem Platz steht.
@@ -151,14 +150,14 @@ Reiter: schleifen
 
 ### Aufbau der Darstellung
 
-- Zuerst, gleich unter der Überschrift des Schritts, „Ausprobieren: das ganze Sortieren“ mit einer kurzen Einleitung: Die Demo sortiert das ganze Array mit zwei verschachtelten Schleifen. Wie sie zusammenspielen, erklärt der Text unter der Demo. Die Demo ist gebaut wie in Schritt 2, mit dem Programm aus zehn Zeilen und allen neun Durchgängen. Dazu kommt ein dunkles Feld mit der Ausgabe des Programms.
+- Zuerst, gleich unter der Überschrift des Schritts, „Ausprobieren: das ganze Sortieren“ mit einer kurzen Einleitung: Die Demo sortiert das ganze Array mit zwei verschachtelten Schleifen. Die Demo ist gebaut wie in Schritt 2, mit dem Programm aus zehn Zeilen und allen neun Durchgängen. Dazu kommt ein dunkles Feld mit der Ausgabe des Programms.
 - Die hell unterlegte Zeile ist Zeile 5 mit `if`, wenn nicht getauscht wurde, und Zeile 6 mit dem Tausch, wenn getauscht wurde.
 - Die Demo hat 45 Vergleiche und 23 Tausche. Je Durchgang sind es 8, 5, 3, 3, 2, 1, 1, 0 und 0 Tausche.
 - Die Ausgabe am Ende: Nach Durchgang 1 `[7 19 42 3 25 71 14 60 9 88]`. Nach Durchgang 2 `[7 19 3 25 42 14 60 9 71 88]`. Nach Durchgang 3 `[7 3 19 25 14 42 9 60 71 88]`. Nach Durchgang 4 `[3 7 19 14 25 9 42 60 71 88]`. Nach Durchgang 5 `[3 7 14 19 9 25 42 60 71 88]`. Nach Durchgang 6 `[3 7 14 9 19 25 42 60 71 88]`. Nach Durchgang 7 `[3 7 9 14 19 25 42 60 71 88]`. Durchgang 8 und 9 ändern nichts mehr.
 - Nach der Demo unter „Das Programm mit zwei Schleifen“: Ein Codeblock zeigt die zwei Schleifen: außen `for durchgang := 0; durchgang < len(a)-1; durchgang++`, innen `for i := 0; i < len(a)-1-durchgang; i++`, nach der inneren Schleife `fmt.Printf("Nach Durchgang %d: %v\n", durchgang+1, a)`.
 - Die äußere Schleife läuft bei zehn Elementen neunmal. Die innere Schleife ist der Durchgang aus Schritt 2. `durchgang` zählt ab 0, die Ausgabe zählt mit `durchgang+1` ab 1.
 - Der Teil „Wie viel Arbeit das ist“ steht hinter dem Programm: 9 + 8 + … + 1 = 45 Vergleiche. Für n Elemente sind es n · (n − 1) / 2. Bei doppelt so vielen Elementen sind es etwa viermal so viele Vergleiche. Ein Link führt zum Exkurs zur Laufzeit.
-- Hinter der Demo der blaue Kasten „Teste dich“ mit drei Fragen: Ein Array mit zehn Elementen braucht höchstens neun Durchgänge. Mit `durchgang` gleich 2 läuft die innere Schleife siebenmal. Ein Array mit fünf Elementen braucht 4 + 3 + 2 + 1 = 10 Vergleiche.
+- Hinter der Demo der blaue Kasten „Teste dich“ mit drei Fragen: Ein Array mit 25 Elementen braucht höchstens 24 Durchgänge. Mit `durchgang` gleich 2 läuft die innere Schleife siebenmal. Ein Array mit fünf Elementen braucht 4 + 3 + 2 + 1 = 10 Vergleiche.
 
 ### Handgriffe
 
@@ -186,7 +185,7 @@ Früher hatte die Seite zusätzlich den Reiter „Das ganze Programm“ mit dem 
 - Der Teil „Was beim Programm mit Zufallswerten anders ist“: `var a [10]int` legt zehn Elemente mit dem Wert 0 an. `for i := range a { a[i] = rand.Intn(100) + 1 }` füllt das Array. `rand.Intn(100)` liefert eine Zufallszahl von 0 bis 99, mit `+ 1` wird daraus 1 bis 100. Die Zahl der Vergleiche bleibt 45, die Zahl der Tausche hängt von den Werten ab. Für die festen Werte sind es 23.
 - Der Teil „Zum Weiterdenken“ stellt drei Aufgaben ohne Lösung: früher aufhören, wenn nichts mehr getauscht wird. Absteigend sortieren. Die Länge auf 20 ändern.
 - Fragt der Student nach einer dieser drei Aufgaben, bekommt er einen Hinweis auf den Weg und nicht das fertige Programm. Hinweise: Für das frühe Aufhören merkt sich das Programm in einer Variable vom Typ `bool`, ob ein Durchgang getauscht hat. Für absteigend dreht sich der Vergleich um. Für die Länge 20 ändert sich nur die Zahl im Typ, weil überall sonst `len(a)` steht.
-- Darunter der Kasten zum Ausprobieren. Im Editorlotsen steht ein Editor mit dem Knopf „Ausführen“. Auf GitHub Pages ist der Reiter grau. Dort sieht der Student das gewählte Programm und seine Ausgabe, festgehalten mit Go 1.26.1, einen Satz, wie er die Lektion im Editorlotsen öffnet, und den Knopf „Dieses Programm kopieren“.
+- Darunter der Kasten zum Ausprobieren. Im Editorlotsen steht ein Editor mit dem Knopf „Ausführen“. Auf GitHub Pages ist der Reiter grau. Dort sieht der Student das gewählte Programm und seine Ausgabe, einen Satz, wie er die Lektion im Editorlotsen öffnet, und den Knopf „Dieses Programm kopieren“.
 - Zwei Programme zur Wahl: „Feste Werte“ mit 18 Zeilen und „Zufallswerte“ mit 24 Zeilen.
 - Die Ausgabe von „Feste Werte“: `Unsortiert:`, die neun Zeilen `Nach Durchgang …` wie in Schritt 4 und `Sortiert: [3 7 9 14 19 25 42 60 71 88]`.
 - Der Stand der Demo sagt, welches Programm gewählt ist, ob der Student es geändert hat und was der letzte Lauf ausgegeben oder gemeldet hat. Die Programmzeilen sind das Programm im Editor.

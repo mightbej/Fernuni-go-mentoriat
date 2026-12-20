@@ -13,7 +13,7 @@ Für alle Schritte gilt:
 - Die Seite rät wie der Kurstext, Schleifen möglichst ohne `break` zu schreiben. `break` ist in Ordnung, wenn nach dem Grund für den Abbruch noch Anweisungen im Rumpf folgen. Dann gehört ein Kommentar an den Anfang der Schleife.
 - Jeder Schritt 1 bis 5 hat drei Teile. Seit dem Umbau vom 2026-12-09 steht in Schritt 1 bis 3 und 5 zuerst „Ausprobieren“ mit der Demo und einer kurzen Einleitung, dann die Unterweisung. Schritt 4 hat statt einer Demo drei feste Programme mit Auflösung. Zuletzt steht der blaue Kasten „Teste dich“ mit zwei Fragen und aufklappbarer Auflösung. Die Fragen nehmen andere Werte als Unterweisung und Demo.
 - Die Programme verwenden nur, was bis zu dieser Lektion eingeführt ist: Variablen, if, switch, beide Formen von for und break. Sie lesen keine Eingaben.
-- Auf der Seite läuft kein Go. Der Browser rechnet. Alle Programme, Ausgaben und Meldungen sind mit Go 1.26 nachgeprüft. Die Demos zeigen Meldungen des Compilers ohne Zeilen- und Spaltennummer.
+- Auf der Seite läuft kein Go. Der Browser rechnet. Die Demos zeigen Meldungen des Compilers ohne Zeilen- und Spaltennummer.
 - Welche Aufgaben die Klausur stellt, ist nicht bekannt. Verbindlich sind der Kurstext und Moodle der FernUniversität.
 
 ## Wo wir stehen
@@ -49,8 +49,7 @@ Reiter: worum
 
 - Zu sehen ist eine Karte mit Text. Eine Demo gibt es hier nicht.
 - Der Text sagt: Eine Schleife endet, wenn ihre Bedingung `false` ergibt, und Go prüft die Bedingung nur vor jedem Schleifendurchlauf. Stellt ein Programm erst mitten im Rumpf fest, dass Weitermachen keinen Sinn hat, verlässt `break` die Schleife sofort. Am Ende berechnet der Student Fakultäten, bis das Ergebnis nicht mehr in den Typ passt.
-- Unter „Wie die Lektion vorgeht“ sagt ein Satz, dass in jedem Schritt mit Demo zuerst ausprobiert wird, danach erklärt der Text, was der Student gesehen hat, und „Teste dich“ fragt es ab. Darunter nennt eine Liste die sieben Schritte der Lektion.
-- Ein gelber Kasten sagt, dass auf der Seite kein Go läuft.
+- Unter „Wie die Lektion vorgeht“ sagt ein Satz, dass in jedem Schritt mit Demo zuerst ausprobiert wird, danach erklärt der Text, was der Student gesehen hat, und „Teste dich“ fragt es ab. Darunter nennt eine Liste die acht Schritte der Lektion, Schritt 8 ist der Bezug zum Kurstext.
 
 ### Handgriffe
 
@@ -128,7 +127,7 @@ Reiter: fallstricke
 - „break in einer switch-Anweisung“: Die Schleife soll bei 3 enden, `break` steht aber in `case i == 3:` einer switch-Anweisung. Ausgabe 1, 2, Abbruch, 3, 4, 5. Mit einer if-Anweisung statt switch gibt das Programm 1, 2, Abbruch aus.
 - „Ein break, das nie an die Reihe kommt“: `n := 1`, `for {` mit `if n == 10 { break }` und `n += 2`. `n` ist immer ungerade, die Schleife endet nicht von selbst und gibt nichts aus. Mit `n >= 10` endet sie bei 11.
 - „Code nach break“: Eine Ausgabe steht hinter `break` im Block. Sie kommt nie an die Reihe, das Programm gibt nur 1 aus. Go übersetzt das ohne Meldung.
-- Teste dich: `n += 4` mit `n == 10` endet nie. `fmt.Println("Stopp")` hinter `break` erscheint nie.
+- Teste dich: `n += 4` mit `n == 10` endet nie. In zwei geschachtelten Schleifen verlässt `break` bei `j == 2` nur die innere, Ausgabe `1 1` und `2 1`.
 
 ### Handgriffe
 

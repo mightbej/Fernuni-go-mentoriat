@@ -6,7 +6,7 @@ Die Seite hat sieben Reiter. Sichtbar ist immer nur ein Schritt.
 
 Für alle Schritte gilt:
 
-- Ausgaben und Meldungen des Compilers stammen aus Läufen mit Go 1.26 und stehen fest auf der Seite.
+- Ausgaben und Meldungen des Compilers stehen fest auf der Seite.
 - Auf der Seite läuft kein Go. Der Student kann keinen eigenen Code eingeben und kein Programm starten. Was sich einstellen lässt, steht unter „Handgriffe“.
 - Jede Demo behält ihren Stand, wenn der Student den Reiter wechselt.
 - Eine Deklaration erzeugt eine Variable, gibt ihr einen Typ und einen Anfangswert und verbindet sie mit einem neuen Bezeichner. Der Anfangswert heißt Initialwert.
@@ -25,8 +25,7 @@ Reiter: worum
 - Oben steht, was eine Deklaration tut: erzeugen, belegen, benennen.
 - Der Codeblock zeigt die zwei Schreibweisen: `var foo int = 42` und `foo := 42`. In einem Programm steht nur eine der zwei Zeilen. Stünden beide untereinander, meldete der Compiler einen Fehler, weil `foo` dann zweimal deklariert wäre.
 - Eine Liste nennt drei frühere Stellen des Kurstexts: Abschnitt 2.2 mit Variable, Wert, Typ und Speicherplatz, Abschnitt 3.3.3 mit `var tempC float64` aus Listing 3.2, Kapitel 4 mit den Typen.
-- Eine zweite Liste sagt, was die fünf Schritte der Seite zeigen.
-- Ein gelber Kasten sagt, dass die Programme der Seite mit Go 1.26 ausgeführt sind.
+- Eine zweite Liste sagt, was die sechs Schritte der Seite zeigen; Schritt 6 ist der Bezug zum Kurstext.
 
 ### Handgriffe
 
@@ -186,7 +185,7 @@ Reiter: ungenutzt
 - Programm „b ist global“, acht Zeilen: Zeile 1 ist `var b int` außerhalb der Funktion, Zeile 4 ist `var a int`. Go übersetzt. Die Ausgabe ist 5. Dieses Programm steht nicht im Kurstext. Im Kurstext steht nur, dass globale Variablen ungenutzt bleiben dürfen und dass man das nicht ausnutzen soll.
 - `a` ist in allen Programmen in Ordnung, weil `b = a * 100` und `fmt.Println(a)` den Wert von `a` lesen.
 - Unter der Demo stehen drei Teile: „Warum Go so streng ist“, „Der leere Bezeichner _“ mit `_ = b` und `_, _ = a, b`, und „Globale Variablen“.
-- Ein gelber Kasten sagt: Im Kurstext steht die Meldung als `b declared but not used`, Go 1.26 schreibt `declared and not used: b`. Gemeint ist das Gleiche.
+- Ein gelber Kasten sagt: Im Kurstext steht die Meldung als `b declared but not used`, Go schreibt `declared and not used: b`. Gemeint ist das Gleiche.
 - Am Ende des Schritts unter „Nächste Schritte“ steht ein Link zum Selbsttest. Welche Fragen der Selbsttest stellt, steht auf dieser Seite nicht.
 
 ### Handgriffe
@@ -214,7 +213,7 @@ Reiter: kurstext
   - 5 Ungenutzte Variablen, 5.1.5, Seiten 122–123: Die Meldung zur ungenutzten Variable und der leere Bezeichner als Ausweg stammen aus dem Kurstext. Das Programm mit der globalen Variable b ist ein eigenes Beispiel.
 - Unter „Wo das Thema im Kurstext noch vorkommt“ stehen diese Abschnitte:
   - Abschnitt 2.4, Seiten 11–12, Deklaration: Eine Deklaration stellt Speicherplatz bereit, der über den Namen der Variable angesprochen wird. Lektion: Variablen, Typen und Speicher, Schritt 4.
-  - Abschnitt 3.3.3, Seiten 29–30, die erste Deklaration: var tempC float64 in Listing 3.2, mit dem Null-Wert 0. Eine Lektion zu diesem Abschnitt gibt es nicht.
+  - Abschnitt 3.3.3, Seiten 29–30, die erste Deklaration: var tempC float64 in Listing 3.2, mit dem Null-Wert 0. Lektion: „Das erste eigene Programm“, Schritt 3.
   - Abschnitt 3.3.4, Seiten 30–32, Bezeichner: Welche Namen eine Variable haben darf. Lektion: Bezeichner und Schlüsselwörter in Go.
   - Abschnitt 3.4, Seiten 37–41, Gültigkeitsbereich: Lektion: Fehlersuche: drei Go-Programme mit mehreren Fehlern, Schritt 1.
 

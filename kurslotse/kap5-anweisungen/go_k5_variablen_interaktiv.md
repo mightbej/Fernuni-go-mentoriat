@@ -13,8 +13,8 @@ Für alle Schritte gilt:
 - Die Unterweisung steht nach Thomas' Regel vom 2026-11-16 Satz für Satz in eigenen Zeilen, ebenso die Erklärungen in den Demos.
 - Die Programme kommen ohne `if` und ohne Schleife aus. Beides kommt erst ab Lektion 4 zu Kapitel 5.
 - Jeder Schritt 1 bis 5 hat drei Teile: seit dem Umbau vom 2026-12-09 zuerst „Ausprobieren“ mit der Demo und einer kurzen Einleitung, dann die Unterweisung, zuletzt der blaue Kasten „Teste dich“ mit zwei Fragen, in Schritt 3 mit drei, und aufklappbarer Auflösung. Die Fragen nehmen andere Werte als Unterweisung und Demo.
-- Die Meldung zur ungenutzten Variable steht im Kurstext als `b declared but not used`. Go 1.26 schreibt `declared and not used: b`. Gemeint ist das Gleiche.
-- Auf der Seite läuft kein Go. Alle Programme, Ausgaben und Meldungen sind mit Go 1.26 nachgeprüft.
+- Die Meldung zur ungenutzten Variable steht im Kurstext als `b declared but not used`. Go schreibt `declared and not used: b`. Gemeint ist das Gleiche.
+- Auf der Seite läuft kein Go.
 - Welche Aufgaben die Klausur stellt, ist nicht bekannt. Verbindlich sind der Kurstext und Moodle der FernUniversität.
 
 ## Wo wir stehen
@@ -52,8 +52,7 @@ Reiter: worum
 - Der Text nennt, was aus dem Einstieg bekannt ist (`var x int = 5`, `x := 5`, `x = 7`), und dass die Lektion „Speichermodell“ gezeigt hat, was dabei im Rechner geschieht.
 - Eine Liste nennt die drei Aufgaben der Deklaration im Modell: erzeugen (Zellen reservieren), belegen (Initialwert als Bitmuster in die Zellen), benennen (neue Zeile in der Namenstabelle).
 - Ein gelber Kasten sagt, dass die Namenstabelle nur ein Modell für die Arbeit des Compilers ist.
-- Unter „Wie die Lektion vorgeht“ sagt ein Satz, dass in jedem Schritt mit Demo zuerst ausprobiert wird, danach erklärt der Text, was der Student gesehen hat, und „Teste dich“ fragt es ab. Darunter nennt eine Liste die sieben Schritte der Lektion. Zu Schritt 7 steht dort: vier Programme, die einen Preis mit Rabatt berechnen.
-- Ein gelber Kasten sagt, dass auf der Seite kein Go läuft.
+- Unter „Wie die Lektion vorgeht“ sagt ein Satz, dass in jedem Schritt mit Demo zuerst ausprobiert wird, danach erklärt der Text, was der Student gesehen hat, und „Teste dich“ fragt es ab. Darunter nennt eine Liste die acht Schritte der Lektion, Schritt 8 ist der Bezug zum Kurstext. Zu Schritt 7 steht dort: vier Programme, die einen Preis mit Rabatt berechnen.
 
 ### Handgriffe
 

@@ -27,7 +27,7 @@ Reiter: worum
 - Zu sehen ist eine Karte mit Text. Eine Demo gibt es hier nicht.
 - Eine Liste stellt die zwei Möglichkeiten nebeneinander: Parameter vom Verbund-Typ `a auto` oder vom Zeiger-Typ `a *auto`.
 - Unter „Was dazugehört“ stehen drei Punkte mit Links: die Lektion „Funktionen in Go“, die Lektion „Zeiger in Go“ und die Lektion „Zeiger auf Verbünde“.
-- Unter „Die Schritte“ steht je ein Satz zu den vier Schritten.
+- Unter „Die Schritte“ steht je ein Satz zu den vier Schritten, dazu Schritt 5, Bezug zum Kurstext.
 
 ### Handgriffe
 
@@ -139,7 +139,7 @@ Reiter: kurstext
 - Zu sehen ist eine Karte mit Text. Eine Demo gibt es hier nicht.
 - Eine Tabelle hat je Schritt eine Zeile. Die Spalten: Schritt, Abschnitt im Kurstext mit gedruckten Seiten, was aus dem Kurstext stammt, was nicht im Kurstext steht.
   - 1 Zeiger als Rückgabe, 8.2.6, Seiten 208–209: Das Programm stammt aus dem Kurstext. Der Typ person hat die fünf Felder vorname, nachname, gebJahr, ort und verheiratet. Die Demo mit Rahmen und Hauptspeicher gibt die Lektion dazu.
-  - 2 Linke Seite, 8.2.6, Seite 209: Alle vier Zeilen stammen aus dem Kurstext. Die Meldung des Compilers zur vierten Zeile stammt aus einem Lauf mit Go 1.26.
+  - 2 Linke Seite, 8.2.6, Seite 209: Alle vier Zeilen stammen aus dem Kurstext. Was nicht im Kurstext steht: Nichts.
   - 3 Zeiger als Parameter, 8.2.7, Seite 210: Das Programm stammt aus dem Kurstext. Dort steht das Literal über sechs Zeilen. Die Demo gibt die Lektion dazu.
   - 4 Kopie als Parameter, 8.2.7, Seiten 210–211: Das Programm und die drei Fälle stammen aus dem Kurstext. Die Demo gibt die Lektion dazu.
 - Unter „Wo das Thema im Kurstext noch vorkommt“ stehen diese Abschnitte:

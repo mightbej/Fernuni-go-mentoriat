@@ -9,10 +9,10 @@ Für alle Schritte gilt:
 - Ein Bit ist 1 oder 0. 1 bedeutet: Die Leitung führt Strom. 0 bedeutet: Sie führt keinen.
 - Alle Werte der Seite sind Bytes vom Typ `uint8`, also acht Bits mit den Wertigkeiten 128, 64, 32, 16, 8, 4, 2 und 1. Das Bit ganz rechts hat die Wertigkeit 1.
 - Die Bit-Operatoren in Go: `&` ist AND, `|` ist OR, `^` mit zwei Operanden ist XOR, `^` vor einem Operanden ist NOT, `&^` ist AND NOT.
-- Im Kurstext werden die Bit-Operatoren in Abschnitt 4.3.7.2.1 behandelt. Der Addierer und die Schaltbilder stehen nicht im Kurstext. Sie sind eine Ergänzung des Mentors.
+- Im Kurstext werden die Bit-Operatoren in Abschnitt 4.3.7.2.1 behandelt. Der Addierer und die Schaltbilder stehen nicht im Kurstext. Die Lektion ergänzt sie.
 - Ein Bit, das der Student umschalten kann, ist ein Knopf. Ein Bit mit dem Wert 1 ist farbig unterlegt. Ergebnis-Bits sind grün, Übertrags-Bits rot.
 - In jeder Bit-Tabelle steht links der Name der Zeile, in der Mitte stehen die Bits, rechts steht der Wert als Dezimalzahl oder eine Erklärung.
-- Auf der Seite läuft kein Go. Die dunklen Codeblöcke zeigen Go-Zeilen mit der Ausgabe hinter `//`. Für die voreingestellten Werte sind sie mit Go 1.26 nachgeprüft.
+- Auf der Seite läuft kein Go. Die dunklen Codeblöcke zeigen Go-Zeilen mit der Ausgabe hinter `//`.
 - Jede Demo behält ihren Stand, wenn der Student den Reiter wechselt.
 - Schritt 1 bis 5 beginnen mit einem blauen Kasten „Erst vorhersagen, dann ausprobieren“. Unter jeder Frage steht eine aufklappbare „Auflösung“. Die Antwort ist verdeckt, bis der Student sie aufklappt.
 
@@ -25,7 +25,7 @@ Reiter: worum
 - Zu sehen ist eine Karte mit Text. Eine Demo gibt es hier nicht.
 - Der Teil „Vom Gatter zum Rechenwerk“ nennt vier Stufen: Gatter, Gatter auf einem Byte, Addierer für eine Stelle, Rechenwerk aus acht solchen Addierern.
 - Eine Liste nennt zwei frühere Stellen des Kurstexts: Abschnitt 2.3 und Abschnitt 4.3.5.
-- Eine zweite Liste sagt, was die fünf Schritte der Seite zeigen.
+- Eine zweite Liste sagt, was die sechs Schritte der Seite zeigen; Schritt 6 ist der Bezug zum Kurstext.
 - Ein gelber Kasten sagt, dass der Addierer nicht im Kurstext steht.
 
 ### Handgriffe
@@ -184,7 +184,7 @@ Reiter: kurstext
 - Eine Tabelle hat je Schritt eine Zeile. Die Spalten: Schritt, Abschnitt im Kurstext mit gedruckten Seiten, was aus dem Kurstext stammt, was nicht im Kurstext steht.
   - 1 Ein Gatter, 4.3.7.2.1, Seiten 72–74: bit-weise Operatoren: Die bit-weisen Operatoren und ihre Tabellen stammen aus dem Kurstext. Die Zeile „Addition“ gibt die Lektion dazu.
   - 2 Die Gatter auf einem Byte, 4.3.7.2.1, Seiten 72–74: Die Werte 10 und 12 sind das Beispiel des Kurstexts. Die Demo mit zwei einstellbaren Bytes gibt die Lektion dazu.
-  - 3 Eine Stelle mit Übertrag, kein Abschnitt: Aus dem Kurstext stammt nichts. Die Schaltung ist eine Ergänzung des Mentors.
+  - 3 Eine Stelle mit Übertrag, kein Abschnitt: Aus dem Kurstext stammt nichts. Die Schaltung ergänzt die Lektion.
   - 4 Der Addierer, 4.3.8, Seiten 78–84: Überlauf: Der Überlauf, der beim letzten Übertrag entsteht, wird in Abschnitt 4.3.8 behandelt. Der Addierer steht nicht im Kurstext.
   - 5 Die Subtraktion, 4.3.5, Seiten 64–66: Zweierkomplement: Im Kurstext steht, dass sich die Subtraktion mit dem Zweierkomplement auf die Addition zurückführen lässt. Die Rechnung Stelle für Stelle gibt die Lektion dazu.
 - Unter „Wo das Thema im Kurstext noch vorkommt“ stehen diese Abschnitte:

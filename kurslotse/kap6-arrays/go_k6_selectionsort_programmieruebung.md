@@ -1,6 +1,6 @@
 # Programmierübung: Sortieren mit Selection Sort
 
-Die Seite ist eine Programmierübung. Zehn ganze Zahlen sollen aufsteigend sortiert werden, mit dem Verfahren Selection Sort: erst das kleinste Element suchen, dann mit einem einzigen Tausch an seinen Platz bringen. Die Übung führt in vier Schritten zum Programm, vergleicht es in Schritt 5 mit Bubble Sort und lässt es in Schritt 6 ausprobieren. Vor „Worum es geht“ steht der Reiter „Wo wir stehen“ mit drei Fragen zum Vorwissen. Die Seite gehört zu Kapitel 6 des Kurstexts. Selection Sort selbst kommt im Kurstext nicht vor, die Übung ist eine Ergänzung des Mentors.
+Die Seite ist eine Programmierübung. Zehn ganze Zahlen sollen aufsteigend sortiert werden, mit dem Verfahren Selection Sort: erst das kleinste Element suchen, dann mit einem einzigen Tausch an seinen Platz bringen. Die Übung führt in vier Schritten zum Programm, vergleicht es in Schritt 5 mit Bubble Sort und lässt es in Schritt 6 ausprobieren. Vor „Worum es geht“ steht der Reiter „Wo wir stehen“ mit drei Fragen zum Vorwissen. Die Seite gehört zu Kapitel 6 des Kurstexts. Selection Sort selbst kommt im Kurstext nicht vor.
 
 Die Seite hat neun Reiter: Wo wir stehen, Worum es geht, die Schritte 1 bis 6 und Bezug zum Kurstext als Schritt 7. Sichtbar ist immer nur ein Reiter.
 
@@ -14,7 +14,7 @@ Für alle Schritte gilt:
 - Der Tausch ist eine Tupel-Zuweisung: `a[pos], a[minIndex] = a[minIndex], a[pos]`.
 - Die Variable heißt `minIndex` und nicht `min`, weil es seit Go 1.21 eine eingebaute Funktion `min` gibt.
 - Das Programm kommt ohne Funktionen aus. Es steht ganz in `main`.
-- Auf der Seite läuft kein Go. Die Demos stellen den Lauf im Browser nach. Alle Programme und Ausgaben sind mit Go 1.26 nachgeprüft. Ausführen und ändern lässt sich das Programm nur in Schritt 6, „Selbst ausprobieren“, wenn der Editorlotse die Lektion ausliefert.
+- Auf der Seite läuft kein Go. Die Demos stellen den Lauf im Browser nach. Ausführen und ändern lässt sich das Programm nur in Schritt 6, „Selbst ausprobieren“, wenn der Editorlotse die Lektion ausliefert.
 - Schritt 1 bis 5 enden mit einem blauen Kasten „Teste dich“ mit zwei oder drei Fragen. Unter jeder Frage steht eine aufklappbare „Auflösung“. Die Antwort ist verdeckt, bis der Student sie aufklappt. In Schritt 2 und 4 steht der Kasten hinter der Demo.
 - Die Lektionen, auf die die Seite verweist: „Arrays in Go“ zu Kapitel 6, „Die for-Anweisung mit for-Klausel“, „Die if-Anweisung“ und „Zuweisungen“ zu Kapitel 5.
 - Welche Aufgaben die Klausur stellt, ist nicht bekannt. Verbindlich sind der Kurstext und Moodle der FernUniversität.
@@ -53,8 +53,7 @@ Reiter: worum
 - Ein Codeblock zeigt das Array am Start und sortiert.
 - Der Text stellt die zwei Verfahren gegenüber: Bubble Sort tauscht Nachbarn sofort und braucht für die zehn Zahlen 23 Tausche. Selection Sort wählt erst aus und tauscht dann, es braucht 7 Tausche. Das englische Wort selection heißt Auswahl.
 - Der Teil „Womit das Programm auskommt“ nennt vier Lektionen mit Links: „Arrays in Go“, „Die for-Anweisung mit for-Klausel“, „Die if-Anweisung“ und „Zuweisungen“ mit Schritt 4 zur Tupel-Zuweisung. Funktionen braucht das Programm nicht, sie kommen in Kapitel 7.
-- Ein Satz sagt, dass in Schritt 2 und 4 zuerst mit der Demo ausprobiert wird, danach erklärt der Text das Programm, und „Teste dich“ fragt es ab. Eine Liste sagt, was die Schritte 1 bis 6 zeigen.
-- Ein gelber Kasten sagt, dass auf der Seite kein Go läuft und sich das Programm in Schritt 6 im Editorlotsen ausführen lässt.
+- Ein Satz sagt, dass in Schritt 2 und 4 zuerst mit der Demo ausprobiert wird, danach erklärt der Text das Programm, und „Teste dich“ fragt es ab. Eine Liste sagt, was die Schritte 1 bis 7 zeigen; Schritt 7 ist der Bezug zum Kurstext.
 
 ### Handgriffe
 
@@ -93,7 +92,7 @@ Reiter: minimum
 
 ### Aufbau der Darstellung
 
-- Zuerst, gleich unter der Überschrift des Schritts, „Ausprobieren: die Suche Vergleich für Vergleich“ mit einer kurzen Einleitung: Bevor sortiert wird, sucht das Programm den kleinsten Wert. `minIndex` merkt sich den Index des kleinsten Werts bisher. Wie die Suche aufgebaut ist, erklärt der Text unter der Demo. Die Demo zeigt das Programm als nummerierte Liste mit neun Zeilen auf dunklem Grund. Die Zeile, die zuletzt lief, ist hell unterlegt: Zeile 3 beim Setzen des ersten Kandidaten, Zeile 5 bei einem Vergleich ohne neuen Kandidaten, Zeile 6 bei einem neuen Kandidaten.
+- Zuerst, gleich unter der Überschrift des Schritts, „Ausprobieren: die Suche Vergleich für Vergleich“ mit einer kurzen Einleitung: Bevor sortiert wird, sucht das Programm den kleinsten Wert. `minIndex` merkt sich den Index des kleinsten Werts bisher. Die Demo zeigt das Programm als nummerierte Liste mit neun Zeilen auf dunklem Grund. Die Zeile, die zuletzt lief, ist hell unterlegt: Zeile 3 beim Setzen des ersten Kandidaten, Zeile 5 bei einem Vergleich ohne neuen Kandidaten, Zeile 6 bei einem neuen Kandidaten.
 - Darunter stehen vier Knöpfe: „nächster Schritt“, „ein Schritt zurück“, „Runde zu Ende“ und „von vorn“.
 - Das Array steht als Reihe von zehn Kästen da, über jedem Kasten sein Index, unter manchen ein Schild mit `i` oder `minIndex`.
 - Farben: Blau unterlegt ist das Element, das gerade mit dem Kandidaten verglichen wird. Gelb ist der Kandidat.
@@ -148,7 +147,7 @@ Reiter: schleifen
 
 ### Aufbau der Darstellung
 
-- Zuerst, gleich unter der Überschrift des Schritts, „Ausprobieren: das ganze Sortieren“ mit einer kurzen Einleitung: In jeder Runde sucht die Demo das kleinste Element im Rest und tauscht es nach vorn. Wie die zwei Schleifen das umsetzen, erklärt der Text unter der Demo. Die Demo ist gebaut wie in Schritt 2, mit dem Programm aus 14 Zeilen und allen neun Runden. Dazu kommen ein Schild `pos` unter dem Element an der Stelle `pos` und ein dunkles Feld mit der Ausgabe.
+- Zuerst, gleich unter der Überschrift des Schritts, „Ausprobieren: das ganze Sortieren“ mit einer kurzen Einleitung: In jeder Runde sucht die Demo das kleinste Element im Rest und tauscht es nach vorn. Die Demo ist gebaut wie in Schritt 2, mit dem Programm aus 14 Zeilen und allen neun Runden. Dazu kommen ein Schild `pos` unter dem Element an der Stelle `pos` und ein dunkles Feld mit der Ausgabe.
 - Farben in dieser Demo: Blau unterlegt ist das Element, das gerade verglichen wird. Gelb ist der Kandidat. Rot ist nach einem Tausch das Element, das seinen Platz mit der Stelle `pos` gewechselt hat. Grün sind die Werte, die an ihrem Platz stehen.
 - Die hell unterlegte Zeile: Zeile 4 beim Setzen des Kandidaten, Zeile 6 bei einem Vergleich ohne neuen Kandidaten, Zeile 7 bei einem neuen Kandidaten, Zeile 11 beim Tausch, Zeile 10, wenn nicht getauscht wird.
 - Die Demo hat 63 Schritte: je Runde einmal den Kandidaten setzen, die Vergleiche und den Abschluss der Runde. Zusammen sind es 45 Vergleiche und 7 Tausche. Die innere Schleife vergleicht in Runde 1 neunmal, in Runde 9 einmal.
@@ -187,7 +186,7 @@ Reiter: vergleich
 - Selection Sort tauscht höchstens einmal je Runde. Das zählt, wenn ein Tausch teuer ist.
 - Selection Sort braucht auch für ein schon sortiertes Array alle Vergleiche.
 - Die Schreibweise O(n²) steht nicht auf dieser Seite. Sie wird im Exkurs zur Laufzeit erklärt.
-- Am Ende der blaue Kasten „Teste dich“ mit zwei Fragen: Bei 20 Elementen brauchen beide Verfahren 20 · 19 / 2 = 190 Vergleiche. Bei Selection Sort wächst der sortierte Teil vorn.
+- Am Ende der blaue Kasten „Teste dich“ mit zwei Fragen: Bei 20 Elementen brauchen beide Verfahren 20 · 19 / 2 = 190 Vergleiche. Bei 20 Elementen tauscht Selection Sort höchstens 19-mal, einmal je Runde.
 
 ### Handgriffe
 
@@ -209,7 +208,7 @@ Früher hatte die Seite zusätzlich den Reiter „Das ganze Programm“ mit dem 
 - Ein Text sagt, dass hier das ganze Programm mit `package main` und `func main()` steht. Es sortiert das Array aus den Schritten 2 bis 4 und gibt es nach jeder Runde aus.
 - Der Teil „Zum Weiterdenken“ stellt drei Aufgaben ohne Lösung: absteigend sortieren, Vergleiche und Tausche zählen, die Zeile `if minIndex != pos {` löschen.
 - Fragt der Student nach einer dieser drei Aufgaben, bekommt er einen Hinweis auf den Weg und nicht das fertige Programm. Hinweise: Für absteigend dreht sich der Vergleich um, und die Variable heißt dann besser `maxIndex`. Zum Zählen braucht es zwei Variablen vom Typ `int`, die vor der äußeren Schleife deklariert sind. Ohne das `if` tauscht das Programm in Runde 2 und 6 ein Element mit sich selbst, die Ausgabe bleibt gleich.
-- Darunter der Kasten zum Ausprobieren. Im Editorlotsen steht ein Editor mit dem Knopf „Ausführen“. Auf GitHub Pages ist der Reiter grau. Dort sieht der Student das Programm und seine Ausgabe, festgehalten mit Go 1.26.1, einen Satz, wie er die Lektion im Editorlotsen öffnet, und den Knopf „Dieses Programm kopieren“.
+- Darunter der Kasten zum Ausprobieren. Im Editorlotsen steht ein Editor mit dem Knopf „Ausführen“. Auf GitHub Pages ist der Reiter grau. Dort sieht der Student das Programm und seine Ausgabe, einen Satz, wie er die Lektion im Editorlotsen öffnet, und den Knopf „Dieses Programm kopieren“.
 - Ein Programm: „Selection Sort“ mit 22 Zeilen. Die Ausgabe: `Start:`, die neun Zeilen `Nach Runde …` wie in Schritt 4 und `Sortiert: [3 7 9 14 19 25 42 60 71 88]`.
 - Der Stand der Demo sagt, ob der Student das Programm geändert hat und was der letzte Lauf ausgegeben oder gemeldet hat. Die Programmzeilen sind das Programm im Editor.
 - Am Ende unter „Nächste Schritte“ stehen Links zur HTML-Seite „Selection Sort mit Funktionen“ in Kapitel 7 und zum Exkurs zur Laufzeit. Quicksort und Mergesort werden als schnellere Verfahren genannt, die Funktionen und meist Rekursion brauchen. Im Kurstext werden sie nicht behandelt.

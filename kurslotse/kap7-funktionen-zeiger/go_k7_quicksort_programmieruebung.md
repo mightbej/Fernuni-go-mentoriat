@@ -6,7 +6,7 @@ Die Seite hat acht Reiter: Wo wir stehen, Worum es geht, die Schritte 1 bis 5 un
 
 Für alle Schritte gilt:
 
-- Quicksort kommt im Kurstext nicht vor. Die Übung ist eine Ergänzung des Mentors. Sie verwendet nur, was der Kurs bis Abschnitt 7.5 gezeigt hat.
+- Quicksort kommt im Kurstext nicht vor. Sie verwendet nur, was der Kurs bis Abschnitt 7.5 gezeigt hat.
 - Das Verfahren: Ein Element wird zum Vergleichswert, dem Pivot. Das Aufteilen, englisch partition, bringt alle kleineren Elemente links neben das Pivot und alle größeren oder gleichen rechts daneben. Danach steht das Pivot an seinem endgültigen Platz. Der linke und der rechte Teil werden auf die gleiche Weise sortiert, bis jeder Teil höchstens ein Element hat.
 - Das Pivot ist immer das erste Element des Bereichs.
 - Das Aufteilen der Übung arbeitet mit einem einzigen Index `left`. `left` ist eine Grenze: Links davon, ab dem Element hinter dem Pivot, stehen nur Elemente, die kleiner sind als das Pivot. Die Schleife geht mit `i` über den Bereich. Ist `a[i]` kleiner als das Pivot, tauscht es mit dem Element am Index `left`, und `left` rückt um eins weiter. Nach der Schleife tauscht das Pivot mit dem Element am Index `left-1`. Die Funktion liefert `left-1`, den Index des Pivots.
@@ -58,7 +58,7 @@ Reiter: worum
 - Danach sind zwei kleinere Aufgaben übrig: den linken und den rechten Teil sortieren.
 - Der Teil „Womit das Programm auskommt“ nennt mit Links: „Arrays in Go“, „Funktionen in Go“ mit Schritt 4 und 6, „Zeiger in Go“ mit Schritt 4, „Rekursion in Go“.
 - Der Teil „Die fünf Schritte“ sagt, dass in jedem Schritt zuerst ausprobiert wird, danach der Text das Programm erklärt und „Teste dich“ es abfragt. Eine Liste nennt die Schritte 1 bis 5.
-- Ein gelber Kasten sagt: Quicksort stammt von Tony Hoare, 1959, und kommt im Kurstext nicht vor. Auf der Seite läuft kein Go, alle Programme und Ausgaben sind mit Go 1.26 geprüft.
+- Ein gelber Kasten sagt: Quicksort stammt von Tony Hoare, 1959. Die Übung verwendet nur, was der Kurs bis Abschnitt 7.5 gezeigt hat.
 
 ### Handgriffe
 
@@ -187,12 +187,12 @@ Reiter: ausprobieren
 
 ### Aufbau der Darstellung
 
-- Im Editorlotsen steht ein Editor mit dem Knopf „Ausführen“. Auf GitHub Pages ist der Reiter grau. Dort wählt der Student ein Programm und sieht das Programm und seine Ausgabe, festgehalten mit Go 1.26.
+- Im Editorlotsen steht ein Editor mit dem Knopf „Ausführen“. Auf GitHub Pages ist der Reiter grau. Dort wählt der Student ein Programm und sieht das Programm und seine Ausgabe.
 - Sieben vollständige Programme: „Fünf Variablen“, „Schritt 1: Array und Schleife“, „Schritt 2: b, p := partition(a)“, „Schritt 2: Ergebnis nicht aufgefangen“, „Schritt 3: dreimal von Hand“, „Schritt 4: Quicksort“, „Schritt 4 mit Ausgabe jedes Aufrufs“.
 - „Fünf Variablen“ teilt `a, b, c, d, e := 42, 7, 19, 88, 3` mit `d, e = e, d` und `a, d = d, a` auf, die Entscheidungen stehen in Kommentaren. Die Ausgabe: `Vorher:  42 7 19 88 3` und `Nachher: 3 7 19 42 88`.
 - Das letzte Programm gibt bei jedem Aufruf `quickSort(pa, start, end)` aus und nach jedem Aufteilen das Array mit Pivot und Index.
 - Unter „Zum Weiterdenken“ stehen vier Vorschläge: andere Werte in Schritt 1, zum Beispiel `{50, 80, 20, 90, 10}`, ein Array mit gleichen Werten in Schritt 4, die Aufrufe zählen, bei denen der Zweig ohne Aufruf greift (sieben), die drei Zeilen mit `if start >= end` löschen.
-- Zum letzten Vorschlag: Ohne diesen Zweig ruft der Aufruf für den Bereich 0 bis −1 sich immer wieder mit dem gleichen Bereich auf. Go bricht ab mit `fatal error: stack overflow`, mit Go 1.26 geprüft.
+- Zum letzten Vorschlag: Ohne diesen Zweig ruft der Aufruf für den Bereich 0 bis −1 sich immer wieder mit dem gleichen Bereich auf. Go bricht ab mit `fatal error: stack overflow`.
 - Am Ende des Schritts unter „Nächste Schritte“: die Programmierübungen „Bubble Sort mit Zeigern“, „Bubble Sort rekursiv“ und „Insertion Sort“, der Exkurs zur Laufzeit, das Quiz zu Funktionen, Zeigern und Rekursion und aus Kapitel 8 die Lektion „Binäre Suche in einem Verbund-Array“.
 
 ### Handgriffe

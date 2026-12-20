@@ -1,4 +1,4 @@
-# Zuweisungen in Go
+# Zuweisungen in Go: Überblick
 
 Die Seite erklärt, wie ein Go-Programm einer Variable einen neuen Wert gibt: mit dem Zuweisungsoperator `=`, mit den kombinierten Operatoren wie `+=`, mit den Anweisungen `++` und `--` und mit der Tupel-Zuweisung. Der letzte Schritt erklärt den Begriff einfache Anweisung. Die Seite gehört zu den Abschnitten 5.3 und 5.4 des Kurstexts.
 
@@ -6,7 +6,7 @@ Die Seite hat sieben Reiter. Sichtbar ist immer nur ein Schritt.
 
 Für alle Schritte gilt:
 
-- Ergebnisse und Meldungen des Compilers stammen aus Läufen mit Go 1.26 und stehen fest auf der Seite.
+- Ergebnisse und Meldungen des Compilers stehen fest auf der Seite.
 - Auf der Seite läuft kein Go. Der Student kann keinen eigenen Code eingeben und kein Programm starten. Was sich einstellen lässt, steht unter „Handgriffe“.
 - Jede Demo behält ihren Stand, wenn der Student den Reiter wechselt.
 - Eine Zuweisung wertet erst den Ausdruck auf der rechten Seite aus und legt dann den Wert in der Variable auf der linken Seite ab. Der alte Wert der Variable ist danach verloren.
@@ -24,8 +24,7 @@ Reiter: worum
 - Zu sehen ist eine Karte mit Text und einem Codeblock. Eine Demo gibt es hier nicht.
 - Der Codeblock zeigt zwei Zuweisungen: `x = 10` und `x = x + 12`. Nach der zweiten hat `x` den Wert 22.
 - Eine Liste nennt drei frühere Stellen des Kurstexts: Abschnitt 2.3 mit der Zuweisung als Pfeil `←`, Abschnitt 3.3.5 mit `tempC = 10` und `tempC = tempC + 12` aus Listing 3.2, Abschnitt 5.1.2 mit dem Unterschied zwischen `:=` und `=`.
-- Eine zweite Liste sagt, was die fünf Schritte der Seite zeigen.
-- Ein gelber Kasten sagt, dass die Programme der Seite mit Go 1.26 ausgeführt sind.
+- Eine zweite Liste sagt, was die sechs Schritte der Seite zeigen; Schritt 6 ist der Bezug zum Kurstext.
 
 ### Handgriffe
 

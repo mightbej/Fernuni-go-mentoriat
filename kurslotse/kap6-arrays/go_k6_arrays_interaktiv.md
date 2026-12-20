@@ -15,7 +15,7 @@ Für alle Schritte gilt:
 - Was im Kurstext steht, die Lektion aber auslässt: das Literal über mehrere Zeilen mit einem Komma am Ende, ein Literal mit Variablen, das Array der Länge 0, Index-Positionen im Literal wie `[8]int{5, 2: 8, 4: -2}`, `for range a` ohne Variablen und die range-Klausel über eine ganze Zahl, `for i := range 10`, seit Go 1.22.
 - Jeder Schritt 1 bis 5 hat drei Teile: zuerst „Ausprobieren“ mit der Demo und einer kurzen Einleitung, dann die Unterweisung, die erklärt, was die Demo gezeigt hat, zuletzt der blaue Kasten „Teste dich“ mit zwei oder drei Fragen und aufklappbarer Auflösung. Die Fragen nehmen andere Werte als Unterweisung und Demo.
 - Die Programme verwenden nur, was bis zu dieser Lektion eingeführt ist: Variablen, Konstanten, Zuweisungen, `if`, `switch`, beide Formen von `for` und `break`. Funktionen, Slices und `append` kommen nicht vor.
-- Auf der Seite läuft kein Go. Der Browser rechnet. Alle Programme, Ausgaben und Meldungen sind mit Go 1.26 nachgeprüft. Die Demos zeigen Meldungen ohne Zeilen- und Spaltennummer.
+- Auf der Seite läuft kein Go. Der Browser rechnet. Die Demos zeigen Meldungen ohne Zeilen- und Spaltennummer.
 - Wie ein Array im Hauptspeicher liegt, zeigt erst die nächste Lektion „Speichermodell: Arrays“.
 - Welche Aufgaben die Klausur stellt, ist nicht bekannt. Verbindlich sind der Kurstext und Moodle der FernUniversität.
 
@@ -50,8 +50,7 @@ Reiter: worum
 - Zu sehen ist eine Karte mit Text und zwei festen Codeblöcken. Eine Demo gibt es hier nicht.
 - Der erste Codeblock legt sechs Variablen `p1` bis `p6` mit den Punktzahlen an und gibt ihre Summe aus. Der Text sagt: Keine Schleife kann über `p1` bis `p6` laufen, denn jeder Name muss einzeln im Programm stehen.
 - Der zweite Codeblock zeigt `punkte := [6]int{18, 25, 9, 30, 22, 14}` und die Ausgabe `[18 25 9 30 22 14]`. Jeder Wert hat einen Index, über den eine Schleife ihn anspricht.
-- Eine Liste nennt die sieben Schritte der Lektion. Ein Satz davor sagt, dass in Schritt 1 bis 5 zuerst ausprobiert wird, danach erklärt der Text, was zu sehen war, und „Teste dich“ fragt es ab.
-- Ein gelber Kasten sagt, dass auf der Seite kein Go läuft.
+- Eine Liste nennt die acht Schritte der Lektion, Schritt 8 ist der Bezug zum Kurstext. Ein Satz davor sagt, dass in Schritt 1 bis 5 zuerst ausprobiert wird, danach erklärt der Text, was zu sehen war, und „Teste dich“ fragt es ab.
 
 ### Handgriffe
 
@@ -202,7 +201,7 @@ Reiter: quiz
 
 ### Aufbau der Darstellung
 
-- Ein Satz sagt: fünf Fragen zu dieser Lektion, nach dem Klick auf eine Antwort steht darunter, ob sie stimmt und warum.
+- Ein Satz sagt: Nach dem Klick auf eine Antwort steht darunter, ob sie stimmt und warum.
 - Fünf Fragen mit je vier Antworten als Knöpfe A bis D:
   - Frage 1: `z := [5]int{3, 8}`, `fmt.Println(z)`. A) `[3 8]`, B) `[3 8 0 0 0]`, richtig, C) `[0 0 0 3 8]`, D) Go übersetzt das Programm nicht.
   - Frage 2: `t := [...]int{4, 9, 2, 7}`, `fmt.Println(t[len(t)-2])`. A) 9, B) 2, richtig, C) 7, D) Go übersetzt das Programm nicht.
@@ -262,7 +261,7 @@ Reiter: kurstext
   - 2 Index: 6.1, Seiten 154–155; 4.6.2.1, Seiten 105–107. Im Kurstext das Array mit 11, 22, 33 und 44. Index-Positionen im Literal lässt die Lektion aus.
   - 3 Durchlaufen mit der for-Klausel: 6.2, Seiten 156–159. Im Kurstext ein Programm mit 8, −5, 14 und 3.
   - 4 Durchlaufen mit der range-Klausel: 6.2, Seiten 156–159; 5.1.5, Seiten 122–123. `for range a` und `for i := range 10` aus Hinweis 6.1 lässt die Lektion aus.
-  - 5 Fallstricke: 6.1, Seiten 154–155; 6.2, Seiten 156–159; 6, Seiten 151–154. Im Kurstext endet die Meldung des Compilers zum Array der Lottozahlen mit `[0:4]`, Go 1.26 nennt `[0:6]`.
+  - 5 Fallstricke: 6.1, Seiten 154–155; 6.2, Seiten 156–159; 6, Seiten 151–154. Im Kurstext endet die Meldung des Compilers zum Array der Lottozahlen mit `[0:4]`, Go nennt `[0:6]`.
   - 6 Quiz: 6, 6.1 und 6.2, Seiten 151–159.
   - 7 Selbst ausprobieren: 6.2, Seiten 156–159; 4.7, Seiten 109–111; 4.2.1, Seiten 54–57.
 - Ein gelber Kasten „Ausblick: Slices“: Ein Slice ist ein Array, dessen Länge wachsen kann. Der Kurstext zeigt Slices nur in Abschnitt 6.4, Seite 162. Alle Beispiele des Kurses verwenden Arrays.
