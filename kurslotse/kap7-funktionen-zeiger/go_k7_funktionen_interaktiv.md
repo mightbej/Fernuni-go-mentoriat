@@ -1,19 +1,46 @@
-# Funktionen in Go: Rückgaben und Wertübergabe
+# Funktionen in Go
 
-Die Seite zeigt, was in Abschnitt 7.1 und 7.2 des Kurstexts zu Funktionen dazukommt: Funktionen mit mehreren Rückgaben, benannte Rückgaben, die Signatur, das Rückgabe-Tupel, den Typ `error` und die Übergabe eines Arguments als Kopie. Sie gehört zu Kapitel 7 des Kurstexts, Seiten 163–170.
+Die Seite ist die neue Lektion 1 zu Kapitel 7. Sie führt die Funktion von Grund auf ein: Deklaration und Aufruf, Parameter und Argument, Rückgabe, mehrere Rückgaben, den Typ `error` als Rückgabe und die Übergabe des Arguments als Kopie. Schritt 7 zeigt vier Fallstricke, Schritt 8 ist ein Quiz mit fünf Fragen, Schritt 9 hat vier Programme zum Ausführen. Vor „Worum es geht“ steht der Reiter „Wo wir stehen“ mit drei Fragen zum Vorwissen. Die Seite gehört zu den Abschnitten 2.6, 3.4, 7.1, 7.1.1, 7.1.2 und 7.2 des Kurstexts.
 
-Die Seite hat sieben Reiter. Sichtbar ist immer nur ein Schritt.
+Die Seite hat zwölf Reiter: Wo wir stehen, Worum es geht, die Schritte 1 bis 9 und Bezug zum Kurstext als Schritt 10. Sichtbar ist immer nur ein Reiter.
 
 Für alle Schritte gilt:
 
-- Eine Funktionsdeklaration besteht aus dem Schlüsselwort `func`, einem Funktionsnamen, einer Parameterliste und einer Rückgabeliste. Die Rückgabeliste darf fehlen.
-- Eine Funktion mit mehreren Rückgaben heißt mehrwertige Funktion.
-- Das Beispiel der Seite ist `divMitRest`. Die Funktion liefert den Ganzzahlquotienten `x / y` und den Divisionsrest `x % y`. `divMitRest(17, 3)` liefert 5 und 2.
-- Parameter stehen in der Deklaration, Argumente stehen im Aufruf. Das steht in Abschnitt 3.4 des Kurstexts.
-- In Go bekommt eine Funktion von jedem Argument eine Kopie des Werts. Das heißt call-by-value. Go kennt nur diese Art der Übergabe.
-- Zeiger kommen auf dieser Seite nicht vor. Dafür gibt es die Lektion „Zeiger in Go“. Rekursion steht in der Lektion „Rekursion in Go“.
-- Auf der Seite läuft kein Go. Der Browser stellt nach, was das Programm tut. Der Student kann keinen eigenen Code eingeben. Alle Ausgaben und Meldungen sind mit Go 1.26 geprüft.
+- Das begleitende Beispiel sind die Punktzahlen von sechs Einsendeaufgaben aus der Lektion „Arrays in Go“: `punkte := [6]int{18, 25, 9, 30, 22, 14}`. Die Summe ist 118, die kleinste Punktzahl 9, die beste 30. Bestanden ist eine Aufgabe ab 15 von 30 Punkten, „sehr gut“ gibt es ab 25.
+- Die Funktionen der Lektion: `begruesse()` ohne Parameter und Rückgabe, `zeigeNote(p int)` mit Parameter, `note(p int) string` und `summe(a [6]int) int` mit Rückgabewert, `kleinsteUndBeste(a [6]int) (int, int)` mit zwei Rückgabewerten, `verdopple(n int)` und `kulanz(a [6]int)` für die Kopie. `kulanz` hebt jede Punktzahl unter 10 auf 10 an.
+- Fachwörter wie im Kurstext: Funktionsdeklaration, Funktionsrumpf, Funktionsaufruf, Parameterliste, Parameter, Argument, Rückgabewert, Rückgabe-Typ, return-Anweisung, Signatur, Wertübergabe oder call-by-value. Der Parameter steht in der Deklaration, das Argument im Aufruf.
+- Die Rahmen neben dem Programm sind ein Modell. Im Modell bekommt jede Funktion beim Aufruf einen Rahmen mit ihren Variablen, und der Rahmen verschwindet am Ende der Funktion. Der Rechner zeichnet keine Rahmen. Er hält aber für jeden Aufruf Speicherplatz für die Variablen dieser Funktion bereit und gibt ihn am Ende des Aufrufs frei. Adressen und Zellen des Hauptspeichers zeigt diese Lektion nicht.
+- In den Demos im Einzelschritt gilt: Gelb markiert ist die Zeile, die das Programm gerade ausführt. Ein grüner Strich links zeigt eine Zeile, die schon gelaufen ist. Ein blauer Strich zeigt die Zeile, in der die aufrufende Funktion auf das Ende des Aufrufs wartet. Ein gestrichelter Rahmen gehört zu einer Funktion, die eben zu Ende gegangen ist. Ein gelber Kasten im Rahmen ist im letzten Schritt entstanden oder hat sich geändert.
+- Go übergibt jedes Argument als Kopie, auch ein Array. Eine Funktion ändert deshalb keine Variable von `main`. Der Ausweg in dieser Lektion ist die Rückgabe: `punkte = kulanz(punkte)`. Den Ausweg mit einem Zeiger zeigt erst die Lektion „Zeiger“. Fragt ein Student danach, verweist der Kurslotse dorthin.
+- Die Lektion verwendet eigene Beispiele statt der Beispiele des Kurstexts. `divMitRest`, die Berechnung von Rechteck und Quader aus Listing 3.3 und `negToZeroValue` aus Listing 7.1 nennt nur der Reiter „Bezug zum Kurstext“.
+- Was im Kurstext steht, die Lektion aber auslässt: benannte Rückgabewerte und das `return` ohne Ausdruck, zu denen Hinweis 7.1 Zurückhaltung rät, das Ergebnis einer Funktion als Argumentliste einer anderen Funktion mit zwei Parametern, die kurze Variablendeklaration mit einer schon deklarierten Variable `err` aus dem Expertenwissen 7.2 und call-by-reference in anderen Sprachen. Fragt ein Student danach, verweist der Kurslotse auf Abschnitt 7.1 und 7.2 im Kurstext.
+- Jeder Schritt 1 bis 7 hat drei Teile: zuerst „Ausprobieren“ mit der Demo und einer kurzen Einleitung, dann die Unterweisung, die erklärt, was die Demo gezeigt hat, zuletzt der blaue Kasten „Teste dich“ mit zwei oder drei Fragen und aufklappbarer Auflösung. Die Fragen nehmen andere Werte als die Demo.
+- Die Programme verwenden nur, was bis zu dieser Lektion eingeführt ist: Variablen, Zuweisungen, `if`, `switch`, beide Formen von `for` und Arrays. Zeiger, Rekursion, Slices und Verbunde kommen nicht vor. Das Zeichen `&` in `fmt.Scan(&a, &b)` erklärt die Lektion „Zeiger“.
+- Auf der Seite läuft kein Go. Der Browser stellt nach, was das Programm tut. Alle Programme, Ausgaben und Meldungen sind mit Go 1.26 nachgeprüft. Die Demos lassen `package main` und `import "fmt"` weg und zeigen Meldungen ohne Zeilen- und Spaltennummer.
 - Welche Aufgaben die Klausur stellt, ist nicht bekannt. Verbindlich sind der Kurstext und Moodle der FernUniversität.
+
+## Wo wir stehen
+
+Reiter: stand
+
+### Aufbau der Darstellung
+
+- Ein Absatz verweist auf die Lektion „Arrays in Go“, in der das Programm die Summe und die beste Punktzahl in `main` berechnet hat. In dieser Lektion bekommt jedes dieser Programmstücke einen eigenen Namen.
+- Ein blauer Kasten „Was du schon kennst“ mit drei Fragen, jede mit aufklappbarer Auflösung:
+  - Wo gilt der Name einer Variable, die in einem Block deklariert wird? Von der Deklaration bis zum Ende dieses Blocks. Link auf Schritt 3 der Lektion „Variablen“.
+  - Was gibt die Schleife `for _, v := range punkte { summe += v }` mit `fmt.Println(summe)` aus? 118. Link auf Schritt 4 der Lektion „Arrays in Go“.
+  - Was liefert `len(punkte)`? 6, die Länge des Arrays. Link auf Schritt 2 der Lektion „Arrays in Go“.
+
+### Handgriffe
+
+- Die Auflösungen aufklappen und den Links folgen.
+- In diesem Reiter lässt sich nichts ausprobieren.
+
+### Abschnitte des Kurstexts
+
+- 5.1.3
+- 6.1
+- 6.2
 
 ## Worum es geht
 
@@ -21,196 +48,290 @@ Reiter: worum
 
 ### Aufbau der Darstellung
 
-- Zu sehen ist eine Karte mit Text. Eine Demo gibt es hier nicht.
-- Die Karte nennt drei Stücke, die zu den Funktionen aus Kapitel 3 dazukommen: mehrere Rückgaben, Fehler als Rückgabe, Wertübergabe.
-- Unter „Was aus früheren Kapiteln dazugehört“ stehen vier Punkte mit Links: Abschnitt 2.6 mit der Lektion „Unterprogramme und Funktionen“, Abschnitt 3.4 mit zwei Quizseiten, Abschnitt 5.3.2 mit der Lektion „Zuweisungen in Go“, Kapitel 6 mit der Lektion „Arrays in Go“.
-- Unter „Die Schritte“ steht je ein Satz zu den fünf Schritten.
+- Zu sehen ist eine Karte mit Text und zwei festen Codeblöcken. Eine Demo gibt es hier nicht.
+- Der erste Codeblock zeigt zwei Arrays, `punkte` und `mathe := [6]int{12, 30, 21, 8, 27, 16}`, und zweimal die gleiche Schleife für die Summe. Der Text sagt: Wer etwas an der Rechnung ändert, muss es an jeder dieser Stellen tun.
+- Der zweite Codeblock zeigt die Aufrufe `fmt.Println(summe(punkte))` mit 118 und `fmt.Println(summe(mathe))` mit 114. Eine Funktion gibt dem Programmstück einen Namen, es steht einmal im Programm.
+- Der Text erinnert daran, dass `fmt.Println`, `len` und `main` Funktionen sind.
+- Eine Liste nennt die neun Schritte der Lektion. Ein Satz davor sagt, dass in Schritt 1 bis 7 zuerst ausprobiert wird, danach erklärt der Text, was zu sehen war, und „Teste dich“ fragt es ab.
+- Ein gelber Kasten sagt, dass auf der Seite kein Go läuft und die Demos `package main` und `import "fmt"` weglassen.
 
 ### Handgriffe
 
-- Mit den Reitern oben oder mit „Weiter zu Schritt 1“ zu einem anderen Schritt wechseln.
-- Den Links folgen.
-- In diesem Schritt lässt sich nichts ausprobieren.
-
-### Abschnitte des Kurstexts
-
-- 7.1
-- 7.2
-- 3.4
-
-## Schritt 1: Mehrere Rückgaben
-
-Reiter: rueckgaben
-
-### Aufbau der Darstellung
-
-- Oben steht ein blauer Kasten „Erst vorhersagen, dann ausprobieren“ mit einer Frage und einer aufklappbaren „Auflösung“.
-- Darunter stehen die vier Teile einer Funktionsdeklaration und die Funktion `divMitRest` mit der Rückgabeliste `(int, int)` und `return x / y, x % y`.
-- Unter „Benannte Rückgaben“ steht: Für jede benannte Rückgabe legt Go im Rumpf eine Variable an und gibt ihr den Null-Wert ihres Typs. Eine return-Anweisung ohne Ausdrücke heißt blankes return, englisch bare return.
-- Die Demo zeigt ein Programm mit zehn Zeilen: die Funktion `divMitRest(x int, y int) (q int, r int)` mit `q = x / y`, `r = x % y` und `return`, darunter `main` mit `gquot, rest := divMitRest(17, 3)` und `fmt.Println(gquot, rest)`.
-- Die Zeile, an der der Lauf steht, ist gelb markiert.
-- Unter dem Programm stehen drei Knöpfe: „nächste Anweisung“, „eine Anweisung zurück“, „von vorn“.
-- Darunter steht für jede laufende Funktion ein Rahmen mit ihren Variablen als Kästen. Ein gelber Kasten ist neu oder hat gerade einen Wert bekommen. Ein gestrichelter Rahmen gehört zu einer Funktion, die beendet ist.
-- Darunter stehen die Ausgabe auf dunklem Grund und ein grüner Kasten mit einem Satz zur letzten Anweisung.
-- Der Ablauf hat sechs Schritte: Aufruf mit `x` = 17, `y` = 3, `q` = 0, `r` = 0. Dann `q` = 5. Dann `r` = 2. Dann das blanke return. Dann in `main` `gquot` = 5 und `rest` = 2. Dann die Ausgabe `5 2`.
-- Unter „Kürzer geschrieben“ steht `func divMitRest(x, y int) (q, r int)`.
-- Ein gelber Kasten gibt Hinweis 7.1 des Kurstexts wieder: Namen für Rückgaben dokumentieren ihre Bedeutung. Ein blankes return soll selten stehen, weil man ihm nicht ansieht, welche Werte zurückgehen. Auch mit benannten Rückgaben darf man `return q, r` schreiben.
-
-### Handgriffe
-
-- „nächste Anweisung“, „eine Anweisung zurück“ oder „von vorn“ wählen.
-- Die „Auflösung“ aufklappen.
-- Die Argumente 17 und 3 lassen sich nicht ändern.
-
-### Abschnitte des Kurstexts
-
-- 7.1
-- 7.1.1
-
-## Schritt 2: Signatur
-
-Reiter: signatur
-
-### Aufbau der Darstellung
-
-- Oben steht ein blauer Kasten mit einer Frage und einer aufklappbaren „Auflösung“.
-- Darunter steht: Die Folge der Parameter-Typen und die Folge der Rückgabe-Typen bilden zusammen die Signatur einer Funktion. In Go heißt die Signatur auch Typ der Funktion. Es zählen nur die Typen und ihre Reihenfolge, nicht die Namen und nicht die Schreibweise.
-- Die Demo zeigt sieben Funktionen als Knöpfe untereinander: `add`, `sub`, `div`, `divMitRest`, `zweimal`, `dreimal`, `wechsel`. Die gewählte Funktion hat einen grünen Rand.
-- Ein grüner Kasten nennt zur gewählten Funktion die Parameter-Typen, die Rückgabe-Typen, den Typ der Funktion und die Funktionen mit der gleichen Signatur.
-- Die Signaturen: `add` und `sub` haben `func(int, int) int`. `div` hat `func(int, int) float64`. `divMitRest` hat `func(int, int) (int, int)`. `zweimal` und `dreimal` haben `func(string, int) (string, int)`. `wechsel` hat `func(string, int) (int, string)`.
-- `wechsel` hat die gleichen Typen wie `zweimal`, aber die Rückgabe-Typen stehen in anderer Reihenfolge. Die Signatur ist deshalb eine andere.
-- Unter „Zwei Schreibweisen“ steht: Eine Funktion mit einer einzigen Anweisung im Rumpf darf in einer Zeile stehen. Die Klammern um eine einzelne Rückgabe ohne Namen dürfen fehlen.
-- Die Schreibweise `func(int, int) int` steht nicht im Kurstext. Im Kurstext steht die Signatur nur in Worten. Dass eine Funktion einer Variable zugewiesen oder als Argument übergeben werden kann, kommt in Kapitel 7 des Kurstexts nicht vor.
-
-### Handgriffe
-
-- Eine der sieben Funktionen wählen.
-- Die „Auflösung“ aufklappen.
-- Eine eigene Funktion lässt sich nicht eingeben.
-
-### Abschnitte des Kurstexts
-
-- 7.1
-
-## Schritt 3: Rückgabe-Tupel
-
-Reiter: tupel
-
-### Aufbau der Darstellung
-
-- Oben steht ein blauer Kasten mit einer Frage und einer aufklappbaren „Auflösung“.
-- Darunter steht: Der Aufruf einer mehrwertigen Funktion liefert ein Tupel von Werten. Ein Tupel aus zwei Werten heißt Paar.
-- Eine Liste nennt vier Arten, mit dem Paar umzugehen: weiterreichen, zuweisen, einen Wert mit dem leeren Bezeichner `_` verwerfen, alles verwerfen.
-- Ein Codeblock zeigt die zwei Funktionen der Demo: `divMitRest(x, y int) (q, r int)` und `add(a, b int) int`.
-- Die Demo zeigt acht Zeilen als Knöpfe. Darunter stehen die Ausgabe oder die Meldung des Compilers und ein Kasten mit einem Satz. Bei einer Zeile, die Go nicht übersetzt, ist der Kasten rot.
-- Die acht Zeilen und ihr Ergebnis:
-  1. `fmt.Println(divMitRest(17, 3))` gibt `5 2` aus.
-  2. `gquot, rest := divMitRest(17, 3)` mit Ausgabe gibt `5 2` aus.
-  3. `gquot, _ := divMitRest(50, 7)` mit Ausgabe gibt `7` aus. Der Rest 1 ist verworfen.
-  4. `gquot, rest := divMitRest(divMitRest(100, 17))` gibt `0 5` aus. Der innere Aufruf liefert 5 und 15.
-  5. `fmt.Println(add(divMitRest(17, 3)))` gibt `7` aus.
-  6. `divMitRest(17, 3)` allein übersetzt Go, das Programm gibt nichts aus.
-  7. `gquot := divMitRest(17, 3)` übersetzt Go nicht: `assignment mismatch: 1 variable but divMitRest returns 2 values`.
-  8. `fmt.Println(1 + divMitRest(17, 3))` übersetzt Go nicht: `multiple-value divMitRest(17, 3) (value of type (q int, r int)) in single-value context`.
-- Im Kurstext stehen die Zeilen 1 bis 4. Dort steht in Zeile 3 und 4 `=` statt `:=`, weil die Variablen schon deklariert sind.
-
-### Handgriffe
-
-- Eine der acht Zeilen wählen.
-- Die „Auflösung“ aufklappen.
-- Eine eigene Zeile lässt sich nicht eingeben.
-
-### Abschnitte des Kurstexts
-
-- 7.1.1
-- 5.3.2
-
-## Schritt 4: Fehler melden
-
-Reiter: fehler
-
-### Aufbau der Darstellung
-
-- Oben steht ein blauer Kasten mit einer Frage und einer aufklappbaren „Auflösung“.
-- Darunter steht das Muster vieler Funktionen der Standardbibliothek: Die erste Rückgabe ist der Nutzwert, die zweite ist ein Wert vom Typ `error`. Der Wert `nil` bedeutet: kein Fehler. Ein `error` lässt sich mit `fmt.Println` ausgeben, ist aber kein `string`.
-- Unter „Das Beispiel des Kurstexts: fmt.Scan“ steht ein Programm mit acht Zeilen. `n, err = fmt.Scan(&a, &b, &c)` liest drei ganze Zahlen. `n` zählt die gelesenen Eingaben, `err` ist der Fehler.
-- Zwei Knöpfe wählen die Eingaben. Bei „6, -8, 23“ lautet die Ausgabe `Anzahl gültiger Eingaben: 3` und `Eingaben: 6 -8 23`. Bei „7, ups“ lautet sie `Fehler: expected integer`, `Anzahl gültiger Eingaben: 1` und `Eingaben: 7 0 0`.
-- Unter „Eine eigene Funktion mit Fehler: safeAdd“ steht die Funktion `safeAdd(a, b int32) (int32, error)`. Sie liefert die Summe und `nil`, wenn die Summe in `int32` passt. Sonst liefert sie 0 und einen Fehler mit der Meldung „Summe ist zu groß für int32“ oder „Summe ist zu klein für int32“.
-- Die erste Bedingung lautet `b > 0 && a > math.MaxInt32-b`, die zweite `b < 0 && a < math.MinInt32-b`. `math.MaxInt32` ist 2147483647, `math.MinInt32` ist −2147483648.
-- Die Funktion prüft nicht `a + b > math.MaxInt32`, weil diese Summe selbst schon übergelaufen wäre. Die umgestellte Ungleichung rechnet mit einer Differenz, die immer in `int32` passt.
-- Die Demo zu `safeAdd` zeigt sechs Wertepaare als Knöpfe. Darunter stehen die Ausgabe des aufrufenden Programms und ein Kasten, der sagt, welche Bedingung entschieden hat.
-- Die sechs Paare: 17 und 4 ergibt Summe 21. 2000000000 und 147483647 ergibt Summe 2147483647. 2000000000 und 147483648 ergibt den Fehler „zu groß“, ohne Prüfung käme −2147483648 heraus. 2147483647 und 1 ergibt den Fehler „zu groß“. −2000000000 und −147483649 ergibt den Fehler „zu klein“, ohne Prüfung käme 2147483647 heraus. −5 und 3 ergibt Summe −2.
-- Ein gelber Kasten sagt: `safeAdd` steht nicht im Kurstext, die Funktion ist ein Beispiel des Mentors. `errors.New` erzeugt aus einem String einen Wert vom Typ `error` und kommt im Kurstext nicht vor.
-- Im Kurstext steht dazu noch das Expertenwissen 7.2: In einer kurzen Variablendeklaration mit mehreren Variablen darf links eine schon deklarierte Variable wie `err` stehen, wenn mindestens eine Variable neu ist. Die Seite zeigt das nicht.
-
-### Handgriffe
-
-- Eine der zwei Eingaben für `fmt.Scan` wählen.
-- Eines der sechs Wertepaare für `safeAdd` wählen.
-- Die „Auflösung“ aufklappen.
-- Eigene Eingaben und eigene Werte lassen sich nicht eingeben.
-
-### Abschnitte des Kurstexts
-
-- 7.1.2
-- 4.3.5
-
-## Schritt 5: Kopie des Arguments
-
-Reiter: kopie
-
-### Aufbau der Darstellung
-
-- Oben steht ein blauer Kasten mit einer Frage und einer aufklappbaren „Auflösung“.
-- Darunter steht: Eine Funktion bekommt von jedem Argument eine Kopie des Werts, das heißt call-by-value. Bei einem Array hat das zwei Folgen: Der Rechner kopiert bei jedem Aufruf das ganze Array, und die Funktion ändert nur ihre Kopie.
-- Die Demo zeigt Listing 7.1 ohne die Zeilen mit `package` und `import`, mit 16 Zeilen: die Funktion `negToZeroValue(a [10]int) [10]int` in den Zeilen 1 bis 8 und `main` in den Zeilen 10 bis 16.
-- Die Bedienung ist die gleiche wie in Schritt 1: drei Knöpfe, Rahmen je Funktion, Ausgabe, grüner Kasten.
-- Ein Array steht in seinem Kasten als Reihe kleiner Felder. Ein grünes Feld ist das Element, das die letzte Anweisung geändert hat.
-- Der Ablauf hat zwölf Schritte: `nums` anlegen mit `[8 -5 6 -3 -7 1 -4 3 -9 2]`. `nums` ausgeben. Aufruf: Der Parameter `a` bekommt eine Kopie aller zehn Elemente. Dann setzt die Schleife nacheinander `a[1]`, `a[3]`, `a[4]`, `a[6]` und `a[8]` auf 0. Dann `return a`. Dann legt `main` die Rückgabe in `posNums` ab, wieder als Kopie. Dann gibt `main` `nums` aus, unverändert. Dann gibt `main` `posNums` aus: `[8 0 6 0 0 1 0 3 0 2]`.
-- Die Demo überspringt die Durchläufe der Schleife, in denen das Element nicht negativ ist.
-- Unter „Was daran stört“ steht: Das Array wird zweimal kopiert. Sprachen wie Pascal haben Referenzparameter, die Übergabe heißt dort call-by-reference. Go hat sie nicht, in Go übergibt man einen Zeiger.
-- Am Ende des Schritts unter „Nächste Schritte“ stehen vier Links: die Lektion „Zeiger in Go“, der Exkurs „Das Kopier-Problem“, die Programmierübung „Bubble Sort mit Funktionen“ und das Quiz zu Kapitel 7.
-
-### Handgriffe
-
-- „nächste Anweisung“, „eine Anweisung zurück“ oder „von vorn“ wählen.
-- Die „Auflösung“ aufklappen.
-- Das Array lässt sich nicht ändern.
-
-### Abschnitte des Kurstexts
-
-- 7.2
-- 7.3
-
-## Schritt 6: Bezug zum Kurstext
-
-Reiter: kurstext
-
-### Aufbau der Darstellung
-
-- Zu sehen ist eine Karte mit Text. Eine Demo gibt es hier nicht.
-- Eine Tabelle hat je Schritt eine Zeile. Die Spalten: Schritt, Abschnitt im Kurstext mit gedruckten Seiten, was aus dem Kurstext stammt, was nicht im Kurstext steht.
-  - 1 Mehrere Rückgaben, 7.1, Seiten 163–164: Die Funktion divMitRest stammt aus dem Kurstext. Die Funktion main setzt zwei Zeilen aus Abschnitt 7.1.1 ein. Die Demo gibt die Lektion dazu.
-  - 2 Signatur, 7.1, Seiten 164–165: Die sieben Funktionen stammen aus dem Kurstext. Die Schreibweise des Typs, zum Beispiel func(int, int) int, steht nicht im Kurstext. So gibt fmt.Printf mit %T den Typ einer Funktion aus.
-  - 3 Rückgabe-Tupel, 7.1.1, Seite 166: Die Zeilen 1 bis 4 stammen aus dem Kurstext. Dort steht in Zeile 3 und 4 eine Zuweisung mit =, weil die Variablen schon deklariert sind. Die Zeilen 5 bis 8 und die Meldungen des Compilers sind eine Ergänzung, geprüft mit Go 1.26.
-  - 4 Fehler melden, 7.1.2, Seiten 166–168: Das Programm mit fmt.Scan und seine zwei Ausgaben stammen aus dem Kurstext. Die Funktion safeAdd ist eine Ergänzung, ausgeführt mit Go 1.26.
-  - 5 Kopie des Arguments, 7.2, Seiten 169–170: Listing 7.1: Listing 7.1 stammt aus dem Kurstext. Die Lektion lässt die Zeilen mit package und import und die Kommentare weg.
-- Unter „Wo das Thema im Kurstext noch vorkommt“ stehen diese Abschnitte:
-  - Abschnitt 2.6, Seiten 15–17, Unterprogramme und Funktionen: Aufruf, Parameter und Rückgabe ohne Go. Lektion: Unterprogramme und Funktionen, Schritt 3.
-  - Abschnitt 3.4, Seiten 37–41, Funktionen in einem Go-Programm: Parameter, Rückgabewert und return an Listing 3.3. Eine Lektion zu diesem Abschnitt gibt es nicht. Die Lektion Fehlersuche: drei Go-Programme mit mehreren Fehlern übt sie in Schritt 1.
-  - Abschnitt 4.3.8, Seiten 78–84, Überlauf: Den Überlauf meldet safeAdd. Lektion: Überlauf bei Ganzzahlen in Go, Schritt 5.
-
-### Handgriffe
-
-- Mit den Reitern oben oder mit „Zurück zu Schritt 5“ zu einem anderen Schritt wechseln.
 - In diesem Schritt lässt sich nichts ausprobieren.
 
 ### Abschnitte des Kurstexts
 
 - 2.6
+
+## Schritt 1: Deklaration und Aufruf
+
+Reiter: deklaration
+
+### Aufbau der Darstellung
+
+- Zuerst „Ausprobieren: Zeile für Zeile“ mit einer kurzen Einleitung. Die Demo ist zweispaltig: links das Programm mit Zeilennummern, rechts die Knöpfe „Nächster Schritt“, „Einen Schritt zurück“ und „Von vorn“, die Rahmen des Modells, ein Kasten mit dem Satz zum Schritt und die Ausgabe. Auf einem schmalen Bildschirm stehen die Spalten untereinander.
+- Das Programm: Zeile 1 bis 4 `func begruesse() {`, `fmt.Println("Hallo!")`, `fmt.Println("Schön, dass du da bist.")`, `}`. Zeile 6 bis 12 `func main() {`, `fmt.Println("Anfang")`, `begruesse()`, `fmt.Println("Mitte")`, `begruesse()`, `fmt.Println("Ende")`, `}`.
+- Der Lauf hat 13 Schritte und beginnt bei Zeile 6. Bei den Aufrufen in Zeile 8 und 10 entsteht ein Rahmen für `begruesse`, das Programm springt nach Zeile 2, und Zeile 8 oder 10 trägt den blauen Strich. Nach Zeile 4 ist der Rahmen gestrichelt, und das Programm läuft hinter dem Aufruf weiter.
+- Die Ausgabe am Ende: `Anfang`, `Hallo!`, `Schön, dass du da bist.`, `Mitte`, `Hallo!`, `Schön, dass du da bist.`, `Ende`.
+- Die Rahmen sind in diesem Schritt leer, denn keine der beiden Funktionen hat eine Variable.
+- Unter der Demo steht die Legende zu Gelb, grünem Strich, blauem Strich, Rahmen und gestricheltem Rahmen.
+- Nach der Demo unter „Die Funktionsdeklaration“: die vier Teile der Deklaration, das Schlüsselwort `func`, der Name, die Parameterliste in runden Klammern und der Funktionsrumpf. Die Deklaration steht außerhalb von `main`, die Reihenfolge der Funktionen spielt keine Rolle.
+- Unter „Der Funktionsaufruf“: Die Deklaration allein führt nichts aus. Beim Aufruf `begruesse()` springt das Programm in den Funktionsrumpf, am Ende des Rumpfs kehrt es zurück und läuft hinter dem Aufruf weiter. Eine Funktion lässt sich beliebig oft aufrufen.
+- Unter „Das Modell mit den Rahmen“: Die Rahmen sind ein Modell, der Rechner zeichnet keine Rahmen, hält aber je Aufruf Speicherplatz für die Variablen der Funktion bereit.
+- Am Ende der blaue Kasten „Teste dich“: Die Reihenfolge der Zeilen bis „Mitte“ ist 7, 8, 2, 3, 4, 9. Ohne die Zeilen 8 und 10 gibt das Programm nur `Anfang`, `Mitte` und `Ende` aus, und Go übersetzt es trotzdem. Eine Funktion `hallo`, die in einer Schleife mit drei Durchläufen aufgerufen wird, gibt dreimal `Hallo!` aus.
+
+### Handgriffe
+
+- „Nächster Schritt“, „Einen Schritt zurück“ und „Von vorn“ klicken. Das Programm lässt sich nicht ändern.
+
+### Abschnitte des Kurstexts
+
+- 2.6
 - 3.4
-- 4.3.8
+
+## Schritt 2: Parameter und Argument
+
+Reiter: parameter
+
+### Aufbau der Darstellung
+
+- Zuerst „Ausprobieren: Zeile für Zeile“ mit einer kurzen Einleitung, Anordnung wie in Schritt 1.
+- Das Programm: Zeile 1 bis 7 `func zeigeNote(p int) {`, `if p >= 15 {`, `fmt.Println(p, "Punkte: bestanden")`, `} else {`, `fmt.Println(p, "Punkte: nicht bestanden")`, `}`, `}`. Zeile 9 bis 14 `func main() {`, `zeigeNote(18)`, `zeigeNote(25)`, `x := 9`, `zeigeNote(x)`, `}`.
+- Der Lauf hat 15 Schritte. Bei jedem Aufruf entsteht im Rahmen von `zeigeNote` der Kasten `p` mit dem Wert des Arguments: 18, dann 25, dann 9. Hinter Zeile 2 steht ein Schild mit dem Ergebnis der Bedingung, grün für `true`, rot für `false`. Am Ende des Aufrufs ist der Rahmen gestrichelt und ohne Variablen. Vor dem dritten Aufruf steht `x` mit dem Wert 9 im Rahmen von `main`.
+- Die Ausgabe am Ende: `18 Punkte: bestanden`, `25 Punkte: bestanden`, `9 Punkte: nicht bestanden`.
+- Nach der Demo unter „Der Parameter“: `p int` in der Parameterliste ist ein Parameter, eine Variable der Funktion, die ihren Wert beim Aufruf bekommt. Mehrere Parameter stehen durch Kommas getrennt, `(a, b int)` bedeutet das Gleiche wie `(a int, b int)`.
+- Unter „Das Argument“: Im Aufruf `zeigeNote(18)` steht ein Argument. Beim Aufruf entsteht der Parameter und bekommt den Wert des Arguments. Das Argument darf ein Literal, eine Variable oder eine Rechnung sein. Anzahl und Typen der Argumente müssen zur Parameterliste passen.
+- Unter „Der Parameter gilt nur in der Funktion“: Ein Parameter ist eine lokale Variable, sein Name gilt nur im Funktionsrumpf. Jeder Aufruf legt eine neue Variable an.
+- Am Ende der blaue Kasten „Teste dich“: Beim zweiten Aufruf hat `p` den Wert 25. Zu `zeigeNote("18")` meldet Go `cannot use "18" (untyped string constant) as int value in argument to zeigeNote`. Zu `fmt.Println(p)` in `main` meldet Go `undefined: p`.
+- Weitere Meldungen, die auf der Seite nicht stehen: Zu `zeigeNote()` meldet Go `not enough arguments in call to zeigeNote`, zu `zeigeNote(18, 25)` meldet Go `too many arguments in call to zeigeNote`.
+
+### Handgriffe
+
+- „Nächster Schritt“, „Einen Schritt zurück“ und „Von vorn“ klicken. Das Programm und die Punktzahlen lassen sich nicht ändern.
+
+### Abschnitte des Kurstexts
+
+- 2.6
+- 3.4
+
+## Schritt 3: Rückgabe
+
+Reiter: rueckgabe
+
+### Aufbau der Darstellung
+
+- Zuerst „Ausprobieren: Zeile für Zeile“ mit einer kurzen Einleitung, Anordnung wie in Schritt 1. Die Einleitung verweist für die Note aus einer Punktzahl zurück auf die Lektion „Die switch-Anweisung“, dort stand die switch-Anweisung in `main`. Zwischen den Rahmen und dem Satz zum Schritt erscheint bei einer return-Anweisung ein gestrichelter Kasten „Rückgabe“ mit dem Wert, der zu `main` zurückgeht.
+- Das Programm: Zeile 1 bis 9 `func note(p int) string {`, `switch {`, `case p >= 25:`, `return "sehr gut"`, `case p >= 15:`, `return "bestanden"`, `}`, `return "nicht bestanden"`, `}`. Zeile 11 bis 17 `func summe(a [6]int) int {`, `s := 0`, `for _, v := range a {`, `s += v`, `}`, `return s`, `}`. Zeile 19 bis 24 `func main() {`, das Literal von `punkte`, `n := note(18)`, `fmt.Println(n)`, `fmt.Println(summe(punkte))`, `}`.
+- Der Lauf hat 19 Schritte. `note(18)`: Zeile 3 ergibt `false`, Zeile 5 ergibt `true`, Zeile 6 liefert `"bestanden"`, und `n` bekommt den Wert. `summe(punkte)`: Im Rahmen von `summe` stehen das Array `a` als Reihe von Kästen mit dem Index darüber, `s` und `v`. Das Element, das die Schleife gerade liest, ist gelb. `s` wächst über 18, 43, 52, 82, 104 auf 118. Zeile 16 liefert 118.
+- Die Ausgabe am Ende: `bestanden`, `118`.
+- Nach der Demo unter „Rückgabe-Typ und return“: Der Rückgabewert geht an die Stelle des Aufrufs zurück. Der Rückgabe-Typ steht hinter der Parameterliste. Die return-Anweisung beendet die Funktion sofort. Eine Funktion darf mehrere return-Anweisungen haben. Die Typen der Parameter und die Rückgabe-Typen zusammen heißen die Signatur, die Namen zählen nicht dazu. Zwei Funktionen mit verschiedenen Namen können also die gleiche Signatur haben.
+- Unter „Der Aufruf ist ein Ausdruck“: Der Aufruf darf rechts in einer Zuweisung, als Argument, in einer Rechnung wie `summe(punkte) / 6` und in einer Bedingung stehen.
+- Unter „Aus einer Schleife wird eine Funktion“: Der Rumpf von `summe` ist die Schleife aus der Lektion zu den Arrays. Der Typ eines Parameters darf ein Array-Typ sein.
+- Am Ende der blaue Kasten „Teste dich“: `summe(punkte) / 6` hat den Typ `int` und den Wert 19. Steht `summe(punkte)` als eigene Zeile, geht der Rückgabewert verloren, und Go übersetzt das Programm. Zu einer Funktion `note`, die nur im if-Zweig ein `return` hat, meldet Go `missing return`.
+- Weitere Meldungen, die auf der Seite nicht stehen: Zu `n := zeigeNote(18)` meldet Go `zeigeNote(18) (no value) used as value`. Zu `return p` in `note` meldet Go `cannot use p (variable of type int) as string value in return statement`. `note(25)` liefert `sehr gut`, `note(9)` liefert `nicht bestanden`.
+
+### Handgriffe
+
+- „Nächster Schritt“, „Einen Schritt zurück“ und „Von vorn“ klicken. Das Programm und die Punktzahlen lassen sich nicht ändern.
+
+### Abschnitte des Kurstexts
+
+- 3.4
+- 7.1
+
+## Schritt 4: Mehrere Rückgaben
+
+Reiter: tupel
+
+### Aufbau der Darstellung
+
+- Zuerst „Ausprobieren: vier Aufrufe“. Ein fester Codeblock zeigt die Funktion `kleinsteUndBeste(a [6]int) (int, int)`: `kleinste, beste := a[0], a[0]`, eine Schleife mit `for _, v := range a`, die `kleinste` bei `v < kleinste` und `beste` bei `v > beste` ersetzt, und `return kleinste, beste`.
+- Darunter vier Knöpfe mit je einem Aufruf in `main`:
+  - `k, b := kleinsteUndBeste(punkte)` mit `fmt.Println(k, b)`: Ausgabe `9 30`.
+  - `_, b := kleinsteUndBeste(punkte)` mit `fmt.Println(b)`: Ausgabe `30`.
+  - `fmt.Println(kleinsteUndBeste(punkte))`: Ausgabe `9 30`.
+  - `x := kleinsteUndBeste(punkte)`: Meldung des Compilers `assignment mismatch: 1 variable but kleinsteUndBeste returns 2 values`.
+- Unter den Knöpfen stehen die Zeilen von `main` mit der gelb markierten Zeile des Aufrufs, ein Feld mit Ausgabe oder Meldung und eine Erklärung. Eine Meldung des Compilers ist rot.
+- Nach der Demo unter „Zwei Rückgabe-Typen“: Die Rückgabe-Typen stehen in runden Klammern hinter der Parameterliste. Hinter `return` steht für jeden Rückgabe-Typ ein Ausdruck. Die Reihenfolge zählt.
+- Unter „Die Werte entgegennehmen“: Das ist die Tupel-Zuweisung aus der Lektion „Zuweisungen“. Für einen Wert, der nicht gebraucht wird, steht der leere Bezeichner `_`. Der Aufruf darf allein als Argument eines anderen Aufrufs stehen.
+- Am Ende der blaue Kasten „Teste dich“: Mit `w := [6]int{4, 8, 2, 9, 5, 7}` und `k, _ := kleinsteUndBeste(w)` gibt `fmt.Println(k)` 2 aus. `x := kleinsteUndBeste(punkte)` übersetzt Go nicht, weil die Funktion zwei Werte liefert und links nur eine Variable steht.
+- Eine weitere Meldung, die auf der Seite nicht steht: Steht der Aufruf neben einem weiteren Argument, etwa `fmt.Println("Werte:", kleinsteUndBeste(punkte))`, meldet Go `multiple-value kleinsteUndBeste(punkte) (value of type (int, int)) in single-value context`.
+
+### Handgriffe
+
+- Einen der vier Aufrufe wählen. Ein Eingabefeld gibt es nicht.
+
+### Abschnitte des Kurstexts
+
+- 7.1
+- 7.1.1
+- 5.3.2
+
+## Schritt 5: Fehler als Rückgabe
+
+Reiter: fehler
+
+### Aufbau der Darstellung
+
+- Zuerst „Ausprobieren: drei Eingaben“. Das Programm steht über den Knöpfen: `var a, b int`, `n, err := fmt.Scan(&a, &b)`, `fmt.Println(n, err)`, `fmt.Println(a, b)`. Zeile 2 ist gelb markiert.
+- Drei Knöpfe mit je einer Eingabe:
+  - „Eingabe: 6 8“: Ausgabe `2 <nil>` und `6 8`.
+  - „Eingabe: 7 ups“: Ausgabe `1 expected integer` und `7 0`.
+  - „Eingabe: ups 7“: Ausgabe `0 expected integer` und `0 0`.
+- Darunter ein Feld mit Eingabe und Ausgabe und eine Erklärung. Eine Legende sagt, dass die Lektion „Zeiger“ das Zeichen `&` erklärt.
+- Nach der Demo unter „Der Typ error“: Eine Funktion meldet ein Scheitern über einen zusätzlichen Rückgabewert vom Typ `error`, nach Konvention an letzter Stelle. Ohne Fehler ist der Wert `nil`, `fmt.Println` gibt ihn als `<nil>` aus.
+- Unter „fmt.Scan liefert zwei Werte“: zuerst die Zahl der gelesenen Eingaben, danach der Fehler. Beim ersten Wert, der nicht passt, hört `fmt.Scan` auf, die übrigen Variablen behalten ihren Wert. Ein fester Codeblock zeigt die Prüfung mit `if err != nil { fmt.Println("Eingabe ungültig:", err); return }`. Das `return` ohne Wert beendet `main`. Im Zahlenraten stand `fmt.Scan(&geratenZahl)` als eigene Zeile, dort gingen beide Rückgabewerte verloren.
+- Am Ende der blaue Kasten „Teste dich“: Nach der Eingabe `12 5` ist `err` gleich `nil` und `n` gleich 2. Nach `5 x 7` ist `n` gleich 1, `a` hat den Wert 5, und `b` bleibt 0, weil `fmt.Scan` bei `x` aufhört.
+- Auf der Seite nicht gezeigt: Tippt der Benutzer nur eine Zahl und drückt die Eingabetaste, wartet `fmt.Scan` auf die zweite Zahl, denn ein Zeilenwechsel zählt wie ein Leerzeichen. Endet die Eingabe nach der ersten Zahl ganz, liefert `fmt.Scan` die Zahl 1 und den Fehler `EOF`.
+
+### Handgriffe
+
+- Eine der drei Eingaben wählen. Eine eigene Eingabe lässt sich nicht eintippen.
+
+### Abschnitte des Kurstexts
+
+- 7.1.2
+
+## Schritt 6: Das Argument ist eine Kopie
+
+Reiter: kopie
+
+### Aufbau der Darstellung
+
+- Zuerst „Ausprobieren: Zeile für Zeile“ mit einer kurzen Einleitung. Über der Demo stehen drei Knöpfe zur Wahl des Programms, darunter die Anordnung wie in Schritt 1, mit dem Kasten „Rückgabe“ wie in Schritt 3.
+  - „verdopple“: `func verdopple(n int) {`, `n = n * 2`, `fmt.Println("in verdopple:", n)`, `}`, in `main` `x := 21`, `verdopple(x)`, `fmt.Println("in main:", x)`. Der Lauf hat 8 Schritte. Ausgabe `in verdopple: 42`, `in main: 21`.
+  - „kulanz ohne Rückgabe“: `func kulanz(a [6]int) {`, `for i := range a {`, `if a[i] < 10 {`, `a[i] = 10`, `}`, `}`, `fmt.Println("in kulanz:", a)`, `}`, in `main` das Literal von `punkte`, `kulanz(punkte)` in Zeile 12, `fmt.Println("in main:  ", punkte)` in Zeile 13. Der Lauf hat 14 Schritte. Ausgabe `in kulanz: [18 25 10 30 22 14]`, `in main:   [18 25 9 30 22 14]`.
+  - „kulanz mit Rückgabe“: `func kulanz(a [6]int) [6]int {` mit der gleichen Schleife und `return a` in Zeile 7, in `main` `punkte = kulanz(punkte)` in Zeile 12 und `fmt.Println(punkte)`. Der Lauf hat 14 Schritte. Ausgabe `[18 25 10 30 22 14]`.
+- Beim Aufruf stehen zwei Rahmen nebeneinander: `main` mit `x` oder `punkte`, die Funktion mit `n` oder `a`. Hinter der Zeile des Aufrufs steht bei `kulanz` das Schild „Aufruf: 6 Elemente kopiert“, bei der Zuweisung des Ergebnisses „Zuweisung: 6 Elemente kopiert“. Gelb ist das Element, das die Schleife gerade prüft, grün das Element, das die Zeile geändert hat. Grün sind auch alle Elemente eines Arrays, das im letzten Schritt entstanden ist, so sagt es die Legende in Schritt 3 und 6. Im Rahmen von `kulanz` wird das Element mit dem Index 2 zu 10, im Rahmen von `main` bleibt es 9, bis die Zuweisung im dritten Programm das Array zurückkopiert.
+- Nach der Demo unter „Go übergibt eine Kopie“: Nach dem Aufruf sind Parameter und Argument zwei getrennte Variablen. Diese Übergabe heißt Wertübergabe, englisch call-by-value. Go übergibt jedes Argument so.
+- Unter „Auch ein Array wird kopiert“: Beim Aufruf `kulanz(punkte)` kopiert Go alle sechs Elemente. Der Text vergleicht das mit `v` in der range-Klausel, mit Link auf die Fallstricke der Lektion „Arrays in Go“.
+- Unter „Der Ausweg: das Ergebnis zurückgeben“: `punkte = kulanz(punkte)` kopiert zweimal sechs Elemente. Wie eine Funktion das Array ohne Kopie ändert, zeigt die Lektion „Zeiger“.
+- Am Ende der blaue Kasten „Teste dich“: Zeile 13 im Programm „kulanz ohne Rückgabe“ gibt `in main:   [18 25 9 30 22 14]` aus. `punkte = kulanz(punkte)` kopiert zwölf Elemente. `setzeNull(x)` mit `n = 0` lässt `x` bei 7.
+
+### Handgriffe
+
+- Eines der drei Programme wählen: Der Lauf beginnt von vorn.
+- „Nächster Schritt“, „Einen Schritt zurück“ und „Von vorn“ klicken. Programme und Werte lassen sich nicht ändern.
+
+### Abschnitte des Kurstexts
+
+- 7.2
+
+## Schritt 7: Fallstricke
+
+Reiter: fallstricke
+
+### Aufbau der Darstellung
+
+- Zuerst „Ausprobieren: was Go dazu sagt“ mit einer kurzen Einleitung. Darin vier Knöpfe:
+  - „Rückgabe nicht zugewiesen“: `func verdoppelt(n int) int { return n * 2 }`, in `main` `x := 21`, `verdoppelt(x)`, `fmt.Println(x)`. Ausgabe `21`. Go meldet nichts. Richtig ist `x = verdoppelt(x)`.
+  - „return fehlt“: `func note(p int) string` mit `return "bestanden"` nur im if-Zweig. Meldung des Compilers `missing return`.
+  - „Zwei Rückgaben, eine Variable“: `func geordnet(a, b int) (int, int)` liefert die zwei Zahlen aufsteigend, in `main` `q := geordnet(7, 3)`. Meldung `assignment mismatch: 1 variable but geordnet returns 2 values`. Mit `k, g := geordnet(7, 3)` gibt `fmt.Println(k, g)` `3 7` aus.
+  - „Variable der Funktion in main“: `summe` mit der lokalen Variable `s`, in `main` `summe(punkte)` und `fmt.Println(s)`. Meldung `undefined: s`.
+- Darunter das Programm mit der gelb markierten Zeile, ein Feld mit Ausgabe oder Meldung und eine Erklärung.
+- Nach der Demo vier kurze Abschnitte mit je einer Überschrift: „Die Rückgabe nicht zugewiesen“, „return fehlt“, „Zwei Rückgaben, eine Variable“ und „Eine Variable der Funktion gilt in main nicht“. Der letzte sagt: Werte gehen nur auf zwei Wegen von einer Funktion zur anderen, als Argument hinein und als Rückgabewert hinaus.
+- Am Ende der blaue Kasten „Teste dich“ mit `func quadrat(n int) int { return n * n }`: `fmt.Println(quadrat(3) + quadrat(4))` gibt 25 aus. `var t string = quadrat(4)` übersetzt Go nicht, Meldung `cannot use quadrat(4) (value of type int) as string value in variable declaration`. `quadrat(4)` als eigene Zeile gibt nichts aus. Zu `func zeige(n int) { return n }` meldet Go `too many return values`.
+
+### Handgriffe
+
+- Eines der vier Programme wählen. Ein Eingabefeld gibt es nicht.
+- Fragt der Student nach einem Programm, bekommt er erst einen Hinweis auf den Weg, wenn er die Erklärung noch nicht gelesen hat.
+
+### Abschnitte des Kurstexts
+
+- 3.4
+- 7.1.1
+
+## Schritt 8: Quiz
+
+Reiter: quiz
+
+### Aufbau der Darstellung
+
+- Ein Satz sagt: fünf Fragen zu dieser Lektion, nach dem Klick auf eine Antwort steht darunter, ob sie stimmt und warum.
+- Fünf Fragen mit je vier Antworten als Knöpfe A bis D:
+  - Frage 1: `plusEins(n int) int` liefert `n + 1`, in `main` `x := 5`, `plusEins(x)`, `fmt.Println(x)`. A) 5, richtig, B) 6, C) nichts, D) Go übersetzt das Programm nicht.
+  - Frage 2: In `main` steht `l, b := masse(3)`. Welche Deklaration passt? A) `func masse(n int) int`, B) `func masse(n int) (int, int)`, richtig, C) `func masse(l, b int) int`, D) `func masse() (int, int)`.
+  - Frage 3: `erste(a [3]int)` setzt `a[0] = 99`, in `main` `w := [3]int{1, 2, 3}`, `erste(w)`, `fmt.Println(w)`. A) `[99 2 3]`, B) `[1 2 3]`, richtig, C) `[99 99 99]`, D) Go übersetzt das Programm nicht.
+  - Frage 4: `a()` gibt A aus, `b()` gibt B aus und ruft `a()` auf, `main` ruft `b()` und dann `a()` auf. A) AB, B) BA, C) BAA, richtig, D) ABA.
+  - Frage 5: `f(n int) int` liefert 10, wenn `n > 10`, sonst `n`. Welchen Wert hat `y := f(7) + f(12)`? A) 19, B) 17, richtig, C) 20, D) 10.
+- Nach dem Klick wird die richtige Antwort grün, eine falsch gewählte rot. Darunter steht die Begründung. Eine Antwort lässt sich nicht ändern, bis die Seite neu geladen wird.
+
+### Handgriffe
+
+- Eine Antwort anklicken.
+- Fragt der Student nach einer Frage, die er noch nicht beantwortet hat, bekommt er einen Hinweis auf den Weg und nicht die Lösung.
+
+### Abschnitte des Kurstexts
+
+- 3.4
+- 7.1
+- 7.2
+
+## Schritt 9: Selbst ausprobieren
+
+Reiter: ausprobieren
+
+### Aufbau der Darstellung
+
+- Ein Absatz erklärt: „Punkte auswerten“ ruft die drei Funktionen der Lektion auf, im „Gerüst für zwei Funktionen“ fehlen zwei Funktionsrümpfe, beide Funktionen liefern vorerst 0.
+- Fünf Vorschläge: den Rumpf von `durchschnitt` schreiben (Ergebnis 19.666666666666668, mit `float64(…)`, Link auf die Lektion „Typkonvertierung“); den Rumpf von `anzahlAb` schreiben (für die Grenze 15 ist das Ergebnis 4: 18, 25, 30 und 22); in `durchschnitt` die Funktion `summe` aufrufen; in „Kulanz“ die Zuweisung weglassen (Ausgabe dann `[18 25 9 30 22 14]`); „return fehlt“ reparieren, etwa mit `return "nicht bestanden"` vor der schließenden Klammer.
+- Ein Kasten mit vier Programmen zur Auswahl:
+  - „Punkte auswerten“: `note`, `summe` und `kleinsteUndBeste`, in `main` die Summe, die kleinste und beste Punktzahl und eine Schleife über alle Aufgaben. Ausgabe `Summe: 118`, `Kleinste: 9 Beste: 30`, `Aufgabe 1 18 bestanden`, `Aufgabe 2 25 sehr gut`, `Aufgabe 3 9 nicht bestanden`, `Aufgabe 4 30 sehr gut`, `Aufgabe 5 22 bestanden`, `Aufgabe 6 14 nicht bestanden`.
+  - „Gerüst für zwei Funktionen“: `func durchschnitt(a [6]int) float64` und `func anzahlAb(a [6]int, grenze int) int`, beide mit `return 0`. Ausgabe `Durchschnitt: 0`, `Ab 15 Punkten: 0`. Mit richtigen Rümpfen: `Durchschnitt: 19.666666666666668`, `Ab 15 Punkten: 4`.
+  - „Kulanz“: das Programm „kulanz mit Rückgabe“ aus Schritt 6. Ausgabe `[18 25 10 30 22 14]`.
+  - „return fehlt“: das Programm aus Schritt 7. Go übersetzt es nicht und meldet in Zeile 9 `missing return`.
+- Im Editorlotsen lässt sich das Programm ändern und ausführen. Auf GitHub Pages zeigt der Kasten das Programm und die festgehaltene Ausgabe, dazu die Knöpfe „Diese Lektion im Editorlotsen öffnen“ und „Dieses Programm kopieren“.
+- Beim Gerüst gibt der Kurslotse zuerst einen Hinweis auf den Weg und nicht den fertigen Funktionsrumpf.
+- Unter „Nächste Schritte“ stehen: die Programmierübung „Bubble Sort mit Funktionen“, der Exkurs „Das Kopier-Problem“, die nächste Lektion „Zeiger“ und das Quiz zu Funktionen, Zeigern und Rekursion.
+
+### Handgriffe
+
+- Ein Programm wählen, im Editorlotsen ändern und ausführen.
+- Den Links unter „Nächste Schritte“ folgen.
+
+### Abschnitte des Kurstexts
+
+- 7.1
+- 7.2
+- 4.7
+
+## Schritt 10: Bezug zum Kurstext
+
+Reiter: kurstext
+
+### Aufbau der Darstellung
+
+- Ein Absatz sagt, dass die Lektion den Abschnitten 2.6, 3.4, 7.1 und 7.2 folgt, eigene Beispiele verwendet und die Fallstricke ergänzt.
+- Eine Tabelle hat je Schritt eine Zeile. Die Spalten: Schritt, Abschnitt im Kurstext mit gedruckten Seiten, was aus dem Kurstext stammt, was nicht im Kurstext steht.
+  - Wo wir stehen und Worum es geht: 3.4, Seiten 37–41; 6.2, Seiten 156–159; 2.6, Seiten 15–17.
+  - 1 Deklaration und Aufruf: 2.6, Seiten 15–17; 3.4, Seiten 37–41. Im Kurstext zeigt Listing 3.3 die Deklaration an der Berechnung eines Rechtecks und eines Quaders.
+  - 2 Parameter und Argument: 2.6, Seiten 15–17; 3.4, Seiten 37–41.
+  - 3 Rückgabe: 3.4, Seiten 37–41; 7.1, Seiten 163–165. Benannte Rückgabewerte und das `return` ohne Ausdruck lässt die Lektion aus.
+  - 4 Mehrere Rückgaben: 7.1, Seiten 163–164; 7.1.1, Seite 166; 5.3.2, Seiten 128–129. Im Kurstext liefert `divMitRest` Quotient und Rest.
+  - 5 Fehler als Rückgabe: 7.1.2, Seiten 166–168. Die Prüfung mit `if err != nil` und die Eingabe `7 ups` stehen auch im Kurstext, auf Seite 167.
+  - 6 Das Argument ist eine Kopie: 7.2, Seiten 169–170. Im Kurstext setzt `negToZeroValue` in Listing 7.1 die negativen Elemente eines Arrays auf 0.
+  - 7 Fallstricke: 3.4, Seiten 37–41; 7.1.1, Seite 166.
+  - 8 Quiz: 3.4, 7.1 und 7.2.
+  - 9 Selbst ausprobieren: 7.1, Seiten 163–165; 7.2, Seiten 169–170; 4.7, Seiten 109–111.
+- Unter „Wo das Thema im Kurstext noch vorkommt“: 2.6, Seiten 15–17, Unterprogramme und Funktionen; 3.4, Seiten 37–41, Funktionen in einem Go-Programm; 5.1.3, Seiten 119–120, Gültigkeitsbereich mit Link auf „Variablen“; 7.3 bis 7.4.1, Seiten 171–180, Zeiger mit Link auf die Lektion „Zeiger“; 7.5, Seiten 185–193, Rekursion mit Link auf die Lektion „Rekursion“.
+
+### Handgriffe
+
+- Den Links folgen. In diesem Schritt lässt sich nichts ausprobieren.
+
+### Abschnitte des Kurstexts
+
+- 2.6
+- 3.4
+- 4.7
+- 5.1.3
+- 5.3.2
+- 6.2
 - 7.1
 - 7.1.1
 - 7.1.2
 - 7.2
+- 7.3
+- 7.4
+- 7.5

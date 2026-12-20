@@ -7,7 +7,7 @@
   <title>Speichermodell: Arrays in Go</title>
   <link rel="stylesheet" href="../stil.css">
   <style>
-    :root { --bg:#f7f9fc;--card:#fff;--text:#1f2937;--muted:#4b5563;--line:#e5e7eb;--accent:#0f766e;--pos:#0f766e;--pos-bg:#d1fae5;--neg:#1e40af;--neg-bg:#dbeafe;--naht:#dc2626;--rot:#dc2626;--highlight:#fef3c7;--lesen:#2563eb;--schreiben:#dc2626; }
+    :root { --bg:#f7f9fc;--card:#fff;--text:#1f2937;--muted:#4b5563;--line:#e5e7eb;--accent:#0f766e;--pos:#0f766e;--pos-bg:#d1fae5;--neg:#1e40af;--neg-bg:#dbeafe;--naht:#dc2626;--rot:#dc2626;--highlight:#fef3c7;--lesen:#1d4ed8;--schreiben:#c026d3; }
     .container { max-width:1200px; }
     .hero p { opacity:.96; }
     h3 { margin:18px 0 8px; }
@@ -31,7 +31,9 @@
     .zeile { display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0; }
     .zeile .name { color:var(--muted);font-size:.95rem; }
     .meldung { padding:14px;border-radius:8px;border-left:4px solid var(--accent);background:var(--pos-bg);margin:12px 0;min-height:120px; }
+    .meldung .wo { margin:0 0 8px;font-weight:700; }
     .meldung ol { margin:0;padding-left:22px; } .meldung li { margin:6px 0;overflow-wrap:anywhere; }
+    .meldung li.frueher { color:var(--muted); }
     .auskunft { padding:10px 14px;border-radius:8px;border-left:4px solid var(--accent);background:#f0fdfa;margin:10px 0; }
     .auskunft p { margin:0 0 6px; } .auskunft p:last-child { margin-bottom:0; }
     ol { padding-left:22px; } li { margin:8px 0; }
@@ -51,8 +53,10 @@
     .programm li.aktuell { color:#fff;background:#334155;border-left-color:#fbbf24;font-weight:700; }
 
     /* Hauptspeicher */
-    .speicher { position:relative;padding-top:12px; }
+    .speicher { position:relative;padding:12px 0 16px; }
     .zellen { display:grid;grid-template-columns:repeat(8,1fr);gap:16px 6px; }
+    #demo .speicher { padding:14px 8px 20px; }
+    #demo .zellen { gap:34px 6px; }
     @media (max-width:640px) { .zellen { grid-template-columns:repeat(4,1fr); } }
     .zelle { display:flex;flex-direction:column;align-items:center;gap:1px;padding:5px 0 6px;min-width:0;border:2px solid #cbd5e1;border-radius:8px;background:#fff;color:#9ca3af;font-weight:400; }
     .zelle:hover { background:#fff; }
@@ -60,13 +64,13 @@
     .zelle .inhalt { font-family:Consolas,monospace;font-size:.82rem;letter-spacing:-.2px; }
     .zelle.belegt { color:#111827;font-weight:700; }
     .f0 { background:#d1fae5 !important;border-color:#0f766e !important; }
-    .f1 { background:#dbeafe !important;border-color:#1e40af !important; }
-    .f2 { background:#fef3c7 !important;border-color:#b45309 !important; }
+    .f1 { background:#fef3c7 !important;border-color:#b45309 !important; }   /* gelb wie p in „Speichermodell: Zeiger“: Blau und Magenta stehen für die Rahmen */
+    .f2 { background:#dbeafe !important;border-color:#1e40af !important; }
     .f3 { background:#fce7f3 !important;border-color:#be185d !important; }
     .f4 { background:#ede9fe !important;border-color:#6d28d9 !important; }
     .f0.zweit { background:#a7f3d0 !important; }
-    .f1.zweit { background:#bfdbfe !important; }
-    .f2.zweit { background:#fde68a !important; }
+    .f1.zweit { background:#fde68a !important; }
+    .f2.zweit { background:#bfdbfe !important; }
     .f3.zweit { background:#fbcfe8 !important; }
     .f4.zweit { background:#ddd6fe !important; }
     .zelle.lesen { box-shadow:0 0 0 3px var(--lesen); }
@@ -74,12 +78,21 @@
     .zelle.hell { transform:translateY(-3px);box-shadow:0 4px 0 0 #111827; }
     .zelle.gewaehlt { border-color:#111827 !important;border-width:3px;padding:4px 0 5px; }
     .zelle.ziel { box-shadow:0 0 0 3px #b45309; }
-    .legende { display:flex;gap:18px;flex-wrap:wrap;color:var(--muted);font-size:.88rem;margin-top:12px; }
-    .legende span::before { content:"";display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:6px;vertical-align:-2px;border:3px solid; }
-    .legende .l1::before { border-color:var(--lesen); }
-    .legende .l2::before { border-color:var(--schreiben); }
-    .legende .l3::before { border-color:#cbd5e1;border-width:2px; }
-    .legende .l4::before { border-color:#b45309; }
+    .legende { display:flex;gap:10px 22px;flex-wrap:wrap;color:var(--muted);font-size:.9rem;margin:6px 0 4px; }
+    .legende > span { display:inline-flex;align-items:center;gap:8px; }
+    .legende i { font-style:normal;font-size:.75rem;font-weight:700;color:#fff;padding:1px 8px;border-radius:6px;border:3px solid; }
+    .legende .l1 i { background:var(--lesen);border-color:var(--lesen); }
+    .legende .l2 i { background:var(--schreiben);border-color:var(--schreiben); }
+    .legende .l3 i { background:#fff;color:#9ca3af;border:2px solid #cbd5e1; }
+    .legende .l4::before { content:"";display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:6px;vertical-align:-2px;border:3px solid #b45309; }
+    /* Rahmen um alle Zellen einer Variable, mit Schild, wie in „Speichermodell: Zeiger“ */
+    #schicht { position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none; }
+    .rahmen { position:absolute;border:3px solid;border-radius:12px;box-sizing:border-box; }
+    .rahmen b { position:absolute;right:8px;bottom:-12px;font-size:.75rem;line-height:1.3;font-weight:700;color:#fff;padding:1px 8px;border-radius:6px;white-space:nowrap; }
+    .rahmen.lesen { border-color:var(--lesen); } .rahmen.lesen b { background:var(--lesen); }
+    .rahmen.schreiben { border-color:var(--schreiben); } .rahmen.schreiben b { background:var(--schreiben); }
+    .rahmen.offen-rechts { border-right:none;border-top-right-radius:0;border-bottom-right-radius:0; }
+    .rahmen.offen-links { border-left:none;border-top-left-radius:0;border-bottom-left-radius:0; }
 
     /* Namenstabelle im Modell */
     .namen td { font-family:Consolas,monospace;font-size:1.05rem;white-space:nowrap; }
@@ -189,7 +202,7 @@
       <ul>
         <li><strong>Schritt 1, Ein Array im Speicher:</strong> wie viele Zellen ein Array belegt und was die Namenstabelle im Modell dazu zeigt.</li>
         <li><strong>Schritt 2, Die Adresse eines Elements:</strong> wie der Rechner die Adresse eines Elements berechnet.</li>
-        <li><strong>Schritt 3, Ein Programm im Speicher:</strong> ein Programm mit sechs Zeilen, Zeile für Zeile.</li>
+        <li><strong>Schritt 3, Ein Programm im Speicher:</strong> ein Programm mit sechs Zeilen, Teilschritt für Teilschritt.</li>
         <li><strong>Schritt 4, Index außerhalb:</strong> was geschieht, wenn der Index zu groß ist.</li>
         <li><strong>Schritt 5, Quiz:</strong> fünf Fragen zu dieser Lektion.</li>
         <li><strong>Schritt 6, Selbst ausprobieren:</strong> vier kleine Programme zum Ändern und Ausführen.</li>
@@ -339,15 +352,16 @@
     <div class="card">
       <h2>Schritt 3: Ein Programm im Speicher</h2>
       <h3>Ausprobieren: das Programm Zeile für Zeile</h3>
-      <p>Was jede Zeile im Speicher bewirkt, erklärt der Text unter der Demo.<br>
-      Führe das Programm Zeile für Zeile aus und beobachte Hauptspeicher und Namenstabelle.<br>
-      Im Hauptspeicher sind die Elemente des Arrays abwechselnd hell und dunkel gefärbt.</p>
+      <p>Die Demo führt ein Programm mit sechs Zeilen Teilschritt für Teilschritt aus.<br>
+      Ein Rahmen im Hauptspeicher zeigt, welche Variable der Teilschritt gelesen oder beschrieben hat.<br>
+      Im Hauptspeicher sind die Elemente des Arrays abwechselnd hell und dunkel gefärbt.<br>
+      Was jede Zeile im Speicher bewirkt, erklärt der Text unter der Demo.</p>
       <div id="platz3">
       <div id="demo">
         <ol class="programm" id="programm"></ol>
         <div class="zeile">
-          <button id="weiter" class="haupt" type="button">nächste Zeile ausführen</button>
-          <button id="zurueck" type="button">eine Zeile zurück</button>
+          <button id="weiter" class="haupt" type="button">nächster Teilschritt</button>
+          <button id="zurueck" type="button">einen Teilschritt zurück</button>
           <button id="vorn" type="button">von vorn</button>
         </div>
 
@@ -355,13 +369,14 @@
 
           <div>
             <h3>Hauptspeicher, Zellen 100 bis 131</h3>
+            <div class="legende">
+              <span class="l1"><i>gelesen</i> Diese Variable hat der Teilschritt gelesen.</span>
+              <span class="l2"><i>beschrieben</i> Diese Variable hat der Teilschritt beschrieben.</span>
+              <span class="l3"><i>frei</i> Graue Zellen gehören zu keiner Variable.</span>
+            </div>
             <div class="speicher" id="speicher">
               <div class="zellen" id="zellen"></div>
-            </div>
-            <div class="legende">
-              <span class="l1">Diese Zellen hat die Zeile gelesen.</span>
-              <span class="l2">Diese Zellen hat die Zeile beschrieben.</span>
-              <span class="l3">Diese Zellen sind frei.</span>
+              <div id="schicht"></div>
             </div>
 
             <div class="bitfeld">
@@ -389,13 +404,26 @@
       </div>
       </div>
 
+      <h3>Was die Darstellung zeigt</h3>
+      <p>Der Rechner liest und beschreibt immer alle Zellen einer Variable zusammen.<br>
+      Ein Element des Arrays ist dabei eine eigene Variable: die indizierte Variable aus der Lektion „Arrays in Go“.<br>
+      Deshalb markiert die Darstellung die ganze Variable und nicht einzelne Zellen.<br>
+      Ein Rahmen fasst ihre Zellen ein und trägt ein Schild: „gelesen“ oder „beschrieben“.</p>
+      <p>In jedem Teilschritt liest oder beschreibt der Rechner höchstens eine Variable.<br>
+      Eine Programmzeile braucht deshalb einen oder mehrere Teilschritte.<br>
+      Auch die Teilschritte sind nur ein Modell.<br>
+      Der Prozessor führt für eine Zeile mehrere Maschinenbefehle aus, deren Reihenfolge der Compiler festlegt.</p>
+
       <h3>Was jede Zeile tut</h3>
       <p>Das Programm umfasst sechs Zeilen im Rumpf von <code>main</code>.<br> Es legt ein Array <code>a</code> vom Typ <code>[4]int16</code> an, weist zwei Elementen Werte zu und rechnet mit einem Index aus einer Variable.</p>
       <ul>
         <li><strong>Zeile 1:</strong> <code>var a [4]int16</code> reserviert 8 Zellen und füllt sie mit Nullen.</li>
         <li><strong>Zeilen 2 und 3:</strong> Eine Zuweisung an <code>a[0]</code> oder <code>a[2]</code> überschreibt nur die 2 Zellen dieses Elements.</li>
         <li><strong>Zeile 4:</strong> <code>i := 3</code> legt eine Variable vom Typ <code>int</code> mit 8 Zellen an, direkt hinter dem Array.</li>
-        <li><strong>Zeile 5:</strong> Der Rechner liest den Wert von <code>i</code> und berechnet damit die Adresse von <code>a[i]</code>.</li>
+        <li><strong>Zeile 5:</strong> Die Zeile braucht vier Teilschritte.<br>
+        Zuerst liest der Rechner den Wert von <code>i</code> und berechnet daraus die Adresse von <code>a[i]</code>.<br>
+        Dann liest er <code>a[0]</code> und <code>a[2]</code> und berechnet die Summe.<br>
+        Zuletzt beschreibt er <code>a[3]</code>.</li>
         <li><strong>Zeile 6:</strong> <code>fmt.Println(a)</code> gibt alle Elemente in eckigen Klammern aus.</li>
       </ul>
 
@@ -406,6 +434,10 @@
             1000 hat das Bitmuster 00000011 11101000.<br>
             Die vorderen Bits stehen in Zelle 104, die hinteren in Zelle 105.<br>
             Die übrigen Elemente bleiben unverändert.</details></li>
+          <li>Welche Variable trägt im ersten Teilschritt von Zeile 5 den Rahmen, und welches Schild hängt daran?
+            <details><summary>Auflösung</summary>Die Variable <code>i</code>, mit dem Schild „gelesen“.<br>
+            Der Rechner braucht ihren Wert, um die Adresse von <code>a[i]</code> zu berechnen.<br>
+            Erst im vierten Teilschritt trägt <code>a[3]</code> den Rahmen mit dem Schild „beschrieben“.</details></li>
           <li>Was gibt das Programm am Ende aus?
             <details><summary>Auflösung</summary><code>[17 0 1000 1017]</code>.<br>
             Zeile 5 rechnet 17 + 1000 = 1017 und schreibt das Ergebnis in <code>a[3]</code>, denn <code>i</code> hat den Wert 3.<br>
@@ -430,7 +462,7 @@
         <li>Klicke im Hauptspeicher auf Zelle 115.<br>
         Sie ist die letzte der 8 Zellen von <code>i</code> und enthält 00000011.</li>
         <li>Schalte das Bit mit der Wertigkeit 4 ein.<br> Die Zelle enthält jetzt 00000111, und <code>i</code> hat den Wert 7.</li>
-        <li>Führe Zeile 5 aus und lies im Kasten „Was der Rechner in dieser Zeile tut“, was geschieht.</li>
+        <li>Führe den ersten Teilschritt von Zeile 5 aus und lies im Kasten „Was der Rechner in dieser Zeile tut“, was geschieht.</li>
       </ol>
       <div class="zeile"><button type="button" id="bis4">bis Zeile 4 ausführen</button></div>
       <div id="platz4"></div>
@@ -572,10 +604,10 @@
   };
   // Zusammengesetzte Typen dieser Seite: Jeder Teil hat einen Abstand vom Anfang.
   var BAU = { "[4]int16": [0, 1, 2, 3].map(function (i) { return { anhang: "[" + i + "]", ab: 2 * i, typ: "int16" }; }) };
-  var RAHMEN = ["#0f766e", "#1e40af", "#b45309", "#be185d", "#6d28d9"];
-  var FLAECHE = ["#d1fae5", "#dbeafe", "#fef3c7", "#fce7f3", "#ede9fe"];
+  var RAHMEN = ["#0f766e", "#b45309", "#1e40af", "#be185d", "#6d28d9"];
+  var FLAECHE = ["#d1fae5", "#fef3c7", "#dbeafe", "#fce7f3", "#ede9fe"];
 
-  var zellen, tabelle, frei, schritt, verlauf, marke, text, auswahl, abgebrochen;
+  var zellen, tabelle, frei, pos, letzte, punkte, neuAb, zw, verlauf, marke, auswahl, abgebrochen;
   var stufe = 0;
   var angemeldet = false;   // der Kurslotse kennt die Seite erst nach Kurslotse.einrichten
   function melde(gewechselt) { if (angemeldet) { if (gewechselt) Kurslotse.schrittGewechselt(); else Kurslotse.standGeaendert(); } }
@@ -683,8 +715,10 @@
     return o;
   }
 
-  function fertig(zeilen, lesen, schreiben, punkte) {
-    return { zeilen: zeilen, lesen: lesen, schreiben: schreiben, text: "<ol><li>" + punkte.join("</li><li>") + "</li></ol>" };
+  // Ein Teilschritt liest höchstens eine Variable, oder er beschreibt eine. Wie in „Speichermodell: Zeiger“.
+  // art: "lesen", "schreiben" oder null; adr und n: die Zellen der Variable, die den Rahmen bekommt.
+  function teil(zeilen, art, adr, n, punkte) {
+    return { zeilen: zeilen, art: art, adr: adr, n: n, punkte: punkte };
   }
 
   function abbruch(r) { r.abbruch = true; return r; }
@@ -699,109 +733,129 @@
 
   function deklariere(name, typ) {
     var e = reserviere(name, typ), n = e.n;
-    return fertig([e], [], adressen(e.adr, n), [
+    return teil([e], "schreiben", e.adr, n, [
       "Der Typ " + c(typ) + " ist ein Array aus " + e.teile.length + " Elementen vom Typ " + c(e.teile[0].typ) + ". Jedes Element braucht " + zellenWort(e.teile[0].n) + ", zusammen sind das " + e.teile.length + " · " + e.teile[0].n + " = " + n + " Zellen.",
       "Die nächste freie Zelle hat die Adresse " + e.adr + ". Der Rechner reserviert " + bereich(e.adr, n) + ".",
       "Die Namenstabelle im Modell zeigt jetzt die Zeile für " + c(name) + ": Typ " + c(typ) + ", Adresse " + e.adr + ". Diese Zuordnung hat der Compiler beim Übersetzen festgelegt. Für das ganze Array gibt es nur diese eine Zeile.",
-      "Go füllt jede neue Variable mit Nullen. Jedes Element hat den Null-Wert 0."
+      "Go füllt jede neue Variable mit Nullen. Der Rechner schreibt Nullen in " + bereich(e.adr, n) + ". Jedes Element hat den Null-Wert 0."
     ]);
   }
 
   function deklariereKurz(name, wert) {
     var e = reserviere(name, "int");
     schreibe(e.adr, e.n, wert);
-    return fertig([e], [], adressen(e.adr, e.n), [
+    return teil([e], "schreiben", e.adr, e.n, [
       "Die Kurzform " + c(":=") + " legt eine neue Variable an. Die Zahl " + wert + " ist eine ganze Zahl, darum bekommt " + c(name) + " den Typ " + c("int") + ". Auf einem 64-Bit-Rechner braucht " + c("int") + " 8 Zellen.",
       "Der Rechner reserviert " + bereich(e.adr, e.n) + ", direkt hinter dem Array. Die Namenstabelle im Modell zeigt jetzt die Zeile für " + c(name) + ": Typ " + c("int") + ", Adresse " + e.adr + ".",
-      "Der Rechner schreibt den Wert " + wert + " hinein. Für diese kleine Zahl genügt die letzte der acht Zellen, die Zelle " + (e.adr + e.n - 1) + "."
+      "Der Rechner schreibt den Wert " + wert + " in " + bereich(e.adr, e.n) + ". Für diese kleine Zahl genügt die letzte der acht Zellen, die Zelle " + (e.adr + e.n - 1) + ". In den übrigen stehen Nullen."
     ]);
   }
 
+  // Zuweisung mit konstantem Index: ein einziger Teilschritt, der das Element beschreibt
   function weiseZu(ziel, wert) {
     var o = ort(ziel);
-    if (o.fehler) return abbruch(fertig(o.zeilen, o.lesen, [], o.punkte));
     schreibe(o.adr, o.n, wert);
-    var punkte = o.punkte.concat(["Der Rechner schreibt " + wert + " als Bitmuster in " + bereich(o.adr, o.n) + ": " + c(muster(o.adr, o.n)), "Die übrigen Elemente bleiben unverändert."]);
-    return fertig(o.zeilen, o.lesen, adressen(o.adr, o.n), punkte);
+    return teil(o.zeilen, "schreiben", o.adr, o.n, o.punkte.concat([
+      "Der Rechner schreibt " + wert + " als Bitmuster in " + bereich(o.adr, o.n) + ": " + c(muster(o.adr, o.n)),
+      "Die übrigen Elemente bleiben unverändert."
+    ]));
   }
 
-  function addiere(ziel, x, y) {
-    var ox = ort(x), oy = ort(y), vx = wertBei(ox.adr, ox.typ), vy = wertBei(oy.adr, oy.typ), summe = vx + vy;
-    var lesen = adressen(ox.adr, ox.n).concat(adressen(oy.adr, oy.n));
-    var punkte = [
-      ox.kurz + " Dort steht der Wert " + vx + ".",
-      oy.kurz + " Dort steht der Wert " + vy + ".",
-      "Der Rechner rechnet " + vx + " + " + vy + " = " + summe + "."
-    ];
-    var oz = ort(ziel);
-    punkte = punkte.concat(oz.punkte);
-    lesen = lesen.concat(oz.lesen);
-    if (oz.fehler) return abbruch(fertig(oz.zeilen, lesen, [], punkte));
-    schreibe(oz.adr, oz.n, summe);
-    punkte.push("Der Rechner schreibt " + wertBei(oz.adr, oz.typ) + " in " + bereich(oz.adr, oz.n) + ": " + c(muster(oz.adr, oz.n)));
-    return fertig(oz.zeilen, lesen, adressen(oz.adr, oz.n), punkte);
+  // a[i] = a[0] + a[2] in vier Teilschritten: i lesen, a[0] lesen, a[2] lesen, a[i] beschreiben.
+  // zw hält fest, was ein Teilschritt für den nächsten ausgerechnet hat.
+  function liesIndex(ziel) {
+    var o = ort(ziel), iv = o.zeilen[1];
+    zw.ziel = o;
+    var r = teil(o.zeilen, "lesen", iv.adr, iv.n, o.punkte);
+    return o.fehler ? abbruch(r) : r;
   }
-
-  function gibAus(ausdruecke) {
-    var lesen = [], zeilen = [], werte = [];
-    ausdruecke.forEach(function (a) {
-      var o = ort(a);
-      zeilen.push(o.e); lesen = lesen.concat(adressen(o.adr, o.n));
-      werte.push(TYPEN[o.typ] ? String(wertBei(o.adr, o.typ)) : ausgabeWert(o.e));
-    });
-    return fertig(zeilen, lesen, [], [
-      c("fmt.Println") + " gibt Werte aus. Für ein Array liest der Rechner alle Elemente nacheinander ab der Adresse des Arrays, so wie der Typ es vorgibt.",
-      "Die Ausgabe lautet: " + c(werte.join(" "))
+  function liesSummand(ausdruck, erster) {
+    var o = ort(ausdruck), v = wertBei(o.adr, o.typ), punkte = [o.kurz + " Der Rechner liest dort den Wert " + v + "."];
+    if (erster) zw.x = v;
+    else { zw.summe = zw.x + v; punkte.push("Der Rechner rechnet " + zw.x + " + " + v + " = " + zw.summe + "."); }
+    return teil(o.zeilen, "lesen", o.adr, o.n, punkte);
+  }
+  function schreibeSumme() {
+    var o = zw.ziel;
+    schreibe(o.adr, o.n, zw.summe);
+    return teil([o.e], "schreiben", o.adr, o.n, [
+      "Die Adresse von " + c("a[i]") + " hat bereits der erste Teilschritt berechnet: " + o.rechnung + ".",
+      "Der Rechner schreibt " + wertBei(o.adr, o.typ) + " in " + bereich(o.adr, o.n) + ": " + c(muster(o.adr, o.n))
     ]);
+  }
+
+  function gibAus(ausdruck) {
+    var o = ort(ausdruck), wert = TYPEN[o.typ] ? String(wertBei(o.adr, o.typ)) : ausgabeWert(o.e);
+    var r = teil([o.e], "lesen", o.adr, o.n, [
+      c("fmt.Println") + " gibt Werte aus. Für ein Array liest der Rechner alle Elemente nacheinander ab der Adresse des Arrays, also " + bereich(o.adr, o.n) + ", so wie der Typ es vorgibt.",
+      "Die Ausgabe lautet: " + c(wert)
+    ]);
+    r.ausgabe = wert;
+    return r;
   }
 
   var PROGRAMM = [
-    { code: "var a [4]int16", tun: function () { return deklariere("a", "[4]int16"); } },
-    { code: "a[0] = 17", tun: function () { return weiseZu("a[0]", 17); } },
-    { code: "a[2] = 1000", tun: function () { return weiseZu("a[2]", 1000); } },
-    { code: "i := 3", tun: function () { return deklariereKurz("i", 3); } },
-    { code: "a[i] = a[0] + a[2]", tun: function () { return addiere("a[i]", "a[0]", "a[2]"); } },
-    { code: "fmt.Println(a)", tun: function () { return gibAus(["a"]); } }
+    { code: "var a [4]int16", teile: [function () { return deklariere("a", "[4]int16"); }] },
+    { code: "a[0] = 17", teile: [function () { return weiseZu("a[0]", 17); }] },
+    { code: "a[2] = 1000", teile: [function () { return weiseZu("a[2]", 1000); }] },
+    { code: "i := 3", teile: [function () { return deklariereKurz("i", 3); }] },
+    { code: "a[i] = a[0] + a[2]", teile: [
+      function () { return liesIndex("a[i]"); },
+      function () { return liesSummand("a[0]", true); },
+      function () { return liesSummand("a[2]", false); },
+      function () { return schreibeSumme(); }] },
+    { code: "fmt.Println(a)", teile: [function () { return gibAus("a"); }] }
   ];
 
   var ANFANG = "Noch ist keine Zeile ausgeführt. Alle 32 Zellen sind frei. Die Namenstabelle zeigt eine Zeile, sobald das Programm eine Variable anlegt.";
+  var SCHILD = { lesen: "gelesen", schreiben: "beschrieben" };
 
   // ---- Ablauf ----
+  // pos: der nächste Teilschritt, letzte: der zuletzt ausgeführte, punkte: die Sätze der laufenden Zeile.
 
-  function vonVorn() {
+  function vonVorn(still) {
     zellen = new Uint8Array(ANZAHL);
-    tabelle = []; frei = START; schritt = 0; verlauf = [];
-    marke = { zeilen: [], lesen: [], schreiben: [] };
-    text = ANFANG; auswahl = START; abgebrochen = false;
-    zeichne();
+    tabelle = []; frei = START; verlauf = [];
+    pos = { z: 0, t: 0 }; letzte = null; punkte = []; neuAb = 0; zw = {};
+    marke = { zeilen: [], art: null };
+    auswahl = START; abgebrochen = false;
+    if (!still) zeichne();
   }
 
-  function weiter() {
-    if (schritt >= PROGRAMM.length || abgebrochen) return;
+  function amEnde() { return abgebrochen || pos.z >= PROGRAMM.length; }
+
+  function weiter(still) {
+    if (amEnde()) return;
     verlauf.push({
       zellen: zellen.slice(), tabelle: tabelle.map(function (e) { return Object.assign({}, e); }),
-      frei: frei, marke: marke, text: text, auswahl: auswahl, abgebrochen: abgebrochen
+      frei: frei, pos: { z: pos.z, t: pos.t }, letzte: letzte, marke: marke, punkte: punkte, neuAb: neuAb, zw: Object.assign({}, zw),
+      auswahl: auswahl, abgebrochen: abgebrochen
     });
-    var r = PROGRAMM[schritt].tun();
-    schritt++;
-    marke = { zeilen: r.zeilen.map(function (e) { return tabelle.indexOf(e); }), lesen: r.lesen, schreiben: r.schreiben };
-    text = r.text; abgebrochen = !!r.abbruch;
-    if (r.schreiben.length) auswahl = r.schreiben[r.schreiben.length - 1];
-    zeichne();
+    var zeile = PROGRAMM[pos.z];
+    if (pos.t === 0) { punkte = []; zw = {}; } else punkte = punkte.slice();
+    var r = zeile.teile[pos.t]();
+    neuAb = punkte.length;
+    punkte = punkte.concat(r.punkte);
+    marke = { zeilen: r.zeilen.map(function (e) { return tabelle.indexOf(e); }), art: r.art, adr: r.adr, n: r.n };
+    abgebrochen = !!r.abbruch;
+    letzte = { z: pos.z, t: pos.t };
+    pos = pos.t + 1 < zeile.teile.length ? { z: pos.z, t: pos.t + 1 } : { z: pos.z + 1, t: 0 };
+    if (r.art === "schreiben") auswahl = r.adr + r.n - 1;
+    if (!still) zeichne();
   }
 
   function zurueck() {
     if (!verlauf.length) return;
     var s = verlauf.pop();
-    zellen = s.zellen; tabelle = s.tabelle; frei = s.frei; marke = s.marke; text = s.text; auswahl = s.auswahl; abgebrochen = s.abgebrochen;
-    schritt--;
+    zellen = s.zellen; tabelle = s.tabelle; frei = s.frei; pos = s.pos; letzte = s.letzte; marke = s.marke; punkte = s.punkte; neuAb = s.neuAb; zw = s.zw;
+    auswahl = s.auswahl; abgebrochen = s.abgebrochen;
     zeichne();
   }
 
   // Schritt 4: das Programm bis i := 3 ausführen und Zelle 115 groß zeigen
   function bisZeile4() {
-    vonVorn();
-    for (var k = 0; k < 4; k++) weiter();
+    vonVorn(true);
+    while (pos.z < 4) weiter(true);
     auswahl = START + 15;
     zeichne();
   }
@@ -809,10 +863,10 @@
   // ---- Darstellung ----
 
   function zeichne() {
-    zeichneProgramm(); zeichneZellen(); zeichneTabelle(); zeichneBits();
-    $("meldung").innerHTML = saetze(text);
-    $("weiter").disabled = schritt >= PROGRAMM.length || abgebrochen;
-    $("zurueck").disabled = schritt === 0;
+    zeichneProgramm(); zeichneZellen(); zeichneTabelle(); zeichneBits(); zeichneMeldung();
+    $("weiter").disabled = amEnde();
+    $("zurueck").disabled = !verlauf.length;
+    zeichneSchicht(); requestAnimationFrame(zeichneSchicht);
     melde(false);
   }
 
@@ -821,13 +875,26 @@
     ol.textContent = "";
     PROGRAMM.forEach(function (z, i) {
       var li = document.createElement("li");
-      if (i < schritt - 1) li.className = "fertig";
-      if (i === schritt - 1) li.className = "aktuell";
+      if (letzte && i < letzte.z) li.className = "fertig";
+      if (letzte && i === letzte.z) li.className = "aktuell";
       var nr = document.createElement("span"); nr.className = "nr"; nr.textContent = i + 1;
       var code = document.createElement("span"); code.textContent = z.code;
       li.appendChild(nr); li.appendChild(code);
       ol.appendChild(li);
     });
+  }
+
+  function woText() {
+    var z = PROGRAMM[letzte.z];
+    return "Zeile " + (letzte.z + 1) + ", " + (z.teile.length === 1 ? "ein einziger Teilschritt" : "Teilschritt " + (letzte.t + 1) + " von " + z.teile.length);
+  }
+
+  // Die Sätze der laufenden Zeile, die früheren Teilschritte grau
+  function zeichneMeldung() {
+    var m = $("meldung");
+    if (!letzte) { m.innerHTML = saetze(ANFANG); return; }
+    m.innerHTML = '<p class="wo">' + woText() + ": " + c(PROGRAMM[letzte.z].code) + "</p><ol>" +
+      punkte.map(function (t, i) { return "<li" + (i < neuAb ? ' class="frueher"' : "") + ">" + saetze(t) + "</li>"; }).join("") + "</ol>";
   }
 
   // Hebt die Zellen einer Tabellenzeile an. Mit teil nur die Zellen eines Elements.
@@ -852,8 +919,6 @@
         b.type = "button";
         b.className = "zelle" + (e ? " belegt f" + e.farbe : "") +
           (tb && tb.nr % 2 ? " zweit" : "") +
-          (marke.lesen.indexOf(adr) >= 0 ? " lesen" : "") +
-          (marke.schreiben.indexOf(adr) >= 0 ? " schreiben" : "") +
           (adr === auswahl ? " gewaehlt" : "");
         b.dataset.adr = adr;
         b.setAttribute("aria-label", "Zelle " + adr + ", Inhalt " + bits(zellen[adr - START]));
@@ -869,6 +934,37 @@
       })(START + i);
     }
   }
+
+  // Rahmen um die Zellen adr bis adr + n − 1. Läuft die Variable über zwei Reihen, bekommt jede Reihe ein Stück mit Schild.
+  function rahme(schicht, adr, n, klasse, schild, abstand) {
+    var boden = $("speicher").getBoundingClientRect(), reihen = [];
+    adressen(adr, n).forEach(function (a) {
+      var z = document.querySelector('#zellen .zelle[data-adr="' + a + '"]');
+      if (!z) return;
+      var r = z.getBoundingClientRect(), letzteReihe = reihen[reihen.length - 1];
+      if (letzteReihe && Math.abs(letzteReihe.top - r.top) < 4) { letzteReihe.right = r.right; letzteReihe.bottom = Math.max(letzteReihe.bottom, r.bottom); }
+      else reihen.push({ left: r.left, right: r.right, top: r.top, bottom: r.bottom });
+    });
+    reihen.forEach(function (r, nr) {
+      if (r.right - r.left < 1) return;   // die Stufe ist nicht sichtbar
+      var d = document.createElement("div");
+      d.className = "rahmen " + klasse + (nr < reihen.length - 1 ? " offen-rechts" : "") + (nr > 0 ? " offen-links" : "");
+      d.style.left = (r.left - boden.left - abstand) + "px";
+      d.style.top = (r.top - boden.top - abstand) + "px";
+      d.style.width = (r.right - r.left + 2 * abstand) + "px";
+      d.style.height = (r.bottom - r.top + 2 * abstand) + "px";
+      var b = document.createElement("b"); b.textContent = schild;
+      d.appendChild(b);
+      schicht.appendChild(d);
+    });
+  }
+
+  function zeichneSchicht() {
+    var schicht = $("schicht");
+    schicht.textContent = "";
+    if (marke.art) rahme(schicht, marke.adr, marke.n, marke.art, SCHILD[marke.art], 5);
+  }
+  window.addEventListener("resize", function () { if (stufe === S_SPEICHER || stufe === S_FALLSTRICK) zeichneSchicht(); });
 
   function zeichneTabelle() {
     var k = $("namenkoerper");
@@ -1001,6 +1097,7 @@
     // Schritt 3 und Schritt 4 zeigen dieselbe Demo mit demselben Stand.
     if (nummer === S_SPEICHER) $("platz3").appendChild($("demo"));
     if (nummer === S_FALLSTRICK) $("platz4").appendChild($("demo"));
+    if (nummer === S_SPEICHER || nummer === S_FALLSTRICK) requestAnimationFrame(zeichneSchicht);
     Array.prototype.forEach.call(document.querySelectorAll(".stufe"), function (s) { s.classList.toggle("active", s.id === "stufe-" + nummer); });
     Array.prototype.forEach.call(document.querySelectorAll(".tab"), function (k) { k.classList.toggle("active", Number(k.dataset.stufe) === nummer); });
     if (nachOben) {
@@ -1015,9 +1112,9 @@
   }
 
   // ---- Bedienung ----
-  $("weiter").addEventListener("click", weiter);
+  $("weiter").addEventListener("click", function () { weiter(); });
   $("zurueck").addEventListener("click", zurueck);
-  $("vorn").addEventListener("click", vonVorn);
+  $("vorn").addEventListener("click", function () { vonVorn(); });
   $("bis4").addEventListener("click", bisZeile4);
   document.addEventListener("click", function (ev) {
     var k = ev.target.closest("[data-stufe], [data-gehe], [data-typ1], [data-index2]");
@@ -1037,7 +1134,7 @@
     reiter: document.querySelector('.tab[data-stufe="7"]'),
     fassungen: [
       { name: "Ein Programm im Speicher", code: PROG(["var a [4]int16", "a[0] = 17", "a[2] = 1000", "i := 3", "a[i] = a[0] + a[2]", "fmt.Println(a)"]), ergebnis: { ausgabe: "[17 0 1000 1017]" + NL } },
-      { name: "Index außerhalb", code: PROG(["var a [4]int16", "a[0] = 17", "a[2] = 1000", "i := 7", "a[i] = a[0] + a[2]", "fmt.Println(a)"]), ergebnis: { meldungen: ["panic: runtime error: index out of range [7] with length 4"] } },
+      { name: "Index außerhalb", code: PROG(["var a [4]int16", "a[0] = 17", "a[2] = 1000", "i := 7", "a[i] = a[0] + a[2]", "fmt.Println(a)"]), ergebnis: { abbruch: "panic: runtime error: index out of range [7] with length 4" } },
       { name: "Konstanter Index", code: PROG(["var a [4]int16", "a[0] = 17", "a[2] = 1000", "a[7] = a[0] + a[2]", "fmt.Println(a)"]), ergebnis: { meldungen: [".\\main.go:9:4: invalid argument: index 7 out of bounds [0:4]"] } },
       { name: "Drei Arrays", code: PROG(["var x [4]int16", "var y [3]int32", "var z [8]byte", "fmt.Println(x, y, z)", "fmt.Println(len(x), len(y), len(z))"]), ergebnis: { ausgabe: "[0 0 0 0] [0 0 0] [0 0 0 0 0 0 0 0]" + NL + "4 3 8" + NL } }
     ],
@@ -1105,10 +1202,12 @@
       });
     });
     return [
-      schritt === 0 ? "Noch ist keine Zeile des Programms ausgeführt." :
-        "Ausgeführt sind " + schritt + " von " + PROGRAMM.length + " Zeilen. Zuletzt ausgeführt wurde Zeile " + schritt + ": " + PROGRAMM[schritt - 1].code,
-      abgebrochen ? "Das Programm ist abgebrochen. Es lässt sich nur mit „eine Zeile zurück“ oder „von vorn“ fortsetzen." :
-        schritt >= PROGRAMM.length ? "Das Programm ist zu Ende." : "Als nächste Zeile folgt Zeile " + (schritt + 1) + ": " + PROGRAMM[schritt].code,
+      !letzte ? "Noch ist kein Teilschritt des Programms ausgeführt." :
+        "Zuletzt ausgeführt: " + woText() + ", " + PROGRAMM[letzte.z].code + ".",
+      !marke.art ? "Im Hauptspeicher trägt keine Variable einen Rahmen." :
+        "Im Hauptspeicher trägt " + bereich(marke.adr, marke.n) + " einen Rahmen mit dem Schild „" + SCHILD[marke.art] + "“. " + (teilBei(marke.adr) ? "Das " + (marke.n === teilBei(marke.adr).e.n ? "ist die ganze Variable " + teilBei(marke.adr).e.name : "ist das Element " + teilBei(marke.adr).e.name + teilBei(marke.adr).t.anhang) + "." : ""),
+      abgebrochen ? "Das Programm ist abgebrochen. Es lässt sich nur mit „einen Teilschritt zurück“ oder „von vorn“ fortsetzen." :
+        amEnde() ? "Das Programm ist zu Ende." : "Als Nächstes folgt Zeile " + (pos.z + 1) + ": " + PROGRAMM[pos.z].code + (PROGRAMM[pos.z].teile.length > 1 ? ", Teilschritt " + (pos.t + 1) + " von " + PROGRAMM[pos.z].teile.length : "") + ".",
       zeilen.length ? "Die Namenstabelle im Modell hat diese Zeilen: " + zeilen.join(" ; ") + "." : "Die Namenstabelle im Modell hat noch keine Zeile.",
       elemente.length ? "Die Elemente des Arrays: " + elemente.join(" ; ") + "." : "",
       belegt.length ? "Reservierte Zellen im Hauptspeicher: " + belegt.join(", ") + ". Alle anderen Zellen von " + START + " bis " + (START + ANZAHL - 1) + " sind frei." :
@@ -1116,7 +1215,7 @@
       "Unter „Was der Rechner in dieser Zeile tut“ steht: " + textVon("meldung"),
       "Groß gezeigt wird Zelle " + auswahl + " mit dem Bitmuster " + bits(zellen[auswahl - START]) + ". Darüber steht: " + textVon("bitkopf") + " Darunter steht: " + textVon("bitsumme"),
       "Ein Bit, das der Student von Hand umschaltet, ändert den Inhalt der Zelle sofort. Die Namenstabelle ändert sich dabei nicht. Die folgenden Zeilen rechnen mit dem geänderten Wert.",
-      "Handgriffe: „nächste Zeile ausführen“, „eine Zeile zurück“, „von vorn“, eine Zelle im Hauptspeicher anklicken, eine Zeile der Namenstabelle anklicken, ein Bit der groß gezeigten Zelle umschalten" +
+      "Handgriffe: „nächster Teilschritt“, „einen Teilschritt zurück“, „von vorn“, eine Zelle im Hauptspeicher anklicken, eine Zeile der Namenstabelle anklicken, ein Bit der groß gezeigten Zelle umschalten" +
         (stufe === S_FALLSTRICK ? ", „bis Zeile 4 ausführen“" : "") + ". Das Programm selbst lässt sich nicht ändern."
     ].filter(Boolean);
   }
@@ -1143,7 +1242,7 @@
     }
     if (stufe === S_SPEICHER || stufe === S_FALLSTRICK) {
       var s = demoStand();
-      if (stufe === S_FALLSTRICK) s.unshift("Dieser Schritt zeigt dieselbe Demo wie Schritt 3 mit demselben Stand. Die Aufgabe: das Programm bis Zeile 4 ausführen, in Zelle 115 das Bit mit der Wertigkeit 4 anschalten, sodass i den Wert 7 hat, und dann Zeile 5 ausführen.");
+      if (stufe === S_FALLSTRICK) s.unshift("Dieser Schritt zeigt dieselbe Demo wie Schritt 3 mit demselben Stand. Die Aufgabe: das Programm bis Zeile 4 ausführen, in Zelle 115 das Bit mit der Wertigkeit 4 anschalten, sodass i den Wert 7 hat, und dann den ersten Teilschritt von Zeile 5 ausführen.");
       return s;
     }
     if (stufe === S_QUIZ) return quizStand();
@@ -1153,7 +1252,7 @@
   function kurzStand() {
     if (stufe === S_ZELLEN) return "var a " + WAHL1[typ1].typ;
     if (stufe === S_ADRESSE) return "a[" + index2 + "]";
-    if (stufe === S_SPEICHER || stufe === S_FALLSTRICK) return schritt === 0 ? "keine Zeile ausgeführt" : "Zeile " + schritt + ": " + PROGRAMM[schritt - 1].code + (abgebrochen ? ", abgebrochen" : "");
+    if (stufe === S_SPEICHER || stufe === S_FALLSTRICK) return !letzte ? "keine Zeile ausgeführt" : woText() + ": " + PROGRAMM[letzte.z].code + (abgebrochen ? ", abgebrochen" : "");
     if (stufe === S_QUIZ) return Q.wahl.filter(function (w) { return w !== undefined; }).length + " von " + FRAGEN.length + " Fragen beantwortet";
     if (stufe === S_PROBE) return probe.kurz();
     return "";
@@ -1161,7 +1260,7 @@
   // Das Programm der Schritte 3 und 4 steht in einer Liste und nicht in pre, das in Schritt 6 im Kasten zum Ausprobieren.
   function programmZeilen() {
     if (stufe === S_SPEICHER || stufe === S_FALLSTRICK) return PROGRAMM.map(function (z, i) {
-      return (i + 1) + "  " + z.code + (i === schritt - 1 ? "   // zuletzt ausgeführt" : i < schritt ? "   // ausgeführt" : "");
+      return (i + 1) + "  " + z.code + (letzte && i === letzte.z ? "   // zuletzt ausgeführt" : letzte && i < letzte.z ? "   // ausgeführt" : "");
     });
     if (stufe === S_PROBE) return probe.zeilen();
     return Array.prototype.slice.call($("stufe-" + stufe).querySelectorAll(".card > pre:not(.meldungen)"))

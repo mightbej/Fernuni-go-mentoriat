@@ -1,22 +1,42 @@
 # Das Kopier-Problem: Arrays als Argument
 
-Die Seite ist ein Exkurs. Sie rechnet an einer Funktion `swap` aus, wie viele Elemente ein Programm kopiert, wenn es ein Array als Wert an eine Funktion übergibt, und zeigt das Programm mit einem Zeiger. Sie gehört zu Kapitel 7 des Kurstexts, Abschnitt 7.2 und 7.3, Seiten 169–172.
+Die Seite ist ein Exkurs. Sie rechnet an einer Funktion `swap` aus, wie viele Elemente ein Programm kopiert, wenn es ein Array als Wert an eine Funktion übergibt. Am Ende kündigt sie den Ausweg mit einem Zeiger an. Sie steht zwischen der Lektion „Funktionen in Go“ und der Lektion „Zeiger in Go“ und gehört zu Kapitel 7 des Kurstexts, Abschnitt 7.2 und 7.3, Seiten 169–172.
 
-Die Seite hat fünf Reiter. Sichtbar ist immer nur ein Schritt.
+Die Seite hat sechs Reiter: Wo wir stehen, Worum es geht, die Schritte 1 bis 3 und Bezug zum Kurstext als Schritt 4. Sichtbar ist immer nur ein Reiter.
 
 Für alle Schritte gilt:
 
 - In Go bekommt eine Funktion von jedem Argument eine Kopie des Werts, das heißt call-by-value. Bei einem Array ist das eine Kopie aller Elemente.
 - Im Kurstext steht dazu in Abschnitt 7.2: Bei jedem Funktionsaufruf mit einem Array als Argument muss eine Kopie des gesamten Arrays erstellt werden, was Rechenzeit und Speicherplatz beansprucht. Das Beispiel dort ist ein Array vom Typ `[1000][1000]int` mit 1.000.000 Elementen.
 - Das Array der Seite ist `a := [10]int{42, 7, 19, 88, 3, 25, 71, 14, 60, 9}`.
-- Die Funktion `swap` steht nicht im Kurstext. Sie folgt dem Muster von `negToZeroValue` in Listing 7.1 und von `negToZeroPointer` in Listing 7.2.
+- Die Funktion `swap` steht nicht im Kurstext. Sie folgt dem Muster von `negToZeroValue` in Listing 7.1.
 - Die Seite zählt kopierte Elemente. Sie misst keine Zeit. Wie lange das Kopieren auf einem bestimmten Rechner dauert, sagt die Seite nicht. Ein Compiler darf eine Kopie einsparen, wenn das Ergebnis das gleiche bleibt.
-- Jede Demo zeigt ein Programm, drei Knöpfe „nächste Anweisung“, „eine Anweisung zurück“ und „von vorn“, darunter Rahmen mit Variablen, die Ausgabe und einen Kasten mit einem Satz zur letzten Anweisung. Jede laufende Funktion hat einen Rahmen. Ein Array steht als Reihe kleiner Felder da, grün ist ein Element, das die letzte Anweisung geändert hat.
-- Unter den Rahmen einer Demo steht der „Hauptspeicher“ des Modells: je Variable ein Block mit ihren Zellen, ihrem Typ und ihrem Inhalt. Ein Block mit violettem Rand ist ein Zeiger. In ihm steht eine Zahl, die Adresse einer Zelle, und darunter „Adresse der Zelle …“. Ein Block mit gelbem Schein ist neu oder gerade geändert. Die Adressen sind erfunden. Ein `int` belegt im Modell 8 Zellen, ein Zeiger auch. Endet eine Funktion, verschwinden die Blöcke ihrer Variablen.
-- Die Blöcke in Schritt 1: Das Array `a` von `main` liegt in den Zellen 100 bis 179. Der Parameter `a` von `swap` ist ein zweites Array in den Zellen 180 bis 259, `i` und `j` liegen ab 260 und 268. Die Kopie belegt also 80 Zellen.
-- Die Blöcke in Schritt 3: Das Array `a` liegt in den Zellen 100 bis 179. Der Parameter `pa` liegt in den Zellen 180 bis 187 und enthält die Zahl 100. Der Zeiger belegt 8 Zellen, gleich wie lang das Array ist.
-- Auf der Seite läuft kein Go. Der Browser stellt nach, was das Programm tut. Der Student kann keinen eigenen Code eingeben.
+- Der Student kennt an dieser Stelle Funktionen mit Parametern und Rückgabe und die Kopie beim Aufruf, aus der Lektion „Funktionen in Go“. Zeiger kennt er noch nicht. Die Seite erklärt weder den Typ `*[10]int` noch den Stern noch `pa[i]`. Fragt der Student danach, verweist die Antwort auf die Lektion „Zeiger in Go“, die auf den Exkurs folgt. Das Zeichen `&` kennt er nur von `fmt.Scan(&a, &b)`.
+- Einen „Hauptspeicher“ mit Blöcken und Adressen als Zahlen gibt es auf dieser Seite nicht.
+- Schritt 1 und 2 beginnen mit „Ausprobieren“, danach folgt die Erklärung, am Ende ein blauer Kasten „Teste dich“ mit zwei Fragen. Unter jeder Frage steht eine aufklappbare „Auflösung“. Die Antwort ist verdeckt, bis der Student sie aufklappt.
+- Auf der Seite läuft kein Go. Der Browser stellt nach, was das Programm tut. Der Student kann keinen eigenen Code eingeben. Alle Ausgaben und Zahlen sind mit Go 1.26 nachgeprüft.
 - Welche Aufgaben die Klausur stellt, ist nicht bekannt. Verbindlich sind der Kurstext und Moodle der FernUniversität.
+
+## Wo wir stehen
+
+Reiter: stand
+
+### Aufbau der Darstellung
+
+- Ein Satz sagt, dass der Exkurs zwei Dinge voraussetzt: die Kopie beim Funktionsaufruf und die Zahl der Vergleiche beim Sortieren.
+- Ein blauer Kasten „Was du schon kennst“ mit zwei Fragen, jede mit aufklappbarer Auflösung:
+  - Ein Programm mit `func kulanz(a [6]int)`, die jede Punktzahl unter 10 auf 10 anhebt, und `main` mit `punkte := [6]int{18, 25, 9, 30, 22, 14}`, `kulanz(punkte)` und `fmt.Println(punkte)`. Die Ausgabe ist `[18 25 9 30 22 14]`: `kulanz` ändert nur ihre Kopie. Link auf Schritt 6 der Lektion „Funktionen in Go“.
+  - Bubble Sort brauchte für die zehn Zahlen 45 Vergleiche: 9 + 8 + … + 1. Link auf den Exkurs „Wie die Laufzeit mit der Datenmenge wächst“.
+- Unten führt „Weiter zu „Worum es geht““ zum nächsten Reiter.
+
+### Handgriffe
+
+- Die Auflösungen aufklappen und den Links folgen. Jeder Link führt zu einer eigenen HTML-Seite.
+- In diesem Reiter lässt sich nichts ausprobieren. Der Codeblock ist fest.
+
+### Abschnitte des Kurstexts
+
+- 7.2
 
 ## Worum es geht
 
@@ -26,8 +46,9 @@ Reiter: worum
 
 - Zu sehen ist eine Karte mit Text. Eine Demo gibt es hier nicht.
 - Der Text nennt die Aussage aus Abschnitt 7.2 und das Beispiel der Seite, die Funktion `swap`.
-- Unter „Was dazugehört“ stehen drei Punkte mit Links: die Lektion „Funktionen in Go“, die Lektion „Zeiger in Go“ und die zwei Programmierübungen zum Sortieren aus Kapitel 6.
-- Ein gelber Kasten sagt: Die Seite zählt Elemente und misst keine Zeit.
+- Unter „Was dazugehört“ stehen drei Punkte mit Links: die Lektion „Funktionen in Go“ mit Schritt 6 und der Funktion `kulanz`, die zwei Programmierübungen zum Sortieren aus Kapitel 6 und die Lektion „Zeiger in Go“, die auf den Exkurs folgt.
+- Unter „Wie der Exkurs vorgeht“ steht, was die Schritte 1 bis 3 zeigen. Schritt 3 ist ein Ausblick.
+- Ein gelber Kasten sagt: Auf der Seite läuft kein Go. Der Exkurs zählt Elemente und misst keine Zeit. Ein Compiler darf eine Kopie einsparen.
 
 ### Handgriffe
 
@@ -45,16 +66,19 @@ Reiter: tausch
 
 ### Aufbau der Darstellung
 
-- Oben steht ein blauer Kasten „Erst vorhersagen, dann ausprobieren“ mit zwei Fragen und aufklappbaren „Auflösungen“.
-- Die Demo zeigt zehn Zeilen: die Funktion `swap(a [10]int, i int, j int) [10]int` mit `a[i], a[j] = a[j], a[i]` und `return a`, darunter `main` mit dem Array, `a = swap(a, 0, 1)` und `fmt.Println(a)`.
-- Der Ablauf hat sechs Schritte: Array anlegen. Aufruf: Der Parameter `a` bekommt eine Kopie aller zehn Elemente, kopiert sind 10. Tausch in der Kopie. `return a`. Zuweisung in `main`: zehn Elemente zurück, kopiert sind 20. Ausgabe `[7 42 19 88 3 25 71 14 60 9]`.
+- Zuerst „Ausprobieren: ein Aufruf von swap“. Die Demo zeigt zehn Zeilen auf dunklem Grund: die Funktion `swap(a [10]int, i int, j int) [10]int` mit `a[i], a[j] = a[j], a[i]` und `return a`, darunter `main` mit dem Array, `a = swap(a, 0, 1)` und `fmt.Println(a)`. Die Zeile, die zuletzt lief, ist hell unterlegt.
+- Darunter stehen drei Knöpfe „nächste Anweisung“, „eine Anweisung zurück“ und „von vorn“, dann die Rahmen mit Variablen, die Ausgabe und ein Kasten mit einem Satz zur letzten Anweisung. Jede laufende Funktion hat einen Rahmen. Ein Array steht als Reihe kleiner Felder da.
+- Farben: Gelb unterlegt ist eine Variable, die neu ist oder gerade einen neuen Wert bekommen hat. Grün sind die Elemente, die die letzte Anweisung getauscht hat. Der Rahmen einer beendeten Funktion ist gestrichelt.
+- Der Ablauf hat sechs Schritte: Array anlegen. Aufruf: Der Parameter `a` bekommt eine Kopie aller zehn Elemente, kopiert sind 10. Tausch in der Kopie, das Array in `main` ist unverändert. `return a`. Zuweisung in `main`: zehn Elemente zurück, kopiert sind 20. Ausgabe `[7 42 19 88 3 25 71 14 60 9]`.
 - Der Satz unter der Demo zählt die kopierten Elemente mit.
-- Steht in `main` nur `swap(a, 0, 1)` ohne `a =`, bleibt das Array unverändert. Go übersetzt das Programm und meldet nichts.
+- Danach „Hin und zurück“: Der Aufruf kopiert zehn Elemente in den Parameter, die Zuweisung `a = …` kopiert zehn zurück. Die Funktion ändert zwei Elemente, kopiert sind zwanzig. Das Muster ist das gleiche wie bei `punkte = kulanz(punkte)` in der Lektion „Funktionen in Go“, dort sind es zwölf Elemente.
+- Am Ende „Teste dich“ mit zwei Fragen: Bei einem Array mit 50 Elementen kopiert `a = swap(a, 0, 1)` 100 Elemente. Steht in `main` nur `swap(a, 0, 1)` ohne `a =`, gibt `fmt.Println(a)` das unveränderte Array `[42 7 19 88 3 25 71 14 60 9]` aus. Go übersetzt das Programm und meldet nichts.
 
 ### Handgriffe
 
 - „nächste Anweisung“, „eine Anweisung zurück“ oder „von vorn“ wählen.
-- Eine „Auflösung“ aufklappen.
+- Die Auflösungen aufklappen.
+- Das Programm und das Array lassen sich nicht ändern.
 
 ### Abschnitte des Kurstexts
 
@@ -66,20 +90,20 @@ Reiter: zaehlen
 
 ### Aufbau der Darstellung
 
-- Oben steht ein blauer Kasten mit einer Frage und einer aufklappbaren „Auflösung“.
-- Der Text rechnet: Ein Aufruf von `swap` kopiert bei einem Array der Länge n zweimal n Elemente.
+- Zuerst „Ausprobieren: die Länge des Arrays wählen“. Die Demo hat vier Knöpfe für die Länge: 10, 100, 1.000 und 1.000.000 Elemente. Eine Tabelle zeigt die kopierten Elemente für einen Aufruf von `swap`, für Selection Sort mit `findMin` und `swap` und für Bubble Sort mit `isGreater` und `swap`. Ein Kasten darunter nennt die Zahl für einen Aufruf von `swap` in einem Satz.
+- Die Zahlen: Bei 10 Elementen 20, höchstens 270 und höchstens 1.350. Bei 100 Elementen 200, höchstens 29.700 und höchstens 1.485.000. Bei 1.000 Elementen 2.000, höchstens 2.997.000 und höchstens 1.498.500.000. Bei 1.000.000 Elementen 2.000.000, höchstens 2.999.997.000.000 und höchstens 1.499.998.500.000.000.000.
+- Ein `int` belegt auf einem 64-Bit-Rechner 8 Byte. Bei 1.000.000 Elementen kopiert ein Aufruf von `swap` 16 Megabyte. Das sagt der Kasten, wenn diese Länge gewählt ist.
+- Danach „Die Rechnung“: Ein Aufruf von `swap` kopiert bei einem Array der Länge n zweimal n Elemente.
 - Selection Sort mit `findMin` und `swap`: n − 1 Runden, in jeder Runde kopiert `findMin` n Elemente und `swap` höchstens 2 · n. Die Obergrenze ist 3 · n · (n − 1).
 - Bubble Sort mit `isGreater` und `swap`: n · (n − 1) / 2 Vergleiche, jeder kopiert n Elemente, dazu höchstens ebenso viele Tausche mit 2 · n. Die Obergrenze ist 1,5 · n · n · (n − 1).
-- Die Demo hat vier Knöpfe für die Länge: 10, 100, 1.000 und 1.000.000 Elemente. Eine Tabelle zeigt die kopierten Elemente für einen Aufruf von `swap`, für Selection Sort und für Bubble Sort, mit Wertübergabe und mit Zeigern. Mit Zeigern steht überall 0.
-- Die Zahlen mit Wertübergabe: Bei 10 Elementen 20, höchstens 270 und höchstens 1.350. Bei 100 Elementen 200, höchstens 29.700 und höchstens 1.485.000. Bei 1.000 Elementen 2.000, höchstens 2.997.000 und höchstens 1.498.500.000. Bei 1.000.000 Elementen 2.000.000, höchstens 2.999.997.000.000 und höchstens 1.499.998.500.000.000.000.
-- Für das Array der Programmierübungen mit zehn Elementen sind es weniger als die Obergrenze: Bubble Sort mit 45 Vergleichen und 23 Tauschen kopiert 910 Elemente, Selection Sort mit 9 Runden und 7 Tauschen kopiert 230.
-- Ein `int` belegt auf einem 64-Bit-Rechner 8 Byte. Bei 1.000.000 Elementen kopiert ein Aufruf von `swap` 16 Megabyte.
-- Die Rechnung steht nicht im Kurstext.
+- Unter „Obergrenzen und die zehn Zahlen“: Für das Array der Programmierübungen sind es weniger als die Obergrenze. Bubble Sort mit 45 Vergleichen und 23 Tauschen kopiert 910 Elemente, Selection Sort mit 9 Runden und 7 Tauschen kopiert 230.
+- Am Ende „Teste dich“ mit zwei Fragen: Bei 1000 Elementen und 999 Tauschen kopiert `swap` höchstens 999 · 2000 = 1.998.000 Elemente. Der Unterschied zwischen 910 und 230 kommt aus der Zahl der Aufrufe: Bubble Sort ruft `isGreater` 45-mal und `swap` 23-mal auf, Selection Sort ruft `findMin` neunmal und `swap` siebenmal auf.
+- Die Rechnung steht nicht im Kurstext. Dass die Programme mit Zeigern kein Element kopieren, steht erst in Schritt 3.
 
 ### Handgriffe
 
 - Eine der vier Längen wählen.
-- Die „Auflösung“ aufklappen.
+- Die Auflösungen aufklappen.
 - Andere Längen lassen sich nicht eingeben.
 
 ### Abschnitte des Kurstexts
@@ -92,25 +116,24 @@ Reiter: zeiger
 
 ### Aufbau der Darstellung
 
-- Oben steht ein blauer Kasten mit einer Frage und einer aufklappbaren „Auflösung“.
-- Eine Liste nennt die drei Änderungen: Der Parameter ist `pa *[10]int`. Die Rückgabe entfällt. Der Aufruf lautet `swap(&a, 0, 1)`.
-- `pa[i]` ist die Kurzschreibweise für `(*pa)[i]` aus Hinweis 7.4 des Kurstexts.
-- Die Demo zeigt neun Zeilen: die Funktion `swap(pa *[10]int, i int, j int)` mit `pa[i], pa[j] = pa[j], pa[i]`, darunter `main` mit dem Array, `swap(&a, 0, 1)` und `fmt.Println(a)`.
-- Der Ablauf hat fünf Schritte: Array anlegen. Aufruf: `pa` bekommt die Adresse von `a`, kopiert ist kein Element. Der Tausch steht sofort im Array von `main`. Die Funktion endet ohne Rückgabe. Ausgabe `[7 42 19 88 3 25 71 14 60 9]`.
-- Der Wert des Zeigers steht in Worten da: „Adresse von a“.
-- Eine Tabelle vergleicht `swap` mit einer Kopie und `swap` mit einem Zeiger in fünf Zeilen. Die letzte Zeile: Fehlt bei der Kopie `a =`, bleibt das Array unverändert, und Go meldet nichts. Fehlt beim Zeiger `&`, übersetzt Go das Programm nicht. Die Meldung lautet `cannot use a (variable of type [10]int) as *[10]int value in argument to swap`.
-- Ein gelber Kasten sagt: Auch der Zeiger wird kopiert. Die Kopie einer Adresse ist immer gleich groß.
-- Am Ende des Schritts unter „Nächste Schritte“ stehen Links auf die vier Programmierübungen: Bubble Sort und Selection Sort, je mit Funktionen und mit Zeigern.
+- Zu sehen ist eine Karte mit Text, einem Codeblock und einer Tabelle. Eine Demo gibt es hier nicht. Der Schritt ist ein Ausblick auf die Lektion „Zeiger in Go“ und erklärt die neue Schreibweise noch nicht.
+- Unter „Die Idee“: Die Funktion bekommt nicht das Array, sondern nur die Angabe, wo es im Speicher liegt. Diese Angabe heißt Adresse. Ein Wert, der eine Adresse enthält, heißt Zeiger. Mit der Adresse greift die Funktion auf das Array ihres Aufrufers zu und tauscht dort.
+- Der Codeblock stellt zwei Aufrufe gegenüber: `a = swap(a, 0, 1)` mit Kopie, 20 Elemente kopiert, und `swap(&a, 0, 1)` mit Zeiger, kein Element kopiert.
+- Das Zeichen `&` kennt der Student von `fmt.Scan(&a, &b)` aus der Lektion „Funktionen in Go“. Wie die Funktion `swap` mit einem Zeiger aussieht, zeigt die Seite nicht. Das steht in der Lektion „Zeiger in Go“ und in der Programmierübung „Bubble Sort mit Zeigern“: Der Parameter ist `pa *[10]int`, im Rumpf steht `pa[i], pa[j] = pa[j], pa[i]`, die Rückgabe entfällt.
+- Eine Tabelle vergleicht `swap` mit einer Kopie und `swap` mit einem Zeiger in vier Zeilen: was die Funktion bekommt, wie viele Elemente ein Aufruf kopiert, welches Array die Funktion ändert, was der Aufrufer tun muss.
+- Ein gelber Kasten sagt: Auch die Adresse wird kopiert, denn Go kennt nur call-by-value. Die Kopie einer Adresse ist immer gleich groß.
+- „Teste dich“ mit zwei Fragen: Bei 1.000.000 Elementen kopiert ein Aufruf mit der Adresse kein Element, mit der Kopie wären es 2.000.000. Bekommt Bubble Sort Funktionen mit Zeigern, bleiben 45 Vergleiche und 23 Tausche, die 910 kopierten Elemente sinken auf 0.
+- Am Ende des Schritts unter „Nächste Schritte“ stehen Links auf die Lektion „Zeiger in Go“ und auf die vier Programmierübungen: Bubble Sort und Selection Sort, je mit Funktionen und mit Zeigern.
+- Fehlt beim Aufruf mit Zeiger das `&`, übersetzt Go das Programm nicht. Die Meldung lautet `cannot use a (variable of type [10]int) as *[10]int value in argument to swap`. Das steht nicht auf der Seite.
 
 ### Handgriffe
 
-- „nächste Anweisung“, „eine Anweisung zurück“ oder „von vorn“ wählen.
-- Die „Auflösung“ aufklappen.
+- Die Auflösungen aufklappen und den Links folgen.
+- In diesem Schritt lässt sich nichts ausprobieren.
 
 ### Abschnitte des Kurstexts
 
 - 7.3
-- 7.4
 
 ## Schritt 4: Bezug zum Kurstext
 
@@ -120,13 +143,13 @@ Reiter: kurstext
 
 - Zu sehen ist eine Karte mit Text. Eine Demo gibt es hier nicht.
 - Eine Tabelle hat je Schritt eine Zeile. Die Spalten: Schritt, Abschnitt im Kurstext mit gedruckten Seiten, was aus dem Kurstext stammt, was nicht im Kurstext steht.
-  - 1 Ein Tausch, zwei Kopien, 7.2, Seiten 169–170: Listing 7.1: Das Muster von negToZeroValue in Listing 7.1 stammt aus dem Kurstext. Die Funktion swap ist ein eigenes Beispiel nach diesem Muster.
+  - 1 Ein Tausch, zwei Kopien, 7.2, Seiten 169–170: Listing 7.1: Die Wertübergabe stammt aus dem Kurstext. In Listing 7.1 bekommt die Funktion negToZeroValue ein Array als Kopie und gibt es zurück. Die Funktion swap ist ein eigenes Beispiel nach diesem Muster.
   - 2 Wie viel kopiert wird, 7.2, Seiten 169–170: Das Beispiel [1000][1000]int mit 1.000.000 Elementen je Aufruf stammt aus dem Kurstext. Die Rechnung steht nicht im Kurstext. Die Zahlen 45, 23, 9 und 7 stammen aus den Programmierübungen zu Kapitel 6.
-  - 3 Mit einem Zeiger, 7.3, Seiten 171–172: Listing 7.2; Hinweis 7.4, Seite 177: Das Muster von negToZeroPointer in Listing 7.2 und Hinweis 7.4 stammen aus dem Kurstext. Die Funktion swap ist ein eigenes Beispiel. Die Meldung zu einem fehlenden & stammt von Go 1.26.
+  - 3 Mit einem Zeiger, 7.3, Seiten 171–172: Listing 7.2: Im Kurstext löst die Funktion negToZeroPointer in Listing 7.2 das gleiche Problem mit einem Zeiger auf das Array. Der Aufruf swap(&a, 0, 1) und die Tabelle mit dem Vergleich sind eigene Beispiele.
 - Unter „Wo das Thema im Kurstext noch vorkommt“ stehen diese Abschnitte:
-  - Abschnitt 2.6, Seiten 15–17, Vertauschen: Zwei Werte mit einer dritten Variable vertauschen, ohne Go. Lektion: Unterprogramme und Funktionen, Schritt 1.
   - Abschnitt 5.3.2, Seiten 128–129, Tupel-Zuweisung: a, b = b, a. Lektion: Zuweisungen in Go, Schritt 4.
-  - Kapitel 6, Seiten 151–162, Arrays: Die zwei Sortierverfahren mit ihren Zahlen der Vergleiche und Tausche. Lektion: Sortieren mit Bubble Sort.
+  - Kapitel 6, Seiten 151–162, Arrays: Die Programmierübungen zu Bubble Sort und Selection Sort zählen die Vergleiche und Tausche.
+  - Abschnitt 7.4.1, Seiten 178–180, Zeiger als Parameter einer Funktion. Lektion: Zeiger in Go, Schritt 3.
 
 ### Handgriffe
 
@@ -135,7 +158,7 @@ Reiter: kurstext
 
 ### Abschnitte des Kurstexts
 
-- 2.6
 - 5.3.2
 - 7.2
 - 7.3
+- 7.4.1

@@ -230,7 +230,7 @@ Reiter: kurstext
   - Abschnitt 9.2, Seiten 229–236, verkettete Liste: Lektion: Verkettete Listen in Go.
   - Abschnitt 4.3.8, Seiten 78–84, Überlauf: Lektion: Überlauf bei Ganzzahlen in Go.
   - Abschnitt 4.3.7.2.1, Seiten 72–74, bit-weise Operatoren: ^ in der Hashfunktion. Lektion: Rechenwerk.
-  - Abschnitt 7.1, Seiten 163–165, zwei Rückgabewerte: Lektion: Funktionen in Go.
+  - Abschnitt 7.1, Seiten 163–165, zwei Rückgabewerte: Lektion: Funktionen in Go, Schritt 4, „Mehrere Rückgaben“.
   - Ohne Abschnitt im Kurstext, Tether: Wie echtes digitales Geld mit den gleichen Bausteinen arbeitet, zeigt der Exkurs Vom Eisenbahnzug in den Maschinenraum von Tether.
 - Unter „Was über den Kurstext hinausgeht“ steht:
   - Die Blockchain: Sie kommt im Kurstext nicht vor.

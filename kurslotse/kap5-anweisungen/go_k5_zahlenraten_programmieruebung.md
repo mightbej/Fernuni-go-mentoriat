@@ -7,8 +7,8 @@ Die Seite hat neun Reiter: zuerst „Wo wir stehen“ und „Worum es geht“, d
 Für alle Schritte gilt:
 
 - Das Programm ist ein eigenes Beispiel des Mentoriats und steht nicht im Kurstext. Es ist mit Go 1.26 übersetzt und gespielt.
-- Auf der Seite läuft kein Go. Das Spiel lässt sich auf der Seite nicht spielen. Wer spielen will, kopiert das Programm aus Schritt 6 in eine Datei `zahlenraten.go` und startet es im Terminal mit `go run zahlenraten.go`.
-- Der Student kann auf der Seite keinen Code ändern. Einen Lauf Anweisung für Anweisung gibt es auf dieser Seite nicht.
+- In den Schritten 1 bis 5 läuft kein Go. Gespielt wird in Schritt 6, „Selbst ausprobieren“: im Editorlotsen mit Editor und Eingabezeile, ohne Editorlotsen mit dem kopierten Programm in einer Datei `zahlenraten.go` und `go run zahlenraten.go`. Thomas' Beschluss vom 2026-12-20, vorher ließ sich das Programm auf der Seite nur kopieren.
+- Ändern und ausführen kann der Student den Code nur im Editorlotsen. Einen Lauf Anweisung für Anweisung gibt es auf dieser Seite nicht.
 - Das ganze Programm hat 115 Zeilen und steht in der Funktion `main`. Eigene Funktionen kommen nicht vor.
 - Die Regeln des Spiels: Zufallszahl von 1 bis 100, höchstens 7 Versuche je Runde, nach jedem Tipp die Meldung „zu klein“, „zu groß“ oder „richtig“.
 - Die drei Konstanten: `MAX_VERSUCHE = 7`, `MIN_ZAHL = 1`, `MAX_ZAHL = 100`.
@@ -35,7 +35,7 @@ Reiter: stand
 ### Handgriffe
 
 - Die Auflösungen aufklappen und den Links folgen. Jeder Link führt zu einer eigenen HTML-Seite.
-- In diesem Reiter lässt sich nichts ausprobieren. Auf der Seite läuft kein Go.
+- In diesem Reiter lässt sich nichts ausprobieren. Gespielt wird in Schritt 6.
 
 ### Abschnitte des Kurstexts
 
@@ -56,7 +56,7 @@ Reiter: worum
 - Die Liste „Was das Programm tun soll“ nennt sechs Aufgaben: Zahl wählen, raten lassen, Runde beenden, mitzählen, bewerten, weiterspielen.
 - Darunter steht, dass das ganze Programm in `main` steht und keine eigenen Funktionen vorkommen. Eingeführt werden eigene Funktionen in Abschnitt 3.4, ausführlich behandelt in Kapitel 7, mit Link auf die Lektion „Funktionen in Go“.
 - Eine Liste sagt, was die sieben Schritte der Seite zeigen.
-- Ein gelber Kasten sagt, dass das Programm mit Go 1.26 übersetzt und gespielt ist und dass auf der Seite kein Go läuft.
+- Ein gelber Kasten sagt, dass das Programm mit Go 1.26 übersetzt und gespielt ist, dass in den Schritten 1 bis 5 kein Go läuft und dass der Student in Schritt 6 spielen kann.
 
 ### Handgriffe
 
@@ -196,30 +196,43 @@ Reiter: runden
 - 5.5.3.3
 - 4.5
 
-## Schritt 6: Das ganze Programm
+## Schritt 6: Selbst ausprobieren
 
 Reiter: programm
 
 ### Aufbau der Darstellung
 
-- Zu sehen ist das ganze Programm mit 115 Zeilen in einem dunklen Kasten, mit Zeilennummern am linken Rand.
-- Über dem Programm stehen fünf Knöpfe: „nichts markieren“, „Konstanten und Variablen“, „Rateschleife“, „Statistik und Wertung“, „äußere Schleife“. Der gewählte Knopf ist grün.
+- Oben sagt der Text, dass der Kasten drei Programme enthält: „Das ganze Programm“, „Stand nach Schritt 3“ und „Stand nach Schritt 4“.
+  - Der Stand nach Schritt 3 hat Rahmen, Konstanten, globale Variablen, Begrüßung und eine einzige Runde mit der Rateschleife, ohne Statistik und ohne äußere Schleife. In `main` steht die Rateschleife dort um eine Stufe weniger eingerückt.
+  - Der Stand nach Schritt 4 gibt nach dieser einen Runde zusätzlich die Statistik und die Wertung aus.
+  - Erst das ganze Programm fragt nach jeder Runde „Nochmal spielen? (j/n)“.
+  - Alle drei Programme übersetzt Go 1.26.10 ohne Meldung. Die drei globalen Zähler stören im Stand nach Schritt 3 nicht, auch wenn er sie nicht ausgibt, denn Go meldet nur unbenutzte lokale Variablen.
+- Ein Absatz sagt: Im Editorlotsen führt der Student ein Programm aus und gibt die Tipps in die Eingabezeile unter der Ausgabe ein. Ohne Editorlotsen zeigt der Kasten einen festgehaltenen Lauf.
+- Die festgehaltenen Läufe stammen aus einer Kopie des Programms, in der die gesuchte Zahl fest war. Die Seite sagt das.
+  - Stand nach Schritt 3 und Stand nach Schritt 4: gesuchte Zahl 37, Tipps 50, 25, 37, gewonnen mit 3 Versuchen. Der Stand nach Schritt 4 gibt danach aus: Gesamt gespielt 1, Gewonnen 1, Verloren 0, Durchschnitt 3.00, Kategorie Meister.
+  - Das ganze Programm: erste Runde wie oben, dann „j“, zweite Runde mit der gesuchten Zahl 81 und den Tipps 50, 75, 88, 81, dann „n“. Nach der zweiten Runde: Gesamt gespielt 2, Gewonnen 2, Durchschnitt 3.50, Kategorie Experte.
+  - Die Eingaben stehen im festgehaltenen Lauf hinter der Frage, so wie im Terminal.
+  - Im Editorlotsen wählt `rand.Intn` bei jedem Lauf eine andere Zahl. Der eigene Lauf des Studenten sieht deshalb anders aus.
+- „Vorschläge zum Ausprobieren“ nennt drei Aufgaben: immer die Mitte tippen, `MAX_VERSUCHE` auf 5 ändern, eine Runde mit Absicht verlieren.
+  - Wer `MAX_VERSUCHE` ändert, ändert nur eine Zeile, im ganzen Programm Zeile 10. Dafür sind Konstanten da.
+  - Wer immer die Mitte des möglichen Bereichs tippt, gewinnt jede Runde: Sieben Versuche reichen für 100 Zahlen. Das steht im Exkurs in Stufe 3.
+- Darunter steht der Kasten „Selbst ausprobieren“ mit den drei Programmen zur Wahl. Auf GitHub Pages hat er die Knöpfe „Diese Lektion im Editorlotsen öffnen“ und „Dieses Programm kopieren“.
+- Unter „Wo die Teile stehen“ steht das ganze Programm noch einmal mit 115 Zeilen in einem dunklen Kasten, mit Zeilennummern am linken Rand.
+- Über diesem Programm stehen fünf Knöpfe: „nichts markieren“, „Konstanten und Variablen“, „Rateschleife“, „Statistik und Wertung“, „äußere Schleife“. Der gewählte Knopf ist grün.
 - Ein Knopf markiert seinen Teil im Programm gelb: Konstanten und Variablen sind die Zeilen 8 bis 20, die Rateschleife die Zeilen 29 bis 67, Statistik und Wertung die Zeilen 69 bis 99, die äußere Schleife die Zeilen 28 bis 112.
-- Gelb bedeutet hier nur: Diese Zeilen gehören zum gewählten Teil. Einen Lauf zeigt die Seite nicht.
-- Der Knopf „Programm kopieren“ legt das Programm in die Zwischenablage.
+- Gelb bedeutet hier nur: Diese Zeilen gehören zum gewählten Teil. Einen Lauf zeigt diese Darstellung nicht.
+- Der Knopf „Programm kopieren“ legt das ganze Programm in die Zwischenablage.
 - Wichtige Zeilen: 22 `func main() {`, 28 `for {`, 30 die Zufallszahl, 37 der Kopf der Rateschleife, 38 `versuchsZaehler++`, 43 `fmt.Scan(&geratenZahl)`, 46 der Vergleich auf Gleichheit, 54 das erste `break`, 64 `if !gewonnen {`, 81 die Berechnung des Durchschnitts, 86 `switch {`, 107 die Prüfung der Antwort, 108 das zweite `break`, 114 die Verabschiedung.
-- Unter dem Programm steht, wie man es startet: Datei `zahlenraten.go` anlegen, Programm hineinkopieren, im Terminal `go run zahlenraten.go` eingeben.
-- Der Teil „Zum Ausprobieren“ nennt drei Aufgaben für das eigene Terminal: immer die Mitte tippen, `MAX_VERSUCHE` auf 5 ändern, eine Runde mit Absicht verlieren.
-- Wer `MAX_VERSUCHE` ändert, ändert nur Zeile 10. Dafür sind Konstanten da.
-- Wer immer die Mitte des möglichen Bereichs tippt, gewinnt jede Runde: Sieben Versuche reichen für 100 Zahlen. Das steht im Exkurs in Stufe 3.
+- Unter „So startest du das Programm ohne Editorlotsen“ steht: Datei `zahlenraten.go` anlegen, Programm hineinkopieren, im Terminal `go run zahlenraten.go` eingeben.
 - Am Ende des Schritts steht „Nächste Schritte“:
   - Nächste Lektion: „Arrays in Go“. Damit beginnt Kapitel 6.
 
 ### Handgriffe
 
-- Einen der fünf Knöpfe wählen, um einen Teil zu markieren.
-- „Programm kopieren“ wählen.
-- Das Programm lässt sich auf der Seite nicht ändern und nicht starten. Die drei Aufgaben unter „Zum Ausprobieren“ macht der Student im eigenen Terminal.
+- Im Kasten eines der drei Programme wählen.
+- Im Editorlotsen das Programm ändern, „Ausführen“ wählen und die Tipps und die Antwort „j“ oder „n“ in die Eingabezeile eingeben.
+- Auf GitHub Pages „Diese Lektion im Editorlotsen öffnen“ oder „Dieses Programm kopieren“ wählen.
+- Unter „Wo die Teile stehen“ einen der fünf Knöpfe wählen, um einen Teil zu markieren, oder „Programm kopieren“ wählen.
 
 ### Abschnitte des Kurstexts
 

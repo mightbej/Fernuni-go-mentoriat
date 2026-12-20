@@ -187,7 +187,7 @@ Reiter: kurstext
   - Abschnitt 3.3.6, Seiten 35–36, Punkt vor Strich: In Go wird wie in x ← a + 2 · b zuerst multipliziert. Eine Lektion zu diesem Abschnitt gibt es nicht.
   - Fehler in Go-Programmen suchen: Die Lektionen Fehlersuche: drei kurze Go-Programme und Fehlersuche: drei Go-Programme mit mehreren Fehlern üben das an Programmen aus Kapitel 3. Die zweite zeigt in Schritt 2 auch einen semantischen Fehler, den der Compiler nicht meldet.
   - Abschnitt 5.5.3, Seiten 137–138, Endlosschleife: Lektion: for-Anweisung mit Bedingung in Go, Schritt 1.
-  - Abschnitt 7.5.5, Seiten 191–193, Terminierung: Wann rekursive Aufrufe zu einem Ende kommen. Lektion: Rekursion in Go, Schritt 5.
+  - Abschnitt 7.5.5, Seiten 191–193, Terminierung: Wann rekursive Aufrufe zu einem Ende kommen. Lektion: Rekursion in Go, Schritt 3, „Wenn die Rekursion nicht endet“.
 
 ### Handgriffe
 
