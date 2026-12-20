@@ -6,7 +6,7 @@ Die Seite hat fünf Reiter. Sichtbar ist immer nur ein Schritt.
 
 Für alle Schritte gilt:
 
-- Die drei Programme stehen nicht im Kurstext. Sie stammen vom Mentor und liegen im Repository des Mentoriats unter `exkurse/go`: `aktien_portfolio.go`, `wetter_vergleich.go` und `reiseangebote.go`.
+- Die drei Programme stehen nicht im Kurstext. Sie liegen im Repository des Mentoriats unter `exkurse/go`: `aktien_portfolio.go`, `wetter_vergleich.go` und `reiseangebote.go`.
 - Die Programme arbeiten mit Arrays fester Länge und einer Zählvariable, nicht mit Slices. Sie verwenden keine Maps.
 - Neu gegenüber dem Kurs sind nur die Pakete `net/http`, `encoding/json`, `encoding/xml` und `regexp`, dazu `time` für Wartezeiten und Datumsangaben. Sie stecken in wenigen Funktionen am Ende jedes Programms. Die Seite erklärt sie nicht.
 - Im Editorlotsen steht in jedem Programm-Schritt ein Editor mit dem ganzen Programm. Der Student kann es ändern, mit „Ausführen“ starten und mit „Programm zurücksetzen“ wiederherstellen. Anderswo, zum Beispiel auf GitHub Pages, zeigt der Schritt das Programm und seine Ausgabe vom 15.10.2026. Im Editorlotsen steht die Lektion im Menü „Programm wählen“ unter „Exkurse“.
@@ -109,7 +109,7 @@ Reiter: reisen
 - „Was neu ist“ sagt: `leseFeed` liest den Feed mit `encoding/xml` Element für Element, `werteAus` sucht mit `regexp`. Das Programm rät: „Flüge: Paris – Westkanada“ gilt als Angebot nach Paris. Am 15.10.2026 nannten 7 von 70 Angeboten Zielort und Preis.
 - Darunter steht der Editor mit `reiseangebote.go` und die Ausgabe. Ein Fragezeichen in der Spalte „Nächte“ heißt: Das Angebot nennt keine Zahl der Nächte. Der Preis je Nacht ist dann der ganze Preis.
 - „Ideen zum Ändern“: ein eigenes Ziel in `orte`, nur Angebote unter 100 € je Nacht, nur Ziele wärmer als 20 °C.
-- Am Ende des Schritts unter „Nächste Schritte“ steht der Link auf den Exkurs zu Tether.
+- Am Ende des Schritts unter „Nächste Schritte“ steht ein Link auf die Lektion „Vertiefung: Blockchain in Go“, die echtes Geld mit dem Stoff des Kurses nachbaut, und ein Link auf den Exkurs zu Tether, der das echte Programm von USDT liest.
 
 ### Handgriffe
 

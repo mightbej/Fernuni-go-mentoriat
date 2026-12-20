@@ -125,10 +125,10 @@ Reiter: faustregeln
 - Die Karte „Die Kurve erkennen“ nennt vier Faustregeln: keine Schleife über das Array ist O(1), eine Schleife O(n), zwei verschachtelte Schleifen O(n²), Halbieren des Rests in jedem Schritt O(log n).
 - Die Faustregeln stehen nicht im Kurstext.
 - Ein blauer Kasten „Teste dich“ mit drei Fragen:
-  - Ein Programm addiert alle Elemente mit einer Schleife. Auflösung: O(n), der Rumpf läuft n-mal.
+  - Ein Programm sucht mit einer Schleife den größten Wert in einem Array. Auflösung: O(n), der Rumpf läuft n-mal.
   - Zwei verschachtelte for-Klauseln laufen beide über das ganze Array mit 100 Elementen. Auflösung: Der innere Rumpf läuft 100 · 100 = 10.000-mal, die Kurve ist O(n²).
   - Zwei Schleifen hintereinander, jede über das ganze Array. Auflösung: O(n). Die Rümpfe laufen zusammen 2 · n-mal, den festen Faktor 2 lässt die Schreibweise O(…) weg.
-- Eine Tabelle zeigt, was bei zehnfacher Größe des Arrays geschieht, mit den Schritten bei n = 1000 und bei n = 1.000.000.
+- Eine Tabelle zeigt, was bei zehnfacher Größe des Arrays geschieht, mit den Schritten bei n = 1000 und bei n = 10.000: O(log n) 10 und 14, O(n) 1.000 und 10.000, O(n log n) rund 10.000 und rund 130.000, O(n²) 499.500 und 49.995.000.
 - Ein grüner Kasten rechnet in Zeit um: Bei einer Milliarde Vergleichen in der Sekunde sortiert Bubble Sort eine Million Elemente in gut acht Minuten, ein Verfahren mit O(n log n) in zwei Hundertstelsekunden.
 - Eine Demo gibt es hier nicht.
 - Am Ende des Schritts steht „Nächste Schritte“:
@@ -156,12 +156,12 @@ Reiter: kurstext
   - Worum es geht, 8.4.1, Seiten 221–222; 8.4.2, Seite 225: Aus dem Kurstext stammen zwei Wörter: „logarithmisch“ für die binäre Suche und „quadratisch“ für Bubblesort. Die Schreibweise O(…), das Schaubild und die Kurven O(1), O(n) und O(n log n) stehen nicht im Kurstext.
   - 1 Vergleiche zählen, 8.4.1, Seiten 221–225: Listing 8.1; 8.4.2, Seiten 225–226: Listing 8.2: Bubble Sort läuft mit den gleichen zwei Schleifen wie in Listing 8.2, ohne vorzeitigen Abbruch. Die binäre Suche wählt die Mitte wie in Listing 8.1. Im Kurstext ruft sich die binäre Suche selbst auf. Auf der HTML-Seite läuft sie mit einer Schleife. Das Array enthält Zahlen statt Verbünde mit Namen. Die lineare Suche, Selection Sort und das Zählen der Vergleiche stehen nicht im Kurstext.
   - 2 Woher die Formeln kommen, 8.4.1, Seiten 221–222; 8.4.2, Seiten 225–226: Aus dem Kurstext stammen die Herleitung von n · (n − 1) / 2, der Satz zu den Vertauschungen und die Übungsaufgabe zum Abbruch. Dass sich ein Array mit n Elementen nur log₂ n mal halbieren lässt, steht in Abschnitt 8.4.1. Die Formeln für Selection Sort und die lineare Suche, die Zahlenreihe 500, 250, 125 … und was die Schreibweise O(…) weglässt, stehen nicht im Kurstext.
-  - 3 Die Kurve erkennen, 8.4.2, Seite 225: Aus dem Kurstext stammt nur, dass Bubblesort quadratische Laufzeit hat. Die vier Faustregeln, die Tabelle bis n = 1.000.000 und die Umrechnung in Zeit stehen nicht im Kurstext.
+  - 3 Die Kurve erkennen, 8.4.2, Seite 225: Aus dem Kurstext stammt nur, dass Bubblesort quadratische Laufzeit hat. Die vier Faustregeln, die Tabelle bis n = 10.000 und die Umrechnung in Zeit stehen nicht im Kurstext.
 - Unter „Wo das Thema im Kurstext noch vorkommt“ stehen diese Abschnitte:
   - Abschnitt 2.1, Seiten 5–8, Schleife: Ohne Go wird gezeigt, wie WHILE und REPEAT-UNTIL Anweisungen wiederholen. Wie oft eine Schleife läuft, bestimmt die Zahl der Schritte. Lektion: Imperative Programmierung, Schritt 3.
   - Abschnitt 6.2, Seiten 156–159, ein Array durchlaufen: Eine Schleife sieht jedes Element einmal an. Das ist die Kurve O(n). Lektion: Arrays in Go, Schritt 3.
   - Abschnitt 7.2, Seiten 169–170, Kopie des Arguments: Ein Array als Argument wird ganz kopiert, und auch das kostet Schritte. Deshalb übergibt die binäre Suche in Abschnitt 8.4.1 einen Zeiger auf das Array. Lektion: Das Kopier-Problem.
-  - Abschnitt 7.5.3, Seiten 188–189, kaskadenartige Rekursion: Ruft sich eine Funktion zweimal selbst auf, wächst die Zahl der Aufrufe exponentiell mit der Rekursionstiefe. Bei einem Aufruf wächst sie nur linear. Lektion: Rekursion in Go, Schritt 3.
+  - Abschnitt 7.5.3, Seiten 188–189, kaskadenartige Rekursion: Ruft sich eine Funktion zweimal selbst auf, wächst die Zahl der Aufrufe exponentiell mit der Rekursionstiefe. Bei einem Aufruf wächst sie nur linear. Lektion: Rekursion in Go, Schritt 4.
   - Abschnitt 8.4.1, Seiten 221–225, binäre Suche: Lektion: Binäre Suche in einem Verbund-Array, Schritt 4. Das Go-Programm dazu liegt im Repository: S230_binaere_suche_demo.go.
   - Abschnitt 8.4.2, Seiten 225–226, Bubblesort: Lektion: Bubblesort auf einem Verbund-Array, Schritt 4.
   - Abschnitt 9.1 und 9.2, Seiten 227–236, Einfügen ohne Verschieben: In einem sortierten Array muss beim Einfügen im Durchschnitt die Hälfte der Elemente einen Platz weiterrücken. In einer verketteten Liste genügen zwei Zeiger-Zuweisungen. Lektion: Verkettete Listen in Go, Schritt 6.
