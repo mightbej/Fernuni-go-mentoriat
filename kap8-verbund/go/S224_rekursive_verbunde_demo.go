@@ -72,7 +72,8 @@ type baumKnoten struct {
 // =============================================================================
 
 func main() {
-	fmt.Println("=== DEMONSTRATION: Rekursive Verbund-Typen ===\n")
+	fmt.Println("=== DEMONSTRATION: Rekursive Verbund-Typen ===")
+	fmt.Println()
 
 	// -------------------------------------------------------------------------
 	// 1. Warum direkte Rekursion nicht zulässig ist
@@ -172,7 +173,7 @@ func main() {
 
 	// Großeltern-Generation (Blätter des Stammbaums)
 	achim := mensch{"Achim", nil, nil}
-	anita := mensch{"Anna", nil, nil}
+	anita := mensch{"Anita", nil, nil}
 	bert := mensch{"Bert", nil, nil}
 	bärbel := mensch{"Bärbel", nil, nil}
 
@@ -185,7 +186,7 @@ func main() {
 
 	// Eltern-Generation
 	chris := mensch{"Chris", &achim, &anita}
-	dagmar := mensch{"Dora", &bert, &bärbel}
+	dagmar := mensch{"Dagmar", &bert, &bärbel}
 
 	fmt.Println("   Eltern-Generation:")
 	fmt.Printf("   chris:  %+v\n", chris)
@@ -193,7 +194,7 @@ func main() {
 	fmt.Println()
 
 	// Kind-Generation
-	erik := mensch{"Dirk", &chris, &dagmar}
+	erik := mensch{"Erik", &chris, &dagmar}
 
 	fmt.Println("   Kind-Generation:")
 	fmt.Printf("   erik: %+v\n", erik)

@@ -1,25 +1,59 @@
-# Binäre Suchbäume in Go
+# Binäre Suchbäume
 
-Die Seite erklärt binäre Bäume und binäre Suchbäume: die Begriffe, die Regel des Suchbaums, die Funktionen `einfügen`, `suchen`, `istWertInBaum`, `baumAusgeben` und `summeDesBaums` aus dem Kurstext und die drei Fälle beim Löschen. Sie gehört zu Kapitel 9 des Kurstexts, Abschnitt 9.3, Seiten 237–244.
+Die Seite ist die Lektion zu binären Suchbäumen im Neuaufbau von Kapitel 9. Sie erklärt Abschnitt 9.3 des Kurstexts, Seiten 237–244, an einem eigenen Beispiel: Die sechs Punktzahlen 18, 25, 9, 30, 22 und 14 kommen nacheinander in einen Suchbaum. Die Werte 17 bis 93 des Kurstexts, das Mobile, die Namen der Funktionen in Listing 9.2 und das Löschen nennt nur der Reiter „Bezug zum Kurstext“.
 
-Die Seite hat acht Reiter. Sichtbar ist immer nur ein Schritt.
+Die Seite hat elf Reiter: Wo wir stehen, Worum es geht, die Schritte 1 bis 8 und Bezug zum Kurstext als Schritt 9. Sichtbar ist immer nur ein Reiter.
 
 Für alle Schritte gilt:
 
-- Der Typ aus Listing 9.2: `knoten` mit den Feldern `wert int` und `links, rechts *knoten`. Er ist ein rekursiver Verbund-Typ.
-- Regel des Suchbaums: Für jeden Knoten mit dem Wert x führt `links` zu einem Suchbaum mit nur kleineren Werten und `rechts` zu einem Suchbaum mit nur größeren Werten. Der Kurstext nimmt an, dass kein Wert doppelt vorkommt.
-- Die Seite arbeitet mit den sieben Werten 17, 36, 42, 57, 71, 88 und 93 des Kurstexts. Ihre Summe ist 404.
-- Der Baum aus Abbildung 9.5 entsteht aus der Reihenfolge 57, 36, 17, 42, 88, 93, 71: Wurzel 57, links 36 mit den Kindern 17 und 42, rechts 88 mit den Kindern 71 und 93. Höhe 3.
-- Der Baum aus Abbildung 9.6 entsteht aus der Reihenfolge 36, 88, 17, 93, 57, 42, 71: Wurzel 36, links 17, rechts 88. Die 88 hat links 57 und rechts 93. Die 57 hat links 42 und rechts 71. Höhe 4. Diesen Baum verwenden die Schritte 3 bis 6.
-- Der Baum aus Abbildung 9.7 entsteht aus der sortierten Reihenfolge 17, 36, 42, 57, 71, 88, 93. Jeder Knoten hat nur ein rechtes Kind. Höhe 7. Er heißt entartet.
-- Die Höhe eines Knotens ist die Zahl der Knoten auf dem Pfad von der Wurzel zu ihm. Die Wurzel hat die Höhe 1. Die Höhe des Baums ist die größte Höhe eines Blatts.
-- Die Seite zeichnet einen Baum als Bild: Kreise mit dem Wert, Linien für die Zeiger. Die Wurzel steht oben. Ein Zeiger mit dem Wert `nil` ist nicht gezeichnet. Gelb und grün markieren je nach Schritt den Pfad, den neuen oder den gefundenen Knoten.
-- Im Modell der Seite belegt ein Knoten 24 Zellen: je 8 für `wert`, `links` und `rechts`. Die Adressen sind erfunden.
-- Alle Funktionen des Kurstexts zum Baum sind rekursiv. Im Bild des Kurstexts ist der Baum ein Mobile.
-- Wie ein Baum beim Einfügen balanciert bleibt, behandelt der Kurstext nicht. Er verweist auf das Modul Algorithmen und Datenstrukturen.
-- Auf der Seite läuft kein Go. Der Browser stellt nach, was das Programm tut. Der Student kann keinen eigenen Code und keine eigenen Werte eingeben.
+- Der Typ: `type knoten struct { wert int; links, rechts *knoten }`. Er ist ein rekursiver Verbund-Typ wie `element` in der Lektion „Verkettete Listen“. Die Zeiger-Variable `wurzel` vom Typ `*knoten` zeigt auf den obersten Knoten, bei einem leeren Baum ist sie `nil`. Sie entspricht dem Feld `kopf` der Liste.
+- Der Baum der Seite entsteht aus 18, 25, 9, 30, 22, 14 in dieser Reihenfolge: Wurzel 18. Links hängt die 9, sie hat kein linkes Kind und rechts die 14. Rechts hängt die 25 mit dem linken Kind 22 und dem rechten Kind 30. Blätter sind 14, 22 und 30. Der Baum hat drei Ebenen.
+- Die Begriffe der Seite: Knoten, Wurzel, Kind und Elternknoten, Blatt (ein Knoten ohne Kind), Teilbaum (ein Knoten mit allen Knoten darunter), Ebene (die Wurzel steht auf Ebene 1), Höhe des Baums (die Zahl seiner Ebenen), binärer Baum (höchstens zwei Kinder je Knoten). Das Wort Ebene steht nicht im Kurstext: Dort hat jeder Knoten eine Höhe, die Wurzel die Höhe 1, und die Höhe des Baums ist die größte Höhe eines Blatts. Beides ergibt die gleiche Zahl.
+- Die Regel des Suchbaums: Für jeden Knoten mit dem Wert x stehen im linken Teilbaum nur kleinere, im rechten Teilbaum nur größere Werte. Die Regel gilt für den ganzen Teilbaum, nicht nur für das Kind. Kein Wert kommt doppelt vor.
+- Die Funktion `suchen`, mit den Zeilennummern der Seite:
+  - 1: `func suchen(k *knoten, wert int) bool {`
+  - 2 bis 4: `if k == nil { return false }`
+  - 5 bis 7: `if wert == k.wert { return true }`
+  - 8 bis 10: `if wert < k.wert { return suchen(k.links, wert) }`
+  - 11: `return suchen(k.rechts, wert)`
+  - 12: `}`
+- Die Funktion `einfuegen`: `func einfuegen(k *knoten, wert int) *knoten { if k == nil { return &knoten{wert: wert} }; if wert < k.wert { k.links = einfuegen(k.links, wert) } else if wert > k.wert { k.rechts = einfuegen(k.rechts, wert) }; return k }`. Sie gibt die Adresse der Wurzel ihres Teilbaums zurück. Nur der Aufruf mit `nil` liefert eine neue Adresse, die Zuweisung im Aufrufer hängt den Knoten ein. Deshalb steht in `main` `wurzel = einfuegen(wurzel, 18)`. Einen Wert, der schon im Baum steht, fügt sie nicht noch einmal ein.
+- Die Funktion `ausgeben`, mit den Zeilennummern der Seite: 1 `func ausgeben(k *knoten) {`, 2 bis 4 `if k == nil { return }`, 5 `ausgeben(k.links)`, 6 `fmt.Print(k.wert, " ")`, 7 `ausgeben(k.rechts)`, 8 `}`. Die Ausgabe für den Baum der Seite ist `9 14 18 22 25 30 `, aufsteigend sortiert.
+- Die Funktion `summe`: `if k == nil { return 0 }; return k.wert + summe(k.links) + summe(k.rechts)`. Für den Baum der Seite: 14 liefert 14, 9 liefert 23, 22 liefert 22, 30 liefert 30, 25 liefert 77, die Wurzel 18 liefert 118.
+- Der Zweig, in dem sich eine rekursive Funktion nicht mehr aufruft, heißt „Zweig ohne Aufruf“, wie in der Lektion „Rekursion“. `suchen` hat zwei solche Zweige, `einfuegen`, `ausgeben` und `summe` haben den Zweig für `nil`.
+- Die Suche im Baum der Seite. Angesehene Knoten: 18 einer. 9 und 25 zwei. 14, 22 und 30 drei. Fehlende Werte: 12 sieht 18, 9, 14 an, 27 sieht 18, 25, 30 an, 20 sieht 18, 25, 22 an, danach folgt je ein Aufruf mit `nil`, der `false` liefert. Die Suche sieht höchstens so viele Knoten an, wie der Baum Ebenen hat.
+- Die Reihenfolge beim Einfügen bestimmt die Form: 18, 25, 9, 30, 22, 14 ergibt die Höhe 3. Aufsteigend sortiert, 9, 14, 18, 22, 25, 30, ergibt eine Kette nach rechts mit der Höhe 6. Absteigend sortiert ergibt eine Kette nach links mit der Höhe 6. Ein solcher Baum heißt entartet. Ein Baum der Höhe h fasst höchstens 2^h − 1 Knoten.
+- Die Zeichnung des Baums ist ein Modell. Oben steht der Kasten der Variablen `wurzel`. Jeder Knoten ist ein Kasten mit drei Zeilen: `wert`, `links` und `rechts`. Ein orangefarbener Punkt steht für eine Adresse, von ihm geht ein Pfeil zum Kind. Steht im Feld `nil`, gibt es keinen Pfeil. Im Feld `links` steht der Wert links vom Feldnamen, im Feld `rechts` rechts davon. Die Wurzel steht oben, die Kinder eine Reihe tiefer. Kästen, Farben und Pfeile sind die gleichen wie bei der Kette in den Lektionen „Rekursive Verbund-Typen“ und „Verkettete Listen“. Wo die Verbünde im Speicher liegen, zeigt das Modell nicht. Adressen als Zahlen und einen Hauptspeicher zeigt die Lektion nicht.
+- Die Schritte 1 bis 6 haben drei Teile: zuerst „Ausprobieren“ mit der Demo, dann die Unterweisung, zuletzt der blaue Kasten „Teste dich“ mit drei Fragen und aufklappbarer Auflösung. Die Fragen verwenden andere Werte als die Demo.
+- Auf der Seite läuft kein Go. Der Browser stellt nach, was das Programm tut. Die Demos lassen `package main`, `import "fmt"` und die Deklaration des Typs `knoten` weg.
 - Die Seite verwendet keine Slices. Der Kurs arbeitet mit Arrays.
+- Das Löschen eines Knotens behandelt die Lektion nicht. Es wird im Kurstext in Abschnitt 9.3.2 auf den Seiten 243–244 beschrieben, ohne Go-Code, und steht im Reiter „Bezug zum Kurstext“.
+- Wie ein Baum beim Einfügen niedrig bleibt, ist Stoff des Moduls „Algorithmen und Datenstrukturen“ und nicht dieses Kurses.
+- Zu den Vorschlägen in „Selbst ausprobieren“ gibt es auf der Seite keine Lösung. Fragt der Student danach, bekommt er einen Hinweis auf den Weg und nicht das fertige Programm.
 - Welche Aufgaben die Klausur stellt, ist nicht bekannt. Verbindlich sind der Kurstext und Moodle der FernUniversität.
+
+## Wo wir stehen
+
+Reiter: stand
+
+### Aufbau der Darstellung
+
+- Ein Absatz verweist auf die Lektionen „Verkettete Listen“, „Binäre Suche in einem Verbund-Array“ und „Rekursion“. Diese Lektion baut auf allen dreien auf.
+- Ein blauer Kasten „Was du schon kennst“ mit drei Fragen, jede mit aufklappbarer Auflösung:
+  - Wie viele Elemente sieht die Suche in einer verketteten Liste mit sechs Elementen höchstens an? Sechs. Link auf Schritt 5 der Lektion „Verkettete Listen“.
+  - Wie viele Blicke braucht die binäre Suche in einem sortierten Array mit zehn Elementen höchstens? Vier. Ein Blick ist ein Vergleich mit dem Element in der Mitte. Link auf Schritt 4 der Lektion „Binäre Suche in einem Verbund-Array“.
+  - Was tut eine rekursive Funktion in dem Zweig ohne Aufruf? Sie liefert ein Ergebnis, ohne sich noch einmal aufzurufen, und beendet damit die Rekursion. Link auf Schritt 1 der Lektion „Rekursion“.
+
+### Handgriffe
+
+- Eine Auflösung aufklappen.
+- Mit „Weiter zu ‚Worum es geht‘“ zum nächsten Reiter gehen.
+
+### Abschnitte des Kurstexts
+
+- 9.2, Seiten 229–236: verkettete Listen.
+- 8.4.1, Seiten 221–225: binäre Suche.
+- 7.5, Seiten 185–193: Rekursion.
 
 ## Worum es geht
 
@@ -27,121 +61,112 @@ Reiter: worum
 
 ### Aufbau der Darstellung
 
-- Zu sehen ist eine Karte mit Text. Eine Demo gibt es hier nicht.
-- Der Text nennt den Grund für den Suchbaum: In der Liste ist das Suchen der Stelle teuer.
-- Unter „Was dazugehört“ stehen Links auf die Lektionen „Verkettete Listen in Go“, „Rekursive Verbund-Typen“, „Rekursion in Go“ und „Binäre Suche in einem Verbund-Array“ zu Abschnitt 8.4.1.
-- Unter „Die Schritte“ steht je ein Satz zu den sechs Schritten.
+- Der Anlass: Ein Programm fügt Punktzahlen ein und sucht nach einem Wert. Die sortierte verkettete Liste fügt mit zwei Zuweisungen ein, sucht aber von Element zu Element. Das sortierte Array findet einen Wert mit wenigen Blicken, beim Einfügen rücken aber viele Werte weiter. Der binäre Suchbaum verbindet beide Vorteile: Jeder Verbund hat zwei Zeiger, einen zu den kleineren und einen zu den größeren Werten.
+- Eine feste Tabelle mit zwei Zeilen vergleicht Liste, Array und Suchbaum: was beim Einfügen geschieht und wie die Suche abläuft.
+- Ein Satz verweist auf Schritt 6: Wie viel ein Vergleich ausschließt, hängt von der Form des Baums ab.
+- Die Liste der neun Schritte, Schritt 9 ist der Bezug zum Kurstext.
+- Ein Hinweis sagt, dass die Zeichnung des Baums ein Modell ist: Ein Kasten steht für einen Verbund, ein Pfeil für einen Zeiger. Wo die Verbünde im Speicher liegen, zeigt das Modell nicht.
 
 ### Handgriffe
 
-- Mit den Reitern oben oder mit „Weiter zu Schritt 1“ zu einem anderen Schritt wechseln.
-- In diesem Schritt lässt sich nichts ausprobieren.
+- Keine Demo. Mit den Knöpfen unter dem Reiter weitergehen.
 
 ### Abschnitte des Kurstexts
 
-- 9.3
-- 9.3.1
+- 9.3.1, Seiten 238–240: Verbünde mit zwei Nachfolgern.
 
-## Schritt 1: Begriffe
+## Schritt 1: Zwei Zeiger je Knoten
 
-Reiter: begriffe
+Reiter: knoten
 
 ### Aufbau der Darstellung
 
-- Oben steht ein blauer Kasten „Erst vorhersagen, dann ausprobieren“ mit einer Frage und einer aufklappbaren „Auflösung“.
-- Eine Liste erklärt Knoten, Wurzel, Kante, Elternknoten und Kindknoten, Blatt und innerer Knoten, Pfad und Höhe, binärer Baum.
-- Das Bild zeigt den Baum aus Abbildung 9.5. Vier Knöpfe wählen einen Knoten: 57, 36, 42 oder 93.
-- Gelb ist der Pfad von der Wurzel, grün der gewählte Knoten. Ein Kasten nennt Pfad, Höhe, Elternknoten und Kindknoten.
-- Knoten 57: Höhe 1, Wurzel. Knoten 36: Höhe 2, Elternknoten 57, Kinder 17 und 42. Knoten 42: Höhe 3, Elternknoten 36, Blatt. Knoten 93: Höhe 3, Elternknoten 88, Blatt.
-- Eine Tabelle nennt die größte mögliche Zahl von Knoten: 1 bei Höhe 1, 3 bei Höhe 2, 7 bei Höhe 3, 15 bei Höhe 4, 2 hoch n minus 1 bei Höhe n.
-- Ein Baum der Höhe 20 fasst höchstens 1 048 575 Knoten.
+- „Ausprobieren: ein Baum aus sechs Punktzahlen“: Die Zeichnung zeigt den Baum der Seite. Sechs Knöpfe „Knoten 9“ bis „Knoten 30“ wählen einen Knoten, auch ein Klick auf einen Kasten wählt ihn. Am Anfang ist die 18 gewählt.
+- Gelb ist der gewählte Knoten, einen grünen Rand haben die übrigen Knoten seines Teilbaums.
+- Ein Feld nennt zum gewählten Knoten: Ebene, Elternknoten, Feld links, Feld rechts und Teilbaum. Ein Satz darunter sagt, wessen Kind er ist und ob er ein Blatt ist.
+- Die Unterweisung: der Typ `knoten` als Codeblock, die Variable `wurzel`, die Liste der Begriffe und der Satz, dass jeder Teilbaum selbst ein Baum ist.
+- „Teste dich“ mit drei Fragen zu einem anderen Baum: Wurzel 50, links 30, rechts 70, unter der 30 links die 20. Blätter sind 20 und 70, die Höhe ist 3. `wurzel.links.links.wert` ist 20, `wurzel.rechts.links` ist `nil`. Der Baum enthält fünf Zeiger mit dem Wert `nil`.
 
 ### Handgriffe
 
-- Einen der vier Knoten wählen.
-- Die „Auflösung“ aufklappen.
+- Einen Knoten mit einem Knopf oder mit einem Klick in die Zeichnung wählen.
+- Eine Auflösung aufklappen.
 
 ### Abschnitte des Kurstexts
 
-- 9.3
+- 9.3, Seite 237: die Begriffe.
+- 9.3.2, Seiten 241–242: Listing 9.2 mit dem Typ `knoten`.
 
-## Schritt 2: Der Suchbaum
+## Schritt 2: Die Regel des Suchbaums
 
-Reiter: suchbaum
+Reiter: regel
 
 ### Aufbau der Darstellung
 
-- Oben steht ein blauer Kasten mit einer Frage und einer aufklappbaren „Auflösung“.
-- Der Text nennt die Regel des Suchbaums.
-- Drei Knöpfe wählen eine Reihenfolge, in der die sieben Werte eingefügt werden. Das Bild zeigt den Baum, der daraus entsteht, ein Kasten nennt Abbildung und Höhe.
-- Reihenfolge 1 ergibt Abbildung 9.5 mit Höhe 3, Reihenfolge 2 Abbildung 9.6 mit Höhe 4, Reihenfolge 3 Abbildung 9.7 mit Höhe 7.
-- Eine Liste erklärt „extrem balanciert“ und „entartet“.
+- „Ausprobieren: drei Bäume“: Drei Knöpfe „Baum A“, „Baum B“ und „Baum C“. Alle drei Bäume enthalten die sechs Punktzahlen.
+  - Baum A ist der Baum der Seite und ein Suchbaum.
+  - Baum B: Die 14 hängt links unter der 9, ist aber größer als 9. Kein Suchbaum.
+  - Baum C: Wurzel 18, links die 9 mit dem rechten Kind 22, unter der 22 links die 14, rechts die 25 mit dem rechten Kind 30. Die 22 ist größer als 9 und hängt richtig rechts von der 9. Sie steht aber im linken Teilbaum der 18 und ist größer als 18. Kein Suchbaum.
+- Rot ist der Knoten an der falschen Stelle, einen gelben Rand hat der Knoten, an dem die Regel verletzt ist. Ein Satz darunter begründet das Urteil.
+- Die Unterweisung: die Regel mit „Links“ und „Rechts“, der Hinweis auf den ganzen Teilbaum am Beispiel von Baum C, kein Wert doppelt, und der Nutzen: Ein Vergleich schließt einen ganzen Teilbaum aus.
+- „Teste dich“ mit drei Fragen: Die 20 darf nicht rechts unter der 25 hängen, sie gehört in deren linken Teilbaum. Der kleinste Wert steht ganz links, das Programm folgt `links` bis `nil`. Wurzel 50, links 30, rechts unter der 30 die 55: kein Suchbaum.
 
 ### Handgriffe
 
-- Eine der drei Reihenfolgen wählen.
-- Die „Auflösung“ aufklappen.
-- Eine eigene Reihenfolge kann der Student nicht eingeben.
+- Einen Baum wählen.
+- Eine Auflösung aufklappen.
 
 ### Abschnitte des Kurstexts
 
-- 9.3.1
-- 9.3.2
+- 9.3.1, Seiten 238–240: die Ordnung im Suchbaum.
+- 9.3.2, Seite 240: kein Wert doppelt.
 
-## Schritt 3: Einfügen
-
-Reiter: einfuegen
-
-### Aufbau der Darstellung
-
-- Oben steht ein blauer Kasten mit einer Frage und einer aufklappbaren „Auflösung“.
-- Zwei Codeblöcke zeigen den Typ `knoten` und die Funktion `einfügen` aus Listing 9.2.
-- `einfügen` vergleicht den neuen Wert mit dem Wert der Wurzel. Ist er kleiner, geht es nach links, sonst nach rechts. Ist dort `nil`, entsteht dort der neue Knoten mit `&knoten{wert: neuerWert}`. Sonst ruft sich die Funktion mit der Wurzel dieses Teilbaums selbst auf.
-- Zwei Bedingungen an den Aufruf: `wurzel` ist nicht `nil`, und der Wert kommt im Baum noch nicht vor. Mit `nil` bricht das Programm ab mit `panic: runtime error: invalid memory address or nil pointer dereference`. Einen Wert, der schon im Baum steht, würde die Funktion rechts einhängen, weil der Zweig `else` auch den Fall „gleich“ aufnimmt.
-- Die Demo hat sieben Zeilen aus `main`: `baum := &knoten{wert: 36}` und sechs Aufrufe von `einfügen` mit 88, 17, 93, 57, 42 und 71. Ein Schritt der Demo ist ein ganzer Aufruf.
-- Darunter stehen die drei Knöpfe, das Bild des Baums mit der Anfangsadresse unter jedem Knoten, Rahmen mit Variablen, der Hauptspeicher und ein Kasten mit einem Satz. Eine Ausgabe gibt es nicht.
-- Gelb sind die Knoten, mit denen `einfügen` verglichen hat, grün ist der neue Knoten.
-- Die Knoten entstehen ab den Zellen 100 (36), 124 (88), 148 (17), 172 (93), 196 (57), 220 (42) und 244 (71). `baum` liegt in den Zellen 60 bis 67 und enthält 100.
-- Aufrufe von `einfügen` je Wert, die rekursiven mitgezählt: 88 und 17 je einer, 93 und 57 je zwei, 42 und 71 je drei.
-- Am Ende steht der Baum aus Abbildung 9.6.
-
-### Handgriffe
-
-- „nächste Anweisung“, „eine Anweisung zurück“ oder „von vorn“ wählen.
-- Die „Auflösung“ aufklappen.
-- Die Werte und ihre Reihenfolge lassen sich nicht ändern.
-
-### Abschnitte des Kurstexts
-
-- 9.3.2
-
-## Schritt 4: Suchen
+## Schritt 3: Suchen
 
 Reiter: suchen
 
 ### Aufbau der Darstellung
 
-- Oben steht ein blauer Kasten mit einer Frage und einer aufklappbaren „Auflösung“.
-- Ein Codeblock zeigt `suchen` und `istWertInBaum` aus Listing 9.2.
-- `suchen` liefert einen Zeiger auf den gefundenen Knoten oder `nil`. `return wurzel` deckt beide Fälle der ersten Bedingung ab.
-- Sechs Knöpfe wählen einen Suchwert: 57, 71, 36, 13, 24 oder 100. Gesucht wird im Baum aus Abbildung 9.6.
-- Im Bild sind die Knoten gelb, mit denen die Suche vergleicht. Ein gefundener Knoten ist grün.
-- Die Ausgabe zeigt `true` oder `false`, das Ergebnis von `istWertInBaum`.
-- Aufrufe von `suchen`: 57 braucht 3, 71 braucht 4, 36 braucht einen, 13 und 24 brauchen je 3, 100 braucht 4. Bei einem Wert, der fehlt, ist der letzte Aufruf der mit `nil`.
-- `fmt.Println(suchen(baum, 57))` gibt den Knoten mit einem `&` davor aus, zum Beispiel `&{57 0xc0000080c0 0xc0000080d8}`. Die zwei hinteren Zahlen sind die Adressen der Kinder. `fmt.Println(suchen(baum, 13))` gibt `<nil>` aus. Das steht nicht auf der Seite.
-- Eine Tabelle vergleicht die Suche nach 93 in den drei Bäumen: 3 Aufrufe bei Höhe 3, 3 Aufrufe bei Höhe 4, 7 Aufrufe bei Höhe 7.
-- In einem balancierten Baum mit n Knoten braucht die Suche etwa log2(n) Schritte, in einem entarteten bis zu n.
+- „Ausprobieren: der Weg zu einem Wert“: Sechs Knöpfe wählen den Aufruf: `suchen(wurzel, 22)`, 9, 30, 18, 12 und 27. Die Werte 12 und 27 stehen nicht im Baum.
+- Links steht die Funktion `suchen` mit Zeilennummern, die entscheidende Zeile des jüngsten Aufrufs ist gelb. Darunter die Knöpfe „Nächster Schritt“, „Einen Schritt zurück“ und „Von vorn“, ein Satz zum Schritt und die Ausgabe von `fmt.Println(suchen(wurzel, …))`.
+- Rechts steht der Baum. Gelb ist der Knoten, auf den `k` im jüngsten Aufruf zeigt, einen gelben Rand haben die Knoten der früheren Aufrufe, grün ist der gefundene Knoten. Endet die Suche bei `nil`, ist das Feld `links` oder `rechts` des letzten Knotens gelb.
+- Ein Feld unter dem Baum listet die Aufrufe mit ihrem Vergleich.
+- Ein Schritt ist ein Aufruf. Der letzte Schritt zeigt den Rückweg: Jeder wartende Aufruf gibt das Ergebnis unverändert weiter, und die Ausgabe erscheint.
+- Die Unterweisung: die drei Fälle der Funktion, die Zweige ohne Aufruf und der Vergleich mit `sucheMatrikel` aus der Lektion „Binäre Suche in einem Verbund-Array“. Der Wert des Knotens übernimmt die Rolle der Mitte.
+- „Teste dich“ mit drei Fragen: `suchen(wurzel, 14)` sieht drei Knoten an. `suchen(wurzel, 20)` liefert `false`, die Suche endet am Feld `links` der 22. Der erste Vergleich bei 28 schließt die 9 und die 14 aus.
 
 ### Handgriffe
 
-- Einen der sechs Suchwerte wählen.
-- Die „Auflösung“ aufklappen.
-- Einen eigenen Suchwert kann der Student nicht eingeben.
+- Einen Aufruf wählen.
+- „Nächster Schritt“, „Einen Schritt zurück“, „Von vorn“.
+- Eine Auflösung aufklappen.
 
 ### Abschnitte des Kurstexts
 
-- 9.3.2
-- 8.4.1
+- 9.3.2, Seite 240: Suche im binären Baum.
+- 9.3.2, Seiten 241–242: Listing 9.2. Dort liefert `suchen` einen Zeiger auf den Knoten oder `nil`, `istWertInBaum` liefert den Wahrheitswert.
+
+## Schritt 4: Einfügen
+
+Reiter: einfuegen
+
+### Aufbau der Darstellung
+
+- „Ausprobieren: sechs Punktzahlen“: Links stehen sieben Zeilen aus `main` mit Zeilennummern: 1 `var wurzel *knoten`, 2 bis 7 `wurzel = einfuegen(wurzel, 18)`, dann 25, 9, 30, 22, 14. Ein Schritt ist ein ganzer Aufruf von `einfuegen`.
+- Rechts wächst der Baum. Jeder Knoten erscheint an dem Platz, den er im fertigen Baum hat. Gelb ist der neue Knoten, der Pfeil zu ihm ist grün. Grün ist auch die Variable `wurzel` oder das Feld, das eben einen neuen Wert bekommen hat. Einen gelben Rand haben die Knoten, mit denen die Funktion verglichen hat.
+- Der Satz zum Schritt nennt die Vergleiche und das Feld, in das der Knoten kommt. Nach Zeile 1 ist `wurzel` gleich `nil`.
+- Die Wege: 18 wird die Wurzel. 25 kommt rechts unter die 18. 9 kommt links unter die 18. 30 kommt rechts unter die 25. 22 kommt links unter die 25. 14 kommt rechts unter die 9.
+- Die Unterweisung: die Funktion `einfuegen` als Codeblock, ihre vier Fälle und der Abschnitt „Die Funktion gibt den Teilbaum zurück“. Der Typ `liste` mit `kopf` hat in „Verkettete Listen“ die gleiche Aufgabe gelöst, hier löst sie der Rückgabewert.
+- „Teste dich“ mit drei Fragen: Die 20 landet links unter der 22. Kommt zuerst die 30, wird sie die Wurzel, und die 18 hängt links unter ihr. `einfuegen(wurzel, 25)` ändert nichts.
+
+### Handgriffe
+
+- „Nächster Schritt“, „Einen Schritt zurück“, „Von vorn“.
+- Eine Auflösung aufklappen.
+
+### Abschnitte des Kurstexts
+
+- 9.3.2, Seiten 241–242: Listing 9.2. Dort heißt die Funktion `einfügen(wurzel *knoten, neuerWert int)` und hat keinen Rückgabewert. Sie verlangt, dass `wurzel` nicht `nil` ist und dass der Wert noch nicht im Baum steht.
 
 ## Schritt 5: Durchlaufen
 
@@ -149,83 +174,109 @@ Reiter: durchlaufen
 
 ### Aufbau der Darstellung
 
-- Oben steht ein blauer Kasten mit einer Frage und einer aufklappbaren „Auflösung“.
-- Die Demo zeigt die sieben Zeilen der Funktion `baumAusgeben` aus Listing 9.2 und arbeitet auf dem Baum aus Abbildung 9.6.
-- Darunter stehen die drei Knöpfe, das Bild des Baums, die Rahmen, die Ausgabe und ein Kasten mit einem Satz. Einen Hauptspeicher zeigt diese Demo nicht.
-- Je Aufruf von `baumAusgeben`, der läuft oder wartet, steht ein eigener Rahmen da. Es sind bis zu vier zugleich.
-- Im Bild sind die schon ausgegebenen Knoten grün. Gelb sind die Knoten, deren Aufruf läuft oder wartet.
-- Die Demo hat 13 Schritte. Die Ausgabe am Ende ist `17 36 42 57 71 88 93`.
-- Die Reihenfolge linker Teilbaum, Knoten, rechter Teilbaum heißt In-Order. In einem Suchbaum liefert sie die Werte aufsteigend sortiert.
-- Ein Codeblock zeigt `summeDesBaums`. Ein festes Bild zeigt unter jedem Knoten die Summe seines Teilbaums: 17, 42, 71 und 93 bei den Blättern, 170 beim Knoten 57, 351 beim Knoten 88, 404 bei der Wurzel 36.
-- `summeDesBaums` nimmt erst den Knoten, dann die Teilbäume. Diese Reihenfolge heißt Pre-Order. Eine Ausgabe in Pre-Order wäre 36 17 88 57 42 71 93. Das steht nicht auf der Seite.
-- Die Reihenfolge Post-Order nennt der Kurstext nicht.
+- „Ausprobieren: alle Knoten ausgeben“: Links steht die Funktion `ausgeben` mit Zeilennummern, darunter die drei Knöpfe, ein Satz zum Schritt und die Ausgabe. Rechts steht der Baum und ein Feld „Aufrufe, die gerade laufen“.
+- Der Lauf hat 13 Schritte. Je Knoten gibt es zwei: Der Aufruf beginnt und Zeile 5 geht nach links, später gibt Zeile 6 den Wert aus. Aufrufe mit `nil` nennt der Satz, sie haben keinen eigenen Schritt.
+- Die Reihenfolge: Aufruf mit 18, Aufruf mit 9, Ausgabe 9, Aufruf mit 14, Ausgabe 14, Ausgabe 18, Aufruf mit 25, Aufruf mit 22, Ausgabe 22, Ausgabe 25, Aufruf mit 30, Ausgabe 30, Ende.
+- Grün sind die Knoten, deren Wert ausgegeben ist. Gelb ist der Knoten des jüngsten Aufrufs, solange sein Wert aussteht. Einen gelben Rand haben die Knoten, deren Aufruf wartet.
+- Die Unterweisung: Eine Schleife genügt für die Liste, der Baum braucht zwei rekursive Aufrufe, wie die Fibonacci-Zahlen in der Lektion „Rekursion“. Die Reihenfolge links, Knoten, rechts liefert die Werte sortiert.
+- „Die Summe aller Werte“: die Funktion `summe` als Codeblock und ein fester Baum, unter jedem Knoten steht „liefert …“ mit der Summe seines Teilbaums.
+- „Teste dich“ mit drei Fragen zum Baum aus 40, 20, 60, 10, 30: Zuerst erscheint die 10, dann die 20, die ganze Ausgabe ist `10 20 30 40 60`. `summe(nil)` liefert 0. Tauschen die Zeilen 5 und 7 die Plätze, erscheint `60 40 30 20 10`.
 
 ### Handgriffe
 
-- „nächste Anweisung“, „eine Anweisung zurück“ oder „von vorn“ wählen.
-- Die „Auflösung“ aufklappen.
-- Der Baum lässt sich nicht ändern.
+- „Nächster Schritt“, „Einen Schritt zurück“, „Von vorn“.
+- Eine Auflösung aufklappen.
 
 ### Abschnitte des Kurstexts
 
-- 9.3.2
-- 7.5
+- 9.3.2, Seiten 241–244: `baumAusgeben` in Listing 9.2, die Reihenfolge heißt dort In-Order. `summeDesBaums` steht am Ende des Abschnitts, dort in Pre-Order und mit der Summe 404 für die Werte des Kurstexts.
 
-## Schritt 6: Löschen
+## Schritt 6: Die Reihenfolge entscheidet
 
-Reiter: loeschen
+Reiter: reihenfolge
 
 ### Aufbau der Darstellung
 
-- Oben steht ein blauer Kasten mit einer Frage und einer aufklappbaren „Auflösung“.
-- Eine Liste nennt die drei Fälle: Der Knoten ist ein Blatt, er hat ein Kind, er hat zwei Kinder.
-- Zwei feste Bilder zeigen den Baum aus Abbildung 9.6 vor und nach dem Löschen der 88. Vorher sind 88 und 57 gelb und 71 grün. Nachher steht die 71 an der Stelle der 88, mit den Kindern 57 und 93, und die 57 hat nur noch das linke Kind 42.
-- Der Weg zum Ersatz: von der 88 einmal nach links zur 57, dann nach rechts zur 71. Dort geht es rechts nicht weiter. Die 71 ist der größte Wert im linken Teilbaum.
-- Ebenso ginge der kleinste Wert im rechten Teilbaum, hier die 93.
-- Go-Code zum Löschen steht im Kurstext nicht und auf der Seite nicht. Fragt der Student danach, bekommt er die drei Fälle erklärt und kein fertiges Programm.
-- Eine Demo gibt es hier nicht.
-- Am Ende des Schritts unter „Nächste Schritte“ stehen Links auf die Lektionen „Verkettete Listen in Go“ und „Rekursion in Go“ und auf den Exkurs zur Laufzeit.
+- „Ausprobieren: drei Reihenfolgen“: Drei Knöpfe „wie im Array“, „aufsteigend sortiert“ und „absteigend sortiert“.
+- Ein Feld nennt die Reihenfolge beim Einfügen, die Höhe des Baums und wie viele Knoten die Suche höchstens ansieht. Darunter steht der Baum und ein Satz.
+- Wie im Array: Höhe 3. Aufsteigend sortiert: eine Kette nach rechts, Höhe 6, jedes Feld `links` ist `nil`. Absteigend sortiert: eine Kette nach links, Höhe 6.
+- Die Unterweisung: der entartete Baum, in dem die Suche wie in einer verketteten Liste von Knoten zu Knoten geht. Ein Baum der Höhe h fasst höchstens 2^h − 1 Knoten.
+- Eine feste Tabelle: 6 Knoten mit kleinster Höhe 3 und entartet 6, 1.000 Knoten mit 10 und 1.000, 1.000.000 Knoten mit 20 und 1.000.000. Dazu der Verweis auf die Kurven im Exkurs „Wie die Laufzeit mit der Datenmenge wächst“.
+- „Teste dich“ mit drei Fragen: 3, 5, 8, 13 ergibt die Höhe 4. Die Suche nach der 13 sieht dort vier Knoten an. 8, 3, 13, 5 ergibt die Höhe 3.
 
 ### Handgriffe
 
-- Die „Auflösung“ aufklappen.
-- In diesem Schritt lässt sich nichts ausprobieren.
+- Eine Reihenfolge wählen.
+- Eine Auflösung aufklappen.
 
 ### Abschnitte des Kurstexts
 
-- 9.3.2
+- 9.3, Seite 237: die größte Zahl von Knoten je Höhe.
+- 9.3.1, Seiten 238–240: Abbildungen 9.5 bis 9.7, der extrem balancierte und der entartete Suchbaum.
+- 9.3.2, Seiten 240–243: die drei Reihenfolgen der Werte 17 bis 93 und die etwa log₂(n) Schritte der Suche.
 
-## Schritt 7: Bezug zum Kurstext
+## Schritt 7: Quiz
+
+Reiter: quiz
+
+### Aufbau der Darstellung
+
+- Fünf Fragen mit je vier Antworten A bis D. Nach dem Klick steht darunter, ob die Antwort stimmt und warum. Eine Antwort lässt sich nicht ändern.
+  - Frage 1: Welchen Typ hat `wurzel.links.rechts`? `*knoten`.
+  - Frage 2: 12, 7, 20, 3, 9 nacheinander eingefügt, welche Knoten sind Blätter? 3, 9 und 20.
+  - Frage 3: Wie viele Knoten sieht `suchen(wurzel, 10)` in diesem Baum an? Drei: 12, 7 und 9.
+  - Frage 4: `ausgeben` schreibt 20 30 40 50 60 70 80, welcher Wert steht in der Wurzel? Das lässt sich nicht ablesen.
+  - Frage 5: 10, 4, 15, 12, 20, 11 nacheinander eingefügt, welche Höhe? 4.
+- Solange eine Frage nicht beantwortet ist, nennt die Leiste die Lösung nicht. Sie gibt einen Hinweis.
+
+### Handgriffe
+
+- Eine Antwort anklicken.
+
+### Abschnitte des Kurstexts
+
+- 9.3, Seiten 237–244.
+
+## Schritt 8: Selbst ausprobieren
+
+Reiter: ausprobieren
+
+### Aufbau der Darstellung
+
+- Vier Programme zur Wahl, jedes lässt sich ändern und mit dem Editorlotsen ausführen:
+  - „Suchbaum“: Typ, `einfuegen`, `suchen`, `ausgeben`, `summe` und ein `main`, das die sechs Punktzahlen aus dem Array `punkte` einfügt. Ausgabe: `9 14 18 22 25 30 `, `Summe: 118`, `suchen 22: true`, `suchen 20: false`.
+  - „Gerüst: anzahl und kleinster“: `anzahl(k *knoten) int` und `kleinster(k *knoten) int` liefern noch 0. Ausgabe bisher: `Anzahl: 0`, `Kleinster: 0`. Richtig wären 6 und 9.
+  - „Zwei Reihenfolgen“: Die Funktion `hoehe` und die Funktion `bauen(werte [6]int) *knoten`. Ausgabe: `wie im Array: 3`, `sortiert: 6`.
+  - „Zugriff über nil“: `var wurzel *knoten` und `fmt.Println(wurzel.wert)`. Das Programm bricht ab mit `panic: runtime error: invalid memory address or nil pointer dereference`.
+- Sieben Vorschläge: zählen, der kleinste Wert, der größte Wert mit `groesster`, absteigend ausgeben, eine andere Reihenfolge, das Programm mit `nil` reparieren, und zum Weiterdenken `kleinster` mit einem leeren Baum.
+- Der Kasten „Nächste Schritte“ nennt die Exkurse „Blockchain: eine verkettete Liste mit Fingerabdruck“, „Vom Eisenbahnzug in den Maschinenraum von Tether“ und „Wie die Laufzeit mit der Datenmenge wächst“.
+
+### Handgriffe
+
+- Ein Programm wählen, ändern und ausführen.
+- „Programm zurücksetzen“ stellt das ursprüngliche Programm wieder her.
+
+### Abschnitte des Kurstexts
+
+- 9.3.2, Seiten 241–242: Listing 9.2.
+
+## Schritt 9: Bezug zum Kurstext
 
 Reiter: kurstext
 
 ### Aufbau der Darstellung
 
-- Zu sehen ist eine Karte mit Text. Eine Demo gibt es hier nicht.
-- Eine Tabelle hat je Schritt eine Zeile. Die Spalten: Schritt, Abschnitt im Kurstext mit gedruckten Seiten, was aus dem Kurstext stammt, was nicht im Kurstext steht.
-  - 1 Begriffe, 9.3, Seite 237: Die Begriffe und der Baum aus Abbildung 9.5 stammen aus dem Kurstext. Das Beispiel mit der Höhe 20 ist ergänzt.
-  - 2 Der Suchbaum, 9.3.1, Seiten 238–240: Abbildungen 9.5 bis 9.7; 9.3.2, Seite 240: Die Ordnung im Suchbaum und die drei Reihenfolgen auf Seite 240 stammen aus dem Kurstext. Die Demo gibt die Lektion dazu.
-  - 3 Einfügen, 9.3.2, Seiten 240–242: Listing 9.2: Typ, Funktion und die sieben Zeilen der Demo stammen aus Listing 9.2. Die Adressen gehören zum Modell der Lektion, ein Knoten belegt darin 24 Zellen.
-  - 4 Suchen, 9.3.2, Seiten 240–243: Listing 9.2: Beide Funktionen stammen aus Listing 9.2. Was nicht im Kurstext steht: Nichts.
-  - 5 Durchlaufen, 9.3.2, Seiten 241–244: baumAusgeben steht in Listing 9.2, summeDesBaums und die Zwischensummen stehen am Ende des Abschnitts. Die Demo gibt die Lektion dazu.
-  - 6 Löschen, 9.3.2, Seite 243: Der Baum aus Abbildung 9.6 und das Löschen der 88 stammen aus dem Kurstext. Die zwei Bilder vor und nach dem Löschen gibt die Lektion dazu.
-- Unter „Wo das Thema im Kurstext noch vorkommt“ stehen diese Abschnitte:
-  - Abschnitt 7.5, Seiten 185–193, Rekursion: Einfügen, Suchen und Durchlaufen sind rekursiv. Lektion: Rekursion in Go.
-  - Abschnitt 8.4.1, Seiten 221–225, binäre Suche: Auch dort halbiert jeder Schritt den Suchbereich. Lektion: Binäre Suche in einem Verbund-Array.
-  - Abschnitt 8.3.1, Seiten 215–216, rekursive Verbund-Typen: Ein Verbund hat ein Feld mit einem Zeiger auf den eigenen Typ. Lektion: Rekursive Verbund-Typen in Go, Schritt 4.
-  - Abschnitt 9.2, Seiten 229–236, verkettete Liste: Lektion: Verkettete Listen in Go.
+- Eine Tabelle nennt zu jedem Schritt den Abschnitt und die Seiten im Kurstext, was aus dem Kurstext stammt und was nicht im Kurstext steht.
+- „Der Baum des Kurstexts“: drei Suchbäume mit den Werten 17, 36, 42, 57, 71, 88, 93. Abbildung 9.5 entsteht aus 57, 36, 17, 42, 88, 93, 71 und hat die Höhe 3. Abbildung 9.6 entsteht aus 36, 88, 17, 93, 57, 42, 71 und hat die Höhe 4. Abbildung 9.7 entsteht aus der sortierten Folge und hat die Höhe 7. Abbildung 9.4 zeigt ein Mobile als Bild für den binären Baum.
+- „Die Funktionen in Listing 9.2“: eine Tabelle mit den Namen in der Lektion und im Kurstext: `einfuegen` und `einfügen`, `suchen` und `suchen` mit `istWertInBaum`, `ausgeben` und `baumAusgeben`, `summe` und `summeDesBaums`.
+- „Löschen“: die drei Fälle Blatt, ein Kind, zwei Kinder. Im Beispiel des Kurstexts wird im Baum aus Abbildung 9.6 die 88 gelöscht, an ihre Stelle tritt die 71.
+- „Wo das Thema im Kurstext noch vorkommt“ mit Links auf „Verkettete Listen“, „Rekursive Verbund-Typen“, „Binäre Suche in einem Verbund-Array“, „Rekursion“ und den Exkurs zur Laufzeit.
 
 ### Handgriffe
 
-- Mit den Reitern oben oder mit „Zurück zu Schritt 6“ zu einem anderen Schritt wechseln.
-- In diesem Schritt lässt sich nichts ausprobieren.
+- Keine Demo. Den Links folgen oder mit „Zum Anfang“ zum ersten Reiter gehen.
 
 ### Abschnitte des Kurstexts
 
-- 7.5
-- 8.3.1
-- 8.4.1
-- 9.2
-- 9.3
-- 9.3.1
-- 9.3.2
+- 9.3, Seiten 237–244, mit 9.3.1 auf den Seiten 238–240 und 9.3.2 auf den Seiten 240–244.
+- 9.3.2, Seiten 243–244: das Löschen.

@@ -10,10 +10,10 @@ Für alle Schritte gilt:
 - Im Kurstext steht dazu in Abschnitt 7.2: Bei jedem Funktionsaufruf mit einem Array als Argument muss eine Kopie des gesamten Arrays erstellt werden, was Rechenzeit und Speicherplatz beansprucht. Das Beispiel dort ist ein Array vom Typ `[1000][1000]int` mit 1.000.000 Elementen.
 - Das Array der Seite ist `a := [10]int{42, 7, 19, 88, 3, 25, 71, 14, 60, 9}`.
 - Die Funktion `swap` steht nicht im Kurstext. Sie folgt dem Muster von `negToZeroValue` in Listing 7.1.
-- Die Seite zählt kopierte Elemente. Sie misst keine Zeit. Wie lange das Kopieren auf einem bestimmten Rechner dauert, sagt die Seite nicht. Ein Compiler darf eine Kopie einsparen, wenn das Ergebnis das gleiche bleibt.
+- Die Seite zählt kopierte Elemente. Wie lange das Kopieren dauert, schätzt sie in Schritt 2 nur in Größenordnungen ab, die je Rechner schwanken. Ein Compiler darf eine Kopie einsparen, wenn das Ergebnis das gleiche bleibt.
 - Der Student kennt an dieser Stelle Funktionen mit Parametern und Rückgabe und die Kopie beim Aufruf, aus der Lektion „Funktionen in Go“. Zeiger kennt er noch nicht. Die Seite erklärt weder den Typ `*[10]int` noch den Stern noch `pa[i]`. Fragt der Student danach, verweist die Antwort auf die Lektion „Zeiger in Go“, die auf den Exkurs folgt. Das Zeichen `&` kennt er nur von `fmt.Scan(&a, &b)`.
 - Einen „Hauptspeicher“ mit Blöcken und Adressen als Zahlen gibt es auf dieser Seite nicht.
-- Schritt 1 und 2 beginnen mit „Ausprobieren“, danach folgt die Erklärung, am Ende ein blauer Kasten „Teste dich“ mit zwei Fragen. Unter jeder Frage steht eine aufklappbare „Auflösung“. Die Antwort ist verdeckt, bis der Student sie aufklappt.
+- Schritt 1 und 2 beginnen mit „Ausprobieren“, danach folgt die Erklärung, am Ende ein blauer Kasten „Teste dich“ mit zwei Fragen, in Schritt 2 mit drei. Unter jeder Frage steht eine aufklappbare „Auflösung“. Die Antwort ist verdeckt, bis der Student sie aufklappt.
 - Auf der Seite läuft kein Go. Der Browser stellt nach, was das Programm tut. Der Student kann keinen eigenen Code eingeben.
 - Welche Aufgaben die Klausur stellt, ist nicht bekannt. Verbindlich sind der Kurstext und Moodle der FernUniversität.
 
@@ -47,8 +47,8 @@ Reiter: worum
 - Zu sehen ist eine Karte mit Text. Eine Demo gibt es hier nicht.
 - Der Text nennt die Aussage aus Abschnitt 7.2 und das Beispiel der Seite, die Funktion `swap`.
 - Unter „Was dazugehört“ stehen drei Punkte mit Links: die Lektion „Funktionen in Go“ mit Schritt 6 und der Funktion `kulanz`, die zwei Programmierübungen zum Sortieren aus Kapitel 6 und die Lektion „Zeiger in Go“, die auf den Exkurs folgt.
-- Unter „Wie der Exkurs vorgeht“ steht, was die Schritte 1 bis 3 zeigen. Schritt 3 ist ein Ausblick.
-- Ein gelber Kasten sagt: Der Exkurs zählt Elemente und misst keine Zeit. Ein Compiler darf eine Kopie einsparen.
+- Unter „Wie der Exkurs vorgeht“ steht, was die Schritte 1 bis 3 zeigen. In Schritt 2 schätzt der Text zusätzlich ab, wie lange das Kopieren dauert. Schritt 3 ist ein Ausblick.
+- Ein gelber Kasten sagt: Der Exkurs zählt Elemente. Ein Compiler darf eine Kopie einsparen.
 
 ### Handgriffe
 
@@ -97,8 +97,10 @@ Reiter: zaehlen
 - Selection Sort mit `findMin` und `swap`: n − 1 Runden, in jeder Runde kopiert `findMin` n Elemente und `swap` höchstens 2 · n. Die Obergrenze ist 3 · n · (n − 1).
 - Bubble Sort mit `isGreater` und `swap`: n · (n − 1) / 2 Vergleiche, jeder kopiert n Elemente, dazu höchstens ebenso viele Tausche mit 2 · n. Die Obergrenze ist 1,5 · n · n · (n − 1).
 - Unter „Obergrenzen und die zehn Zahlen“: Für das Array der Programmierübungen sind es weniger als die Obergrenze. Bubble Sort mit 45 Vergleichen und 23 Tauschen kopiert 910 Elemente, Selection Sort mit 9 Runden und 7 Tauschen kopiert 230.
-- Am Ende „Teste dich“ mit zwei Fragen: Bei 1000 Elementen und 999 Tauschen kopiert `swap` höchstens 999 · 2000 = 1.998.000 Elemente. Der Unterschied zwischen 910 und 230 kommt aus der Zahl der Aufrufe: Bubble Sort ruft `isGreater` 45-mal und `swap` 23-mal auf, Selection Sort ruft `findMin` neunmal und `swap` siebenmal auf.
-- Die Rechnung steht nicht im Kurstext. Dass die Programme mit Zeigern kein Element kopieren, steht erst in Schritt 3.
+- Unter „Wie lange eine Kopie dauert“: Die Werte sind Größenordnungen, sie schwanken je Rechner, oft um das Doppelte oder mehr. Wichtig ist, wie weit sie auseinanderliegen. Eine Tabelle für einen Prozessor mit 3 GHz, ein Takt rund 0,3 ns, mit den Spalten Speicher, Zugriffszeit, Takte und in Menschen-Einheiten (Register = 1 Sekunde): Register 0,3 ns, 1 Takt, 1 Sekunde; L1-Cache rund 1,3 ns, 4 Takte, 4 Sekunden; Hauptspeicher 80 ns, rund 250 Takte, rund 4 Minuten; SSD (NVMe) 50 µs, rund 150.000 Takte, rund 2 Tage; Festplatte 5 bis 10 ms, 15 bis 30 Millionen Takte, rund 6 bis 12 Monate. Register und L1-Cache sind kurz erklärt.
+- Danach die Datenmenge: Ein `int` belegt auf einem 64-Bit-Rechner 8 Byte, ein Array mit einer Million `int` also 8 MB. Bei rund 10 GB in der Sekunde dauert eine Kopie etwa 1 ms, in Menschen-Einheiten rund ein Monat, 1000 Aufrufe mit je einer Kopie also rund eine Sekunde nur für das Kopieren, in Menschen-Einheiten rund 95 Jahre. Ein Zeiger belegt 8 Byte und passt in ein Register. Mit einem Zeiger dauern 1000 Aufrufe weniger als eine Millisekunde. Reicht der Hauptspeicher nicht, lagert das Betriebssystem Teile auf die SSD oder die Festplatte aus, dann gelten deren Zeiten.
+- Am Ende „Teste dich“ mit drei Fragen: Bei 1000 Elementen und 999 Tauschen kopiert `swap` höchstens 999 · 2000 = 1.998.000 Elemente. Der Unterschied zwischen 910 und 230 kommt aus der Zahl der Aufrufe: Bubble Sort ruft `isGreater` 45-mal und `swap` 23-mal auf, Selection Sort ruft `findMin` neunmal und `swap` siebenmal auf. 1000 Aufrufe mit je einer Kopie eines Arrays mit 100.000 `int` dauern bei 10 GB in der Sekunde rund 0,1 Sekunden: 0,8 MB je Kopie, etwa 0,08 ms, zusammen etwa 80 ms.
+- Die Rechnung und die Abschätzung der Zeit stehen nicht im Kurstext. Dort steht nur, dass die Kopie Rechenzeit und Speicherplatz kostet. Dass die Programme mit Zeigern kein Element kopieren, steht erst in Schritt 3.
 
 ### Handgriffe
 
@@ -144,7 +146,7 @@ Reiter: kurstext
 - Zu sehen ist eine Karte mit Text. Eine Demo gibt es hier nicht.
 - Eine Tabelle hat je Schritt eine Zeile. Die Spalten: Schritt, Abschnitt im Kurstext mit gedruckten Seiten, was aus dem Kurstext stammt, was nicht im Kurstext steht.
   - 1 Ein Tausch, zwei Kopien, 7.2, Seiten 169–170: Listing 7.1: Die Wertübergabe stammt aus dem Kurstext. In Listing 7.1 bekommt die Funktion negToZeroValue ein Array als Kopie und gibt es zurück. Die Funktion swap ist ein eigenes Beispiel nach diesem Muster.
-  - 2 Wie viel kopiert wird, 7.2, Seiten 169–170: Das Beispiel [1000][1000]int mit 1.000.000 Elementen je Aufruf stammt aus dem Kurstext. Die Rechnung steht nicht im Kurstext. Die Zahlen 45, 23, 9 und 7 stammen aus den Programmierübungen zu Kapitel 6.
+  - 2 Wie viel kopiert wird, 7.2, Seiten 169–170: Das Beispiel [1000][1000]int mit 1.000.000 Elementen je Aufruf stammt aus dem Kurstext. Die Rechnung steht nicht im Kurstext. Die Zahlen 45, 23, 9 und 7 stammen aus den Programmierübungen zu Kapitel 6. Der Kurstext sagt nur, dass die Kopie Rechenzeit und Speicherplatz kostet. Die Zugriffszeiten, die Rechnung mit 8 MB und 10 GB in der Sekunde, die Menschen-Einheiten und das Auslagern ergänzt der Exkurs.
   - 3 Mit einem Zeiger, 7.3, Seiten 171–172: Listing 7.2: Im Kurstext löst die Funktion negToZeroPointer in Listing 7.2 das gleiche Problem mit einem Zeiger auf das Array. Der Aufruf swap(&a, 0, 1) und die Tabelle mit dem Vergleich sind eigene Beispiele.
 - Unter „Wo das Thema im Kurstext noch vorkommt“ stehen diese Abschnitte:
   - Abschnitt 5.3.2, Seiten 128–129, Tupel-Zuweisung: a, b = b, a. Lektion: Zuweisungen in Go, Schritt 4.

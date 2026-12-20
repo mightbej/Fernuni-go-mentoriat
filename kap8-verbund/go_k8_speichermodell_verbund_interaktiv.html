@@ -3,48 +3,48 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Speichermodell: Verbund-Datentyp in Go</title>
+  <meta name="abschnitt" content="8.2">
+  <title>Speichermodell: Verbund in Go</title>
   <link rel="stylesheet" href="../stil.css">
   <style>
-    :root { --bg:#f7f9fc;--card:#fff;--text:#1f2937;--muted:#4b5563;--line:#e5e7eb;--accent:#0f766e;--pos:#0f766e;--pos-bg:#d1fae5;--neg:#1e40af;--neg-bg:#dbeafe;--naht:#dc2626;--highlight:#fef3c7;--lesen:#2563eb;--schreiben:#dc2626; }
+    :root { --bg:#f7f9fc;--card:#fff;--text:#1f2937;--muted:#4b5563;--line:#e5e7eb;--accent:#0f766e;--pos:#0f766e;--pos-bg:#d1fae5;--neg:#1e40af;--neg-bg:#dbeafe;--rot:#dc2626;--highlight:#fef3c7;--lesen:#1d4ed8;--schreiben:#c026d3; }
     .container { max-width:1200px; }
     .hero p { opacity:.96; }
-    .hero p + p { margin-top:8px;font-size:.95rem; }
-
-    /* Reiter und Stufen: sichtbar ist immer nur eine Stufe */
-    .tabs { display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px; }
-    .tab:hover { background:#ecfdf5; }
-    .tab.active { border-color:var(--accent); }
-    .stufe { display:none; }
-    .stufe.active { display:block; }
-    .schritte { justify-content:space-between;margin:0 0 24px; }
     h3 { margin:18px 0 8px; }
     code { color:inherit;font-family:Consolas,"Courier New",monospace;font-size:.92rem; }
-    .formel { font-family:Consolas,monospace;font-size:1.1rem;background:#f8fafc;border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:12px 0; }
+    pre { margin:10px 0;background:#1e293b;color:#e2e8f0;border-radius:8px;padding:14px;font-family:Consolas,monospace;font-size:.95rem;line-height:1.5;white-space:pre;overflow-x:auto; }
+    .hinweis { margin:12px 0; }
+    .formel { font-family:Consolas,monospace;font-size:1.05rem;background:#f8fafc;border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:12px 0;overflow-wrap:anywhere; }
+    .frage { border-left:4px solid #1e40af;background:#eff6ff;border-radius:8px;padding:12px 14px;margin:12px 0; }
+    .frage ol { margin:6px 0 0; }
     .layout { display:grid;grid-template-columns:minmax(320px,600px) 1fr;gap:24px;align-items:start; }
     .layout > div { min-width:0; }
     @media (max-width:900px) { .layout { grid-template-columns:minmax(0,1fr); } }
-    @media (max-width:640px) { .container { padding:12px; } .card { padding:14px; } .programm { overflow-x:auto; } .bitzelle button { font-size:1.4rem; } .bitzelle .gewicht { font-size:.7rem; } }
+    @media (max-width:640px) { .container { padding:12px; } .card { padding:14px; } .programm { overflow-x:auto; } .bitzelle button { font-size:1.4rem; } .bitzelle .gewicht { font-size:.7rem; } table.text th,table.text td { padding:6px 6px; } }
     button { border:1px solid var(--line);border-radius:8px;padding:9px 14px;font-weight:600;cursor:pointer;font-size:.95rem;background:#f3f4f6;color:#111827;font-family:inherit; }
     button:hover { background:#e5e7eb; }
-    button.haupt { background:var(--accent);color:#fff;border-color:var(--accent); }
-    button.haupt:hover { background:#0d5f59; }
+    button.haupt, button.aktiv { background:var(--accent);color:#fff;border-color:var(--accent); }
+    button.haupt:hover, button.aktiv:hover { background:#0d5f59; }
     button:disabled { opacity:.5;cursor:default; }
-    button:focus-visible { outline:2px solid var(--accent);outline-offset:2px; }
+    button:focus-visible,a:focus-visible { outline:2px solid var(--accent);outline-offset:2px; }
     .zeile { display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0; }
-    .meldung { padding:14px;border-radius:8px;border-left:4px solid var(--accent);background:var(--pos-bg);margin:12px 0;min-height:120px; }
-    .meldung ol { margin:0;padding-left:22px; } .meldung li { margin:6px 0;overflow-wrap:anywhere; }
-    .hinweis { margin:12px 0; }
+    .zeile .marke { color:var(--muted);font-size:.95rem;min-width:4.5em; }
+    .zeile button code { font-size:.95rem; }
+    .meldung { padding:14px;border-radius:8px;border-left:4px solid var(--accent);background:var(--pos-bg);margin:12px 0;min-height:150px; }
+    .meldung.klein { min-height:0; }
+    .meldung .wo { margin:0 0 8px;font-weight:700; }
+    .meldung ol { margin:0;padding-left:22px; } .meldung li { margin:8px 0;overflow-wrap:anywhere; }
+    .meldung li.frueher { color:var(--muted); }
+    .meldung .ausgabe { margin:10px 0 0;padding:8px 12px;border-radius:8px;background:#1e293b;color:#e2e8f0;font-family:Consolas,monospace;overflow-wrap:anywhere; }
     ol { padding-left:22px; } li { margin:8px 0; }
     details { margin-top:6px; } summary { cursor:pointer;color:var(--accent);font-weight:600; }
-    .seiten { margin:0;padding-left:22px; }
-    .seiten .hier { font-weight:700; }
 
     /* Tabellen */
     .tabellenrahmen { overflow-x:auto; }
     table { margin:12px 0;font-size:.95rem; }
     th { font-weight:600; }
-    tr.benutzt td { background:#f0fdfa; }
+    table.text th,table.text td { vertical-align:top; }
+    tr.benutzt td { background:var(--highlight); }
 
     /* Programm */
     .programm { margin:0;background:#1e293b;border-radius:8px;padding:10px 0;font-family:Consolas,monospace;font-size:1rem;line-height:1.5;list-style:none; }
@@ -54,58 +54,79 @@
     .programm li.aktuell { color:#fff;background:#334155;border-left-color:#fbbf24;font-weight:700; }
 
     /* Hauptspeicher */
-    .speicher { position:relative;padding-top:22px; }
-    .zellen { display:grid;grid-template-columns:repeat(8,1fr);gap:16px 6px; }
+    .legende { display:flex;gap:10px 22px;flex-wrap:wrap;color:var(--muted);font-size:.9rem;margin:6px 0 4px; }
+    .legende > span { display:inline-flex;align-items:center;gap:8px; }
+    .legende i { font-style:normal;font-size:.75rem;font-weight:700;color:#fff;padding:1px 8px;border-radius:6px;border:3px solid; }
+    .legende .l1 i { background:var(--lesen);border-color:var(--lesen); }
+    .legende .l2 i { background:var(--schreiben);border-color:var(--schreiben); }
+    .legende .l3 i { background:#fff;color:#111827;border:2px dashed #111827;font-family:Consolas,monospace; }
+    .speicher { position:relative;padding:30px 8px 20px; }
+    .zellen { display:grid;grid-template-columns:repeat(8,1fr);gap:34px 6px; }
     @media (max-width:640px) { .zellen { grid-template-columns:repeat(4,1fr); } }
     .zelle { display:flex;flex-direction:column;align-items:center;gap:1px;padding:5px 0 6px;min-width:0;border:2px solid #cbd5e1;border-radius:8px;background:#fff;color:#9ca3af;font-weight:400; }
     .zelle:hover { background:#fff; }
+    div.zelle { cursor:default; }
     .zelle .adr { font-family:"Segoe UI",sans-serif;font-size:.78rem;color:var(--muted); }
     .zelle .inhalt { font-family:Consolas,monospace;font-size:.82rem;letter-spacing:-.2px; }
     .zelle.belegt { color:#111827;font-weight:700; }
+    /* Farbe je Variable, die Felder abwechselnd hell und dunkel */
     .f0 { background:#d1fae5 !important;border-color:#0f766e !important; }
-    .f1 { background:#dbeafe !important;border-color:#1e40af !important; }
-    .f2 { background:#fef3c7 !important;border-color:#b45309 !important; }
-    .f3 { background:#fce7f3 !important;border-color:#be185d !important; }
-    .f4 { background:#ede9fe !important;border-color:#6d28d9 !important; }
+    .f1 { background:#fef3c7 !important;border-color:#b45309 !important; }
     .f0.zweit { background:#a7f3d0 !important; }
-    .f1.zweit { background:#bfdbfe !important; }
-    .f2.zweit { background:#fde68a !important; }
-    .f3.zweit { background:#fbcfe8 !important; }
-    .f4.zweit { background:#ddd6fe !important; }
-    .zelle.lesen { box-shadow:0 0 0 3px var(--lesen); }
-    .zelle.schreiben { box-shadow:0 0 0 3px var(--schreiben); }
+    .f1.zweit { background:#fde68a !important; }
     .zelle.hell { transform:translateY(-3px);box-shadow:0 4px 0 0 #111827; }
     .zelle.gewaehlt { border-color:#111827 !important;border-width:3px;padding:4px 0 5px; }
-    #pfeile { position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible; }
-    #pfeile path { fill:none;stroke:#111827;stroke-width:2.5; }
-    #pfeile circle { fill:#111827; }
-    .legende { display:flex;gap:18px;flex-wrap:wrap;color:var(--muted);font-size:.88rem;margin-top:12px; }
-    .legende span::before { content:"";display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:6px;vertical-align:-2px;border:3px solid; }
-    .legende .l1::before { border-color:var(--lesen); }
-    .legende .l2::before { border-color:var(--schreiben); }
-    .legende .l3::before { border-color:#cbd5e1;border-width:2px; }
+    /* Rahmen um alle Zellen einer Variable, mit Schild */
+    .schicht { position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none; }
+    .rahmen { position:absolute;border:3px solid;border-radius:12px;box-sizing:border-box; }
+    .rahmen b { position:absolute;right:8px;bottom:-12px;font-size:.75rem;line-height:1.3;font-weight:700;color:#fff;padding:1px 8px;border-radius:6px;white-space:nowrap; }
+    .rahmen.lesen { border-color:var(--lesen); } .rahmen.lesen b { background:var(--lesen); }
+    .rahmen.schreiben { border-color:var(--schreiben); } .rahmen.schreiben b { background:var(--schreiben); }
+    .rahmen.ziel { border:2px dashed #111827;border-radius:14px; }
+    /* Läuft eine Variable über zwei Reihen, bleibt der Rahmen an der Bruchstelle offen. */
+    .rahmen.offen-rechts { border-right:none;border-top-right-radius:0;border-bottom-right-radius:0; }
+    .rahmen.offen-links { border-left:none;border-top-left-radius:0;border-bottom-left-radius:0; }
+    .rahmen.ziel b { right:auto;left:8px;bottom:-12px;background:#fff;color:#111827;border:1px solid #111827;font-family:Consolas,monospace; }
 
-    /* Tabelle der Namen */
-    #namen td { font-family:Consolas,monospace;font-size:1.05rem;cursor:pointer;white-space:nowrap; }
-    #namen td.ohne { font-family:"Segoe UI",sans-serif;font-style:italic;color:var(--muted);font-size:.95rem; }
-    #namen tr.hell td, #namen tr.markiert td { background:var(--highlight); }
-    #namen .farbe { display:inline-block;width:14px;height:14px;border-radius:4px;border:2px solid;margin-right:8px;vertical-align:-2px; }
-    #namen td.leer { font-family:"Segoe UI",sans-serif;color:var(--muted);cursor:default;font-size:.95rem; }
+    /* Namenstabelle im Modell */
+    .namen td { font-family:Consolas,monospace;font-size:1.05rem;white-space:nowrap; }
+    #namen td { cursor:pointer; }
+    .namen tr.hell td, .namen tr.markiert td { background:var(--highlight); }
+    .namen .farbe { display:inline-block;width:14px;height:14px;border-radius:4px;border:2px solid;margin-right:8px;vertical-align:-2px; }
+    .namen td.leer { font-family:"Segoe UI",sans-serif;color:var(--muted);cursor:default;font-size:.95rem; }
 
     /* Eine Zelle groß */
-    .bitfeld { margin-top:18px;padding:14px;background:#f8fafc;border:1px solid var(--line);border-radius:10px;text-align:center; }
+    .bitfeld { margin-top:6px;padding:14px;background:#f8fafc;border:1px solid var(--line);border-radius:10px;text-align:center; }
     .bitkopf { color:var(--muted);font-size:.95rem;margin-bottom:8px; }
     .bitfuss { color:var(--muted);font-size:.85rem;margin-top:6px; }
     .bitreihe { display:flex;justify-content:center;gap:6px;flex-wrap:nowrap; }
     .bitzelle { display:flex;flex-direction:column;align-items:center;gap:4px;flex:0 1 64px;min-width:0; }
     .bitzelle .gewicht { font-family:Consolas,monospace;font-size:.9rem;color:var(--muted);white-space:nowrap; }
     .bitzelle.an .gewicht { color:#111827;font-weight:700; }
-    .bitzelle button { width:100%;padding:6px 0;font-family:Consolas,monospace;font-size:2rem;line-height:1.2;font-weight:700;background:#fff;color:#9ca3af;border:2px solid #cbd5e1; }
+    .bitzelle button { display:block;width:100%;padding:6px 0;font-family:Consolas,monospace;font-size:2rem;line-height:1.2;font-weight:700;background:#fff;color:#9ca3af;border:2px solid #cbd5e1;border-radius:8px;text-align:center; }
     .bitzelle.an button { background:var(--pos-bg);color:#111827;border-color:var(--pos); }
     .bitzelle.an.minus button { background:var(--neg-bg);border-color:var(--neg); }
     .bitzelle:nth-child(4) { margin-right:12px; }
     .bitsumme { margin-top:12px;min-height:3.2em; }
-    .bitsumme .muster { font-family:Consolas,monospace;font-size:1.15rem;display:block;margin-top:4px;overflow-wrap:anywhere; }
+    .bitsumme .muster { font-family:Consolas,monospace;font-size:1.05rem;display:block;margin-top:4px;overflow-wrap:anywhere; }
+
+    /* Quiz */
+    .qfrage { border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:12px 0;background:#fff; }
+    .qfrage h3 { margin:0 0 8px;font-size:1rem; }
+    .qwahl { display:grid;gap:6px; }
+    .qwahl button { text-align:left;font-weight:400;overflow-wrap:anywhere; }
+    .qwahl button.richtig { background:var(--pos-bg);border-color:var(--pos); }
+    .qwahl button.falsch { background:#fef2f2;border-color:var(--rot); }
+    .qloesung { margin-top:8px;padding:8px 12px;border-radius:8px;background:#f8fafc;border-left:4px solid var(--accent); }
+
+    /* Reiter und Stufen: sichtbar ist immer nur eine Stufe */
+    .tabs { display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px; }
+    .tab:hover { background:#ecfdf5; }
+    .tab.active { background:var(--accent);color:#fff;border-color:var(--accent); }
+    .stufe { display:none; }
+    .stufe.active { display:block; }
+    .nav { display:flex;justify-content:space-between;gap:10px;margin:6px 0 18px;flex-wrap:wrap; }
+    .zurueck { display:inline-block;margin:4px 0 24px;color:var(--muted);font-size:.95rem; }
   </style>
 </head>
 <body>
@@ -113,212 +134,541 @@
 
   <div class="hero">
     <h1>Speichermodell: Verbund</h1>
-    <p>Ein Verbund fasst Felder verschiedener Typen unter einem Namen zusammen. In der Namenstabelle im Modell steht nur der Anfang. Wo ein Feld liegt, legt der Bauplan des Typs fest.</p>
-    <p>Kurstext v3.0.6, Abschnitt 8.2 und 8.2.3, Seiten 199–205.</p>
+    <p>Die Felder eines Verbunds sind verschieden groß.<br> Diese Lektion zeigt im Modell, wie ein Verbund im Hauptspeicher liegt und wie der Rechner die Zellen eines Felds findet.</p>
   </div>
 
-  <div class="tabs">
-    <button type="button" class="tab active" data-stufe="0">Worum es geht</button>
-    <button type="button" class="tab" data-stufe="1">1 Der Bauplan des Typs</button>
-    <button type="button" class="tab" data-stufe="2">2 Ein Programm im Speicher</button>
-    <button type="button" class="tab" data-stufe="3">Aufgaben</button>
-    <button type="button" class="tab" data-stufe="4">Bezug zum Kurstext</button>
+  <div class="tabs" id="tabs">
+    <button type="button" class="tab active" data-stufe="0">Wo wir stehen</button>
+    <button type="button" class="tab" data-stufe="1">Worum es geht</button>
+    <button type="button" class="tab" data-stufe="2">1 Der Bauplan des Typs</button>
+    <button type="button" class="tab" data-stufe="3">2 Die Adresse eines Felds</button>
+    <button type="button" class="tab" data-stufe="4">3 Ein Programm im Speicher</button>
+    <button type="button" class="tab" data-stufe="5">4 Quiz</button>
+    <button type="button" class="tab" data-stufe="6">5 Selbst ausprobieren</button>
+    <button type="button" class="tab" data-stufe="7">6 Bezug zum Kurstext</button>
   </div>
 
   <section class="stufe active" id="stufe-0">
-
-  <div class="card">
-    <h2>Worum es geht</h2>
-    <p>Der Hauptspeicher ist eine lange Reihe von Zellen. Jede Zelle fasst 8 Bit, also 1 Byte, und hat eine Adresse. Neben dem Hauptspeicher zeigt die HTML-Seite eine Namenstabelle im Modell. Jede Zeile enthält einen Namen, einen Typ und eine Adresse. Der Typ legt fest, wie viele Zellen zu einer Variable gehören und was ihre Bits bedeuten. Der Wert steht nur im Hauptspeicher.</p>
-    <p>Diese Tabelle gibt es so nicht. Sie ist ein Modell dafür, wie der Compiler einem Namen einen Typ und eine Adresse zuordnet. Das laufende Programm kennt nur noch Adressen.</p>
-    <p>Ein Verbund ist eine Variable mit mehreren Feldern. Die Felder liegen lückenlos hintereinander und dürfen verschiedene Typen haben. Die Namenstabelle hat für den ganzen Verbund eine einzige Zeile. Dort stehen der Name, der Typ und die Adresse des ersten Feldes.</p>
-    <p>Bei einem Array rechnet der Rechner die Adresse eines Elements aus dem Index aus, denn alle Elemente sind gleich groß. Die Felder eines Verbunds sind verschieden groß. Darum legt der Compiler für jeden Verbund-Typ einen Bauplan an.</p>
-    <p>Die Seite geht in zwei Schritten vor. Schritt 1 zeigt den Bauplan des Typs <code>student</code>. Schritt 2 führt ein Programm Zeile für Zeile aus und zeigt Hauptspeicher und Namenstabelle. Danach folgen fünf Aufgaben.</p>
-    <p>Drei HTML-Seiten gehen dieser voraus:</p>
-    <ul>
-      <li>Der Verbund in Go: <a href="go_k8_verbund_interaktiv.html">Verbund in Go: der Datentyp struct</a> zeigt Typ, Literal und Ausgabe.</li>
-      <li>Felder als Variablen: <a href="go_k8_feld_variablen_interaktiv.html">Verbund-Variablen und Feld-Variablen</a> zeigt die Punkt-Notation und die Kopie eines Verbunds.</li>
-      <li>Das Modell bei Arrays: <a href="../kap6-arrays/go_k6_speichermodell_arrays_interaktiv.html">Speichermodell: Arrays</a> zeigt, wie der Rechner die Adresse eines Elements aus dem Index bestimmt.</li>
-    </ul>
-    <div class="hinweis">Das Modell vereinfacht. Die Wörter „Zelle“, „Namenstabelle im Modell“ und „Bauplan“ gehören zum Modell dieser Seite. Im Kurstext steht in Abschnitt 8.2.3: Jedes Feld einer Verbund-Variable ist selbst eine Variable, und Verbund und Felder sind adressierbar.</div>
-  </div>
-  <div class="zeile schritte">
-    <button type="button" disabled>Zurück</button>
-    <button type="button" class="haupt" data-gehe="1">Weiter zu Schritt 1</button>
-  </div>
+    <div class="card">
+      <h2>Wo wir stehen</h2>
+      <p>Diese Lektion baut auf drei Lektionen auf: <a href="../kap4-primitive-datentypen/go_k4_speichermodell_interaktiv.html">Speichermodell: Name, Typ und Adresse</a>, <a href="../kap6-arrays/go_k6_speichermodell_arrays_interaktiv.html">Speichermodell: Arrays</a> und <a href="go_k8_verbund_interaktiv.html">Verbund in Go</a>.<br>
+      Beantworte die drei Fragen, bevor du weitergehst.<br>
+      Fällt dir eine Antwort nicht ein, lies dort noch einmal nach.</p>
+      <div class="frage"><strong>Was du schon kennst</strong>
+        <ol>
+          <li>Das Array <code>var a [4]int16</code> beginnt an der Adresse 100.<br>
+          Wie findet der Rechner <code>a[2]</code>?
+            <details><summary>Auflösung</summary>Er rechnet: Adresse des Arrays + Index · Zellen je Element.<br>
+            Das ergibt 100 + 2 · 2 = 104.<br>
+            Die Rechnung gelingt, weil alle Elemente eines Arrays gleich groß sind.<br>
+            Das zeigt Schritt 2 der Lektion <a href="../kap6-arrays/go_k6_speichermodell_arrays_interaktiv.html#adresse">Speichermodell: Arrays</a>.</details></li>
+          <li>Wie viele Zellen belegt eine Variable vom Typ <code>int16</code>?
+            <details><summary>Auflösung</summary>2 Zellen.<br>
+            Eine Zelle fasst 8 Bit, ein <code>int16</code> hat 16 Bit.<br>
+            Ein <code>int8</code> belegt 1 Zelle, ein <code>int32</code> belegt 4 Zellen.<br>
+            Das zeigt Schritt 1 der Lektion <a href="../kap4-primitive-datentypen/go_k4_speichermodell_interaktiv.html#speicher">Speichermodell: Name, Typ und Adresse</a>.</details></li>
+          <li>Was steht in der Namenstabelle im Modell für ein Array?
+            <details><summary>Auflösung</summary>Eine einzige Zeile: der Name, der Typ und die Adresse, an der das Array beginnt.<br>
+            Die Elemente haben keine eigenen Zeilen.<br>
+            Diese Tabelle gibt es so nicht.<br>
+            Sie ist ein Modell dafür, wie der Compiler einem Namen einen Typ und eine Adresse zuordnet.</details></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" disabled>Zurück</button>
+      <button type="button" class="knopf aktiv" data-gehe="1">Weiter zu „Worum es geht“</button>
+    </div>
   </section>
 
   <section class="stufe" id="stufe-1">
+    <div class="card">
+      <h2>Worum es geht</h2>
+      <p>Die Lektion „Verbund in Go“ hat gezeigt, was ein Verbund im Programm leistet.<br>
+      Diese Lektion zeigt, wie ein Verbund im Hauptspeicher liegt.<br>
+      Sie klärt eine Frage: Wie findet der Rechner die Zellen von <code>s.note</code>?</p>
+      <p>Bei einem Array liefert eine Rechnung mit dem Index die Antwort.<br>
+      Da alle Elemente gleich groß sind, genügt Index · Zellen je Element.<br>
+      Die Felder eines Verbunds sind dagegen verschieden groß.<br>
+      Ein Feld hat auch keinen Index, sondern einen Namen.<br>
+      Die Rechnung mit dem Index gelingt deshalb nicht.</p>
 
-  <div class="card">
-    <h2>Der Bauplan des Typs</h2>
-    <p>Die Deklaration <code>type student struct { … }</code> legt den Bauplan fest. Für jedes Feld steht darin, wie viele Zellen hinter dem Anfang es beginnt.</p>
-    <div class="tabellenrahmen">
-    <table>
-      <thead><tr><th>Feld</th><th>Typ des Feldes</th><th>Abstand vom Anfang in Zellen</th><th>Zellen des Feldes</th></tr></thead>
-      <tbody>
-        <tr><td><code>matrikel</code></td><td><code>int32</code></td><td>0</td><td>4</td></tr>
-        <tr><td><code>semester</code></td><td><code>int16</code></td><td>4</td><td>2</td></tr>
-        <tr><td><code>note</code></td><td><code>int8</code></td><td>6</td><td>1</td></tr>
-        <tr><td><code>versuch</code></td><td><code>int8</code></td><td>7</td><td>1</td></tr>
-      </tbody>
-    </table>
+      <h3>Das Modell</h3>
+      <p>Die Lektion verwendet dasselbe Modell wie die vorigen Lektionen zum Speichermodell.<br>
+      Der Hauptspeicher besteht aus einer Reihe von Zellen.<br>
+      Jede Zelle fasst 8 Bit und hat eine Adresse.<br>
+      Daneben enthält das Modell eine Namenstabelle mit Name, Typ und Adresse jeder Variable.</p>
+      <p>Diese Tabelle gibt es so nicht.<br>
+      Sie ist ein Modell dafür, wie der Compiler einem Namen einen Typ und eine Adresse zuordnet.<br>
+      Das laufende Programm kennt nur noch Adressen.<br>
+      Auch die kleinen Adressen 100 bis 115 gibt es so nicht.<br>
+      Ein echter Rechner hat Milliarden von Zellen, und seine Adressen sind entsprechend große Zahlen.</p>
+      <p>Neu ist in dieser Lektion der Bauplan eines Verbund-Typs.<br>
+      Auch er gehört zum Modell.<br>
+      Er steht für das, was der Compiler über die Felder eines Typs weiß.</p>
+
+      <h3>Der Typ dieser Lektion</h3>
+      <p>Die Lektion verwendet einen eigenen Verbund-Typ mit vier kleinen Feldern:</p>
+      <pre>type eintrag struct {
+    matrikel int32
+    semester int16
+    note     int8
+    versuch  int8
+}</pre>
+      <p>Der Typ <code>student</code> aus der Lektion „Verbund in Go“ wäre für die Darstellung zu groß.<br>
+      Allein sein Feld <code>punkte</code> belegt 48 Zellen.<br>
+      Eine Variable vom Typ <code>eintrag</code> belegt im Modell 8 Zellen.</p>
+
+      <h3>Was die Darstellung zeigt</h3>
+      <p>In Schritt 3 läuft ein Programm in Teilschritten ab.<br>
+      In jedem Teilschritt liest oder beschreibt der Rechner höchstens eine Variable.<br>
+      Ein Rahmen umschließt alle Zellen, die der Teilschritt gelesen oder beschrieben hat.<br>
+      Am Rahmen hängt ein Schild: „gelesen“ oder „beschrieben“.<br>
+      Die Darstellung kennst du aus der Lektion <a href="../kap7-funktionen-zeiger/go_k7_speichermodell_zeiger_interaktiv.html">Speichermodell: Zeiger</a>.</p>
+
+      <h3>Wie die Lektion vorgeht</h3>
+      <p>In den Schritten 1 bis 3 probierst du zuerst etwas aus.<br>
+      Danach erklärt der Text, was du gesehen hast, und „Teste dich“ fragt es ab.</p>
+      <ul>
+        <li><strong>Schritt 1, Der Bauplan des Typs:</strong> welches Feld wie viele Zellen hinter dem Anfang beginnt.</li>
+        <li><strong>Schritt 2, Die Adresse eines Felds:</strong> wie der Rechner aus der Adresse des Verbunds die Adresse eines Felds berechnet.</li>
+        <li><strong>Schritt 3, Ein Programm im Speicher:</strong> welche Zellen ein Programm mit zwei Verbünden liest und beschreibt.</li>
+        <li><strong>Schritt 4, Quiz:</strong> fünf Fragen zu dieser Lektion.</li>
+        <li><strong>Schritt 5, Selbst ausprobieren:</strong> vier kleine Programme zum Ändern und Ausführen.</li>
+        <li><strong>Schritt 6, Bezug zum Kurstext:</strong> die Abschnitte und Seiten im Kurstext.</li>
+      </ul>
+
     </div>
-    <div class="formel">Adresse des Feldes = Adresse des Verbunds + Abstand des Feldes</div>
-    <p>Beispiel: Liegt eine Variable <code>s</code> vom Typ <code>student</code> an der Adresse 100, dann liegt <code>s.semester</code> an der Adresse 100 + 4 = 104 und <code>s.note</code> an der Adresse 100 + 6 = 106. Der ganze Verbund belegt 4 + 2 + 1 + 1 = 8 Zellen.</p>
-    <p>Im Hauptspeicher von Schritt 2 sind die Felder abwechselnd hell und dunkel gefärbt.</p>
-  </div>
-  <div class="zeile schritte">
-    <button type="button" data-gehe="0">Zurück zu „Worum es geht“</button>
-    <button type="button" class="haupt" data-gehe="2">Weiter zu Schritt 2</button>
-  </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="0">Zurück zu „Wo wir stehen“</button>
+      <button type="button" class="knopf aktiv" data-gehe="2">Weiter zu Schritt 1</button>
+    </div>
   </section>
 
   <section class="stufe" id="stufe-2">
-
-  <div class="card">
-    <h2>Ausprobieren</h2>
-    <p>Das Programm läuft Zeile für Zeile. Die Deklaration des Typs steht vor <code>main</code>, die übrigen Zeilen stehen im Rumpf von <code>main</code>.</p>
-    <ol class="programm" id="programm"></ol>
-    <div class="zeile">
-      <button id="weiter" class="haupt" type="button">nächste Zeile ausführen</button>
-      <button id="zurueck" type="button">eine Zeile zurück</button>
-      <button id="vorn" type="button">von vorn</button>
-    </div>
-
-    <div class="layout">
-
-      <div>
-        <h3>Hauptspeicher, Zellen 100 bis 131</h3>
-        <div class="speicher" id="speicher">
-          <div class="zellen" id="zellen"></div>
-          <svg id="pfeile" aria-hidden="true">
-            <defs><marker id="spitze" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:#111827;stroke:none"/></marker></defs>
-            <g id="pfeilgruppe"></g>
-          </svg>
+    <div class="card">
+      <h2>Schritt 1: Der Bauplan des Typs</h2>
+      <h3>Ausprobieren: ein Feld wählen</h3>
+      <p>Der Hauptspeicher zeigt eine Variable <code>s</code> vom Typ <code>eintrag</code>.<br>
+      Sie belegt die Zellen 100 bis 107.<br>
+      Wähle nacheinander die vier Felder aus.<br>
+      Achte darauf, welche Zeile im Bauplan hervorgehoben ist und welche Zellen die gestrichelte Linie umschließt.</p>
+      <div id="demo-b">
+        <div class="zeile"><span class="marke">Feld:</span>
+          <button type="button" data-bfeld="0"><code>matrikel</code></button>
+          <button type="button" data-bfeld="1"><code>semester</code></button>
+          <button type="button" data-bfeld="2"><code>note</code></button>
+          <button type="button" data-bfeld="3"><code>versuch</code></button>
         </div>
-        <div class="legende">
-          <span class="l1">Diese Zellen hat die Zeile gelesen.</span>
-          <span class="l2">Diese Zellen hat die Zeile beschrieben.</span>
-          <span class="l3">Diese Zellen sind frei.</span>
-        </div>
-
-        <div class="bitfeld">
-          <div class="bitkopf" id="bitkopf"></div>
-          <div class="bitreihe" id="bitreihe"></div>
-          <div class="bitsumme" id="bitsumme"></div>
-          <div class="bitfuss">Ein Klick auf eine Zelle im Hauptspeicher zeigt sie hier groß. Ein Klick auf ein Bit schaltet es um.</div>
+        <div class="layout">
+          <div>
+            <h3>Hauptspeicher, Zellen 100 bis 107</h3>
+            <div class="legende"><span class="l3"><i id="b-schild">s.note</i><span>Diese Zellen gehören zum gewählten Feld.</span></span></div>
+            <div class="speicher" id="b-speicher">
+              <div class="zellen" id="b-zellen"></div>
+              <div class="schicht" id="b-schicht"></div>
+            </div>
+          </div>
+          <div>
+            <h3>Bauplan des Typs <code>eintrag</code> im Modell</h3>
+            <div class="tabellenrahmen">
+            <table id="bauplan">
+              <thead><tr><th>Feld</th><th>Typ des Felds</th><th>Abstand vom Anfang in Zellen</th><th>Zellen des Felds</th></tr></thead>
+              <tbody>
+                <tr><td><code>matrikel</code></td><td><code>int32</code></td><td>0</td><td>4</td></tr>
+                <tr><td><code>semester</code></td><td><code>int16</code></td><td>4</td><td>2</td></tr>
+                <tr><td><code>note</code></td><td><code>int8</code></td><td>6</td><td>1</td></tr>
+                <tr><td><code>versuch</code></td><td><code>int8</code></td><td>7</td><td>1</td></tr>
+              </tbody>
+            </table>
+            </div>
+            <h3>Was der Bauplan über das Feld sagt</h3>
+            <div class="meldung klein" id="b-text"></div>
+          </div>
         </div>
       </div>
 
-      <div>
-        <h3>Namenstabelle im Modell</h3>
-        <div class="tabellenrahmen">
-        <table id="namen">
-          <thead><tr><th>Name</th><th>Typ</th><th>Adresse</th><th>Zellen</th></tr></thead>
-          <tbody id="namenkoerper"></tbody>
-        </table>
-        </div>
-        <h3>Was der Rechner in dieser Zeile tut</h3>
-        <div class="meldung" id="meldung"></div>
-      </div>
+      <h3>Die Felder liegen hintereinander</h3>
+      <p>Im Modell liegen die Felder eines Verbunds lückenlos hintereinander.<br>
+      Ihre Reihenfolge ist die Reihenfolge in der Deklaration des Typs.<br>
+      Zuerst kommt <code>matrikel</code> mit 4 Zellen, dann <code>semester</code> mit 2 Zellen.<br>
+      Danach folgen <code>note</code> und <code>versuch</code> mit je 1 Zelle.<br>
+      Zusammen sind das 4 + 2 + 1 + 1 = 8 Zellen.</p>
 
+      <h3>Der Abstand vom Anfang</h3>
+      <p>Zu jedem Feld gehört ein Abstand vom Anfang des Verbunds.<br>
+      Der Abstand eines Felds ist die Summe der Zellen aller Felder davor.<br>
+      Ein Beispiel: Vor <code>note</code> liegen <code>matrikel</code> und <code>semester</code>.<br>
+      Der Abstand von <code>note</code> ist deshalb 4 + 2 = 6.<br>
+      Das erste Feld hat immer den Abstand 0.</p>
+
+      <h3>Der Bauplan gehört zum Typ</h3>
+      <p>Die Deklaration <code>type eintrag struct { … }</code> legt den Bauplan fest.<br>
+      Sie reserviert noch keine Zelle.<br>
+      Erst <code>var s eintrag</code> reserviert 8 Zellen.<br>
+      Der Bauplan gilt für jede Variable dieses Typs, ganz gleich, an welcher Adresse sie beginnt.<br>
+      Die Abstände stehen schon beim Übersetzen fest.</p>
+
+      <h3>Was ein echter Compiler anders macht</h3>
+      <p>Ein echter Compiler darf zwischen zwei Feldern Zellen frei lassen.<br>
+      Er richtet damit jedes Feld an einer Adresse aus, auf die der Prozessor schnell zugreifen kann.<br>
+      Beim Typ <code>eintrag</code> bleibt keine Zelle frei.<br>
+      Das ist kein Zufall: Die Felder sind von groß nach klein geordnet.<br>
+      In Schritt 5 kannst du das mit dem Programm „Zellen zählen“ nachprüfen.</p>
+
+      <div class="frage"><strong>Teste dich</strong>
+        <ol>
+          <li>Welchen Abstand hat das Feld <code>versuch</code>, und warum?
+            <details><summary>Auflösung</summary>Den Abstand 7.<br>
+            Vor <code>versuch</code> liegen <code>matrikel</code>, <code>semester</code> und <code>note</code> mit 4 + 2 + 1 = 7 Zellen.</details></li>
+          <li>Wie viele Zellen belegt im Modell ein Array vom Typ <code>[3]eintrag</code>?
+            <details><summary>Auflösung</summary>3 · 8 = 24 Zellen.<br>
+            Die Elemente eines Arrays sind gleich groß, auch wenn jedes Element ein Verbund ist.<br>
+            Für das Array gilt deshalb weiter die Rechnung mit dem Index.</details></li>
+          <li>Ein anderer Typ:
+            <pre>type termin struct {
+    jahr   int16
+    monat  int8
+    tag    int8
+    minute int32
+}</pre>
+          Welchen Abstand hat <code>minute</code>, und wie viele Zellen belegt eine Variable dieses Typs im Modell?
+            <details><summary>Auflösung</summary><code>minute</code> hat den Abstand 2 + 1 + 1 = 4.<br>
+            Eine Variable vom Typ <code>termin</code> belegt 2 + 1 + 1 + 4 = 8 Zellen.</details></li>
+        </ol>
+      </div>
     </div>
-  </div>
-  <div class="zeile schritte">
-    <button type="button" data-gehe="1">Zurück zu Schritt 1</button>
-    <button type="button" class="haupt" data-gehe="3">Weiter zu den Aufgaben</button>
-  </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="1">Zurück zu „Worum es geht“</button>
+      <button type="button" class="knopf aktiv" data-gehe="3">Weiter zu Schritt 2</button>
+    </div>
   </section>
 
   <section class="stufe" id="stufe-3">
-  <div class="card">
-    <h2>Erst vorhersagen, dann ausprobieren</h2>
-    <p>Die Aufgaben 1, 2 und 5 gehören zu Schritt 1, die Aufgaben 3 und 4 gehören zu Schritt 2.</p>
-    <ol>
-      <li>Wie viele Zellen reserviert die Zeile <code>type student struct { … }</code>?
-        <details><summary>Antwort</summary>Keine. Die Zeile legt nur den Bauplan fest. Erst <code>var s student</code> reserviert 8 Zellen.</details></li>
-      <li>An welcher Adresse liegt <code>s.note</code>?
-        <details><summary>Antwort</summary>100 + 6 = 106. Der Abstand 6 steht im Bauplan.</details></li>
-      <li>Führe das Programm bis <code>t = s</code> aus. Wie viele Zellen hat diese Zeile beschrieben?
-        <details><summary>Antwort</summary>8 Zellen. Die Zuweisung kopiert alle Felder auf einmal.</details></li>
-      <li>Nach <code>t.note = 1</code>: Welche Note steht in <code>s</code>?
-        <details><summary>Antwort</summary>Weiter 2. <code>t</code> hat eigene Zellen ab Adresse 108. <code>t.note</code> liegt an der Adresse 108 + 6 = 114.</details></li>
-      <li>Warum kann der Rechner die Adresse eines Feldes nicht wie beim Array aus einer Nummer ausrechnen?
-        <details><summary>Antwort</summary>Beim Array sind alle Elemente gleich groß, darum genügt Index mal Zellen pro Element. Die Felder eines Verbunds sind verschieden groß. Der Abstand jedes Feldes muss im Bauplan stehen.</details></li>
-    </ol>
-  </div>
+    <div class="card">
+      <h2>Schritt 2: Die Adresse eines Felds</h2>
+      <h3>Ausprobieren: Variable und Feld wählen</h3>
+      <p>Der Hauptspeicher zeigt jetzt zwei Variablen vom Typ <code>eintrag</code>.<br>
+      <code>s</code> beginnt an der Adresse 100, <code>t</code> an der Adresse 108.<br>
+      Wähle eine Variable und ein Feld.<br>
+      Lies die Rechnung, bevor du auf die gestrichelte Linie siehst, und sage voraus, welche Zellen sie umschließt.</p>
+      <div id="demo-a">
+        <div class="zeile"><span class="marke">Variable:</span>
+          <button type="button" data-avar="0"><code>s</code></button>
+          <button type="button" data-avar="1"><code>t</code></button>
+        </div>
+        <div class="zeile"><span class="marke">Feld:</span>
+          <button type="button" data-afeld="0"><code>matrikel</code></button>
+          <button type="button" data-afeld="1"><code>semester</code></button>
+          <button type="button" data-afeld="2"><code>note</code></button>
+          <button type="button" data-afeld="3"><code>versuch</code></button>
+        </div>
+        <div class="layout">
+          <div>
+            <h3>Hauptspeicher, Zellen 100 bis 115</h3>
+            <div class="legende"><span class="l3"><i id="a-schild">s.semester</i><span>Diese Zellen gehören zum gewählten Feld.</span></span></div>
+            <div class="speicher" id="a-speicher">
+              <div class="zellen" id="a-zellen"></div>
+              <div class="schicht" id="a-schicht"></div>
+            </div>
+          </div>
+          <div>
+            <h3>Namenstabelle im Modell</h3>
+            <div class="tabellenrahmen">
+            <table class="namen" id="a-namen">
+              <thead><tr><th>Name</th><th>Typ</th><th>Adresse</th><th>Zellen</th></tr></thead>
+              <tbody>
+                <tr><td><span class="farbe" style="background:#d1fae5;border-color:#0f766e"></span>s</td><td>eintrag</td><td>100</td><td>8</td></tr>
+                <tr><td><span class="farbe" style="background:#fef3c7;border-color:#b45309"></span>t</td><td>eintrag</td><td>108</td><td>8</td></tr>
+              </tbody>
+            </table>
+            </div>
+            <h3>Die Rechnung</h3>
+            <div class="formel" id="a-formel"></div>
+            <div class="meldung klein" id="a-text"></div>
+          </div>
+        </div>
+      </div>
 
-  <div class="card">
-    <h2>Das Modell auf vier HTML-Seiten</h2>
-    <p>Hauptspeicher, Namenstabelle und Programm sehen auf jeder der vier HTML-Seiten gleich aus. Von HTML-Seite zu HTML-Seite kommt eine Art von Typ dazu.</p>
-    <ol class="seiten">
-      <li><a href="../kap4-primitive-datentypen/go_k4_speichermodell_interaktiv.html">Primitive Datentypen: Name, Typ und Adresse (Kapitel 4)</a></li>
-      <li><a href="../kap6-arrays/go_k6_speichermodell_arrays_interaktiv.html">Arrays: ein Name für viele Elemente (Kapitel 6)</a></li>
-      <li><a href="../kap7-funktionen-zeiger/go_k7_speichermodell_zeiger_interaktiv.html">Zeiger: eine Adresse als Wert (Kapitel 7)</a></li>
-      <li class="hier">Verbund: ein Name für Felder verschiedener Typen (Kapitel 8). Das ist diese HTML-Seite.</li>
-    </ol>
+      <h3>Die Formel</h3>
+      <div class="formel">Adresse des Felds = Adresse des Verbunds + Abstand des Felds</div>
+      <p>Die Adresse des Verbunds steht im Modell in der Namenstabelle.<br>
+      Der Abstand des Felds steht im Bauplan des Typs.<br>
+      Der Rechner zählt beide Zahlen zusammen.</p>
+      <p>Ein Beispiel: <code>s</code> beginnt an der Adresse 100, und <code>semester</code> hat den Abstand 4.<br>
+      <code>s.semester</code> beginnt deshalb an der Adresse 100 + 4 = 104.<br>
+      Das Feld hat den Typ <code>int16</code> und belegt die Zellen 104 und 105.</p>
 
-    <h3>Nächste Schritte</h3>
-    <ul>
-      <li><strong>Nächste Lektion:</strong> <a href="go_k8_verbund_funktionen_interaktiv.html">Verbünde und Funktionen: Zeiger oder Kopie</a>.</li>
-    </ul>
-  </div>
-  <div class="zeile schritte">
-    <button type="button" data-gehe="2">Zurück zu Schritt 2</button>
-  </div>
+      <h3>Eine Zeile für den ganzen Verbund</h3>
+      <p>In der Namenstabelle im Modell steht für den Verbund eine einzige Zeile.<br>
+      Sie nennt den Namen, den Typ und die Adresse des ersten Felds.<br>
+      Die Felder haben keine eigenen Zeilen.<br>
+      Das ist wie bei einem Array, dessen Elemente auch keine eigenen Zeilen haben.</p>
+
+      <h3>Der Unterschied zum Array</h3>
+      <p>Bei einem Array rechnet der Rechner den Abstand aus: Index · Zellen je Element.<br>
+      Der Index darf eine Variable sein, deshalb rechnet der Rechner oft erst, während das Programm läuft.<br>
+      Bei einem Verbund steht der Abstand fertig im Bauplan.<br>
+      Der Name eines Felds steht fest im Programm.<br>
+      Der Compiler kennt den Abstand deshalb schon beim Übersetzen.</p>
+
+      <h3>Ein Feld ist selbst eine Variable</h3>
+      <p>Das Feld <code>s.semester</code> hat eine Adresse und einen Typ.<br>
+      Mehr braucht der Rechner nicht, um es zu lesen oder zu beschreiben.<br>
+      Deshalb verhält sich ein Feld wie eine Variable seines Typs.<br>
+      So steht es auch im Kurstext in Abschnitt 8.2.3.</p>
+
+      <div class="frage"><strong>Teste dich</strong>
+        <ol>
+          <li>Rechne ohne die Demo: An welcher Adresse beginnt <code>t.versuch</code>?
+            <details><summary>Auflösung</summary>An der Adresse 108 + 7 = 115.<br>
+            Das Feld belegt 1 Zelle, die letzte Zelle von <code>t</code>.</details></li>
+          <li>Eine Variable <code>u</code> vom Typ <code>eintrag</code> beginnt an der Adresse 200.<br>
+          Welche Zellen belegt <code>u.semester</code>?
+            <details><summary>Auflösung</summary>Die Zellen 204 und 205.<br>
+            Die Adresse ist 200 + 4 = 204, und ein <code>int16</code> belegt 2 Zellen.<br>
+            Der Bauplan ist für <code>u</code> derselbe wie für <code>s</code> und <code>t</code>.</details></li>
+          <li>Der Rechner soll auf die Zelle 106 zugreifen.<br>
+          Welcher Ausdruck im Programm führt zu ihr?
+            <details><summary>Auflösung</summary><code>s.note</code>.<br>
+            106 − 100 = 6, und den Abstand 6 hat im Bauplan das Feld <code>note</code>.</details></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="2">Zurück zu Schritt 1</button>
+      <button type="button" class="knopf aktiv" data-gehe="4">Weiter zu Schritt 3</button>
+    </div>
   </section>
 
   <section class="stufe" id="stufe-4">
-  <div class="card">
-    <h2>Bezug zum Kurstext</h2>
-    <p>Die Tabelle nennt zu jedem Schritt den Abschnitt und die Seiten des Kurstexts zum Nachlesen. Sie trennt, was aus dem Kurstext stammt und was die Lektion dazugibt.</p>
+    <div class="card">
+      <h2>Schritt 3: Ein Programm im Speicher</h2>
+      <h3>Ausprobieren: Teilschritt für Teilschritt</h3>
+      <p>Das Programm legt zwei Verbünde an, füllt drei Felder und kopiert einen Verbund.<br>
+      Die Deklaration des Typs steht vor <code>main</code>, die Zeilen 2 bis 9 stehen im Rumpf von <code>main</code>.<br>
+      Führe das Programm Teilschritt für Teilschritt aus.<br>
+      Sage vor jedem Klick voraus, welche Zellen den Rahmen tragen und welches Schild daran hängt.</p>
+      <div id="demo">
+        <ol class="programm" id="programm"></ol>
+        <div class="zeile">
+          <button id="weiter" class="haupt" type="button">nächster Teilschritt</button>
+          <button id="zurueck" type="button">einen Teilschritt zurück</button>
+          <button id="vorn" type="button">von vorn</button>
+        </div>
 
-    <div class="tabellenrahmen">
-    <table class="text">
-      <tr><th>Schritt</th><th>Abschnitt im Kurstext</th><th>Was aus dem Kurstext stammt</th><th>Was nicht im Kurstext steht</th></tr>
-      <tr><td>1 Der Bauplan des Typs</td><td>8.2, Seiten 199–200</td><td>Der Verbund-Typ mit Feldern verschiedener Typen stammt aus dem Kurstext.</td><td>Der Typ <code>student</code> ist ein eigenes Beispiel. Der Bauplan mit den Abständen steht nicht im Kurstext.</td></tr>
-      <tr><td>2 Ein Programm im Speicher</td><td>8.2, Seiten 199–200<br>8.2.3, Seiten 204–205</td><td>Deklaration und Zugriff mit Punkt-Notation stammen aus dem Kurstext.</td><td>Das Programm Zeile für Zeile mit Hauptspeicher und Namenstabelle gibt die Lektion dazu.</td></tr>
-      <tr><td>Aufgaben</td><td>kein eigener Abschnitt</td><td>Die Aufgaben beziehen sich auf die Abschnitte der Schritte 1 und 2.</td><td>Die Aufgaben gibt die Lektion dazu.</td></tr>
-    </table>
+        <div class="layout">
+
+          <div>
+            <h3>Hauptspeicher, Zellen 100 bis 115</h3>
+            <div class="legende">
+              <span class="l1"><i>gelesen</i> Diese Zellen hat der Teilschritt gelesen.</span>
+              <span class="l2"><i>beschrieben</i> Diese Zellen hat der Teilschritt beschrieben.</span>
+            </div>
+            <div class="speicher" id="speicher">
+              <div class="zellen" id="zellen"></div>
+              <div class="schicht" id="schicht"></div>
+            </div>
+
+            <div class="bitfeld">
+              <div class="bitkopf" id="bitkopf"></div>
+              <div class="bitreihe" id="bitreihe"></div>
+              <div class="bitsumme" id="bitsumme"></div>
+              <div class="bitfuss">Ein Klick auf eine Zelle im Hauptspeicher zeigt sie hier groß an.<br>
+              Ein Klick auf ein Bit schaltet es um.</div>
+            </div>
+          </div>
+
+          <div>
+            <h3>Namenstabelle im Modell</h3>
+            <div class="tabellenrahmen">
+            <table id="namen" class="namen">
+              <thead><tr><th>Name</th><th>Typ</th><th>Adresse</th><th>Zellen</th></tr></thead>
+              <tbody id="namenkoerper"></tbody>
+            </table>
+            </div>
+            <h3>Was der Rechner in dieser Zeile tut</h3>
+            <div class="meldung" id="meldung"></div>
+          </div>
+
+        </div>
+      </div>
+
+      <h3>Eine Zuweisung an ein Feld beschreibt nur das Feld</h3>
+      <p>Die Zeile <code>s.semester = 3</code> beschreibt die Zellen 104 und 105.<br>
+      Die übrigen sechs Zellen von <code>s</code> bleiben, wie sie sind.<br>
+      Der Rahmen umschließt deshalb nur die zwei Zellen des Felds.<br>
+      Um die Adresse zu bestimmen, liest der Rechner keine Zelle.<br>
+      Im Modell stehen die Adresse von <code>s</code> und der Abstand von <code>semester</code> schon beim Übersetzen fest.</p>
+
+      <h3>Go füllt jedes Feld mit Nullen</h3>
+      <p><code>var s eintrag</code> reserviert 8 Zellen und füllt sie mit Nullen.<br>
+      Jedes Feld hat damit seinen Null-Wert.<br>
+      Das Programm weist dem Feld <code>versuch</code> nie etwas zu.<br>
+      In der Ausgabe steht dafür deshalb <code>0</code>.</p>
+
+      <h3>Die Zuweisung <code>t = s</code> kopiert alle Zellen</h3>
+      <p>Die Zeile braucht zwei Teilschritte.<br>
+      Zuerst liest der Rechner die 8 Zellen von <code>s</code>.<br>
+      Danach schreibt er die gleichen Bitmuster in die 8 Zellen von <code>t</code>.<br>
+      Auf den Bauplan kommt es dabei nicht an.<br>
+      Der Rechner kopiert Zelle für Zelle, ohne die Felder zu unterscheiden.</p>
+
+      <h3>Zwei Variablen, zwei Bereiche</h3>
+      <p>Nach dem Kopieren stehen die gleichen Werte an zwei Stellen im Hauptspeicher.<br>
+      <code>t.note = 1</code> beschreibt die Zelle 108 + 6 = 114.<br>
+      Die Zelle 106 mit der Note von <code>s</code> bleibt unverändert.<br>
+      Deshalb gibt Zeile 9 für <code>s</code> die Note 2 und für <code>t</code> die Note 1 aus.</p>
+
+      <div class="frage"><strong>Teste dich</strong>
+        <ol>
+          <li>Nach Zeile 8 folgt in einem anderen Programm die Zeile <code>t.matrikel = 7654321</code>.<br>
+          Welche Zellen trägt der Rahmen, und welches Schild hängt daran?
+            <details><summary>Auflösung</summary>Die Zellen 108 bis 111 mit dem Schild „beschrieben“.<br>
+            <code>t</code> beginnt an der Adresse 108, <code>matrikel</code> hat den Abstand 0 und den Typ <code>int32</code>, also 4 Zellen.</details></li>
+          <li>Statt dieser Zeile folgt nach Zeile 8 die Zeile <code>t.semester = 5</code>.<br>
+          Welche Zellen beschreibt sie?
+            <details><summary>Auflösung</summary>Die Zellen 112 und 113.<br>
+            Die Adresse ist 108 + 4 = 112, und ein <code>int16</code> belegt 2 Zellen.</details></li>
+          <li>Ein anderes Programm mit dem Typ <code>eintrag</code>:
+            <pre>var e eintrag
+e.semester = 5
+e.versuch = 2
+f := e
+f.semester++
+fmt.Println(e, f)</pre>
+          Was gibt es aus?
+            <details><summary>Auflösung</summary><code>{0 5 0 2} {0 6 0 2}</code><br>
+            <code>f := e</code> kopiert alle 8 Zellen von <code>e</code>.<br>
+            <code>f.semester++</code> ändert danach nur die Zellen von <code>f</code>.<br>
+            <code>matrikel</code> und <code>note</code> haben in beiden Variablen den Null-Wert.</details></li>
+        </ol>
+      </div>
     </div>
-
-    <h3>Wo das Thema im Kurstext noch vorkommt</h3>
-    <ul>
-      <li><strong>Abschnitt 2.2, Seiten 8–10, Datenverbund:</strong> Ohne Go steht dort das Beispiel einer Person mit Vorname, Nachname, Adresse und Telefonnummer. Die Adresse ist selbst wieder zusammengesetzt. Lektion: <a href="../kap2-grundlagen/go_k2_variablen_typen_speicher_interaktiv.html#typen">Variablen, Typen und Speicher</a>, Schritt 3.</li>
-      <li><strong>Kapitel 6, Seiten 151–162, Arrays im Speicher:</strong> Lektion: <a href="../kap6-arrays/go_k6_speichermodell_arrays_interaktiv.html">Speichermodell: Arrays</a>.</li>
-      <li><strong>Abschnitt 8.2.3, Seiten 204–205, Feld-Variablen:</strong> Lektion: <a href="go_k8_feld_variablen_interaktiv.html">Verbund-Variablen und Feld-Variablen in Go</a>.</li>
-    </ul>
-  </div>
-  <div class="zeile schritte">
-    <button type="button" data-gehe="3">Zurück zu „Aufgaben“</button>
-    <button type="button" disabled>Weiter</button>
-  </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="3">Zurück zu Schritt 2</button>
+      <button type="button" class="knopf aktiv" data-gehe="5">Weiter zu Schritt 4</button>
+    </div>
   </section>
+
+  <section class="stufe" id="stufe-5">
+    <div class="card">
+      <h2>Schritt 4: Quiz</h2>
+      <p>Wähle jeweils eine Antwort aus.<br>
+      Darunter erfährst du sofort, ob sie stimmt und warum.</p>
+      <div id="quiz"></div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="4">Zurück zu Schritt 3</button>
+      <button type="button" class="knopf aktiv" data-gehe="6">Weiter zu Schritt 5</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-6">
+    <div class="card">
+      <h2>Schritt 5: Selbst ausprobieren</h2>
+      <p>Hier findest du vier kleine Programme zu dieser Lektion.<br>
+      Das erste ist das Programm aus Schritt 3.<br>
+      Wähle ein Programm, überlege dir vorab die Ausgabe und führe das Programm dann aus.</p>
+      <p>Vorschläge zum Ausprobieren:</p>
+      <ul>
+        <li><strong>Kopie ändern:</strong> Ergänze im Programm „Ein Programm im Speicher“ vor der Ausgabe die Zeile <code>s.versuch = 2</code>.<br>
+        Ändert sich die Ausgabe für <code>t</code>?</li>
+        <li><strong>Zellen zählen:</strong> Das Programm „Zellen zählen“ gibt die Größe von <code>s</code> und die Abstände der vier Felder aus.<br>
+        Vergleiche die Zahlen mit dem Bauplan aus Schritt 1.</li>
+        <li><strong>Andere Reihenfolge:</strong> Im Programm „Andere Reihenfolge“ stehen die gleichen vier Felder in einer anderen Reihenfolge.<br>
+        Sage voraus, wie viele Zellen die Variable im Modell belegt, und vergleiche das Ergebnis mit der Ausgabe.</li>
+        <li><strong>Ein Array von Verbünden:</strong> Ändere im Programm „Ein Array von Einträgen“ die Länge des Arrays in 5.<br>
+        Welche Größe gibt das Programm dann aus?</li>
+      </ul>
+      <div id="werkstatt"></div>
+      <p>Die Programme „Zellen zählen“, „Andere Reihenfolge“ und „Ein Array von Einträgen“ verwenden das Paket <code>unsafe</code>.<br>
+      <code>unsafe.Sizeof</code> gibt an, wie viele Byte eine Variable belegt, im Modell also die Zahl der Zellen.<br>
+      <code>unsafe.Offsetof</code> gibt den Abstand eines Felds vom Anfang des Verbunds an.<br>
+      Das Paket kommt im Kurstext nicht vor und dient hier nur zum Nachzählen.</p>
+      <p>Im Programm „Andere Reihenfolge“ belegt die Variable 12 Zellen statt 8.<br>
+      Go lässt dort hinter <code>note</code> drei Zellen und hinter <code>versuch</code> eine Zelle frei.<br>
+      Das Modell dieser Lektion kennt solche freien Zellen nicht.</p>
+      <p>Die Lektion speichert deine Eingaben nicht.<br>
+      Lädst du die HTML-Seite neu, erscheint wieder das ursprüngliche Programm.</p>
+
+      <h3>Nächste Schritte</h3>
+      <ul>
+        <li><strong>Nächste Lektion:</strong> <a href="go_k8_zeiger_auf_verbund_interaktiv.html">Zeiger auf Verbünde</a>.</li>
+        <li><strong>Dasselbe Modell davor:</strong> Hauptspeicher, Namenstabelle und Programm sehen in drei weiteren Lektionen genauso aus: <a href="../kap4-primitive-datentypen/go_k4_speichermodell_interaktiv.html">Name, Typ und Adresse</a> in Kapitel 4, <a href="../kap6-arrays/go_k6_speichermodell_arrays_interaktiv.html">Arrays</a> in Kapitel 6 und <a href="../kap7-funktionen-zeiger/go_k7_speichermodell_zeiger_interaktiv.html">Zeiger</a> in Kapitel 7.</li>
+      </ul>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="5">Zurück zu Schritt 4</button>
+      <button type="button" class="knopf aktiv" data-gehe="7">Weiter zu Schritt 6</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-7">
+    <div class="card">
+      <h2>Schritt 6: Bezug zum Kurstext</h2>
+      <p>Die Lektion gehört zu den Abschnitten 8.2 und 8.2.3 im Kurstext.<br>
+      Die Tabelle nennt zu jedem Schritt den passenden Abschnitt und die Seiten zum Nachlesen.<br>
+      Außerdem zeigt sie, was aus dem Kurstext stammt und was die Lektion ergänzt.</p>
+      <p>Im Kurstext steht, dass jedes Feld einer Verbund-Variable selbst eine Variable ist.</p>
+      <div class="tabellenrahmen">
+      <table class="text">
+        <tr><th>Schritt</th><th>Abschnitt im Kurstext</th><th>Was aus dem Kurstext stammt</th><th>Was nicht im Kurstext steht</th></tr>
+        <tr><td>Wo wir stehen und Worum es geht</td><td>8.2, Seiten 199–200</td><td>Der Verbund-Typ mit Feldern verschiedener Typen stammt aus dem Kurstext.</td><td>Die Zellen mit Adressen und die Namenstabelle im Modell stammen aus der Lektion „Speichermodell: Name, Typ und Adresse“. Der Typ <code>eintrag</code> ist ein eigenes Beispiel.</td></tr>
+        <tr><td>1 Der Bauplan des Typs</td><td>8.2, Seiten 199–200<br>4.3.4, Seite 63: Größe der ganzzahligen Typen</td><td>Die Deklaration eines Verbund-Typs mit <code>type</code> und <code>struct</code> stammt aus Abschnitt 8.2, die Größe der Typen in Bit aus Abschnitt 4.3.4.</td><td>Der Bauplan mit den Abständen und der Hinweis auf freie Zellen bei einem echten Compiler sind Ergänzungen dieser Lektion.</td></tr>
+        <tr><td>2 Die Adresse eines Felds</td><td>8.2.3, Seiten 204–205</td><td>Dass jedes Feld selbst eine Variable und adressierbar ist, stammt aus dem Kurstext.</td><td>Die Formel mit Adresse und Abstand und die Rechnung mit kleinen Adressen ergänzt die Lektion.</td></tr>
+        <tr><td>3 Ein Programm im Speicher</td><td>8.2, Seiten 199–200<br>8.2.3, Seiten 204–205</td><td>Deklaration, Zugriff mit der Punkt-Notation und die Zuweisung eines ganzen Verbunds stammen aus dem Kurstext.</td><td>Das Programm in Teilschritten mit Rahmen, Schildern, Hauptspeicher und Namenstabelle ergänzt die Lektion.</td></tr>
+        <tr><td>4 Quiz</td><td>8.2 und 8.2.3</td><td>Verbund-Typ, Feld und Zuweisung stammen aus dem Kurstext.</td><td>Die fünf Fragen sind eigene Beispiele.</td></tr>
+        <tr><td>5 Selbst ausprobieren</td><td>8.2, Seiten 199–200</td><td>Deklaration eines Verbund-Typs und Zugriff auf Felder stammen aus dem Kurstext.</td><td>Die vier Programme sind eigene Beispiele. Das Paket <code>unsafe</code> kommt im Kurstext nicht vor.</td></tr>
+      </table>
+      </div>
+
+      <h3>Wo das Thema im Kurstext noch vorkommt</h3>
+      <ul>
+        <li><strong>Abschnitt 2.2, Seiten 8–10, Datenverbund:</strong> Ohne Go steht dort das Beispiel einer Person mit Vorname, Nachname, Adresse und Telefonnummer.<br>
+        Lektion <a href="../kap2-grundlagen/go_k2_variablen_typen_speicher_interaktiv.html#typen">Variablen, Typen und Speicher</a>, Schritt 3.</li>
+        <li><strong>Kapitel 6, Seiten 151–162, Arrays:</strong> wie der Rechner die Adresse eines Elements aus dem Index berechnet.<br>
+        Lektion <a href="../kap6-arrays/go_k6_speichermodell_arrays_interaktiv.html">Speichermodell: Arrays</a>.</li>
+        <li><strong>Abschnitte 8.1 bis 8.2.3, Seiten 195–205, Verbund:</strong> Lektion <a href="go_k8_verbund_interaktiv.html">Verbund in Go</a>.</li>
+      </ul>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="6">Zurück zu Schritt 5</button>
+      <button type="button" class="knopf" data-gehe="0">Zum Anfang</button>
+    </div>
+  </section>
+
+  <a class="zurueck" href="../index.html">← Zurück zur Startseite</a>
 
 </div>
 
 <script src="../kurslotse.js"></script>
+<script src="../ausprobieren.js"></script>
 <script>
 (function () {
   "use strict";
 
-  var START = 100, ANZAHL = 32;
+  var NL = String.fromCharCode(10), TAB = String.fromCharCode(9);
+  var START = 100, ANZAHL = 16;
   var TYPEN = {
-    "int8":   { n: 1, vorzeichen: true },
-    "int16":  { n: 2, vorzeichen: true },
-    "int32":  { n: 4, vorzeichen: true },
-    "int":    { n: 8, vorzeichen: true },
-    "*int32": { n: 8, vorzeichen: false, zeiger: true, ziel: "int32" }
+    "int8":  { n: 1, vorzeichen: true },
+    "int16": { n: 2, vorzeichen: true },
+    "int32": { n: 4, vorzeichen: true }
   };
-  // Zusammengesetzte Typen dieser Seite: Jeder Teil hat einen Abstand vom Anfang.
-  var BAU = { "student": [ { anhang: ".matrikel", ab: 0, typ: "int32" }, { anhang: ".semester", ab: 4, typ: "int16" }, { anhang: ".note", ab: 6, typ: "int8" }, { anhang: ".versuch", ab: 7, typ: "int8" } ] };
-  var RAHMEN = ["#0f766e", "#1e40af", "#b45309", "#be185d", "#6d28d9"];
-  var FLAECHE = ["#d1fae5", "#dbeafe", "#fef3c7", "#fce7f3", "#ede9fe"];
+  // Der Bauplan des Typs: Jedes Feld hat einen Abstand vom Anfang.
+  var BAU = { "eintrag": [
+    { feld: "matrikel", ab: 0, typ: "int32" },
+    { feld: "semester", ab: 4, typ: "int16" },
+    { feld: "note", ab: 6, typ: "int8" },
+    { feld: "versuch", ab: 7, typ: "int8" }
+  ] };
+  var GROESSE = 8;
+  // Farbe je Variable: s grün, t gelb. Blau und Magenta gehören den Rahmen „gelesen“ und „beschrieben“.
+  var RAND = ["#0f766e", "#b45309"];
+  var FLAECHE = ["#d1fae5", "#fef3c7"];
+  var SCHILD = { lesen: "gelesen", schreiben: "beschrieben" };
 
-  var zellen, tabelle, frei, schritt, verlauf, marke, text, auswahl, abgebrochen;
-  // Jeder Schritt hat eine eigene Adresse, zum Beispiel …interaktiv.html#speicher
-  var ANKER = ["worum", "bauplan", "speicher", "aufgaben", "kurstext"];
+  var zellen, tabelle, frei, pos, letzte, verlauf, marke, markiert, punkte, ausgabe, zw, auswahl;
   var stufe = 0;
   var angemeldet = false;   // der Kurslotse kennt die Seite erst nach Kurslotse.einrichten
   function melde(gewechselt) { if (angemeldet) { if (gewechselt) Kurslotse.schrittGewechselt(); else Kurslotse.standGeaendert(); } }
@@ -326,15 +676,13 @@
   function $(id) { return document.getElementById(id); }
   function bits(b) { return b.toString(2).padStart(8, "0"); }
   function c(s) { return "<code>" + String(s).replace(/&/g, "&amp;") + "</code>"; }
+  // Jeder Satz eine eigene Zeile, wie im Text der Unterweisung. t ist HTML.
+  // Das Leerzeichen bleibt hinter dem <br>, damit textContent die Sätze weiter trennt.
+  function saetze(t) { return String(t).replace(/([.!?]) (?=[A-ZÄÖÜ„<])/g, "$1<br> "); }
   function adressen(adr, n) { var a = []; for (var i = 0; i < n; i++) a.push(adr + i); return a; }
   function zellenWort(n) { return n === 1 ? "1 Zelle" : n + " Zellen"; }
   function bereich(adr, n) { return n === 1 ? "die Zelle " + adr : "die Zellen " + adr + (n === 2 ? " und " : " bis ") + (adr + n - 1); }
-  function nameVon(e) { return e.name ? c(e.name) : "der Variable ohne Namen"; }   // Dativ
-  function nameWer(e) { return e.name ? c(e.name) : "die Variable ohne Namen"; }   // Nominativ
-  function groesse(typ) {
-    if (TYPEN[typ]) return TYPEN[typ].n;
-    return BAU[typ].reduce(function (s, t) { return s + TYPEN[t.typ].n; }, 0);
-  }
+  function bereichKurz(adr, n) { return n === 1 ? "Zelle " + adr : "Zellen " + adr + (n === 2 ? " und " : " bis ") + (adr + n - 1); }
 
   function lies(adr, n, vorzeichen) {
     var v = 0n;
@@ -348,6 +696,7 @@
   function muster(adr, n) { return adressen(adr, n).map(function (a) { return bits(zellen[a - START]); }).join(" "); }
   function finde(name) { return tabelle.find(function (e) { return e.name === name; }); }
   function eintragBei(adr) { return tabelle.find(function (e) { return adr >= e.adr && adr < e.adr + e.n; }); }
+  // Das Feld, zu dem eine Zelle gehört
   function teilBei(adr) {
     var e = eintragBei(adr);
     if (!e) return null;
@@ -358,311 +707,146 @@
     return null;
   }
   function wertBei(adr, typ) { return lies(adr, TYPEN[typ].n, TYPEN[typ].vorzeichen); }
-  function wertVon(e) { return wertBei(e.adr, e.typ); }
-  function imModell(adr, n) { return adr >= BigInt(START) && adr + BigInt(n) <= BigInt(START + ANZAHL); }
+  // Der Wert eines Verbunds, wie fmt.Println ihn ausgibt
+  function ausgabeWert(e) { return "{" + e.teile.map(function (t) { return wertBei(t.adr, t.typ); }).join(" ") + "}"; }
 
-  function reserviere(name, typ) {
-    var bau = BAU[typ] || [{ anhang: "", ab: 0, typ: typ }], adr = frei;
-    var e = {
-      name: name, typ: typ, adr: adr, n: groesse(typ), farbe: tabelle.length % RAHMEN.length,
-      teile: bau.map(function (t) { return { anhang: t.anhang, adr: adr + t.ab, typ: t.typ, n: TYPEN[t.typ].n }; })
-    };
+  function reserviere(name) {
+    var adr = frei;
+    var e = { name: name, typ: "eintrag", adr: adr, n: GROESSE, farbe: tabelle.length % RAND.length,
+      teile: BAU.eintrag.map(function (b) { return { feld: b.feld, adr: adr + b.ab, ab: b.ab, typ: b.typ, n: TYPEN[b.typ].n }; }) };
     frei += e.n;
     tabelle.push(e);
     return e;
   }
 
-  // Wohin führt eine Adresse?
-  function zielText(adr) {
-    if (!imModell(adr, 1)) return "Die Adresse " + adr + " gibt es in diesem Modell nicht.";
-    var a = Number(adr), e = eintragBei(a);
-    if (!e) return "Die Zelle " + a + " ist frei.";
-    if (e.adr === a) return "An der Adresse " + a + " beginnt " + nameWer(e) + ".";
-    return "Die Adresse " + a + " liegt mitten in " + nameVon(e) + ".";
+  // ---- Die Zeilen des Programms, jede mit ihren Teilschritten ----
+  // Ein Teilschritt liest höchstens eine Variable oder beschreibt eine: art ist "lesen", "schreiben" oder leer.
+
+  function typDeklaration() {
+    return { art: "", zeilen: [], text:
+      "Diese Zeile reserviert keine Zelle. Sie legt den Bauplan des Typs " + c("eintrag") + " fest. " +
+      "Der Compiler merkt sich für jedes Feld den Typ und den Abstand vom Anfang: " + c("matrikel") + " 0, " + c("semester") + " 4, " + c("note") + " 6, " + c("versuch") + " 7. " +
+      "Eine Variable dieses Typs braucht im Modell 8 Zellen. " +
+      "Deshalb trägt in diesem Teilschritt keine Zelle einen Rahmen." };
   }
 
-  // Der Weg vom Ausdruck im Programm zur Adresse: a, a[2], a[i] oder s.note
-  function ort(ausdruck) {
-    var m = /^(\w+)(?:\[(\w+)\]|\.(\w+))?$/.exec(ausdruck), e = finde(m[1]), t;
-    var o = { e: e, zeilen: [e], lesen: [], punkte: [] };
-    var kopf = "In der Namenstabelle stehen zu " + c(e.name) + " die Adresse " + e.adr + " und der Typ " + c(e.typ) + ".";
-    if (m[2] !== undefined) {
-      var el = e.teile[0], index;
-      if (/^\d+$/.test(m[2])) index = BigInt(m[2]);
-      else {
-        var iv = finde(m[2]);
-        index = wertVon(iv);
-        o.zeilen.push(iv); o.lesen = adressen(iv.adr, iv.n);
-        o.punkte.push("Laut Namenstabelle liegt " + c(iv.name) + " an der Adresse " + iv.adr + ". Der Rechner liest dort den Wert " + index + ".");
-      }
-      o.punkte.push(kopf + " Ein Element hat den Typ " + c(el.typ) + " und braucht " + zellenWort(el.n) + ".");
-      if (index < 0n || index >= BigInt(e.teile.length)) {
-        o.fehler = true;
-        o.punkte.push("Das Array hat die Elemente 0 bis " + (e.teile.length - 1) + ". Der Index " + index + " liegt außerhalb. Go prüft den Index vor jedem Zugriff und bricht das Programm hier ab.");
-        o.punkte.push("Ohne die Prüfung käme der Rechner auf die Adresse " + e.adr + " + " + index + " · " + el.n + " = " + (BigInt(e.adr) + index * BigInt(el.n)) + ". " + zielText(BigInt(e.adr) + index * BigInt(el.n)));
-        return o;
-      }
-      t = e.teile[Number(index)];
-      o.rechnung = e.adr + " + " + index + " · " + el.n + " = " + t.adr;
-      o.punkte.push("Das Element mit dem Index " + index + " beginnt an der Adresse " + o.rechnung + ".");
-    } else if (m[3] !== undefined) {
-      t = e.teile.find(function (x) { return x.anhang === "." + m[3]; });
-      var ab = t.adr - e.adr;
-      o.rechnung = ab === 0 ? String(t.adr) : e.adr + " + " + ab + " = " + t.adr;
-      o.punkte.push(kopf);
-      o.punkte.push("Im Bauplan von " + c(e.typ) + " steht: Das Feld " + c(m[3]) + " beginnt " + (ab === 0 ? "am Anfang" : zellenWort(ab) + " hinter dem Anfang") + " und hat den Typ " + c(t.typ) + ". Seine Adresse ist " + o.rechnung + ".");
-    } else {
-      o.adr = e.adr; o.n = e.n; o.typ = e.typ;
-      o.punkte.push(kopf + " Der Typ legt fest: " + zellenWort(e.n) + ".");
-      o.kurz = c(ausdruck) + " liegt laut Namenstabelle an der Adresse " + e.adr + ".";
-      return o;
-    }
-    o.adr = t.adr; o.n = t.n; o.typ = t.typ;
-    o.kurz = c(ausdruck) + " liegt an der Adresse " + o.rechnung + ".";
-    return o;
+  function deklariere(name) {
+    return function () {
+      var e = reserviere(name);
+      schreibe(e.adr, e.n, 0);
+      return { art: "schreiben", adr: e.adr, n: e.n, zeilen: [name], text:
+        "Nach dem Bauplan braucht der Typ " + c("eintrag") + " 8 Zellen. Der Rechner reserviert " + bereich(e.adr, e.n) + ". " +
+        "Die Namenstabelle im Modell zeigt jetzt die Zeile für " + c(name) + ": Typ " + c("eintrag") + ", Adresse " + e.adr + ". Für den ganzen Verbund gibt es nur diese eine Zeile. " +
+        "Go füllt jede neue Variable mit Nullen: Der Rechner schreibt 0 in " + bereich(e.adr, e.n) + ". Jedes Feld hat damit seinen Null-Wert." };
+    };
   }
 
-  function fertig(zeilen, lesen, schreiben, punkte) {
-    return { zeilen: zeilen, lesen: lesen, schreiben: schreiben, text: "<ol><li>" + punkte.join("</li><li>") + "</li></ol>" };
+  function weiseFeldZu(name, feld, wert) {
+    return function () {
+      var e = finde(name), t = e.teile.find(function (x) { return x.feld === feld; });
+      schreibe(t.adr, t.n, wert);
+      return { art: "schreiben", adr: t.adr, n: t.n, zeilen: [name], text:
+        "Zu " + c(name) + " gehören in der Namenstabelle im Modell die Adresse " + e.adr + " und der Typ " + c("eintrag") + ". " +
+        "Im Bauplan steht: Das Feld " + c(feld) + " hat den Abstand " + t.ab + " und den Typ " + c(t.typ) + ", also " + zellenWort(t.n) + ". " +
+        "Die Adresse des Felds ist " + e.adr + " + " + t.ab + " = " + t.adr + ". Dafür liest der Rechner keine Zelle. " +
+        "Er schreibt " + wert + " in " + bereich(t.adr, t.n) + ": " + c(muster(t.adr, t.n)) + ". " +
+        "Die übrigen Zellen von " + c(name) + " bleiben unverändert." };
+    };
   }
 
-  function abbruch(r) { r.abbruch = true; return r; }
-
-  // Der Wert eines Ausdrucks, wie fmt.Println ihn ausgibt
-  function ausgabeWert(e) {
-    if (TYPEN[e.typ]) return String(wertVon(e));
-    var werte = e.teile.map(function (t) { return wertBei(t.adr, t.typ); }).join(" ");
-    return e.typ.charAt(0) === "[" ? "[" + werte + "]" : "{" + werte + "}";
+  function liesGanz(name, wozu) {
+    return function () {
+      var e = finde(name);
+      zw = { inhalt: adressen(e.adr, e.n).map(function (a) { return zellen[a - START]; }), text: ausgabeWert(e) };
+      return { art: "lesen", adr: e.adr, n: e.n, zeilen: [name], text:
+        wozu + " Zu " + c(name) + " gehören die Adresse " + e.adr + " und der Typ " + c("eintrag") + ", also 8 Zellen. " +
+        "Der Rechner liest " + bereich(e.adr, e.n) + "." };
+    };
   }
 
-  // ---- Die Zeilen des Programms ----
-
-  function typDeklaration(typ) {
-    var bau = BAU[typ], liste = bau.map(function (t) {
-      return c(t.anhang.slice(1)) + (t.ab === 0 ? " beginnt am Anfang" : " beginnt " + zellenWort(t.ab) + " dahinter");
-    }).join(", ");
-    return fertig([], [], [], [
-      "Diese Zeile reserviert keine Zelle. Sie legt einen Bauplan mit dem Namen " + c(typ) + " fest.",
-      "Der Compiler merkt sich für jedes Feld den Typ und den Abstand vom Anfang: " + liste + ".",
-      "Eine Variable vom Typ " + c(typ) + " braucht zusammen " + zellenWort(groesse(typ)) + "."
-    ]);
+  function schreibeKopie(name, von) {
+    return function () {
+      var e = finde(name);
+      for (var i = 0; i < e.n; i++) zellen[e.adr - START + i] = zw.inhalt[i];
+      return { art: "schreiben", adr: e.adr, n: e.n, zeilen: [name], text:
+        "Zu " + c(name) + " gehören die Adresse " + e.adr + " und der Typ " + c("eintrag") + ". " +
+        "Der Rechner schreibt die gleichen Bitmuster in " + bereich(e.adr, e.n) + ". " +
+        "Er kopiert Zelle für Zelle und unterscheidet die Felder dabei nicht. " +
+        "Die Werte stehen jetzt an zwei Stellen im Hauptspeicher. Wer später " + c(von) + " ändert, ändert " + c(name) + " nicht mit." };
+    };
   }
 
-  function deklariere(name, typ) {
-    var e = reserviere(name, typ), n = e.n, art, zusatz = "";
-    if (typ.charAt(0) === "[") {
-      art = "Der Typ " + c(typ) + " ist ein Array aus " + e.teile.length + " Elementen vom Typ " + c(e.teile[0].typ) + ". Jedes Element braucht " + zellenWort(e.teile[0].n) + ", zusammen sind das " + n + " Zellen.";
-      zusatz = " Für das ganze Array gibt es nur diese eine Zeile.";
-    } else if (BAU[typ]) {
-      art = "Nach dem Bauplan braucht der Typ " + c(typ) + " " + zellenWort(n) + ".";
-      zusatz = " Für den ganzen Verbund gibt es nur diese eine Zeile.";
-    } else art = "Der Typ " + c(typ) + " braucht " + zellenWort(n) + ".";
-    return fertig([e], [], adressen(e.adr, n), [
-      art,
-      "Die nächste freie Zelle hat die Adresse " + e.adr + ". Der Rechner reserviert " + bereich(e.adr, n) + ".",
-      "Die Namenstabelle im Modell zeigt jetzt die Zeile für " + c(name) + ": Typ " + c(typ) + ", Adresse " + e.adr + ". Diese Zuordnung hat der Compiler beim Übersetzen festgelegt." + zusatz,
-      "Go füllt jede neue Variable mit Nullen."
-    ]);
+  function gibAus() {
+    var t = finde("t"), s = finde("s"), text = ausgabeWert(s) + " " + ausgabeWert(t);
+    return { art: "lesen", adr: t.adr, n: t.n, zeilen: ["t"], ausgabe: text, text:
+      "Für das zweite Argument liest der Rechner " + bereich(t.adr, t.n) + ". " +
+      c("fmt.Println") + " liest die Zellen jedes Felds so, wie der Bauplan und der Typ des Felds es vorgeben. " +
+      "Die Ausgabe lautet: " + c(text) + "." };
   }
 
-  function deklariereKurz(name, wert) {
-    var e = reserviere(name, "int");
-    schreibe(e.adr, e.n, wert);
-    return fertig([e], [], adressen(e.adr, e.n), [
-      "Die Kurzform " + c(":=") + " legt eine neue Variable an. Die Zahl " + wert + " ist eine ganze Zahl, darum bekommt " + c(name) + " den Typ " + c("int") + ". Auf einem 64-Bit-Rechner braucht " + c("int") + " 8 Zellen.",
-      "Der Rechner reserviert " + bereich(e.adr, e.n) + ". Die Namenstabelle im Modell zeigt jetzt die Zeile für " + c(name) + ": Typ " + c("int") + ", Adresse " + e.adr + ". Diese Zuordnung hat der Compiler beim Übersetzen festgelegt.",
-      "Der Rechner schreibt den Wert " + wert + " hinein. Für diese kleine Zahl genügt die letzte der acht Zellen."
-    ]);
-  }
-
-  function weiseZu(ziel, wert, zusatz) {
-    var o = ort(ziel);
-    if (o.fehler) return abbruch(fertig(o.zeilen, o.lesen, [], o.punkte));
-    schreibe(o.adr, o.n, wert);
-    var punkte = o.punkte.concat(["Der Rechner schreibt " + wert + " als Bitmuster in " + bereich(o.adr, o.n) + ": " + c(muster(o.adr, o.n))]);
-    if (zusatz) punkte.push(zusatz);
-    return fertig(o.zeilen, o.lesen, adressen(o.adr, o.n), punkte);
-  }
-
-  function erhoehe(name, summand) {
-    var o = ort(name), alt = wertBei(o.adr, o.typ), summe = alt + BigInt(summand);
-    var altesMuster = muster(o.adr, o.n);
-    schreibe(o.adr, o.n, summe);
-    var neu = wertBei(o.adr, o.typ);
-    var punkte = [
-      o.punkte[0],
-      "Der Rechner liest " + bereich(o.adr, o.n) + ": " + c(altesMuster) + ". Als " + c(o.typ) + " gelesen ist das der Wert " + alt + ".",
-      "Er rechnet " + alt + " + " + summand + " = " + summe + ".",
-      "Er schreibt das Ergebnis zurück an die Adresse " + o.adr + ": " + c(muster(o.adr, o.n))
-    ];
-    if (neu !== summe) punkte.push("Das Ergebnis " + summe + " passt nicht in den Typ " + c(o.typ) + ". In der Zelle steht jetzt " + neu + ". Das ist der Überlauf vom Zahlenkreis.");
-    return fertig(o.zeilen, adressen(o.adr, o.n), adressen(o.adr, o.n), punkte);
-  }
-
-  function kopiere(ziel, quelle) {
-    var q = ort(quelle), z = ort(ziel), i;
-    var punkte = [q.punkte.join(" ")];
-    punkte.push("Der Rechner liest " + bereich(q.adr, q.n) + ": " + c(muster(q.adr, q.n)) + (TYPEN[q.typ] ? ". Als " + c(q.typ) + " gelesen ist das der Wert " + wertBei(q.adr, q.typ) + "." : ""));
-    var inhalt = adressen(q.adr, q.n).map(function (a) { return zellen[a - START]; });
-    for (i = 0; i < z.n; i++) zellen[z.adr - START + i] = inhalt[i];
-    punkte.push(z.punkte.join(" "));
-    punkte.push("Der Rechner schreibt " + (z.n === 1 ? "das gleiche Bitmuster" : "die gleichen Bitmuster") + " in " + bereich(z.adr, z.n) + ".");
-    punkte.push("Der Wert steht jetzt an zwei Stellen im Hauptspeicher. Wer später " + c(quelle) + " ändert, ändert " + c(ziel) + " nicht mit.");
-    return fertig([q.e, z.e], adressen(q.adr, q.n), adressen(z.adr, z.n), punkte);
-  }
-
-  function addiere(ziel, x, y) {
-    var ox = ort(x), oy = ort(y), vx = wertBei(ox.adr, ox.typ), vy = wertBei(oy.adr, oy.typ), summe = vx + vy;
-    var lesen = adressen(ox.adr, ox.n).concat(adressen(oy.adr, oy.n));
-    var punkte = [
-      ox.kurz + " Dort steht der Wert " + vx + ".",
-      oy.kurz + " Dort steht der Wert " + vy + ".",
-      "Der Rechner rechnet " + vx + " + " + vy + " = " + summe + "."
-    ];
-    var oz = ort(ziel);
-    punkte = punkte.concat(oz.punkte);
-    lesen = lesen.concat(oz.lesen);
-    if (oz.fehler) return abbruch(fertig(oz.zeilen, lesen, [], punkte));
-    schreibe(oz.adr, oz.n, summe);
-    punkte.push("Der Rechner schreibt " + wertBei(oz.adr, oz.typ) + " in " + bereich(oz.adr, oz.n) + ": " + c(muster(oz.adr, oz.n)));
-    return fertig(oz.zeilen, lesen, adressen(oz.adr, oz.n), punkte);
-  }
-
-  function gibAus(ausdruecke) {
-    var lesen = [], zeilen = [], werte = [];
-    ausdruecke.forEach(function (a) {
-      if (a.charAt(0) === "*") {
-        var z = finde(a.slice(1)), adr = wertVon(z), typ = TYPEN[z.typ].ziel, n = TYPEN[typ].n;
-        zeilen.push(z); lesen = lesen.concat(adressen(z.adr, z.n));
-        if (imModell(adr, n)) { lesen = lesen.concat(adressen(Number(adr), n)); werte.push(String(wertBei(Number(adr), typ))); }
-        else werte.push("?");
-      } else {
-        var o = ort(a);
-        zeilen.push(o.e); lesen = lesen.concat(adressen(o.adr, o.n));
-        werte.push(TYPEN[o.typ] ? String(wertBei(o.adr, o.typ)) : ausgabeWert(o.e));
-      }
-    });
-    return fertig(zeilen, lesen, [], [
-      c("fmt.Println") + " gibt Werte aus. Dazu liest der Rechner für jede Variable die Zellen ab ihrer Adresse so, wie der Typ es vorgibt.",
-      "Die Ausgabe lautet: " + c(werte.join(" "))
-    ]);
-  }
-
-  // Zeiger
-
-  function nimmAdresse(name, vonName) {
-    var ziel = finde(vonName), typ = "*" + ziel.typ, e = reserviere(name, typ);
-    schreibe(e.adr, e.n, ziel.adr);
-    return fertig([ziel, e], [], adressen(e.adr, e.n), [
-      c("&" + vonName) + " fragt: An welcher Adresse liegt " + c(vonName) + "? Die Antwort steht in der Namenstabelle: " + ziel.adr + ".",
-      c(name) + " ist eine neue Variable vom Typ " + c(typ) + ". Eine Adresse braucht 8 Zellen. Der Rechner reserviert " + bereich(e.adr, e.n) + ".",
-      "In diese Zellen schreibt er die Zahl " + ziel.adr + ". Der Pfeil zeigt, wohin die Adresse führt.",
-      c(name) + " hat einen Wert wie jede Variable. Dieser Wert ist die Adresse einer anderen Variable. Eine solche Variable heißt Zeiger."
-    ]);
-  }
-
-  function geheZu(zeigerName) {     // *p: die Adresse lesen, die im Zeiger steht
-    var z = finde(zeigerName), typ = TYPEN[z.typ].ziel, n = TYPEN[typ].n, adr = wertVon(z);
-    var w = { z: z, typ: typ, n: n, lesen: adressen(z.adr, z.n), gueltig: imModell(adr, n), adr: adr };
-    w.punkt = c("*" + zeigerName) + " heißt: Geh zu der Adresse, die in " + c(zeigerName) + " steht. Laut Namenstabelle liegt " + c(zeigerName) + " an der Adresse " + z.adr + ". Der Rechner liest die 8 Zellen ab dieser Adresse. Darin steht " + adr + ".";
-    w.keinZiel = "An der Adresse " + adr + " liegen keine " + n + " Zellen des Modells. Der Rechner führt die Zeile hier nicht aus. In Go lässt sich eine Adresse nicht von Hand verstellen.";
-    if (w.gueltig) w.adr = Number(adr);
-    return w;
-  }
-
-  function schreibeUeber(zeigerName, wert) {
-    var w = geheZu(zeigerName);
-    if (!w.gueltig) return fertig([w.z], w.lesen, [], [w.punkt, w.keinZiel]);
-    schreibe(w.adr, w.n, wert);
-    var e = eintragBei(w.adr), punkte = [
-      w.punkt,
-      "Der Typ " + c(w.z.typ) + " legt fest: An der Adresse " + w.adr + " liegen " + w.n + " Zellen, und sie sind als " + c(w.typ) + " zu lesen.",
-      "Der Rechner schreibt " + wert + " in " + bereich(w.adr, w.n) + ": " + c(muster(w.adr, w.n))
-    ];
-    if (e && e.name && e.adr === w.adr) punkte.push("Die Zeile nennt den Namen " + c(e.name) + " nicht. Trotzdem hat " + c(e.name) + " jetzt den Wert " + wertVon(e) + ".");
-    return fertig(e ? [w.z, e] : [w.z], w.lesen, adressen(w.adr, w.n), punkte);
-  }
-
-  function neu(name, typ) {
-    var ohne = reserviere(null, typ), e = reserviere(name, "*" + typ);
-    schreibe(e.adr, e.n, ohne.adr);
-    return fertig([ohne, e], [], adressen(ohne.adr, ohne.n).concat(adressen(e.adr, e.n)), [
-      c("new(" + typ + ")") + " reserviert " + bereich(ohne.adr, ohne.n) + " für einen Wert vom Typ " + c(typ) + ".",
-      "Diese Zellen bekommen keinen Namen. In der Namenstabelle bleibt das Feld für den Namen leer.",
-      c(name) + " ist eine neue Variable vom Typ " + c("*" + typ) + ". Der Rechner reserviert " + bereich(e.adr, e.n) + " und schreibt die Adresse " + ohne.adr + " hinein.",
-      "Den Wert in den Zellen ohne Namen erreicht das Programm nur über die Adresse, die in " + c(name) + " steht."
-    ]);
-  }
-
-  function kopiereUeberZeiger(nachName, vonName) {
-    var von = geheZu(vonName), nach = geheZu(nachName), lesen = von.lesen.concat(nach.lesen);
-    if (!von.gueltig) return fertig([von.z, nach.z], lesen, [], [von.punkt, von.keinZiel]);
-    if (!nach.gueltig) return fertig([von.z, nach.z], lesen, [], [von.punkt, nach.punkt, nach.keinZiel]);
-    var wert = wertBei(von.adr, von.typ);
-    lesen = lesen.concat(adressen(von.adr, von.n));
-    schreibe(nach.adr, nach.n, wert);
-    return fertig([von.z, nach.z], lesen, adressen(nach.adr, nach.n), [
-      von.punkt,
-      "Der Typ " + c(von.z.typ) + " legt fest: An der Adresse " + von.adr + " liegen " + von.n + " Zellen, und sie sind als " + c(von.typ) + " zu lesen. Der Rechner liest den Wert " + wert + ".",
-      c("*" + nachName) + " heißt: Geh zu der Adresse, die in " + c(nachName) + " steht. Dort steht " + nach.adr + ".",
-      "Der Rechner schreibt " + wert + " in " + bereich(nach.adr, nach.n) + ". Einen Namen für diese Zellen brauchte er dafür nicht."
-    ]);
-  }
-
+  var TYP_ZEILE = ["type eintrag struct {", "    matrikel int32", "    semester int16", "    note     int8", "    versuch  int8", "}"].join(NL);
   var PROGRAMM = [
-    { code: "type student struct {\n    matrikel int32\n    semester int16\n    note     int8\n    versuch  int8\n}", tun: function () { return typDeklaration("student"); } },
-    { code: "var s student", tun: function () { return deklariere("s", "student"); } },
-    { code: "s.matrikel = 1234567", tun: function () { return weiseZu("s.matrikel", 1234567); } },
-    { code: "s.semester = 3", tun: function () { return weiseZu("s.semester", 3); } },
-    { code: "s.note = 2", tun: function () { return weiseZu("s.note", 2); } },
-    { code: "var t student", tun: function () { return deklariere("t", "student"); } },
-    { code: "t = s", tun: function () { return kopiere("t", "s"); } },
-    { code: "t.note = 1", tun: function () { return weiseZu("t.note", 1); } },
-    { code: "fmt.Println(s, t)", tun: function () { return gibAus(["s", "t"]); } }
+    { code: TYP_ZEILE, teile: [typDeklaration] },
+    { code: "var s eintrag", teile: [deklariere("s")] },
+    { code: "s.matrikel = 1234567", teile: [weiseFeldZu("s", "matrikel", 1234567)] },
+    { code: "s.semester = 3", teile: [weiseFeldZu("s", "semester", 3)] },
+    { code: "s.note = 2", teile: [weiseFeldZu("s", "note", 2)] },
+    { code: "var t eintrag", teile: [deklariere("t")] },
+    { code: "t = s", teile: [liesGanz("s", "Rechts vom Gleichheitszeichen steht " + c("s") + "."), schreibeKopie("t", "s")] },
+    { code: "t.note = 1", teile: [weiseFeldZu("t", "note", 1)] },
+    { code: "fmt.Println(s, t)", teile: [liesGanz("s", c("fmt.Println") + " braucht zuerst den Wert von " + c("s") + "."), gibAus] }
   ];
+  var GESAMT = PROGRAMM.reduce(function (s, z) { return s + z.teile.length; }, 0);
+  function einzeilig(code) { return code.split(NL).map(function (x) { return x.trim(); }).join(" "); }
 
-  var ANFANG = "Noch ist keine Zeile ausgeführt. Alle 32 Zellen sind frei. Die Namenstabelle zeigt eine Zeile, sobald das Programm die Variable anlegt.";
+  var ANFANG = "Noch ist kein Teilschritt ausgeführt. Alle 16 Zellen sind frei. Die Namenstabelle zeigt eine Zeile, sobald das Programm eine Variable anlegt.";
 
   // ---- Ablauf ----
 
-  function vonVorn() {
+  function vonVorn(still) {
     zellen = new Uint8Array(ANZAHL);
-    tabelle = []; frei = START; schritt = 0; verlauf = [];
-    marke = { zeilen: [], lesen: [], schreiben: [] };
-    text = ANFANG; auswahl = START; abgebrochen = false;
-    zeichne();
+    tabelle = []; frei = START; pos = { z: 0, t: 0 }; letzte = null; verlauf = [];
+    marke = null; markiert = []; punkte = []; ausgabe = ""; zw = null; auswahl = START;
+    if (!still) zeichne();
   }
 
+  function amEnde() { return pos.z >= PROGRAMM.length; }
+
   function weiter() {
-    if (schritt >= PROGRAMM.length || abgebrochen) return;
+    if (amEnde()) return;
     verlauf.push({
-      zellen: zellen.slice(), tabelle: tabelle.map(function (e) { return Object.assign({}, e); }),
-      frei: frei, marke: marke, text: text, auswahl: auswahl, abgebrochen: abgebrochen
+      zellen: zellen.slice(), tabelle: tabelle.slice(),
+      frei: frei, pos: { z: pos.z, t: pos.t }, letzte: letzte, marke: marke, markiert: markiert,
+      punkte: punkte, ausgabe: ausgabe, zw: zw, auswahl: auswahl
     });
-    var r = PROGRAMM[schritt].tun();
-    schritt++;
-    marke = { zeilen: r.zeilen.map(function (e) { return tabelle.indexOf(e); }), lesen: r.lesen, schreiben: r.schreiben };
-    text = r.text; abgebrochen = !!r.abbruch;
-    if (r.schreiben.length) auswahl = r.schreiben[r.schreiben.length - 1];
+    var zeile = PROGRAMM[pos.z];
+    if (pos.t === 0) { punkte = []; zw = null; } else punkte = punkte.slice();
+    var r = zeile.teile[pos.t]();
+    punkte.push(r.text);
+    marke = r.art ? { art: r.art, adr: r.adr, n: r.n } : null;
+    markiert = r.zeilen;
+    if (r.ausgabe !== undefined) ausgabe = r.ausgabe;
+    letzte = { z: pos.z, t: pos.t };
+    pos = pos.t + 1 < zeile.teile.length ? { z: pos.z, t: pos.t + 1 } : { z: pos.z + 1, t: 0 };
+    if (r.art === "schreiben") auswahl = r.adr + r.n - 1;
     zeichne();
   }
 
   function zurueck() {
     if (!verlauf.length) return;
     var s = verlauf.pop();
-    zellen = s.zellen; tabelle = s.tabelle; frei = s.frei; marke = s.marke; text = s.text; auswahl = s.auswahl; abgebrochen = s.abgebrochen;
-    schritt--;
+    zellen = s.zellen; tabelle = s.tabelle; frei = s.frei; pos = s.pos; letzte = s.letzte; marke = s.marke; markiert = s.markiert;
+    punkte = s.punkte; ausgabe = s.ausgabe; zw = s.zw; auswahl = s.auswahl;
     zeichne();
   }
 
-  // ---- Darstellung ----
+  // ---- Darstellung von Schritt 3 ----
 
   function zeichne() {
-    zeichneProgramm(); zeichneZellen(); zeichneTabelle(); zeichneBits();
-    $("meldung").innerHTML = text;
-    $("weiter").disabled = schritt >= PROGRAMM.length || abgebrochen;
-    $("zurueck").disabled = schritt === 0;
-    requestAnimationFrame(zeichnePfeile);
+    zeichneProgramm(); zeichneZellen(); zeichneTabelle(); zeichneBits(); zeichneMeldung();
+    $("weiter").disabled = amEnde();
+    $("zurueck").disabled = !verlauf.length;
+    zeichneSchicht(); requestAnimationFrame(zeichneSchicht);
     melde(false);
   }
 
@@ -671,8 +855,8 @@
     ol.textContent = "";
     PROGRAMM.forEach(function (z, i) {
       var li = document.createElement("li");
-      if (i < schritt - 1) li.className = "fertig";
-      if (i === schritt - 1) li.className = "aktuell";
+      if (letzte && i < letzte.z) li.className = "fertig";
+      if (letzte && i === letzte.z) li.className = "aktuell";
       var nr = document.createElement("span"); nr.className = "nr"; nr.textContent = i + 1;
       var code = document.createElement("span"); code.textContent = z.code;
       li.appendChild(nr); li.appendChild(code);
@@ -680,12 +864,26 @@
     });
   }
 
-  // Hebt die Zellen einer Tabellenzeile an. Mit teil nur die Zellen eines Elements oder Feldes.
+  function woText() {
+    var z = PROGRAMM[letzte.z];
+    return "Zeile " + (letzte.z + 1) + ", " + (z.teile.length === 1 ? "ein einziger Teilschritt" : "Teilschritt " + (letzte.t + 1) + " von " + z.teile.length);
+  }
+  function kurzCode(i) { return i === 0 ? "type eintrag struct { … }" : PROGRAMM[i].code; }
+
+  function zeichneMeldung() {
+    var m = $("meldung");
+    if (!letzte) { m.innerHTML = saetze(ANFANG); return; }
+    m.innerHTML = '<p class="wo">' + woText() + ": " + c(kurzCode(letzte.z)) + "</p><ol>" +
+      punkte.map(function (t, i) { return "<li" + (i < punkte.length - 1 ? ' class="frueher"' : "") + ">" + saetze(t) + "</li>"; }).join("") + "</ol>" +
+      (ausgabe !== "" ? '<p class="ausgabe">Ausgabe: ' + ausgabe + "</p>" : "");
+  }
+
+  // Hebt die Zellen einer Tabellenzeile an. Mit teil nur die Zellen eines Felds.
   function hebe(index, an, teil) {
     var e = tabelle[index];
     if (!e) return;
     (teil ? adressen(teil.adr, teil.n) : adressen(e.adr, e.n)).forEach(function (a) {
-      var z = document.querySelector('.zelle[data-adr="' + a + '"]');
+      var z = document.querySelector('#zellen .zelle[data-adr="' + a + '"]');
       if (z) z.classList.toggle("hell", an);
     });
     var tr = document.querySelector('#namenkoerper tr[data-index="' + index + '"]');
@@ -700,11 +898,7 @@
         var tb = teilBei(adr), e = tb && tb.e, index = tabelle.indexOf(e);
         var b = document.createElement("button");
         b.type = "button";
-        b.className = "zelle" + (e ? " belegt f" + e.farbe : "") +
-          (tb && tb.nr % 2 ? " zweit" : "") +
-          (marke.lesen.indexOf(adr) >= 0 ? " lesen" : "") +
-          (marke.schreiben.indexOf(adr) >= 0 ? " schreiben" : "") +
-          (adr === auswahl ? " gewaehlt" : "");
+        b.className = "zelle" + (e ? " belegt f" + e.farbe : "") + (tb && tb.nr % 2 ? " zweit" : "") + (adr === auswahl ? " gewaehlt" : "");
         b.dataset.adr = adr;
         b.setAttribute("aria-label", "Zelle " + adr + ", Inhalt " + bits(zellen[adr - START]));
         var s1 = document.createElement("span"); s1.className = "adr"; s1.textContent = adr;
@@ -732,13 +926,12 @@
     tabelle.forEach(function (e, index) {
       var tr = document.createElement("tr");
       tr.dataset.index = index;
-      if (marke.zeilen.indexOf(index) >= 0) tr.className = "markiert";
+      if (markiert.indexOf(e.name) >= 0) tr.className = "markiert";
       var tdName = document.createElement("td");
       var farbe = document.createElement("span");
-      farbe.className = "farbe"; farbe.style.background = FLAECHE[e.farbe]; farbe.style.borderColor = RAHMEN[e.farbe];
+      farbe.className = "farbe"; farbe.style.background = FLAECHE[e.farbe]; farbe.style.borderColor = RAND[e.farbe];
       tdName.appendChild(farbe);
-      tdName.appendChild(document.createTextNode(e.name || "ohne Namen"));
-      if (!e.name) tdName.className = "ohne";
+      tdName.appendChild(document.createTextNode(e.name));
       tr.appendChild(tdName);
       [e.typ, e.adr, e.n].forEach(function (v) {
         var td = document.createElement("td"); td.textContent = v; tr.appendChild(td);
@@ -750,7 +943,7 @@
     });
   }
 
-  // Wertigkeit eines Bits: Sie hängt davon ab, die wievielte Zelle des Wertes es ist.
+  // Wertigkeit eines Bits: Sie hängt davon ab, die wievielte Zelle des Felds es ist.
   function gewicht(exponent, negativ) {
     var vz = negativ ? "−" : "";
     if (exponent <= 15) return vz + String(1n << BigInt(exponent));
@@ -760,19 +953,18 @@
   function zeichneBits() {
     var tb = teilBei(auswahl), e = tb && tb.e, t = tb && tb.t, wert = zellen[auswahl - START];
     var stelle = t ? auswahl - t.adr : 0, n = t ? t.n : 1;
-    var wer = e ? (e.name ? c(e.name + t.anhang) : "der Variable ohne Namen") : "";
     var kopf = "Zelle " + auswahl + ": ";
     if (!e) kopf += "Die Zelle ist frei. Kein Name in der Namenstabelle führt zu ihr.";
-    else if (n === 1) kopf += "Sie ist die einzige Zelle von " + wer + " mit dem Typ " + c(t.typ) + ".";
-    else kopf += "Sie ist die " + (stelle + 1) + ". von " + n + " Zellen von " + wer + " mit dem Typ " + c(t.typ) + ".";
-    $("bitkopf").innerHTML = kopf + " Über jedem Bit steht seine Wertigkeit.";
+    else if (n === 1) kopf += "Sie ist die einzige Zelle von " + c(e.name + "." + t.feld) + " mit dem Typ " + c(t.typ) + ".";
+    else kopf += "Sie ist die " + (stelle + 1) + ". von " + n + " Zellen von " + c(e.name + "." + t.feld) + " mit dem Typ " + c(t.typ) + ".";
+    $("bitkopf").innerHTML = saetze(kopf + " Über jedem Bit steht seine Wertigkeit.");
 
     var reihe = $("bitreihe");
     reihe.textContent = "";
     for (var j = 7; j >= 0; j--) {
       (function (j) {
         var exponent = 8 * (n - 1 - stelle) + j;
-        var negativ = !!t && TYPEN[t.typ].vorzeichen && exponent === 8 * n - 1;
+        var negativ = !!t && exponent === 8 * n - 1;
         var an = (wert >> j) & 1;
         var d = document.createElement("div");
         d.className = "bitzelle" + (an ? " an" : "") + (negativ ? " minus" : "");
@@ -787,128 +979,324 @@
 
     var summe = $("bitsumme");
     if (!e) { summe.innerHTML = "Ohne Typ ist das Bitmuster nur eine Reihe von Bits.<span class=\"muster\">" + bits(wert) + "</span>"; return; }
-    var v = wertBei(t.adr, t.typ), zeiger = TYPEN[t.typ].zeiger;
-    summe.innerHTML = "Der Typ " + c(t.typ) + " liest " + bereich(t.adr, t.n) + (t.n > 1 ? " zusammen" : "") + " als eine " + (zeiger ? "Adresse" : "Zahl") + "." +
-      "<span class=\"muster\">" + muster(t.adr, t.n) + " = " + v + "</span>" + (zeiger ? zielText(v) : "");
+    summe.innerHTML = "Der Typ " + c(t.typ) + " liest " + bereich(t.adr, t.n) + (t.n > 1 ? " zusammen" : "") + " als eine Zahl." +
+      "<span class=\"muster\">" + muster(t.adr, t.n) + " = " + wertBei(t.adr, t.typ) + "</span>";
   }
 
-  function zeichnePfeile() {
-    var g = $("pfeilgruppe"), rahmen = $("speicher").getBoundingClientRect();
-    g.textContent = "";
-    tabelle.forEach(function (e) {
-      if (!TYPEN[e.typ] || !TYPEN[e.typ].zeiger) return;
-      var ziel = wertVon(e);
-      if (!imModell(ziel, 1)) return;
-      var von = document.querySelector('.zelle[data-adr="' + e.adr + '"]');
-      var nach = document.querySelector('.zelle[data-adr="' + Number(ziel) + '"]');
-      if (!von || !nach) return;
-      var a = von.getBoundingClientRect(), b = nach.getBoundingClientRect();
-      var x1 = a.left + a.width / 2 - rahmen.left, x2 = b.left + b.width / 2 - rahmen.left;
-      var y1, y2, kx, ky;
-      if (b.top < a.top - 4) {            // Ziel liegt in einer Reihe darüber
-        y1 = a.top - rahmen.top; y2 = b.bottom - rahmen.top + 3;
-        kx = (x1 + x2) / 2; ky = (y1 + y2) / 2;
-      } else if (b.top > a.top + 4) {     // Ziel liegt in einer Reihe darunter
-        y1 = a.bottom - rahmen.top; y2 = b.top - rahmen.top - 3;
-        kx = (x1 + x2) / 2; ky = (y1 + y2) / 2;
-      } else {                            // gleiche Reihe: Bogen über den Zellen
-        y1 = a.top - rahmen.top; y2 = b.top - rahmen.top - 3;
-        kx = (x1 + x2) / 2; ky = y1 - 26;
-        if (x1 === x2) return;
-      }
-      var ns = "http://www.w3.org/2000/svg";
-      var p = document.createElementNS(ns, "path");
-      p.setAttribute("d", "M" + x1 + "," + y1 + " Q" + kx + "," + ky + " " + x2 + "," + y2);
-      p.setAttribute("marker-end", "url(#spitze)");
-      var k = document.createElementNS(ns, "circle");
-      k.setAttribute("cx", x1); k.setAttribute("cy", y1); k.setAttribute("r", 4);
-      g.appendChild(p); g.appendChild(k);
+  // Rahmen um die Zellen adr bis adr + n − 1. Läuft der Bereich über zwei Reihen, bekommt jede Reihe ein Stück mit Schild.
+  function rahme(speicherId, zellenId, schicht, adr, n, klasse, schild, abstand) {
+    var boden = $(speicherId).getBoundingClientRect(), reihen = [];
+    adressen(adr, n).forEach(function (a) {
+      var z = document.querySelector("#" + zellenId + ' .zelle[data-adr="' + a + '"]');
+      if (!z) return;
+      var r = z.getBoundingClientRect(), letzteReihe = reihen[reihen.length - 1];
+      if (letzteReihe && Math.abs(letzteReihe.top - r.top) < 4) { letzteReihe.right = r.right; letzteReihe.bottom = Math.max(letzteReihe.bottom, r.bottom); }
+      else reihen.push({ left: r.left, right: r.right, top: r.top, bottom: r.bottom });
+    });
+    reihen.forEach(function (r, nr) {
+      if (r.right - r.left < 1) return;   // die Stufe ist nicht sichtbar
+      var d = document.createElement("div");
+      d.className = "rahmen " + klasse + (nr < reihen.length - 1 ? " offen-rechts" : "") + (nr > 0 ? " offen-links" : "");
+      d.style.left = (r.left - boden.left - abstand) + "px";
+      d.style.top = (r.top - boden.top - abstand) + "px";
+      d.style.width = (r.right - r.left + 2 * abstand) + "px";
+      d.style.height = (r.bottom - r.top + 2 * abstand) + "px";
+      var b = document.createElement("b"); b.textContent = schild;
+      d.appendChild(b);
+      schicht.appendChild(d);
     });
   }
 
-  $("weiter").addEventListener("click", weiter);
-  $("zurueck").addEventListener("click", zurueck);
-  $("vorn").addEventListener("click", vonVorn);
-  window.addEventListener("resize", zeichnePfeile);
+  function zeichneSchicht() {
+    var schicht = $("schicht");
+    schicht.textContent = "";
+    if (marke) rahme("speicher", "zellen", schicht, marke.adr, marke.n, marke.art, SCHILD[marke.art], 5);
+  }
+
+  // ---- Schritt 1 und 2: ein Feld wählen ----
+  // Beide Demos zeigen feste Variablen mit Nullen in allen Zellen: s ab 100, in Schritt 2 dazu t ab 108.
+  var FEST = [{ name: "s", adr: 100 }, { name: "t", adr: 108 }];
+  var B = { feld: 2 };              // Schritt 1: das gewählte Feld
+  var A = { vari: 0, feld: 1 };     // Schritt 2: die gewählte Variable und das gewählte Feld
+
+  function zeichneFest(zellenId, anzahl) {
+    var feld = $(zellenId);
+    feld.textContent = "";
+    for (var i = 0; i < anzahl; i++) {
+      var adr = START + i, nrVar = Math.floor(i / GROESSE), ab = i % GROESSE;
+      var nrFeld = BAU.eintrag.reduce(function (r, b, k) { return ab >= b.ab ? k : r; }, 0);
+      var d = document.createElement("div");
+      d.className = "zelle belegt f" + nrVar + (nrFeld % 2 ? " zweit" : "");
+      d.dataset.adr = adr;
+      var s1 = document.createElement("span"); s1.className = "adr"; s1.textContent = adr;
+      var s2 = document.createElement("span"); s2.className = "inhalt"; s2.textContent = "00000000";
+      d.appendChild(s1); d.appendChild(s2);
+      feld.appendChild(d);
+    }
+  }
+
+  function bauplanText() {
+    var b = BAU.eintrag[B.feld], n = TYPEN[b.typ].n;
+    var davor = BAU.eintrag.slice(0, B.feld);
+    var t = "Das Feld " + c(b.feld) + " hat den Typ " + c(b.typ) + " und belegt " + zellenWort(n) + ". ";
+    if (!davor.length) t += "Es ist das erste Feld und hat den Abstand 0. ";
+    else t += "Davor " + (davor.length === 1 ? "liegt " : "liegen ") + davor.map(function (x) { return c(x.feld); }).join(davor.length === 2 ? " und " : ", ").replace(/, ([^,]*)$/, " und $1") +
+      " mit " + (davor.length === 1 ? zellenWort(TYPEN[davor[0].typ].n) : davor.map(function (x) { return TYPEN[x.typ].n; }).join(" + ") + " = " + zellenWort(b.ab)) + ". Der Abstand ist deshalb " + b.ab + ". ";
+    t += "In der Variable " + c("s") + ", die an der Adresse 100 beginnt, " + (n === 1 ? "ist das " : "sind das ") + bereich(100 + b.ab, n) + ".";
+    return t;
+  }
+
+  function zeichneBauplan() {
+    var b = BAU.eintrag[B.feld];
+    Array.prototype.forEach.call(document.querySelectorAll("[data-bfeld]"), function (k) { k.classList.toggle("aktiv", Number(k.dataset.bfeld) === B.feld); });
+    Array.prototype.forEach.call(document.querySelectorAll("#bauplan tbody tr"), function (tr, i) { tr.classList.toggle("benutzt", i === B.feld); });
+    $("b-schild").textContent = "s." + b.feld;
+    $("b-text").innerHTML = saetze(bauplanText());
+    var schicht = $("b-schicht");
+    schicht.textContent = "";
+    rahme("b-speicher", "b-zellen", schicht, 100 + b.ab, TYPEN[b.typ].n, "ziel", "s." + b.feld, 6);
+  }
+
+  function adresseFormel() {
+    var v = FEST[A.vari], b = BAU.eintrag[A.feld];
+    return "Adresse von " + v.name + "." + b.feld + " = " + v.adr + " + " + b.ab + " = " + (v.adr + b.ab);
+  }
+  function adresseText() {
+    var v = FEST[A.vari], b = BAU.eintrag[A.feld], n = TYPEN[b.typ].n;
+    return "In der Namenstabelle im Modell steht für " + c(v.name) + " die Adresse " + v.adr + ". " +
+      "Im Bauplan steht für " + c(b.feld) + " der Abstand " + b.ab + ". " +
+      "Das Feld hat den Typ " + c(b.typ) + " und belegt " + bereich(v.adr + b.ab, n) + ".";
+  }
+
+  function zeichneAdresse() {
+    var v = FEST[A.vari], b = BAU.eintrag[A.feld];
+    Array.prototype.forEach.call(document.querySelectorAll("[data-avar]"), function (k) { k.classList.toggle("aktiv", Number(k.dataset.avar) === A.vari); });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-afeld]"), function (k) { k.classList.toggle("aktiv", Number(k.dataset.afeld) === A.feld); });
+    Array.prototype.forEach.call(document.querySelectorAll("#a-namen tbody tr"), function (tr, i) { tr.classList.toggle("markiert", i === A.vari); });
+    $("a-schild").textContent = v.name + "." + b.feld;
+    $("a-formel").textContent = adresseFormel();
+    $("a-text").innerHTML = saetze(adresseText());
+    var schicht = $("a-schicht");
+    schicht.textContent = "";
+    rahme("a-speicher", "a-zellen", schicht, v.adr + b.ab, TYPEN[b.typ].n, "ziel", v.name + "." + b.feld, 6);
+  }
+
+  function zeichneAlleRahmen() { zeichneSchicht(); zeichneBauplan(); zeichneAdresse(); }
 
   // ---- Reiter ----
+  // Jede Stufe hat eine eigene Adresse, zum Beispiel …interaktiv.html#adresse
+  var ANKER = ["stand", "worum", "bauplan", "adresse", "programm", "quiz", "ausprobieren", "kurstext"];
+  var ALTE_ANKER = { speicher: "programm", aufgaben: "quiz" };   // Adressen des Stands bis 2026-12-19
+  var S_BAUPLAN = 2, S_ADRESSE = 3, S_PROGRAMM = 4, S_QUIZ = 5, S_PROBE = 6;
+
   function zeigeStufe(nummer, nachOben) {
     var gewechselt = nummer !== stufe;
     stufe = nummer;
-    Array.prototype.forEach.call(document.querySelectorAll(".stufe"), function (x) { x.classList.toggle("active", x.id === "stufe-" + nummer); });
+    Array.prototype.forEach.call(document.querySelectorAll(".stufe"), function (s) { s.classList.toggle("active", s.id === "stufe-" + nummer); });
     Array.prototype.forEach.call(document.querySelectorAll(".tab"), function (k) { k.classList.toggle("active", Number(k.dataset.stufe) === nummer); });
-    if (nachOben) { history.replaceState(null, "", "#" + ANKER[nummer]); (function () { const r = document.querySelector(".tabs"); if (r && r.getBoundingClientRect().top < 0) r.scrollIntoView({ behavior: "smooth", block: "start" }); })(); }
-    requestAnimationFrame(zeichnePfeile);
+    if (nachOben) {
+      history.replaceState(null, "", "#" + ANKER[nummer]);
+      (function () { var r = document.querySelector(".tabs"); if (r && r.getBoundingClientRect().top < 0) r.scrollIntoView({ behavior: "smooth", block: "start" }); })();
+    }
+    zeichneAlleRahmen(); requestAnimationFrame(zeichneAlleRahmen);
     if (gewechselt) melde(true);   // die Antworten gehören zum Schritt davor
   }
-  function stufeAusAdresse() { return Math.max(0, ANKER.indexOf(location.hash.slice(1))); }
+  function stufeAusAdresse() {
+    var h = location.hash.slice(1);
+    return Math.max(0, ANKER.indexOf(ALTE_ANKER[h] || h));
+  }
+
+  // ---- Bedienung ----
+  $("weiter").addEventListener("click", weiter);
+  $("zurueck").addEventListener("click", zurueck);
+  $("vorn").addEventListener("click", function () { vonVorn(false); });
+  window.addEventListener("resize", zeichneAlleRahmen);
   document.addEventListener("click", function (ev) {
-    var k = ev.target.closest("[data-stufe], [data-gehe]");
-    if (k) zeigeStufe(Number(k.dataset.stufe !== undefined ? k.dataset.stufe : k.dataset.gehe), true);
+    var k = ev.target.closest("[data-stufe], [data-gehe], [data-bfeld], [data-avar], [data-afeld]");
+    if (!k) return;
+    if (k.dataset.bfeld !== undefined) { B.feld = Number(k.dataset.bfeld); zeichneBauplan(); melde(false); return; }
+    if (k.dataset.avar !== undefined) { A.vari = Number(k.dataset.avar); zeichneAdresse(); melde(false); return; }
+    if (k.dataset.afeld !== undefined) { A.feld = Number(k.dataset.afeld); zeichneAdresse(); melde(false); return; }
+    zeigeStufe(Number(k.dataset.stufe !== undefined ? k.dataset.stufe : k.dataset.gehe), true);
   });
   window.addEventListener("hashchange", function () { zeigeStufe(stufeAusAdresse(), false); });
 
+  // ---- Schritt 5: selbst ausprobieren ----
+  // Eingerückt mit einem Tabulator wie im Editor. Was Go 1.26.10 ausgibt.
+  var TYP_GO = ["type eintrag struct {", TAB + "matrikel int32", TAB + "semester int16", TAB + "note     int8", TAB + "versuch  int8", "}"];
+  var TYP_ANDERS = ["type eintrag struct {", TAB + "note     int8", TAB + "matrikel int32", TAB + "versuch  int8", TAB + "semester int16", "}"];
+  function PROG(typ, zeilen, mitUnsafe) {
+    return "package main" + NL + NL + (mitUnsafe ? "import (" + NL + TAB + '"fmt"' + NL + TAB + '"unsafe"' + NL + ")" : 'import "fmt"') + NL + NL +
+      typ.join(NL) + NL + NL +
+      "func main() {" + NL + zeilen.map(function (z) { return TAB + z + NL; }).join("") + "}" + NL;
+  }
+  var probe = Ausprobieren.einrichten({
+    ziel: $("werkstatt"),
+    reiter: document.querySelector('.tab[data-stufe="6"]'),
+    fassungen: [
+      { name: "Ein Programm im Speicher", code: PROG(TYP_GO, ["var s eintrag", "s.matrikel = 1234567", "s.semester = 3", "s.note = 2", "var t eintrag", "t = s", "t.note = 1", "fmt.Println(s, t)"]), ergebnis: { ausgabe: "{1234567 3 2 0} {1234567 3 1 0}" + NL } },
+      { name: "Zellen zählen", code: PROG(TYP_GO, ["var s eintrag", "fmt.Println(unsafe.Sizeof(s))", "fmt.Println(unsafe.Offsetof(s.matrikel), unsafe.Offsetof(s.semester), unsafe.Offsetof(s.note), unsafe.Offsetof(s.versuch))"], true), ergebnis: { ausgabe: "8" + NL + "0 4 6 7" + NL } },
+      { name: "Andere Reihenfolge", code: PROG(TYP_ANDERS, ["var s eintrag", "fmt.Println(unsafe.Sizeof(s))", "fmt.Println(unsafe.Offsetof(s.note), unsafe.Offsetof(s.matrikel), unsafe.Offsetof(s.versuch), unsafe.Offsetof(s.semester))"], true), ergebnis: { ausgabe: "12" + NL + "0 4 8 10" + NL } },
+      { name: "Ein Array von Einträgen", code: PROG(TYP_GO, ["var liste [3]eintrag", "liste[1].note = 2", "fmt.Println(unsafe.Sizeof(liste))", "fmt.Println(liste)"], true), ergebnis: { ausgabe: "24" + NL + "[{0 0 0 0} {0 0 2 0} {0 0 0 0}]" + NL } }
+    ],
+    beiAenderung: function () { if (stufe === S_PROBE) melde(false); }
+  });
+
+  // ---- Schritt 4: Quiz ----
+  // f: Frage, c: Code zur Frage, a: Antworten, r: Index der richtigen Antwort, l: Begründung
+  var TERMIN = "type termin struct {" + NL + "    jahr   int16" + NL + "    monat  int8" + NL + "    tag    int8" + NL + "    minute int32" + NL + "}";
+  var FRAGEN = [
+    { f: "Wie viele Zellen reserviert diese Deklaration im Modell?", c: TERMIN,
+      a: ["Keine", "4", "8", "Das hängt von den Werten ab"], r: 0,
+      l: "Die Deklaration eines Typs legt nur den Bauplan fest. Erst eine Variable dieses Typs, zum Beispiel var v termin, reserviert 8 Zellen." },
+    { f: "Die Variable v hat den Typ termin von Frage 1 und beginnt an der Adresse 300. An welcher Adresse beginnt v.tag?", a: ["301", "302", "303", "304"], r: 2,
+      l: "Vor tag liegen jahr mit 2 Zellen und monat mit 1 Zelle. Der Abstand von tag ist 3, die Adresse ist 300 + 3 = 303." },
+    { f: "v hat den Typ termin und beginnt an der Adresse 300. Welche Zellen beschreibt die Zeile v.minute = 615?", a: ["Die Zelle 304", "Die Zellen 304 bis 307", "Die Zellen 300 bis 307", "Die Zellen 303 bis 306"], r: 1,
+      l: "minute hat den Abstand 2 + 1 + 1 = 4 und den Typ int32, also 4 Zellen. Die Zeile beschreibt die Zellen 304 bis 307. Die übrigen Zellen von v bleiben unverändert." },
+    { f: "Was gibt dieses Programm aus? v und u haben den Typ termin.", c: "var v termin" + NL + "v.jahr = 2027" + NL + "v.monat = 1" + NL + "v.tag = 9" + NL + "u := v" + NL + "u.tag = 16" + NL + "fmt.Println(v, u)",
+      a: ["{2027 1 16 0} {2027 1 16 0}", "{2027 1 9 0} {2027 1 16 0}", "{2027 1 9} {2027 1 16}", "{2027 1 9 0} {0 0 16 0}"], r: 1,
+      l: "u := v kopiert alle 8 Zellen von v in die Zellen von u. Danach sind es zwei Variablen mit eigenen Zellen. u.tag = 16 beschreibt nur eine Zelle von u. Das Feld minute hat in beiden den Null-Wert 0." },
+    { f: "Warum kann der Rechner die Adresse eines Felds nicht wie bei einem Array aus einer Nummer berechnen?", a: ["Weil ein Verbund keine Adresse hat", "Weil die Felder verschieden groß sein dürfen", "Weil die Felder nicht hintereinander liegen", "Weil ein Verbund höchstens vier Felder hat"], r: 1,
+      l: "Bei einem Array sind alle Elemente gleich groß, deshalb genügt Index · Zellen je Element. Die Felder eines Verbunds dürfen verschieden groß sein. Der Abstand jedes Felds steht deshalb im Bauplan des Typs." }
+  ];
+  var Q = { wahl: [] };
+  function escQ(t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+  function zeichneQuiz() {
+    $("quiz").innerHTML = FRAGEN.map(function (q, i) {
+      var w = Q.wahl[i];
+      return '<div class="qfrage"><h3>Frage ' + (i + 1) + ": " + escQ(q.f) + "</h3>" + (q.c ? "<pre>" + escQ(q.c) + "</pre>" : "") + '<div class="qwahl">' +
+        q.a.map(function (t, k) { return '<button type="button" data-frage="' + i + '" data-antwort="' + k + '" class="' + (w === undefined ? "" : k === q.r ? "richtig" : k === w ? "falsch" : "") + '"' + (w === undefined ? "" : " disabled") + ">" + "ABCD"[k] + ") " + escQ(t) + "</button>"; }).join("") + "</div>" +
+        (w === undefined ? "" : '<div class="qloesung">' + (w === q.r ? "Richtig. " : "Falsch, richtig ist " + "ABCD"[q.r] + ". ") + escQ(q.l) + "</div>") + "</div>";
+    }).join("");
+  }
+  $("quiz").addEventListener("click", function (ev) {
+    var k = ev.target.closest("[data-frage]");
+    if (!k || Q.wahl[k.dataset.frage] !== undefined) return;
+    Q.wahl[k.dataset.frage] = Number(k.dataset.antwort);
+    zeichneQuiz();
+    melde(false);
+  });
+  function quizStand() {
+    var t = ["Der Schritt zeigt fünf Fragen mit je vier Antworten. Nach einem Klick auf eine Antwort steht darunter, ob sie stimmt und warum. Eine Antwort lässt sich nicht ändern, bis die Seite neu geladen wird."];
+    FRAGEN.forEach(function (q, i) {
+      var w = Q.wahl[i];
+      t.push("Frage " + (i + 1) + ": " + q.f + (q.c ? " Code: " + q.c.split(NL).join(" ; ") : "") + " Antworten: " + q.a.map(function (x, k) { return "ABCD"[k] + ") " + x; }).join(", ") + ". " +
+        (w === undefined ? "Noch nicht beantwortet. Die Lösung nennt die Leiste nicht, sie gibt einen Hinweis." : "Gewählt: " + "ABCD"[w] + ", " + (w === q.r ? "richtig." : "falsch, richtig ist " + "ABCD"[q.r] + ".") + " Begründung auf der Seite: " + q.l));
+    });
+    return t;
+  }
+
   // ---- Kurslotse ----
   // Der Dialog selbst steht in kurslotse.js. Hier steht, was nur diese Seite weiß: der Stand der Demo in Sätzen.
-  var SCHRITTE = ["Worum es geht", "Schritt 1: Der Bauplan des Typs", "Schritt 2: Ein Programm im Speicher", "Aufgaben", "Bezug zum Kurstext"];
+  var SCHRITTE = ["Wo wir stehen", "Worum es geht", "Schritt 1: Der Bauplan des Typs", "Schritt 2: Die Adresse eines Felds", "Schritt 3: Ein Programm im Speicher", "Schritt 4: Quiz", "Schritt 5: Selbst ausprobieren", "Schritt 6: Bezug zum Kurstext"];
+  var BAUPLAN_SATZ = "Der Bauplan des Typs eintrag im Modell: matrikel int32 mit Abstand 0 und 4 Zellen, semester int16 mit Abstand 4 und 2 Zellen, note int8 mit Abstand 6 und 1 Zelle, versuch int8 mit Abstand 7 und 1 Zelle, zusammen 8 Zellen.";
   function glatt(t) { return t.replace(/\s+/g, " ").trim(); }
   function textVon(id) { return glatt($(id).innerText || $(id).textContent); }
-  var einzeilig = function (code) { return glatt(code.split(String.fromCharCode(10)).join(" ")); };
 
-  function standSaetze() {
-    if (stufe === 4) return ["Dieser Schritt hat keine Demo. Er ordnet die Schritte der Lektion dem Kurstext zu."];
-    if (stufe === 0) return ["Dieser Schritt hat keine Demo. In diesem Schritt lässt sich nichts ausprobieren."];
-    if (stufe === 1) return ["Dieser Schritt hat keine Demo. Die Tabelle mit dem Bauplan ist fest. In diesem Schritt lässt sich nichts ausprobieren."];
-    if (stufe === 3) return ["Dieser Schritt hat keine Demo. Die Aufgaben beziehen sich auf Schritt 1 und auf die Demo in Schritt 2.",
-      "Die Antwort einer Aufgabe ist verdeckt, bis der Student „Antwort“ aufklappt."];
+  function demoStand() {
     var belegt = [];
     for (var i = 0; i < ANZAHL; i++) if (eintragBei(START + i)) belegt.push("Zelle " + (START + i) + " enthält " + bits(zellen[i]));
     var zeilen = tabelle.map(function (e) {
-      return "Name " + (e.name || "ohne Namen") + ", Typ " + e.typ + ", Adresse " + e.adr + ", " + zellenWort(e.n) + ", Wert " + ausgabeWert(e);
+      return "Name " + e.name + ", Typ " + e.typ + ", Adresse " + e.adr + ", " + zellenWort(e.n) + ", Wert " + ausgabeWert(e) +
+        ", Felder: " + e.teile.map(function (t) { return e.name + "." + t.feld + " in " + bereichKurz(t.adr, t.n) + " mit dem Wert " + wertBei(t.adr, t.typ); }).join(", ");
     });
+    var getan = 0;
+    for (var z = 0; z < pos.z; z++) getan += PROGRAMM[z].teile.length;
+    if (!amEnde()) getan += pos.t;
+    var rahmen;
+    if (!letzte) rahmen = "Keine Zelle trägt einen Rahmen.";
+    else if (!marke) rahmen = "Im letzten Teilschritt trägt keine Zelle einen Rahmen, der Rechner hat keine Zelle gelesen und keine beschrieben.";
+    else {
+      var tb = teilBei(marke.adr), ganz = tb && tb.e.adr === marke.adr && tb.e.n === marke.n;
+      rahmen = "Den Rahmen mit dem Schild „" + SCHILD[marke.art] + "“ tragen " + bereichKurz(marke.adr, marke.n) + ": " +
+        (ganz ? "alle Zellen der Variable " + tb.e.name : "die Zellen des Felds " + tb.e.name + "." + tb.t.feld) + ".";
+    }
     return [
-      schritt === 0 ? "Noch ist keine Zeile des Programms ausgeführt." :
-        "Ausgeführt sind " + schritt + " von " + PROGRAMM.length + " Zeilen. Zuletzt ausgeführt wurde Zeile " + schritt + ": " + einzeilig(PROGRAMM[schritt - 1].code),
-      abgebrochen ? "Das Programm ist abgebrochen. Es lässt sich nur mit „eine Zeile zurück“ oder „von vorn“ fortsetzen." :
-        schritt >= PROGRAMM.length ? "Das Programm ist zu Ende." : "Als nächste Zeile folgt Zeile " + (schritt + 1) + ": " + einzeilig(PROGRAMM[schritt].code),
+      "Die Aufgabe: das Programm Teilschritt für Teilschritt ausführen und vor jedem Klick voraussagen, welche Zellen den Rahmen tragen.",
+      !letzte ? "Noch ist kein Teilschritt des Programms ausgeführt." :
+        "Ausgeführt sind " + getan + " von " + GESAMT + " Teilschritten. Zuletzt ausgeführt wurde " + woText() + ": " + einzeilig(PROGRAMM[letzte.z].code),
+      amEnde() ? "Das Programm ist zu Ende." :
+        "Als Nächstes folgt Zeile " + (pos.z + 1) + (PROGRAMM[pos.z].teile.length > 1 ? ", Teilschritt " + (pos.t + 1) + " von " + PROGRAMM[pos.z].teile.length : "") + ": " + einzeilig(PROGRAMM[pos.z].code),
+      rahmen,
       zeilen.length ? "Die Namenstabelle im Modell hat diese Zeilen: " + zeilen.join(" ; ") + "." : "Die Namenstabelle im Modell hat noch keine Zeile.",
-      "Der Bauplan des Typs student: matrikel int32 mit Abstand 0 und 4 Zellen, semester int16 mit Abstand 4 und 2 Zellen, note int8 mit Abstand 6 und 1 Zelle, versuch int8 mit Abstand 7 und 1 Zelle.",
+      BAUPLAN_SATZ,
       belegt.length ? "Reservierte Zellen im Hauptspeicher: " + belegt.join(", ") + ". Alle anderen Zellen von " + START + " bis " + (START + ANZAHL - 1) + " sind frei." :
-        "Alle 32 Zellen von " + START + " bis " + (START + ANZAHL - 1) + " sind frei.",
+        "Alle 16 Zellen von " + START + " bis " + (START + ANZAHL - 1) + " sind frei.",
       "Unter „Was der Rechner in dieser Zeile tut“ steht: " + textVon("meldung"),
       "Groß gezeigt wird Zelle " + auswahl + " mit dem Bitmuster " + bits(zellen[auswahl - START]) + ". Darüber steht: " + textVon("bitkopf") + " Darunter steht: " + textVon("bitsumme"),
-      "Ein Bit, das der Student von Hand umschaltet, ändert den Wert des Feldes sofort. Die Namenstabelle bleibt gleich.",
-      "Handgriffe: „nächste Zeile ausführen“, „eine Zeile zurück“, „von vorn“, eine Zelle im Hauptspeicher anklicken, eine Zeile der Namenstabelle anklicken, ein Bit der groß gezeigten Zelle umschalten. Das Programm lässt sich nicht ändern."
+      "Ein Bit, das der Student von Hand umschaltet, ändert den Wert des Felds sofort. Die Namenstabelle bleibt gleich.",
+      "Handgriffe: „nächster Teilschritt“, „einen Teilschritt zurück“, „von vorn“, eine Zelle im Hauptspeicher anklicken, eine Zeile der Namenstabelle anklicken, ein Bit der groß gezeigten Zelle umschalten. Das Programm selbst lässt sich nicht ändern."
     ];
   }
-  function kurzStand() {
-    if (stufe !== 2) return "";
-    return schritt === 0 ? "keine Zeile ausgeführt" : "Zeile " + schritt + ": " + einzeilig(PROGRAMM[schritt - 1].code).slice(0, 40);
+
+  function standSaetze() {
+    if (stufe === 0) return ["Dieser Schritt hat keine Demo. Er stellt drei Fragen zum Vorwissen aus den Lektionen „Speichermodell: Name, Typ und Adresse“, „Speichermodell: Arrays“ und „Verbund in Go“, jede mit einer aufklappbaren Auflösung."];
+    if (stufe === 1) return ["Dieser Schritt hat keine Demo. In diesem Schritt lässt sich nichts ausprobieren."];
+    if (stufe === S_BAUPLAN) {
+      var b = BAU.eintrag[B.feld];
+      return [
+        "Die Demo zeigt eine Variable s vom Typ eintrag in den Zellen 100 bis 107, alle Zellen enthalten Nullen. Daneben steht der Bauplan des Typs als Tabelle.",
+        "Gewählt ist das Feld " + b.feld + ". Im Bauplan ist seine Zeile hervorgehoben: Typ " + b.typ + ", Abstand " + b.ab + ", " + zellenWort(TYPEN[b.typ].n) + ".",
+        "Die gestrichelte Linie mit dem Schild s." + b.feld + " umschließt " + bereichKurz(100 + b.ab, TYPEN[b.typ].n) + ".",
+        "Unter „Was der Bauplan über das Feld sagt“ steht: " + textVon("b-text"),
+        BAUPLAN_SATZ,
+        "Handgriffe: eines der vier Felder matrikel, semester, note, versuch wählen. Sonst lässt sich in diesem Schritt nichts ändern."
+      ];
+    }
+    if (stufe === S_ADRESSE) {
+      var v = FEST[A.vari], f = BAU.eintrag[A.feld];
+      return [
+        "Die Demo zeigt zwei Variablen vom Typ eintrag: s in den Zellen 100 bis 107 und t in den Zellen 108 bis 115, alle Zellen enthalten Nullen. Die Namenstabelle im Modell hat zwei Zeilen: s, eintrag, Adresse 100, 8 Zellen und t, eintrag, Adresse 108, 8 Zellen.",
+        "Gewählt sind die Variable " + v.name + " und das Feld " + f.feld + ".",
+        "Unter „Die Rechnung“ steht: " + adresseFormel() + ". " + textVon("a-text"),
+        "Die gestrichelte Linie mit dem Schild " + v.name + "." + f.feld + " umschließt " + bereichKurz(v.adr + f.ab, TYPEN[f.typ].n) + ".",
+        BAUPLAN_SATZ,
+        "Handgriffe: eine der zwei Variablen s und t wählen, eines der vier Felder wählen. Sonst lässt sich in diesem Schritt nichts ändern."
+      ];
+    }
+    if (stufe === S_PROGRAMM) return demoStand();
+    if (stufe === S_QUIZ) return quizStand();
+    if (stufe === S_PROBE) return probe.stand();
+    return ["Dieser Schritt hat keine Demo. Er ordnet die Schritte der Lektion dem Kurstext zu."];
   }
-  // Die Programmzeilen von Schritt 2 stehen in einer Liste und nicht in pre
+  function kurzStand() {
+    if (stufe === S_BAUPLAN) return "Feld " + BAU.eintrag[B.feld].feld;
+    if (stufe === S_ADRESSE) return FEST[A.vari].name + "." + BAU.eintrag[A.feld].feld;
+    if (stufe === S_PROGRAMM) return !letzte ? "kein Teilschritt ausgeführt" : woText() + ": " + kurzCode(letzte.z) + (marke ? ", " + SCHILD[marke.art] : "");
+    if (stufe === S_QUIZ) return Q.wahl.filter(function (w) { return w !== undefined; }).length + " von " + FRAGEN.length + " Fragen beantwortet";
+    if (stufe === S_PROBE) return probe.kurz();
+    return "";
+  }
+  // Das Programm von Schritt 3 steht in einer Liste und nicht in pre, das in Schritt 5 im Kasten zum Ausprobieren.
   function programmZeilen() {
-    if (stufe !== 2) return [];
-    return PROGRAMM.map(function (z, i) {
-      return (i + 1) + "  " + einzeilig(z.code) + (i === schritt - 1 ? "   // zuletzt ausgeführt" : i < schritt ? "   // ausgeführt" : "");
+    if (stufe === S_PROGRAMM) return PROGRAMM.map(function (z, i) {
+      var fertig = letzte && (i < pos.z), teilweise = letzte && i === pos.z && pos.t > 0;
+      return (i + 1) + "  " + einzeilig(z.code) + (teilweise ? "   // Teilschritt " + pos.t + " von " + z.teile.length + " ausgeführt" : fertig ? (i === letzte.z ? "   // zuletzt ausgeführt" : "   // ausgeführt") : "");
     });
+    if (stufe === S_PROBE) return probe.zeilen() || [];
+    return [];
   }
 
-  vonVorn();
+  zeichneFest("b-zellen", 8);
+  zeichneFest("a-zellen", 16);
+  vonVorn(true);
+  zeichne();
+  zeichneQuiz();
   zeigeStufe(stufeAusAdresse(), false);
   Kurslotse.einrichten({
-    titel: "Speichermodell: Verbund-Datentyp in Go",
-    thema: "Verbund, struct, Feld, Adresse eines Feldes, Bauplan des Typs, Kopie eines Verbunds, Hauptspeicher",
+    titel: "Speichermodell: Verbund in Go",
+    thema: "Verbund, struct, Feld, Adresse eines Felds, Bauplan des Typs, Abstand, Kopie eines Verbunds, Hauptspeicher, Zelle",
     bezug: "Kurstext v3.0.6, Abschnitt 8.2 und 8.2.3, Seiten 199–205",
     beschreibung: "../kurslotse/kap8-verbund/go_k8_speichermodell_verbund_interaktiv.md",
     reiter: function () { return ANKER[stufe]; },
     schritt: function () { return SCHRITTE[stufe]; },
     sichtbar: function () { return $("stufe-" + stufe); },
-    text: ".card > h2, .card > p:not(.quelle), .card > ul, .card > ol:not(.programm), .hinweis, .formel, .card > table, .card > .tabellenrahmen table",
+    text: ".card > h2, .card > h3, .card > p:not(.quelle), .card > ul, .card > ol:not(.programm), .card > .hinweis, .card > .formel, .card > pre, .card > .tabellenrahmen table",
     zeilen: programmZeilen,
-    zeilenTitel: "Programm von Schritt 2:",
+    get zeilenTitel() { return stufe === S_PROGRAMM ? "Programm von Schritt 3, Zeile 1 steht vor main, die Zeilen 2 bis 9 stehen im Rumpf von main:" : undefined; },
     stand: standSaetze,
     kurz: kurzStand,
-    beispiel: "Woher weiß der Rechner, wo s.note liegt?"
+    beispiel: "Wie findet der Rechner die Zellen von s.note?"
   });
   angemeldet = true;
 })();

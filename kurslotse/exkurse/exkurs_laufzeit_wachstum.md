@@ -165,7 +165,7 @@ Reiter: kurstext
   - Abschnitt 8.4.1, Seiten 221–225, binäre Suche: Lektion: Binäre Suche in einem Verbund-Array, Schritt 4. Das Go-Programm dazu liegt im Repository: S230_binaere_suche_demo.go.
   - Abschnitt 8.4.2, Seiten 225–226, Bubblesort: Lektion: Bubblesort auf einem Verbund-Array, Schritt 4.
   - Abschnitt 9.1 und 9.2, Seiten 227–236, Einfügen ohne Verschieben: In einem sortierten Array muss beim Einfügen im Durchschnitt die Hälfte der Elemente einen Platz weiterrücken. In einer verketteten Liste genügen zwei Zeiger-Zuweisungen. Lektion: Verkettete Listen in Go, Schritt 6.
-  - Abschnitt 9.3.2, Seite 243, Suchen im binären Suchbaum: In einem balancierten Baum braucht das Suchen etwa log₂ n Schritte. Lektion: Binäre Suchbäume in Go, Schritt 4.
+  - Abschnitt 9.3.2, Seite 243, Suchen im binären Suchbaum: In einem balancierten Baum braucht das Suchen etwa log₂ n Schritte. Lektion: Binäre Suchbäume in Go, Schritt 3.
   - Ohne Abschnitt im Kurstext, Bubble Sort und Selection Sort an einem Array mit Zahlen: Lektionen: Programmierübung: Sortieren mit Bubble Sort und Programmierübung: Sortieren mit Selection Sort.
 - Unter „Was über den Kurstext hinausgeht“ steht:
   - Die Schreibweise O(…): Im Kurstext stehen nur die Wörter „logarithmisch“ und „quadratisch“. O(1), O(n) und O(n log n) kommen im Kurstext nicht vor.

@@ -18,7 +18,7 @@ Für alle Schritte gilt:
 - Eine Programmzeile besteht aus einem oder zwei Teilschritten. Jeder Klick auf „nächster Teilschritt“ führt einen Teilschritt aus. In einem Teilschritt liest der Rechner höchstens eine Variable, oder er beschreibt eine. Lesen und Schreiben geschehen nie im selben Klick.
 - Der Pfeil im Hauptspeicher führt vom Zeiger zu der Zelle, deren Adresse in ihm steht. Er gehört nur zur Darstellung. Im Hauptspeicher steht kein Pfeil, sondern eine Zahl.
 - Das Modell vereinfacht. Die Adressen sind erfunden. Ein Wert aus mehreren Zellen steht im Modell so, dass die vorderen Bits in der Zelle mit der kleineren Adresse stehen. Ein echter Rechner mit Intel- oder AMD-Prozessor legt die Zellen in umgekehrter Reihenfolge ab. Das steht nicht auf der Seite und nicht im Kurstext.
-- Zellen, die Adressen 100 bis 115 und die Namenstabelle im Modell stehen nicht im Kurstext. Sie sind eine Ergänzung des Mentors, die Seite sagt das. Im Kurstext heißt es in Abschnitt 7.4: Der Wert eines Zeigers ist die Adresse, unter der eine Variable im Speicher abgelegt ist.
+- Zellen, die Adressen 100 bis 115 und die Namenstabelle im Modell stehen nicht im Kurstext. Die Seite sagt das. Im Kurstext heißt es in Abschnitt 7.4: Der Wert eines Zeigers ist die Adresse, unter der eine Variable im Speicher abgelegt ist.
 - In Go lässt sich eine Adresse nicht von Hand verstellen und mit einem Zeiger lässt sich nicht rechnen. Nur das Modell erlaubt in Schritt 3, ein Bit im Zeiger umzuschalten. Die Seite sagt das deutlich.
 - `new` und Variablen ohne Namen behandelt diese Lektion nicht. Sie stehen in der Lektion „Zeiger als Rückgabe, Lebenszeit und new“. `nil` kommt auf der Seite nicht vor.
 - Die Lektion setzt das Modell aus den Lektionen „Speichermodell: Name, Typ und Adresse“ zu Kapitel 4 und „Speichermodell: Arrays“ zu Kapitel 6 voraus, dazu aus der Lektion „Zeiger in Go“ den Adressoperator und den Dereferenzierungsoperator.
@@ -60,7 +60,7 @@ Reiter: worum
 - Ein Absatz führt zum Zeiger: Eine Adresse ist selbst nur eine Zahl, eine Zahl lässt sich in einer Variable ablegen, eine Variable mit einer Adresse in ihren Zellen ist ein Zeiger.
 - Unter „Was die Darstellung zeigt“ steht: Der Rechner liest und beschreibt immer alle Zellen einer Variable zusammen. Deshalb umschließt ein Rahmen alle Zellen der Variable, mit dem Schild „gelesen“ oder „beschrieben“. Eine Programmzeile braucht einen oder zwei Teilschritte, jeder Klick führt einen aus.
 - Unter „Wie die Lektion vorgeht“ nennt eine Liste die fünf Schritte.
-- Ein gelber Kasten sagt, dass das Modell vereinfacht und dass Zellen, Adressen und Namenstabelle eine Ergänzung des Mentors sind.
+- Ein gelber Kasten sagt, dass das Modell vereinfacht und dass Zellen, Adressen und Namenstabelle nicht im Kurstext stehen.
 
 ### Handgriffe
 
@@ -186,7 +186,7 @@ Reiter: quiz
 
 ### Aufbau der Darstellung
 
-- Ein Satz sagt: fünf Fragen zu dieser Lektion, nach dem Klick auf eine Antwort steht darunter, ob sie stimmt und warum.
+- Ein Satz sagt: Nach dem Klick auf eine Antwort steht darunter, ob sie stimmt und warum.
 - Fünf Fragen mit je vier Antworten als Knöpfe A bis D: welche Zahl in `q` steht, wenn `x` im Modell an der Adresse 200 beginnt und der Zeiger `q` mit `q := &x` direkt dahinter liegt (200); was ein Programm mit `*z = 40` für `n` ausgibt (40); welche Zellen der Rechner für `&b` liest (keine); welche Zellen `*z` erreicht, wenn in einem Zeiger vom Typ `*int32` die Zahl 302 steht (302 bis 305); wie viele Zellen ein Zeiger auf ein Array vom Typ `[100]int16` belegt (8).
 - Nach dem Klick wird die richtige Antwort grün, eine falsch gewählte rot. Darunter steht die Begründung. Eine Antwort lässt sich nicht ändern, bis die Seite neu geladen wird.
 
@@ -231,7 +231,7 @@ Reiter: kurstext
 
 ### Aufbau der Darstellung
 
-- Ein Satz sagt, dass die Lektion zu Abschnitt 7.4 gehört. Ein zweiter sagt, dass im Kurstext steht, dass der Wert eines Zeigers eine Adresse ist, und dass Zellen, Adressen als kleine Zahlen und die Namenstabelle im Modell eine Ergänzung des Mentors sind.
+- Ein Satz sagt, dass die Lektion zu Abschnitt 7.4 gehört. Ein zweiter sagt, dass im Kurstext steht, dass der Wert eines Zeigers eine Adresse ist.
 - Eine Tabelle hat je Schritt eine Zeile. Die Spalten: Schritt, Abschnitt im Kurstext mit gedruckten Seiten, was aus dem Kurstext stammt, was nicht im Kurstext steht.
 - Aus dem Kurstext stammen: der Zeiger als Variable, deren Wert eine Adresse ist, der Zeiger-Typ, der Adressoperator, der Dereferenzierungsoperator und die Zuweisung über einen Zeiger (7.4, Seiten 173–178); die Größe von `int32` in Bit (4.3.4, Seite 63).
 - Nicht im Kurstext stehen: Zellen mit Adressen, die Namenstabelle im Modell, Rahmen, Schilder und Teilschritte, dass ein Zeiger 8 Zellen belegt, dass `&b` keine Zelle liest, der Pfeil, das Umschalten eines Bits im Zeiger, die zwei Meldungen von Go zum Rechnen mit einem Zeiger, das Paket `unsafe`, alle Fragen und Programme.

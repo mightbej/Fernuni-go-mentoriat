@@ -1,26 +1,45 @@
-# Verkettete Listen in Go
+# Verkettete Listen
 
-Die Seite erklärt die einfach verkettete Liste: warum das Einfügen in ein sortiertes Array teuer ist, wie ein Element mit zwei Zuweisungen in eine Kette kommt, welche zwei Verbund-Typen die Liste braucht und wie die Funktionen `listeAusgeben`, `längeDerListe` und `elementEinfügen` arbeiten. Sie gehört zu Kapitel 9 des Kurstexts, Abschnitt 9.1 und 9.2, Seiten 227–236.
+Die Seite ist die neue Lektion zu den Abschnitten 9.1 und 9.2 des Kurstexts, Seiten 227–236. Sie zeigt, warum das Einfügen in ein sortiertes Array Arbeit kostet, wie zwei Zuweisungen ein Element in eine Kette einhängen, welche zwei Verbund-Typen die Liste braucht und wie die Funktionen `ausgeben`, `laenge` und `einfuegen` arbeiten. Sie baut auf der Lektion „Rekursive Verbund-Typen“ auf. Schritt 7 ist ein Quiz mit fünf Fragen, Schritt 8 hat fünf Programme zum Ausführen. Vor „Worum es geht“ steht der Reiter „Wo wir stehen“ mit drei Fragen zum Vorwissen.
 
-Die Seite hat acht Reiter. Sichtbar ist immer nur ein Schritt.
+Die Seite hat elf Reiter: Wo wir stehen, Worum es geht, die Schritte 1 bis 8 und Bezug zum Kurstext als Schritt 9. Sichtbar ist immer nur ein Reiter.
 
 Für alle Schritte gilt:
 
-- Eine dynamische Datenstruktur ändert sich während der Laufzeit des Programms. Die Liste wächst mit jedem Element.
-- Die Typen aus Listing 9.1: `listenElement` mit den Feldern `wert int` und `nächstes *listenElement`, und `sortierteListe` mit dem Feld `kopf *listenElement`.
-- Im Bild des Kurstexts ist ein Element ein Wagon, das Feld `nächstes` die Kupplung, die Liste mit `kopf` die Lokomotive. Beim letzten Element ist `nächstes` gleich `nil`. Bei einer leeren Liste ist `kopf` gleich `nil`.
-- Eine leere Liste entsteht mit `liste := &sortierteListe{}`. Ein Element entsteht mit `&listenElement{wert: neuerWert}`. Beide sind anonyme Variablen: Verbünde ohne Namen, erreichbar nur über Zeiger.
-- Die Liste ist aufsteigend sortiert und darf gleiche Werte mehrfach enthalten.
-- Die Seite zeigt eine Liste auf zwei Arten. Die „Kette“: ein violetter Kasten für den Kopf oder den Anfang, dann je Element ein Kasten mit dem Wert und darunter „ab“ und der Anfangsadresse, verbunden mit Pfeilen, am Ende `nil`. Der „Hauptspeicher“: je Variable ein Block mit Zellen, Typ und Inhalt.
-- Im Modell der Seite belegen ein `int` und ein Zeiger je 8 Zellen, ein `listenElement` 16 Zellen, eine `sortierteListe` 8 Zellen. Die Adressen sind erfunden. Echte Adressen sehen anders aus, zum Beispiel `0xc000010250`.
-- In den Rahmen der Demos steht eine Adresse als „Adresse 216“, im Hauptspeicher als Zahl 216. Ein Block mit violettem Rand ist eine Zeiger-Variable.
-- Die Elemente liegen im Hauptspeicher in der Reihenfolge, in der sie erzeugt wurden. Die Reihenfolge der Liste steht allein in den Zeigern.
-- Zu einem Element, auf das kein Zeiger mehr zeigt, kommt das Programm nie wieder. Go gibt seinen Speicher später von selbst frei. Das Freigeben erklärt die Seite nicht.
-- Doppelt verkettete Listen nennt der Kurstext nur. Die Seite behandelt sie nicht.
-- Auf der Seite läuft kein Go. Der Browser stellt nach, was das Programm tut. Der Student kann keinen eigenen Code und keine eigenen Werte eingeben.
-- Die Seite verwendet keine Slices. Der Kurs arbeitet mit Arrays.
-- Zu den Aufgaben unter „Zum Weiterdenken“ gibt es auf der Seite keine Lösung. Fragt der Student danach, bekommt er einen Hinweis auf den Weg und nicht das fertige Programm.
+- Das begleitende Beispiel sind sechs Punktzahlen, die nacheinander kommen: 18, 25, 9, 30, 22 und 14. Sortiert lauten sie 9, 14, 18, 22, 25, 30.
+- Die Typen der Lektion: `type element struct { wert int; naechstes *element }` und `type liste struct { kopf *element }`. Namen im Go-Code haben keinen Umlaut.
+- Die Funktionen der Lektion: `vornEinfuegen(l *liste, wert int)` in Schritt 3, `ausgeben(l *liste)` und `laenge(l *liste) int` in Schritt 4, `einfuegen(l *liste, wert int)` in Schritt 5.
+- Fachwörter: dynamische Datenstruktur, verkettete Liste, genauer einfach verkettete Liste, Element, Verbund, Verbund-Typ, Feld, Feld-Zugriff, Zeiger, Null-Wert, `nil`, rekursiver Verbund-Typ. Die Reihe der Elemente heißt in Schritt 2 Kette, ab Schritt 3 Liste.
+- Die Zeichnung der Kette ist ein Modell, das gleiche wie in der Lektion „Rekursive Verbund-Typen“. In der oberen Reihe steht links der Zeiger auf den Anfang: in Schritt 2 die Variable `kopf`, ab Schritt 3 der Verbund der Liste mit der Aufschrift „liste“ und der Zeile `kopf`. Dahinter stehen die Elemente in der Reihenfolge der Zeiger, am Ende steht `nil` in einem gestrichelten Kasten. Ein Element ist ein Kasten mit den Zeilen `wert` und `naechstes`. Für eine Adresse steht ein orangefarbener Punkt, von dem ein Pfeil zum Ziel führt. In der unteren Reihe stehen die Variablen der Funktionen, mit den Aufschriften „main:“ und dem Namen der aufgerufenen Funktion, und ein neues Element, solange es noch nicht in der oberen Reihe steht.
+- Farben der Zeichnung: Ein gelber Kasten ist neu angelegt. Ein gelber Rand zeigt das Element, auf das `p` oder `davor` zeigt. Ein gelbes Feld wird gelesen, ein grünes Feld und ein grüner Pfeil sind eben geändert. Ein blasses Element erreicht das Programm nicht mehr.
+- Adressen als Zahlen und einen Hauptspeicher zeigt die Lektion nicht.
+- In den Demos im Einzelschritt gilt: Gelb markiert ist die Zeile, die das Programm gerade ausführt. Ein grüner Strich links zeigt eine Zeile, die schon gelaufen ist. Blau markiert ist der Aufruf in `main`, der auf das Ende der Funktion wartet.
+- Die Lektion verwendet eigene Beispiele. Die Namen `listenElement`, `sortierteListe`, `listeAusgeben`, `längeDerListe` und `elementEinfügen` aus Listing 9.1 und den Güterzug des Kurstexts nennt nur der Reiter „Bezug zum Kurstext“.
+- Die Lektion verwendet Arrays und keine Slices. Das Löschen aus der Liste und die doppelt verkettete Liste behandelt sie nicht. Bäume behandelt die Lektion „Binäre Suchbäume“.
+- Jeder Schritt 1 bis 6 hat drei Teile: zuerst „Ausprobieren“ mit der Demo und einer kurzen Einleitung, dann die Unterweisung, zuletzt der blaue Kasten „Teste dich“ mit Fragen und aufklappbarer Auflösung. Die Fragen nehmen andere Werte als die Demo.
+- Auf der Seite läuft kein Go. Der Browser stellt nach, was das Programm tut. Die Demos lassen `package main`, `import "fmt"` und die Deklarationen der Typen weg.
 - Welche Aufgaben die Klausur stellt, ist nicht bekannt. Verbindlich sind der Kurstext und Moodle der FernUniversität.
+
+## Wo wir stehen
+
+Reiter: stand
+
+### Aufbau der Darstellung
+
+- Ein Absatz knüpft an die Lektion „Rekursive Verbund-Typen“ an: Dort entstand aus drei Plätzen eine Kette, hier wird aus der Kette eine Liste, in die eine Funktion neue Werte einfügt.
+- Ein blauer Kasten „Was du schon kennst“ mit drei Fragen, jede mit aufklappbarer Auflösung und einem Link auf die Lektion „Rekursive Verbund-Typen“:
+  - Wie durchläuft eine Schleife eine Kette vom Typ `platz`? Mit `for p := erster; p != nil; p = p.naechster`.
+  - Was liefert `&platz{name: "Ben"}`? Die Adresse eines neuen Verbunds, das Feld `naechster` ist `nil`, der Ausdruck hat den Typ `*platz`.
+  - Woran erkennt die Schleife das Ende der Kette? Am Wert `nil` im Feld `naechster` des letzten Platzes.
+
+### Handgriffe
+
+- Die Auflösungen aufklappen und den Links folgen.
+- In diesem Reiter lässt sich nichts ausprobieren.
+
+### Abschnitte des Kurstexts
+
+- 8.3.1
 
 ## Worum es geht
 
@@ -28,20 +47,19 @@ Reiter: worum
 
 ### Aufbau der Darstellung
 
-- Zu sehen ist eine Karte mit Text. Eine Demo gibt es hier nicht.
-- Der Text nennt die Begriffe dynamische Datenstruktur und einfach verkettete Liste und das Bild des Güterzugs.
-- Unter „Was dazugehört“ stehen Links auf die Lektionen „Rekursive Verbund-Typen“, „Zeiger auf Verbünde“, „Zeiger in Go“ und „Arrays in Go“.
-- Unter „Die Schritte“ steht je ein Satz zu den sechs Schritten.
+- Zu sehen ist eine Karte mit Text und einer Tabelle. Eine Demo gibt es hier nicht.
+- Der Text stellt die Aufgabe: Ein Programm bekommt die sechs Punktzahlen nacheinander, und nach jeder sollen alle bisherigen Werte sortiert vorliegen.
+- In einem Array rücken dafür Werte weiter, und seine Länge steht im Typ fest. In einer verketteten Liste steht jeder Wert in einem eigenen Verbund, und ein Zeiger führt zum nächsten. Zum Einfügen genügen zwei Zuweisungen an Zeiger. Eine Datenstruktur, die während des Laufs wächst, heißt dynamische Datenstruktur.
+- Die Tabelle stellt das sortierte Array und die sortierte verkettete Liste in drei Fragen gegenüber: Was geschieht beim Einfügen (Werte rücken weiter, zwei Zeiger bekommen einen neuen Wert), wie viele Werte passen hinein (so viele, wie der Typ festlegt, beliebig viele), wie erreicht das Programm den dritten Wert (mit dem Index `a[2]`, nur über die beiden Elemente davor).
+- Unter „Wie die Lektion vorgeht“ nennt eine Liste die neun Schritte, Schritt 9 ist der Bezug zum Kurstext.
 
 ### Handgriffe
 
-- Mit den Reitern oben oder mit „Weiter zu Schritt 1“ zu einem anderen Schritt wechseln.
 - In diesem Schritt lässt sich nichts ausprobieren.
 
 ### Abschnitte des Kurstexts
 
-- 9
-- 9.2
+- 9.1
 
 ## Schritt 1: Einfügen im Array
 
@@ -49,21 +67,18 @@ Reiter: array
 
 ### Aufbau der Darstellung
 
-- Oben steht ein blauer Kasten „Erst vorhersagen, dann ausprobieren“ mit einer Frage und einer aufklappbaren „Auflösung“.
-- Der Text nennt das Beispiel des Kurstexts: einen Schrank mit Schubladen, sortiert nach Versicherungsnummern.
-- Die Demo zeigt ein Array mit acht Plätzen. Sechs sind belegt mit 3, 35, 42, 99, 111 und 176, zwei sind frei.
-- Vier Knöpfe wählen den Wert, der dazukommt: 200, 100, 40 oder 1.
-- Darunter stehen zwei Reihen „vorher“ und „nachher“. In „nachher“ ist der neue Wert gelb, die weitergerückten Elemente sind grün.
-- Ein Kasten nennt den Index des neuen Werts und die Zahl der Elemente, die weiterrücken: 0 bei 200, 2 bei 100, 4 bei 40, 6 bei 1.
-- Die Elemente rücken von hinten her weiter, das letzte zuerst. Sonst würde ein Element das nächste überschreiben.
-- Unter „Was daran stört“ stehen drei Punkte: Aufwand, große Elemente, feste Länge.
-- Der Ausweg am Ende von Abschnitt 9.1: Im Array liegen nur Schlüsselwert und Zeiger auf einen Verbund mit den übrigen Daten.
+- Unter „Ausprobieren: ein Wert kommt hinzu“ stehen vier Knöpfe: „14 einfügen“, „20 einfügen“, „27 einfügen“ und „35 einfügen“. Das Array `punkte` vom Typ `[6]int` enthält 9, 18, 22, 25 und 30, der Platz mit dem Index 5 ist frei.
+- Darunter stehen zwei Reihen von sechs Plätzen mit Index, „vorher“ und „nachher“. Der neue Wert ist gelb, die weitergerückten Werte sind grün. Ein freier Platz ist gestrichelt und enthält den Null-Wert 0.
+- Ein Kasten nennt den neuen Wert und wie viele Werte weitergerückt sind: bei 14 vier, bei 20 drei, bei 27 einer, bei 35 keiner. Ein Satz erklärt den Fall.
+- „Platz schaffen“ zeigt die Zeilen, die im Array Platz schaffen: `i := n`, dann `for i > 0 && punkte[i-1] > wert { punkte[i] = punkte[i-1]; i-- }`, danach `punkte[i] = wert`. Mit `wert := 14` gibt das Programm `[9 14 18 22 25 30]` aus. Der letzte Wert rückt zuerst.
+- „Was daran stört“: Im ungünstigsten Fall rücken alle Werte weiter, im Durchschnitt die Hälfte. Große Elemente werden mit allen Feldern kopiert. Das Einfügen gelingt nur, solange das Array einen freien Platz hat.
+- „Teste dich“ hat drei Fragen: wie viele Werte beim Einfügen der 5 weiterrücken (alle fünf), warum der letzte Wert zuerst rückt (sonst ginge ein Wert verloren) und was bei einem siebten Wert geschieht (`panic: runtime error: index out of range [6] with length 6`).
 
 ### Handgriffe
 
 - Einen der vier Werte wählen.
-- Die „Auflösung“ aufklappen.
-- Einen eigenen Wert kann der Student nicht eingeben.
+- Die Auflösungen aufklappen.
+- Ein Eingabefeld gibt es nicht.
 
 ### Abschnitte des Kurstexts
 
@@ -71,27 +86,26 @@ Reiter: array
 
 ## Schritt 2: Zwei Zuweisungen
 
-Reiter: zug
+Reiter: zuweisungen
 
 ### Aufbau der Darstellung
 
-- Oben steht der Güterzug des Kurstexts: Wagons mit Containern, sortiert nach den Nummern 3, 35, 42, 99, 111, 176. Der Container 50 soll mit. Der Eisenbahner trennt den Zug hinter dem Wagon 42, hängt den neuen Wagon an und kuppelt den Rest wieder an.
-- Eine Liste übersetzt den Zug in das Programm: Wagon ist Element, Containernummer ist Wert, Kupplung ist Zeiger auf das nächste Element, beim letzten Wagon ist der Zeiger `nil`.
-- Darunter steht ein blauer Kasten mit einer Frage und einer aufklappbaren „Auflösung“.
-- Die Kette hat die Elemente 35 ab Zelle 200, 42 ab Zelle 216 und 99 ab Zelle 232. `aktuelles` zeigt auf das Element 42. Das neue Element mit dem Wert 50 entsteht ab Zelle 248.
-- Es gibt zwei Demos mit je drei Anweisungen und den drei Knöpfen „nächste Anweisung“, „eine Anweisung zurück“ und „von vorn“. Jede Demo zeigt die Kette, Rahmen mit Variablen, den Hauptspeicher und einen Kasten mit einem Satz. Eine Ausgabe haben sie nicht.
-- Demo „Die Reihenfolge des Kurstexts“: `neues := &listenElement{wert: 50}`, dann `neues.nächstes = aktuelles.nächstes`, dann `aktuelles.nächstes = neues`. Am Ende lautet die Kette 35, 42, 50, 99.
-- Demo „Die umgekehrte Reihenfolge“: erst `aktuelles.nächstes = neues`, dann `neues.nächstes = aktuelles.nächstes`. Nach der zweiten Anweisung führt kein Zeiger mehr zum Element 99. Nach der dritten enthält das neue Element seine eigene Adresse 248 als Nachfolger: Die Kette hat kein Ende, und eine Schleife bis `nil` hört nie auf.
-- Ein gestrichelter Kasten ist ein Element, zu dem kein Zeiger mehr führt.
-- Ein gelber Kasten nennt die Regel: Erst bekommt das neue Element seinen Nachfolger, dann wird es selbst angehängt.
-- Eine Tabelle ordnet die vier Zeiger des Kurstexts zu: z1 ist `aktuelles`, z2 ist `aktuelles.nächstes`, z3 ist `neues`, z4 ist `neues.nächstes`.
-- Der Kurstext nennt für das Suchen der Stelle außerdem die Zeiger z5, z6 und z7. Die Seite verwendet sie nicht. In Listing 9.1 übernimmt `aktuelles` die Rolle von z5 und `aktuelles.nächstes` die von z6.
+- Unter „Ausprobieren: zwei Reihenfolgen“ steht eine Demo im Einzelschritt mit zwei Programmen zur Wahl: „Erst neu, dann davor“ und „Erst davor, dann neu“. Jedes hat acht Zeilen und acht Schritte.
+- Beide beginnen gleich: in Zeile 2 `kopf := &element{wert: 9, naechstes: &element{wert: 18}}`, in Zeile 3 `davor := kopf`, in Zeile 4 `neu := &element{wert: 14}`. Zeile 7 ist `fmt.Println(kopf.wert, kopf.naechstes.wert, kopf.naechstes.naechstes.wert)`.
+- „Erst neu, dann davor“: Zeile 5 ist `neu.naechstes = davor.naechstes`, Zeile 6 `davor.naechstes = neu`. Die Ausgabe ist `9 14 18`. Nach Zeile 5 führt ein Pfeil vom neuen Element zum Element mit der 18, nach Zeile 6 ein Pfeil vom Element mit der 9 zum neuen Element. Bei Zeile 7 zeigt die Zeichnung die drei Elemente in der Reihenfolge der Zeiger.
+- „Erst davor, dann neu“: Die Zeilen 5 und 6 sind vertauscht. Die Ausgabe ist `9 14 14`. Nach Zeile 5 ist das Element mit der 18 blass, kein Zeiger zeigt mehr darauf. Nach Zeile 6 zeigt das neue Element auf sich selbst.
+- In der oberen Reihe steht die Kette mit `kopf`, in der unteren Reihe stehen `davor`, `neu` und das neue Element.
+- „Ein Element der Kette“ zeigt den Typ `element`. Er ist ein rekursiver Verbund-Typ wie `platz`.
+- „Erst das neue Element, dann sein Vorgänger“: Die erste Zuweisung gibt dem neuen Element seinen Nachfolger, die zweite hängt es hinter `davor` ein. Kein Element wechselt seinen Platz, nur zwei Zeiger ändern sich.
+- „Die andere Reihenfolge“: Die Adresse des Elements mit der 18 steht nur im Feld `davor.naechstes`. Wer das Feld zuerst überschreibt, verliert sie.
+- „Teste dich“ hat drei Fragen zu einer Kette mit 40 und 70 und einem neuen Element mit der 55: welche Zuweisung zuerst steht (`neu.naechstes = davor.naechstes`), was `davor.naechstes.naechstes.wert` danach liefert (70) und, bei tausend Elementen und einem neuen hinter dem zehnten, wie viele Zeiger sich ändern (zwei) und wie viele Elemente im Array weiterrücken müssten (990).
 
 ### Handgriffe
 
-- In jeder der zwei Demos „nächste Anweisung“, „eine Anweisung zurück“ oder „von vorn“ wählen.
-- Die „Auflösung“ aufklappen.
-- Die Werte und die Anweisungen lassen sich nicht ändern.
+- Eines der zwei Programme wählen.
+- „Nächster Schritt“, „Einen Schritt zurück“ oder „Von vorn“ wählen.
+- Die Auflösungen aufklappen.
+- Die Programme lassen sich hier nicht ändern.
 
 ### Abschnitte des Kurstexts
 
@@ -103,22 +117,23 @@ Reiter: typ
 
 ### Aufbau der Darstellung
 
-- Oben steht ein blauer Kasten mit einer Frage und einer aufklappbaren „Auflösung“.
-- Ein Codeblock zeigt die Typen `listenElement` und `sortierteListe`, ein zweiter die Zeile `liste := &sortierteListe{}`.
-- Ein festes Bild zeigt die Liste, nachdem die Werte 8, 17, 12 und 2 eingefügt sind. Die Kette lautet 2, 8, 12, 17.
-- Die Blöcke im Hauptspeicher: `liste` in den Zellen 100 bis 107 mit dem Inhalt 120. Ab Zelle 120 die `sortierteListe` mit `kopf` 248. Ab 200 das Element 8 mit `nächstes` 232. Ab 216 das Element 17 mit `nil`. Ab 232 das Element 12 mit `nächstes` 216. Ab 248 das Element 2 mit `nächstes` 200.
-- Eine Liste nennt Größe, Reihenfolge im Speicher und Reihenfolge der Liste.
-- Eine Demo gibt es hier nicht.
+- Unter „Ausprobieren: von der leeren Liste zu zwei Elementen“ steht eine Demo im Einzelschritt mit einem Programm aus 13 Zeilen und 15 Schritten.
+- Die Zeilen 1 bis 5 sind die Funktion `vornEinfuegen(l *liste, wert int)`: `neu := &element{wert: wert}`, `neu.naechstes = l.kopf`, `l.kopf = neu`. In `main` stehen in Zeile 8 `l := &liste{}`, in Zeile 9 `fmt.Println(l.kopf == nil)`, in Zeile 10 `vornEinfuegen(l, 18)`, in Zeile 11 `vornEinfuegen(l, 9)`, in Zeile 12 `fmt.Println(l.kopf.wert, l.kopf.naechstes.wert)`. Die Ausgabe ist `true` und `9 18`.
+- Links in der oberen Reihe steht der Verbund der Liste mit dem Feld `kopf`. Bei der leeren Liste führt sein Pfeil zu `nil`. Während eines Aufrufs stehen in der unteren Reihe zwei Zeiger `l`, einer von `main` und einer von `vornEinfuegen`. Beide zeigen auf denselben Verbund der Liste.
+- „Zwei Typen“ zeigt `element` und `liste`. `kopf` zeigt auf das erste Element.
+- „Die leere Liste“: `l := &liste{}` legt den Verbund an, `kopf` ist `nil`. Eine Liste mit `kopf == nil` ist leer.
+- „Eine Funktion ändert den Kopf“: Der Parameter hat den Typ `*liste`. Mit einem Parameter vom Typ `liste` änderte die Funktion eine Kopie, und die Liste in `main` bliebe leer. Auch `vornEinfuegen` gibt zuerst dem neuen Element seinen Nachfolger.
+- „Teste dich“ hat drei Fragen: wie oft eine Schleife von `l.kopf` bis `nil` direkt nach `l := &liste{}` läuft (keinmal, `l.kopf` ist `nil`), die Ausgabe nach `vornEinfuegen` mit 5, 7 und 3 (`3 7`) und warum der Parameter den Typ `*liste` hat.
 
 ### Handgriffe
 
-- Die „Auflösung“ aufklappen.
-- In diesem Schritt lässt sich nichts ausprobieren.
+- „Nächster Schritt“, „Einen Schritt zurück“ oder „Von vorn“ wählen.
+- Die Auflösungen aufklappen.
+- Das Programm lässt sich hier nicht ändern.
 
 ### Abschnitte des Kurstexts
 
 - 9.2
-- 8.3.1
 
 ## Schritt 4: Durchlaufen
 
@@ -126,20 +141,20 @@ Reiter: durchlaufen
 
 ### Aufbau der Darstellung
 
-- Oben steht ein blauer Kasten mit einer Frage und einer aufklappbaren „Auflösung“.
-- Die Demo zeigt die neun Zeilen der Funktion `listeAusgeben` aus Listing 9.1 und arbeitet auf der Liste 2, 8, 12, 17 aus Schritt 3.
-- Darunter stehen die drei Knöpfe, die Kette, Rahmen für `main` und `listeAusgeben`, ein Rahmen „Anonyme Variablen, erzeugt mit &“, der Hauptspeicher, die Ausgabe und ein Kasten mit einem Satz.
-- Der Parameter `liste` ist eine Kopie des Zeigers aus `main`, im Modell in den Zellen 300 bis 307. `element` liegt in den Zellen 308 bis 315 und wandert: 248, 200, 232, 216, `nil`.
-- In der Kette ist das Element grün umrandet, auf das `element` zeigt.
-- Die Demo hat 12 Schritte. Die Ausgabe am Ende ist `-> 2 -> 8 -> 12 -> 17 -> nil`.
-- Ein Codeblock zeigt `längeDerListe`. Die Länge steht in keinem Feld, das Programm zählt alle Elemente.
-- Eine Liste hat keinen Index. Zum dritten Element führt nur der Weg über die zwei davor.
+- Unter „Ausprobieren: vom Kopf bis nil“ steht eine Demo im Einzelschritt mit zwei Programmen zur Wahl, „ausgeben“ und „laenge“. Die Liste enthält 9, 18 und 25. `main` baut sie mit drei Aufrufen von `vornEinfuegen` auf.
+- „ausgeben“ hat 13 Zeilen: `func ausgeben(l *liste)` mit `for p := l.kopf; p != nil; p = p.naechstes {` in Zeile 2 und `fmt.Println(p.wert)` in Zeile 3. Die Ausgabe ist `9`, `18`, `25`.
+- „laenge“ hat 15 Zeilen: `n := 0` in Zeile 2, die gleiche for-Klausel in Zeile 3, `n++` in Zeile 4, `return n` in Zeile 6. `main` gibt mit `fmt.Println(laenge(l))` den Wert `3` aus.
+- In der unteren Reihe steht der Zeiger `p`. Das Element, auf das er zeigt, hat einen gelben Rand. Hinter der Zeile mit `for` steht ein Schild: „p := l.kopf“ beim ersten Mal, danach „p = p.naechstes“. Die Zeile mit `for` ist viermal an der Reihe. Zuletzt steht im Kasten von `p` das Wort `nil`.
+- „Vom Kopf bis nil“: Die Schleife beginnt bei `l.kopf`, folgt den Feldern `naechstes` und endet, sobald `p` gleich `nil` ist. Bei einer leeren Liste läuft der Rumpf kein einziges Mal.
+- „Zählen statt ausgeben“: Die Länge der Liste steht in keinem Feld. Bei einem Array liefert `len` sie sofort.
+- „Kein Index“: Zum dritten Element führt der Weg über die beiden Elemente davor.
+- „Teste dich“ hat drei Fragen zu einer Liste mit 40, 55, 70 und 85: wie oft `ausgeben` die Bedingung prüft (fünfmal), was `laenge` für eine leere Liste liefert (`0`) und welcher Ausdruck den dritten Wert liefert (`l.kopf.naechstes.naechstes.wert`, 70).
 
 ### Handgriffe
 
-- „nächste Anweisung“, „eine Anweisung zurück“ oder „von vorn“ wählen.
-- Die „Auflösung“ aufklappen.
-- Die Liste lässt sich nicht ändern.
+- Eines der zwei Programme wählen.
+- „Nächster Schritt“, „Einen Schritt zurück“ oder „Von vorn“ wählen.
+- Die Auflösungen aufklappen.
 
 ### Abschnitte des Kurstexts
 
@@ -151,84 +166,112 @@ Reiter: einfuegen
 
 ### Aufbau der Darstellung
 
-- Oben steht ein blauer Kasten mit einer Frage und einer aufklappbaren „Auflösung“.
-- Ein Codeblock zeigt `elementEinfügen` aus Listing 9.1 ohne die Zeilen mit `fmt.Printf`. Die Demo zeigt die Meldungen als Ausgabe.
-- Die Funktion unterscheidet zwei Fälle. Erster Fall: Die Liste ist leer, oder der neue Wert ist kleiner oder gleich dem Wert im Kopf. Dann wird das neue Element der Kopf. Zweiter Fall: `aktuelles` beginnt beim Kopf und rückt weiter, solange es einen Nachfolger gibt und dessen Wert kleiner ist als der neue Wert. Danach folgen die zwei Zuweisungen aus Schritt 2.
-- Ein gelber Kasten erklärt die Kurzschluss-Auswertung in beiden Bedingungen: `liste.kopf.wert` wird nur gelesen, wenn `kopf` nicht `nil` ist. `aktuelles.nächstes.wert` wird nur gelesen, wenn `aktuelles.nächstes` nicht `nil` ist.
-- Die Demo hat elf Zeilen aus `main`: `liste := &sortierteListe{}`, neun Aufrufe von `elementEinfügen` mit den Werten 8, 17, 12, 2, 23, 20, 17, 5, 14 und die Ausgabe der Länge. Ein Schritt der Demo ist ein ganzer Aufruf.
-- Das neue Element ist gelb. Grün umrandet ist das Element, bei dem `aktuelles` stehen geblieben ist.
-- Die Elemente entstehen ab den Zellen 200, 216, 232, 248, 264, 280, 296, 312 und 328, in der Reihenfolge der Aufrufe.
-- Die Meldungen: „Wert 8 in leere Liste einfügen“, „Wert 17 am Ende hinter 8 einfügen“, „Wert 12 zwischen 8 und 17 einfügen“, „Wert 2 am Anfang vor 8 einfügen“, „Wert 23 am Ende hinter 17 einfügen“, „Wert 20 zwischen 17 und 23 einfügen“, „Wert 17 zwischen 12 und 17 einfügen“, „Wert 5 zwischen 2 und 8 einfügen“, „Wert 14 zwischen 12 und 17 einfügen“, am Ende „Länge der Liste: 9“.
-- Im Kurstext steht bei zwei Meldungen ein anderer Wortlaut, „ans Ende hinter“ und „am Anfang einfügen vor“. Die Seite zeigt, was das Programm ausgibt.
-- Die Liste am Ende: 2, 5, 8, 12, 14, 17, 17, 20, 23.
-- Die Schleife rückt bei 23, 20 und 14 dreimal weiter, beim zweiten Wert 17 zweimal, sonst nicht.
-- Das zweite Element 17 steht vor dem ersten, weil die Schleife nur weiterrückt, solange der Nachfolger kleiner ist.
+- Unter „Ausprobieren: sechs Punktzahlen“ steht eine Demo im Einzelschritt mit einem Programm aus 25 Zeilen und 16 Schritten.
+- Die Zeilen 1 bis 14 sind die Funktion `einfuegen(l *liste, wert int)`: Zeile 2 `neu := &element{wert: wert}`, Zeile 3 `if l.kopf == nil || wert < l.kopf.wert {`, Zeile 4 `neu.naechstes = l.kopf`, Zeile 5 `l.kopf = neu`, Zeile 6 `return`, Zeile 8 `davor := l.kopf`, Zeile 9 `for davor.naechstes != nil && davor.naechstes.wert < wert {`, Zeile 10 `davor = davor.naechstes`, Zeile 12 `neu.naechstes = davor.naechstes`, Zeile 13 `davor.naechstes = neu`.
+- `main` legt in Zeile 17 die leere Liste an, ruft in den Zeilen 18 bis 23 `einfuegen` mit 18, 25, 9, 30, 22 und 14 auf und in Zeile 24 `ausgeben(l)`. Die Ausgabe ist `9`, `14`, `18`, `22`, `25`, `30`.
+- Jeder Aufruf hat zwei Schritte. Im ersten steht der Lauf in Zeile 3 oder 9: Die Funktion hat die Stelle gefunden, das neue Element steht in der unteren Reihe, und das Element, auf das `davor` zeigt, hat einen gelben Rand. Im zweiten steht der Lauf in Zeile 5 oder 13, und vor dem Satz steht „Zeile 4 und 5“ oder „Zeile 12 und 13“: Die zwei Zuweisungen sind gelaufen, die neuen Pfeile sind grün. Beim nächsten Aufruf steht das Element in der oberen Reihe.
+- Die Fälle der sechs Werte: 18 kommt in die leere Liste (Anfang), 25 ans Ende, 9 an den Anfang, 30 ans Ende, 22 in die Mitte zwischen 18 und 25, 14 in die Mitte zwischen 9 und 18.
+- „Drei Fälle“: Anfang (die Liste ist leer, oder der Wert ist kleiner als der im ersten Element, `l.kopf` ändert sich), Mitte (die zwei Zuweisungen aus Schritt 2), Ende (dieselben zwei Zuweisungen, `naechstes` des neuen Elements ist `nil`).
+- „Die Stelle suchen“: `davor` rückt weiter, solange es einen Nachfolger gibt und dessen Wert kleiner ist als der neue. Go wertet `&&` von links nach rechts aus und hört auf, sobald das Ergebnis feststeht. Deshalb liest das Programm `davor.naechstes.wert` nur, wenn es einen Nachfolger gibt. Genauso schützt `l.kopf == nil` den Zugriff auf `l.kopf.wert`.
+- „Suchen kostet, Einhängen nicht“: Zum Einhängen genügen immer zwei Zuweisungen, die Stelle zu finden dauert länger.
+- „Teste dich“ hat drei Fragen zu einer Liste mit 40, 55 und 70: wo `davor` in `einfuegen(l, 60)` stehen bleibt (beim Element mit der 55), welche Zeilen in `einfuegen(l, 30)` laufen (2 bis 6) und wie oft der Rumpf der Schleife in `einfuegen(l, 90)` läuft (zweimal).
 
 ### Handgriffe
 
-- „nächste Anweisung“, „eine Anweisung zurück“ oder „von vorn“ wählen.
-- Die „Auflösung“ aufklappen.
-- Die Werte und ihre Reihenfolge lassen sich nicht ändern.
+- „Nächster Schritt“, „Einen Schritt zurück“ oder „Von vorn“ wählen.
+- Die Auflösungen aufklappen.
+- Das Programm lässt sich hier nicht ändern.
 
 ### Abschnitte des Kurstexts
 
 - 9.2
-- 4.5.2
 
-## Schritt 6: Liste und Array
+## Schritt 6: Fallstricke
 
-Reiter: vergleich
+Reiter: fallstricke
 
 ### Aufbau der Darstellung
 
-- Zu sehen ist eine Tabelle mit vier Zeilen: Einfügen, Finden der Stelle, Zahl der Elemente, Speicher je Element, jeweils für das sortierte Array und für die sortierte verkettete Liste.
-- Darunter steht: Das Einfügen ist in der Liste billig, das Suchen der Stelle nicht. Deshalb folgt in Abschnitt 9.3 der binäre Suchbaum.
-- Unter „Zum Weiterdenken“ stehen drei Aufgaben ohne Lösung: eine Funktion `istWertInListe` schreiben, ein Element löschen, die Liste umdrehen. Der Kurstext nennt Suchen, Löschen und Umdrehen und führt sie nicht aus.
-- Zur ersten Aufgabe: In einer sortierten Liste darf die Suche aufhören, sobald ein Element größer ist als der Suchwert.
-- Zur zweiten Aufgabe: Das Feld `nächstes` des Vorgängers bekommt die Adresse des Nachfolgers. Das erste Element hat keinen Vorgänger, dort bekommt `kopf` den neuen Wert.
-- Eine Demo gibt es hier nicht.
-- Am Ende des Schritts unter „Nächste Schritte“ stehen Links auf die Lektion „Binäre Suchbäume in Go“, auf den Exkurs „Blockchain: eine verkettete Liste mit Fingerabdruck“ und auf den Exkurs zur Laufzeit. Der Exkurs zur Blockchain baut eine Liste, in der jeder neue Block auf seinen Vorgänger zeigt und dessen Hashwert trägt.
+- Unter „Ausprobieren: drei Fehler“ stehen drei Knöpfe: „Ein Element zu weit“, „Zuweisungen vertauscht“ und „Den Kopf vergessen“. Darunter erscheinen die fehlerhafte Funktion mit Zeilennummern, die Zeile mit dem Fehler gelb markiert, ein Kasten mit dem, was `main` tut, und der Ausgabe oder dem Abbruch, eine Zeichnung der Liste und ein Satz.
+- „Ein Element zu weit“: `func letzter(l *liste) int` mit `p := l.kopf`, `for p != nil { p = p.naechstes }` und `return p.wert` in Zeile 6. Die Liste enthält 9 und 18. Das Programm bricht ab mit `panic: runtime error: invalid memory address or nil pointer dereference`. In der Zeichnung ist `p` gleich `nil`.
+- „Zuweisungen vertauscht“: `einfuegen` mit `davor.naechstes = neu` in Zeile 12 und `neu.naechstes = davor.naechstes` in Zeile 13. `main` legt eine Liste mit 9 und 18 an, ruft `einfuegen(l, 14)` auf und gibt die ersten fünf Werte aus: `9`, `14`, `14`, `14`, `14`. In der Zeichnung zeigt das Element mit der 14 auf sich selbst, das Element mit der 18 ist blass.
+- „Den Kopf vergessen“: `einfuegen` ohne die Zeilen für den Anfang, `davor := l.kopf` steht in Zeile 3. `main` legt eine Liste mit der 18 an, fügt 25 und 9 ein und ruft `ausgeben(l)` auf. Die Ausgabe ist `18`, `9`, `25`. Bei einer leeren Liste bräche diese Funktion ab.
+- Die drei Abschnitte der Unterweisung tragen die Namen der drei Fehler und sagen, wie man sie vermeidet: Wer das letzte Element braucht, lässt die Schleife laufen, solange `p.naechstes != nil` gilt, und prüft vorher, ob die Liste leer ist.
+- „Teste dich“ fragt bei drei kurzen Programmen, ob sie abbrechen, falsch laufen oder in Ordnung sind: eine Schleife mit `p.naechstes != nil` über eine leere Liste (bricht ab), `laenge` einer leeren Liste (in Ordnung, `0`) und `l.kopf = neu` ohne die Zuweisung an `neu.naechstes` bei einer Liste mit 40 und 55 (läuft falsch, `laenge` liefert `1`).
 
 ### Handgriffe
 
-- In diesem Schritt lässt sich nichts ausprobieren.
+- Eines der drei Programme wählen.
+- Die Auflösungen aufklappen.
+- Ein Eingabefeld gibt es nicht. Die ganzen Programme stehen in Schritt 8.
 
 ### Abschnitte des Kurstexts
 
 - 9.2
-- 9.3
 
-## Schritt 7: Bezug zum Kurstext
+## Schritt 7: Quiz
+
+Reiter: quiz
+
+### Aufbau der Darstellung
+
+- Fünf Fragen mit je vier Antworten. Nach einem Klick steht unter der Frage, ob die Antwort stimmt und warum. Eine Antwort lässt sich nicht ändern, bis die Seite neu geladen wird.
+- Frage 1: Welche zwei Zuweisungen hängen das neue Element hinter `davor` ein? Richtig ist `neu.naechstes = davor.naechstes`, danach `davor.naechstes = neu`.
+- Frage 2: Eine Liste enthält 12, 31 und 47. In `einfuegen(l, 35)` bleibt `davor` beim Element mit der 31 stehen.
+- Frage 3: Nach `einfuegen` mit 7, 3 und 5 gibt `fmt.Println(l.kopf.wert, laenge(l))` den Text `3 3` aus.
+- Frage 4: Eine Funktion `leeren(l liste)` setzt `l.kopf = nil`. Nach `leeren(*l)` liefert `laenge(l)` weiter `2`, denn die Funktion ändert eine Kopie.
+- Frage 5: `var l liste` und `fmt.Println(l.kopf == nil, laenge(&l))` ergibt `true 0`.
+- Solange eine Frage nicht beantwortet ist, nennt der Kurslotse die Lösung nicht und gibt einen Hinweis.
+
+### Handgriffe
+
+- Je Frage eine Antwort anklicken.
+
+### Abschnitte des Kurstexts
+
+- 9.2
+
+## Schritt 8: Selbst ausprobieren
+
+Reiter: ausprobieren
+
+### Aufbau der Darstellung
+
+- Fünf Programme zur Wahl, die sich im Editorlotsen ändern und ausführen lassen. Ohne Editorlotsen zeigt die Seite das Programm und die festgehaltene Ausgabe oder Meldung.
+- „Sortierte Liste“: die Typen, `einfuegen`, `ausgeben` und `laenge`. `main` fügt die sechs Punktzahlen ein. Ausgabe `9`, `14`, `18`, `22`, `25`, `30` und `Länge: 6`.
+- „Gerüst: suchen und summieren“: `enthaelt(l *liste, wert int) bool` liefert noch `false`, `summe(l *liste) int` liefert noch `0`. Ausgabe `enthaelt 22: false`, `enthaelt 20: false`, `Summe: 0`. Mit den fertigen Funktionen lautet sie `enthaelt 22: true`, `enthaelt 20: false`, `Summe: 118`.
+- „Ein Element zu weit“, „Zuweisungen vertauscht“ und „Den Kopf vergessen“: die drei Programme aus Schritt 6 als ganze Programme, mit dem Abbruch oder der Ausgabe von dort.
+- Sechs Vorschläge: suchen, summieren, in der sortierten Liste früher aufhören, einen Wert zweimal einfügen, die drei Fehler beheben, das erste Element löschen.
+- Der Kasten „Nächste Schritte“ nennt die Lektion „Binäre Suchbäume“, den Exkurs zur Blockchain und den Exkurs zur Laufzeit.
+- Bei den Vorschlägen gibt der Kurslotse Hinweise und nicht das fertige Programm.
+
+### Handgriffe
+
+- Ein Programm wählen, ändern und ausführen.
+
+### Abschnitte des Kurstexts
+
+- 9.2
+
+## Schritt 9: Bezug zum Kurstext
 
 Reiter: kurstext
 
 ### Aufbau der Darstellung
 
-- Zu sehen ist eine Karte mit Text. Eine Demo gibt es hier nicht.
-- Eine Tabelle hat je Schritt eine Zeile. Die Spalten: Schritt, Abschnitt im Kurstext mit gedruckten Seiten, was aus dem Kurstext stammt, was nicht im Kurstext steht.
-  - 1 Einfügen im Array, 9.1, Seiten 227–229: Die Containernummern 3 bis 176 stammen aus Abbildung 9.2. Das Array mit acht Plätzen ist ein eigenes Beispiel.
-  - 2 Zwei Zuweisungen, 9.2, Seiten 229–231: Abbildung 9.3: Der Güterzug und die drei Zeilen aus der Funktion elementEinfügen in Listing 9.1 stammen aus dem Kurstext. Die umgekehrte Reihenfolge ist ein eigenes Beispiel.
-  - 3 Der Typ der Liste, 9.2, Seiten 231–233: Die zwei Typen und die leere Liste stammen aus Listing 9.1. Die Adressen und die Größen in Zellen gehören zum Modell der Lektion.
-  - 4 Durchlaufen, 9.2, Seiten 233–234: Listing 9.1: Beide Funktionen stammen aus Listing 9.1. Die Ausführung Schritt für Schritt gibt die Lektion dazu.
-  - 5 Einfügen, 9.2, Seiten 233–236: Listing 9.1: Die Funktion elementEinfügen stammt aus Listing 9.1. Die Lektion kürzt die Funktion um die Meldungen. Im Kurstext steht an zwei Stellen „ans Ende hinter“ und „am Anfang einfügen vor“.
-  - 6 Liste und Array, 9.2, Seiten 231–232: Die Tabelle fasst zusammen, was im Kurstext steht. Die Zeile zum Speicher je Element ist eine Ergänzung.
-- Unter „Wo das Thema im Kurstext noch vorkommt“ stehen diese Abschnitte:
-  - Abschnitt 2.2, Seiten 8–10, Speicherplatz: Bei einfachen Typen ist die Zahl der Speicherelemente fest, bei zusammengesetzten Typen nicht immer. Lektion: Variablen, Typen und Speicher, Schritt 4.
-  - Kapitel 6, Seiten 151–162, Arrays: Ein Array hat eine feste Länge. Lektion: Arrays in Go.
-  - Abschnitt 7.3 und 7.4, Seiten 171–184, Zeiger: Lektion: Zeiger in Go.
-  - Abschnitt 8.3.1, Seiten 215–216, rekursive Verbund-Typen: Ein Verbund hat ein Feld mit einem Zeiger auf den eigenen Typ. Lektion: Rekursive Verbund-Typen in Go, Schritt 4.
+- Eine Tabelle nennt zu jedem Schritt den Abschnitt und die Seiten im Kurstext und trennt, was aus dem Kurstext stammt und was die Lektion ergänzt.
+- „Die Liste des Kurstexts“ zeigt die Typen `listenElement` und `sortierteListe` aus Listing 9.1, `sortierteListe.go`. Das Programm des Kurstexts fügt die Werte 8, 17, 12, 2, 23, 20, 17, 5 und 14 ein. Im Kurstext steht in der ersten Bedingung `<=`, in der Lektion `<`.
+- „Der Güterzug“ überträgt das Bild des Kurstexts: Lokomotive ist der Verbund der Liste, Wagon ein Element, Containernummer der Wert, Kupplung das Feld `naechstes`, beim letzten Wagon ist es `nil`.
+- „Liste und Array“ nennt die zwei Vorteile der Liste aus dem Kurstext, den Aufwand beim Suchen und die doppelt verkettete Liste, die im Kurstext nur genannt wird.
+- Unter „Wo das Thema im Kurstext noch vorkommt“ stehen Kapitel 6, die Abschnitte 7.3 und 7.4, 8.2.4, 8.3.1 und 9.3 mit ihren Lektionen.
 
 ### Handgriffe
 
-- Mit den Reitern oben oder mit „Zurück zu Schritt 6“ zu einem anderen Schritt wechseln.
-- In diesem Schritt lässt sich nichts ausprobieren.
 - Den Links folgen.
+- In diesem Schritt lässt sich nichts ausprobieren.
 
 ### Abschnitte des Kurstexts
 
-- 2.2
-- 7.3
-- 7.4
-- 8.3.1
 - 9.1
 - 9.2
+- 9.3

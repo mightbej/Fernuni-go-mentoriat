@@ -96,7 +96,7 @@ Reiter: funktion
 
 ### Aufbau der Darstellung
 
-- Zuerst, gleich unter der Überschrift des Schritts, „Ausprobieren: bubbleSort, Aufruf für Aufruf“ mit einer kurzen Einleitung: Die Demo führt `bubbleSort(&a, len(a))` aus. Wie die Funktion aufgebaut ist, erklärt der Text unter der Demo. Ein zweiter Absatz stellt den Hauptspeicher als Modell vor und sagt, dass die Adressen erfunden sind.
+- Zuerst, gleich unter der Überschrift des Schritts, „Ausprobieren: bubbleSort, Aufruf für Aufruf“ mit einer kurzen Einleitung: Die Demo führt `bubbleSort(&a, len(a))` aus. Ein zweiter Absatz stellt den Hauptspeicher als Modell vor und sagt, dass die Adressen erfunden sind.
 - Die Demo zeigt 17 Zeilen: `bubbleSort` in den Zeilen 1 bis 11 und `main` in den Zeilen 13 bis 17. `isGreater` und `swap` zeigt die Demo nicht.
 - Darunter stehen drei Knöpfe „nächste Anweisung“, „eine Anweisung zurück“ und „von vorn“, Rahmen mit Variablen, der Hauptspeicher mit Blöcken, die Ausgabe und ein Kasten mit einem Satz.
 - Jeder Aufruf von `bubbleSort` hat einen eigenen Rahmen mit `pa` und `n`, zum Beispiel „Funktion bubbleSort, Aufruf mit n = 8“. Die Rahmen stehen in der Reihenfolge der Aufrufe nebeneinander. Der Wert von `pa` steht in Worten da: „Adresse von a“.

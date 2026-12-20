@@ -6,7 +6,7 @@ Die Seite hat acht Reiter: Wo wir stehen, Worum es geht, die Schritte 1 bis 5 un
 
 Für alle Schritte gilt:
 
-- Quicksort kommt im Kurstext nicht vor. Die Übung ist eine Ergänzung des Mentors. Sie verwendet nur, was der Kurs bis Abschnitt 7.5 gezeigt hat.
+- Quicksort kommt im Kurstext nicht vor. Sie verwendet nur, was der Kurs bis Abschnitt 7.5 gezeigt hat.
 - Das Verfahren: Ein Element wird zum Vergleichswert, dem Pivot. Das Aufteilen, englisch partition, bringt alle kleineren Elemente links neben das Pivot und alle größeren oder gleichen rechts daneben. Danach steht das Pivot an seinem endgültigen Platz. Der linke und der rechte Teil werden auf die gleiche Weise sortiert, bis jeder Teil höchstens ein Element hat.
 - Das Pivot ist immer das erste Element des Bereichs.
 - Das Aufteilen der Übung arbeitet mit einem einzigen Index `left`. `left` ist eine Grenze: Links davon, ab dem Element hinter dem Pivot, stehen nur Elemente, die kleiner sind als das Pivot. Die Schleife geht mit `i` über den Bereich. Ist `a[i]` kleiner als das Pivot, tauscht es mit dem Element am Index `left`, und `left` rückt um eins weiter. Nach der Schleife tauscht das Pivot mit dem Element am Index `left-1`. Die Funktion liefert `left-1`, den Index des Pivots.
@@ -58,7 +58,7 @@ Reiter: worum
 - Danach sind zwei kleinere Aufgaben übrig: den linken und den rechten Teil sortieren.
 - Der Teil „Womit das Programm auskommt“ nennt mit Links: „Arrays in Go“, „Funktionen in Go“ mit Schritt 4 und 6, „Zeiger in Go“ mit Schritt 4, „Rekursion in Go“.
 - Der Teil „Die fünf Schritte“ sagt, dass in jedem Schritt zuerst ausprobiert wird, danach der Text das Programm erklärt und „Teste dich“ es abfragt. Eine Liste nennt die Schritte 1 bis 5.
-- Ein gelber Kasten sagt: Quicksort stammt von Tony Hoare, 1959, und kommt im Kurstext nicht vor. Die Übung ist eine Ergänzung des Mentors.
+- Ein gelber Kasten sagt: Quicksort stammt von Tony Hoare, 1959. Die Übung verwendet nur, was der Kurs bis Abschnitt 7.5 gezeigt hat.
 
 ### Handgriffe
 

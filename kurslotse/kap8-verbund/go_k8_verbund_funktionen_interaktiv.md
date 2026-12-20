@@ -27,7 +27,7 @@ Reiter: worum
 - Zu sehen ist eine Karte mit Text. Eine Demo gibt es hier nicht.
 - Eine Liste stellt die zwei Möglichkeiten nebeneinander: Parameter vom Verbund-Typ `a auto` oder vom Zeiger-Typ `a *auto`.
 - Unter „Was dazugehört“ stehen drei Punkte mit Links: die Lektion „Funktionen in Go“, die Lektion „Zeiger in Go“ und die Lektion „Zeiger auf Verbünde“.
-- Unter „Die Schritte“ steht je ein Satz zu den vier Schritten.
+- Unter „Die Schritte“ steht je ein Satz zu den vier Schritten, dazu Schritt 5, Bezug zum Kurstext.
 
 ### Handgriffe
 

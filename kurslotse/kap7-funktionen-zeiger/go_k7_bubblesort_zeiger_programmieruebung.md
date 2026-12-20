@@ -77,7 +77,7 @@ Reiter: tausch
 
 ### Aufbau der Darstellung
 
-- Zuerst, gleich unter der Überschrift des Schritts, „Ausprobieren: ein Tausch über den Zeiger“ mit einer kurzen Einleitung: Die Demo führt einen einzigen Aufruf `swap(&a, 0)` aus. Was sich an der Funktion geändert hat, erklärt der Text unter der Demo. Ein zweiter Absatz stellt den Hauptspeicher als Modell vor und sagt, dass die Adressen erfunden sind.
+- Zuerst, gleich unter der Überschrift des Schritts, „Ausprobieren: ein Tausch über den Zeiger“ mit einer kurzen Einleitung: Die Demo führt einen einzigen Aufruf `swap(&a, 0)` aus. Ein zweiter Absatz stellt den Hauptspeicher als Modell vor und sagt, dass die Adressen erfunden sind.
 - Die Demo zeigt neun Zeilen als nummerierte Liste auf dunklem Grund: `swap` in den Zeilen 1 bis 3 und `main` in den Zeilen 5 bis 9 mit dem Array, dem Aufruf `swap(&a, 0)` und `fmt.Println(a)`.
 - Darunter stehen drei Knöpfe „nächste Anweisung“, „eine Anweisung zurück“ und „von vorn“, Rahmen mit Variablen, der Hauptspeicher mit Blöcken, die Ausgabe und ein Kasten mit einem Satz.
 - Die Demo hat 5 Schritte: `main` legt das Array an. `main` ruft `swap(&a, 0)` auf, `pa` bekommt die Adresse von `a`, `i` bekommt 0. Die Tupel-Zuweisung tauscht `a[0]` und `a[1]` im Array von `main`. Die Funktion endet ohne Rückgabe. `fmt.Println` gibt `[7 42 19 88 3 25 71 14 60 9]` aus. Kopiert wird kein Element.

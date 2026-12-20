@@ -9,9 +9,9 @@ Für alle Schritte gilt:
 - Das begleitende Beispiel sind die Punktzahlen von sechs Einsendeaufgaben aus der Lektion „Arrays in Go“: `punkte := [6]int{18, 25, 9, 30, 22, 14}`. Die Summe ist 118, die kleinste Punktzahl 9, die beste 30. Bestanden ist eine Aufgabe ab 15 von 30 Punkten, „sehr gut“ gibt es ab 25.
 - Die Funktionen der Lektion: `begruesse()` ohne Parameter und Rückgabe, `zeigeNote(p int)` mit Parameter, `note(p int) string` und `summe(a [6]int) int` mit Rückgabewert, `kleinsteUndBeste(a [6]int) (int, int)` mit zwei Rückgabewerten, `verdopple(n int)` und `kulanz(a [6]int)` für die Kopie. `kulanz` hebt jede Punktzahl unter 10 auf 10 an.
 - Fachwörter wie im Kurstext: Funktionsdeklaration, Funktionsrumpf, Funktionsaufruf, Parameterliste, Parameter, Argument, Rückgabewert, Rückgabe-Typ, return-Anweisung, Signatur, Wertübergabe oder call-by-value. Der Parameter steht in der Deklaration, das Argument im Aufruf.
-- Die Rahmen neben dem Programm sind ein Modell. Im Modell bekommt jede Funktion beim Aufruf einen Rahmen mit ihren Variablen, und der Rahmen verschwindet am Ende der Funktion. Der Rechner zeichnet keine Rahmen. Er hält aber für jeden Aufruf Speicherplatz für die Variablen dieser Funktion bereit und gibt ihn am Ende des Aufrufs frei. Adressen und Zellen des Hauptspeichers zeigt diese Lektion nicht.
+- Die Rahmen neben dem Programm sind ein Modell. Sie zeigen, welche Variablen es in einem Augenblick gibt und zu welchem Aufruf sie gehören. Im Modell bekommt jeder Aufruf einen eigenen Rahmen mit seinen Parametern und lokalen Variablen, auch `main`. Beim Rücksprung verschwindet der Rahmen. Im Rechner gibt es keine Rahmen. Er hält aber für jeden Aufruf Speicherplatz für dessen Parameter und lokale Variablen bereit und gibt ihn beim Rücksprung frei. Adressen und Zellen des Hauptspeichers zeigt diese Lektion nicht.
 - In den Demos im Einzelschritt gilt: Gelb markiert ist die Zeile, die das Programm gerade ausführt. Ein grüner Strich links zeigt eine Zeile, die schon gelaufen ist. Ein blauer Strich zeigt die Zeile, in der die aufrufende Funktion auf das Ende des Aufrufs wartet. Ein gestrichelter Rahmen gehört zu einer Funktion, die eben zu Ende gegangen ist. Ein gelber Kasten im Rahmen ist im letzten Schritt entstanden oder hat sich geändert.
-- Go übergibt jedes Argument als Kopie, auch ein Array. Eine Funktion ändert deshalb keine Variable von `main`. Der Ausweg in dieser Lektion ist die Rückgabe: `punkte = kulanz(punkte)`. Den Ausweg mit einem Zeiger zeigt erst die Lektion „Zeiger“. Fragt ein Student danach, verweist der Kurslotse dorthin.
+- Go übergibt jedes Argument als Kopie, auch ein Array. Eine Funktion ändert deshalb keine Variable von `main`. Der Ausweg in dieser Lektion ist die Rückgabe: `punkte = kulanz(punkte)`. Schritt 6 sagt, dass das Kopieren großer Arrays Rechenzeit und Speicherplatz kostet, und nennt den Zeiger als Lösung. Wie das geht, zeigt erst die Lektion „Zeiger in Go“, Schritt 4. Fragt ein Student danach, verweist der Kurslotse dorthin und auf den Exkurs „Das Kopier-Problem“.
 - Die Lektion verwendet eigene Beispiele statt der Beispiele des Kurstexts. `divMitRest`, die Berechnung von Rechteck und Quader aus Listing 3.3 und `negToZeroValue` aus Listing 7.1 nennt nur der Reiter „Bezug zum Kurstext“.
 - Was im Kurstext steht, die Lektion aber auslässt: benannte Rückgabewerte und das `return` ohne Ausdruck, zu denen Hinweis 7.1 Zurückhaltung rät, das Ergebnis einer Funktion als Argumentliste einer anderen Funktion mit zwei Parametern, die kurze Variablendeklaration mit einer schon deklarierten Variable `err` aus dem Expertenwissen 7.2 und call-by-reference in anderen Sprachen. Fragt ein Student danach, verweist der Kurslotse auf Abschnitt 7.1 und 7.2 im Kurstext.
 - Jeder Schritt 1 bis 7 hat drei Teile: zuerst „Ausprobieren“ mit der Demo und einer kurzen Einleitung, dann die Unterweisung, die erklärt, was die Demo gezeigt hat, zuletzt der blaue Kasten „Teste dich“ mit zwei oder drei Fragen und aufklappbarer Auflösung. Die Fragen nehmen andere Werte als die Demo.
@@ -52,6 +52,7 @@ Reiter: worum
 - Der erste Codeblock zeigt zwei Arrays, `punkte` und `mathe := [6]int{12, 30, 21, 8, 27, 16}`, und zweimal die gleiche Schleife für die Summe. Der Text sagt: Wer etwas an der Rechnung ändert, muss es an jeder dieser Stellen tun.
 - Der zweite Codeblock zeigt die Aufrufe `fmt.Println(summe(punkte))` mit 118 und `fmt.Println(summe(mathe))` mit 114. Eine Funktion gibt dem Programmstück einen Namen, es steht einmal im Programm.
 - Der Text erinnert daran, dass `fmt.Println`, `len` und `main` Funktionen sind.
+- Vor „Wie die Lektion vorgeht“ ein Block „Warum Funktionen?“ mit sieben Punkten: eine Änderung an einer Stelle; weniger Code und Wiederverwendung, wie bei `fmt.Println`; das Programm in Teile zerlegen, Modularisierung genannt, ein Grundzug der imperativen Programmierung, im Kurstext „sachgerechte Strukturierung“; Komplexität verbergen, der Aufrufer braucht nur Name, Parameter und Ergebnis; Lesbarkeit durch sprechende Namen wie `summe(punkte)`; einzeln testen und Fehler eingrenzen; Arbeit teilen.
 - Eine Liste nennt die neun Schritte der Lektion. Ein Satz davor sagt, dass in Schritt 1 bis 7 zuerst ausprobiert wird, danach erklärt der Text, was zu sehen war, und „Teste dich“ fragt es ab.
 
 ### Handgriffe
@@ -73,10 +74,10 @@ Reiter: deklaration
 - Der Lauf hat 13 Schritte und beginnt bei Zeile 6. Bei den Aufrufen in Zeile 8 und 10 entsteht ein Rahmen für `begruesse`, das Programm springt nach Zeile 2, und Zeile 8 oder 10 trägt den blauen Strich. Nach Zeile 4 ist der Rahmen gestrichelt, und das Programm läuft hinter dem Aufruf weiter.
 - Die Ausgabe am Ende: `Anfang`, `Hallo!`, `Schön, dass du da bist.`, `Mitte`, `Hallo!`, `Schön, dass du da bist.`, `Ende`.
 - Die Rahmen sind in diesem Schritt leer, denn keine der beiden Funktionen hat eine Variable.
-- Unter der Demo steht die Legende zu Gelb, grünem Strich, blauem Strich, Rahmen und gestricheltem Rahmen.
-- Nach der Demo unter „Die Funktionsdeklaration“: die vier Teile der Deklaration, das Schlüsselwort `func`, der Name, die Parameterliste in runden Klammern und der Funktionsrumpf. Die Deklaration steht außerhalb von `main`, die Reihenfolge der Funktionen spielt keine Rolle.
-- Unter „Der Funktionsaufruf“: Die Deklaration allein führt nichts aus. Beim Aufruf `begruesse()` springt das Programm in den Funktionsrumpf, am Ende des Rumpfs kehrt es zurück und läuft hinter dem Aufruf weiter. Eine Funktion lässt sich beliebig oft aufrufen.
-- Unter „Das Modell mit den Rahmen“: Die Rahmen sind ein Modell, der Rechner zeichnet keine Rahmen, hält aber je Aufruf Speicherplatz für die Variablen der Funktion bereit.
+- Unter der Demo steht die Legende zu Gelb, grünem Strich und blauem Strich. Sie erklärt auch die Rahmen: Für jeden Aufruf steht ein Rahmen neben dem Programm, auch für `main`. In den Rahmen gehören die Parameter und die lokalen Variablen dieses Aufrufs. Endet der Aufruf, wird der Rahmen gestrichelt, im nächsten Schritt ist er verschwunden.
+- Nach der Demo unter „Die Funktionsdeklaration“: die vier Teile der Deklaration, das Schlüsselwort `func`, der Name, die Parameterliste in runden Klammern und der Funktionsrumpf. Die Deklaration steht außerhalb von `main`, davor oder dahinter.
+- Unter „Der Funktionsaufruf“: Die Deklaration allein führt nichts aus. Beim Aufruf `begruesse()` springt das Programm in den Funktionsrumpf, am Ende des Rumpfs kehrt es zurück und läuft hinter dem Aufruf weiter. Eine Funktion lässt sich beliebig oft aufrufen. Der Compiler prüft jeden Aufruf, ob es die Funktion gibt und ob die Argumente zu den Parametern passen. Dafür muss die Funktion im Paket deklariert sein, sonst meldet Go `undefined: begruesse`. Wo im Paket die Deklaration steht, spielt keine Rolle: `main` darf eine Funktion aufrufen, die weiter unten steht. In Pascal muss eine Funktion vor ihrem ersten Aufruf stehen oder mit `forward` angekündigt werden. Eine Vorwärtsdeklaration gibt es in Go nicht.
+- Unter „Das Modell mit den Rahmen“: Die Rahmen zeigen, welche Variablen es in einem Augenblick gibt und zu welchem Aufruf sie gehören. Jeder Aufruf bekommt einen eigenen Rahmen, die zwei Aufrufe von `begruesse` also zwei. Beim Rücksprung verschwindet der Rahmen. Im Rechner gibt es keine Rahmen, er hält aber je Aufruf Speicherplatz für Parameter und lokale Variablen bereit und gibt ihn beim Rücksprung frei. Ab Schritt 2 stehen Parameter und Variablen in den Rahmen.
 - Am Ende der blaue Kasten „Teste dich“: Die Reihenfolge der Zeilen bis „Mitte“ ist 7, 8, 2, 3, 4, 9. Ohne die Zeilen 8 und 10 gibt das Programm nur `Anfang`, `Mitte` und `Ende` aus, und Go übersetzt es trotzdem. Eine Funktion `hallo`, die in einer Schleife mit drei Durchläufen aufgerufen wird, gibt dreimal `Hallo!` aus.
 
 ### Handgriffe
@@ -204,7 +205,8 @@ Reiter: kopie
 - Beim Aufruf stehen zwei Rahmen nebeneinander: `main` mit `x` oder `punkte`, die Funktion mit `n` oder `a`. Hinter der Zeile des Aufrufs steht bei `kulanz` das Schild „Aufruf: 6 Elemente kopiert“, bei der Zuweisung des Ergebnisses „Zuweisung: 6 Elemente kopiert“. Gelb ist das Element, das die Schleife gerade prüft, grün das Element, das die Zeile geändert hat. Grün sind auch alle Elemente eines Arrays, das im letzten Schritt entstanden ist, so sagt es die Legende in Schritt 3 und 6. Im Rahmen von `kulanz` wird das Element mit dem Index 2 zu 10, im Rahmen von `main` bleibt es 9, bis die Zuweisung im dritten Programm das Array zurückkopiert.
 - Nach der Demo unter „Go übergibt eine Kopie“: Nach dem Aufruf sind Parameter und Argument zwei getrennte Variablen. Diese Übergabe heißt Wertübergabe, englisch call-by-value. Go übergibt jedes Argument so.
 - Unter „Auch ein Array wird kopiert“: Beim Aufruf `kulanz(punkte)` kopiert Go alle sechs Elemente. Der Text vergleicht das mit `v` in der range-Klausel, mit Link auf die Fallstricke der Lektion „Arrays in Go“.
-- Unter „Der Ausweg: das Ergebnis zurückgeben“: `punkte = kulanz(punkte)` kopiert zweimal sechs Elemente. Wie eine Funktion das Array ohne Kopie ändert, zeigt die Lektion „Zeiger“.
+- Unter „Der Ausweg: das Ergebnis zurückgeben“: `punkte = kulanz(punkte)` kopiert zweimal sechs Elemente. Bei sechs Elementen fällt das nicht ins Gewicht.
+- Unter „Große Arrays zu kopieren ist teuer“: Bei einem großen Array kostet jede Kopie Rechenzeit und Speicherplatz. Das Beispiel aus dem Kurstext ist ein Array vom Typ `[1000][1000]int`, jeder Aufruf kopiert eine Million Elemente. Die Lösung ist ein Zeiger: Die Funktion bekommt die Adresse des Arrays und ändert es ohne Kopie. Links auf „Zeiger in Go“, Schritt 4, und auf den Exkurs „Das Kopier-Problem“, der zählt, wie viel ohne und mit Zeiger kopiert wird.
 - Am Ende der blaue Kasten „Teste dich“: Zeile 13 im Programm „kulanz ohne Rückgabe“ gibt `in main:   [18 25 9 30 22 14]` aus. `punkte = kulanz(punkte)` kopiert zwölf Elemente. `setzeNull(x)` mit `n = 0` lässt `x` bei 7.
 
 ### Handgriffe
@@ -247,7 +249,7 @@ Reiter: quiz
 
 ### Aufbau der Darstellung
 
-- Ein Satz sagt: fünf Fragen zu dieser Lektion, nach dem Klick auf eine Antwort steht darunter, ob sie stimmt und warum.
+- Ein Satz sagt: Nach dem Klick auf eine Antwort steht darunter, ob sie stimmt und warum.
 - Fünf Fragen mit je vier Antworten als Knöpfe A bis D:
   - Frage 1: `plusEins(n int) int` liefert `n + 1`, in `main` `x := 5`, `plusEins(x)`, `fmt.Println(x)`. A) 5, richtig, B) 6, C) nichts, D) Go übersetzt das Programm nicht.
   - Frage 2: In `main` steht `l, b := masse(3)`. Welche Deklaration passt? A) `func masse(n int) int`, B) `func masse(n int) (int, int)`, richtig, C) `func masse(l, b int) int`, D) `func masse() (int, int)`.
@@ -303,13 +305,13 @@ Reiter: kurstext
 
 - Ein Absatz sagt, dass die Lektion den Abschnitten 2.6, 3.4, 7.1 und 7.2 folgt, eigene Beispiele verwendet und die Fallstricke ergänzt.
 - Eine Tabelle hat je Schritt eine Zeile. Die Spalten: Schritt, Abschnitt im Kurstext mit gedruckten Seiten, was aus dem Kurstext stammt, was nicht im Kurstext steht.
-  - Wo wir stehen und Worum es geht: 3.4, Seiten 37–41; 6.2, Seiten 156–159; 2.6, Seiten 15–17.
-  - 1 Deklaration und Aufruf: 2.6, Seiten 15–17; 3.4, Seiten 37–41. Im Kurstext zeigt Listing 3.3 die Deklaration an der Berechnung eines Rechtecks und eines Quaders.
+  - Wo wir stehen und Worum es geht: 3.4, Seiten 37–41; 6.2, Seiten 156–159; 2.6, Seiten 15–17; 7.5, Seite 185. Aus dem Kurstext stammen unter „Warum Funktionen?“ die Änderung an einer Stelle, weniger Code und Wiederverwendung (Seite 15) und die sachgerechte Strukturierung (Seite 185). Komplexität verbergen, Lesbarkeit, Testen und geteilte Arbeit ergänzt die Lektion.
+  - 1 Deklaration und Aufruf: 2.6, Seiten 15–17; 3.4, Seiten 37–41. Im Kurstext zeigt Listing 3.3 die Deklaration an der Berechnung eines Rechtecks und eines Quaders. Die Meldung `undefined`, die freie Reihenfolge der Deklarationen und der Vergleich mit `forward` in Pascal ergänzt die Lektion.
   - 2 Parameter und Argument: 2.6, Seiten 15–17; 3.4, Seiten 37–41.
   - 3 Rückgabe: 3.4, Seiten 37–41; 7.1, Seiten 163–165. Benannte Rückgabewerte und das `return` ohne Ausdruck lässt die Lektion aus.
   - 4 Mehrere Rückgaben: 7.1, Seiten 163–164; 7.1.1, Seite 166; 5.3.2, Seiten 128–129. Im Kurstext liefert `divMitRest` Quotient und Rest.
   - 5 Fehler als Rückgabe: 7.1.2, Seiten 166–168. Die Prüfung mit `if err != nil` und die Eingabe `7 ups` stehen auch im Kurstext, auf Seite 167.
-  - 6 Das Argument ist eine Kopie: 7.2, Seiten 169–170. Im Kurstext setzt `negToZeroValue` in Listing 7.1 die negativen Elemente eines Arrays auf 0.
+  - 6 Das Argument ist eine Kopie: 7.2, Seiten 169–170. Im Kurstext setzt `negToZeroValue` in Listing 7.1 die negativen Elemente eines Arrays auf 0. Das Beispiel `[1000][1000]int` mit einer Million Elementen steht dort auf Seite 170.
   - 7 Fallstricke: 3.4, Seiten 37–41; 7.1.1, Seite 166.
   - 8 Quiz: 3.4, 7.1 und 7.2.
   - 9 Selbst ausprobieren: 7.1, Seiten 163–165; 7.2, Seiten 169–170; 4.7, Seiten 109–111.

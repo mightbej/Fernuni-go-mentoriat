@@ -140,7 +140,7 @@ Reiter: quiz
 
 ### Aufbau der Darstellung
 
-- Ein Satz sagt: fünf Fragen zu dieser Lektion, nach dem Klick auf eine Antwort steht darunter, ob sie stimmt und warum.
+- Ein Satz sagt: Nach dem Klick auf eine Antwort steht darunter, ob sie stimmt und warum.
 - Fünf Fragen mit je vier Antworten als Knöpfe A bis D:
   - Frage 1: `func neu() *int { v := 3; return &v }`, `a := neu()`, `b := neu()`, `*a = *a + *b`, `fmt.Println(*a, *b)`. A) `6 6`, B) `6 3`, richtig, C) `3 3`, D) Go übersetzt das Programm nicht.
   - Frage 2: `c := neu()`, `d := c`, `*d = 10`, `fmt.Println(*c)`. A) 3, B) 10, richtig, C) 13, D) Das Programm bricht zur Laufzeit ab.

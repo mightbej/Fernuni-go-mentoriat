@@ -6,7 +6,7 @@ Die Seite hat sieben Reiter: Wo wir stehen, Worum es geht, die Schritte 1 bis 4 
 
 Für alle Schritte gilt:
 
-- Insertion Sort kommt im Kurstext nicht vor. Die Übung ist eine Ergänzung des Mentors. Sie verwendet nur, was der Kurs bis Abschnitt 7.4 gezeigt hat.
+- Insertion Sort kommt im Kurstext nicht vor. Sie verwendet nur, was der Kurs bis Abschnitt 7.4 gezeigt hat.
 - Der Kurstext sagt nichts zu Insertion Sort und nichts zu seiner Laufzeit, auch nicht in Abschnitt 7.3, 7.4 oder 8.4.2. Abschnitt 7.3 und 7.4 erklären nur den Zeiger als Parameter. Eine Antwort zur Laufzeit oder zum Vergleich mit Bubble Sort nennt deshalb keinen Abschnitt des Kurstexts als Quelle. Sie nennt die Zahlen dieser Seite und verweist auf den Exkurs zur Laufzeit.
 - Das Verfahren: Links steht ein sortierter Teil, zu Beginn nur das erste Element. Das nächste Element wird von rechts mit dem sortierten Teil verglichen. Jedes größere Element rückt einen Platz nach rechts. Steht links ein kleineres oder gleiches Element oder ist der Anfang erreicht, kommt das neue Element in die Lücke. So wie man Spielkarten in der Hand einsortiert.
 - Die Variablen heißen wie in Thomas' Vorlage: `i` für das Element, das eingefügt wird, `key` für seinen Wert, `j` für den Index, mit dem die innere Schleife vergleicht. `i` und `j` sind Indizes und keine Zeiger. Der einzige Zeiger der Übung ist `pa` in Schritt 3.
@@ -57,8 +57,8 @@ Reiter: worum
 - Der Text führt Insertion Sort mit den Spielkarten in der Hand ein und nennt in einer Liste: den sortierten Teil, das Einfügen, das Ende.
 - Fünf Reihen mit Kärtchen zeigen die fünf Werte vor dem Sortieren und nach jedem Einfügen. Grün ist der sortierte Teil, gelb das gerade eingefügte Element. Vorher: 42 7 19 88 3. Nach „7 einfügen“: 7 42 19 88 3. Nach „19 einfügen“: 7 19 42 88 3. Nach „88 einfügen“: 7 19 42 88 3. Nach „3 einfügen“: 3 7 19 42 88.
 - Der Teil „Womit das Programm auskommt“ nennt mit Links: „Arrays in Go“ und „for-Anweisung mit Bedingung in Go“, „Wahrheitswerte und Kurzschluss-Auswertung“, „Funktionen in Go“ mit Schritt 6, „Zeiger in Go“ mit Schritt 4.
-- Der Teil „Die vier Schritte“ sagt, dass in jedem Schritt zuerst ausprobiert wird, danach der Text das Programm erklärt und „Teste dich“ es abfragt. Eine Liste nennt die Schritte 1 bis 4.
-- Ein gelber Kasten sagt: Insertion Sort kommt im Kurstext nicht vor. Die Übung ist eine Ergänzung des Mentors.
+- Der Teil „Die fünf Schritte“ sagt, dass in Schritt 1 bis 3 zuerst ausprobiert wird, danach der Text das Programm erklärt und „Teste dich“ es abfragt. Eine Liste nennt die Schritte 1 bis 5; Schritt 5 ist der Bezug zum Kurstext.
+- Ein gelber Kasten sagt: Die Übung verwendet nur, was der Kurs bis Abschnitt 7.4 gezeigt hat.
 
 ### Handgriffe
 

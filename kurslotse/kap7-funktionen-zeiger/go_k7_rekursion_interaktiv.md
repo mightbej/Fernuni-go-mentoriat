@@ -194,7 +194,7 @@ Reiter: quiz
 
 ### Aufbau der Darstellung
 
-- Ein Satz sagt: fünf Fragen zu dieser Lektion, nach dem Klick auf eine Antwort steht darunter, ob sie stimmt und warum.
+- Ein Satz sagt: Nach dem Klick auf eine Antwort steht darunter, ob sie stimmt und warum.
 - Fünf Fragen mit je vier Antworten als Knöpfe A bis D:
   - Frage 1: `zeige(n)` ruft für `n > 0` erst `zeige(n - 1)` auf und gibt danach `n` mit `fmt.Print` aus, `main` ruft `zeige(3)` auf. A) 3 2 1, B) 1 2 3, richtig, C) 3, D) 0 1 2 3.
   - Frage 2: `doppelt(n)` liefert für 0 den Wert 0, sonst `2 + doppelt(n-1)`. Welchen Wert liefert `doppelt(5)`? A) 5, B) 7, C) 10, richtig, D) 32.

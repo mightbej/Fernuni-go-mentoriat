@@ -120,7 +120,7 @@ Reiter: durchgang
 
 ### Aufbau der Darstellung
 
-- Zuerst, gleich unter der Überschrift des Schritts, „Ausprobieren: der erste Durchgang, Aufruf für Aufruf“ mit einer kurzen Einleitung: Die Demo führt den ersten Durchgang mit den zwei Funktionen aus. Was dabei kopiert wird, erklärt der Text unter der Demo.
+- Zuerst, gleich unter der Überschrift des Schritts, „Ausprobieren: der erste Durchgang, Aufruf für Aufruf“ mit einer kurzen Einleitung: Die Demo führt den ersten Durchgang mit den zwei Funktionen aus.
 - Die Demo zeigt 18 Zeilen als nummerierte Liste auf dunklem Grund: `isGreater` in den Zeilen 1 bis 3, `swap` in den Zeilen 5 bis 8 und `main` mit einer Schleife `for i := 0; i < len(a)-1; i++` in den Zeilen 10 bis 18. Das ist ein einziger Durchgang. Die Zeile, die zuletzt lief, ist hell unterlegt.
 - Darunter stehen drei Knöpfe „nächste Anweisung“, „eine Anweisung zurück“ und „von vorn“, Rahmen mit Variablen, die Ausgabe und ein Kasten mit einem Satz.
 - Jede laufende Funktion hat einen Rahmen. Im Rahmen von `isGreater` und von `swap` steht eine eigene Kopie des Arrays. Grün markiert sind die zwei Elemente des Paars.

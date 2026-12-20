@@ -1,22 +1,44 @@
-# Rekursive Verbund-Typen in Go
+# Rekursive Verbund-Typen
 
-Die Seite erklärt rekursive Verbund-Typen: warum ein Verbund sich nicht selbst als Feld enthalten darf, wohl aber einen Zeiger auf den eigenen Typ, und wie aus solchen Verbünden ein Stammbaum und eine Kette entstehen. Sie bereitet die verkettete Liste in Kapitel 9 vor. Sie gehört zu Kapitel 8 des Kurstexts, Abschnitt 8.3.1, Seiten 215–216.
+Die Seite ist die neue Lektion zu Abschnitt 8.3.1 des Kurstexts, Seiten 215–216. Sie zeigt, warum ein Verbund sich nicht selbst als Feld enthalten darf, wohl aber einen Zeiger auf den eigenen Typ, wie aus solchen Verbünden eine Kette entsteht und wie eine Schleife der Kette folgt. Sie bereitet die Lektion „Verkettete Listen“ zu Kapitel 9 vor. Schritt 4 ist ein Quiz mit fünf Fragen, Schritt 5 hat vier Programme zum Ausführen. Vor „Worum es geht“ steht der Reiter „Wo wir stehen“ mit drei Fragen zum Vorwissen.
 
-Die Seite hat sechs Reiter. Sichtbar ist immer nur ein Schritt.
+Die Seite hat acht Reiter: Wo wir stehen, Worum es geht, die Schritte 1 bis 5 und Bezug zum Kurstext als Schritt 6. Sichtbar ist immer nur ein Reiter.
 
 Für alle Schritte gilt:
 
-- Für ein Feld eines Verbund-Typs `T` ist der Typ `T` selbst nicht zulässig. Zulässig ist der Zeiger-Typ `*T`.
-- Der Typ der Seite ist `mensch` mit den Feldern `name string` und `vater, mutter *mensch`.
-- Ein Verbund-Typ, dessen Felder Zeiger auf Verbünde des gleichen Typs enthalten, heißt rekursive Datenstruktur.
-- Ein Zeiger-Feld enthält die Adresse eines anderen Verbunds oder `nil`. `nil` heißt hier: Es ist kein Vater oder keine Mutter eingetragen.
-- Beim Zugriff auf ein Feld über einen Zeiger dereferenziert Go von selbst: `erik.vater.name` steht für `(*erik.vater).name`. Das ist Hinweis 8.2 aus Abschnitt 8.2.4.
-- Der Stammbaum der Seite hat sieben Verbünde. Im Modell liegen sie an erfundenen Adressen: `achim` ab Zelle 100, `anita` ab 200, `chris` ab 300, `bert` ab 400, `bärbel` ab 500, `dagmar` ab 600, `erik` ab 700. `chris` hat den Vater `achim` und die Mutter `anita`. `dagmar` hat den Vater `bert` und die Mutter `bärbel`. `erik` hat den Vater `chris` und die Mutter `dagmar`.
-- In den Rahmen der Demos steht ein Zeiger in Worten, zum Beispiel „Adresse von achim“. Im „Hauptspeicher“ darunter steht dafür die Zahl, zum Beispiel 100. Ein Block mit gelbem Schein ist neu oder gerade geändert.
-- Bei einem Verbund steht „ab Zelle …“ ohne Ende. Wie viele Zellen ein `string` belegt, sagt die Seite nicht. Ein Zeiger belegt 8 Zellen.
-- Auf der Seite läuft kein Go. Der Browser stellt nach, was das Programm tut. Der Student kann keinen eigenen Code eingeben.
-- Die Seite verwendet keine Slices. Der Kurs arbeitet mit Arrays.
+- Das begleitende Beispiel ist eine Warteliste für ein Seminar mit dem Typ `platz`: `type platz struct { name string; naechster *platz }`. Auf der Warteliste stehen Anna, Ben und Cem, in dieser Reihenfolge.
+- Die Kette entsteht in allen Demos mit diesen drei Zeilen: `cem := &platz{name: "Cem"}`, `ben := &platz{name: "Ben", naechster: cem}`, `erster := &platz{name: "Anna", naechster: ben}`. `erster` zeigt auf den Platz von Anna.
+- Fachwörter: rekursiver Verbund-Typ, Verbund, Verbund-Typ, Feld, Zeiger-Typ, Verbund-Literal, Null-Wert, `nil`. Die Reihe der Plätze heißt Kette. Im Kurstext heißt ein solcher Typ auch rekursive Datenstruktur.
+- Die Zeichnung der Kette ist ein Modell. In der oberen Reihe steht links der Kasten der Zeiger-Variable `erster`, dahinter stehen die Plätze in der Reihenfolge der Zeiger, am Ende steht `nil` in einem gestrichelten Kasten. Ein Platz ist ein Kasten mit den Zeilen `name` und `naechster`. Für eine Adresse steht ein orangefarbener Punkt, von dem ein Pfeil zu dem Verbund führt, auf den der Zeiger zeigt. In der unteren Reihe stehen die übrigen Zeiger-Variablen von `main`: `ben`, `cem` und in Schritt 3 `p`. Ihre Pfeile führen nach oben zu ihrem Platz.
+- Adressen als Zahlen und einen Hauptspeicher zeigt die Lektion nicht.
+- In den Demos im Einzelschritt gilt: Gelb markiert ist die Zeile, die das Programm gerade ausführt. Ein grüner Strich links zeigt eine Zeile, die schon gelaufen ist. Ein gelber Kasten ist neu angelegt, ein gelbes Feld wird gelesen. Ein grüner Kasten und ein grüner Pfeil zeigen, was die Zeile eben geändert hat.
+- Die Lektion verwendet ein eigenes Beispiel. Den Typ `mensch` mit den Feldern `vater` und `mutter` und den Stammbaum des Kurstexts nennt nur der Reiter „Bezug zum Kurstext“.
+- Die Typen `element` und `liste` und das Einfügen in eine Kette kommen in dieser Lektion nicht vor. Fragt ein Student danach, verweist der Kurslotse auf die Lektion „Verkettete Listen“. Zwei Zeiger je Verbund behandelt die Lektion „Binäre Suchbäume“.
+- Jeder Schritt 1 bis 3 hat drei Teile: zuerst „Ausprobieren“ mit der Demo und einer kurzen Einleitung, dann die Unterweisung, zuletzt der blaue Kasten „Teste dich“ mit Fragen und aufklappbarer Auflösung. Die Fragen nehmen andere Werte als die Demo.
+- Auf der Seite läuft kein Go. Der Browser stellt nach, was das Programm tut. Die Demos in Schritt 2 und 3 lassen `package main`, `import "fmt"` und die Deklaration des Typs `platz` weg. Meldungen stehen ohne Zeilen- und Spaltennummer da.
 - Welche Aufgaben die Klausur stellt, ist nicht bekannt. Verbindlich sind der Kurstext und Moodle der FernUniversität.
+
+## Wo wir stehen
+
+Reiter: stand
+
+### Aufbau der Darstellung
+
+- Ein Absatz verweist auf die Lektionen „Zeiger auf Verbünde“ und „Hierarchische Verbünde“. Neu ist: Das Feld zeigt auf einen Verbund des eigenen Typs.
+- Ein blauer Kasten „Was du schon kennst“ mit drei Fragen, jede mit aufklappbarer Auflösung:
+  - Was enthält ein Feld vom Typ `*anschrift`? Die Adresse eines Verbunds vom Typ `anschrift` oder `nil`, nicht den Verbund selbst. Link auf Schritt 3 der Lektion „Hierarchische Verbünde“.
+  - Was liefert `&student{name: "Anna"}`? Die Adresse eines neuen Verbunds ohne Namen, der Ausdruck hat den Typ `*student`. Link auf Schritt 3 der Lektion „Zeiger auf Verbünde“.
+  - Was bedeutet `nil` in einem Feld mit einem Zeiger-Typ? Das Feld zeigt auf keinen Verbund, ein Feld-Zugriff über `nil` bricht das Programm ab. Link auf Schritt 5 der Lektion „Zeiger auf Verbünde“.
+
+### Handgriffe
+
+- Die Auflösungen aufklappen und den Links folgen.
+- In diesem Reiter lässt sich nichts ausprobieren.
+
+### Abschnitte des Kurstexts
+
+- 8.2.4
+- 8.3
 
 ## Worum es geht
 
@@ -24,20 +46,18 @@ Reiter: worum
 
 ### Aufbau der Darstellung
 
-- Zu sehen ist eine Karte mit Text. Eine Demo gibt es hier nicht.
-- Der Text nennt die eine Ausnahme bei den Feld-Typen und den Begriff rekursive Datenstruktur.
-- Unter „Was dazugehört“ stehen vier Punkte mit Links: die Lektionen „Hierarchische Verbünde“, „Zeiger auf Verbünde“, „Zeiger in Go“ und „Rekursion in Go“.
-- Unter „Die Schritte“ steht je ein Satz zu den vier Schritten.
+- Zu sehen ist eine Karte mit Text und einem festen Codeblock. Eine Demo gibt es hier nicht.
+- Der Text beschreibt die Warteliste für ein Seminar: Sie wächst und schrumpft, während das Programm läuft. Ein Array passt dazu schlecht, denn seine Länge steht schon im Typ fest, `[3]string` fasst nie einen vierten Namen.
+- Der Codeblock zeigt `type platz struct { name string; naechster *platz }`, je Feld eine Zeile. Der Text sagt: Jeder Platz kennt einen Namen und den Platz dahinter. Ein Typ, der in seiner eigenen Deklaration den Typ `*platz` nennt, heißt rekursiver Verbund-Typ.
+- Unter „Wie die Lektion vorgeht“ nennt eine Liste die sechs Schritte, Schritt 6 ist der Bezug zum Kurstext.
 
 ### Handgriffe
 
-- Mit den Reitern oben oder mit „Weiter zu Schritt 1“ zu einem anderen Schritt wechseln.
 - In diesem Schritt lässt sich nichts ausprobieren.
 
 ### Abschnitte des Kurstexts
 
 - 8.3.1
-- 8.3
 
 ## Schritt 1: Der Typ selbst als Feld
 
@@ -45,48 +65,48 @@ Reiter: verbot
 
 ### Aufbau der Darstellung
 
-- Oben steht ein blauer Kasten „Erst vorhersagen, dann ausprobieren“ mit einer Frage und einer aufklappbaren „Auflösung“.
-- Ein Codeblock zeigt die unzulässige Deklaration mit `vater, mutter mensch`. Darunter steht die Meldung des Compilers: `invalid recursive type: mensch refers to itself`.
-- Der Text begründet es mit dem Speicher: Ein Feld vom Typ `mensch` wäre ein ganzer Verbund im Verbund, mit eigenem Vater und eigener Mutter. Der Typ hätte keine endliche Größe.
-- Ein zweiter Codeblock zeigt die zulässige Deklaration mit `vater, mutter *mensch`.
-- Eine Liste nennt zwei Gründe: Ein Zeiger belegt immer 8 Zellen, und ein Zeiger darf `nil` sein, dort endet die Kette.
-- Eine Tabelle stellt `vater mensch` und `vater *mensch` gegenüber.
-- Im Kurstext steht als Grund nur die unendlich rekursive Definition. Die Begründung mit den Zellen ist eine Ergänzung des Mentors.
-- Im Kurstext steht in einer Fußnote: Der Typ `T` ist weder direkt noch indirekt als Feld-Typ zulässig, also auch nicht über einen anderen Verbund-Typ oder ein Array, das wieder `T` enthält.
-- Eine Demo gibt es hier nicht.
+- Unter „Ausprobieren: zwei Deklarationen“ stehen zwei Knöpfe: „naechster platz“ und „naechster *platz“. Darunter erscheinen die vier Zeilen der gewählten Deklaration mit Zeilennummern, Zeile 3 ist gelb markiert, dazu die Meldung des Compilers, ein Bild und ein Satz.
+- „naechster platz“: Go meldet `invalid recursive type: platz refers to itself`. Das Bild zeigt einen Kasten mit den Zeilen `name` und `naechster`. In der Zeile `naechster` steckt wieder ein ganzer Kasten, darin der nächste, vier Kästen tief, danach steht „und so weiter, ohne Ende“.
+- „naechster *platz“: Go meldet nichts und übersetzt die Deklaration. Das Bild zeigt zwei Plätze nebeneinander, den von Anna und den von Ben. Vom Feld `naechster` im Platz von Anna führt ein Pfeil zum Platz von Ben, von dessen Feld `naechster` ein Pfeil zu `nil`.
+- „Der Verbund enthielte sich selbst“: Die Felder eines Verbunds liegen im Verbund. Ein Feld vom Typ `platz` wäre ein ganzer Platz im Platz, die Deklaration käme nie an ein Ende, und der Verbund wäre unendlich groß.
+- „Ein Zeiger ist immer gleich groß“: Ein Feld vom Typ `*platz` enthält eine Adresse. Der Platz, auf den es zeigt, liegt an anderer Stelle. Eine Adresse belegt immer gleich viel Speicherplatz. Mit `nil` im Feld `naechster` bekommt die Reihe der Plätze ein Ende.
+- „Rekursiver Verbund-Typ“: Ein Verbund-Typ mit einem Zeiger auf den eigenen Typ heißt rekursiver Verbund-Typ. In der Lektion „Rekursion in Go“ ruft eine Funktion sich selbst auf, hier nennt ein Typ sich selbst. Was bei der Funktion der Zweig ohne Aufruf leistet, leistet beim Typ `nil`. Eine Tabelle stellt die zwei Felder gegenüber.
+- „Teste dich“ hat drei Fragen: warum ein Zeiger auf den eigenen Typ erlaubt ist (das Feld enthält nur eine Adresse, und die ist immer gleich groß), wie viele Felder `platz` hat (zwei) und welche Werte die Felder nach `var p platz` haben (der leere String und `nil`).
 
 ### Handgriffe
 
-- Die „Auflösung“ aufklappen.
-- In diesem Schritt lässt sich nichts ausprobieren.
+- Eine der zwei Deklarationen wählen.
+- Die Auflösungen aufklappen.
+- Ein Eingabefeld gibt es nicht.
 
 ### Abschnitte des Kurstexts
 
 - 8.3.1
 
-## Schritt 2: Ein Stammbaum
+## Schritt 2: Eine Kette
 
-Reiter: stammbaum
+Reiter: kette
 
 ### Aufbau der Darstellung
 
-- Oben steht ein blauer Kasten mit einer Frage und einer aufklappbaren „Auflösung“.
-- Die Demo zeigt acht Zeilen im Rumpf von `main`: sieben Deklarationen von `achim` bis `erik` und `fmt.Println(erik.name, "hat Vater", erik.vater.name)`.
-- Unter dem Programm stehen drei Knöpfe „nächste Anweisung“, „eine Anweisung zurück“ und „von vorn“, der Rahmen von `main` mit den Verbünden, der Hauptspeicher mit einem Block je Verbund, die Ausgabe und ein Kasten mit einem Satz.
-- Jeder Verbund steht im Rahmen als Kasten mit den Feldern `name`, `vater` und `mutter`.
-- Der Ablauf hat acht Schritte, je Deklaration einen. Nach `chris := mensch{"Chris", &achim, &anita}` stehen im Hauptspeicher in den Feldern von `chris` die Zahlen 100 und 200. Kopiert wird kein Verbund. Die Ausgabe am Ende ist `Erik hat Vater Chris`.
-- Darunter steht die lange Ausgabe des Kurstexts: `Erik hat Vater Chris und Mutter Dagmar sowie die Opas Achim und Bert und die Omas Anita und Bärbel`.
+- Unter „Ausprobieren: Zeile für Zeile“ steht eine Demo im Einzelschritt mit einem Programm aus sechs Zeilen: in Zeile 2 `cem := &platz{name: "Cem"}`, in Zeile 3 `ben := &platz{name: "Ben", naechster: cem}`, in Zeile 4 `erster := &platz{name: "Anna", naechster: ben}`, in Zeile 5 `fmt.Println(erster.name, erster.naechster.name)`. Die Ausgabe ist `Anna Ben`. Der Lauf hat sechs Schritte.
+- Oben steht das Programm mit Zeilennummern, darunter stehen die Knöpfe „Nächster Schritt“, „Einen Schritt zurück“ und „Von vorn“, die Zeichnung der Kette, ein Satz zur Zeile und die Ausgabe.
+- Die Kette wächst von hinten nach vorn. Nach Zeile 2 steht in der oberen Reihe der Platz von Cem mit einem Pfeil zu `nil`, in der unteren Reihe der Zeiger `cem`. Nach Zeile 3 steht der Platz von Ben davor, sein Feld `naechster` zeigt auf den Platz von Cem. Nach Zeile 4 steht die ganze Kette da: `erster`, Anna, Ben, Cem, `nil`. Der neue Platz ist gelb, sein Pfeil grün.
+- „Von hinten nach vorn“: Jeder Platz entsteht mit einem Literal und dem Adressoperator. Das Feld `naechster` bekommt die Adresse des Platzes dahinter, und diese Adresse muss es schon geben. Deshalb entsteht zuerst Cem, dann Ben, dann Anna.
+- „Das Ende ist nil“: Das Literal für Cem nennt das Feld `naechster` nicht, es bekommt den Null-Wert `nil`.
+- „Ein Zeiger genügt“: Über `erster` erreicht das Programm alle drei Plätze. Die Variablen `ben` und `cem` waren nur für den Aufbau nötig. Wie lang die Kette ist, steht in keinem Typ, darin liegt der Unterschied zum Array.
+- „Teste dich“ hat drei Fragen: auf welchen Platz `erster.naechster` zeigt (auf den von Ben), welchen Wert `naechster` beim letzten Platz hat (`nil`) und die Ausgabe von `fmt.Println(y.naechster.name, x.naechster == nil)` nach `x := &platz{name: "Dana"}` und `y := &platz{name: "Emil", naechster: x}` (`Dana true`).
 
 ### Handgriffe
 
-- „nächste Anweisung“, „eine Anweisung zurück“ oder „von vorn“ wählen.
-- Die „Auflösung“ aufklappen.
-- Der Stammbaum lässt sich nicht ändern.
+- „Nächster Schritt“, „Einen Schritt zurück“ oder „Von vorn“ wählen.
+- Die Auflösungen aufklappen.
+- Das Programm lässt sich hier nicht ändern.
 
 ### Abschnitte des Kurstexts
 
-- 8.3.1
 - 8.2.4
+- 8.3.1
 
 ## Schritt 3: Dem Zeiger folgen
 
@@ -94,84 +114,87 @@ Reiter: folgen
 
 ### Aufbau der Darstellung
 
-- Oben steht ein blauer Kasten mit einer Frage und einer aufklappbaren „Auflösung“.
-- Der Text sagt: Jeder Punkt hinter einem Zeiger ist im Hauptspeicher ein Sprung. Der Rechner liest eine Adresse aus einem Feld und geht zu dem Verbund an dieser Adresse.
-- Zu sehen sind sieben Blöcke, einer je Verbund, mit Anfangsadresse, Name und den drei Feldern. In den Zeiger-Feldern stehen Zahlen oder `nil`.
-- Sieben Knöpfe zeigen je einen Ausdruck. Die Blöcke der Verbünde, die der Rechner besucht, sind gelb markiert. Darunter stehen der Wert oder die Meldung und ein Satz.
-- Die sieben Ausdrücke:
-  1. `erik.name` ist „Erik“, kein Sprung.
-  2. `erik.vater` ist die Adresse von `chris`, im Modell 300.
-  3. `erik.vater.name` ist „Chris“, ein Sprung.
-  4. `erik.vater.vater.name` ist „Achim“, zwei Sprünge über 300 und 100.
-  5. `erik.mutter.mutter.name` ist „Bärbel“, zwei Sprünge über 600 und 500.
-  6. `erik.vater.vater.vater` ist `nil`. `fmt.Println` gibt dafür `<nil>` aus.
-  7. `erik.vater.vater.vater.name` übersetzt Go, das Programm bricht ab mit `panic: runtime error: invalid memory address or nil pointer dereference`.
-- Ein gelber Kasten sagt: Vor einem Sprung prüft ein Programm mit `!= nil`, ob der Zeiger auf einen Verbund zeigt.
+- Unter „Ausprobieren: eine Schleife über die Kette“ steht eine Demo im Einzelschritt mit einem Programm aus neun Zeilen. Die Zeilen 2 bis 4 bauen die Kette aus Schritt 2 auf. Zeile 5 ist `fmt.Println(erster.naechster.naechster.name)`. Zeile 6 ist `for p := erster; p != nil; p = p.naechster {`, Zeile 7 `fmt.Println(p.name)`. Die Ausgabe ist `Cem`, `Anna`, `Ben`, `Cem`. Der Lauf hat 13 Schritte.
+- In der unteren Reihe der Zeichnung steht ab Zeile 6 der Zeiger `p`. Sein Pfeil führt erst zum Platz von Anna, dann zum Platz von Ben, dann zum Platz von Cem. Der Platz, auf den `p` zeigt, hat einen gelben Rand. Zuletzt steht im Kasten von `p` das Wort `nil`.
+- Zeile 6 ist viermal an der Reihe. Hinter ihr steht ein Schild, das den Teil der for-Klausel nennt: „p := erster“ beim ersten Mal, danach „p = p.naechster“.
+- „Punkt für Punkt“: `erster.naechster.naechster.name` ist eine Reihe von Feld-Zugriffen. Go folgt bei jedem Punkt hinter einem Zeiger dem Zeiger von selbst, das ist die kurze Schreibweise aus „Zeiger auf Verbünde“.
+- „Die Schleife über die Kette“: `for p := erster; p != nil; p = p.naechster`. Eine Tabelle stellt sie neben die for-Klausel über ein Array: Anfang `i := 0` und `p := erster`, Bedingung `i < len(a)` und `p != nil`, Weiter `i++` und `p = p.naechster`, Zugriff `a[i]` und `p.name`. Das Array kennt seine Länge, die Schleife über die Kette erkennt das Ende an `nil`.
+- „Vor jedem Pfeil prüfen“: Ein Feld-Zugriff über `nil` bricht das Programm ab. Die Schleife prüft `p != nil` vor jedem Schleifendurchlauf. Ein Ausdruck wie `erster.naechster.naechster.name` prüft nichts.
+- „Teste dich“ hat drei Fragen: was die Schleife bei einer leeren Kette ausgibt (nichts, der Rumpf läuft nie), was bei `fmt.Println(erster.naechster.naechster.naechster.name)` geschieht (Go übersetzt, das Programm bricht ab mit `panic: runtime error: invalid memory address or nil pointer dereference`) und wie oft die Schleife bei drei Plätzen die Bedingung prüft (viermal).
 
 ### Handgriffe
 
-- Einen der sieben Ausdrücke wählen.
-- Die „Auflösung“ aufklappen.
-- Ein eigener Ausdruck lässt sich nicht eingeben.
+- „Nächster Schritt“, „Einen Schritt zurück“ oder „Von vorn“ wählen.
+- Die Auflösungen aufklappen.
+- Das Programm lässt sich hier nicht ändern.
 
 ### Abschnitte des Kurstexts
 
 - 8.3.1
-- 7.4
 
-## Schritt 4: Eine Kette
+## Schritt 4: Quiz
 
-Reiter: kette
+Reiter: quiz
 
 ### Aufbau der Darstellung
 
-- Oben steht ein blauer Kasten mit einer Frage und einer aufklappbaren „Auflösung“.
-- Die Demo zeigt drei Zeilen: `for p := &erik; p != nil; p = p.vater {`, `fmt.Print(p.name, " ")`, `}`.
-- Im Rahmen und im Hauptspeicher stehen `achim`, `chris`, `erik` und der Zeiger `p` in den Zellen 800 bis 807.
-- Der Ablauf hat sieben Schritte: `p` ist 700 und zeigt auf `erik`, Ausgabe „Erik“. `p = p.vater` setzt `p` auf 300, Ausgabe „Chris“. Dann 100, Ausgabe „Achim“. Dann liest die Schleife aus `achim` den Wert `nil`, `p` ist `nil`, die Bedingung `p != nil` ist nicht erfüllt, die Schleife endet. Die ganze Ausgabe ist `Erik Chris Achim `.
-- Die Schleife ist ein eigenes Beispiel und steht nicht im Kurstext.
-- Unter „Von hier zur verketteten Liste“ steht der Typ aus Abschnitt 9.2 des Kurstexts: `listenElement` mit `wert int` und `nächstes *listenElement`.
-- Eine Tabelle stellt Stammbaum und verkettete Liste gegenüber: Das Feld `vater` entspricht dem Feld `nächstes`, das Ende ist in beiden Fällen `nil`, und eine Schleife läuft hindurch, bis der Zeiger `nil` ist.
-- Der Text sagt: Ein Array hat eine feste Länge, eine Kette aus Verbünden wächst mit jedem Verbund, der angehängt wird.
-- Wie eine Liste aufgebaut, durchlaufen und sortiert gehalten wird, steht in Abschnitt 9.2. Diese Seite greift dem nicht vor. Im Kurstext gibt es dort außerdem den Typ `sortierteListe` mit dem Feld `kopf *listenElement`.
-- Am Ende des Schritts unter „Nächste Schritte“ stehen drei Punkte: die Lektion „Anonyme Felder und eingebettete Verbünde“, die Lektionen „Verkettete Listen in Go“ und „Binäre Suchbäume in Go“ zu Kapitel 9 und das Go-Programm `S224_rekursive_verbunde_demo.go`.
+- Fünf Fragen mit je vier Antworten. Nach einem Klick steht unter der Frage, ob die Antwort stimmt und warum. Eine Antwort lässt sich nicht ändern, bis die Seite neu geladen wird.
+- Die Fragen 2 bis 5 verwenden den Typ `station` mit den Feldern `name string` und `weiter *station`, die Haltestellen einer Buslinie.
+- Frage 1: Welches Feld macht aus einem Verbund-Typ `konto` eine Deklaration, die Go nicht übersetzt? Richtig ist `vorgaenger konto`.
+- Frage 2: Die Kette Bahnhof, Markt, Dom entsteht mit den Zeigern `a`, `b` und `c`. `a.weiter.weiter.name` liefert `Dom`.
+- Frage 3: Eine Schleife zählt ab `b`. Das Ergebnis ist `2`.
+- Frage 4: `var s station` und `fmt.Println(s.weiter == nil)` ergibt `true`.
+- Frage 5: Nach `x.weiter = x` liefert `x.weiter.weiter.weiter.name` den Wert `Hafen`. Eine Schleife mit `p != nil` würde hier nie enden.
+- Solange eine Frage nicht beantwortet ist, nennt der Kurslotse die Lösung nicht und gibt einen Hinweis.
 
 ### Handgriffe
 
-- „nächste Anweisung“, „eine Anweisung zurück“ oder „von vorn“ wählen.
-- Die „Auflösung“ aufklappen.
+- Je Frage eine Antwort anklicken.
 
 ### Abschnitte des Kurstexts
 
 - 8.3.1
-- 9.2
 
-## Schritt 5: Bezug zum Kurstext
+## Schritt 5: Selbst ausprobieren
+
+Reiter: ausprobieren
+
+### Aufbau der Darstellung
+
+- Vier Programme zur Wahl, die sich im Editorlotsen ändern und ausführen lassen. Ohne Editorlotsen zeigt die Seite das Programm und die festgehaltene Ausgabe oder Meldung.
+- „Warteliste“: das Programm aus Schritt 3 mit der Deklaration des Typs. Ausgabe `Cem`, `Anna`, `Ben`, `Cem`.
+- „Gerüst: Plätze zählen“: `func anzahl(erster *platz) int` mit `n := 0`, einem Kommentar an der Stelle der Schleife und `return n`. `main` baut die Kette auf und gibt `Plätze: 0` aus. Mit der Schleife aus Schritt 3 und `n++` im Rumpf gibt das Programm `Plätze: 3` aus.
+- „Ein Platz zu weit“: `fmt.Println(erster.naechster.naechster.naechster.name)` bricht ab mit `panic: runtime error: invalid memory address or nil pointer dereference`.
+- „Der Typ selbst als Feld“: die Deklaration mit `naechster platz`. Go meldet `invalid recursive type: platz refers to itself`.
+- Sechs Vorschläge: die Plätze zählen, Dana hinter Cem anhängen mit einer Zuweisung an `cem.naechster`, Emil vor Anna stellen und `erster` auf ihn zeigen lassen, nur den letzten Namen ausgeben mit einer Schleife, die läuft, solange `p.naechster != nil` gilt, den Abbruch vermeiden, die Meldung mit einem Zeichen beheben.
+- Der Kasten „Nächste Schritte“ nennt die Lektionen „Verkettete Listen“, „Binäre Suchbäume“ und die Vertiefung „Anonyme Felder und eingebettete Verbünde“.
+- Bei den Vorschlägen gibt der Kurslotse Hinweise und nicht das fertige Programm.
+
+### Handgriffe
+
+- Ein Programm wählen, ändern und ausführen.
+
+### Abschnitte des Kurstexts
+
+- 8.3.1
+
+## Schritt 6: Bezug zum Kurstext
 
 Reiter: kurstext
 
 ### Aufbau der Darstellung
 
-- Zu sehen ist eine Karte mit Text. Eine Demo gibt es hier nicht.
-- Eine Tabelle hat je Schritt eine Zeile. Die Spalten: Schritt, Abschnitt im Kurstext mit gedruckten Seiten, was aus dem Kurstext stammt, was nicht im Kurstext steht.
-  - 1 Der Typ selbst als Feld, 8.3.1, Seite 215: Beide Deklarationen stammen aus dem Kurstext. Dort steht als Grund die unendlich rekursive Definition. Die Meldung des Compilers und die Begründung mit den Zellen sind eine Ergänzung.
-  - 2 Ein Stammbaum, 8.3.1, Seiten 215–216: Die sieben Verbünde und die lange Ausgabe stammen aus dem Kurstext. Die kurze Ausgabe in Zeile 8 der Demo ist ergänzt.
-  - 3 Dem Zeiger folgen, 8.3.1, Seiten 215–216: Die Ausdrücke 3 bis 5 stehen in der Ausgabe des Kurstexts. Die Ausdrücke 6 und 7 mit nil sind eine Ergänzung.
-  - 4 Eine Kette, 8.3.1, Seite 216; 9.2, Seiten 229–236: Der Typ listenElement stammt aus Abschnitt 9.2. Die Schleife über die Väter ist ein eigenes Beispiel.
-- Unter „Wo das Thema im Kurstext noch vorkommt“ stehen diese Abschnitte:
-  - Abschnitt 7.5, Seite 185, Rekursion: Rekursiv ist dort eine Funktion, hier ein Typ. Lektion: Rekursion in Go.
-  - Abschnitt 7.3 und 7.4, Seiten 171–184, Zeiger: Lektion: Zeiger in Go.
-  - Abschnitt 9.2, Seiten 229–236, verkettete Listen: Lektion: Verkettete Listen in Go.
+- Eine Tabelle nennt zu jedem Schritt den Abschnitt und die Seiten im Kurstext und trennt, was aus dem Kurstext stammt und was die Lektion ergänzt.
+- Unter „Der Stammbaum des Kurstexts“ steht der Typ `mensch` mit den Feldern `name` und `vater, mutter *mensch`. Im Kurstext entsteht daraus ein Stammbaum aus sieben Verbünden, und `erik.vater.vater.name` liefert den Namen eines Großvaters. Das Programm dazu heißt `S224_rekursive_verbunde_demo.go`. Ein Verbund-Typ, dessen Felder Zeiger auf Verbünde des gleichen Typs enthalten, heißt im Kurstext rekursive Datenstruktur.
+- Unter „Wo das Thema im Kurstext noch vorkommt“ stehen die Abschnitte 7.3, 7.4, 7.5, 8.2.4, 8.3, 9.2 und 9.3 mit ihren Lektionen.
 
 ### Handgriffe
 
-- Mit den Reitern oben oder mit „Zurück zu Schritt 4“ zu einem anderen Schritt wechseln.
+- Den Links folgen.
 - In diesem Schritt lässt sich nichts ausprobieren.
 
 ### Abschnitte des Kurstexts
 
-- 7.3
-- 7.4
-- 7.5
 - 8.3.1
 - 9.2
+- 9.3

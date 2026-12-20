@@ -198,7 +198,7 @@ Reiter: quiz
 
 ### Aufbau der Darstellung
 
-- Ein Satz sagt: fünf Fragen zu dieser Lektion, nach dem Klick auf eine Antwort steht darunter, ob sie stimmt und warum.
+- Ein Satz sagt: Nach dem Klick auf eine Antwort steht darunter, ob sie stimmt und warum.
 - Fünf Fragen mit je vier Antworten als Knöpfe A bis D:
   - Frage 1: `a := 3`, `b := a`, `p := &a`, `*p = 8`, `fmt.Println(a, b)`. A) `8 8`, B) `8 3`, richtig, C) `3 3`, D) `3 8`.
   - Frage 2: `wert` hat den Typ `float64`, der Aufruf heißt `halbiere(&wert)`. Welche Deklaration passt? A) `func halbiere(p float64)`, B) `func halbiere(p *float64)`, richtig, C) `func halbiere(p &float64)`, D) `func halbiere(*p float64)`.

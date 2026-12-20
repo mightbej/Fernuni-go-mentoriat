@@ -1,20 +1,48 @@
 # Anonyme Felder und eingebettete Verbünde in Go
 
-Die Seite erklärt anonyme Felder: ein Feld, das nur mit seinem Verbund-Typ und ohne Namen deklariert ist, und den verkürzten Zugriff auf die Felder des eingebetteten Verbunds. Sie gehört zu Kapitel 8 des Kurstexts, Abschnitt 8.3.2, Seiten 216–220.
+Die Seite erklärt anonyme Felder: ein Feld, das nur mit seinem Verbund-Typ und ohne Namen deklariert ist, und den verkürzten Zugriff auf die Felder des eingebetteten Verbunds. Sie gehört zu Kapitel 8 des Kurstexts, Abschnitt 8.3.2, Seiten 216–220. Die Lektion ist eine Vertiefung: Für Kapitel 9 braucht der Student sie nicht.
 
-Die Seite hat fünf Reiter. Sichtbar ist immer nur ein Schritt.
+Die Seite hat acht Reiter: Wo wir stehen, Worum es geht, die Schritte 1 bis 5 und Bezug zum Kurstext als Schritt 6. Sichtbar ist immer nur ein Reiter.
 
 Für alle Schritte gilt:
 
 - Ein anonymes Feld, englisch anonymous field, ist ein Feld, bei dessen Deklaration nur der Typ dasteht. Ein Verbund in einem anonymen Feld heißt eingebetteter Verbund, englisch embedded struct.
-- Ein anonymes Feld hat doch einen Namen: Go verwendet den Bezeichner seines Typs.
-- Die Typen der Seite in der dritten Variante: `punkt` mit `x, y int`. `kreis` mit dem anonymen Feld `punkt` und `radius int`. `rad` mit dem anonymen Feld `kreis` und `speichen int`.
-- Beim Zugriff dürfen die anonymen Felder fehlen: `r.x` steht für `r.kreis.punkt.x`. In einem Literal gibt es diese Abkürzung nicht.
-- Zwei anonyme Felder des gleichen Typs in einem Verbund sind nicht zulässig.
-- Der Kurstext nennt als Quelle der Beispiel-Idee das Buch von Donovan und Kernighan.
+- Ein anonymes Feld hat doch einen Namen: Go verwendet den Bezeichner seines Typs. Der Kurstext nennt das den impliziten Feldnamen.
+- Die Typen der Seite: `type anschrift struct { strasse string; ort string }` und `type student struct { name string; matrikel int; anschrift }`. Die Zeile `anschrift` in `student` ist das anonyme Feld.
+- Beim Zugriff darf das anonyme Feld fehlen: `s.ort` steht für `s.anschrift.ort`. In einem Literal gibt es diese Abkürzung nicht.
+- In der Lektion „Hierarchische Verbünde“ heißt das Feld `wohnt anschrift`, der Zugriff lautet dort `s.wohnt.ort`. Daran knüpft die Seite an.
+- Die Seite sagt „Anschrift“ für Straße und Ort. „Adresse“ heißt im Kurs nur die Adresse im Speicher.
+- Die Typen des Kurstexts, `punkt`, `kreis` und `rad` aus einem Zeichenprogramm, stehen nur im Reiter „Bezug zum Kurstext“. Dort steht `r.x` für `r.kreis.punkt.x`. Der Kurstext nennt als Quelle der Beispiel-Idee das Buch von Donovan und Kernighan.
+- Zwei anonyme Felder desselben Typs in einem Verbund sind nicht erlaubt. Go meldet `anschrift redeclared`.
 - Für die verkettete Liste in Kapitel 9 braucht man Abschnitt 8.3.1, die rekursiven Verbund-Typen. Anonyme Felder kommen dort nicht vor.
-- Auf der Seite läuft kein Go. Der Browser stellt nach, was das Programm tut. Der Student kann keinen eigenen Code eingeben.
+- Schritt 1 bis 3 haben den gleichen Aufbau: zuerst „Ausprobieren“ mit einer kurzen Einleitung und der Demo, danach die Erklärung, am Ende ein blauer Kasten „Teste dich“. Unter jeder Frage steht eine aufklappbare „Auflösung“. Die Antwort ist verdeckt, bis der Student sie aufklappt.
+- Einen Hauptspeicher mit Zellen und Adressen zeigt die Seite nicht.
+- Auf der Seite läuft kein Go. Die Demos stellen den Lauf im Browser nach. Ausführen und ändern lässt sich ein Programm nur in Schritt 5, „Selbst ausprobieren“, wenn der Editorlotse die Lektion ausliefert.
 - Welche Aufgaben die Klausur stellt, ist nicht bekannt. Verbindlich sind der Kurstext und Moodle der FernUniversität.
+
+## Wo wir stehen
+
+Reiter: stand
+
+### Aufbau der Darstellung
+
+- Ein Text knüpft an die Lektion „Hierarchische Verbünde“ an. Ein Codeblock zeigt die Typen `anschrift` und `student` mit dem benannten Feld `wohnt anschrift`.
+- Ein blauer Kasten „Was du schon kennst“ mit drei Fragen, jede mit aufklappbarer Auflösung:
+  - Welchen Typ hat `s.wohnt`? Den Typ `anschrift`. Link auf Schritt 1 der Lektion „Hierarchische Verbünde“.
+  - Welcher Ausdruck liefert den Ort? `s.wohnt.ort`. Link auf Schritt 1 der Lektion „Hierarchische Verbünde“.
+  - `t := student{name: "Ben"}`: `t.matrikel` hat den Wert 0, weil ein Feld, das im Literal mit Feldnamen fehlt, den Null-Wert seines Typs bekommt. Link auf Schritt 2 der Lektion „Verbund in Go“.
+- Unten führt „Weiter zu „Worum es geht““ zum nächsten Reiter.
+
+### Handgriffe
+
+- Eine „Auflösung“ aufklappen.
+- Einem Link zu einer Lektion folgen.
+- In diesem Schritt lässt sich nichts ausprobieren.
+
+### Abschnitte des Kurstexts
+
+- 8.3
+- 8.2.1
 
 ## Worum es geht
 
@@ -23,10 +51,10 @@ Reiter: worum
 ### Aufbau der Darstellung
 
 - Zu sehen ist eine Karte mit Text. Eine Demo gibt es hier nicht.
-- Der Text nennt das Problem: Ein hierarchischer Verbund macht den Zugriff auf ein Feld der untersten Ebene lang.
-- Das Beispiel stammt aus einem Zeichenprogramm: Ein Kreis hat einen Mittelpunkt mit x und y und einen Radius. Ein Rad ist ein Kreis mit einer Zahl von Speichen.
-- Unter „Was dazugehört“ stehen zwei Punkte mit Links: die Lektion „Hierarchische Verbünde“ und die Lektion „Verbund in Go“.
-- Ein gelber Kasten sagt, dass man für Kapitel 9 zuerst die Lektion „Rekursive Verbund-Typen“ braucht.
+- Der Text nennt das Problem: Im hierarchischen Verbund ist der Zugriff lang, `s.wohnt.ort`. Er führt die Begriffe anonymes Feld und eingebetteter Verbund ein und zeigt den Typ `student` mit dem anonymen Feld `anschrift`. Mit diesem Typ genügt `s.ort`.
+- Ein Kasten sagt: Die Lektion ist eine Vertiefung. Für Kapitel 9 braucht man die rekursiven Verbund-Typen aus Abschnitt 8.3.1, die anonymen Felder nicht. Link auf die Lektion „Rekursive Verbund-Typen“.
+- „Worauf die Lektion aufbaut“ verweist auf die Lektionen „Hierarchische Verbünde“ und „Verbund in Go“, Schritt 2. Ein Satz sagt, dass die Lektion die Punktzahlen der früheren Lektionen weglässt, damit die Ausgaben kurz bleiben.
+- „Wie die Lektion vorgeht“ nennt die sechs Schritte, Schritt 6 ist der Bezug zum Kurstext.
 
 ### Handgriffe
 
@@ -35,51 +63,59 @@ Reiter: worum
 
 ### Abschnitte des Kurstexts
 
-- 8.3.2
 - 8.3
+- 8.3.2
 
-## Schritt 1: Flach, hierarchisch, eingebettet
+## Schritt 1: Drei Varianten
 
 Reiter: varianten
 
 ### Aufbau der Darstellung
 
-- Oben steht ein blauer Kasten „Erst vorhersagen, dann ausprobieren“ mit einer Frage und einer aufklappbaren „Auflösung“.
-- Drei Knöpfe wählen eine Variante. Darunter stehen auf dunklem Grund die Deklarationen und der Zugriff auf die vier Werte eines Rads, darunter ein Kasten mit einem Satz.
-- Variante 1, flach: `kreisV1` mit `x, y, radius int` und `radV1` mit `x, y, radius, speichen int`. Zugriff: `rV1.x = 5`.
-- Variante 2, hierarchisch: `punkt` mit `x, y int`, `kreisV2` mit `mitte punkt` und `radius int`, `radV2` mit `umkreis kreisV2` und `speichen int`. Zugriff: `rV2.umkreis.mitte.x = 5`.
-- Variante 3, eingebettet: `kreis` mit dem anonymen Feld `punkt`, `rad` mit dem anonymen Feld `kreis`. Zugriff: `r.x = 5`. Im Kurstext heißt sie die beste Variante.
-- Unter „Im Speicher sind alle drei gleich“ steht: Ein Rad besteht in jeder Variante aus vier `int`, die hintereinander liegen, bei 8 Zellen je `int` 32 Zellen. Die Varianten unterscheiden sich nur in den Namen. Dieser Absatz steht nicht im Kurstext.
+- Der Schritt beginnt mit „Ausprobieren: drei Varianten“. Drei Knöpfe wählen eine Variante. Darunter stehen die Deklarationen der Typen und fünf Zeilen mit dem Zugriff, dann ein Kasten mit einem Satz.
+- Variante 1, flach: `studentV1` mit den Feldern `name`, `matrikel`, `strasse` und `ort`. Der Zugriff ist kurz, `s1.ort`. Dem Typ ist nicht anzusehen, dass Straße und Ort zusammen eine Anschrift sind.
+- Variante 2, hierarchisch: `studentV2` mit `name`, `matrikel` und `wohnt anschrift`. Der Zugriff lautet `s2.wohnt.strasse` und `s2.wohnt.ort`.
+- Variante 3, eingebettet: `student` mit `name`, `matrikel` und dem anonymen Feld `anschrift`. Der Zugriff lautet `s.strasse` und `s.ort`.
+- Unter der Demo erklärt „Das anonyme Feld“ die dritte Variante: Der Aufbau ist der gleiche wie in Variante 2, der Zugriff so kurz wie in Variante 1.
+- „Vier Werte in jeder Variante“: Ein Student besteht in allen drei Varianten aus den gleichen vier Werten. Die Varianten unterscheiden sich nur darin, unter welchem Namen das Programm die Werte anspricht.
+- „Teste dich“ mit zwei Fragen:
+  - Der Zugriff auf die Straße in Variante 3 lautet `s.strasse`, in Variante 2 `s.wohnt.strasse`.
+  - Bekommt auch ein Typ `mentor` Straße und Ort, stehen in Variante 1 die zwei Felder in beiden Typen. In Variante 2 und 3 verwenden beide Typen den Typ `anschrift`.
 
 ### Handgriffe
 
 - Eine der drei Varianten wählen.
-- Die „Auflösung“ aufklappen.
+- Eine „Auflösung“ aufklappen.
+- Die Typen lassen sich nicht ändern.
 
 ### Abschnitte des Kurstexts
 
 - 8.3.2
 
-## Schritt 2: Zugriff über anonyme Felder
+## Schritt 2: Zugriff
 
 Reiter: zugriff
 
 ### Aufbau der Darstellung
 
-- Oben steht ein blauer Kasten mit einer Frage und einer aufklappbaren „Auflösung“.
-- Ein Codeblock zeigt die drei Typen der dritten Variante.
-- Die Demo zeigt acht Zeilen im Rumpf von `main`: `var r rad`, `r.x = 5`, `r.y = 3`, `r.radius = 20`, `r.speichen = 8`, `fmt.Printf("%+v\n", r)`, `r.kreis.punkt.x = 7`, `fmt.Println(r.x)`.
-- Unter dem Programm stehen drei Knöpfe „nächste Anweisung“, „eine Anweisung zurück“ und „von vorn“, der Rahmen von `main`, der Hauptspeicher, die Ausgabe und ein Kasten mit einem Satz.
-- Im Rahmen steht `r` als Kasten mit vier Zeilen. Jede nennt ein Feld mit seinem ganzen Weg: `kreis.punkt.x`, `kreis.punkt.y`, `kreis.radius` und `speichen`.
-- Im Hauptspeicher belegt `r` die Zellen 100 bis 131, das sind 32 Zellen für vier `int`. Die Adressen sind erfunden.
-- Die Ausgabe: `{kreis:{punkt:{x:5 y:3} radius:20} speichen:8}` und nach `r.kreis.punkt.x = 7` die Zahl `7`.
-- Unter „Drei Wege zum gleichen Feld“ stehen `r.x = 5`, `r.kreis.x = 5` und `r.kreis.punkt.x = 5`. Alle drei sind erlaubt und meinen das Gleiche.
-- Ein gelber Kasten sagt: Zwei anonyme Felder des gleichen Typs sind nicht erlaubt. Auf `type doppelt struct { punkt; punkt }` meldet Go `punkt redeclared`.
+- Der Schritt beginnt mit „Ausprobieren: Anweisung für Anweisung“. Ein Codeblock zeigt die Typen der Variante 3.
+- Die Demo zeigt acht Zeilen aus dem Rumpf von `main`: `var s student`, `s.name = "Anna"`, `s.matrikel = 4711`, `s.strasse = "Seeweg 3"`, `s.ort = "Hagen"`, `fmt.Printf("%+v\n", s)`, `s.anschrift.ort = "Köln"`, `fmt.Println(s.ort)`.
+- Darunter stehen die Knöpfe „Nächster Schritt“, „Einen Schritt zurück“ und „Von vorn“, der Rahmen von `main` mit dem Kasten von `s`, die Ausgabe und ein Kasten mit einem Satz.
+- Der Kasten von `s` hat eine Zeile je Feld. Der gestrichelte Kasten darin ist der eingebettete Verbund `anschrift` mit `strasse` und `ort`. Grün ist das Feld, das die Anweisung geändert oder gelesen hat.
+- Die Demo hat 8 Schritte. Zeile 6 gibt `{name:Anna matrikel:4711 anschrift:{strasse:Seeweg 3 ort:Hagen}}` aus, Zeile 8 gibt `Köln` aus.
+- Zeile 4 und 5 nehmen den kurzen Weg, Zeile 7 den langen mit dem impliziten Feldnamen. Beide ändern dasselbe Feld.
+- Unter der Demo: „Der implizite Feldname“ erklärt, warum `%+v` den Namen `anschrift` ausgibt. „Zwei Wege zum selben Feld“ stellt `s.ort = "Köln"` und `s.anschrift.ort = "Köln"` nebeneinander. `fmt.Println(s.anschrift)` gibt am Ende `{Seeweg 3 Köln}` aus.
+- Ein Kasten sagt: Zwei anonyme Felder desselben Typs in einem Verbund sind nicht erlaubt, Go meldet `anschrift redeclared`.
+- „Teste dich“ mit drei Fragen:
+  - Nach Zeile 5 hat der Ausdruck `s.anschrift` den Typ `anschrift`, und `fmt.Println(s.anschrift)` gibt `{Seeweg 3 Hagen}` aus. Über den Namen des Typs erreicht man den eingebetteten Verbund als Ganzes.
+  - `u.ort = "Bonn"`, `u.anschrift.ort = "Kiel"`, `fmt.Println(u.ort)`: Ausgabe `Kiel`.
+  - Danach `u.strasse = "Ringstr. 8"`, `fmt.Println(u.anschrift)`: Ausgabe `{Ringstr. 8 Kiel}`.
 
 ### Handgriffe
 
-- „nächste Anweisung“, „eine Anweisung zurück“ oder „von vorn“ wählen.
-- Die „Auflösung“ aufklappen.
+- „Nächster Schritt“, „Einen Schritt zurück“ oder „Von vorn“ wählen.
+- Eine „Auflösung“ aufklappen.
+- Das Programm und seine Werte lassen sich nicht ändern.
 
 ### Abschnitte des Kurstexts
 
@@ -92,51 +128,94 @@ Reiter: literale
 
 ### Aufbau der Darstellung
 
-- Oben steht ein blauer Kasten mit einer Frage und einer aufklappbaren „Auflösung“.
-- Der Text sagt: Für Literale gibt es keine Abkürzung. Es bleiben die zwei Schreibweisen aus Abschnitt 8.2.1. Mit Feldnamen steht für ein anonymes Feld der Name seines Typs.
-- Fünf Knöpfe zeigen je ein Literal. Darunter steht, was `fmt.Printf("%+v\n", r)` nach der Zuweisung ausgibt, oder die Meldung des Compilers.
-- Die fünf Literale:
-  1. `r = rad{kreis{punkt{22, 33}, 55}, 4}` ergibt `{kreis:{punkt:{x:22 y:33} radius:55} speichen:4}`.
-  2. `r = rad{kreis: kreis{punkt: punkt{x: 22, y: 33}, radius: 55}, speichen: 4}` ergibt das Gleiche.
-  3. `r = rad{kreis: kreis{punkt: punkt{y: 99}}}` ergibt `{kreis:{punkt:{x:0 y:99} radius:0} speichen:0}`.
-  4. `r = rad{x: 5}` meldet `unknown field x in struct literal of type rad`.
-  5. `r = rad{kreis{punkt{22, 33}, 55}}` meldet `too few values in struct literal of type rad`.
-- Darunter steht das zweite Literal über mehrere Zeilen, wie im Kurstext.
-- Am Ende des Schritts unter „Nächste Schritte“ stehen drei Punkte: die Lektion „Rekursive Verbund-Typen“, Abschnitt 8.4 mit binärer Suche und Bubblesort, und das Go-Programm `S225_anonyme_felder_demo.go`.
+- Der Schritt beginnt mit „Ausprobieren: fünf Literale“. Fünf Knöpfe wählen ein Literal. Darunter steht, was `fmt.Printf("%+v\n", s)` danach ausgibt, oder die Meldung des Compilers, dann ein Kasten mit einem Satz. Die Meldungen stehen ohne Zeilen- und Spaltennummer da.
+- Literal 1: `s = student{"Anna", 4711, anschrift{"Seeweg 3", "Hagen"}}`. Ausgabe `{name:Anna matrikel:4711 anschrift:{strasse:Seeweg 3 ort:Hagen}}`.
+- Literal 2: `s = student{name: "Anna", matrikel: 4711, anschrift: anschrift{strasse: "Seeweg 3", ort: "Hagen"}}`. Die gleiche Ausgabe.
+- Literal 3: `s = student{name: "Ben", anschrift: anschrift{ort: "Köln"}}`. Ausgabe `{name:Ben matrikel:0 anschrift:{strasse: ort:Köln}}`.
+- Literal 4: `s = student{ort: "Hagen"}`. Go übersetzt die Zeile nicht: `unknown field ort in struct literal of type student`.
+- Literal 5: `s = student{"Anna", 4711}`. Go übersetzt die Zeile nicht: `too few values in struct literal of type student`.
+- Unter der Demo erklärt „Im Literal steht jede Ebene“: Für Literale gibt es keine Abkürzung. Ohne Feldnamen stehen alle Werte da, der eingebettete Verbund bekommt ein eigenes Literal. Mit Feldnamen steht für das anonyme Feld der Name seines Typs, dahinter ein Doppelpunkt und das Literal des eingebetteten Verbunds. Ein Codeblock zeigt Literal 2 über mehrere Zeilen.
+- „Teste dich“ mit zwei Fragen:
+  - Nach `s = student{name: "Cem"}` gibt `%+v` `{name:Cem matrikel:0 anschrift:{strasse: ort:}}` aus.
+  - `s = student{name: "Anna", anschrift{"Seeweg 3", "Hagen"}}` übersetzt Go nicht: `mixture of field:value and value elements in struct literal`. Richtig ist `anschrift: anschrift{"Seeweg 3", "Hagen"}`.
 
 ### Handgriffe
 
-- Eines der fünf Literale wählen.
-- Die „Auflösung“ aufklappen.
-- Ein eigenes Literal lässt sich nicht eingeben.
+- Eines der fünf Literale wählen. Ein eigenes Literal lässt sich nicht eingeben.
+- Eine „Auflösung“ aufklappen.
 
 ### Abschnitte des Kurstexts
 
 - 8.3.2
 - 8.2.1
 
-## Schritt 4: Bezug zum Kurstext
+## Schritt 4: Quiz
+
+Reiter: quiz
+
+### Aufbau der Darstellung
+
+- Ein Codeblock zeigt zwei andere Typen: `verlag` mit `firma string` und `stadt string`, `buch` mit `titel string`, `jahr int` und dem anonymen Feld `verlag`.
+- Darunter stehen vier Fragen mit je vier Antworten A bis D. Nach einem Klick steht unter der Frage, ob die Antwort stimmt und warum. Eine Antwort lässt sich nicht ändern, bis die Seite neu geladen wird.
+- Frage 1: `b := buch{titel: "Go", jahr: 2024, verlag: verlag{firma: "Hanser", stadt: "München"}}`, `fmt.Println(b.stadt)`. Richtig ist A, `München`.
+- Frage 2: Welches Literal übersetzt Go? Richtig ist B, `buch{titel: "Go", verlag: verlag{stadt: "Bonn"}}`. A scheitert mit `unknown field stadt`, in C fehlt der Wert für das anonyme Feld, D mischt Werte mit und ohne Feldnamen.
+- Frage 3: `d := buch{titel: "Go"}`, `fmt.Printf("%+v\n", d)`. Richtig ist C, `{titel:Go jahr:0 verlag:{firma: stadt:}}`.
+- Frage 4: `b.verlag.stadt = "Wien"`, `b.stadt = "Graz"`, `fmt.Println(b.verlag.stadt)`. Richtig ist B, `Graz`.
+- Hat der Student eine Frage noch nicht beantwortet, nennt der Kurslotse die Lösung nicht. Er gibt einen Hinweis.
+
+### Handgriffe
+
+- Zu jeder Frage eine Antwort wählen.
+
+### Abschnitte des Kurstexts
+
+- 8.3.2
+
+## Schritt 5: Selbst ausprobieren
+
+Reiter: ausprobieren
+
+### Aufbau der Darstellung
+
+- Ein Text nennt drei ganze Programme mit `package main` und `func main()` zum Typ `student` mit dem anonymen Feld `anschrift`.
+- „Student mit Anschrift“: die acht Zeilen der Demo aus Schritt 2 und dazu `fmt.Println(s.anschrift)`. Ausgabe: `{name:Anna matrikel:4711 anschrift:{strasse:Seeweg 3 ort:Hagen}}`, `Köln`, `{Seeweg 3 Köln}`.
+- „Kopie mit eingebettetem Verbund“: `s` mit einem Literal, `t := s`, `t.name = "Ben"`, `t.ort = "Ulm"`. Ausgabe: `{Anna 4711 {Seeweg 3 Hagen}}` und `{Ben 4711 {Seeweg 3 Ulm}}`. Die Zuweisung kopiert auch den eingebetteten Verbund, `s` bleibt unverändert.
+- „Abkürzung im Literal“: `s := student{ort: "Hagen"}`. Go meldet in Zeile 17: `unknown field ort in struct literal of type student`.
+- Vier Vorschläge: jeden kurzen Zugriff durch den langen ersetzen, die Ausgabe bleibt gleich. Eine Variable `a := anschrift{"Am Markt 1", "Soest"}` mit `s.anschrift = a` zuweisen, `fmt.Println(s.strasse, s.ort)` gibt `Am Markt 1 Soest` aus. Das Programm „Abkürzung im Literal“ reparieren. Die Typen `verlag` und `buch` aus dem Quiz in ein eigenes Programm schreiben.
+- Zum Reparieren gibt der Kurslotse einen Hinweis und nicht das fertige Programm. Der Hinweis: Im Literal steht für das anonyme Feld der Name seines Typs, `student{anschrift: anschrift{ort: "Hagen"}}`.
+- Darunter der Kasten zum Ausprobieren. Im Editorlotsen steht ein Editor mit dem Knopf „Ausführen“. Auf GitHub Pages ist der Reiter grau. Dort sieht der Student das gewählte Programm und seine Ausgabe oder Meldung, einen Satz, wie er die Lektion im Editorlotsen öffnet, und den Knopf „Dieses Programm kopieren“.
+- Der Stand der Demo sagt, welches Programm gewählt ist, ob der Student es geändert hat und was der letzte Lauf ausgegeben oder gemeldet hat. Die Programmzeilen sind das Programm im Editor.
+- Am Ende unter „Nächste Schritte“ stehen Links auf die Lektionen „Rekursive Verbund-Typen“ und „Binäre Suche“ und auf die Programmierübung „Ein Telefonbuch als Verbund-Array“.
+
+### Handgriffe
+
+- Ein Programm wählen.
+- Im Editor schreiben, „Ausführen“, „Stopp“ oder „Programm zurücksetzen“ wählen, wenn der Editorlotse die Lektion ausliefert.
+- Ohne Editorlotsen „Dieses Programm kopieren“ wählen und das Programm auf dem eigenen Rechner mit `go run` ausführen.
+
+### Abschnitte des Kurstexts
+
+- 8.3.2
+
+## Schritt 6: Bezug zum Kurstext
 
 Reiter: kurstext
 
 ### Aufbau der Darstellung
 
-- Zu sehen ist eine Karte mit Text. Eine Demo gibt es hier nicht.
-- Eine Tabelle hat je Schritt eine Zeile. Die Spalten: Schritt, Abschnitt im Kurstext mit gedruckten Seiten, was aus dem Kurstext stammt, was nicht im Kurstext steht.
-  - 1 Drei Varianten, 8.3.2, Seiten 216–218: Alle Deklarationen und Zugriffe stammen aus dem Kurstext. Der Absatz zum Speicher ist eine Ergänzung.
-  - 2 Zugriff, 8.3.2, Seiten 218–219: Die Typen, die Zuweisungen und die Ausgabe mit %+v stammen aus dem Kurstext. Die Zeilen 7 und 8 der Demo und die Meldung des Compilers sind ergänzt.
-  - 3 Literale, 8.3.2, Seiten 219–220: Die Literale 1 bis 3 stammen aus dem Kurstext. Die Literale 4 und 5 mit den Meldungen des Compilers sind ergänzt.
-- Unter „Wo das Thema im Kurstext noch vorkommt“ stehen diese Abschnitte:
-  - Abschnitt 8.3, Seiten 212–214, hierarchische Verbünde: Ein Verbund als benanntes Feld. Lektion: Hierarchische Verbünde: ein Verbund als Feld.
-  - Abschnitt 8.2.2, Seiten 202–203, Ausgabe: %+v gibt Feldnamen mit aus. Lektion: Verbund in Go, Schritt 4.
+- Zu sehen ist eine Tabelle mit sechs Zeilen, eine je Schritt. Jede nennt Abschnitt und Seiten im Kurstext, was aus dem Kurstext stammt und was nicht im Kurstext steht.
+- Die Seiten: Wo wir stehen und Worum es geht 8.3, Seiten 212–214, und 8.3.2, Seite 216. Schritt 1 Seiten 216–218. Schritt 2 Seiten 218–219. Schritt 3 Seiten 219–220. Quiz und Selbst ausprobieren Seiten 216–220.
+- „Die Typen des Kurstexts“ zeigt `punkt` mit `x, y int`, `kreis` mit dem anonymen Feld `punkt` und `radius int`, `rad` mit dem anonymen Feld `kreis` und `speichen int`. Für ein Rad `r` meinen `r.x`, `r.kreis.x` und `r.kreis.punkt.x` dasselbe Feld. Der Kurstext hat damit zwei eingebettete Ebenen, die Seite eine.
+- „Wo das Thema im Kurstext noch vorkommt“ nennt Abschnitt 8.3 mit der Lektion „Hierarchische Verbünde“, Abschnitt 8.2.2 mit der Lektion „Verbund in Go“ und Abschnitt 8.3.1, Seiten 215–216, mit der Lektion „Rekursive Verbund-Typen“.
 
 ### Handgriffe
 
-- Mit den Reitern oben oder mit „Zurück zu Schritt 3“ zu einem anderen Schritt wechseln.
+- Den Links folgen.
+- Mit „Zum Anfang“ zum ersten Reiter wechseln.
 - In diesem Schritt lässt sich nichts ausprobieren.
 
 ### Abschnitte des Kurstexts
 
-- 8.2.2
-- 8.3
 - 8.3.2
+- 8.3
+- 8.2.2

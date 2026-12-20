@@ -3,534 +3,1134 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Zeiger auf Verbünde in Go</title>
+  <meta name="abschnitt" content="8.2.4">
+  <title>Zeiger auf Verbünde</title>
   <link rel="stylesheet" href="../stil.css">
   <style>
-    :root { --line:#e5e7eb;--muted:#4b5563;--accent:#0f766e;--blau:#1e40af;--aktiv:#fbbf24;--aktiv-bg:#fef3c7; }
-    .hero p + p { margin-top:8px;font-size:.95rem; }
-    button { border:1px solid var(--line);border-radius:8px;padding:9px 14px;font-weight:600;cursor:pointer;font-size:.95rem;background:#f3f4f6;color:#111827;font-family:inherit; }
-    button:hover { background:#e5e7eb; }
-    button.haupt { background:var(--accent);color:#fff;border-color:var(--accent); }
-    button.haupt:hover { background:#0d5f59; }
-    button.gewaehlt { border-color:var(--accent);background:#ecfdf5; }
-    button:disabled { opacity:.5;cursor:default; }
-    button:focus-visible, a:focus-visible { outline:2px solid var(--accent);outline-offset:2px; }
-    button.code { font-family:Consolas,"Courier New",monospace;text-align:left; }
-    .zeile { display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0; }
-    .spalte { display:flex;flex-direction:column;gap:6px;align-items:flex-start;margin:10px 0; }
-    li { margin:6px 0; }
-    pre.code-block { margin:12px 0;line-height:1.5; }
+    :root { --bg:#f7f9fc;--card:#fff;--text:#1f2937;--muted:#4b5563;--line:#e5e7eb;--accent:#0f766e;--an:#0f766e;--an-bg:#d1fae5;--neu:#1e40af;--neu-bg:#dbeafe;--rot:#dc2626;--highlight:#fef3c7;--aktiv:#fbbf24;--pfeil:#b45309; }
+    .container { max-width:1200px; }
+    .hero p { opacity:.96; }
+    h3 { margin:18px 0 8px; }
+    code { color:inherit;font-family:Consolas,"Courier New",monospace;font-size:.92rem; }
+    pre { margin:10px 0;background:#1e293b;color:#e2e8f0;border-radius:8px;padding:14px;font-family:Consolas,monospace;font-size:.95rem;line-height:1.5;white-space:pre;overflow-x:auto; }
     .hinweis { margin:12px 0; }
     .frage { border-left:4px solid #1e40af;background:#eff6ff;border-radius:8px;padding:12px 14px;margin:12px 0; }
     .frage ol { margin:6px 0 0; }
-    .auskunft { border-left:4px solid var(--accent);background:#f0fdfa;border-radius:8px;padding:12px 14px;margin:12px 0;min-height:3.2em; }
-    .auskunft.fehler { border-left-color:#b91c1c;background:#fef2f2; }
-    .auskunft p { margin:0 0 8px; } .auskunft p:last-child { margin-bottom:0; }
-    table.text td, table.text th { font-size:.95rem; }
-    .konsole { background:#111827;color:#f9fafb;border-radius:8px;padding:10px 14px;font-family:Consolas,"Courier New",monospace;white-space:pre-wrap;min-height:1.6em; }
+    .frage li { margin:6px 0; }
+    button { border:1px solid var(--line);border-radius:8px;padding:9px 14px;font-weight:600;cursor:pointer;font-size:.95rem;background:#f3f4f6;color:#111827;font-family:inherit; }
+    button:hover { background:#e5e7eb; }
+    button.aktiv { background:var(--accent);color:#fff;border-color:var(--accent); }
+    button.wahl.gewaehlt { background:var(--an-bg);border-color:var(--an); }
+    button:disabled { opacity:.5;cursor:default; }
+    button:focus-visible,a:focus-visible { outline:2px solid var(--accent);outline-offset:2px; }
+    .zeile { display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0; }
+    .tabellenrahmen { overflow-x:auto; }
+    table.text { margin:12px 0;font-size:.95rem; }
+    table.text th,table.text td { vertical-align:top; }
+    table.text th { font-weight:600; }
+    table.text td code { white-space:nowrap; }
+    .legende { color:var(--muted);font-size:.88rem;margin-top:8px; }
+    .konsole { background:#111827;color:#f9fafb;border-radius:8px;padding:10px 14px;font-family:Consolas,"Courier New",monospace;white-space:pre;overflow-x:auto;min-height:1.6em;margin:8px 0; }
+    .unterschrift { font-weight:600;margin:10px 0 0; }
+    .auskunft { border-left:4px solid var(--accent);background:#f0fdfa;border-radius:8px;padding:12px 14px;margin:12px 0; }
+    .auskunft p { margin:0 0 6px; } .auskunft p:last-child { margin-bottom:0; }
+    .feld { display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:12px 0;padding:12px 14px;background:#f8fafc;border:1px solid var(--line);border-radius:8px;font-size:.95rem; }
+    .feld .was { color:var(--muted); }
+    .feld .wie { font-family:Consolas,"Courier New",monospace;font-weight:600;white-space:pre-wrap;overflow-wrap:anywhere; }
+    .feld .wie.fehler { color:#b91c1c; }
+
+    /* Demo im Einzelschritt: oben das Programm, darunter Knöpfe, Rahmen, Satz und Ausgabe */
+    .demo { display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:start;margin:12px 0; }
+    .demo > div > :first-child { margin-top:0; }
+
+    /* Programm mit Zeilennummern. Grüner Strich: schon gelaufen. Gelb: hier steht der Lauf. Blauer Strich: Hier wartet eine Funktion auf das Ende eines Aufrufs. */
+    .programm { margin:0;background:#1e293b;border-radius:8px;padding:10px 0;font-family:Consolas,"Courier New",monospace;font-size:.98rem;line-height:1.6;list-style:none;overflow-x:auto; }
+    .programm li { margin:0;padding:1px 14px 1px 0;color:#e2e8f0;border-left:4px solid transparent;white-space:pre;min-height:1.6em; }
+    .programm li .nr { display:inline-block;width:2.6em;padding-right:.9em;text-align:right;color:#64748b;user-select:none; }
+    .programm li.war { border-left-color:#34d399; }
+    .programm li.wartet { border-left-color:#60a5fa;background:#1e3a5f; }
+    .programm li.aktuell { background:#334155;border-left-color:var(--aktiv);font-weight:700; }
+    .programm .marke { display:inline-block;margin-left:1.2em;padding:0 8px;border-radius:999px;font-size:.82rem;font-weight:700;line-height:1.6;font-family:"Segoe UI",system-ui,sans-serif; }
+    .programm .marke.offen { background:#475569;color:#e2e8f0; }
+
+    /* Im Modell hat jede Funktion, die gerade läuft, einen Rahmen mit ihren Variablen. Ein Zeiger ist ein Kasten, von dem ein Pfeil ausgeht.
+       Der grüne Rahmen sammelt im Modell die Variablen, die keinen gültigen Namen haben. */
+    .bildflaeche { position:relative;margin:12px 0; }
+    .pfeile { position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none; }
+    .pfeile path.linie { fill:none;stroke:var(--pfeil);stroke-width:2.5; }
+    .rahmenreihe { display:flex;flex-wrap:wrap;gap:14px 44px;align-items:flex-start; }
+    .rahmen { border:2px solid #94a3b8;border-radius:10px;padding:8px 36px 10px 12px;background:#f8fafc;min-width:170px;max-width:100%; }
+    .rahmen.weg { border-style:dashed;opacity:.6; }
+    .rahmen.ohne { border-color:var(--accent);background:#f0fdfa; }
+    .rahmen h4 { margin:0 0 6px;font-size:.95rem;color:var(--muted);font-weight:600; }
+    .rahmen h4 code { color:#111827; }
+    .rahmen .leer { color:var(--muted);font-size:.9rem; }
+    .rahmen .vars { display:flex;flex-direction:column;gap:8px;align-items:flex-start; }
+    .variable { display:flex;flex-wrap:wrap;gap:6px;align-items:flex-start;max-width:100%; }
+    .variable.oben { flex-direction:column;gap:2px; }
+    .variable > .name { font-family:Consolas,"Courier New",monospace;font-weight:700;padding:8px 4px 0 0; }
+    .variable > .name.ohne { font-family:"Segoe UI",system-ui,sans-serif;font-weight:400;font-size:.86rem;color:var(--muted);padding:0; }
+    .variable > .ziel { display:inline-flex;max-width:100%; }
+    .kasten { min-width:90px;display:flex;justify-content:space-between;gap:14px;background:#fff;border:2px solid var(--neu);border-radius:8px;padding:6px 10px;font-family:Consolas,"Courier New",monospace;font-size:1rem; }
+    .kasten.neu { background:var(--highlight);border-color:var(--aktiv); }
+    .kasten.zeiger { border-color:var(--pfeil); }
+    .kasten.zeiger b { font-family:"Segoe UI",system-ui,sans-serif;font-size:.92rem; }
+    .reihe { display:flex;flex-wrap:wrap;gap:4px;align-items:flex-start; }
+    .element { display:flex;flex-direction:column;align-items:center;gap:2px; }
+    .element > .index { font-family:Consolas,monospace;font-size:.8rem;color:var(--muted); }
+    .element > .wert { min-width:38px;padding:6px 4px;text-align:center;font-family:Consolas,"Courier New",monospace;font-size:1rem;font-weight:700;background:#fff;color:#111827;border:2px solid var(--neu);border-radius:8px; }
+    .element.dran > .wert { background:var(--highlight);border-color:var(--aktiv); }
+    .element.neu > .wert { background:var(--an-bg);border-color:var(--accent); }
+    /* Ein Verbund: ein Kasten mit einer Zeile je Feld, links der Feldname, rechts der Wert */
+    .verbund { display:inline-flex;flex-direction:column;gap:3px;background:#fff;border:2px solid var(--neu);border-radius:8px;padding:5px;font-family:Consolas,"Courier New",monospace;font-size:.95rem;max-width:100%; }
+    .vfeld { display:flex;justify-content:space-between;gap:12px;align-items:center;border:1px solid #cbd5e1;border-radius:6px;padding:3px 8px;background:#fff; }
+    .vfeld > .fname { color:var(--muted); }
+    .vfeld > .fwert { font-weight:700; }
+    .vfeld.dran { background:var(--highlight);border-color:var(--aktiv); }
+    .vfeld.neu { background:var(--an-bg);border-color:var(--accent); }
+    .vfeld .element > .index { font-size:.7rem; }
+    .vfeld .element > .wert { min-width:28px;padding:2px 2px;font-size:.9rem;border-width:1px;border-radius:6px; }
+    .variable.frisch > .ziel > .verbund { background:var(--highlight);border-color:var(--aktiv); }
+    .rueckgabe { border:2px dashed var(--accent);border-radius:8px;padding:8px 12px;margin:10px 0;background:#f0fdfa;font-weight:600; }
+    .rueckgabe span { font-weight:400;color:var(--muted);margin-right:8px; }
+
+    /* Quiz */
+    .qfrage { border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:12px 0;background:#fff; }
+    .qfrage h3 { margin:0 0 8px;font-size:1rem; }
+    .qwahl { display:grid;gap:6px; }
+    .qwahl button { text-align:left;font-weight:400; }
+    .qwahl button.richtig { background:var(--an-bg);border-color:var(--an); }
+    .qwahl button.falsch { background:#fef2f2;border-color:var(--rot); }
+    .qloesung { margin-top:8px;padding:8px 12px;border-radius:8px;background:#f8fafc;border-left:4px solid var(--accent); }
+    @media (max-width:600px) {
+      table.text th,table.text td { padding:6px 6px; }
+      .feld { grid-template-columns:1fr;gap:2px; }
+      .feld .was { margin-top:6px; }
+      .programm { font-size:.9rem; }
+      .programm li .nr { width:2em;padding-right:.6em; }
+      .programm .marke { margin-left:.6em; }
+      .rahmen { padding:8px 30px 10px 8px; }
+      .vfeld { gap:6px;padding:3px 4px; }
+      .vfeld .element > .wert { min-width:24px; }
+    }
 
     /* Reiter und Stufen: sichtbar ist immer nur eine Stufe */
     .tabs { display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px; }
     .tab:hover { background:#ecfdf5; }
-    .tab.active { border-color:var(--accent); }
+    .tab.active { background:var(--accent);color:#fff;border-color:var(--accent); }
     .stufe { display:none; }
     .stufe.active { display:block; }
-    .schritte { justify-content:space-between;margin:0 0 24px; }
-
-    /* Programm mit Zeilennummern. Gelb: Hier steht der Lauf. */
-    .programm { margin:12px 0;background:#1e293b;border-radius:8px;padding:10px 0;font-family:Consolas,"Courier New",monospace;font-size:1rem;line-height:1.7;list-style:none;overflow-x:auto; }
-    .programm li { margin:0;padding:1px 14px 1px 0;color:#e2e8f0;border-left:4px solid transparent;white-space:pre; }
-    .programm li .nr { display:inline-block;width:2.6em;padding-right:.9em;text-align:right;color:#64748b;user-select:none; }
-    .programm li.aktuell { background:#334155;border-left-color:var(--aktiv);font-weight:700; }
-
-    /* Jede Funktion, die gerade läuft, hat einen Rahmen mit ihren Variablen */
-    .rahmenreihe { display:flex;flex-wrap:wrap;gap:12px;margin:12px 0;align-items:flex-start; }
-    .rahmen { border:2px solid #94a3b8;border-radius:10px;padding:8px 12px 10px;background:#f8fafc;min-width:200px; }
-    .rahmen.weg { border-style:dashed;opacity:.6; }
-    .rahmen h4 { margin:0 0 6px;font-size:.95rem;color:var(--muted);font-weight:600; }
-    .rahmen h4 code { color:#111827; }
-    .rahmen .leer { color:var(--muted);font-size:.9rem; }
-    .kasten { display:flex;justify-content:space-between;gap:14px;align-items:center;background:#fff;border:2px solid var(--blau);border-radius:8px;padding:6px 10px;margin:6px 0;font-family:Consolas,"Courier New",monospace;font-size:1.02rem; }
-    .kasten.neu { background:var(--aktiv-bg);border-color:var(--aktiv); }
-    .kasten .feld { display:flex;gap:3px;flex-wrap:wrap; }
-    .kasten .feld span { min-width:2.1em;text-align:center;border:1px solid #cbd5e1;border-radius:5px;padding:2px 4px;background:#fff; }
-    .kasten .feld span.m { background:#d1fae5;border-color:var(--accent);font-weight:700; }
-    .kasten .verbund { display:flex;flex-direction:column;gap:2px; }
-    .kasten .verbund > span { display:flex;justify-content:space-between;gap:14px;border:1px solid #cbd5e1;border-radius:5px;padding:2px 8px;background:#fff;font-size:.95rem; }
-    .kasten .verbund > span.m { background:#d1fae5;border-color:var(--accent); }
-    .kasten .verbund i { font-style:normal;color:var(--muted); }
-    .kasten:has(.verbund) { align-items:flex-start; }
-    .kasten.tot { border-style:dashed;border-color:#9ca3af;color:var(--muted);background:#f3f4f6; }
-    .rahmen.frei { border-color:var(--accent);background:#f0fdfa; }
-    /* Speichersicht: Zellen mit Adresse und Bitmuster */
-    .zellenreihe { display:flex;flex-wrap:wrap;gap:6px;margin:12px 0; }
-    .zelle { border:2px solid #94a3b8;border-radius:8px;padding:5px 7px;background:#fff;text-align:center;min-width:104px; }
-    .zelle .adr { font-size:.8rem;color:var(--muted); }
-    .zelle .bits { font-family:Consolas,"Courier New",monospace;font-size:1rem;letter-spacing:1px;white-space:nowrap; }
-    .zelle .wem { font-size:.8rem;color:#111827;font-family:Consolas,"Courier New",monospace; }
-    .zelle.a { background:#eff6ff;border-color:var(--blau); }
-    .zelle.b { background:#f0fdfa;border-color:var(--accent); }
-    .zelle.c { background:#f5f3ff;border-color:#7c3aed; }
-    .zelle.d { background:#fff7ed;border-color:#c2410c; }
-    .zelle.ungleich { border-color:#b91c1c;background:#fef2f2; }
-    .zelle.gelesen { border-color:var(--aktiv);background:var(--aktiv-bg);box-shadow:0 0 0 2px var(--aktiv); }
-    .zelle button.bit { padding:1px 3px;min-width:1.25em;border-radius:4px;font-family:Consolas,"Courier New",monospace;font-size:1rem;font-weight:400;background:#fff; }
-    .zelle button.bit.eins { background:#d1fae5;border-color:var(--accent);font-weight:700; }
-      .tabellenrahmen { overflow-x:auto;margin:12px 0; }
+    .nav { display:flex;justify-content:space-between;gap:10px;margin:6px 0 18px; }
+    .zurueck { display:inline-block;margin:4px 0 24px;color:var(--muted);font-size:.95rem; }
   </style>
 </head>
 <body>
 <div class="container">
 
   <div class="hero">
-    <h1>Zeiger auf Verbünde in Go</h1>
-    <p>Ein Zeiger kann auf einen Verbund zeigen. Über den Zeiger greift ein Programm auf die Felder zu, und Go erlaubt dafür eine kurze Schreibweise: <code>pPer.nachname</code>.</p>
-    <p>Kurstext v3.0.6, Abschnitt 8.2.4, Seiten 205–207.</p>
+    <h1>Zeiger auf Verbünde</h1>
+    <p>Ein Zeiger kann die Adresse eines Verbunds enthalten.<br>
+    Die Lektion zeigt, wie du über einen Zeiger auf ein Feld zugreifst und wie eine Funktion damit einen Studenten von <code>main</code> ändert.<br>
+    Am Ende gibt deine Funktion <code>bonus</code> allen Studenten eines Kurses zwei Punkte dazu.</p>
   </div>
 
-  <div class="tabs">
-    <button type="button" class="tab active" data-stufe="0">Worum es geht</button>
-    <button type="button" class="tab" data-stufe="1">1 Feld-Zugriff über einen Zeiger</button>
-    <button type="button" class="tab" data-stufe="2">2 Im Speicher</button>
-    <button type="button" class="tab" data-stufe="3">3 Adresse eines Literals</button>
-    <button type="button" class="tab" data-stufe="4">4 Literal als Argument</button>
-    <button type="button" class="tab" data-stufe="5">5 Bezug zum Kurstext</button>
+  <div class="tabs" id="tabs">
+    <button type="button" class="tab active" data-stufe="0">Wo wir stehen</button>
+    <button type="button" class="tab" data-stufe="1">Worum es geht</button>
+    <button type="button" class="tab" data-stufe="2">1 Feld-Zugriff über einen Zeiger</button>
+    <button type="button" class="tab" data-stufe="3">2 Ein Verbund als Parameter</button>
+    <button type="button" class="tab" data-stufe="4">3 Die Adresse eines Literals</button>
+    <button type="button" class="tab" data-stufe="5">4 Ein Verbund-Zeiger als Rückgabe</button>
+    <button type="button" class="tab" data-stufe="6">5 Fallstricke</button>
+    <button type="button" class="tab" data-stufe="7">6 Quiz</button>
+    <button type="button" class="tab" data-stufe="8">7 Selbst ausprobieren</button>
+    <button type="button" class="tab" data-stufe="9">8 Bezug zum Kurstext</button>
   </div>
 
   <section class="stufe active" id="stufe-0">
-  <div class="card">
-    <h3>Worum es geht</h3>
-    <p>Zu jedem Typ <code>T</code> gibt es in Go den Zeiger-Typ <code>*T</code>. Das gilt auch für einen Verbund-Typ: Eine Variable vom Typ <code>*person</code> nimmt die Adresse einer Variable vom Typ <code>person</code> auf.</p>
-    <p>Neu sind in Abschnitt 8.2.4 des Kurstexts zwei Kurzschreibweisen:</p>
-    <ul>
-      <li><strong><code>pPer.nachname</code></strong> an der Stelle von <code>(*pPer).nachname</code>: Go dereferenziert den Zeiger beim Zugriff auf ein Feld von selbst.</li>
-      <li><strong><code>&amp;rgb{128, 0, 80}</code></strong>: Der Adressoperator vor einem Verbund-Literal erzeugt eine Variable ohne Namen und liefert ihre Adresse.</li>
-    </ul>
-
-    <h3>Was dazugehört</h3>
-    <ul>
-      <li><strong>Abschnitt 7.4, Zeiger:</strong> Die Lektion <a href="../kap7-funktionen-zeiger/go_k7_zeiger_interaktiv.html">Zeiger in Go</a> erklärt <code>&amp;</code>, <code>*</code>, <code>nil</code> und <code>new</code>.</li>
-      <li><strong>Hinweis 7.4, Kurzschreibweise für Zeiger auf Arrays:</strong> <code>pa[i]</code> an der Stelle von <code>(*pa)[i]</code> ist das gleiche Muster. Es steht in Schritt 1 der gleichen Lektion.</li>
-      <li><strong>Abschnitt 8.2.3, Feld-Variablen:</strong> Die Lektion <a href="go_k8_feld_variablen_interaktiv.html">Verbund-Variablen und Feld-Variablen</a> zeigt die Punkt-Notation.</li>
-    </ul>
-    <p>Die Beispiele verwenden zwei Typen des Kurstexts:</p>
-    <pre class="code-block">type person struct {
-    vorname     string
-    nachname    string
-    gebJahr     int
-    ort         string
-    verheiratet bool
-}
-
-type rgb struct {
-    red, green, blue int
-}</pre>
-  </div>
-  <div class="zeile schritte">
-    <button type="button" disabled>Zurück</button>
-    <button type="button" class="haupt" data-gehe="1">Weiter zu Schritt 1</button>
-  </div>
+    <div class="card">
+      <h2>Wo wir stehen</h2>
+      <p>In der Lektion <a href="../kap7-funktionen-zeiger/go_k7_zeiger_interaktiv.html">Zeiger in Go</a> hat die Funktion <code>kulanz</code> über einen Zeiger das Array von <code>main</code> geändert.<br>
+      In der Lektion <a href="go_k8_verbund_interaktiv.html">Verbund in Go</a> hast du den Typ <code>student</code> kennengelernt.<br>
+      Diese Lektion führt beides zusammen: Ein Zeiger zeigt auf einen Verbund.<br>
+      Beantworte die drei Fragen, bevor du weitergehst.<br>
+      Fällt dir eine Antwort nicht ein, führt dich der Hinweis zur passenden Lektion.</p>
+      <div class="frage"><strong>Was du schon kennst</strong>
+        <ol>
+          <li>Die Funktion <code>kulanz(a [6]int)</code> hebt in ihrem Parameter jede Punktzahl unter 10 auf 10 an und liefert nichts zurück.<br>
+          Was gibt <code>main</code> nach dem Aufruf <code>kulanz(punkte)</code> mit <code>fmt.Println(punkte)</code> aus, wenn <code>punkte</code> vorher <code>[18 25 9 30 22 14]</code> war?
+            <details><summary>Auflösung</summary><code>[18 25 9 30 22 14]</code>.<br>
+            Der Parameter <code>a</code> ist eine Kopie des Arrays.<br>
+            <code>kulanz</code> hat nur ihre Kopie geändert.<br>
+            Das zeigt Schritt 6 der Lektion <a href="../kap7-funktionen-zeiger/go_k7_funktionen_interaktiv.html#kopie">Funktionen in Go</a>.</details></li>
+          <li>Wofür steht <code>pa[i]</code>, wenn <code>pa</code> ein Zeiger auf ein Array ist?
+            <details><summary>Auflösung</summary>Für <code>(*pa)[i]</code>, das Element mit dem Index <code>i</code> des Arrays, auf das <code>pa</code> zeigt.<br>
+            Go dereferenziert den Zeiger hier von selbst.<br>
+            Das zeigt Schritt 4 der Lektion <a href="../kap7-funktionen-zeiger/go_k7_zeiger_interaktiv.html#array">Zeiger in Go</a>.</details></li>
+          <li>Was kopiert die Zuweisung <code>t := s</code>, wenn <code>s</code> den Typ <code>student</code> hat?
+            <details><summary>Auflösung</summary>Alle Felder: den Namen, die Matrikelnummer und das Array mit den sechs Punktzahlen.<br>
+            Danach sind <code>s</code> und <code>t</code> zwei Variablen mit den gleichen Werten.<br>
+            Das zeigt Schritt 4 der Lektion <a href="go_k8_verbund_interaktiv.html#ganzes">Verbund in Go</a>.</details></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" disabled>Zurück</button>
+      <button type="button" class="knopf aktiv" data-gehe="1">Weiter zu „Worum es geht“</button>
+    </div>
   </section>
 
   <section class="stufe" id="stufe-1">
-  <div class="card">
-    <h3>Schritt 1: Feld-Zugriff über einen Zeiger</h3>
-    <div class="frage"><strong>Erst vorhersagen, dann ausprobieren</strong>
-      <ol>
-        <li><code>pPer</code> zeigt auf <code>anna</code>. Die Zuweisung <code>pPer.nachname = "Maier"</code> nennt die Variable <code>anna</code> nicht. Welchen Wert hat <code>anna.nachname</code> danach?
-          <details><summary>Auflösung</summary><code>"Maier"</code>. <code>pPer.nachname</code> ist das Feld <code>nachname</code> des Verbunds, auf den <code>pPer</code> zeigt.</details></li>
-      </ol>
-    </div>
-    <p>Wer über einen Zeiger auf ein Feld zugreifen will, geht in zwei Schritten: erst vom Zeiger zum Verbund, dann vom Verbund zum Feld.</p>
-    <ul>
-      <li><strong>Lange Schreibweise:</strong> <code>(*pPer).nachname</code>. Der Stern dereferenziert den Zeiger, die Klammern sind nötig.</li>
-      <li><strong>Kurze Schreibweise:</strong> <code>pPer.nachname</code>. Go dereferenziert den Zeiger von selbst.</li>
-    </ul>
-    <p>Beide meinen das Gleiche. Im Kurstext steht das als Hinweis 8.2.</p>
+    <div class="card">
+      <h2>Worum es geht</h2>
+      <p>Ein Student besteht in dieser Lektion aus einem Namen, einer Matrikelnummer und sechs Punktzahlen:</p>
+      <pre>type student struct {
+    name     string
+    matrikel int
+    punkte   [6]int
+}</pre>
+      <p>Übergibt <code>main</code> einen Studenten an eine Funktion, kopiert Go alle acht Werte in den Parameter.<br>
+      Die Funktion arbeitet dann mit ihrer Kopie, und der Student von <code>main</code> bleibt unverändert.<br>
+      Vor dem gleichen Problem stand die Funktion <code>kulanz</code> beim Array der Punktzahlen.<br>
+      Die Lösung ist auch die gleiche: Die Funktion bekommt die Adresse.</p>
+      <p>Zu jedem Typ gibt es einen Zeiger-Typ, also auch zu <code>student</code>.<br>
+      Eine Variable vom Typ <code>*student</code> enthält die Adresse eines Verbunds vom Typ <code>student</code>.<br>
+      Neu ist in dieser Lektion, wie du über einen solchen Zeiger ein Feld erreichst und wie ein Verbund ohne Namen entsteht.</p>
 
-    <ol class="programm" id="z-programm"></ol>
-    <div class="zeile">
-      <button type="button" class="haupt" id="z-weiter">nächste Anweisung</button>
-      <button type="button" id="z-zurueck">eine Anweisung zurück</button>
-      <button type="button" id="z-vorn">von vorn</button>
-    </div>
-    <div class="rahmenreihe" id="z-bild"></div>
-    <p><strong>Ausgabe</strong></p>
-    <div class="konsole" id="z-ausgabe"></div>
-    <div class="auskunft" id="z-urteil"></div>
+      <h3>Wie die Lektion vorgeht</h3>
+      <p>Die Lektion hat acht Schritte.<br>
+      In den Schritten 1 bis 5 probierst du zuerst etwas aus.<br>
+      Danach erklärt der Text, was du gesehen hast, und „Teste dich“ fragt es ab.</p>
+      <ul>
+        <li><strong>Schritt 1, Feld-Zugriff über einen Zeiger:</strong> wie <code>p.name</code> ein Feld des Verbunds erreicht, auf den <code>p</code> zeigt.</li>
+        <li><strong>Schritt 2, Ein Verbund als Parameter:</strong> was eine Funktion mit einer Kopie ändert und was mit einem Zeiger.</li>
+        <li><strong>Schritt 3, Die Adresse eines Literals:</strong> wie <code>&amp;student{…}</code> einen Verbund ohne Namen anlegt.</li>
+        <li><strong>Schritt 4, Ein Verbund-Zeiger als Rückgabe:</strong> eine Funktion, die bei jedem Aufruf einen neuen Studenten liefert.</li>
+        <li><strong>Schritt 5, Fallstricke:</strong> drei Fehler, die am Anfang oft vorkommen.</li>
+        <li><strong>Schritt 6, Quiz:</strong> fünf Fragen zu dieser Lektion.</li>
+        <li><strong>Schritt 7, Selbst ausprobieren:</strong> Programme, die du änderst und ausführst.</li>
+        <li><strong>Schritt 8, Bezug zum Kurstext:</strong> die Abschnitte und Seiten im Kurstext.</li>
+      </ul>
 
-    <h3>Vier Zeilen zum Ausprobieren</h3>
-    <p>Die Zeilen gelten für den Stand am Ende der Demo: <code>pPer</code> zeigt auf <code>anna</code>.</p>
-    <div class="spalte" id="w-wahl"></div>
-    <p><strong>Ausgabe oder Meldung</strong></p>
-    <div class="konsole" id="w-ausgabe"></div>
-    <div class="auskunft" id="w-urteil"></div>
-  </div>
-  <div class="zeile schritte">
-    <button type="button" data-gehe="0">Zurück zu „Worum es geht“</button>
-    <button type="button" class="haupt" data-gehe="2">Weiter zu Schritt 2</button>
-  </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="0">Zurück zu „Wo wir stehen“</button>
+      <button type="button" class="knopf aktiv" data-gehe="2">Weiter zu Schritt 1</button>
+    </div>
   </section>
 
   <section class="stufe" id="stufe-2">
-  <div class="card">
-    <h3>Schritt 2: Der Zeiger im Speicher</h3>
-    <div class="frage"><strong>Erst vorhersagen, dann ausprobieren</strong>
-      <ol>
-        <li>Ein Zeiger auf einen <code>int8</code> braucht 8 Zellen. Wie viele Zellen braucht ein Zeiger auf einen Verbund mit drei Feldern?
-          <details><summary>Auflösung</summary>Auch 8 Zellen. In einem Zeiger steht eine Adresse, und jede Adresse ist gleich lang.</details></li>
-      </ol>
+    <div class="card">
+      <h2>Schritt 1: Feld-Zugriff über einen Zeiger</h2>
+      <h3>Ausprobieren: Zeile für Zeile</h3>
+      <p><code>main</code> legt die Studentin Anna in der Variable <code>s</code> an und speichert ihre Adresse in <code>p</code>.<br>
+      Die Zeilen 4 bis 6 nennen die Variable <code>s</code> nicht.<br>
+      Überlege vor Zeile 7, was das Programm ausgibt.</p>
+      <div class="demo">
+        <ol class="programm" id="z-programm"></ol>
+        <div>
+          <div class="zeile">
+            <button type="button" class="aktiv" data-abl="z" data-tu="weiter" id="z-weiter">Nächster Schritt</button>
+            <button type="button" data-abl="z" data-tu="zurueck" id="z-zurueck">Einen Schritt zurück</button>
+            <button type="button" data-abl="z" data-tu="vorn">Von vorn</button>
+          </div>
+          <div class="bildflaeche"><div class="rahmenreihe" id="z-bild"></div><svg class="pfeile" id="z-pfeile" aria-hidden="true"></svg></div>
+          <div class="auskunft" id="z-text"></div>
+          <p class="unterschrift">Ausgabe</p>
+          <div class="konsole" id="z-ausgabe"></div>
+        </div>
+      </div>
+      <p class="legende">Gelb markiert ist die Zeile, die das Programm gerade ausführt.<br>
+      Ein grüner Strich links zeigt, dass die Zeile schon gelaufen ist.<br>
+      Der Rahmen ist ein Modell: Er zeigt die Variablen von <code>main</code>.<br>
+      Ein Verbund ist ein Kasten mit einer Zeile je Feld: links der Feldname, rechts der Wert.<br>
+      Der Kasten eines Zeigers hat einen orangefarbenen Rand, und von ihm geht ein Pfeil zu dem Verbund, dessen Adresse er enthält.<br>
+      Grün ist, was die Zeile geändert hat, gelb ist, was sie liest oder neu anlegt.<br>
+      Adressen als Zahlen zeigt das Modell nicht.</p>
+
+      <h3>Ein Zeiger auf einen Verbund</h3>
+      <p><code>&amp;s</code> liefert die Adresse der Verbund-Variable <code>s</code>.<br>
+      <code>p</code> bekommt diese Adresse und hat den Zeiger-Typ <code>*student</code>.<br>
+      Man sagt: <code>p</code> zeigt auf <code>s</code>.<br>
+      Den Verbund gibt es weiterhin nur einmal.</p>
+
+      <h3>Die lange Schreibweise</h3>
+      <p><code>*p</code> steht für den Verbund, auf den <code>p</code> zeigt.<br>
+      Mit <code>(*p).matrikel</code> erreichst du in zwei Schritten ein Feld: zuerst vom Zeiger zum Verbund, danach vom Verbund zum Feld.<br>
+      Die Klammern sind nötig, denn der Punkt bindet stärker als der Stern.<br>
+      Ohne Klammern liest Go <code>*p.matrikel</code> als <code>*(p.matrikel)</code> und sucht hinter der Matrikelnummer einen Zeiger.</p>
+
+      <h3>Die kurze Schreibweise</h3>
+      <p>Statt <code>(*p).name</code> darfst du <code>p.name</code> schreiben.<br>
+      Go dereferenziert den Zeiger beim Zugriff auf ein Feld von selbst.<br>
+      Beide Schreibweisen bedeuten das Gleiche, und üblich ist die kurze.<br>
+      Du kennst dieses Muster von <code>pa[i]</code> bei einem Zeiger auf ein Array.</p>
+
+      <div class="frage"><strong>Teste dich</strong>
+        <ol>
+          <li>Was gibt das Programm aus?
+            <pre>t := student{name: "Ben", matrikel: 4712}
+q := &amp;t
+q.matrikel++
+fmt.Println(t.matrikel)</pre>
+            <details><summary>Auflösung</summary><code>4713</code>.<br>
+            <code>q</code> zeigt auf <code>t</code>.<br>
+            <code>q.matrikel</code> ist deshalb das Feld <code>matrikel</code> von <code>t</code>.</details></li>
+          <li>Welchen Typ hat <code>q</code> in Frage 1?
+            <details><summary>Auflösung</summary><code>*student</code>, gelesen „Zeiger auf student“.<br>
+            <code>&amp;t</code> liefert die Adresse einer Variable vom Typ <code>student</code>.</details></li>
+          <li>Was meldet Go zu der Zeile <code>*q.name = "Benjamin"</code>, und warum?
+            <details><summary>Auflösung</summary><code>invalid operation: cannot indirect q.name (variable of type string)</code>.<br>
+            Der Punkt bindet stärker als der Stern.<br>
+            Go bildet zuerst <code>q.name</code>, einen String, und kann einem String nicht wie einem Zeiger folgen.<br>
+            Richtig ist <code>(*q).name</code> oder kurz <code>q.name</code>.</details></li>
+        </ol>
+      </div>
     </div>
-    <p>Im Hauptspeicher ist ein Zeiger auf einen Verbund das Gleiche wie ein Zeiger auf eine Ganzzahl: eine Variable mit 8 Zellen, in denen eine Adresse steht. Der Unterschied steckt im Typ des Zeigers. Er sagt, was an dieser Adresse liegt:</p>
-    <ul>
-      <li><strong><code>*int8</code>:</strong> An der Adresse liegt eine Zelle, zu lesen als <code>int8</code>.</li>
-      <li><strong><code>*rgb</code>:</strong> An der Adresse beginnt ein Verbund vom Typ <code>rgb</code> mit drei Feldern. Wo jedes Feld liegt, sagt der Bauplan des Typs.</li>
-    </ul>
-    <p>Damit ein Feld in eine Zelle passt, haben die Felder von <code>rgb</code> in diesem Modell den Typ <code>uint8</code>. Das Modell zeigt vier Variablen:</p>
-    <pre class="code-block">var n int8 = 42               // Zelle 100
-farbe := rgb{128, 0, 80}      // Zellen 101 bis 103
-var pn *int8 = &amp;n            // Zellen 104 bis 111, darin die Adresse 100
-var pFarbe *rgb = &amp;farbe     // Zellen 112 bis 119, darin die Adresse 101</pre>
-    <div class="zellenreihe" id="m-zellen"></div>
-    <p>Wähle einen Ausdruck. Die Zellen, die der Rechner dafür liest, sind gelb markiert.</p>
-    <div class="zeile" id="m-wahl"></div>
-    <p><strong>Wert</strong></p>
-    <div class="konsole" id="m-ausgabe"></div>
-    <div class="auskunft" id="m-urteil"></div>
-    <p>Die Kurzschreibweise <code>pFarbe.green</code> ist im Speicher eine Rechnung mit zwei Zahlen: die Adresse aus dem Zeiger und der Abstand des Felds aus dem Bauplan.</p>
-    <div class="hinweis">Das Modell vereinfacht. Zellen, die Adressen 100 bis 119, der Bauplan und der Typ <code>uint8</code> für die Felder gehören zum Modell dieser Seite. Im Kurstext hat <code>rgb</code> Felder vom Typ <code>int</code>.</div>
-  </div>
-  <div class="zeile schritte">
-    <button type="button" data-gehe="1">Zurück zu Schritt 1</button>
-    <button type="button" class="haupt" data-gehe="3">Weiter zu Schritt 3</button>
-  </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="1">Zurück zu „Worum es geht“</button>
+      <button type="button" class="knopf aktiv" data-gehe="3">Weiter zu Schritt 2</button>
+    </div>
   </section>
 
   <section class="stufe" id="stufe-3">
-  <div class="card">
-    <h3>Schritt 3: Die Adresse eines Verbund-Literals</h3>
-    <div class="frage"><strong>Erst vorhersagen, dann ausprobieren</strong>
-      <ol>
-        <li><code>&amp;42</code> übersetzt Go nicht, ein Literal hat keine Adresse. Übersetzt Go <code>&amp;rgb{128, 0, 80}</code>?
-          <details><summary>Auflösung</summary>Ja. Ein Verbund-Literal ist ein zusammengesetztes Literal, und zusammengesetzte Literale sind adressierbar.</details></li>
-      </ol>
-    </div>
-    <p>Verbund-Literale und Array-Literale heißen <strong>zusammengesetzte Literale</strong>. Sie sind adressierbar. Der Adressoperator vor einem Verbund-Literal ist eine Kurzschreibweise für zwei Anweisungen:</p>
-    <pre class="code-block">// kurz
-var pFarbe *rgb = &amp;rgb{128, 0, 80}
+    <div class="card">
+      <h2>Schritt 2: Ein Verbund als Parameter</h2>
+      <h3>Ausprobieren: Kopie oder Zeiger</h3>
+      <p>Die Funktion <code>befoerdere</code> soll die Matrikelnummer eines Studenten um 1 erhöhen.<br>
+      Im ersten Programm hat ihr Parameter den Typ <code>student</code>, im zweiten den Typ <code>*student</code>.<br>
+      Wähle ein Programm und klicke auf „Nächster Schritt“.<br>
+      Überlege bei beiden Programmen vorab, welche Matrikelnummer <code>main</code> am Ende ausgibt.</p>
+      <div class="zeile" id="b-wahl"></div>
+      <div class="demo">
+        <ol class="programm" id="b-programm"></ol>
+        <div>
+          <div class="zeile">
+            <button type="button" class="aktiv" data-abl="b" data-tu="weiter" id="b-weiter">Nächster Schritt</button>
+            <button type="button" data-abl="b" data-tu="zurueck" id="b-zurueck">Einen Schritt zurück</button>
+            <button type="button" data-abl="b" data-tu="vorn">Von vorn</button>
+          </div>
+          <div class="bildflaeche"><div class="rahmenreihe" id="b-bild"></div><svg class="pfeile" id="b-pfeile" aria-hidden="true"></svg></div>
+          <div class="auskunft" id="b-text"></div>
+          <p class="unterschrift">Ausgabe</p>
+          <div class="konsole" id="b-ausgabe"></div>
+        </div>
+      </div>
+      <p class="legende">Ein blauer Strich markiert die Zeile, in der <code>main</code> auf das Ende des Aufrufs wartet.<br>
+      Jede Funktion, die gerade läuft, hat im Modell einen eigenen Rahmen mit ihren Variablen.<br>
+      Ein gestrichelter Rahmen gehört zu einer Funktion, die eben zu Ende gegangen ist.</p>
 
-// ausgeschrieben
-var pFarbe *rgb = new(rgb) // anonyme Variable
-*pFarbe = rgb{128, 0, 80}  // Literal-Wert zuweisen</pre>
-    <p>Hinter der kurzen Schreibweise geschieht also Folgendes: <code>new</code> erzeugt eine anonyme Verbund-Variable, und sie bekommt den Wert des Literals. Der Zeiger enthält ihre Adresse.</p>
-    <p>Die Demo führt erst den kurzen und dann den ausgeschriebenen Code aus, mit zwei Zeigern <code>pFarbe</code> und <code>pZwei</code>.</p>
+      <h3>Der Parameter ist eine Kopie</h3>
+      <p>In Go gilt bei jedem Aufruf call-by-value: Der Parameter bekommt eine Kopie des Arguments.<br>
+      Im ersten Programm ist das Argument der ganze Verbund <code>anna</code>.<br>
+      Go kopiert den Namen, die Matrikelnummer und die sechs Punktzahlen in den Parameter <code>s</code>.<br>
+      <code>s.matrikel++</code> erhöht die Matrikelnummer der Kopie.<br>
+      Am Ende der Funktion verschwindet die Kopie, und <code>anna</code> bleibt unverändert.</p>
 
-    <ol class="programm" id="l-programm"></ol>
-    <div class="zeile">
-      <button type="button" class="haupt" id="l-weiter">nächste Anweisung</button>
-      <button type="button" id="l-zurueck">eine Anweisung zurück</button>
-      <button type="button" id="l-vorn">von vorn</button>
+      <h3>Der Parameter ist ein Zeiger</h3>
+      <p>Im zweiten Programm ist das Argument <code>&amp;anna</code>, also die Adresse des Verbunds.<br>
+      Auch sie wird kopiert, aber eine Adresse ist ein einziger Wert.<br>
+      <code>p</code> zeigt auf <code>anna</code>, und <code>p.matrikel++</code> erhöht das Feld von <code>anna</code>.<br>
+      Die Funktion ändert damit eine Variable ihres Aufrufers.<br>
+      Das ist ein Seiteneffekt, und hier ist er gewollt.</p>
+      <p>Genauso hat <code>kulanz</code> in der Lektion <a href="../kap7-funktionen-zeiger/go_k7_zeiger_interaktiv.html#array">Zeiger in Go</a> das Array von <code>main</code> geändert.<br>
+      Dort hieß der Parameter <code>pa *[6]int</code>, hier heißt er <code>p *student</code>.</p>
+
+      <h3>Wann du was nimmst</h3>
+      <ul>
+        <li><strong>Die Funktion soll den Verbund ändern:</strong> Zeiger.<br> Mit einer Kopie geht es nicht.</li>
+        <li><strong>Die Funktion liest nur, und der Verbund ist groß:</strong> oft auch Zeiger.<br> Dann kopiert der Aufruf nur eine Adresse statt aller Felder.</li>
+        <li><strong>Die Funktion darf den Verbund auf keinen Fall ändern:</strong> Kopie.<br> Dann ist der Verbund des Aufrufers sicher, auch wenn der Rumpf versehentlich ein Feld ändert.</li>
+      </ul>
+
+      <div class="frage"><strong>Teste dich</strong>
+        <ol>
+          <li>Was gibt das Programm aus?
+            <pre>func umbenennen(s student) {
+    s.name = "Benjamin"
+}
+
+func main() {
+    ben := student{name: "Ben", matrikel: 4712}
+    umbenennen(ben)
+    fmt.Println(ben.name)
+}</pre>
+            <details><summary>Auflösung</summary><code>Ben</code>.<br>
+            <code>umbenennen</code> ändert den Namen in ihrer Kopie.<br>
+            Der Verbund <code>ben</code> von <code>main</code> bleibt unverändert.</details></li>
+          <li>Welche zwei Stellen musst du ändern, damit das Programm aus Frage 1 <code>Benjamin</code> ausgibt?
+            <details><summary>Auflösung</summary>Den Typ des Parameters und das Argument.<br>
+            Der Kopf heißt dann <code>func umbenennen(s *student)</code>, der Aufruf <code>umbenennen(&amp;ben)</code>.<br>
+            Der Rumpf bleibt, wie er ist, denn <code>s.name</code> gilt auch für einen Zeiger.</details></li>
+          <li>Wie viele Werte kopiert der Aufruf <code>befoerdere(anna)</code> im ersten Programm der Demo, und wie viele kopiert <code>befoerdere(&amp;anna)</code> im zweiten?
+            <details><summary>Auflösung</summary>Im ersten Programm acht: den Namen, die Matrikelnummer und sechs Punktzahlen.<br>
+            Im zweiten einen: die Adresse.</details></li>
+        </ol>
+      </div>
     </div>
-    <div class="rahmenreihe" id="l-bild"></div>
-    <p><strong>Ausgabe</strong></p>
-    <div class="konsole" id="l-ausgabe"></div>
-    <div class="auskunft" id="l-urteil"></div>
-  </div>
-  <div class="zeile schritte">
-    <button type="button" data-gehe="2">Zurück zu Schritt 2</button>
-    <button type="button" class="haupt" data-gehe="4">Weiter zu Schritt 4</button>
-  </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="2">Zurück zu Schritt 1</button>
+      <button type="button" class="knopf aktiv" data-gehe="4">Weiter zu Schritt 3</button>
+    </div>
   </section>
 
   <section class="stufe" id="stufe-4">
-  <div class="card">
-    <h3>Schritt 4: Ein Literal als Argument</h3>
-    <div class="frage"><strong>Erst vorhersagen, dann ausprobieren</strong>
-      <ol>
-        <li><code>f1 := &amp;rgb{22, 33, 44}</code> und <code>f2 := &amp;rgb{22, 33, 44}</code> verwenden das gleiche Literal. Was liefert <code>f1 == f2</code>?
-          <details><summary>Auflösung</summary><code>false</code>. Jedes <code>&amp;rgb{…}</code> erzeugt eine neue Variable. Die zwei Zeiger zeigen auf zwei verschiedene Variablen mit dem gleichen Wert.</details></li>
-      </ol>
+    <div class="card">
+      <h2>Schritt 3: Die Adresse eines Literals</h2>
+      <h3>Ausprobieren: zwei Literale mit &amp;</h3>
+      <p>In den Zeilen 2 und 3 steht der Adressoperator vor einem Verbund-Literal.<br>
+      Beide Literale sind gleich.<br>
+      Überlege vor den Zeilen 4 und 5, was die zwei Vergleiche ergeben.</p>
+      <div class="demo">
+        <ol class="programm" id="l-programm"></ol>
+        <div>
+          <div class="zeile">
+            <button type="button" class="aktiv" data-abl="l" data-tu="weiter" id="l-weiter">Nächster Schritt</button>
+            <button type="button" data-abl="l" data-tu="zurueck" id="l-zurueck">Einen Schritt zurück</button>
+            <button type="button" data-abl="l" data-tu="vorn">Von vorn</button>
+          </div>
+          <div class="bildflaeche"><div class="rahmenreihe" id="l-bild"></div><svg class="pfeile" id="l-pfeile" aria-hidden="true"></svg></div>
+          <div class="auskunft" id="l-text"></div>
+          <p class="unterschrift">Ausgabe</p>
+          <div class="konsole" id="l-ausgabe"></div>
+        </div>
+      </div>
+      <p class="legende">Der grüne Rahmen gehört zum Modell.<br>
+      Er enthält die Variablen, die keinen gültigen Namen haben.<br>
+      Du kennst ihn aus der Lektion <a href="../kap7-funktionen-zeiger/go_k7_zeiger_rueckgabe_new_interaktiv.html#new">Zeiger als Rückgabe, Lebenszeit und new</a>.</p>
+
+      <h3>Ein Verbund ohne Namen</h3>
+      <p><code>&amp;student{name: "Anna", matrikel: 4711}</code> tut zwei Dinge.<br>
+      Der Ausdruck legt eine neue Verbund-Variable mit den Werten des Literals an und liefert ihre Adresse zurück.<br>
+      Die Variable hat keinen Namen.<br>
+      Das Programm erreicht sie nur über den Zeiger, also mit <code>p.name</code> oder <code>*p</code>.</p>
+
+      <h3>Die Kurzschreibweise für new</h3>
+      <p>Aus der Lektion zu <code>new</code> weißt du: <code>new(student)</code> legt eine anonyme Variable mit dem Null-Wert an und liefert ihre Adresse.<br>
+      Das Literal mit <code>&amp;</code> fasst das mit den Zuweisungen zusammen:</p>
+      <pre>// kurz
+p := &amp;student{name: "Anna", matrikel: 4711}
+
+// ausgeschrieben
+p := new(student)
+p.name = "Anna"
+p.matrikel = 4711</pre>
+      <p>Vor einem Literal wie <code>4711</code> ist der Adressoperator nicht erlaubt.<br>
+      Go meldet dann <code>invalid operation: cannot take address of 4711 (untyped int constant)</code>.<br>
+      Vor einem Verbund-Literal ist er erlaubt.</p>
+
+      <h3>Zeiger vergleichen, Verbünde vergleichen</h3>
+      <p>Jedes Literal mit <code>&amp;</code> legt eine neue Variable an.<br>
+      <code>p == q</code> vergleicht die zwei Adressen, und sie sind verschieden.<br>
+      <code>*p == *q</code> vergleicht die zwei Verbünde Feld für Feld.<br>
+      Zwei Zeiger sind genau dann gleich, wenn sie auf dieselbe Variable zeigen oder beide <code>nil</code> sind.</p>
+
+      <div class="frage"><strong>Teste dich</strong>
+        <ol>
+          <li>Was gibt das Programm aus?
+            <pre>a := &amp;student{name: "Cem"}
+b := &amp;student{name: "Cem"}
+c := a
+fmt.Println(a == b, a == c, *a == *b)</pre>
+            <details><summary>Auflösung</summary><code>false true true</code>.<br>
+            <code>a</code> und <code>b</code> zeigen auf zwei verschiedene Verbünde mit den gleichen Werten.<br>
+            <code>c := a</code> kopiert die Adresse, also zeigen <code>a</code> und <code>c</code> auf denselben Verbund.</details></li>
+          <li>Wie viele Verbünde vom Typ <code>student</code> gibt es in Frage 1?
+            <details><summary>Auflösung</summary>Zwei.<br>
+            Jedes der zwei Literale legt einen an.<br>
+            Die Zuweisung <code>c := a</code> legt keinen Verbund an, sie kopiert eine Adresse.</details></li>
+          <li>Schreibe <code>r := &amp;student{matrikel: 4713}</code> mit <code>new</code>.
+            <details><summary>Auflösung</summary><code>r := new(student)</code> und danach <code>r.matrikel = 4713</code>.<br>
+            Die übrigen Felder behalten den Null-Wert.</details></li>
+        </ol>
+      </div>
     </div>
-    <p>Die Kurzschreibweise zahlt sich bei einem Funktionsaufruf aus. Eine Funktion erwartet einen Zeiger auf einen Verbund:</p>
-    <pre class="code-block">func fügeHinzu(pFarbe *rgb) {
-    // ...
-}</pre>
-    <p>Der Aufrufer will ihr eine Farbe übergeben, die er nur an dieser Stelle braucht:</p>
-    <pre class="code-block">// kurz: die Adresse des Literals als Argument
-fügeHinzu(&amp;rgb{0, 255, 10})
-
-// ausgeschrieben: mit einer Hilfsvariable
-h := new(rgb)
-*h = rgb{0, 255, 10}
-fügeHinzu(h)</pre>
-
-    <h3>Jedes Literal, eine neue Variable</h3>
-    <p>Hinter jedem <code>&amp;rgb{…}</code> steht ein Aufruf von <code>new</code>, und jeder Aufruf von <code>new</code> erzeugt eine neue Variable:</p>
-
-    <ol class="programm" id="n-programm"></ol>
-    <div class="zeile">
-      <button type="button" class="haupt" id="n-weiter">nächste Anweisung</button>
-      <button type="button" id="n-zurueck">eine Anweisung zurück</button>
-      <button type="button" id="n-vorn">von vorn</button>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="3">Zurück zu Schritt 2</button>
+      <button type="button" class="knopf aktiv" data-gehe="5">Weiter zu Schritt 4</button>
     </div>
-    <div class="rahmenreihe" id="n-bild"></div>
-    <p><strong>Ausgabe</strong></p>
-    <div class="konsole" id="n-ausgabe"></div>
-    <div class="auskunft" id="n-urteil"></div>
-
-    <h3>Nächste Schritte</h3>
-    <ul>
-      <li><strong>Vergleichen:</strong> Die Lektion <a href="go_k8_vergleich_interaktiv.html">Vergleich von Verbünden</a> zeigt, wann zwei Verbünde gleich sind.</li>
-      <li><strong>Funktionen:</strong> Die Lektion <a href="go_k8_verbund_funktionen_interaktiv.html">Verbünde und Funktionen</a> übergibt einen Verbund als Zeiger und als Kopie.</li>
-      <li><strong>Zeiger als Feld:</strong> Die Lektion <a href="go_k8_hierarchische_verbunde_interaktiv.html">Hierarchische Verbünde</a> legt einen Zeiger auf einen Verbund in ein Feld.</li>
-      <li><strong>Quiz:</strong> Das <a href="S214_zeiger_auf_verbund_demo_quiz.html">Quiz zu Zeigern auf Verbünde</a>.</li>
-    </ul>
-  </div>
-  <div class="zeile schritte">
-    <button type="button" data-gehe="3">Zurück zu Schritt 3</button>
-  </div>
   </section>
 
   <section class="stufe" id="stufe-5">
-  <div class="card">
-    <h3>Schritt 5: Bezug zum Kurstext</h3>
-    <p>Die Tabelle nennt zu jedem Schritt den Abschnitt und die Seiten des Kurstexts zum Nachlesen. Sie trennt, was aus dem Kurstext stammt und was die Lektion dazugibt.</p>
+    <div class="card">
+      <h2>Schritt 4: Ein Verbund-Zeiger als Rückgabe</h2>
+      <h3>Ausprobieren: zwei Aufrufe</h3>
+      <p>Die Funktion <code>neuerStudent</code> liefert einen Zeiger auf einen Studenten zurück.<br>
+      <code>main</code> ruft sie zweimal auf.<br>
+      Beobachte, wie viele Verbünde entstehen, und überlege vor Zeile 10, was das Programm für Ben ausgibt.</p>
+      <div class="demo">
+        <ol class="programm" id="r-programm"></ol>
+        <div>
+          <div class="zeile">
+            <button type="button" class="aktiv" data-abl="r" data-tu="weiter" id="r-weiter">Nächster Schritt</button>
+            <button type="button" data-abl="r" data-tu="zurueck" id="r-zurueck">Einen Schritt zurück</button>
+            <button type="button" data-abl="r" data-tu="vorn">Von vorn</button>
+          </div>
+          <div class="bildflaeche"><div class="rahmenreihe" id="r-bild"></div><svg class="pfeile" id="r-pfeile" aria-hidden="true"></svg></div>
+          <div id="r-rueck"></div>
+          <div class="auskunft" id="r-text"></div>
+          <p class="unterschrift">Ausgabe</p>
+          <div class="konsole" id="r-ausgabe"></div>
+        </div>
+      </div>
+      <p class="legende">Der gestrichelte Kasten „Rückgabe“ zeigt, was die Funktion zurückliefert.<br>
+      Die Verbünde ohne Namen stehen im grünen Rahmen des Modells.</p>
 
-    <div class="tabellenrahmen">
-    <table class="text">
-      <tr><th>Schritt</th><th>Abschnitt im Kurstext</th><th>Was aus dem Kurstext stammt</th><th>Was nicht im Kurstext steht</th></tr>
-      <tr><td>1 Feld-Zugriff über einen Zeiger</td><td>8.2.4, Seiten 205–206: Hinweis 8.2</td><td>Die zwei Schreibweisen stammen aus dem Kurstext. Dort weisen beide den Wert <code>"Meier"</code> zu.</td><td>Die Demo nimmt für die zweite <code>"Maier"</code>, damit man beide Zuweisungen sieht. Die vier Zeilen zum Ausprobieren sind eine Ergänzung.</td></tr>
-      <tr><td>2 Im Speicher</td><td>kein Abschnitt</td><td>Aus dem Kurstext stammt nichts.</td><td>Die Speichersicht steht nicht im Kurstext. Das Modell zeigen die Lektionen „Speichermodell: Zeiger“ und „Speichermodell: Verbund“ ausführlich.</td></tr>
-      <tr><td>3 Adresse eines Literals</td><td>8.2.4, Seite 206</td><td>Der kurze und der ausgeschriebene Code stammen aus dem Kurstext.</td><td>Die zwei Zeilen mit <code>fmt.Println</code> und der Name <code>pZwei</code> sind ergänzt. Die Namen „erste“ und „zweite“ für die anonymen Variablen gehören zur Darstellung der Lektion.</td></tr>
-      <tr><td>4 Literal als Argument</td><td>8.2.4, Seiten 206–207: Expertenwissen 8.3</td><td>Die Funktion <code>fügeHinzu</code> und die Zeiger <code>f1</code> und <code>f2</code> stammen aus dem Kurstext.</td><td>Die letzte Zeile der Demo, <code>*f1 == *f2</code>, ist ergänzt.</td></tr>
-    </table>
+      <h3>Der Rückgabe-Typ *student</h3>
+      <p>Der Rückgabe-Typ von <code>neuerStudent</code> ist <code>*student</code>.<br>
+      Hinter <code>return</code> steht ein Literal mit <code>&amp;</code>.<br>
+      Die Funktion legt also einen Verbund ohne Namen an und liefert seine Adresse zurück.<br>
+      Der Verbund bleibt nach dem Ende der Funktion bestehen, denn <code>main</code> erreicht ihn über den Zeiger.</p>
+
+      <h3>Jeder Aufruf legt einen neuen Verbund an</h3>
+      <p>Bei jedem Aufruf läuft die Zeile mit dem Literal erneut.<br>
+      <code>a</code> und <code>b</code> zeigen deshalb auf zwei verschiedene Verbünde.<br>
+      <code>a.punkte[0] = 18</code> ändert nur den ersten.<br>
+      Die Punktzahlen hat das Literal nicht genannt, sie haben den Null-Wert.</p>
+
+      <h3>Wozu das dient</h3>
+      <p>Ein Array hat eine feste Länge.<br>
+      Mit einer Funktion wie <code>neuerStudent</code> legt ein Programm so viele Verbünde an, wie es zur Laufzeit braucht.<br>
+      In Kapitel 9 entstehen auf diese Weise die Elemente einer verketteten Liste.</p>
+
+      <div class="frage"><strong>Teste dich</strong>
+        <ol>
+          <li>Was gibt das Programm mit der Funktion <code>neuerStudent</code> aus der Demo aus?
+            <pre>a := neuerStudent("Cem", 4713)
+b := neuerStudent("Cem", 4713)
+c := neuerStudent("Dana", 4714)
+a.name = "Ben"
+fmt.Println(a.name, b.name, c.name)</pre>
+            <details><summary>Auflösung</summary><code>Ben Cem Dana</code>.<br>
+            <code>a</code> und <code>b</code> zeigen auf zwei verschiedene Verbünde, auch wenn die Argumente gleich waren.<br>
+            <code>a.name = "Ben"</code> ändert nur den ersten.</details></li>
+          <li>Wie viele Verbünde gibt es in Frage 1 nach den drei Aufrufen?
+            <details><summary>Auflösung</summary>Drei.<br>
+            Jeder Aufruf legt einen neuen an.</details></li>
+          <li>Welchen Typ hat der Ausdruck <code>neuerStudent("Eva", 4715).matrikel</code>, und welchen Wert?
+            <details><summary>Auflösung</summary>Den Typ <code>int</code> und den Wert 4715.<br>
+            Der Aufruf liefert einen Zeiger vom Typ <code>*student</code>.<br>
+            Auch hinter einem Aufruf dereferenziert Go den Zeiger beim Zugriff auf ein Feld von selbst.</details></li>
+        </ol>
+      </div>
     </div>
-
-    <h3>Wo das Thema im Kurstext noch vorkommt</h3>
-    <ul>
-      <li><strong>Abschnitt 7.3 und 7.4, Seiten 171–184, Zeiger:</strong> Lektion: <a href="../kap7-funktionen-zeiger/go_k7_zeiger_interaktiv.html">Zeiger in Go</a>.</li>
-      <li><strong>Abschnitt 7.4.5, Seiten 183–184, anonyme Variable:</strong> <code>new</code> erzeugt eine Variable ohne Namen, wie das Literal mit <code>&amp;</code>. Lektion: <a href="../kap7-funktionen-zeiger/go_k7_zeiger_interaktiv.html#new">Zeiger in Go</a>, Schritt 6.</li>
-    </ul>
-  </div>
-  <div class="zeile schritte">
-    <button type="button" data-gehe="4">Zurück zu Schritt 4</button>
-    <button type="button" disabled>Weiter</button>
-  </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="4">Zurück zu Schritt 3</button>
+      <button type="button" class="knopf aktiv" data-gehe="6">Weiter zu Schritt 5</button>
+    </div>
   </section>
+
+  <section class="stufe" id="stufe-6">
+    <div class="card">
+      <h2>Schritt 5: Fallstricke</h2>
+      <h3>Ausprobieren: was Go dazu sagt</h3>
+      <p>Wähle ein Programm.<br>
+      Überlege zuerst, ob Go das Programm übersetzt und was dann geschieht.</p>
+      <div class="zeile" id="x-knoepfe"></div>
+      <ol class="programm" id="x-programm"></ol>
+      <div class="feld" id="x-feld"></div>
+      <div class="auskunft" id="x-text"></div>
+      <p class="legende">Der Typ <code>student</code> ist deklariert wie in „Worum es geht“.<br>
+      Gelb markiert ist die Zeile, auf die es im gewählten Programm ankommt.<br>
+      Meldungen erscheinen ohne Zeilen- und Spaltennummer.<br>
+      Vom Abbruch zur Laufzeit zeigt die Demo nur die erste Zeile der Meldung.</p>
+
+      <h3>Feld-Zugriff über nil</h3>
+      <p>Ein Zeiger ohne Anfangswert hat den Null-Wert <code>nil</code> und zeigt auf keinen Verbund.<br>
+      <code>p.name</code> will dem Zeiger folgen und findet nichts.<br>
+      Go übersetzt das Programm, denn die Typen stimmen.<br>
+      Zur Laufzeit bricht das Programm ab.<br>
+      Prüfe mit <code>p != nil</code>, wenn ein Zeiger <code>nil</code> sein kann.</p>
+
+      <h3>Das &amp; beim Aufruf vergessen</h3>
+      <p>Die Funktion erwartet einen Wert vom Typ <code>*student</code>.<br>
+      <code>anna</code> hat den Typ <code>student</code>.<br>
+      Go wandelt einen Verbund nicht von selbst in seine Adresse um und übersetzt das Programm nicht.<br>
+      Die Kurzschreibweise aus Schritt 1 gilt nur für den Zugriff auf ein Feld.</p>
+
+      <h3>Die Kopie geändert und das Original gemeint</h3>
+      <p><code>kopie := anna</code> legt einen zweiten Verbund an.<br>
+      <code>befoerdere(&amp;kopie)</code> ändert diesen zweiten Verbund.<br>
+      Das Programm ist gültig, und Go meldet nichts.<br>
+      Den Fehler bemerkst du erst an der Ausgabe.<br>
+      Das Gleiche geschieht mit <code>for _, s := range kurs</code>: <code>s</code> ist in jedem Schleifendurchlauf eine Kopie des Elements.</p>
+
+      <div class="frage"><strong>Teste dich</strong>
+        <ol>
+          <li>Gegeben ist dieser Typ:
+            <pre>type buch struct {
+    titel  string
+    jahr   int
+    seiten int
+}</pre>
+          Übersetzt Go das Programm, bricht es zur Laufzeit ab, oder läuft es mit einem anderen Ergebnis als gemeint?
+            <ol type="a">
+              <li><pre>func main() {
+    var b *buch
+    b.seiten = 10
+    fmt.Println("fertig")
+}</pre></li>
+              <li><pre>func kuerze(b *buch) {
+    b.seiten -= 50
+}
+
+func main() {
+    x := buch{titel: "Go", jahr: 2020, seiten: 300}
+    kuerze(x)
+    fmt.Println(x.seiten)
+}</pre></li>
+              <li><pre>func kuerze(b buch) {
+    b.seiten -= 50
+}
+
+func main() {
+    x := buch{titel: "Go", jahr: 2020, seiten: 300}
+    kuerze(x)
+    fmt.Println(x.seiten)
+}</pre></li>
+            </ol>
+            <details><summary>Auflösung</summary>a) Go übersetzt das Programm, und es bricht zur Laufzeit ab: <code>panic: runtime error: invalid memory address or nil pointer dereference</code>.<br>
+            <code>b</code> ist <code>nil</code>, und <code>fertig</code> erscheint nicht mehr.<br>
+            b) Go übersetzt das Programm nicht: <code>cannot use x (variable of struct type buch) as *buch value in argument to kuerze</code>.<br>
+            Richtig ist <code>kuerze(&amp;x)</code>.<br>
+            c) Das Programm läuft und gibt <code>300</code> aus, gemeint war 250.<br>
+            <code>kuerze</code> hat ihre Kopie geändert.</details></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="5">Zurück zu Schritt 4</button>
+      <button type="button" class="knopf aktiv" data-gehe="7">Weiter zu Schritt 6</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-7">
+    <div class="card">
+      <h2>Schritt 6: Quiz</h2>
+      <p>Wähle jeweils eine Antwort.<br>
+      Darunter erfährst du sofort, ob sie stimmt und warum.<br>
+      Alle Fragen verwenden diesen Typ:</p>
+      <pre>type buch struct {
+    titel  string
+    jahr   int
+    seiten int
+}</pre>
+      <div id="quiz"></div>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="6">Zurück zu Schritt 5</button>
+      <button type="button" class="knopf aktiv" data-gehe="8">Weiter zu Schritt 7</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-8">
+    <div class="card">
+      <h2>Schritt 7: Selbst ausprobieren</h2>
+      <p>Hier findest du fünf Programme.<br>
+      Wähle ein Programm, überlege dir vorab die Ausgabe oder die Meldung von Go und führe das Programm dann aus.</p>
+      <p>Im Programm „Bonus für alle“ gibt die Funktion <code>bonus(p *student, aufgabe int)</code> einem Studenten in einer Aufgabe zwei Punkte dazu.<br>
+      Der Parameter <code>aufgabe</code> ist der Index im Feld <code>punkte</code>.<br>
+      <code>main</code> ruft die Funktion für alle drei Studenten des Arrays <code>kurs</code> auf.<br>
+      Im Programm „Gerüst: Der Bonus kommt nicht an“ steht eine andere Schleife, und die Punktzahlen bleiben, wie sie waren.</p>
+      <p>Vorschläge zum Ausprobieren:</p>
+      <ul>
+        <li><strong>Reparieren:</strong> Ändere im Gerüst die erste Schleife so, dass der Bonus bei den Studenten ankommt.<br> Das Programm soll dann für Anna <code>[18 25 11 30 22 14]</code> ausgeben.</li>
+        <li><strong>Obergrenze:</strong> Eine Aufgabe bringt höchstens 30 Punkte.<br> Ergänze <code>bonus</code> so, dass keine Punktzahl über 30 steigt, und rufe die Funktion mit dem Index 3 auf.</li>
+        <li><strong>Falscher Index:</strong> Rufe <code>bonus</code> in „Bonus für alle“ mit dem Index 6 auf.<br> Übersetzt Go das Programm, und was geschieht dann?</li>
+        <li><strong>Kopie oder Zeiger:</strong> Ändere das Programm „befoerdere mit Kopie“ so, dass <code>main</code> die Matrikelnummer 4712 ausgibt.</li>
+        <li><strong>Ein dritter Student:</strong> Lege im Programm „Neue Studenten“ mit einem dritten Aufruf Cem an und gib seinen Namen aus.</li>
+        <li><strong>Abbruch vermeiden:</strong> Ändere das Programm „Feld-Zugriff über nil“ so, dass es <code>Anna</code> ausgibt.</li>
+      </ul>
+      <div id="werkstatt"></div>
+      <p>Die Lektion speichert deine Eingaben nicht.<br>
+      Wenn du die HTML-Seite neu lädst, erscheint wieder das ursprüngliche Programm.</p>
+
+      <h3>Nächste Schritte</h3>
+      <ul>
+        <li><strong>Nächste Lektion:</strong> <a href="go_k8_hierarchische_verbunde_interaktiv.html">Hierarchische Verbünde</a>.<br> Dort ist ein Feld selbst ein Verbund oder ein Zeiger auf einen Verbund.</li>
+        <li><strong>Danach:</strong> <a href="go_k8_binaere_suche_interaktiv.html">Binäre Suche in einem Verbund-Array</a>.<br> Dort findet eine Funktion einen Studenten in einem sortierten Array.</li>
+        <li><strong>Quiz:</strong> <a href="S214_zeiger_auf_verbund_demo_quiz.html">Quiz zu Zeigern auf Verbünde</a> und <a href="S219_verbund_parameter_demo_quiz.html">Quiz zu Verbund-Parametern</a>.<br> Die zwei Quizseiten verwenden die Beispiele des Kurstexts.</li>
+      </ul>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="7">Zurück zu Schritt 6</button>
+    </div>
+  </section>
+
+  <section class="stufe" id="stufe-9">
+    <div class="card">
+      <h2>Schritt 8: Bezug zum Kurstext</h2>
+      <p>Die Lektion folgt den Abschnitten 8.2.4, 8.2.6 und 8.2.7 des Kurstexts.<br>
+      Sie verwendet eigene Beispiele statt der Beispiele des Kurstexts und ergänzt die Fallstricke.<br>
+      Die Tabelle nennt zu jedem Schritt den Abschnitt und die Seiten im Kurstext zum Nachlesen.<br>
+      Zudem zeigt sie, was aus dem Kurstext stammt und was die Lektion ergänzt.</p>
+      <div class="tabellenrahmen">
+      <table class="text">
+        <tr><th>Schritt</th><th>Abschnitt im Kurstext</th><th>Was aus dem Kurstext stammt</th><th>Was nicht im Kurstext steht</th></tr>
+        <tr><td>Wo wir stehen und Worum es geht</td><td>7.2, Seiten 169–170<br>7.4, Seiten 176–177: Hinweis 7.4<br>8.2.3, Seiten 204–205</td><td>Die Wertübergabe, die Kurzschreibweise <code>pa[i]</code> und die Zuweisung eines ganzen Verbunds stammen aus dem Kurstext.</td><td>Die Lektion ergänzt den Typ <code>student</code>, die Funktion <code>kulanz</code> und die Fragen zum Vorwissen.</td></tr>
+        <tr><td>1 Feld-Zugriff über einen Zeiger</td><td>8.2.4, Seiten 205–206<br>Hinweis 8.2, Seite 206</td><td>Der Zeiger auf einen Verbund und die zwei Schreibweisen stammen aus dem Kurstext.<br>Dort heißt der Typ <code>person</code> und der Zeiger <code>pPer</code>, und beide Schreibweisen weisen dem Feld <code>nachname</code> einen Wert zu.<br>Hinweis 8.2 nennt die kurze Schreibweise.</td><td>Die Lektion ergänzt das Programm der Demo mit <code>s</code> und <code>p</code>, das Modell mit dem Pfeil und die Meldung des Compilers zu <code>*q.name</code>.</td></tr>
+        <tr><td>2 Ein Verbund als Parameter</td><td>8.2.7, Seiten 210–211<br>7.2, Seiten 169–170</td><td>Der Verbund als Kopie und als Zeiger im Parameter und die drei Fälle, wann welche Form passt, stammen aus dem Kurstext.<br>Dort heißt der Typ <code>auto</code> mit den Feldern <code>marke</code>, <code>kennzeichen</code>, <code>tachostand</code> und <code>tüvJahr</code>.<br>Die Funktion <code>tüvErneuern</code> bekommt einen Zeiger, <code>tüvErneuernWert</code> eine Kopie.</td><td>Die Funktion <code>befoerdere</code>, die zwei Programme der Demo und der Vergleich mit <code>kulanz</code> sind eigene Beispiele.</td></tr>
+        <tr><td>3 Die Adresse eines Literals</td><td>8.2.4, Seite 206<br>Expertenwissen 8.3, Seite 207<br>8.2.5, Seite 208</td><td>Dass der Adressoperator vor einem Verbund-Literal erlaubt ist und für <code>new</code> mit einer Zuweisung steht, stammt aus dem Kurstext.<br>Dort heißt der Typ <code>rgb</code> mit den Feldern <code>red</code>, <code>green</code> und <code>blue</code>, das Beispiel ist <code>&amp;rgb{128, 0, 80}</code>.<br>Verbund-Literale und Array-Literale heißen dort zusammengesetzte Literale, und sie sind adressierbar.<br>Expertenwissen 8.3 vergleicht dort auch zwei Adressen mit <code>f1 == f2</code>, wie die Demo mit <code>p == q</code>.<br>Der Vergleich zweier Verbünde steht in Abschnitt 8.2.5.</td><td>Die Lektion ergänzt das Programm mit <code>p</code> und <code>q</code> sowie den grünen Rahmen des Modells.<br>Im Kurstext steht zusätzlich das Literal als Argument, dort mit dem Aufruf <code>fügeHinzu(&amp;rgb{0, 255, 10})</code>. Die Lektion lässt es aus.</td></tr>
+        <tr><td>4 Ein Verbund-Zeiger als Rückgabe</td><td>8.2.6, Seiten 208–209<br>7.4.2, Seite 180</td><td>Der Verbund-Zeiger als Rückgabe und der Zugriff auf ein Feld gleich hinter dem Aufruf stammen aus dem Kurstext.<br>Dort liefert die Funktion <code>werIstÄlter</code> einen von zwei Zeigern auf Verbünde vom Typ <code>person</code> zurück.</td><td>Die Funktion <code>neuerStudent</code> und der Ausblick auf die verketteten Listen sind eigene Beispiele.<br>Im Kurstext steht zusätzlich, was links vom Gleichheitszeichen stehen darf, zum Beispiel <code>werIstÄlter(&amp;otto1, &amp;otto2).nachname += " senior"</code>. Die Lektion lässt das aus.</td></tr>
+        <tr><td>5 Fallstricke</td><td>7.4, Seiten 173–178<br>8.2.7, Seiten 210–211</td><td>Dass der Null-Wert eines Zeigers <code>nil</code> ist und dass eine Funktion mit einer Kopie den Verbund des Aufrufers nicht ändert, steht im Kurstext.</td><td>Die Lektion ergänzt die drei Programme, den Abbruch zur Laufzeit und die Meldungen des Compilers.</td></tr>
+        <tr><td>6 Quiz</td><td>8.2.4, 8.2.6 und 8.2.7</td><td>Feld-Zugriff über einen Zeiger, Kopie und Zeiger als Parameter und der Zeiger als Rückgabe stammen aus dem Kurstext.</td><td>Die fünf Fragen mit dem Typ <code>buch</code> sind eigene Beispiele.</td></tr>
+        <tr><td>7 Selbst ausprobieren</td><td>8.2.7, Seiten 210–211</td><td>Die Funktion mit einem Verbund-Zeiger als Parameter stammt aus dem Kurstext.</td><td>Die fünf Programme mit <code>bonus</code>, <code>befoerdere</code> und <code>neuerStudent</code> sind eigene Beispiele.</td></tr>
+      </table>
+      </div>
+
+      <h3>Wo das Thema im Kurstext noch vorkommt</h3>
+      <ul>
+        <li><strong>Abschnitt 7.2, Seiten 169–170, Wertübergabe:</strong> Lektion: <a href="../kap7-funktionen-zeiger/go_k7_funktionen_interaktiv.html#kopie">Funktionen in Go</a>, Schritt 6.</li>
+        <li><strong>Abschnitte 7.3 und 7.4, Seiten 171–180, Zeiger:</strong> Lektion: <a href="../kap7-funktionen-zeiger/go_k7_zeiger_interaktiv.html">Zeiger in Go</a>.</li>
+        <li><strong>Abschnitte 7.4.2 bis 7.4.6, Seiten 180–184, Zeiger als Rückgabe und <code>new</code>:</strong> Lektion: <a href="../kap7-funktionen-zeiger/go_k7_zeiger_rueckgabe_new_interaktiv.html">Zeiger als Rückgabe, Lebenszeit und new</a>.</li>
+        <li><strong>Abschnitte 8.1 bis 8.2.3 und 8.2.5, Seiten 195–205 und 208, Verbund:</strong> Lektion: <a href="go_k8_verbund_interaktiv.html">Verbund in Go</a>.</li>
+        <li><strong>Abschnitt 8.3, Seiten 212–214, Zeiger als Feld:</strong> Lektion: <a href="go_k8_hierarchische_verbunde_interaktiv.html">Hierarchische Verbünde</a>.</li>
+        <li><strong>Kapitel 9, verkettete Listen:</strong> Jedes Element einer Liste ist ein Verbund, den das Programm über einen Zeiger erreicht. Lektion: <a href="../kap9-dynamische-datenstrukturen/go_k9_verkettete_listen_interaktiv.html">Verkettete Listen</a>.</li>
+      </ul>
+    </div>
+    <div class="nav">
+      <button type="button" class="knopf" data-gehe="8">Zurück zu Schritt 7</button>
+      <button type="button" class="knopf" data-gehe="0">Zum Anfang</button>
+    </div>
+  </section>
+
+  <a class="zurueck" href="../index.html">← Zurück zur Startseite</a>
 
 </div>
 
 <script src="../kurslotse.js"></script>
+<script src="../ausprobieren.js"></script>
 <script>
 (function () {
-  'use strict';
   const el = id => document.getElementById(id);
-  const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-  const c = t => '<code>' + esc(t) + '</code>';
   const NL = String.fromCharCode(10);
-  const goArray = a => '[' + a.join(' ') + ']';     // so gibt fmt.Println ein Array aus
+  const TAB = String.fromCharCode(9);
+  const V4 = '    ';                                                  // Einrückung in den Demos
+  const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const goArray = a => '[' + a.join(' ') + ']';                      // so gibt fmt.Println ein Array aus
+  // Ein Programm als nummerierte Liste. Eine Zeile: html schon maskiert, k Klasse (war, aktuell, wartet)
+  const liste = zeilen => zeilen.map((z, i) => '<li class="' + (z.k || '') + '"><span class="nr">' + (i + 1) + '</span>' + z.html + '</li>').join('');
+  const schlicht = (zeilen, markiert) => liste(zeilen.map((t, i) => ({ html: esc(t), k: i + 1 === markiert ? 'aktuell' : '' })));
+
+  // ---------- Die Daten des Beispiels ----------
+  // Die drei Studenten aus der Lektion „Verbund in Go“
+  const P_ANNA = [18, 25, 9, 30, 22, 14], P_BEN = [20, 17, 28, 12, 26, 19], P_CEM = [11, 30, 24, 27, 8, 21], P_NULL = [0, 0, 0, 0, 0, 0];
+  const lit = p => '[6]int{' + p.join(', ') + '}';
+  const ELEMENT = (name, mat, p) => '{name: "' + name + '", matrikel: ' + mat + ', punkte: ' + lit(p) + '},';
+  // Ein Verbund als Wert: { f: [[Feldname, Wert], …] }. Ein String steht mit seinen Anführungszeichen da.
+  const STUD = (name, mat, p) => ({ f: [['name', '"' + name + '"'], ['matrikel', mat], ['punkte', p.slice()]] });
+  const istVerbund = w => w !== null && typeof w === 'object' && !Array.isArray(w);
+  const kopie = w => JSON.parse(JSON.stringify(w));
+  const TYP = ['type student struct {', V4 + 'name     string', V4 + 'matrikel int', V4 + 'punkte   [6]int', '}'];
+  const ANNA_LIT = 'student{name: "Anna", matrikel: 4711, punkte: ' + lit(P_ANNA) + '}';
+
+  // ---------- Schritt 1 bis 4: Einzelschritt mit Rahmen und Pfeilen ----------
+  // Ein Schritt: z Zeile, t Satz, r Rahmen, a Ausgabe bis hier, wartet Zeilen mit einem wartenden Aufruf, rueck Text im Kasten „Rückgabe“, schild Text hinter der Zeile.
+  // Ein Rahmen: { name, weg, vars }. Der Rahmen mit dem Namen ohne ist der grüne Rahmen des Modells für Variablen ohne gültigen Namen.
+  // Eine Variable: n Name oder Aufschrift, w Wert (Zahl, Text, Array oder Verbund), neu gelb, gelb und gruen Listen von Pfaden in den Wert wie 'name' oder 'punkte.2',
+  // id Kennung im Rahmen (sonst der Name), ziel Kennung der Variable, auf die ein Zeiger zeigt, in der Form Rahmen.Kennung, zt wie die Seite das Ziel in Worten nennt,
+  // ohne: Die Variable hat keinen Namen, n ist dann eine Aufschrift über dem Kasten.
+  // Ausgaben aus Läufen mit Go 1.26.10.
+  const R = (name, vars, weg) => ({ name: name, vars: vars || [], weg: !!weg });
+  const V = (n, w, m) => Object.assign({ n: n, w: kopie(w), neu: false, gelb: [], gruen: [], id: '', ziel: '', zt: '', ohne: false }, m || {});
+  const Z = (n, ziel, zt, neu) => V(n, 'Adresse', { ziel: ziel, zt: zt, neu: !!neu });   // ein Zeiger mit Ziel
+  const OHNE = vars => R('ohne', vars);
+  const NEU = { neu: true };
+  function ablauf(fn) {
+    const s = [], aus = [];
+    fn((z, t, r, mehr) => s.push(Object.assign({ z: z, t: t, r: r, a: aus.join(NL), wartet: [], rueck: '', schild: '' }, mehr || {})), aus);
+    return s;
+  }
+  const ENDE = [R('main', [], true)];
+
+  // Schritt 1: Feld-Zugriff über einen Zeiger
+  const ZEILEN_Z = ['func main() {', V4 + 's := ' + ANNA_LIT, V4 + 'p := &s', V4 + '(*p).matrikel = 4720', V4 + 'p.name = "Anna Maier"', V4 + 'p.punkte[2] = 10', V4 + 'fmt.Println(s.name, s.matrikel, s.punkte[2])', '}'];
+  const BAU_Z = () => ablauf((S, aus) => {
+    const s = STUD('Anna', 4711, P_ANNA);
+    const P = neu => Z('p', 'main.s', 's im Rahmen von main', neu);
+    S(1, 'Das Programm beginnt mit main.', [R('main')]);
+    S(2, 'main bekommt die Verbund-Variable s mit dem Namen Anna, der Matrikelnummer 4711 und sechs Punktzahlen.', [R('main', [V('s', s, NEU)])]);
+    S(3, '&s liefert die Adresse von s. p bekommt diese Adresse und hat den Typ *student. Im Modell geht ein Pfeil von p zu s. Den Verbund gibt es weiter nur einmal.', [R('main', [V('s', s), P(true)])]);
+    s.f[1][1] = 4720;
+    S(4, '*p steht für den Verbund, auf den p zeigt, also für s. (*p).matrikel ist das Feld matrikel dieses Verbunds. Es bekommt den Wert 4720.', [R('main', [V('s', s, { gruen: ['matrikel'] }), P()])]);
+    s.f[0][1] = '"Anna Maier"';
+    S(5, 'p.name ist die kurze Schreibweise für (*p).name. Go dereferenziert den Zeiger von selbst. Die Zuweisung ändert das Feld name von s.', [R('main', [V('s', s, { gruen: ['name'] }), P()])]);
+    s.f[2][1][2] = 10;
+    S(6, 'p.punkte ist das Array im Feld punkte von s. p.punkte[2] ist sein Element mit dem Index 2. Aus der 9 wird eine 10.', [R('main', [V('s', s, { gruen: ['punkte.2'] }), P()])]);
+    aus.push('Anna Maier 4720 10');
+    S(7, 'fmt.Println liest drei Werte aus s. Alle drei hat das Programm über den Zeiger p geändert.', [R('main', [V('s', s, { gelb: ['name', 'matrikel', 'punkte.2'] }), P()])]);
+    S(8, 'main ist zu Ende.', ENDE);
+  });
+
+  // Schritt 2: befoerdere mit einer Kopie
+  const ZEILEN_B1 = ['func befoerdere(s student) {', V4 + 's.matrikel++', V4 + 'fmt.Println("in befoerdere:", s.matrikel)', '}', '', 'func main() {', V4 + 'anna := ' + ANNA_LIT, V4 + 'befoerdere(anna)', V4 + 'fmt.Println("in main:", anna.matrikel)', '}'];
+  const BAU_B1 = () => ablauf((S, aus) => {
+    const anna = STUD('Anna', 4711, P_ANNA), s = STUD('Anna', 4711, P_ANNA);
+    S(6, 'Das Programm beginnt mit main.', [R('main')]);
+    S(7, 'main bekommt die Verbund-Variable anna.', [R('main', [V('anna', anna, NEU)])]);
+    S(8, 'main ruft befoerdere auf. Das Argument ist der ganze Verbund anna. Go kopiert alle Felder in den Parameter s: den Namen, die Matrikelnummer und die sechs Punktzahlen. Im Modell steht der Verbund jetzt zweimal da.', [R('main', [V('anna', anna)]), R('befoerdere', [V('s', s, NEU)])], { schild: 'Aufruf' });
+    s.f[1][1] = 4712;
+    S(2, 's.matrikel++ erhöht die Matrikelnummer im Parameter s, also in der Kopie. Der Verbund anna von main bleibt, wie er war.', [R('main', [V('anna', anna)]), R('befoerdere', [V('s', s, { gruen: ['matrikel'] })])], { wartet: [8] });
+    aus.push('in befoerdere: 4712');
+    S(3, 'befoerdere gibt die Matrikelnummer ihrer Kopie aus: 4712.', [R('main', [V('anna', anna)]), R('befoerdere', [V('s', s, { gelb: ['matrikel'] })])], { wartet: [8] });
+    S(4, 'befoerdere ist zu Ende. Im Modell verschwindet ihr Rahmen und mit ihm die Kopie. Die Änderung ist verloren.', [R('main', [V('anna', anna)]), R('befoerdere', [], true)], { wartet: [8], schild: 'zurück zu Zeile 8' });
+    aus.push('in main: 4711');
+    S(9, 'main gibt die Matrikelnummer von anna aus. Sie ist weiter 4711.', [R('main', [V('anna', anna, { gelb: ['matrikel'] })])]);
+    S(10, 'main ist zu Ende. Die Funktion hat ihren Zweck nicht erfüllt, und Go hat nichts gemeldet.', ENDE);
+  });
+  // Schritt 2: befoerdere mit einem Zeiger
+  const ZEILEN_B2 = ['func befoerdere(p *student) {', V4 + 'p.matrikel++', '}', '', 'func main() {', V4 + 'anna := ' + ANNA_LIT, V4 + 'befoerdere(&anna)', V4 + 'fmt.Println("in main:", anna.matrikel)', '}'];
+  const BAU_B2 = () => ablauf((S, aus) => {
+    const anna = STUD('Anna', 4711, P_ANNA);
+    const P = neu => Z('p', 'main.anna', 'anna im Rahmen von main', neu);
+    S(5, 'Das Programm beginnt mit main.', [R('main')]);
+    S(6, 'main bekommt die Verbund-Variable anna.', [R('main', [V('anna', anna, NEU)])]);
+    S(7, 'main ruft befoerdere auf. Das Argument ist &anna, die Adresse des Verbunds. Go kopiert diese eine Adresse in den Parameter p. Im Modell geht ein Pfeil von p zu anna. Den Verbund gibt es nur einmal.', [R('main', [V('anna', anna)]), R('befoerdere', [P(true)])], { schild: 'Aufruf' });
+    anna.f[1][1] = 4712;
+    S(2, 'p.matrikel ist das Feld matrikel des Verbunds, auf den p zeigt. Das ist anna im Rahmen von main. Die Anweisung erhöht ihre Matrikelnummer auf 4712.', [R('main', [V('anna', anna, { gruen: ['matrikel'] })]), R('befoerdere', [P()])], { wartet: [7] });
+    S(3, 'befoerdere ist zu Ende. Im Modell verschwindet ihr Rahmen und mit ihm der Zeiger p. Die Änderung an anna bleibt.', [R('main', [V('anna', anna)]), R('befoerdere', [], true)], { wartet: [7], schild: 'zurück zu Zeile 7' });
+    aus.push('in main: 4712');
+    S(8, 'main gibt die Matrikelnummer von anna aus: 4712. Die Funktion hat den Verbund ihres Aufrufers geändert.', [R('main', [V('anna', anna, { gelb: ['matrikel'] })])]);
+    S(9, 'main ist zu Ende.', ENDE);
+  });
+
+  // Schritt 3: die Adresse eines Literals
+  const ZEILEN_L = ['func main() {', V4 + 'p := &student{name: "Anna", matrikel: 4711}', V4 + 'q := &student{name: "Anna", matrikel: 4711}', V4 + 'fmt.Println(p == q)', V4 + 'fmt.Println(*p == *q)', V4 + 'q.matrikel = 4712', V4 + 'fmt.Println(p.matrikel, q.matrikel)', V4 + 'fmt.Println(*p == *q)', '}'];
+  const BAU_L = () => ablauf((S, aus) => {
+    const v1 = STUD('Anna', 4711, P_NULL), v2 = STUD('Anna', 4711, P_NULL);
+    const O1 = m => V('student, ohne Namen, aus Zeile 2', v1, Object.assign({ id: 'v1', ohne: true }, m || {})), O2 = m => V('student, ohne Namen, aus Zeile 3', v2, Object.assign({ id: 'v2', ohne: true }, m || {}));
+    const P = neu => Z('p', 'ohne.v1', 'dem Verbund aus Zeile 2 im grünen Rahmen', neu), Q = neu => Z('q', 'ohne.v2', 'dem Verbund aus Zeile 3 im grünen Rahmen', neu);
+    S(1, 'Das Programm beginnt mit main.', [R('main')]);
+    S(2, 'Das Literal mit & legt eine neue Verbund-Variable an und liefert ihre Adresse. Die Variable hat keinen Namen, im Modell steht sie im grünen Rahmen. Das Feld punkte nennt das Literal nicht, es bekommt den Null-Wert. p bekommt die Adresse und hat den Typ *student.', [R('main', [P(true)]), OHNE([O1(NEU)])]);
+    S(3, 'Das zweite Literal legt eine zweite Verbund-Variable an, auch wenn es die gleichen Werte nennt. q bekommt ihre Adresse.', [R('main', [P(), Q(true)]), OHNE([O1(), O2(NEU)])]);
+    aus.push('false');
+    S(4, 'p == q vergleicht die zwei Adressen. p und q zeigen auf zwei verschiedene Verbünde, das Ergebnis ist false.', [R('main', [P(), Q()]), OHNE([O1(), O2()])]);
+    aus.push('true');
+    S(5, '*p == *q vergleicht die zwei Verbünde Feld für Feld. Name, Matrikelnummer und Punktzahlen sind gleich, das Ergebnis ist true.', [R('main', [P(), Q()]), OHNE([O1({ gelb: ['name', 'matrikel', 'punkte'] }), O2({ gelb: ['name', 'matrikel', 'punkte'] })])]);
+    v2.f[1][1] = 4712;
+    S(6, 'q.matrikel ist das Feld matrikel des Verbunds, auf den q zeigt. Es bekommt den Wert 4712. Der Verbund, auf den p zeigt, bleibt unverändert.', [R('main', [P(), Q()]), OHNE([O1(), O2({ gruen: ['matrikel'] })])]);
+    aus.push('4711 4712');
+    S(7, 'fmt.Println gibt die zwei Matrikelnummern aus: 4711 und 4712.', [R('main', [P(), Q()]), OHNE([O1({ gelb: ['matrikel'] }), O2({ gelb: ['matrikel'] })])]);
+    aus.push('false');
+    S(8, 'Die zwei Verbünde unterscheiden sich jetzt im Feld matrikel. Der Vergleich *p == *q ergibt false.', [R('main', [P(), Q()]), OHNE([O1({ gelb: ['matrikel'] }), O2({ gelb: ['matrikel'] })])]);
+    S(9, 'main ist zu Ende. Mit p und q verschwinden die letzten Zeiger auf die zwei Verbünde. Sie sind dann unerreichbar, und Go kann ihren Speicherplatz freigeben.', ENDE);
+  });
+
+  // Schritt 4: ein Verbund-Zeiger als Rückgabe
+  const F_NEUER = ['func neuerStudent(name string, matrikel int) *student {', V4 + 'return &student{name: name, matrikel: matrikel}', '}'];
+  const ZEILEN_R = F_NEUER.concat(['', 'func main() {', V4 + 'a := neuerStudent("Anna", 4711)', V4 + 'b := neuerStudent("Ben", 4712)', V4 + 'a.punkte[0] = 18', V4 + 'fmt.Println(a.name, a.punkte[0])', V4 + 'fmt.Println(b.name, b.punkte[0])', '}']);
+  const BAU_R = () => ablauf((S, aus) => {
+    const v1 = STUD('Anna', 4711, P_NULL), v2 = STUD('Ben', 4712, P_NULL);
+    const O1 = m => V('student, ohne Namen, 1. Aufruf', v1, Object.assign({ id: 'v1', ohne: true }, m || {})), O2 = m => V('student, ohne Namen, 2. Aufruf', v2, Object.assign({ id: 'v2', ohne: true }, m || {}));
+    const A = neu => Z('a', 'ohne.v1', 'dem Verbund aus dem ersten Aufruf im grünen Rahmen', neu), B = neu => Z('b', 'ohne.v2', 'dem Verbund aus dem zweiten Aufruf im grünen Rahmen', neu);
+    const F = (name, mat, neu) => R('neuerStudent', [V('name', '"' + name + '"', { neu: neu }), V('matrikel', mat, { neu: neu })]);
+    S(5, 'Das Programm beginnt mit main.', [R('main')]);
+    S(6, 'Rechts vom := steht der Aufruf neuerStudent("Anna", 4711). Bevor a einen Wert bekommen kann, muss die Funktion laufen. Im Modell entsteht ihr Rahmen mit den Parametern name und matrikel.', [R('main'), F('Anna', 4711, true)], { schild: 'Aufruf' });
+    S(2, 'Das Literal mit & legt einen Verbund ohne Namen an und füllt name und matrikel mit den Werten der Parameter. Die return-Anweisung liefert seine Adresse zurück und beendet die Funktion.', [R('main'), OHNE([O1(NEU)]), F('Anna', 4711, false)], { wartet: [6], rueck: 'die Adresse des neuen Verbunds', schild: 'zurück zu Zeile 6' });
+    S(6, 'Der Aufruf hat als Wert die Adresse. a bekommt sie und hat den Typ *student. Der Rahmen von neuerStudent ist verschwunden, der Verbund bleibt.', [R('main', [A(true)]), OHNE([O1()])]);
+    S(7, 'main ruft neuerStudent ein zweites Mal auf, jetzt mit "Ben" und 4712.', [R('main', [A()]), OHNE([O1()]), F('Ben', 4712, true)], { schild: 'Aufruf' });
+    S(2, 'Die Zeile läuft noch einmal und legt einen zweiten Verbund an. Mit dem Verbund aus dem ersten Aufruf hat er nichts zu tun.', [R('main', [A()]), OHNE([O1(), O2(NEU)]), F('Ben', 4712, false)], { wartet: [7], rueck: 'die Adresse des neuen Verbunds', schild: 'zurück zu Zeile 7' });
+    S(7, 'b bekommt die Adresse des zweiten Verbunds. a und b zeigen auf zwei verschiedene Verbünde.', [R('main', [A(), B(true)]), OHNE([O1(), O2()])]);
+    v1.f[2][1][0] = 18;
+    S(8, 'a.punkte[0] ist das Element mit dem Index 0 im Feld punkte des Verbunds, auf den a zeigt. Es bekommt den Wert 18. Der Verbund von Ben bleibt unverändert.', [R('main', [A(), B()]), OHNE([O1({ gruen: ['punkte.0'] }), O2()])]);
+    aus.push('Anna 18');
+    S(9, 'fmt.Println liest über a den Namen und die erste Punktzahl: Anna 18.', [R('main', [A(), B()]), OHNE([O1({ gelb: ['name', 'punkte.0'] }), O2()])]);
+    aus.push('Ben 0');
+    S(10, 'fmt.Println liest über b den Namen und die erste Punktzahl: Ben 0. Die Punktzahl hat noch den Null-Wert.', [R('main', [A(), B()]), OHNE([O1(), O2({ gelb: ['name', 'punkte.0'] })])]);
+    S(11, 'main ist zu Ende.', ENDE);
+  });
+
+  const ABL = {
+    z: { programme: [{ name: 's und p', zeilen: ZEILEN_Z, bau: BAU_Z }], p: 0, k: 0 },
+    b: { programme: [{ name: 'befoerdere mit Kopie', zeilen: ZEILEN_B1, bau: BAU_B1 }, { name: 'befoerdere mit Zeiger', zeilen: ZEILEN_B2, bau: BAU_B2 }], p: 0, k: 0 },
+    l: { programme: [{ name: 'zwei Literale', zeilen: ZEILEN_L, bau: BAU_L }], p: 0, k: 0 },
+    r: { programme: [{ name: 'neuerStudent', zeilen: ZEILEN_R, bau: BAU_R }], p: 0, k: 0 }
+  };
+  const schritte = P => P.s || (P.s = P.bau());
+  // Ein Wert als HTML. pfad ist der Weg zum Wert, v die Variable mit ihren Markierungen.
+  const farbe = (v, pfad) => v.gruen.indexOf(pfad) >= 0 ? ' neu' : v.gelb.indexOf(pfad) >= 0 ? ' dran' : '';
+  function wertHtml(w, pfad, v) {
+    if (Array.isArray(w)) return '<div class="reihe">' + w.map((x, i) => {
+      const p = pfad === '' ? String(i) : pfad + '.' + i;
+      return '<div class="element' + farbe(v, p) + '"><span class="index">' + i + '</span><div class="wert">' + wertHtml(x, p, v) + '</div></div>';
+    }).join('') + '</div>';
+    if (istVerbund(w)) return '<div class="verbund">' + w.f.map(q => {
+      const p = pfad === '' ? q[0] : pfad + '.' + q[0];
+      return '<div class="vfeld' + farbe(v, p) + '"><span class="fname">' + esc(q[0]) + '</span><span class="fwert">' + wertHtml(q[1], p, v) + '</span></div>';
+    }).join('') + '</div>';
+    return esc(w);
+  }
+  function variableHtml(v, rahmen) {
+    const kennung = esc(rahmen + '.' + (v.id || v.n));
+    if (v.ziel) return '<div class="variable"><div class="kasten zeiger' + (v.neu ? ' neu' : '') + '" data-var="' + kennung + '" data-ziel="' + esc(v.ziel) + '"><span>' + esc(v.n) + '</span><b>' + esc(v.w) + '</b></div></div>';
+    if (typeof v.w === 'object') return '<div class="variable' + (v.neu ? ' frisch' : '') + (v.ohne ? ' oben' : '') + '"><span class="name' + (v.ohne ? ' ohne' : '') + '">' + esc(v.n) + '</span><div class="ziel" data-var="' + kennung + '">' + wertHtml(v.w, '', v) + '</div></div>';
+    return '<div class="variable"><div class="kasten' + (v.neu ? ' neu' : '') + '" data-var="' + kennung + '"><span>' + esc(v.n) + '</span><b>' + esc(v.w) + '</b></div></div>';
+  }
+  function rahmenHtml(r) {
+    const vars = '<div class="vars">' + r.vars.map(v => variableHtml(v, r.name)).join('') + '</div>';
+    if (r.name === 'ohne') return '<div class="rahmen ohne"><h4>Variablen ohne gültigen Namen</h4>' + vars + '</div>';
+    return '<div class="rahmen' + (r.weg ? ' weg' : '') + '"><h4>Funktion <code>' + esc(r.name) + '</code>' + (r.weg ? ', beendet' : '') + '</h4>' +
+      (r.vars.length ? vars : '<span class="leer">' + (r.weg ? 'Ihre Variablen gibt es nicht mehr.' : 'noch keine Variablen') + '</span>') + '</div>';
+  }
+  // Die Pfeile: von jedem Zeiger mit Ziel zu seiner Variable. Die Maße kommen aus dem Browser, deshalb zeichnet die Seite sie nach jedem Schritt,
+  // nach dem Wechsel des Reiters und nach einer Änderung der Fensterbreite neu. In einem versteckten Reiter sind alle Maße 0.
+  function zeichnePfeile(id) {
+    const bild = el(id + '-bild'), svg = el(id + '-pfeile'), f = svg.parentNode.getBoundingClientRect();
+    let h = '';
+    if (f.width > 0) {
+      bild.querySelectorAll('[data-ziel]').forEach(q => {
+        const z = bild.querySelector('[data-var="' + q.dataset.ziel + '"]');
+        if (!z) return;
+        const a = q.getBoundingClientRect(), b = z.getBoundingClientRect();
+        const ay = a.top + a.height / 2 - f.top, by = b.top + b.height / 2 - f.top;
+        const ueber = Math.min(a.right, b.right) - Math.max(a.left, b.left);        // liegen die zwei Kästen übereinander?
+        let d;
+        if (ueber > 20) {                                                           // übereinander: Bogen rechts an beiden vorbei
+          const x1 = a.right - f.left, x2 = b.right - f.left + 3, xb = Math.max(x1, x2) + 26;
+          d = 'M' + x1 + ',' + ay + ' C' + xb + ',' + ay + ' ' + xb + ',' + by + ' ' + x2 + ',' + by;
+        } else if (a.left > b.right) {                                              // der Zeiger steht rechts von seinem Ziel
+          const x1 = a.left - f.left, x2 = b.right - f.left + 3, m = (x1 - x2) / 2;
+          d = 'M' + x1 + ',' + ay + ' C' + (x1 - m) + ',' + ay + ' ' + (x2 + m) + ',' + by + ' ' + x2 + ',' + by;
+        } else {                                                                    // der Zeiger steht links von seinem Ziel
+          const x1 = a.right - f.left, x2 = b.left - f.left - 3, m = (x2 - x1) / 2;
+          d = 'M' + x1 + ',' + ay + ' C' + (x1 + m) + ',' + ay + ' ' + (x2 - m) + ',' + by + ' ' + x2 + ',' + by;
+        }
+        h += '<path class="linie" d="' + d + '" marker-end="url(#' + id + '-spitze)"/>';
+      });
+    }
+    svg.innerHTML = h ? '<defs><marker id="' + id + '-spitze" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b45309"/></marker></defs>' + h : '';
+  }
+  function zeigeAblauf(id) {
+    const A = ABL[id], P = A.programme[A.p], s = schritte(P), e = s[A.k];
+    const war = s.slice(0, A.k).map(x => x.z);
+    if (el(id + '-wahl')) el(id + '-wahl').innerHTML = A.programme.map((q, i) => '<button type="button" class="wahl' + (i === A.p ? ' gewaehlt' : '') + '" data-abl="' + id + '" data-programm="' + i + '">' + esc(q.name) + '</button>').join('');
+    el(id + '-programm').innerHTML = liste(P.zeilen.map((t, i) => {
+      const hier = i + 1 === e.z;
+      return { html: esc(t) + (hier && e.schild ? '<span class="marke offen">' + esc(e.schild) + '</span>' : ''),
+        k: hier ? 'aktuell' : e.wartet.indexOf(i + 1) >= 0 ? 'wartet' : war.indexOf(i + 1) >= 0 ? 'war' : '' };
+    }));
+    el(id + '-bild').innerHTML = e.r.map(rahmenHtml).join('');
+    if (el(id + '-rueck')) el(id + '-rueck').innerHTML = e.rueck ? '<div class="rueckgabe"><span>Rückgabe</span>' + esc(e.rueck) + '</div>' : '';
+    el(id + '-text').innerHTML = '<p><strong>Zeile ' + e.z + ':</strong> ' + esc(e.t) + '</p>';
+    el(id + '-ausgabe').textContent = e.a;
+    el(id + '-weiter').disabled = A.k === s.length - 1;
+    el(id + '-zurueck').disabled = A.k === 0;
+    zeichnePfeile(id);
+  }
+  function tuAblauf(id, was) {
+    const A = ABL[id], n = schritte(A.programme[A.p]).length;
+    if (was === 'weiter' && A.k < n - 1) A.k++;
+    else if (was === 'zurueck' && A.k > 0) A.k--;
+    else if (was === 'vorn') A.k = 0;
+    zeigeAblauf(id);
+  }
+  // Ein Wert in einer Zeile, für das Sprachmodell: ein Array wie bei fmt.Println, ein Verbund mit Feldnamen
+  const wertZeile = w => Array.isArray(w) ? '[' + w.map(wertZeile).join(' ') + ']' : istVerbund(w) ? '{' + w.f.map(q => q[0] + ': ' + wertZeile(q[1])).join(', ') + '}' : String(w);
+  const pfadText = p => p.split('.').map(t => /^[0-9]+$/.test(t) ? '[' + t + ']' : '.' + t).join('');
+  const variableText = v => (v.ohne ? 'Kasten „' + v.n + '“' : v.n) + ' = ' + (v.ziel ? 'Adresse (Zeiger, im Modell ein Pfeil zu ' + v.zt + ')' : wertZeile(v.w)) + (v.neu ? ' (gelb, eben entstanden)' : '') +
+    (v.gruen.length ? ' (grün markiert, eben geändert: ' + v.gruen.map(pfadText).join(', ') + ')' : '') + (v.gelb.length ? ' (gelb markiert, eben gelesen: ' + v.gelb.map(pfadText).join(', ') + ')' : '');
+  const nummeriert = zeilen => zeilen.map((t, i) => (i + 1) + ': ' + t.trim()).filter(t => !/^[0-9]+: $/.test(t)).join(' | ');
+  function ablaufStand(id) {
+    const A = ABL[id], P = A.programme[A.p], s = schritte(P), e = s[A.k], ende = s[s.length - 1];
+    return [A.programme.length > 1 ? 'Gewählt ist das Programm „' + P.name + '“. Wählbar sind nur die Programme ' + A.programme.map(q => '„' + q.name + '“').join(', ') + '.' : 'Die Demo zeigt ein einziges Programm.',
+      'Das Programm hat diese Zeilen, ohne package, import und die Deklaration des Typs student: ' + nummeriert(P.zeilen),
+      'Der Lauf steht bei Zeile ' + e.z + ', auf der Seite gelb markiert. Das ist Schritt ' + (A.k + 1) + ' von ' + s.length + ' dieses Programms.' + (e.schild ? ' Hinter der Zeile steht das Schild „' + e.schild + '“.' : '') +
+        (e.wartet.length ? ' Mit einem blauen Strich markiert ist Zeile ' + e.wartet.join(', ') + ': Dort wartet main auf das Ende des Aufrufs.' : ''),
+      'Zu diesem Schritt sagt die Seite: ' + e.t,
+      'Die Rahmen des Modells: ' + e.r.map(r => r.name === 'ohne' ? 'grüner Rahmen „Variablen ohne gültigen Namen“ mit ' + r.vars.map(variableText).join(' ; ')
+        : r.weg ? 'Funktion ' + r.name + ', gestrichelt, eben beendet, ohne Variablen' : 'Funktion ' + r.name + (r.vars.length ? ' mit ' + r.vars.map(variableText).join(' ; ') : ' ohne Variablen')).join(' ;; ') + '.',
+      'Ein Verbund steht als Kasten mit einer Zeile je Feld da, das Feld punkte als Reihe von sechs Kästen mit dem Index darüber. Adressen als Zahlen zeigt die Demo nicht. Im Kasten eines Zeigers steht „Adresse“, und ein orangefarbener Pfeil führt zu seinem Ziel.',
+      e.rueck ? 'Der Kasten „Rückgabe“ zeigt: ' + e.rueck + '.' : 'Ein Kasten „Rückgabe“ ist nicht zu sehen.',
+      e.a ? 'Die Ausgabe zeigt: ' + e.a.split(NL).join(' ; ') + '.' : 'Die Ausgabe ist noch leer.',
+      A.k === s.length - 1 ? 'Der Lauf ist zu Ende.' : 'Der Lauf ist noch nicht zu Ende. Am Ende gibt das Programm aus: ' + ende.a.split(NL).join(' ; ') + '.',
+      'Die Programme lassen sich hier nicht ändern. Handgriffe: ' + (A.programme.length > 1 ? 'ein Programm wählen, ' : '') + '„Nächster Schritt“, „Einen Schritt zurück“, „Von vorn“.'];
+  }
+
+  // ---------- Schritt 5: ein Programm wählen ----------
+  // Ein Eintrag: knopf, zeilen des Programms, marke gelbe Zeile, felder [was, wie, rot], text.
+  // Ausgaben und Meldungen aus Läufen mit Go 1.26.10. Die Seite zeigt Meldungen ohne Zeilen- und Spaltennummer und vom Abbruch nur die erste Zeile.
+  const F_BEF = ['func befoerdere(p *student) {', V4 + 'p.matrikel++', '}', ''];
+  const FALLEN = [
+    { knopf: 'Feld-Zugriff über nil', zeilen: ['func main() {', V4 + 'var p *student', V4 + 'fmt.Println(p.name)', '}'], marke: 3,
+      felder: [['Meldung des Compilers', 'keine, Go übersetzt das Programm'], ['Abbruch zur Laufzeit', 'panic: runtime error: invalid memory address or nil pointer dereference', true]],
+      text: 'p hat keinen Anfangswert und deshalb den Null-Wert nil. Der Zeiger zeigt auf keinen Verbund. p.name will dem Zeiger folgen, und das Programm bricht ab. Mit p := &student{name: "Anna"} zeigt p auf einen Verbund, und das Programm gibt Anna aus.' },
+    { knopf: '& vergessen', zeilen: F_BEF.concat(['func main() {', V4 + 'anna := student{name: "Anna", matrikel: 4711}', V4 + 'befoerdere(anna)', V4 + 'fmt.Println(anna.matrikel)', '}']), marke: 7,
+      felder: [['Meldung des Compilers', 'cannot use anna (variable of struct type student) as *student value in argument to befoerdere', true]],
+      text: 'Der Parameter hat den Typ *student, das Argument anna hat den Typ student. Go übersetzt das Programm nicht. Richtig ist befoerdere(&anna).' },
+    { knopf: 'Kopie geändert', zeilen: F_BEF.concat(['func main() {', V4 + 'anna := student{name: "Anna", matrikel: 4711}', V4 + 'kopie := anna', V4 + 'befoerdere(&kopie)', V4 + 'fmt.Println(anna.matrikel)', '}']), marke: 8,
+      felder: [['Meldung des Compilers', 'keine, Go übersetzt das Programm'], ['Ausgabe', '4711'], ['Gemeint war', '4712']],
+      text: 'kopie := anna legt einen zweiten Verbund an. befoerdere bekommt die Adresse der Kopie und erhöht deren Matrikelnummer. anna bleibt unverändert. Go meldet nichts, denn das Programm ist gültig. Richtig ist befoerdere(&anna).' }
+  ];
+  const WAHL = { x: { liste: FALLEN, i: 0 } };
+  function zeigeWahl(id) {
+    const W = WAHL[id], x = W.liste[W.i];
+    el(id + '-knoepfe').innerHTML = W.liste.map((y, i) => '<button type="button" class="wahl' + (i === W.i ? ' gewaehlt' : '') + '" data-wahl="' + id + '" data-nr="' + i + '">' + esc(y.knopf) + '</button>').join('');
+    el(id + '-programm').innerHTML = schlicht(x.zeilen, x.marke);
+    el(id + '-feld').innerHTML = x.felder.map(f => '<span class="was">' + esc(f[0]) + '</span><span class="wie' + (f[2] ? ' fehler' : '') + '">' + esc(f[1]) + '</span>').join('');
+    el(id + '-text').innerHTML = '<p>' + esc(x.text) + '</p>';
+  }
+  function wahlStand(id, wort) {
+    const W = WAHL[id], x = W.liste[W.i];
+    return ['Gewählt ist ' + wort + ' „' + x.knopf + '“. Die Zeilen des Programms: ' + nummeriert(x.zeilen) + '. Gelb markiert ist Zeile ' + x.marke + '.',
+      x.felder.map(f => f[0] + ': ' + f[1]).join('. ') + '.',
+      'Dazu sagt die Seite: ' + x.text,
+      'Wählbar sind nur ' + W.liste.map(y => '„' + y.knopf + '“').join(', ') + '. Ein Eingabefeld gibt es nicht.'];
+  }
 
   // ---------- Reiter ----------
-  // Jeder Schritt hat eine eigene Adresse, zum Beispiel …html#zeiger
-  const ANKER = ['worum', 'zeiger', 'speicher', 'literal', 'argument', 'kurstext'];
-  const SCHRITTE = ['Worum es geht', 'Schritt 1: Feld-Zugriff über einen Zeiger', 'Schritt 2: Der Zeiger im Speicher', 'Schritt 3: Die Adresse eines Verbund-Literals', 'Schritt 4: Ein Literal als Argument', 'Schritt 5: Bezug zum Kurstext'];
-  let stufe = 0;
-  let angemeldet = false;   // der Kurslotse kennt die Seite erst nach Kurslotse.einrichten
-  const melde = gewechselt => { if (angemeldet) { if (gewechselt) Kurslotse.schrittGewechselt(); else Kurslotse.standGeaendert(); } };
+  // Jede Stufe hat eine eigene Adresse, zum Beispiel …interaktiv.html#parameter
+  const ANKER = ['stand', 'worum', 'zugriff', 'parameter', 'literal', 'rueckgabe', 'fallstricke', 'quiz', 'ausprobieren', 'kurstext'];
+  const ALTE_ANKER = { zeiger: 2, speicher: 2, argument: 4 };          // Reiter der früheren Lektion
+  const LAUF = { 2: 'z', 3: 'b', 4: 'l', 5: 'r' }, WAEHLEN = { 6: ['x', 'das Programm'] };
+  let aktuell = 0;                                                     // Nummer der sichtbaren Stufe
   function zeigeStufe(nummer, nachOben) {
-    const gewechselt = nummer !== stufe;
-    stufe = nummer;
+    const gewechselt = nummer !== aktuell;
+    aktuell = nummer;
+    if (gewechselt) Kurslotse.schrittGewechselt();                     // die Antworten gehören zum Schritt davor
     document.querySelectorAll('.stufe').forEach(s => s.classList.toggle('active', s.id === 'stufe-' + nummer));
-    document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', Number(t.dataset.stufe) === nummer));
-    if (gewechselt) melde(true);   // die Antworten gehören zum Schritt davor
-    if (nachOben) { history.replaceState(null, '', '#' + ANKER[nummer]); (function () { const r = document.querySelector('.tabs'); if (r && r.getBoundingClientRect().top < 0) r.scrollIntoView({ behavior: 'smooth', block: 'start' }); })(); }
-  }
-  const stufeAusAdresse = () => Math.max(0, ANKER.indexOf(location.hash.slice(1)));
-  document.querySelectorAll('[data-stufe], [data-gehe]').forEach(k => k.addEventListener('click', () => zeigeStufe(Number(k.dataset.stufe !== undefined ? k.dataset.stufe : k.dataset.gehe), true)));
-  window.addEventListener('hashchange', () => zeigeStufe(stufeAusAdresse(), false));
-
-  // ---------- Ein Programm Anweisung für Anweisung ----------
-  // lauf: Liste von Zuständen. Ein Zustand: z (Nummer der Zeile), satz, rahmen, aus (Ausgabe bis hierher).
-  // rahmen: Liste von { name, weg, vars }. vars: Liste von { n (Name), w (Wert oder Array), neu, m (hervorgehobene Indizes) }.
-  // Ein Verbund als Wert: { f: [[Feldname, Wert], …] }. FELDER(namen, werte) baut ihn.
-  const istVerbund = w => w !== null && typeof w === 'object' && !Array.isArray(w) && w.f;
-  const FELDER = (namen, werte) => ({ f: namen.map((n, i) => [n, werte[i]]) });
-  function wertText(v) { return Array.isArray(v.w) ? goArray(v.w) : istVerbund(v.w) ? '{' + v.w.f.map(p => p[0] + ': ' + p[1]).join(', ') + '}' : String(v.w); }
-  function rahmenText(rahmen) {
-    return rahmen.map(r => (r.weg ? 'Die Funktion ' + r.name + ' ist beendet, ihr Rahmen ist gestrichelt' :
-      (r.titel ? r.titel : 'Funktion ' + r.name) + ': ' + (r.vars.length ? r.vars.map(v => v.n + ' = ' + wertText(v) + (v.tot ? ' (unerreichbar)' : '')).join(', ') : 'keine Variable'))).join('. ') + '.';
-  }
-  function ablauf(kurz, zeilen, lauf, anfang) {
-    const D = { stand: 0, lauf: lauf, zeilen: zeilen, anfang: anfang };
-    function zeichne() {
-      const z = D.stand ? lauf[D.stand - 1] : null;
-      el(kurz + '-programm').innerHTML = zeilen.map((t, k) => '<li class="' + (z && k + 1 === z.z ? 'aktuell' : '') + '"><span class="nr">' + (k + 1) + '</span>' + esc(t) + '</li>').join('');
-      el(kurz + '-bild').innerHTML = (z ? z.rahmen : [{ name: 'main', vars: [] }]).map(r =>
-        '<div class="rahmen' + (r.weg ? ' weg' : '') + (r.titel ? ' frei' : '') + '"><h4>' + (r.titel ? esc(r.titel) : 'Funktion ' + c(r.name) + (r.weg ? ', beendet' : '')) + '</h4>' +
-        (r.vars.length ? r.vars.map(v => '<div class="kasten' + (v.neu ? ' neu' : '') + (v.tot ? ' tot' : '') + '"><span>' + esc(v.n) + '</span>' +
-          (istVerbund(v.w) ? '<span class="verbund">' + v.w.f.map((p, i) => '<span class="' + (v.m && v.m.indexOf(i) >= 0 ? 'm' : '') + '"><i>' + esc(p[0]) + '</i><b>' + esc(p[1]) + '</b></span>').join('') + '</span>' :
-          Array.isArray(v.w) ? '<span class="feld">' + v.w.map((w, i) => '<span class="' + (v.m && v.m.indexOf(i) >= 0 ? 'm' : '') + '">' + w + '</span>').join('') + '</span>' : '<strong>' + esc(v.w) + '</strong>') + '</div>').join('') :
-          '<div class="leer">' + (r.weg ? 'Ihre Bezeichner gelten nicht mehr.' : r.titel ? 'keine Variable' : 'noch keine Variable') + '</div>') + '</div>').join('');
-      if (el(kurz + '-ausgabe')) el(kurz + '-ausgabe').textContent = z ? z.aus : '';
-      el(kurz + '-urteil').innerHTML = '<p>' + esc(z ? z.satz : anfang) + '</p>' + (D.stand === lauf.length ? '<p>Das Programm ist zu Ende.</p>' : '');
-      el(kurz + '-weiter').disabled = D.stand === lauf.length;
-      el(kurz + '-zurueck').disabled = D.stand === 0;
-      melde(false);
+    document.querySelectorAll('.tab').forEach(k => k.classList.toggle('active', Number(k.dataset.stufe) === nummer));
+    if (LAUF[nummer]) zeichnePfeile(LAUF[nummer]);                     // erst jetzt hat die Stufe Maße
+    if (nachOben) {
+      history.replaceState(null, '', '#' + ANKER[nummer]);
+      (function () { const r = document.querySelector('.tabs'); if (r && r.getBoundingClientRect().top < 0) r.scrollIntoView({ behavior: 'smooth', block: 'start' }); })();
     }
-    el(kurz + '-weiter').addEventListener('click', () => { if (D.stand < lauf.length) { D.stand++; zeichne(); } });
-    el(kurz + '-zurueck').addEventListener('click', () => { if (D.stand > 0) { D.stand--; zeichne(); } });
-    el(kurz + '-vorn').addEventListener('click', () => { D.stand = 0; zeichne(); });
-    D.zeichne = zeichne;
-    return D;
   }
-  function standAblauf(D) {
-    const z = D.stand ? D.lauf[D.stand - 1] : null;
-    return [
-      z ? 'Ausgeführt sind ' + D.stand + ' von ' + D.lauf.length + ' Schritten der Demo. Hervorgehoben ist Zeile ' + z.z + ': ' + D.zeilen[z.z - 1].trim() : 'Noch ist keine Anweisung der Demo ausgeführt.',
-      'Die Seite sagt dazu: ' + (z ? z.satz : D.anfang),
-      z ? 'Die Rahmen mit den Variablen: ' + rahmenText(z.rahmen) : 'Zu sehen ist ein leerer Rahmen für die Funktion main.',
-      z && z.aus ? 'Die Ausgabe bisher: ' + z.aus.split(NL).join(' | ') : 'Ausgegeben ist noch nichts.',
-      D.stand === D.lauf.length ? 'Das Programm ist zu Ende.' : 'Als Nächstes folgt: ' + D.zeilen[D.lauf[D.stand].z - 1].trim(),
-      'Handgriffe: „nächste Anweisung“, „eine Anweisung zurück“, „von vorn“. Das Programm und seine Werte lassen sich nicht ändern.'
-    ];
+  function stufeAusAdresse() {
+    const a = location.hash.slice(1);
+    return ALTE_ANKER[a] !== undefined ? ALTE_ANKER[a] : Math.max(0, ANKER.indexOf(a));
   }
-  // Ein Knopf mit data-kopiere legt den Text eines Programms in die Zwischenablage
-  document.querySelectorAll('[data-kopiere]').forEach(k => k.addEventListener('click', () => {
-    navigator.clipboard.writeText(el(k.dataset.kopiere).textContent).then(() => { k.textContent = 'Kopiert'; setTimeout(() => { k.textContent = 'Programm kopieren'; }, 1500); });
-  }));
-  // ---------- Eine Auswahl fester Zeilen ----------
-  // liste: Einträge mit code, aus (Ausgabe oder Meldung), fehler, laufzeit, satz. Die Knöpfe stehen in kurz-wahl,
-  // die Ausgabe in kurz-ausgabe, der Satz in kurz-urteil.
-  function wahl(kurz, liste, mitNummer) {
-    const W = { i: 0, liste: liste };
-    W.zeichne = function () {
-      el(kurz + '-wahl').innerHTML = liste.map((x, k) => '<button type="button" class="code' + (k === W.i ? ' gewaehlt' : '') + '" data-i="' + k + '">' + (mitNummer ? (k + 1) + '  ' : '') + esc(x.code) + '</button>').join('');
-      const x = liste[W.i];
-      if (el(kurz + '-ausgabe')) el(kurz + '-ausgabe').textContent = x.aus || '';
-      el(kurz + '-urteil').className = 'auskunft' + (x.fehler ? ' fehler' : '');
-      el(kurz + '-urteil').innerHTML = (x.fehler ? '<p>' + (x.laufzeit ? 'Go übersetzt die Zeile, das Programm bricht aber ab.' : 'Go übersetzt die Zeile nicht.') + '</p>' : '') + '<p>' + esc(x.satz) + '</p>';
-      melde(false);
-    };
-    el(kurz + '-wahl').addEventListener('click', ev => { const k = ev.target.closest('button'); if (k) { W.i = Number(k.dataset.i); W.zeichne(); } });
-    return W;
+  window.addEventListener('hashchange', () => zeigeStufe(stufeAusAdresse(), false));
+  window.addEventListener('resize', () => { if (LAUF[aktuell]) zeichnePfeile(LAUF[aktuell]); });
+  window.addEventListener('load', () => { if (LAUF[aktuell]) zeichnePfeile(LAUF[aktuell]); });
+
+  // ---------- Bedienung ----------
+  document.addEventListener('click', ev => {
+    const t = ev.target;
+    let k;
+    if ((k = t.closest('[data-stufe], [data-gehe]'))) {
+      zeigeStufe(Number(k.dataset.stufe !== undefined ? k.dataset.stufe : k.dataset.gehe), true);
+      return;
+    }
+    if ((k = t.closest('[data-abl]'))) {
+      const id = k.dataset.abl;
+      if (k.dataset.programm !== undefined) { ABL[id].p = Number(k.dataset.programm); ABL[id].k = 0; zeigeAblauf(id); }
+      else tuAblauf(id, k.dataset.tu);
+    }
+    else if ((k = t.closest('[data-wahl]'))) { WAHL[k.dataset.wahl].i = Number(k.dataset.nr); zeigeWahl(k.dataset.wahl); }
+    else return;
+    Kurslotse.standGeaendert();
+  });
+
+  // ---------- Schritt 7: selbst ausprobieren ----------
+  // Eingerückt mit einem Tabulator wie im Editor. Was Go 1.26.10 meldet oder ausgibt.
+  const GO = zeilen => 'package main' + NL + NL + 'import "fmt"' + NL + NL + zeilen.map(z => z.replace(/^( {4})+/, m => TAB.repeat(m.length / 4)) + NL).join('');
+  const F_BONUS = ['func bonus(p *student, aufgabe int) {', V4 + 'p.punkte[aufgabe] += 2', '}'];
+  const KURS_LIT = [V4 + 'kurs := [3]student{', V4 + V4 + ELEMENT('Anna', 4711, P_ANNA), V4 + V4 + ELEMENT('Ben', 4712, P_BEN), V4 + V4 + ELEMENT('Cem', 4713, P_CEM), V4 + '}'];
+  const AUSGEBEN = [V4 + 'for _, s := range kurs {', V4 + V4 + 'fmt.Println(s.name, s.punkte)', V4 + '}', '}'];
+  const probe = Ausprobieren.einrichten({
+    ziel: el('werkstatt'),
+    reiter: document.querySelector('.tab[data-stufe="8"]'),
+    fassungen: [
+      { name: 'Bonus für alle', code: GO(TYP.concat([''], F_BONUS, ['', 'func main() {'], KURS_LIT, [V4 + 'for i := range kurs {', V4 + V4 + 'bonus(&kurs[i], 2)', V4 + '}'], AUSGEBEN)),
+        ergebnis: { ausgabe: ['Anna ' + goArray([18, 25, 11, 30, 22, 14]), 'Ben ' + goArray([20, 17, 30, 12, 26, 19]), 'Cem ' + goArray([11, 30, 26, 27, 8, 21])].join(NL) + NL } },
+      { name: 'Gerüst: Der Bonus kommt nicht an', code: GO(TYP.concat([''], F_BONUS, ['', 'func main() {'], KURS_LIT, [V4 + 'for _, s := range kurs {', V4 + V4 + 'bonus(&s, 2)', V4 + '}'], AUSGEBEN)),
+        ergebnis: { ausgabe: ['Anna ' + goArray(P_ANNA), 'Ben ' + goArray(P_BEN), 'Cem ' + goArray(P_CEM)].join(NL) + NL } },
+      { name: 'befoerdere mit Kopie', code: GO(TYP.concat([''], ZEILEN_B1)), ergebnis: { ausgabe: ['in befoerdere: 4712', 'in main: 4711'].join(NL) + NL } },
+      { name: 'Neue Studenten', code: GO(TYP.concat([''], ZEILEN_R)), ergebnis: { ausgabe: ['Anna 18', 'Ben 0'].join(NL) + NL } },
+      { name: 'Feld-Zugriff über nil', code: GO(TYP.concat([''], FALLEN[0].zeilen)), ergebnis: { ausgabe: '', abbruch: 'panic: runtime error: invalid memory address or nil pointer dereference' } }
+    ],
+    beiAenderung: () => { if (aktuell === 8) Kurslotse.standGeaendert(); }
+  });
+
+  // ---------- Schritt 6: Quiz ----------
+  // f: Frage, c: Code zur Frage, a: Antworten, r: Index der richtigen Antwort, l: Begründung. Ausgaben aus Läufen mit Go 1.26.10.
+  const FRAGEN = [
+    { f: 'Was gibt das Programm aus?', c: 'b := buch{titel: "Go", jahr: 2020, seiten: 300}' + NL + 'p := &b' + NL + 'p.seiten += 20' + NL + 'fmt.Println(b.seiten)', a: ['300', '320', '20', 'Go übersetzt das Programm nicht.'], r: 1,
+      l: 'p zeigt auf b. p.seiten ist deshalb das Feld seiten von b, und die Anweisung erhöht es von 300 auf 320.' },
+    { f: 'p hat den Typ *buch. Welcher Ausdruck bedeutet das Gleiche wie p.jahr?', a: ['*p.jahr', '(*p).jahr', '&p.jahr', '*(p.jahr)'], r: 1,
+      l: 'p.jahr ist die kurze Schreibweise für (*p).jahr: erst vom Zeiger zum Verbund, dann zum Feld. Ohne Klammern bindet der Punkt stärker als der Stern, *p.jahr bedeutet deshalb *(p.jahr).' },
+    { f: 'Was gibt das Programm aus?', c: 'func altere(b buch) {' + NL + V4 + 'b.jahr = 1999' + NL + '}' + NL + NL + 'func main() {' + NL + V4 + 'x := buch{titel: "Go", jahr: 2020, seiten: 300}' + NL + V4 + 'altere(x)' + NL + V4 + 'fmt.Println(x.jahr)' + NL + '}', a: ['1999', '2020', '0', 'Go übersetzt das Programm nicht.'], r: 1,
+      l: 'Der Parameter b hat den Typ buch und ist eine Kopie von x. Die Funktion ändert das Jahr in ihrer Kopie. x.jahr bleibt 2020.' },
+    { f: 'Was gibt das Programm aus?', c: 'r := &buch{titel: "Go"}' + NL + 'q := r' + NL + 'q.titel = "Rust"' + NL + 'fmt.Println(r.titel, r == q)', a: ['Go true', 'Go false', 'Rust true', 'Rust false'], r: 2,
+      l: 'q := r kopiert die Adresse und nicht den Verbund. r und q zeigen auf denselben Verbund. Die Zuweisung über q ändert ihn, und r.titel liefert Rust. Der Vergleich der zwei Adressen ergibt true.' },
+    { f: 'Was gibt das Programm aus?', c: 'func neuesBuch(titel string) *buch {' + NL + V4 + 'return &buch{titel: titel}' + NL + '}' + NL + NL + 'func main() {' + NL + V4 + 'a := neuesBuch("A")' + NL + V4 + 'c := neuesBuch("A")' + NL + V4 + 'fmt.Println(a == c, *a == *c)' + NL + '}', a: ['true true', 'true false', 'false true', 'false false'], r: 2,
+      l: 'Jeder Aufruf legt einen neuen Verbund an. a und c enthalten zwei verschiedene Adressen, a == c ergibt false. Die zwei Verbünde haben in allen Feldern die gleichen Werte, *a == *c ergibt true.' }
+  ];
+  const Q = { wahl: [] };
+  function zeichneQuiz() {
+    el('quiz').innerHTML = FRAGEN.map((q, i) => {
+      const w = Q.wahl[i];
+      return '<div class="qfrage"><h3>Frage ' + (i + 1) + ': ' + esc(q.f) + '</h3>' + (q.c ? '<pre>' + esc(q.c) + '</pre>' : '') + '<div class="qwahl">' +
+        q.a.map((t, k) => '<button type="button" data-frage="' + i + '" data-antwort="' + k + '" class="' + (w === undefined ? '' : k === q.r ? 'richtig' : k === w ? 'falsch' : '') + '"' + (w === undefined ? '' : ' disabled') + '>' + 'ABCD'[k] + ') ' + esc(t) + '</button>').join('') + '</div>' +
+        (w === undefined ? '' : '<div class="qloesung">' + (w === q.r ? 'Richtig. ' : 'Falsch, richtig ist ' + 'ABCD'[q.r] + '. ') + esc(q.l) + '</div>') + '</div>';
+    }).join('');
   }
-  function standWahl(W, was) {
-    const x = W.liste[W.i];
-    return ['Gewählt ist ' + (was || 'die Zeile') + ' ' + (W.i + 1) + ' von ' + W.liste.length + ': ' + x.code,
-      x.fehler ? (x.laufzeit ? 'Go übersetzt die Zeile, das Programm bricht aber ab. Die Meldung: ' : 'Go übersetzt die Zeile nicht. Die Meldung des Compilers: ') + x.aus : (x.aus ? 'Die Ausgabe: ' + x.aus.split(NL).join(' | ') : 'Das Programm gibt nichts aus.'),
-      'Die Seite sagt dazu: ' + x.satz, 'Handgriff: eine der ' + W.liste.length + ' festen Zeilen wählen. Eine eigene Zeile lässt sich nicht eingeben.'];
+  el('quiz').addEventListener('click', ev => {
+    const k = ev.target.closest('[data-frage]');
+    if (!k || Q.wahl[k.dataset.frage] !== undefined) return;
+    Q.wahl[k.dataset.frage] = Number(k.dataset.antwort);
+    zeichneQuiz();
+    Kurslotse.standGeaendert();
+  });
+  function quizStand() {
+    const t = ['Der Schritt zeigt fünf Fragen mit je vier Antworten. Alle verwenden den Typ buch mit den Feldern titel string, jahr int und seiten int. Nach einem Klick auf eine Antwort steht darunter, ob sie stimmt und warum. Eine Antwort lässt sich nicht ändern, bis die Seite neu geladen wird.'];
+    FRAGEN.forEach((q, i) => {
+      const w = Q.wahl[i];
+      t.push('Frage ' + (i + 1) + ': ' + q.f + (q.c ? ' Code: ' + q.c.split(NL).map(z => z.trim()).filter(Boolean).join(' ; ') : '') + ' Antworten: ' + q.a.map((x, k) => 'ABCD'[k] + ') ' + x).join(', ') + '. ' +
+        (w === undefined ? 'Noch nicht beantwortet. Die Lösung nennt die Leiste nicht, sie gibt einen Hinweis.' : 'Gewählt: ' + 'ABCD'[w] + ', ' + (w === q.r ? 'richtig.' : 'falsch, richtig ist ' + 'ABCD'[q.r] + '.') + ' Begründung auf der Seite: ' + q.l));
+    });
+    return t;
   }
-  // Die Programmzeilen einer Demo für den Kurslotsen, mit der Stelle des Laufs
-  function zeilenVon(D) {
-    if (!D) return [];
-    const jetzt = D.stand ? D.lauf[D.stand - 1].z : 0;
-    return D.zeilen.map((t, i) => (i + 1) + '  ' + t + (i + 1 === jetzt ? '   // hier steht der Lauf' : ''));
-  }
-  const kurzVon = D => D.stand ? 'Schritt ' + D.stand + ' von ' + D.lauf.length : 'nichts ausgeführt';
-  const V = (n, w, neu, m) => ({ n: n, w: w, neu: !!neu, m: m });
-  const R = (name, vars) => ({ name: name, vars: vars || [] });
-  const WEG = name => ({ name: name, weg: true, vars: [] });
-  const FREI = (titel, vars) => ({ titel: titel, vars: vars || [] });
-
-  const PN = ['vorname', 'nachname', 'gebJahr', 'ort', 'verheiratet'];
-  const P = nachname => FELDER(PN, ['"Anna"', '"' + nachname + '"', 1966, '"Hamburg"', false]);
-  const F = (r, g, b) => FELDER(['red', 'green', 'blue'], [r, g, b]);
-  const ANON = 'Anonyme Variablen';
-
-  // ---------- Schritt 1: pPer ----------
-  const DZ = ablauf('z', ['var anna = person{"Anna", "Schmidt", 1966, "Hamburg", false}', 'var pPer *person = &anna', '(*pPer).nachname = "Meier"', 'pPer.nachname = "Maier"', 'fmt.Println(pPer.vorname, anna.nachname)'], [
-    { z: 1, satz: 'anna ist eine Verbund-Variable vom Typ person.', rahmen: [R('main', [V('anna', P('Schmidt'), 1)])], aus: '' },
-    { z: 2, satz: 'pPer ist eine Variable vom Typ *person. &anna liefert die Adresse des ganzen Verbunds. pPer zeigt jetzt auf anna.', rahmen: [R('main', [V('anna', P('Schmidt')), V('pPer', 'Adresse von anna', 1)])], aus: '' },
-    { z: 3, satz: 'Lange Schreibweise: *pPer ist der Verbund anna, .nachname ist sein Feld. Die Zuweisung ändert das Feld in anna.', rahmen: [R('main', [V('anna', P('Meier'), 0, [1]), V('pPer', 'Adresse von anna')])], aus: '' },
-    { z: 4, satz: 'Kurze Schreibweise: Go dereferenziert pPer von selbst. Die Zuweisung ändert wieder das Feld nachname in anna.', rahmen: [R('main', [V('anna', P('Maier'), 0, [1]), V('pPer', 'Adresse von anna')])], aus: '' },
-    { z: 5, satz: 'pPer.vorname liest ein Feld über den Zeiger, anna.nachname liest ein Feld über den Namen. Beide Ausdrücke greifen auf denselben Verbund zu.', rahmen: [R('main', [V('anna', P('Maier'), 0, [0, 1]), V('pPer', 'Adresse von anna')])], aus: 'Anna Maier' }
-  ], 'Noch ist keine Anweisung ausgeführt. Die fünf Zeilen stehen im Rumpf von main.');
-
-  const WW = wahl('w', [
-    { code: 'fmt.Println(*pPer)', aus: '{Anna Maier 1966 Hamburg false}', satz: '*pPer ist der Verbund anna. Die Ausgabe ist die gleiche wie bei fmt.Println(anna).' },
-    { code: 'fmt.Println(pPer)', aus: '&{Anna Maier 1966 Hamburg false}', satz: 'Für einen Zeiger auf einen Verbund gibt fmt.Println keine Adresse aus. Es schreibt das Zeichen & und dahinter den Verbund, wie bei einem Zeiger auf ein Array.' },
-    { code: 'fmt.Println(*pPer.nachname)', fehler: true, aus: 'invalid operation: cannot indirect pPer.nachname (variable of type string)', satz: 'Ohne Klammern gehört der Stern zu pPer.nachname. Das ist ein string und kein Zeiger. Gemeint war (*pPer).nachname.' },
-    { code: 'var q *person; fmt.Println(q.nachname)', fehler: true, laufzeit: true, aus: 'panic: runtime error: invalid memory address or nil pointer dereference', satz: 'q hat den Null-Wert nil und zeigt auf keinen Verbund. Auch die kurze Schreibweise dereferenziert den Zeiger, und das geht bei nil nicht.' }
-  ], false);
-
-  // ---------- Schritt 2: 20 Zellen, vier Variablen ----------
-  // Die Adresse in einem Zeiger steht in seiner letzten Zelle, die sieben Zellen davor sind 0.
-  const bits = b => b.toString(2).padStart(8, '0');
-  const SPEICHER = [];
-  [[42, 'a', 'n'], [128, 'b', 'farbe.red'], [0, 'b', 'farbe.green'], [80, 'b', 'farbe.blue']].forEach(z => SPEICHER.push({ b: z[0], k: z[1], wem: z[2] }));
-  for (let i = 0; i < 8; i++) SPEICHER.push({ b: i === 7 ? 100 : 0, k: 'c', wem: 'pn' });
-  for (let i = 0; i < 8; i++) SPEICHER.push({ b: i === 7 ? 101 : 0, k: 'd', wem: 'pFarbe' });
-  const von = (a, b) => { const r = []; for (let i = a; i <= b; i++) r.push(i); return r; };
-  const ZPN = von(104, 111), ZPF = von(112, 119);
-  const WM = wahl('m', [
-    { code: 'pn', aus: '100', lesen: ZPN, satz: 'pn ist ein Zeiger vom Typ *int8. In seinen 8 Zellen steht die Zahl 100. Das ist die Adresse von n.' },
-    { code: '*pn', aus: '42', lesen: ZPN.concat([100]), satz: 'Der Rechner liest die Adresse 100 aus pn und geht dorthin. Der Typ *int8 sagt: Dort liegt eine Zelle, zu lesen als int8. In Zelle 100 steht 00101010, das ist 42.' },
-    { code: 'pFarbe', aus: '101', lesen: ZPF, satz: 'pFarbe ist ein Zeiger vom Typ *rgb. In seinen 8 Zellen steht die Zahl 101. Das ist die Adresse von farbe. Der Zeiger ist genauso gebaut wie pn.' },
-    { code: '*pFarbe', aus: '{128 0 80}', lesen: ZPF.concat([101, 102, 103]), satz: 'Der Rechner liest die Adresse 101 aus pFarbe. Der Typ *rgb sagt: Dort beginnt ein Verbund mit drei Feldern zu je einer Zelle. Er liest die Zellen 101 bis 103.' },
-    { code: 'pFarbe.green', aus: '0', lesen: ZPF.concat([102]), satz: 'Der Rechner liest die Adresse 101 aus pFarbe. Im Bauplan von rgb hat das Feld green den Abstand 1. Er rechnet 101 + 1 = 102 und liest Zelle 102.' },
-    { code: '(*pFarbe).blue', aus: '80', lesen: ZPF.concat([103]), satz: 'Die lange Schreibweise führt zur gleichen Rechnung: Adresse 101 aus pFarbe, Abstand 2 für das Feld blue, also Zelle 103. Dort steht 01010000, das ist 80.' },
-    { code: 'farbe.blue', aus: '80', lesen: [103], satz: 'Über den Namen geht es ohne Zeiger: farbe liegt laut Tabelle an der Adresse 101, das Feld blue hat den Abstand 2. Der Rechner liest wieder Zelle 103, dieselbe Zelle wie bei (*pFarbe).blue.' },
-    { code: '&farbe.green', aus: '102', lesen: [], satz: 'Für die Adresse eines Felds liest der Rechner keine Zelle. Er rechnet: Adresse von farbe plus Abstand des Felds, 101 + 1 = 102.' }
-  ], false);
-  const zeichneWahlM = WM.zeichne;
-  WM.zeichne = function () {
-    const lesen = WM.liste[WM.i].lesen;
-    el('m-zellen').innerHTML = SPEICHER.map((z, i) => '<div class="zelle ' + z.k + (lesen.indexOf(100 + i) >= 0 ? ' gelesen' : '') + '"><div class="adr">Zelle ' + (100 + i) + '</div><div class="bits">' + bits(z.b) + '</div><div class="wem">' + esc(z.wem) + '</div></div>').join('');
-    zeichneWahlM();
-  };
-
-  // ---------- Schritt 3: &rgb{128, 0, 80} ----------
-  const A1 = 'Adresse der ersten anonymen Variable', A2 = 'Adresse der zweiten anonymen Variable';
-  const DL = ablauf('l', ['var pFarbe *rgb = &rgb{128, 0, 80}', 'fmt.Println(*pFarbe, pFarbe.green)', 'var pZwei *rgb = new(rgb)', '*pZwei = rgb{128, 0, 80}', 'fmt.Println(*pZwei == *pFarbe, pZwei == pFarbe)'], [
-    { z: 1, satz: 'Kurze Schreibweise: Go erzeugt eine anonyme Variable vom Typ rgb, gibt ihr den Wert des Literals und legt ihre Adresse in pFarbe ab.', rahmen: [R('main', [V('pFarbe', A1, 1)]), FREI(ANON, [V('erste', F(128, 0, 80), 1)])], aus: '' },
-    { z: 2, satz: '*pFarbe ist die anonyme Variable. pFarbe.green ist ihr Feld green in der kurzen Schreibweise.', rahmen: [R('main', [V('pFarbe', A1)]), FREI(ANON, [V('erste', F(128, 0, 80), 0, [1])])], aus: '{128 0 80} 0' },
-    { z: 3, satz: 'Ausgeschrieben, erste Anweisung: new(rgb) erzeugt eine zweite anonyme Variable mit dem Null-Wert des Typs, also dreimal 0.', rahmen: [R('main', [V('pFarbe', A1), V('pZwei', A2, 1)]), FREI(ANON, [V('erste', F(128, 0, 80)), V('zweite', F(0, 0, 0), 1)])], aus: '{128 0 80} 0' },
-    { z: 4, satz: 'Ausgeschrieben, zweite Anweisung: Die anonyme Variable bekommt über den Zeiger den Wert des Literals.', rahmen: [R('main', [V('pFarbe', A1), V('pZwei', A2)]), FREI(ANON, [V('erste', F(128, 0, 80)), V('zweite', F(128, 0, 80), 1)])], aus: '{128 0 80} 0' },
-    { z: 5, satz: 'Die zwei anonymen Variablen haben den gleichen Wert, der erste Vergleich liefert true. Es sind zwei Variablen an zwei Adressen, der Vergleich der Zeiger liefert false.', rahmen: [R('main', [V('pFarbe', A1), V('pZwei', A2)]), FREI(ANON, [V('erste', F(128, 0, 80)), V('zweite', F(128, 0, 80))])], aus: '{128 0 80} 0' + NL + 'true false' }
-  ], 'Noch ist keine Anweisung ausgeführt. Die fünf Zeilen stehen im Rumpf von main.');
-
-  // ---------- Schritt 4: f1 und f2 ----------
-  const DN = ablauf('n', ['f1 := &rgb{22, 33, 44}', 'f2 := &rgb{22, 33, 44}', 'fmt.Println(f1 == f2)', 'fmt.Println(*f1 == *f2)'], [
-    { z: 1, satz: '&rgb{22, 33, 44} erzeugt eine anonyme Variable. f1 enthält ihre Adresse.', rahmen: [R('main', [V('f1', A1, 1)]), FREI(ANON, [V('erste', F(22, 33, 44), 1)])], aus: '' },
-    { z: 2, satz: 'Das gleiche Literal erzeugt eine andere, neue Variable mit dem gleichen Wert. f2 enthält ihre Adresse.', rahmen: [R('main', [V('f1', A1), V('f2', A2, 1)]), FREI(ANON, [V('erste', F(22, 33, 44)), V('zweite', F(22, 33, 44), 1)])], aus: '' },
-    { z: 3, satz: 'f1 == f2 vergleicht die zwei Adressen. Die Zeiger zeigen auf zwei verschiedene Variablen, das Ergebnis ist false.', rahmen: [R('main', [V('f1', A1), V('f2', A2)]), FREI(ANON, [V('erste', F(22, 33, 44)), V('zweite', F(22, 33, 44))])], aus: 'false' },
-    { z: 4, satz: '*f1 == *f2 vergleicht die zwei Verbünde. Alle drei Felder haben den gleichen Wert, das Ergebnis ist true.', rahmen: [R('main', [V('f1', A1), V('f2', A2)]), FREI(ANON, [V('erste', F(22, 33, 44)), V('zweite', F(22, 33, 44))])], aus: 'false' + NL + 'true' }
-  ], 'Noch ist keine Anweisung ausgeführt. Die vier Zeilen stehen im Rumpf von main.');
+  zeichneQuiz();
 
   // ---------- Kurslotse ----------
-  // Der Dialog selbst steht in kurslotse.js. Hier steht, was nur diese Seite weiß: der Stand der Demo in Sätzen.
-  const DEMOS = [null, DZ, null, DL, DN];
-  function standSaetze() {
-    if (stufe === 5) return ['Dieser Schritt hat keine Demo. Er ordnet die Schritte der Lektion dem Kurstext zu.'];
-    if (stufe === 0) return ['Dieser Schritt hat keine Demo. In diesem Schritt lässt sich nichts ausprobieren.'];
-    if (stufe === 2) { const x = WM.liste[WM.i]; return ['Zu sehen sind 20 Zellen mit den Adressen 100 bis 119, jede mit ihrem Bitmuster: Zelle 100 gehört zu n und enthält 42. Die Zellen 101 bis 103 gehören zu farbe und enthalten 128, 0 und 80. Die Zellen 104 bis 111 gehören zu pn und enthalten die Adresse 100. Die Zellen 112 bis 119 gehören zu pFarbe und enthalten die Adresse 101.',
-      'Die Typen in diesem Schritt: n ist eine einzelne Ganzzahl vom Typ int8 und kein Verbund. pn hat den Typ *int8 und zeigt auf n. farbe hat den Typ rgb mit den Feldern red, green und blue vom Typ uint8. pFarbe hat den Typ *rgb und zeigt auf farbe. Der Typ person und die Variablen anna und pPer kommen in diesem Schritt nicht vor.',
-      'Gewählt ist der Ausdruck ' + x.code + '. Sein Wert: ' + x.aus + '.', x.lesen.length ? 'Gelb markiert sind die Zellen, die der Rechner dafür liest: ' + x.lesen.join(', ') + '.' : 'Für diesen Ausdruck liest der Rechner keine Zelle.',
-      'Die Seite sagt dazu: ' + x.satz, 'Handgriff: einen von acht Ausdrücken wählen. Die Zellen lassen sich nicht ändern.']; }
-    const s = standAblauf(DEMOS[stufe]).concat('Ein Verbund steht in seinem Kasten als Liste seiner Felder. Der Wert eines Zeigers steht in Worten da, zum Beispiel „Adresse von anna“. Anonyme Variablen stehen in einem eigenen grünen Rahmen.');
-    return stufe === 1 ? s.concat(['Unter „Vier Zeilen zum Ausprobieren“:'], standWahl(WW)) : s;
-  }
-  const kurzStand = () => DEMOS[stufe] ? kurzVon(DEMOS[stufe]) : stufe === 2 ? WM.liste[WM.i].code : '';
-  const programmZeilen = () => zeilenVon(DEMOS[stufe]);
+  // Der Dialog selbst steht in kurslotse.js. Hier steht, was nur diese Seite weiß.
+  const SCHRITTE = ['Wo wir stehen', 'Worum es geht', 'Schritt 1: Feld-Zugriff über einen Zeiger', 'Schritt 2: Ein Verbund als Parameter', 'Schritt 3: Die Adresse eines Literals', 'Schritt 4: Ein Verbund-Zeiger als Rückgabe', 'Schritt 5: Fallstricke', 'Schritt 6: Quiz', 'Schritt 7: Selbst ausprobieren', 'Schritt 8: Bezug zum Kurstext'];
 
-  DZ.zeichne(); WW.zeichne(); WM.zeichne(); DL.zeichne(); DN.zeichne();
+  // Der Stand der Demo in Sätzen, wie ihn das Sprachmodell lesen soll
+  function stand() {
+    if (aktuell === 0) return ['Dieser Schritt hat keine Demo. Er stellt drei Fragen zum Vorwissen aus den Lektionen „Funktionen in Go“, „Zeiger in Go“ und „Verbund in Go“, jede mit einer aufklappbaren Auflösung.'];
+    if (aktuell === 1) return ['Dieser Schritt hat keine Demo. Der Codeblock mit dem Typ student ist fest, in diesem Schritt lässt sich nichts ausprobieren.'];
+    if (LAUF[aktuell]) return ablaufStand(LAUF[aktuell]);
+    if (WAEHLEN[aktuell]) return wahlStand(WAEHLEN[aktuell][0], WAEHLEN[aktuell][1]);
+    if (aktuell === 7) return quizStand();
+    if (aktuell === 8) return probe.stand();
+    return ['Dieser Schritt hat keine Demo. Er ordnet die Schritte der Lektion dem Kurstext zu.'];
+  }
+  // Der Stand in einer Zeile, sie steht über dem Eingabefeld des Dialogs
+  function kurz() {
+    if (LAUF[aktuell]) { const A = ABL[LAUF[aktuell]], P = A.programme[A.p]; return P.name + ', Zeile ' + schritte(P)[A.k].z; }
+    if (WAEHLEN[aktuell]) { const W = WAHL[WAEHLEN[aktuell][0]]; return W.liste[W.i].knopf; }
+    if (aktuell === 7) return Q.wahl.filter(w => w !== undefined).length + ' von ' + FRAGEN.length + ' Fragen beantwortet';
+    if (aktuell === 8) return probe.kurz();
+    return '';
+  }
+  // Die Programme der Demos stehen in Listen und nicht in pre. Die Seite liefert die Zeilen deshalb selbst, dazu die festen Codeblöcke des Schritts.
+  function zeilen() {
+    if (aktuell === 8) return probe.zeilen();
+    const fest = Array.from(el('stufe-' + aktuell).querySelectorAll('pre')).reduce((z, p) => z.concat(p.textContent.split(NL), ['']), []);
+    let demo = [];
+    if (LAUF[aktuell]) { const A = ABL[LAUF[aktuell]]; demo = A.programme[A.p].zeilen.map((t, i) => (i + 1) + '  ' + t); }
+    if (WAEHLEN[aktuell]) { const W = WAHL[WAEHLEN[aktuell][0]]; demo = W.liste[W.i].zeilen.map((t, i) => (i + 1) + '  ' + t); }
+    return demo.length ? ['Programm der Demo, mit Zeilennummern:'].concat(demo, ['', 'Feste Codeblöcke im Text des Schritts:'], fest) : fest;
+  }
+
+  ['z', 'b', 'l', 'r'].forEach(zeigeAblauf);
+  ['x'].forEach(zeigeWahl);
   zeigeStufe(stufeAusAdresse(), false);
   Kurslotse.einrichten({
-    titel: 'Zeiger auf Verbünde in Go',
-    thema: 'Zeiger auf einen Verbund, Kurzschreibweise für den Feld-Zugriff, zusammengesetztes Literal, adressierbar, anonyme Variable, new',
-    bezug: 'Kurstext v3.0.6, Abschnitt 8.2.4, Seiten 205–207',
+    titel: 'Zeiger auf Verbünde',
+    thema: 'Zeiger auf einen Verbund, Zeiger-Typ *student, Feld-Zugriff über einen Zeiger, Kurzschreibweise p.name, Verbund als Parameter, call-by-value, Verbund-Zeiger als Parameter und als Rückgabe, Adresse eines Verbund-Literals, new, nil',
+    bezug: 'Kurstext v3.0.6, Abschnitte 8.2.4, 8.2.6 und 8.2.7, Seiten 205–211',
     beschreibung: '../kurslotse/kap8-verbund/go_k8_zeiger_auf_verbund_interaktiv.md',
-    reiter: () => ANKER[stufe],
-    schritt: () => SCHRITTE[stufe],
-    sichtbar: () => el('stufe-' + stufe),
-    text: '.card > h3, .card > p:not(.quelle), .card > ul, .card > .frage, .hinweis, table.text',
-    zeilen: programmZeilen,
-    zeilenTitel: 'Programm der Demo, die Zeilen stehen im Rumpf von main:',
-    stand: standSaetze,
-    kurz: kurzStand,
-    beispiel: 'Warum darf ich pPer.nachname ohne Stern schreiben?'
+    reiter: () => ANKER[aktuell],
+    schritt: () => SCHRITTE[aktuell],
+    sichtbar: () => el('stufe-' + aktuell),
+    stand: stand,
+    kurz: kurz,
+    zeilen: zeilen,
+    beispiel: 'Warum ändert befoerdere mit dem Parameter s student den Verbund von main nicht?'
   });
-  angemeldet = true;
 })();
 </script>
 </body>
