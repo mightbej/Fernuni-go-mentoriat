@@ -51,7 +51,7 @@ Reiter: worum
 - Zu sehen ist eine Karte mit Text. Eine Demo gibt es hier nicht.
 - Der Text erklärt die Mehrfachverzweigung am Beispiel der Medaillen für Platz 1 bis 3. Mit `if` und `else if` steht der Vergleich `platz ==` in jedem Zweig. Die switch-Anweisung nennt den Wert nur einmal. Ein Codeblock zeigt die switch-Anweisung mit `switch platz {`, drei case-Abschnitten und `default`.
 - Ein Absatz sagt: Die switch-Anweisung ist wie die if-Anweisung eine Kontrollfluss-Anweisung. Am Ende berechnet der Student eine Note aus einer Punktzahl.
-- Unter „Wie die Lektion vorgeht“ sagt ein Satz, dass in jedem Schritt mit Demo zuerst ausprobiert wird, danach erklärt der Text, was der Student gesehen hat, und „Teste dich“ fragt es ab. Darunter nennt eine Liste die sieben Schritte der Lektion.
+- Unter „Wie die Lektion vorgeht“ sagt ein Satz, dass in jedem Schritt mit Demo zuerst ausprobiert wird, danach erklärt der Text, was der Student gesehen hat, und „Teste dich“ fragt es ab. Darunter nennt eine Liste die acht Schritte der Lektion, Schritt 8 ist der Bezug zum Kurstext.
 
 ### Handgriffe
 
@@ -182,7 +182,7 @@ Reiter: quiz
 
 ### Aufbau der Darstellung
 
-- Ein Satz sagt: vier Fragen zu dieser Lektion, nach dem Klick auf eine Antwort steht darunter, ob sie stimmt und warum.
+- Ein Satz sagt: Nach dem Klick auf eine Antwort steht darunter, ob sie stimmt und warum.
 - Vier Fragen mit je vier Antworten als Knöpfe A bis D:
   - Frage 1: `n := 4`, `switch n {` mit `case 1, 2:` („klein“), `case 3, 4, 5:` („mittel“), `default:` („groß“). A) klein, B) mittel, richtig, C) mittel und groß, D) groß.
   - Frage 2: `t := 8`, `switch {` mit `case t > 0:` („plus“), `case t > 5:` („über 5“), `default:` („sonst“). A) plus, richtig, B) über 5, C) plus und über 5, D) sonst.

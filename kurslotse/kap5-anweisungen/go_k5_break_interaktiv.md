@@ -15,7 +15,7 @@ Für alle Schritte gilt:
 - `math.MaxInt` ist der größte Wert des Typs `int`: 9223372036854775807.
 - 20! = 2432902008176640000 passt noch in den Typ `int`. 21! passt nicht mehr.
 - Eine Flag-Variable ist eine Variable vom Typ `bool`, die einen Zustand festhält. Hier heißt sie `überlauf`.
-- Alle Schritte folgen dem Kurstext. Einen Reiter mit Faustregeln des Mentors hat diese Seite nicht, weil die Ratschläge zum Stil in Abschnitt 5.5.3.3 selbst stehen.
+- Alle Schritte folgen dem Kurstext. Einen Reiter mit Faustregeln hat diese Seite nicht, weil die Ratschläge zum Stil in Abschnitt 5.5.3.3 selbst stehen.
 
 ## Worum es geht
 
@@ -26,7 +26,7 @@ Reiter: worum
 - Zu sehen ist eine Karte mit Text und einem Codeblock. Eine Demo gibt es hier nicht.
 - Der Codeblock zeigt eine Schleife `for k := 1; k <= 5; k++ {` mit `if k == 3 { break }` und danach `fmt.Print(k, " ")`. Das Programm gibt `1 2` aus.
 - Eine Liste nennt drei frühere Abschnitte des Kurstexts: 5.5.3.2 mit der for-Klausel, 5.5.3.1 mit der Flag-Variable, 4.3.8 mit dem arithmetischen Überlauf.
-- Eine zweite Liste sagt, was die vier Schritte der Seite zeigen.
+- Eine zweite Liste sagt, was die fünf Schritte der Seite zeigen; Schritt 5 ist der Bezug zum Kurstext.
 
 ### Handgriffe
 

@@ -50,7 +50,7 @@ Reiter: worum
 
 - Zu sehen ist eine Karte mit Text. Eine Demo gibt es hier nicht.
 - Der Text sagt: Eine Variable behält ihren Wert, bis eine Zuweisung ihr einen neuen gibt. Ein imperatives Programm ändert so Schritt für Schritt die Werte seiner Variablen. Oft hängt der neue Wert vom bisherigen ab, zum Beispiel bei einem Kontostand oder einem Zähler. Dafür hat Go kürzere Schreibweisen. Am Ende vertauscht der Student zwei Werte und schreibt einen Kontostand fort.
-- Unter „Wie die Lektion vorgeht“ sagt ein Satz, dass in jedem Schritt mit Demo zuerst ausprobiert wird, danach erklärt der Text, was der Student gesehen hat, und „Teste dich“ fragt es ab. Darunter nennt eine Liste die neun Schritte der Lektion, darunter Schritt 8 „Quiz“.
+- Unter „Wie die Lektion vorgeht“ sagt ein Satz, dass in jedem Schritt mit Demo zuerst ausprobiert wird, danach erklärt der Text, was der Student gesehen hat, und „Teste dich“ fragt es ab. Darunter nennt eine Liste die zehn Schritte der Lektion, Schritt 10 ist der Bezug zum Kurstext, darunter Schritt 8 „Quiz“.
 
 ### Handgriffe
 
@@ -160,7 +160,7 @@ Reiter: einfach
 - Nach der Demo unter „Fünf Arten“: Eine Liste nennt die fünf Arten einfacher Anweisungen: kurze Variablendeklaration, Zuweisung (auch mit kombiniertem Operator und als Tupel-Zuweisung), Inkrementierungs- und Dekrementierungs-Anweisung, Funktionsaufruf wie `fmt.Println(x)`, leere Anweisung.
 - Ein Absatz sagt: Nicht dazu gehören die Deklaration mit `var`, die Deklaration einer Konstante mit `const` und die Kontrollfluss-Anweisungen wie `if` und `for`.
 - Der Teil „Wozu man den Begriff braucht“ zeigt als Vorgriff `for i := 1; i <= 3; i++ {` mit `fmt.Println(i)`. An den Stellen von `i := 1` und `i++` muss eine einfache Anweisung stehen. Mit `var i int = 1` übersetzt Go die Schleife nicht.
-- Am Ende des Schritts steht der blaue Kasten „Teste dich“ mit zwei Fragen: Ist `preis, menge := 4, 3` eine einfache Anweisung? Ja. Ist `const mwst = 19` eine? Nein.
+- Am Ende des Schritts steht der blaue Kasten „Teste dich“ mit zwei Fragen: Ist `preis, menge := 4, 3` eine einfache Anweisung? Ja. Darf `zaehler++` vor dem ersten Semikolon einer for-Klausel stehen? Ja, es ist eine einfache Anweisung.
 
 ### Handgriffe
 
@@ -226,7 +226,7 @@ Reiter: quiz
 
 ### Aufbau der Darstellung
 
-- Ein Satz sagt: vier Fragen zu dieser Lektion, nach dem Klick auf eine Antwort steht darunter, ob sie stimmt und warum.
+- Ein Satz sagt: Nach dem Klick auf eine Antwort steht darunter, ob sie stimmt und warum.
 - Vier Fragen mit je vier Antworten als Knöpfe A bis D:
   - Frage 1: `a := 6`, `a += a * 2`, `fmt.Println(a)`. A) 24, B) 18, richtig, C) 12, D) Go übersetzt das Programm nicht.
   - Frage 2: `i` ist 3, `j` ist 0, danach folgt `fmt.Println(i, j)`. Welche Zeile übersetzt Go? A) `j = i++`, B) `j = ++i`, C) `i++`, richtig, D) `j = i += 1`.
@@ -261,7 +261,7 @@ Reiter: ausprobieren
   - „Zinsen mit Komma“: `konto := 300`, `konto += konto * 0.02`. Go übersetzt das Programm nicht und meldet in Zeile 7: `0.02 (untyped float constant) truncated to int`.
 - Jedes Programm hat `package main`, `import "fmt"` und `func main` und kommt ohne `if` und ohne Schleife aus.
 - Im Editorlotsen lässt sich das Programm ändern und ausführen. Auf GitHub Pages zeigt der Kasten das Programm und die festgehaltene Ausgabe, dazu die Knöpfe „Diese Lektion im Editorlotsen öffnen“ und „Dieses Programm kopieren“.
-- Unter „Nächste Schritte“ stehen: die nächste Lektion „Die if-Anweisung“, die ältere Lektion „Zuweisungen in Go“ als Vertiefung und das Quiz „Zuweisungen in Go“.
+- Unter „Nächste Schritte“ stehen: die nächste Lektion „Die if-Anweisung“, die ältere Lektion „Zuweisungen in Go: Überblick“ als Vertiefung und das Quiz „Zuweisungen in Go“.
 
 ### Handgriffe
 

@@ -49,7 +49,7 @@ Reiter: worum
 
 - Zu sehen ist eine Karte mit Text. Eine Demo gibt es hier nicht.
 - Der Text sagt: Bisher führt ein Programm jede Anweisung der Reihe nach aus. Viele Aufgaben verlangen eine Entscheidung, etwa eine Meldung nur bei einem Kontostand im Minus. Die bedingte Anweisung, in Go die if-Anweisung, führt einen Teil des Programms nur aus, wenn eine Bedingung erfüllt ist. Ob sie erfüllt ist, entscheidet sich erst zur Laufzeit. Die if-Anweisung ist eine Kontrollfluss-Anweisung.
-- Unter „Wie die Lektion vorgeht“ sagt ein Satz, dass in jedem Schritt mit Demo zuerst ausprobiert wird, danach erklärt der Text, was der Student gesehen hat, und „Teste dich“ fragt es ab. Darunter nennt eine Liste die neun Schritte der Lektion, darunter Schritt 8 „Quiz“.
+- Unter „Wie die Lektion vorgeht“ sagt ein Satz, dass in jedem Schritt mit Demo zuerst ausprobiert wird, danach erklärt der Text, was der Student gesehen hat, und „Teste dich“ fragt es ab. Darunter nennt eine Liste die zehn Schritte der Lektion, Schritt 10 ist der Bezug zum Kurstext, darunter Schritt 8 „Quiz“.
 
 ### Handgriffe
 
@@ -217,7 +217,7 @@ Reiter: quiz
 
 ### Aufbau der Darstellung
 
-- Ein Satz sagt: vier Fragen zu dieser Lektion, nach dem Klick auf eine Antwort steht darunter, ob sie stimmt und warum.
+- Ein Satz sagt: Nach dem Klick auf eine Antwort steht darunter, ob sie stimmt und warum.
 - Vier Fragen mit je vier Antworten als Knöpfe A bis D:
   - Frage 1: `x := 7`, Kette `if x > 5` → A, `else if x > 3` → B, else → C. A) A, richtig, B) A und B, C) B, D) C.
   - Frage 2: `x` ist ein `int` mit dem Wert 3. Welche Zeile übersetzt Go? A) `if x {`, B) `if x > 0 {`, richtig, C) `if x = 0 {`, D) `if x > 0 fmt.Println(x)`.
@@ -274,7 +274,7 @@ Reiter: kurstext
   - 4 else if: 5.5.1, Seiten 131–132; Listing 5.2 auf Seite 130 mit dem Jahr 1700.
   - 5 Anweisung vor der Bedingung: 5.4, Seite 129; 5.5.3.2, Seiten 142–146. Die Form selbst steht nicht im Kurstext.
   - 6 Fallstricke: 5.5.1, Seite 131; 3.3.2, Seiten 27–29; 3.4, Seite 39; 5.1.5, Seiten 122–123. Das Verdecken einer Variable ergänzt die Lektion.
-  - 7 Aus der Praxis: 4.5, Seiten 93–98. Die Faustregeln stammen vom Mentor.
+  - 7 Aus der Praxis: 4.5, Seiten 93–98. Die Faustregeln und die Demo ergänzt die Lektion.
   - 8 Quiz: eigene Beispiele. 9 Selbst ausprobieren: Schaltjahrregel und Reihenfolge aus Listing 5.2, Seite 130, ohne Eingabe.
 - Unter „Wo das Thema im Kurstext noch vorkommt“: 2.1, Seiten 5–8, `IF b THEN`; 2.5, Seiten 13–14, Flussdiagramm und Struktogramm; 5.5.1, Seiten 130–131, Listing 5.2 mit `fmt.Scan` und Exkurs 5.8; 5.5.2, Seiten 133–137, switch; 5.5.3.2, Seiten 142–146, for-Klausel.
 

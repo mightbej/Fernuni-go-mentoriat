@@ -51,7 +51,7 @@ Reiter: worum
 
 - Zu sehen ist eine Karte mit Text. Eine Demo gibt es hier nicht.
 - Der Text sagt: Bisher läuft jede Zeile höchstens einmal, `if` und `switch` wiederholen nichts. Die Wiederholungsanweisung, kurz Schleife, führt einen Block aus, solange eine Bedingung erfüllt ist. In Go beginnt jede Schleife mit `for`, es gibt drei Arten. Diese Lektion zeigt die for-Anweisung mit Bedingung, die nächste die for-Klausel, die dritte Art kommt bei den Arrays. Am Ende berechnet der Student die Ziffernsumme einer Zahl.
-- Unter „Wie die Lektion vorgeht“ sagt ein Satz, dass in jedem Schritt mit Demo zuerst ausprobiert wird, danach erklärt der Text, was der Student gesehen hat, und „Teste dich“ fragt es ab. Darunter nennt eine Liste die sieben Schritte der Lektion.
+- Unter „Wie die Lektion vorgeht“ sagt ein Satz, dass in jedem Schritt mit Demo zuerst ausprobiert wird, danach erklärt der Text, was der Student gesehen hat, und „Teste dich“ fragt es ab. Darunter nennt eine Liste die acht Schritte der Lektion, Schritt 8 ist der Bezug zum Kurstext.
 
 ### Handgriffe
 
@@ -176,7 +176,7 @@ Reiter: quiz
 
 ### Aufbau der Darstellung
 
-- Ein Satz sagt: vier Fragen zu dieser Lektion, nach dem Klick auf eine Antwort steht darunter, ob sie stimmt und warum.
+- Ein Satz sagt: Nach dem Klick auf eine Antwort steht darunter, ob sie stimmt und warum.
 - Vier Fragen mit je vier Antworten als Knöpfe A bis D:
   - Frage 1: `n := 10`, `schritte := 0`, `for n > 1 { n /= 2; schritte++ }`, `fmt.Println(n, schritte)`. A) 1 3, richtig, B) 0 4, C) 1 4, D) 2 3.
   - Frage 2: Der Rumpf ist viermal gelaufen, wie oft hat Go geprüft? A) 3-mal, B) 4-mal, C) 5-mal, richtig, D) Das hängt von der Bedingung ab.

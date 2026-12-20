@@ -20,7 +20,7 @@ Reiter: start
 - Zu sehen ist eine Karte mit Text. Eine Demo gibt es hier nicht.
 - Eine Liste nennt drei Stellen, an denen Konstanten im Kurstext vor Abschnitt 5.2 vorkommen: Abschnitt 2.2 mit dem Begriff und der Zahl Pi, Abschnitt 3.3.3 mit `const nullpunkt float64 = -273.15`, Abschnitt 4.1 mit dem konstanten Ausdruck.
 - Ein konstanter Ausdruck besteht nur aus Literalen und Konstanten. Der Compiler rechnet ihn beim Übersetzen aus.
-- Eine zweite Liste sagt, was die vier Schritte der Seite zeigen.
+- Eine zweite Liste sagt, was die fünf Schritte der Seite zeigen; Schritt 5 ist der Bezug zum Kurstext.
 
 ### Handgriffe
 
@@ -157,12 +157,12 @@ Reiter: kurstext
 - Zu sehen ist eine Karte mit Text. Eine Demo gibt es hier nicht.
 - Eine Tabelle hat je Schritt eine Zeile. Die Spalten: Schritt, Abschnitt im Kurstext mit gedruckten Seiten, was aus dem Kurstext stammt, was nicht im Kurstext steht.
   - 1 Deklaration, 5.2, Seite 124: Die Deklaration mit const und der Auszug aus dem Paket math stammen aus dem Kurstext. Die Meldungen des Compilers gibt die Lektion dazu.
-  - 2 Wozu eine Konstante, 5.2, Seiten 124–125: Die Gründe für eine Konstante stammen aus dem Kurstext. Die Demo gibt die Lektion dazu.
+  - 2 Wozu eine Konstante, 5.2, Seiten 124–125: Die Gründe für eine Konstante stammen aus dem Kurstext. Was nicht im Kurstext steht: Nichts.
   - 3 Die Zahl 12 suchen, 5.2, Seite 125: Die Aufgabe, ein Jahr mit 13 Monaten anzunehmen, stammt aus dem Kurstext. Das Programm mit der Zahl 12 an fünf Stellen ist ein eigenes Beispiel.
   - 4 Nicht-typisierte Konstanten, 5.2, Seiten 125–126: Expertenwissen 5.6: Die fünf Programmzeilen stammen aus dem Expertenwissen 5.6. Die Auswahl der Zeilen mit dem Typ, den Go jeweils annimmt, gibt die Lektion dazu.
 - Unter „Wo das Thema im Kurstext noch vorkommt“ stehen diese Abschnitte:
   - Abschnitt 2.2, Seiten 8–10, Konstante und Literal: Eine Konstante ist ein Name für einen Wert, der sich nie ändert. Ein Literal ist der Wert selbst. Lektion: Variablen, Typen und Speicher, Schritt 2.
-  - Abschnitt 3.3.3, Seiten 29–30, die erste Konstante: const nullpunkt float64 = -273.15 in Listing 3.2. Eine Lektion zu diesem Abschnitt gibt es nicht.
+  - Abschnitt 3.3.3, Seiten 29–30, die erste Konstante: const nullpunkt float64 = -273.15 in Listing 3.2. Lektion: „Das erste eigene Programm“, Schritt 3.
   - Abschnitt 4.7, Seiten 109–111, implizite Typanpassung: Lektion: Typkonvertierung.
 
 ### Handgriffe

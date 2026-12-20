@@ -14,7 +14,7 @@ Für alle Schritte gilt:
 - Hinter einer Bedingung steht ein kleines Schild mit dem Ergebnis ihrer letzten Prüfung: grün mit `true` oder rot mit `false`.
 - Die Schleifenbedingung ist der boolesche Ausdruck hinter `for`. Der Schleifenrumpf ist der Block zwischen `{` und `}`. Ein Schleifendurchlauf ist eine Ausführung des ganzen Schleifenrumpfs.
 - Go prüft die Schleifenbedingung vor jedem Schleifendurchlauf, auch vor dem ersten. Die Schleifenbedingung wird deshalb einmal öfter geprüft, als der Schleifenrumpf ausgeführt wird.
-- Schritt 1 bis 4 folgen dem Kurstext. Schritt 5 enthält Faustregeln des Mentors, die nicht im Kurstext stehen.
+- Schritt 1 bis 4 folgen dem Kurstext. Schritt 5 enthält Faustregeln aus der Praxis, die nicht im Kurstext stehen.
 
 ## Worum es geht
 
@@ -26,7 +26,7 @@ Reiter: worum
 - Oben steht, wozu eine Schleife dient, und die einfachste Form in Go: `for n > 0 {` mit einem Schleifenrumpf aus `fmt.Println(n)` und `n--`.
 - Eine Liste nennt die drei Arten der for-Anweisung: mit Bedingung (Abschnitt 5.5.3.1, Thema dieser Seite), mit for-Klausel (Abschnitt 5.5.3.2), mit `range` (Abschnitt 6.2).
 - Eine zweite Liste nennt drei frühere Stellen des Kurstexts: Abschnitt 2.1 mit `GOTO` und `WHILE b {…}`, Abschnitt 2.5 mit dem größten gemeinsamen Teiler als Flussdiagramm und Struktogramm, Abschnitt 5.5.1 mit der if-Anweisung.
-- Eine dritte Liste sagt, was die fünf Schritte der Seite zeigen.
+- Eine dritte Liste sagt, was die sechs Schritte der Seite zeigen; Schritt 6 ist der Bezug zum Kurstext.
 
 ### Handgriffe
 
@@ -182,8 +182,8 @@ Reiter: praxis
 ### Aufbau der Darstellung
 
 - Zu sehen ist eine Karte mit Text und Codeblöcken. Eine Demo gibt es hier nicht.
-- Oben sagt ein gelber Kasten: Die Faustregeln stammen vom Mentor und stehen nicht in Abschnitt 5.5.3.1 des Kurstexts. Go übersetzt jedes Beispiel, auch die drei mit dem Kommentar „falsch“.
-- Stoff des Kurses ist, was im Kurstext steht: die for-Anweisung mit Bedingung aus Abschnitt 5.5.3.1, wie sie Schritt 1 bis 4 zeigen. Die drei Faustregeln dieses Schritts sind Ratschläge des Mentors und gehören nicht zu diesem Stoff.
+- Oben sagt ein gelber Kasten: Die Faustregeln stehen nicht in Abschnitt 5.5.3.1 des Kurstexts. Go übersetzt jedes Beispiel, auch die drei mit dem Kommentar „falsch“.
+- Stoff des Kurses ist, was im Kurstext steht: die for-Anweisung mit Bedingung aus Abschnitt 5.5.3.1, wie sie Schritt 1 bis 4 zeigen. Die drei Faustregeln dieses Schritts sind Ratschläge aus der Praxis und gehören nicht zu diesem Stoff.
 - Welche Fragen das Quiz stellt, steht auf dieser Seite nicht.
 - Welche Aufgaben die Klausur stellt, ist nicht bekannt: Es steht weder auf dieser Seite noch im Kurstext. Ob eine Faustregel in der Klausur vorkommt oder nicht, lässt sich deshalb nicht sagen. Verbindlich sind der Kurstext und Moodle der FernUniversität.
 - Faustregel 1, der Rumpf ändert, was die Bedingung prüft: `for x > 0` mit einem Schleifenrumpf, der nur `fmt.Println(x)` enthält. `x` bleibt 10, die Schleife endet nie. Die Prüffrage: Welche Anweisung im Schleifenrumpf sorgt dafür, dass die Bedingung irgendwann `false` ergibt?
@@ -221,7 +221,7 @@ Reiter: kurstext
   - 2 Wiederholte Eingabe, 5.5.3.1, Seiten 138–142: Listing 5.4: Listing 5.4 zur wiederholten Eingabe stammt aus dem Kurstext. Das Programm mit 0.0 in Zeile 9 gibt die Lektion dazu.
   - 3 while in anderen Sprachen, 5.5.3.1, Seiten 138–142: Sprachvergleich 5.13: Der Sprachvergleich zu while stammt aus dem Kurstext. Die Programme mit i sind eigene Beispiele.
   - 4 Mindestens ein Durchlauf, 5.5.3.1, Seiten 138–142: Sprachvergleich 5.14: Der Codeausschnitt mit der Flag-Variable und der Sprachvergleich stammen aus dem Kurstext. Dort steht in der Mitte ein Kommentar. An der Stelle des Kommentars hat die Lektion die Zeilen aus Listing 5.4 eingesetzt. Die Codeblöcke in Java und Pascal sind eigene Beispiele.
-  - 5 Aus der Praxis, 4.4.4, Seiten 90–91: Vergleich von Gleitkommazahlen; 5.5.3.3, Seiten 146–149: break: Dass errechnete Gleitkommazahlen nicht mit == verglichen werden, steht in Abschnitt 4.4.4. Warum eine Schleife möglichst ohne break auskommt, steht in Abschnitt 5.5.3.3. Die Faustregeln stammen aus der Praxis des Mentors.
+  - 5 Aus der Praxis, 4.4.4, Seiten 90–91: Vergleich von Gleitkommazahlen; 5.5.3.3, Seiten 146–149: break: Dass errechnete Gleitkommazahlen nicht mit == verglichen werden, steht in Abschnitt 4.4.4. Warum eine Schleife möglichst ohne break auskommt, steht in Abschnitt 5.5.3.3. Die Faustregeln ergänzt die Lektion.
 - Unter „Wo das Thema im Kurstext noch vorkommt“ stehen diese Abschnitte:
   - Abschnitt 2.1, Seiten 5–8, Sprünge und Schleifen: Ohne Kontrollanweisungen laufen die Anweisungen der Reihe nach. Bedingte Sprünge und Schleifen ändern diese Reihenfolge. Lektion: Imperative Programmierung, Schritt 3.
   - Abschnitt 2.5, Seiten 13–14, WHILE: Die Schleife als Flussdiagramm und Struktogramm. Lektion: Größter gemeinsamer Teiler.

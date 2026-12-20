@@ -25,7 +25,7 @@ Reiter: worum
 - Oben steht, was eine Deklaration tut: erzeugen, belegen, benennen.
 - Der Codeblock zeigt die zwei Schreibweisen: `var foo int = 42` und `foo := 42`. In einem Programm steht nur eine der zwei Zeilen. Stünden beide untereinander, meldete der Compiler einen Fehler, weil `foo` dann zweimal deklariert wäre.
 - Eine Liste nennt drei frühere Stellen des Kurstexts: Abschnitt 2.2 mit Variable, Wert, Typ und Speicherplatz, Abschnitt 3.3.3 mit `var tempC float64` aus Listing 3.2, Kapitel 4 mit den Typen.
-- Eine zweite Liste sagt, was die fünf Schritte der Seite zeigen.
+- Eine zweite Liste sagt, was die sechs Schritte der Seite zeigen; Schritt 6 ist der Bezug zum Kurstext.
 
 ### Handgriffe
 
@@ -213,7 +213,7 @@ Reiter: kurstext
   - 5 Ungenutzte Variablen, 5.1.5, Seiten 122–123: Die Meldung zur ungenutzten Variable und der leere Bezeichner als Ausweg stammen aus dem Kurstext. Das Programm mit der globalen Variable b ist ein eigenes Beispiel.
 - Unter „Wo das Thema im Kurstext noch vorkommt“ stehen diese Abschnitte:
   - Abschnitt 2.4, Seiten 11–12, Deklaration: Eine Deklaration stellt Speicherplatz bereit, der über den Namen der Variable angesprochen wird. Lektion: Variablen, Typen und Speicher, Schritt 4.
-  - Abschnitt 3.3.3, Seiten 29–30, die erste Deklaration: var tempC float64 in Listing 3.2, mit dem Null-Wert 0. Eine Lektion zu diesem Abschnitt gibt es nicht.
+  - Abschnitt 3.3.3, Seiten 29–30, die erste Deklaration: var tempC float64 in Listing 3.2, mit dem Null-Wert 0. Lektion: „Das erste eigene Programm“, Schritt 3.
   - Abschnitt 3.3.4, Seiten 30–32, Bezeichner: Welche Namen eine Variable haben darf. Lektion: Bezeichner und Schlüsselwörter in Go.
   - Abschnitt 3.4, Seiten 37–41, Gültigkeitsbereich: Lektion: Fehlersuche: drei Go-Programme mit mehreren Fehlern, Schritt 1.
 

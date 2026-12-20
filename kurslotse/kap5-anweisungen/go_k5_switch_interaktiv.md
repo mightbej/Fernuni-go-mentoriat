@@ -13,7 +13,7 @@ Für alle Schritte gilt:
 - Go wertet den switch-Ausdruck einmal aus und vergleicht seinen Wert von oben nach unten mit den case-Ausdrücken. Beim ersten Treffer führt Go den Anweisungsteil aus, und die switch-Anweisung ist zu Ende. Die Abschnitte darunter prüft Go nicht mehr.
 - In Go gibt es keinen Fallthrough: Nach einem Anweisungsteil läuft das Programm nicht in den nächsten case-Abschnitt weiter. Ein `break` braucht die switch-Anweisung in Go nicht.
 - Ein Programm mit Zeilennummern steht in einem dunklen Kasten, die Nummern stehen am linken Rand.
-- Schritt 1 bis 4 folgen dem Kurstext. Schritt 5 enthält Faustregeln des Mentors, die nicht im Kurstext stehen.
+- Schritt 1 bis 4 folgen dem Kurstext. Schritt 5 enthält Faustregeln aus der Praxis, die nicht im Kurstext stehen.
 
 ## Worum es geht
 
@@ -25,7 +25,7 @@ Reiter: worum
 - Oben steht, was eine Mehrfachverzweigung ist: eine Auswahl unter mehr als zwei Fällen.
 - Der Codeblock zeigt eine kurze switch-Anweisung über `num` mit `case 1:`, `case 2:` und `default:`.
 - Eine Liste nennt zwei frühere Stellen des Kurstexts: Abschnitt 2.1 mit `IF b THEN … ELSE …` und Abschnitt 5.5.1 mit der Mehrfachverzweigung durch `else if`.
-- Eine zweite Liste sagt, was die fünf Schritte der Seite zeigen.
+- Eine zweite Liste sagt, was die sechs Schritte der Seite zeigen; Schritt 6 ist der Bezug zum Kurstext.
 
 ### Handgriffe
 
@@ -170,8 +170,8 @@ Reiter: praxis
 ### Aufbau der Darstellung
 
 - Zu sehen ist eine Karte mit Text und Codeblöcken. Eine Demo gibt es hier nicht.
-- Oben sagt ein gelber Kasten: Die Faustregeln stammen vom Mentor und stehen nicht in Abschnitt 5.5.2 des Kurstexts. Go übersetzt jedes Beispiel, auch die drei mit dem Kommentar „falsch“.
-- Stoff des Kurses ist, was im Kurstext steht: die switch-Anweisung aus Abschnitt 5.5.2, wie sie Schritt 1 bis 4 zeigen. Die drei Faustregeln dieses Schritts sind Ratschläge des Mentors und gehören nicht zu diesem Stoff.
+- Oben sagt ein gelber Kasten: Die Faustregeln stehen nicht in Abschnitt 5.5.2 des Kurstexts. Go übersetzt jedes Beispiel, auch die drei mit dem Kommentar „falsch“.
+- Stoff des Kurses ist, was im Kurstext steht: die switch-Anweisung aus Abschnitt 5.5.2, wie sie Schritt 1 bis 4 zeigen. Die drei Faustregeln dieses Schritts sind Ratschläge aus der Praxis und gehören nicht zu diesem Stoff.
 - Welche Fragen das Quiz stellt, steht auf dieser Seite nicht.
 - Welche Aufgaben die Klausur stellt, ist nicht bekannt: Es steht weder auf dieser Seite noch im Kurstext. Ob eine Faustregel in der Klausur vorkommt oder nicht, lässt sich deshalb nicht sagen. Verbindlich sind der Kurstext und Moodle der FernUniversität.
 - Was in der Klausur vorkommen darf und was nicht, steht ebenfalls nicht auf dieser Seite. Auskunft dazu gibt nur Moodle der FernUniversität.
@@ -203,7 +203,7 @@ Reiter: kurstext
   - 2 switch oder if, 5.5.2, Seiten 134–136: Expertenwissen 5.11: Der Vergleich von switch und if und das Expertenwissen 5.11 stammen aus dem Kurstext. Die Funktion f mit dem Zähler ist ein eigenes Beispiel.
   - 3 Ohne switch-Ausdruck, 5.5.2, Seite 135: Die switch-Anweisung ohne switch-Ausdruck stammt aus dem Kurstext. Das Programm mit if und die Meldung des Compilers gibt die Lektion dazu.
   - 4 In anderen Sprachen, 5.5.2, Seite 137: Sprachvergleich 5.12: Der Sprachvergleich mit dem Fallthrough stammt aus dem Kurstext. Die drei Programme sind eigene Beispiele.
-  - 5 Aus der Praxis, kein Abschnitt: Aus dem Kurstext stammt nichts. Die Faustregeln stammen aus der Praxis des Mentors.
+  - 5 Aus der Praxis, kein Abschnitt: Aus dem Kurstext stammt nichts. Die Faustregeln ergänzt die Lektion.
 - Unter „Wo das Thema im Kurstext noch vorkommt“ stehen diese Abschnitte:
   - Abschnitt 2.1, Seiten 5–8, Sprünge und Schleifen: Ohne Kontrollanweisungen laufen die Anweisungen der Reihe nach. Bedingte Sprünge und Schleifen ändern diese Reihenfolge. Lektion: Imperative Programmierung, Schritt 3.
   - Abschnitt 5.5.1, Seiten 129–132, if-Anweisung: Lektion: if-Anweisung in Go.

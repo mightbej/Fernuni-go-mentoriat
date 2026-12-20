@@ -49,7 +49,7 @@ Reiter: worum
 
 - Zu sehen ist eine Karte mit Text. Eine Demo gibt es hier nicht.
 - Der Text sagt: Eine Schleife endet, wenn ihre Bedingung `false` ergibt, und Go prüft die Bedingung nur vor jedem Schleifendurchlauf. Stellt ein Programm erst mitten im Rumpf fest, dass Weitermachen keinen Sinn hat, verlässt `break` die Schleife sofort. Am Ende berechnet der Student Fakultäten, bis das Ergebnis nicht mehr in den Typ passt.
-- Unter „Wie die Lektion vorgeht“ sagt ein Satz, dass in jedem Schritt mit Demo zuerst ausprobiert wird, danach erklärt der Text, was der Student gesehen hat, und „Teste dich“ fragt es ab. Darunter nennt eine Liste die sieben Schritte der Lektion.
+- Unter „Wie die Lektion vorgeht“ sagt ein Satz, dass in jedem Schritt mit Demo zuerst ausprobiert wird, danach erklärt der Text, was der Student gesehen hat, und „Teste dich“ fragt es ab. Darunter nennt eine Liste die acht Schritte der Lektion, Schritt 8 ist der Bezug zum Kurstext.
 
 ### Handgriffe
 
@@ -127,7 +127,7 @@ Reiter: fallstricke
 - „break in einer switch-Anweisung“: Die Schleife soll bei 3 enden, `break` steht aber in `case i == 3:` einer switch-Anweisung. Ausgabe 1, 2, Abbruch, 3, 4, 5. Mit einer if-Anweisung statt switch gibt das Programm 1, 2, Abbruch aus.
 - „Ein break, das nie an die Reihe kommt“: `n := 1`, `for {` mit `if n == 10 { break }` und `n += 2`. `n` ist immer ungerade, die Schleife endet nicht von selbst und gibt nichts aus. Mit `n >= 10` endet sie bei 11.
 - „Code nach break“: Eine Ausgabe steht hinter `break` im Block. Sie kommt nie an die Reihe, das Programm gibt nur 1 aus. Go übersetzt das ohne Meldung.
-- Teste dich: `n += 4` mit `n == 10` endet nie. `fmt.Println("Stopp")` hinter `break` erscheint nie.
+- Teste dich: `n += 4` mit `n == 10` endet nie. In zwei geschachtelten Schleifen verlässt `break` bei `j == 2` nur die innere, Ausgabe `1 1` und `2 1`.
 
 ### Handgriffe
 

@@ -50,7 +50,7 @@ Reiter: worum
 
 - Zu sehen ist eine Karte mit Text. Eine Demo gibt es hier nicht.
 - Der Text nennt Werte, die sich nie ändern: 24 Stunden am Tag, ein Steuersatz von 19 Prozent, die Kreiszahl π. Eine Konstante verbindet einen Namen mit einem festen Wert und lässt sich nicht ändern. Den Wert kennt der Compiler schon beim Übersetzen.
-- Unter „Wie die Lektion vorgeht“ sagt ein Satz, dass in jedem Schritt mit Demo zuerst ausprobiert wird, danach erklärt der Text, was der Student gesehen hat, und „Teste dich“ fragt es ab. Darunter nennt eine Liste die sieben Schritte der Lektion.
+- Unter „Wie die Lektion vorgeht“ sagt ein Satz, dass in jedem Schritt mit Demo zuerst ausprobiert wird, danach erklärt der Text, was der Student gesehen hat, und „Teste dich“ fragt es ab. Darunter nennt eine Liste die acht Schritte der Lektion, Schritt 8 ist der Bezug zum Kurstext.
 
 ### Handgriffe
 
@@ -166,7 +166,7 @@ Reiter: praxis
 - Das Programm steht mit Zeilennummern auf dunklem Grund. Jede Zahl 12 ist ein Knopf, ein Klick macht 13 daraus, ein zweiter wieder 12. Eine geänderte Zahl hat einen roten Rand.
 - Darunter ein Kasten mit „Treffer der Suche“ und der Ausgabe des Programms, darunter ein Kasten mit Sätzen zum Stand der Aufgabe.
 - Nach der Demo unter „Wozu Konstanten“: Eine Liste nennt vier Gründe für eine Konstante: verständlicher Name, eine Stelle zum Ändern, die Bedeutung erkennbar machen, einmal rechnen. Die Gründe stammen aus Abschnitt 5.2, die HTML-Seite nennt den Abschnitt hier nicht.
-- Unter „Faustregeln“ sagt ein gelber Kasten, dass die Faustregeln vom Mentor stammen und nicht aus dem Kurstext. Die vier Faustregeln: Der Name nennt die Bedeutung; zusammengehörige Konstanten stehen in einer Klammer; der Typ fehlt, solange ihn keine Stelle verlangt; was sich ändert, ist eine Variable.
+- Unter „Faustregeln“ sagt ein gelber Kasten, dass die Faustregeln nicht aus dem Kurstext stammen. Die vier Faustregeln: Der Name nennt die Bedeutung; zusammengehörige Konstanten stehen in einer Klammer; der Typ fehlt, solange ihn keine Stelle verlangt; was sich ändert, ist eine Variable.
 - Am Ende des Schritts steht der blaue Kasten „Teste dich“ mit zwei Fragen: Wie viele Stellen ändern sich mit den Konstanten `minutenProStunde` und `sekundenProMinute`, wenn eine Minute 100 Sekunden hätte? Die Auflösung: eine. Welcher Name passt zu 1.60934: `zahl`, `einsKommaSechs` oder `kmProMeile`? Die Auflösung: `kmProMeile`.
 
 ### Handgriffe
@@ -183,7 +183,7 @@ Reiter: quiz
 
 ### Aufbau der Darstellung
 
-- Ein Satz sagt: vier Fragen zu dieser Lektion, nach dem Klick auf eine Antwort steht darunter, ob sie stimmt und warum.
+- Ein Satz sagt: Nach dem Klick auf eine Antwort steht darunter, ob sie stimmt und warum.
 - Vier Fragen mit je vier Antworten als Knöpfe A bis D:
   - Frage 1: Welche Deklaration übersetzt Go nicht, danach folgt jeweils `fmt.Println(tage)`? A) `const tage = 365`, B) `const tage int = 365`, C) `const tage int`, richtig, D) `var tage int`.
   - Frage 2: `const anteil = 3 / 4`, `fmt.Println(anteil)`. A) 0.75, B) 0, richtig, C) 1, D) Go übersetzt das Programm nicht.
@@ -240,7 +240,7 @@ Reiter: kurstext
   - 2 Mit und ohne Typ: 5.2, Seiten 125–126, Expertenwissen 5.6; 5.1, Seite 114, Standardtyp; 4.7, Seiten 109–111.
   - 3 Konstante Ausdrücke: 4.1.2, Seite 52, und 5.2, Seiten 124–126.
   - 4 Fallstricke: 5.2, Seite 124, und 4.3.8, Seiten 78–79.
-  - 5 Aus der Praxis: 5.2, Seiten 124–125, die Gründe für eine Konstante. Die Faustregeln stammen vom Mentor.
+  - 5 Aus der Praxis: 5.2, Seiten 124–125, die Gründe für eine Konstante. Die Faustregeln ergänzt die Lektion.
   - 6 Quiz: 5.2 und 4.1.2.
   - 7 Selbst ausprobieren: 5.2 und 4.2.1, Seiten 54–57.
 - Unter „Wo das Thema im Kurstext noch vorkommt“: 3.3.4 mit `iota` unter den vorgegebenen Bezeichnern, ohne Erklärung im Kurstext; 4.7 mit der Lektion „Typkonvertierung“; 5.3 mit der Lektion „Zuweisungen“.
