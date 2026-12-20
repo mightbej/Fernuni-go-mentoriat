@@ -57,7 +57,6 @@ Reiter: worum
 - Der Text sagt: Die äußere Schleife wiederholt den gleichen Durchgang für einen immer kürzeren Anfang des Arrays. Das lässt sich rekursiv schreiben.
 - Unter „Womit das Programm auskommt“ stehen Links auf die Lektion „Rekursion in Go“, Schritt 1 und 2 und Schritt 3 „Wenn die Rekursion nicht endet“, auf die Programmierübung „Bubble Sort mit Zeigern“ und auf die Programmierübung „Sortieren mit Bubble Sort“ in Kapitel 6.
 - Unter „Die fünf Schritte“ steht, dass in Schritt 2 zuerst mit der Demo ausprobiert wird. Eine Liste sagt, was die Schritte 1 bis 5 zeigen.
-- Ein gelber Kasten sagt, dass auf der Seite kein Go läuft.
 
 ### Handgriffe
 

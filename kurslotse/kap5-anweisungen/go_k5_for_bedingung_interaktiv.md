@@ -27,7 +27,6 @@ Reiter: worum
 - Eine Liste nennt die drei Arten der for-Anweisung: mit Bedingung (Abschnitt 5.5.3.1, Thema dieser Seite), mit for-Klausel (Abschnitt 5.5.3.2), mit `range` (Abschnitt 6.2).
 - Eine zweite Liste nennt drei frühere Stellen des Kurstexts: Abschnitt 2.1 mit `GOTO` und `WHILE b {…}`, Abschnitt 2.5 mit dem größten gemeinsamen Teiler als Flussdiagramm und Struktogramm, Abschnitt 5.5.1 mit der if-Anweisung.
 - Eine dritte Liste sagt, was die fünf Schritte der Seite zeigen.
-- Ein gelber Kasten sagt, dass die Programme der Seite mit Go 1.26 ausgeführt sind.
 
 ### Handgriffe
 

@@ -50,7 +50,6 @@ Reiter: worum
 - Zu sehen ist eine Karte mit Text. Eine Demo gibt es hier nicht.
 - Der Text sagt: Bisher führt ein Programm jede Anweisung der Reihe nach aus. Viele Aufgaben verlangen eine Entscheidung, etwa eine Meldung nur bei einem Kontostand im Minus. Die bedingte Anweisung, in Go die if-Anweisung, führt einen Teil des Programms nur aus, wenn eine Bedingung erfüllt ist. Ob sie erfüllt ist, entscheidet sich erst zur Laufzeit. Die if-Anweisung ist eine Kontrollfluss-Anweisung.
 - Unter „Wie die Lektion vorgeht“ sagt ein Satz, dass in jedem Schritt mit Demo zuerst ausprobiert wird, danach erklärt der Text, was der Student gesehen hat, und „Teste dich“ fragt es ab. Darunter nennt eine Liste die neun Schritte der Lektion, darunter Schritt 8 „Quiz“.
-- Ein gelber Kasten sagt, dass auf der Seite kein Go läuft.
 
 ### Handgriffe
 

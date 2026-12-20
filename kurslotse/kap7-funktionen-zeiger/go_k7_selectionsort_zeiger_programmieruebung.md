@@ -57,7 +57,6 @@ Reiter: worum
 - Der Text sagt: Das Programm mit Kopien kopiert für die zehn Zahlen 230 Elemente, und `swap` muss ihre Kopie zurückgeben. Diese Übung übergibt die Adresse des Arrays, das Verfahren bleibt gleich.
 - Unter „Womit das Programm auskommt“ stehen Links auf die Lektion „Zeiger in Go“ mit Schritt 1 und 2, Schritt 3 und Schritt 4, auf die Programmierübung „Bubble Sort mit Zeigern“ und auf den Exkurs „Das Kopier-Problem“.
 - Unter „Die vier Schritte“ steht, was die Schritte 1 bis 4 zeigen. In Schritt 3 wird zuerst mit der Demo ausprobiert.
-- Ein gelber Kasten sagt, dass auf der Seite kein Go läuft und sich das Programm in Schritt 4 im Editorlotsen ausführen lässt.
 
 ### Handgriffe
 

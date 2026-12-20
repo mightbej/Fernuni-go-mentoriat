@@ -47,7 +47,6 @@ Reiter: worum
 - Zu sehen ist eine Karte mit Text. Eine Demo gibt es hier nicht.
 - Der Text erklärt `byte` als Alias für `uint8` und wann man im Quelltext `byte` und wann `uint8` schreibt. Das steht in Abschnitt 4.3.6, die HTML-Seite nennt den Abschnitt erst im Reiter „Bezug zum Kurstext“.
 - Unter „Wie die Lektion vorgeht“ sagt ein Satz, dass in jedem Schritt mit Demo zuerst ausprobiert wird, danach erklärt der Text, was der Student gesehen hat, und „Teste dich“ fragt es ab. Darunter nennt eine Liste die acht Schritte der Lektion, darunter Schritt 7 „Quiz“. Ein Satz sagt, dass Schritt 1 bis 4 und 6 dasselbe Byte zeigen.
-- Ein gelber Kasten sagt, dass auf der Seite kein Go läuft.
 
 ### Handgriffe
 

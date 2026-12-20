@@ -51,7 +51,6 @@ Reiter: worum
 - Der Text nennt Beispiele für Größen, die keine ganzen Zahlen sind: ein Radius von 2,5 Metern, eine Temperatur von −0,5 Grad, die Kreiszahl π. Eine Gleitkommazahl ist eine Näherung einer reellen Zahl.
 - Er nennt die Typen `float32` und `float64`, `float64` für die Praxis, und dass 0.1 + 0.2 nicht genau 0.3 ergibt.
 - Unter „Wie die Lektion vorgeht“ sagt ein Satz, dass in jedem Schritt mit Demo zuerst ausprobiert wird, danach erklärt der Text, was der Student gesehen hat, und „Teste dich“ fragt es ab. Darunter nennt eine Liste die zehn Schritte der Lektion.
-- Ein gelber Kasten sagt, dass auf der Seite kein Go läuft.
 
 ### Handgriffe
 

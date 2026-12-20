@@ -53,7 +53,6 @@ Reiter: worum
 - Ein Wert, der die Adresse einer Variable ist, heißt Zeiger, englisch pointer.
 - Unter „Ein Zeichen, das du schon benutzt hast“: Im Zahlenraten stand `fmt.Scan(&geratenZahl)`. `&geratenZahl` ist die Adresse der Variable. `fmt.Scan` bekommt die Adresse und legt die Eingabe in der Variable ab. Mit dem Wert allein ginge das nicht, denn der käme als Kopie an.
 - Eine Liste nennt die sieben Schritte der Lektion. Ein Satz davor sagt, dass in Schritt 1 bis 5 zuerst ausprobiert wird, danach erklärt der Text, was zu sehen war, und „Teste dich“ fragt es ab.
-- Ein gelber Kasten sagt, dass auf der Seite kein Go läuft.
 
 ### Handgriffe
 

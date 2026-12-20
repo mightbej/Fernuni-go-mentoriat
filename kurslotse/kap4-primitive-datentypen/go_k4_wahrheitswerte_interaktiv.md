@@ -47,7 +47,6 @@ Reiter: worum
 - Zu sehen ist eine Karte mit Text. Eine Demo gibt es hier nicht.
 - Der Text nennt Fragen, die ein Programm mit wahr oder falsch beantwortet: volljährig, Öffnungszeit, Schaltjahr. Für diese Werte hat Go den Typ `bool`, ein Wert dieses Typs heißt Wahrheitswert.
 - Unter „Wie die Lektion vorgeht“ sagt ein Satz, dass in jedem Schritt mit Demo zuerst ausprobiert wird, danach erklärt der Text, was der Student gesehen hat, und „Teste dich“ fragt es ab. Darunter nennt eine Liste die acht Schritte der Lektion.
-- Ein gelber Kasten sagt, dass auf der Seite kein Go läuft.
 
 ### Handgriffe
 

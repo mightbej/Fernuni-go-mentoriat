@@ -59,7 +59,6 @@ Reiter: worum
 - Eine Liste nennt, was am Programm mit Kopien stört: der Umweg über `a = swap(a, i)` und die 910 kopierten Elemente.
 - Unter „Womit das Programm auskommt“ stehen Links auf die Lektion „Zeiger in Go“, Schritt 1 zu Adresse und Zeiger-Typ, Schritt 3 mit `verdopple` und Schritt 4 mit `kulanz` und dem Parameter `pa *[6]int`, und auf den Exkurs „Das Kopier-Problem“.
 - Unter „Die fünf Schritte“ steht, dass in Schritt 1 und 3 zuerst mit der Demo ausprobiert wird. Eine Liste sagt, was die Schritte 1 bis 5 zeigen.
-- Ein gelber Kasten sagt, dass auf der Seite kein Go läuft.
 
 ### Handgriffe
 

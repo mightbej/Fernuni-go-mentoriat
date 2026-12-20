@@ -58,7 +58,7 @@ Reiter: worum
 - Danach sind zwei kleinere Aufgaben übrig: den linken und den rechten Teil sortieren.
 - Der Teil „Womit das Programm auskommt“ nennt mit Links: „Arrays in Go“, „Funktionen in Go“ mit Schritt 4 und 6, „Zeiger in Go“ mit Schritt 4, „Rekursion in Go“.
 - Der Teil „Die fünf Schritte“ sagt, dass in jedem Schritt zuerst ausprobiert wird, danach der Text das Programm erklärt und „Teste dich“ es abfragt. Eine Liste nennt die Schritte 1 bis 5.
-- Ein gelber Kasten sagt: Quicksort stammt von Tony Hoare, 1959, und kommt im Kurstext nicht vor. Auf der Seite läuft kein Go, alle Programme und Ausgaben sind mit Go 1.26 geprüft.
+- Ein gelber Kasten sagt: Quicksort stammt von Tony Hoare, 1959, und kommt im Kurstext nicht vor. Die Übung ist eine Ergänzung des Mentors.
 
 ### Handgriffe
 

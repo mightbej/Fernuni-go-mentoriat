@@ -52,7 +52,6 @@ Reiter: worum
 - Der erste Codeblock legt drei Arrays `anna`, `ben` und `cem` vom Typ `[6]int` an. Der Text sagt: Über jedes Array kann eine Schleife laufen, über die drei Namen nicht. Das ist das gleiche Problem wie bei `p1` bis `p6` in der Lektion „Arrays in Go“.
 - Der zweite Codeblock zeigt das Literal `punkte := [3][6]int{…}` über fünf Zeilen und die Ausgabe `[[18 25 9 30 22 14] [20 17 28 12 26 19] [11 30 24 27 8 21]]`.
 - Eine Liste nennt die fünf Schritte der Lektion. Ein Satz davor sagt, dass in Schritt 1 bis 3 zuerst ausprobiert wird, danach erklärt der Text, was zu sehen war, und „Teste dich“ fragt es ab.
-- Ein gelber Kasten sagt, dass auf der Seite kein Go läuft.
 
 ### Handgriffe
 

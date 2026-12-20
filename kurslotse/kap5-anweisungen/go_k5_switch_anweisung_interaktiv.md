@@ -52,7 +52,6 @@ Reiter: worum
 - Der Text erklärt die Mehrfachverzweigung am Beispiel der Medaillen für Platz 1 bis 3. Mit `if` und `else if` steht der Vergleich `platz ==` in jedem Zweig. Die switch-Anweisung nennt den Wert nur einmal. Ein Codeblock zeigt die switch-Anweisung mit `switch platz {`, drei case-Abschnitten und `default`.
 - Ein Absatz sagt: Die switch-Anweisung ist wie die if-Anweisung eine Kontrollfluss-Anweisung. Am Ende berechnet der Student eine Note aus einer Punktzahl.
 - Unter „Wie die Lektion vorgeht“ sagt ein Satz, dass in jedem Schritt mit Demo zuerst ausprobiert wird, danach erklärt der Text, was der Student gesehen hat, und „Teste dich“ fragt es ab. Darunter nennt eine Liste die sieben Schritte der Lektion.
-- Ein gelber Kasten sagt, dass auf der Seite kein Go läuft.
 
 ### Handgriffe
 

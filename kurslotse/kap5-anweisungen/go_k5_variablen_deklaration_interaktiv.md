@@ -26,7 +26,6 @@ Reiter: worum
 - Der Codeblock zeigt die zwei Schreibweisen: `var foo int = 42` und `foo := 42`. In einem Programm steht nur eine der zwei Zeilen. Stünden beide untereinander, meldete der Compiler einen Fehler, weil `foo` dann zweimal deklariert wäre.
 - Eine Liste nennt drei frühere Stellen des Kurstexts: Abschnitt 2.2 mit Variable, Wert, Typ und Speicherplatz, Abschnitt 3.3.3 mit `var tempC float64` aus Listing 3.2, Kapitel 4 mit den Typen.
 - Eine zweite Liste sagt, was die fünf Schritte der Seite zeigen.
-- Ein gelber Kasten sagt, dass die Programme der Seite mit Go 1.26 ausgeführt sind.
 
 ### Handgriffe
 

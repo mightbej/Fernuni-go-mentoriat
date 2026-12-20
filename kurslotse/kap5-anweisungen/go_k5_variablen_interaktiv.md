@@ -53,7 +53,6 @@ Reiter: worum
 - Eine Liste nennt die drei Aufgaben der Deklaration im Modell: erzeugen (Zellen reservieren), belegen (Initialwert als Bitmuster in die Zellen), benennen (neue Zeile in der Namenstabelle).
 - Ein gelber Kasten sagt, dass die Namenstabelle nur ein Modell für die Arbeit des Compilers ist.
 - Unter „Wie die Lektion vorgeht“ sagt ein Satz, dass in jedem Schritt mit Demo zuerst ausprobiert wird, danach erklärt der Text, was der Student gesehen hat, und „Teste dich“ fragt es ab. Darunter nennt eine Liste die sieben Schritte der Lektion. Zu Schritt 7 steht dort: vier Programme, die einen Preis mit Rabatt berechnen.
-- Ein gelber Kasten sagt, dass auf der Seite kein Go läuft.
 
 ### Handgriffe
 

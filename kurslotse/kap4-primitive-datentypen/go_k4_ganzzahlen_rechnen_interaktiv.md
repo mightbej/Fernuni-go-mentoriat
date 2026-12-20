@@ -48,7 +48,6 @@ Reiter: worum
 - Zu sehen ist eine Karte mit Text. Eine Demo gibt es hier nicht.
 - Der Text sagt: Die vorige Lektion zeigte die Typen für ganze Zahlen, diese zeigt, wie Go mit ihnen rechnet. Die Division zweier ganzer Zahlen liefert eine ganze Zahl, den Rest liefert ein eigener Operator. Am Ende rechnet der Student Sekunden in Stunden, Minuten und Sekunden um.
 - Unter „Wie die Lektion vorgeht“ sagt ein Satz, dass in jedem Schritt mit Demo zuerst ausprobiert wird, danach erklärt der Text, was der Student gesehen hat, und „Teste dich“ fragt es ab. Darunter nennt eine Liste die sieben Schritte der Lektion.
-- Ein gelber Kasten sagt, dass auf der Seite kein Go läuft.
 
 ### Handgriffe
 

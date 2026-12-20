@@ -27,7 +27,6 @@ Reiter: worum
 - Beide Programme geben die Quadratzahlen 1, 4, 9 bis 100 aus.
 - Eine Liste nennt drei frühere Abschnitte des Kurstexts: 5.5.3.1 mit der for-Anweisung mit Bedingung, 5.4 mit den einfachen Anweisungen, 5.1.3 mit dem Gültigkeitsbereich.
 - Eine zweite Liste sagt, was die fünf Schritte der Seite zeigen.
-- Ein gelber Kasten sagt, dass die Programme der Seite mit Go 1.26 ausgeführt sind.
 
 ### Handgriffe
 

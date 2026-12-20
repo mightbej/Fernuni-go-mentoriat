@@ -24,7 +24,6 @@ Reiter: worum
 - Oben steht, was eine bedingte Anweisung ist: Ein Stück des Programms läuft nur, wenn eine Bedingung erfüllt ist. Das entscheidet sich erst, während das Programm läuft.
 - Eine Liste nennt drei frühere Stellen des Kurstexts: Abschnitt 2.1 mit `IF b THEN {…}` und dem Block, Abschnitt 2.5 mit Flussdiagramm und Struktogramm, Abschnitt 4.5 mit dem booleschen Ausdruck. Beim booleschen Ausdruck stehen Links auf die Lektionen „Logische Operatoren und Vergleiche in Go“ und „Wahrheitswerte und Kurzschluss-Auswertung“.
 - Eine zweite Liste sagt, was die fünf Schritte der Seite zeigen.
-- Ein gelber Kasten sagt, dass die Programme der Seite mit Go 1.26 ausgeführt sind.
 
 ### Handgriffe
 

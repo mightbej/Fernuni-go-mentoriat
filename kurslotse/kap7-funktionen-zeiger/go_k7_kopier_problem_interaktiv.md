@@ -48,7 +48,7 @@ Reiter: worum
 - Der Text nennt die Aussage aus Abschnitt 7.2 und das Beispiel der Seite, die Funktion `swap`.
 - Unter „Was dazugehört“ stehen drei Punkte mit Links: die Lektion „Funktionen in Go“ mit Schritt 6 und der Funktion `kulanz`, die zwei Programmierübungen zum Sortieren aus Kapitel 6 und die Lektion „Zeiger in Go“, die auf den Exkurs folgt.
 - Unter „Wie der Exkurs vorgeht“ steht, was die Schritte 1 bis 3 zeigen. Schritt 3 ist ein Ausblick.
-- Ein gelber Kasten sagt: Auf der Seite läuft kein Go. Der Exkurs zählt Elemente und misst keine Zeit. Ein Compiler darf eine Kopie einsparen.
+- Ein gelber Kasten sagt: Der Exkurs zählt Elemente und misst keine Zeit. Ein Compiler darf eine Kopie einsparen.
 
 ### Handgriffe
 

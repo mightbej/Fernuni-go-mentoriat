@@ -51,7 +51,6 @@ Reiter: worum
 - Zu sehen ist eine Karte mit Text. Eine Demo gibt es hier nicht.
 - Der Text nennt Werte, die sich nie ändern: 24 Stunden am Tag, ein Steuersatz von 19 Prozent, die Kreiszahl π. Eine Konstante verbindet einen Namen mit einem festen Wert und lässt sich nicht ändern. Den Wert kennt der Compiler schon beim Übersetzen.
 - Unter „Wie die Lektion vorgeht“ sagt ein Satz, dass in jedem Schritt mit Demo zuerst ausprobiert wird, danach erklärt der Text, was der Student gesehen hat, und „Teste dich“ fragt es ab. Darunter nennt eine Liste die sieben Schritte der Lektion.
-- Ein gelber Kasten sagt, dass auf der Seite kein Go läuft.
 
 ### Handgriffe
 

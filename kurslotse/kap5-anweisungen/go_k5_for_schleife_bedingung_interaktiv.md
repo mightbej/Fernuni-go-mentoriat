@@ -52,7 +52,6 @@ Reiter: worum
 - Zu sehen ist eine Karte mit Text. Eine Demo gibt es hier nicht.
 - Der Text sagt: Bisher läuft jede Zeile höchstens einmal, `if` und `switch` wiederholen nichts. Die Wiederholungsanweisung, kurz Schleife, führt einen Block aus, solange eine Bedingung erfüllt ist. In Go beginnt jede Schleife mit `for`, es gibt drei Arten. Diese Lektion zeigt die for-Anweisung mit Bedingung, die nächste die for-Klausel, die dritte Art kommt bei den Arrays. Am Ende berechnet der Student die Ziffernsumme einer Zahl.
 - Unter „Wie die Lektion vorgeht“ sagt ein Satz, dass in jedem Schritt mit Demo zuerst ausprobiert wird, danach erklärt der Text, was der Student gesehen hat, und „Teste dich“ fragt es ab. Darunter nennt eine Liste die sieben Schritte der Lektion.
-- Ein gelber Kasten sagt, dass auf der Seite kein Go läuft.
 
 ### Handgriffe
 

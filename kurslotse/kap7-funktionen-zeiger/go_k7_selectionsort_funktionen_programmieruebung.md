@@ -54,7 +54,6 @@ Reiter: worum
 - Eine Liste nennt die zwei Teile einer Runde, die Funktionen werden: Suche und Tausch.
 - Unter „Womit das Programm auskommt“ stehen Links auf die Programmierübung „Sortieren mit Selection Sort“ in Kapitel 6, auf die Lektion „Funktionen in Go“ mit Schritt 1 bis 3 und Schritt 6 und auf die Programmierübung „Bubble Sort mit Funktionen“. Zeiger braucht das Programm nicht.
 - Unter „Die vier Schritte“ steht, was die Schritte 1 bis 4 zeigen. In Schritt 3 wird zuerst mit der Demo ausprobiert.
-- Ein gelber Kasten sagt, dass auf der Seite kein Go läuft und sich das Programm in Schritt 4 im Editorlotsen ausführen lässt.
 
 ### Handgriffe
 

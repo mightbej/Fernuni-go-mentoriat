@@ -51,7 +51,6 @@ Reiter: worum
 - Zu sehen ist eine Karte mit Text. Eine Demo gibt es hier nicht.
 - Der Text erklärt am Beispiel von Noten, dass ein Programm oft mit Werten verschiedener Typen rechnet: Die Summe ist eine ganze Zahl, der Durchschnitt eine Gleitkommazahl. Go wandelt den Wert einer Variable nie von selbst in einen anderen Typ um. Eine Typkonvertierung macht aus einem Wert einen Wert eines anderen Typs, in Go steht sie immer ausdrücklich im Programm.
 - Unter „Wie die Lektion vorgeht“ sagt ein Satz, dass in jedem Schritt mit Demo zuerst ausprobiert wird, danach erklärt der Text, was der Student gesehen hat, und „Teste dich“ fragt es ab. Darunter nennt eine Liste die acht Schritte der Lektion.
-- Ein gelber Kasten sagt, dass auf der Seite kein Go läuft.
 
 ### Handgriffe
 

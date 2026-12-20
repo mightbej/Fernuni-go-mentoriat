@@ -51,7 +51,6 @@ Reiter: worum
 - Zu sehen ist eine Karte mit Text und einem festen Codeblock mit `neuerZaehler`. Eine Demo gibt es hier nicht.
 - Der Text sagt: Bisher hat `main` eine Variable deklariert und ihre Adresse übergeben. Jetzt deklariert die Funktion die Variable und liefert ihre Adresse zurück. Das sieht nach einem Fehler aus, weil es lokale Variablen am Ende des Aufrufs bisher nicht mehr gab. In Go endet aber nur der Name `z`, die Variable bleibt bestehen, solange ein Zeiger auf sie zeigt.
 - Eine Liste nennt die fünf Schritte der Lektion.
-- Ein gelber Kasten sagt, dass auf der Seite kein Go läuft.
 
 ### Handgriffe
 

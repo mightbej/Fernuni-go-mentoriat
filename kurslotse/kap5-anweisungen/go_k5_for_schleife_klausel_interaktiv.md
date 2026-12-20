@@ -53,7 +53,6 @@ Reiter: worum
 - Der erste Codeblock zeigt `i := 1`, `for i <= 5 {`, `fmt.Println(i * 10)`, `i++`, `}`. Der zweite zeigt die gleiche Schleife mit for-Klausel: `for i := 1; i <= 5; i++ {`. Beide geben 10, 20, 30, 40 und 50 aus.
 - Am Ende der Lektion gibt das eigene Programm Fläche und Umfang für die Radien 1 bis 10 als Tabelle aus.
 - Unter „Wie die Lektion vorgeht“ sagt ein Satz, dass in jedem Schritt mit Demo zuerst ausprobiert wird, danach erklärt der Text, was der Student gesehen hat, und „Teste dich“ fragt es ab. Darunter nennt eine Liste die sieben Schritte der Lektion.
-- Ein gelber Kasten sagt, dass auf der Seite kein Go läuft.
 
 ### Handgriffe
 

@@ -49,7 +49,6 @@ Reiter: worum
 - Ein Text sagt, dass der Student sein erstes eigenes Programm schreibt.
 - Darunter steht ein festes Programm zum Einkauf: `hefte := 3`, `preis := 2`, `versand := 4`, `gesamt := 0`, `gesamt = hefte*preis + versand`, `fmt.Println("Gesamtpreis:", gesamt)`. Darunter seine Ausgabe `Gesamtpreis: 10`. Es ist ein eigenes Beispiel der Lektion. Schritt 4 wertet seinen Ausdruck aus.
 - Ein Satz sagt, dass in Schritt 1 bis 6 zuerst mit der Demo ausprobiert wird, danach erklärt der Text, was der Student gesehen hat, und „Teste dich“ fragt es ab. Eine Liste nennt die acht Schritte der Lektion.
-- Ein gelber Kasten sagt, dass auf der Seite kein Go läuft.
 
 ### Handgriffe
 

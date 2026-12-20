@@ -27,7 +27,6 @@ Reiter: worum
 - Der Codeblock zeigt eine Schleife `for k := 1; k <= 5; k++ {` mit `if k == 3 { break }` und danach `fmt.Print(k, " ")`. Das Programm gibt `1 2` aus.
 - Eine Liste nennt drei frühere Abschnitte des Kurstexts: 5.5.3.2 mit der for-Klausel, 5.5.3.1 mit der Flag-Variable, 4.3.8 mit dem arithmetischen Überlauf.
 - Eine zweite Liste sagt, was die vier Schritte der Seite zeigen.
-- Ein gelber Kasten sagt, dass die Programme der Seite mit Go 1.26 ausgeführt sind.
 
 ### Handgriffe
 

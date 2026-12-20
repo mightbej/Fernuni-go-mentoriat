@@ -57,7 +57,7 @@ Reiter: worum
 - Der Text sagt: Jede der zwei Funktionen bekommt eine Kopie des Arrays, `swap` muss deshalb ihre geänderte Kopie zurückgeben.
 - Unter „Womit das Programm auskommt“ stehen Links auf die Programmierübung „Sortieren mit Bubble Sort“ in Kapitel 6 und auf die Lektion „Funktionen in Go“, Schritt 2 und 3 zu Parameter und Rückgabe und Schritt 6 zur Kopie mit `kulanz`. Zeiger braucht das Programm noch nicht.
 - Unter „Die fünf Schritte“ steht, dass der Student in Schritt 3 den Ablauf zuerst in der Demo ausprobiert. Danach erklärt der Text, und „Teste dich“ fragt den Inhalt ab. Eine Liste sagt, was die Schritte 1 bis 5 zeigen.
-- Ein gelber Kasten sagt: Die Funktionen machen das Programm lesbarer und nicht schneller. Auf der Seite läuft kein Go.
+- Ein gelber Kasten sagt: Die Funktionen machen das Programm lesbarer und nicht schneller.
 
 ### Handgriffe
 

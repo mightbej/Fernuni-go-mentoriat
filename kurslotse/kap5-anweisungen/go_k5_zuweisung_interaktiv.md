@@ -51,7 +51,6 @@ Reiter: worum
 - Zu sehen ist eine Karte mit Text. Eine Demo gibt es hier nicht.
 - Der Text sagt: Eine Variable behält ihren Wert, bis eine Zuweisung ihr einen neuen gibt. Ein imperatives Programm ändert so Schritt für Schritt die Werte seiner Variablen. Oft hängt der neue Wert vom bisherigen ab, zum Beispiel bei einem Kontostand oder einem Zähler. Dafür hat Go kürzere Schreibweisen. Am Ende vertauscht der Student zwei Werte und schreibt einen Kontostand fort.
 - Unter „Wie die Lektion vorgeht“ sagt ein Satz, dass in jedem Schritt mit Demo zuerst ausprobiert wird, danach erklärt der Text, was der Student gesehen hat, und „Teste dich“ fragt es ab. Darunter nennt eine Liste die neun Schritte der Lektion, darunter Schritt 8 „Quiz“.
-- Ein gelber Kasten sagt, dass auf der Seite kein Go läuft.
 
 ### Handgriffe
 

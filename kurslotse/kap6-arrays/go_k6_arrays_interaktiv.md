@@ -51,7 +51,6 @@ Reiter: worum
 - Der erste Codeblock legt sechs Variablen `p1` bis `p6` mit den Punktzahlen an und gibt ihre Summe aus. Der Text sagt: Keine Schleife kann über `p1` bis `p6` laufen, denn jeder Name muss einzeln im Programm stehen.
 - Der zweite Codeblock zeigt `punkte := [6]int{18, 25, 9, 30, 22, 14}` und die Ausgabe `[18 25 9 30 22 14]`. Jeder Wert hat einen Index, über den eine Schleife ihn anspricht.
 - Eine Liste nennt die sieben Schritte der Lektion. Ein Satz davor sagt, dass in Schritt 1 bis 5 zuerst ausprobiert wird, danach erklärt der Text, was zu sehen war, und „Teste dich“ fragt es ab.
-- Ein gelber Kasten sagt, dass auf der Seite kein Go läuft.
 
 ### Handgriffe
 

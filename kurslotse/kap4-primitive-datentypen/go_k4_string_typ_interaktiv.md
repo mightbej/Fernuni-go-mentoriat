@@ -47,7 +47,6 @@ Reiter: worum
 - Zu sehen ist eine Karte mit Text. Eine Demo gibt es hier nicht.
 - Der Text erklärt: Ein String ist eine Folge von Zeichen beliebiger Länge, im Speicher eine Reihe von Bytes. Seine Größe ist anders als bei `byte` oder `int` nicht fest.
 - Unter „Wie die Lektion vorgeht“ sagt ein Satz, dass in jedem Schritt mit Demo zuerst ausprobiert wird, danach erklärt der Text, was der Student gesehen hat, und „Teste dich“ fragt es ab. Darunter nennt eine Liste die acht Schritte der Lektion. Ein Satz sagt, dass Schritt 2, 3 und 6 denselben String zeigen.
-- Ein gelber Kasten sagt, dass auf der Seite kein Go läuft.
 
 ### Handgriffe
 

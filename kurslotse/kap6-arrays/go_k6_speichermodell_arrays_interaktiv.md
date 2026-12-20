@@ -53,7 +53,7 @@ Reiter: worum
 - Ein Absatz erinnert an das Modell mit Zellen, Adressen und der Namenstabelle im Modell, mit dem Satz, dass es die Tabelle so nicht gibt.
 - Ein Satz sagt, warum die Lektion `int16` statt `int` nimmt.
 - Unter „Wie die Lektion vorgeht“ sagt ein Satz, dass in Schritt 1 bis 4 zuerst ausprobiert wird, danach erklärt der Text, was zu sehen war, und „Teste dich“ fragt es ab. Eine Liste nennt die sechs Schritte.
-- Ein gelber Kasten sagt, dass das Modell vereinfacht, dass die Rechnung mit Adressen eine Ergänzung des Mentors ist und nicht im Kurstext steht und dass auf der Seite kein Go läuft.
+- Ein gelber Kasten sagt, dass das Modell vereinfacht und dass die Rechnung mit Adressen eine Ergänzung des Mentors ist und nicht im Kurstext steht.
 
 ### Handgriffe
 

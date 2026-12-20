@@ -26,7 +26,6 @@ Reiter: worum
 - Der Codeblock zeigt eine kurze switch-Anweisung über `num` mit `case 1:`, `case 2:` und `default:`.
 - Eine Liste nennt zwei frühere Stellen des Kurstexts: Abschnitt 2.1 mit `IF b THEN … ELSE …` und Abschnitt 5.5.1 mit der Mehrfachverzweigung durch `else if`.
 - Eine zweite Liste sagt, was die fünf Schritte der Seite zeigen.
-- Ein gelber Kasten sagt, dass die Go-Programme der Seite mit Go 1.26 ausgeführt sind.
 
 ### Handgriffe
 

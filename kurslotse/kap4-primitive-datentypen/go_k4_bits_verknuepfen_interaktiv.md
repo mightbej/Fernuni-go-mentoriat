@@ -49,7 +49,6 @@ Reiter: worum
 - Der Text erklärt, wozu man einzelne Bits braucht: Ein Byte kann acht Schalter speichern, und ein Programm soll einen davon einschalten, ohne die anderen zu verändern.
 - Eine Tabelle nennt die sieben Operatoren mit Name: `a & b` AND, `a | b` OR, `a ^ b` XOR, `a &^ b` AND NOT oder bit-clear, `^a` NOT, `a << n` und `a >> n`.
 - Unter „Wie die Lektion vorgeht“ sagt ein Satz, dass in jedem Schritt mit Demo zuerst ausprobiert wird, danach erklärt der Text, was der Student gesehen hat, und „Teste dich“ fragt es ab. Darunter nennt eine Liste die acht Schritte der Lektion.
-- Ein gelber Kasten sagt, dass auf der Seite kein Go läuft.
 
 ### Handgriffe
 

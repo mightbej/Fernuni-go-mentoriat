@@ -21,7 +21,6 @@ Reiter: start
 - Eine Liste nennt drei Stellen, an denen Konstanten im Kurstext vor Abschnitt 5.2 vorkommen: Abschnitt 2.2 mit dem Begriff und der Zahl Pi, Abschnitt 3.3.3 mit `const nullpunkt float64 = -273.15`, Abschnitt 4.1 mit dem konstanten Ausdruck.
 - Ein konstanter Ausdruck besteht nur aus Literalen und Konstanten. Der Compiler rechnet ihn beim Übersetzen aus.
 - Eine zweite Liste sagt, was die vier Schritte der Seite zeigen.
-- Ein gelber Kasten sagt, dass die Programme der Seite mit Go 1.26 ausgeführt sind.
 
 ### Handgriffe
 

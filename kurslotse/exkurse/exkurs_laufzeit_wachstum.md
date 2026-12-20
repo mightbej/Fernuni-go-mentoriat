@@ -52,7 +52,7 @@ Reiter: grundlagen
 - Die zweite Karte „Fünf Kurven“ zeigt ein festes Schaubild. Nach rechts wächst das Array bis n = 30, nach oben die Zahl der Schritte bis 100. Die rote Kurve verlässt den Ausschnitt bei n = 15.
 - Eine Tabelle nennt zu jeder Kurve den Namen der Laufzeit, einen Algorithmus und die Schritte bei n = 1000: 1 bei O(1), 10 bei O(log n), 1.000 bei O(n), rund 10.000 bei O(n log n), 499.500 bei O(n²).
 - Ein blauer Kasten erklärt die Schreibweise: O(n²) heißt, dass ein zehnmal so großes Array etwa hundertmal so viele Schritte kostet.
-- Unter „Wie der Exkurs vorgeht“ sagt ein Satz, dass in Schritt 1 zuerst mit der Demo ausprobiert wird, danach erklärt der Text die vier Algorithmen, und „Teste dich“ fragt es ab. Darunter stehen die vier Schritte. Ein Hinweis sagt, dass auf der Seite kein Go läuft.
+- Unter „Wie der Exkurs vorgeht“ sagt ein Satz, dass in Schritt 1 zuerst mit der Demo ausprobiert wird, danach erklärt der Text die vier Algorithmen, und „Teste dich“ fragt es ab. Darunter stehen die vier Schritte.
 
 ### Handgriffe
 

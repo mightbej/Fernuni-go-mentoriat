@@ -26,7 +26,6 @@ Reiter: worum
 - Darunter steht, was sich dadurch am Programm ändert: Eine Division rechts findet nicht statt, ein Funktionsaufruf rechts unterbleibt.
 - Eine Liste nennt zwei frühere Stellen des Kurstexts: Abschnitt 3.3.3 mit dem Typ `bool` und Abschnitt 4.1 mit Operatoren und Ausdrücken.
 - Eine zweite Liste sagt, was die drei Schritte der Seite zeigen.
-- Ein gelber Kasten sagt, dass die Ausgaben mit Go 1.26 nachgeprüft sind.
 
 ### Handgriffe
 

@@ -53,7 +53,6 @@ Reiter: worum
 - Der Codeblock ist kein Go. Er zeigt fünf Zeilen einer Rechnung: Summe bis 4 = 4 + Summe bis 3, weiter bis Summe bis 1 = 1 + Summe bis 0, zuletzt Summe bis 0 = 0. Jede Zeile führt die Aufgabe auf eine kleinere der gleichen Art zurück, nur die letzte kennt ihr Ergebnis sofort.
 - Ein Link führt auf Schritt 4 der Lektion „Unterprogramme und Funktionen“ aus Kapitel 2.
 - Eine Liste nennt die sieben Schritte der Lektion. Ein Satz davor sagt, dass in Schritt 1 bis 5 zuerst ausprobiert wird.
-- Ein gelber Kasten sagt, dass auf der Seite kein Go läuft.
 
 ### Handgriffe
 

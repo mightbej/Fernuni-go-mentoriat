@@ -50,7 +50,6 @@ Reiter: worum
 - Zu sehen ist eine Karte mit Text. Eine Demo gibt es hier nicht.
 - Der Text sagt: Eine Schleife endet, wenn ihre Bedingung `false` ergibt, und Go prüft die Bedingung nur vor jedem Schleifendurchlauf. Stellt ein Programm erst mitten im Rumpf fest, dass Weitermachen keinen Sinn hat, verlässt `break` die Schleife sofort. Am Ende berechnet der Student Fakultäten, bis das Ergebnis nicht mehr in den Typ passt.
 - Unter „Wie die Lektion vorgeht“ sagt ein Satz, dass in jedem Schritt mit Demo zuerst ausprobiert wird, danach erklärt der Text, was der Student gesehen hat, und „Teste dich“ fragt es ab. Darunter nennt eine Liste die sieben Schritte der Lektion.
-- Ein gelber Kasten sagt, dass auf der Seite kein Go läuft.
 
 ### Handgriffe
 

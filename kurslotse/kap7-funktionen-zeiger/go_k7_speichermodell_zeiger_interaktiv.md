@@ -60,7 +60,7 @@ Reiter: worum
 - Ein Absatz führt zum Zeiger: Eine Adresse ist selbst nur eine Zahl, eine Zahl lässt sich in einer Variable ablegen, eine Variable mit einer Adresse in ihren Zellen ist ein Zeiger.
 - Unter „Was die Darstellung zeigt“ steht: Der Rechner liest und beschreibt immer alle Zellen einer Variable zusammen. Deshalb umschließt ein Rahmen alle Zellen der Variable, mit dem Schild „gelesen“ oder „beschrieben“. Eine Programmzeile braucht einen oder zwei Teilschritte, jeder Klick führt einen aus.
 - Unter „Wie die Lektion vorgeht“ nennt eine Liste die fünf Schritte.
-- Ein gelber Kasten sagt, dass das Modell vereinfacht, dass Zellen, Adressen und Namenstabelle eine Ergänzung des Mentors sind und dass auf der Seite kein Go läuft.
+- Ein gelber Kasten sagt, dass das Modell vereinfacht und dass Zellen, Adressen und Namenstabelle eine Ergänzung des Mentors sind.
 
 ### Handgriffe
 

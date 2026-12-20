@@ -58,7 +58,7 @@ Reiter: worum
 - Fünf Reihen mit Kärtchen zeigen die fünf Werte vor dem Sortieren und nach jedem Einfügen. Grün ist der sortierte Teil, gelb das gerade eingefügte Element. Vorher: 42 7 19 88 3. Nach „7 einfügen“: 7 42 19 88 3. Nach „19 einfügen“: 7 19 42 88 3. Nach „88 einfügen“: 7 19 42 88 3. Nach „3 einfügen“: 3 7 19 42 88.
 - Der Teil „Womit das Programm auskommt“ nennt mit Links: „Arrays in Go“ und „for-Anweisung mit Bedingung in Go“, „Wahrheitswerte und Kurzschluss-Auswertung“, „Funktionen in Go“ mit Schritt 6, „Zeiger in Go“ mit Schritt 4.
 - Der Teil „Die vier Schritte“ sagt, dass in jedem Schritt zuerst ausprobiert wird, danach der Text das Programm erklärt und „Teste dich“ es abfragt. Eine Liste nennt die Schritte 1 bis 4.
-- Ein gelber Kasten sagt: Insertion Sort kommt im Kurstext nicht vor. Auf der Seite läuft kein Go, alle Programme und Ausgaben sind mit Go 1.26 geprüft.
+- Ein gelber Kasten sagt: Insertion Sort kommt im Kurstext nicht vor. Die Übung ist eine Ergänzung des Mentors.
 
 ### Handgriffe
 

@@ -53,7 +53,6 @@ Reiter: worum
 - Der zweite Codeblock zeigt die Aufrufe `fmt.Println(summe(punkte))` mit 118 und `fmt.Println(summe(mathe))` mit 114. Eine Funktion gibt dem Programmstück einen Namen, es steht einmal im Programm.
 - Der Text erinnert daran, dass `fmt.Println`, `len` und `main` Funktionen sind.
 - Eine Liste nennt die neun Schritte der Lektion. Ein Satz davor sagt, dass in Schritt 1 bis 7 zuerst ausprobiert wird, danach erklärt der Text, was zu sehen war, und „Teste dich“ fragt es ab.
-- Ein gelber Kasten sagt, dass auf der Seite kein Go läuft und die Demos `package main` und `import "fmt"` weglassen.
 
 ### Handgriffe
 

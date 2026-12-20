@@ -53,7 +53,6 @@ Reiter: worum
 - Der Text knüpft an die Lektion „Das erste eigene Programm“ an und sagt, was diese Lektion zeigt: wo der Wert einer Variable liegt, wie viel Platz er braucht und warum dasselbe Bitmuster je nach Typ etwas anderes bedeutet.
 - Ein Absatz sagt, dass die Lektion ein Modell des Hauptspeichers verwendet, das den echten Rechner vereinfacht.
 - Unter „Wie die Lektion vorgeht“ sagt ein Satz, dass in jedem Schritt mit Demo zuerst ausprobiert wird, danach erklärt der Text, was der Student gesehen hat, und „Teste dich“ fragt es ab. Darunter nennt eine Liste die fünf Schritte.
-- Ein gelber Kasten sagt, dass auf der Seite kein Go läuft.
 
 ### Handgriffe
 
