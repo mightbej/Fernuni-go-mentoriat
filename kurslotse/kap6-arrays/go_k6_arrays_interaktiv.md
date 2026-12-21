@@ -50,6 +50,7 @@ Reiter: worum
 - Zu sehen ist eine Karte mit Text und zwei festen Codeblöcken. Eine Demo gibt es hier nicht.
 - Der erste Codeblock legt sechs Variablen `p1` bis `p6` mit den Punktzahlen an und gibt ihre Summe aus. Der Text sagt: Keine Schleife kann über `p1` bis `p6` laufen, denn jeder Name muss einzeln im Programm stehen.
 - Der zweite Codeblock zeigt `punkte := [6]int{18, 25, 9, 30, 22, 14}` und die Ausgabe `[18 25 9 30 22 14]`. Jeder Wert hat einen Index, über den eine Schleife ihn anspricht.
+- Vor „Wie die Lektion vorgeht“ ein Block „Warum ein Array?“ mit zwei Punkten: mehr Werte, gleicher Code, die Schleife bis `len(punkte)` bleibt; Grundlage für viele Verfahren, etwa das Sortieren in den Programmierübungen zu Kapitel 6.
 - Eine Liste nennt die acht Schritte der Lektion, Schritt 8 ist der Bezug zum Kurstext. Ein Satz davor sagt, dass in Schritt 1 bis 5 zuerst ausprobiert wird, danach erklärt der Text, was zu sehen war, und „Teste dich“ fragt es ab.
 
 ### Handgriffe
@@ -256,7 +257,7 @@ Reiter: kurstext
 
 - Ein Absatz sagt, dass die Lektion den Abschnitten 6, 6.1 und 6.2 folgt, eigene Beispiele verwendet und die Fallstricke ergänzt.
 - Eine Tabelle hat je Schritt eine Zeile. Die Spalten: Schritt, Abschnitt im Kurstext mit gedruckten Seiten, was aus dem Kurstext stammt, was nicht im Kurstext steht.
-  - Wo wir stehen und Worum es geht: 5.5.3.2, Seiten 142–146; 3.3.3, Seiten 29–30; 6, Seiten 151–154. Im Kurstext sind es die Lottozahlen 3, 17, 24, 31, 36 und 47.
+  - Wo wir stehen und Worum es geht: 5.5.3.2, Seiten 142–146; 3.3.3, Seiten 29–30; 6, Seiten 151–154. Im Kurstext sind es die Lottozahlen 3, 17, 24, 31, 36 und 47. Die Gründe unter „Warum ein Array?“ ergänzt die Lektion.
   - 1 Typ und Literal: 6, Seiten 151–154. Literal über mehrere Zeilen, Literal mit Variablen und Array der Länge 0 lässt die Lektion aus.
   - 2 Index: 6.1, Seiten 154–155; 4.6.2.1, Seiten 105–107. Im Kurstext das Array mit 11, 22, 33 und 44. Index-Positionen im Literal lässt die Lektion aus.
   - 3 Durchlaufen mit der for-Klausel: 6.2, Seiten 156–159. Im Kurstext ein Programm mit 8, −5, 14 und 3.

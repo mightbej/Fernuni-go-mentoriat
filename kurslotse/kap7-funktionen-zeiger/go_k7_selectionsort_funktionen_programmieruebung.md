@@ -53,6 +53,7 @@ Reiter: worum
 - Zu sehen ist eine Karte mit Text und dem Kern des Programms aus Kapitel 6: äußere Schleife über `pos`, innere Schleife für die Suche, Tausch mit der Bedingung `minIndex != pos`. Eine Demo gibt es hier nicht.
 - Eine Liste nennt die zwei Teile einer Runde, die Funktionen werden: Suche und Tausch.
 - Unter „Womit das Programm auskommt“ stehen Links auf die Programmierübung „Sortieren mit Selection Sort“ in Kapitel 6, auf die Lektion „Funktionen in Go“ mit Schritt 1 bis 3 und Schritt 6 und auf die Programmierübung „Bubble Sort mit Funktionen“. Zeiger braucht das Programm nicht.
+- Vor „Die fünf Schritte“ ein Block „Warum Funktionen im Sortierprogramm?“ mit drei Punkten: einen Teil wiederverwenden, `findMin(a, 0)` liefert das kleinste Element des ganzen Arrays; Lesbarkeit, `minIndex := findMin(a, pos)` sagt, was die Runde sucht; die Kosten der Zerlegung vergleichen, 230 kopierte Elemente gegen 910 bei Bubble Sort mit Funktionen, den Unterschied macht die Zahl der Aufrufe mit dem ganzen Array.
 - Unter „Die fünf Schritte“ steht, was die Schritte 1 bis 5 zeigen; Schritt 5 ist der Bezug zum Kurstext. In Schritt 3 wird zuerst mit der Demo ausprobiert.
 
 ### Handgriffe
@@ -173,6 +174,7 @@ Reiter: kurstext
 ### Aufbau der Darstellung
 
 - Zu sehen ist eine Tabelle mit sechs Zeilen: Abschnitt 3.4, 5.3.2, 5.5.3.2, 6.1, 7.1 und 7.2, jeweils mit den gedruckten Seiten und einem Satz, was das Programm daraus verwendet.
+- Unter der Tabelle steht: Die Fragen in „Wo wir stehen“ und „Teste dich“ sind eigene Beispiele. Auch die Gründe unter „Warum Funktionen im Sortierprogramm?“ ergänzt die Übung.
 - Unter „Selection Sort im Kurstext“ steht: Selection Sort kommt im Kurstext nicht vor. Die Funktion swap folgt dem Muster von negToZeroValue in Listing 7.1.
 - Unter „Was über den Kurstext hinausgeht“ steht: Die Rechnung mit 230 und 910 kopierten Elementen ergänzt die Übung. Die Variable heißt minIndex, weil es in Go seit Version 1.21 eine eingebaute Funktion min gibt.
 

@@ -23,6 +23,7 @@ Reiter: worum
 - Der Kasten „Speicherwerk“ ist gelb hervorgehoben, weil die Seite zu Abschnitt 2.2 gehört. Die Kästen lassen sich nicht anklicken.
 - Die Aufteilung in vier Werke geht auf John von Neumann zurück. Der Kurstext nennt den Namen von Neumann nicht.
 - Unter dem Bild steht ein Link auf den Exkurs „Speichern und Rechnen im Rechner“. Dort arbeiten die vier Werke an einer Zuweisung zusammen.
+- Vor der Liste der Schritte ein Block „Warum Variablen und Typen?“ mit vier Punkten: Zwischenergebnisse aufbewahren, bis eine spätere Anweisung sie braucht; Werte fortschreiben, so zählt `x ← x + 1` mit, wie oft etwas geschehen ist; Fehler früh bemerken, der Typ legt die erlaubten Operatoren fest, eine Zeichenkette lässt sich nicht multiplizieren, in Go meldet das der Compiler beim Übersetzen; zusammengehörige Werte bündeln, ein Datenverbund fasst die Angaben zu einer Person unter einem Namen zusammen.
 - Darunter steht, was die fünf Schritte der Seite zeigen; Schritt 5 ist der Bezug zum Kurstext.
 
 ### Handgriffe
@@ -192,7 +193,7 @@ Reiter: kurstext
 
 - Zu sehen ist eine Karte mit Text. Eine Demo gibt es hier nicht.
 - Eine Tabelle hat je Schritt eine Zeile. Die Spalten: Schritt, Abschnitt im Kurstext mit gedruckten Seiten, was aus dem Kurstext stammt, was nicht im Kurstext steht.
-  - Worum es geht, 2.1, Seiten 5–8; 2.2, Seiten 8–10; 2.3, Seiten 10–11: Die Themen der Abschnitte 2.1 bis 2.3 stammen aus dem Kurstext: die Reihenfolge der Anweisungen, die Variable im Speicher und das Rechnen. Die Zuordnung der drei Abschnitte zu den Werken des Rechners nach John von Neumann gibt die Lektion dazu.
+  - Worum es geht, 2.1, Seiten 5–8; 2.2, Seiten 8–10; 2.3, Seiten 10–11: Die Themen der Abschnitte 2.1 bis 2.3 stammen aus dem Kurstext: die Reihenfolge der Anweisungen, die Variable im Speicher und das Rechnen. Die Zuordnung der drei Abschnitte zu den Werken des Rechners nach John von Neumann gibt die Lektion dazu. Die Gründe unter „Warum Variablen und Typen?“ ergänzt die Lektion.
   - 1 Variable in Mathematik und Informatik, 2.2, Seiten 8–9; 2.3, Seiten 10–11: Zuweisung: Die Gleichung a · x² + b · x + c = 0, die Parameter und die Unbekannte stammen aus dem Kurstext. Dort steht auch, dass eine Variable im Programm erst einen Wert haben kann und später einen anderen. Die drei Beispiele zur Gleichung und das Programm mit drei Anweisungen sind eigene Beispiele.
   - 2 Typ, Operator, Konstante, Literal, 2.2, Seite 9; 2.4, Seiten 11–12: Typ, Operator, Konstante und Literal, die Zahl Pi mit dem Wert 3,14159265359 und die Konkatenation stammen aus Abschnitt 2.2. Die Konversion und die streng typisierte Sprache stammen aus Abschnitt 2.4. Die Programmzeilen zur Fläche eines Kreises, die Tabelle der zwei Typen und die Rechnung n + y mit 17 und 0,5 sind eigene Beispiele.
   - 3 Zusammengesetzte Typen, 2.2, Seite 9: Der Vektor und der Datenverbund mit Vorname, Nachname, Adresse und Telefonnummer stammen aus dem Kurstext. Dort ist auch die Adresse ein zusammengesetzter Typ. Die fünf Messwerte und die Werte der Person sind eigene Beispiele.

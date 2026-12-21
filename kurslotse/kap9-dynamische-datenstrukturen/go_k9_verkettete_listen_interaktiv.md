@@ -51,6 +51,7 @@ Reiter: worum
 - Der Text stellt die Aufgabe: Ein Programm bekommt die sechs Punktzahlen nacheinander, und nach jeder sollen alle bisherigen Werte sortiert vorliegen.
 - In einem Array rücken dafür Werte weiter, und seine Länge steht im Typ fest. In einer verketteten Liste steht jeder Wert in einem eigenen Verbund, und ein Zeiger führt zum nächsten. Zum Einfügen genügen zwei Zuweisungen an Zeiger. Eine Datenstruktur, die während des Laufs wächst, heißt dynamische Datenstruktur.
 - Die Tabelle stellt das sortierte Array und die sortierte verkettete Liste in drei Fragen gegenüber: Was geschieht beim Einfügen (Werte rücken weiter, zwei Zeiger bekommen einen neuen Wert), wie viele Werte passen hinein (so viele, wie der Typ festlegt, beliebig viele), wie erreicht das Programm den dritten Wert (mit dem Index `a[2]`, nur über die beiden Elemente davor).
+- Vor „Wie die Lektion vorgeht“ ein Block „Warum eine verkettete Liste?“ mit zwei Punkten: kein Speicher auf Vorrat, ein Array für jeden Fall lässt viele Elemente leer, die Liste belegt nur so viel Speicherplatz, wie sie braucht; Entfernen ohne Nachrücken, beim Entfernen bekommt nur ein Zeiger einen neuen Wert, im Array rücken alle Werte dahinter nach vorn.
 - Unter „Wie die Lektion vorgeht“ nennt eine Liste die neun Schritte, Schritt 9 ist der Bezug zum Kurstext.
 
 ### Handgriffe
@@ -259,7 +260,7 @@ Reiter: kurstext
 
 ### Aufbau der Darstellung
 
-- Eine Tabelle nennt zu jedem Schritt den Abschnitt und die Seiten im Kurstext und trennt, was aus dem Kurstext stammt und was die Lektion ergänzt.
+- Eine Tabelle nennt zu jedem Schritt den Abschnitt und die Seiten im Kurstext und trennt, was aus dem Kurstext stammt und was die Lektion ergänzt. In der Zeile „Wo wir stehen und Worum es geht“ stammen unter „Warum eine verkettete Liste?“ der Speicherplatz nach Bedarf und das Löschen, das wie das Einfügen geht, aus Abschnitt 9.2, Seiten 229–236. Den Vergleich mit dem Array beim Entfernen ergänzt die Lektion.
 - „Die Liste des Kurstexts“ zeigt die Typen `listenElement` und `sortierteListe` aus Listing 9.1, `sortierteListe.go`. Das Programm des Kurstexts fügt die Werte 8, 17, 12, 2, 23, 20, 17, 5 und 14 ein. Im Kurstext steht in der ersten Bedingung `<=`, in der Lektion `<`.
 - „Der Güterzug“ überträgt das Bild des Kurstexts: Lokomotive ist der Verbund der Liste, Wagon ein Element, Containernummer der Wert, Kupplung das Feld `naechstes`, beim letzten Wagon ist es `nil`.
 - „Liste und Array“ nennt die zwei Vorteile der Liste aus dem Kurstext, den Aufwand beim Suchen und die doppelt verkettete Liste, die im Kurstext nur genannt wird.

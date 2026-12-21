@@ -56,6 +56,7 @@ Reiter: worum
 - Zu sehen ist eine Karte mit Text und den vier Zeilen einer Runde aus dem Programm mit Kopien. Eine Demo gibt es hier nicht.
 - Der Text sagt: Das Programm mit Kopien kopiert für die zehn Zahlen 230 Elemente, und `swap` muss ihre Kopie zurückgeben. Diese Übung übergibt die Adresse des Arrays, das Verfahren bleibt gleich.
 - Unter „Womit das Programm auskommt“ stehen Links auf die Lektion „Zeiger in Go“ mit Schritt 1 und 2, Schritt 3 und Schritt 4, auf die Programmierübung „Bubble Sort mit Zeigern“ und auf den Exkurs „Das Kopier-Problem“.
+- Vor „Die fünf Schritte“ ein Block „Warum Zeiger im Sortierprogramm?“ mit drei Punkten: keine vergessene Zuweisung, `a = swap(a, pos, minIndex)` entfällt; Verfahren gerecht vergleichen, mit Zeigern kopieren beide Verfahren kein Element, es bleiben Vergleiche und Tausche; auch eine Funktion, die nur liest, `findMin` bekommt einen Zeiger, wie in Kapitel 8 viele Funktionen einen Zeiger auf einen Verbund.
 - Unter „Die fünf Schritte“ steht, was die Schritte 1 bis 5 zeigen; Schritt 5 ist der Bezug zum Kurstext. In Schritt 3 wird zuerst mit der Demo ausprobiert.
 
 ### Handgriffe
@@ -176,6 +177,7 @@ Reiter: kurstext
 ### Aufbau der Darstellung
 
 - Zu sehen ist eine Tabelle mit fünf Zeilen: Abschnitt 5.3.2, 7.2, 7.3, 7.4 mit Hinweis 7.4 und 7.4.1, jeweils mit den gedruckten Seiten und einem Satz, was das Programm daraus verwendet.
+- Unter der Tabelle steht: Die Fragen in „Wo wir stehen“ und „Teste dich“ sind eigene Beispiele. Unter „Warum Zeiger im Sortierprogramm?“ stammt aus dem Kurstext, dass eine Funktion auch zum Lesen einen Zeiger auf einen Verbund bekommen kann (8.2.7, Seiten 210–211). Die übrigen Gründe ergänzt die Übung.
 - Unter „Selection Sort im Kurstext“ steht: Selection Sort kommt im Kurstext nicht vor. Das Muster für die Zeiger ist negToZeroPointer in Listing 7.2.
 - Unter „Was über den Kurstext hinausgeht“ steht: Der Hauptspeicher des Modells mit erfundenen Adressen und die Tabelle mit vier Programmen ergänzen die Übung.
 

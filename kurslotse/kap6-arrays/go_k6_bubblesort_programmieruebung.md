@@ -52,6 +52,7 @@ Reiter: worum
 - Der Teil „Die Idee von Bubble Sort“ nennt den einen Handgriff und das Bild der Luftblase: Ein großer Wert steigt Tausch für Tausch nach hinten auf.
 - Der Teil „Womit das Programm auskommt“ nennt vier Lektionen mit Links: „Arrays in Go“, „Die for-Anweisung mit for-Klausel“, „Die if-Anweisung“ und „Zuweisungen in Go“ mit Schritt 4 zur Tupel-Zuweisung. Funktionen braucht das Programm nicht, sie kommen in Kapitel 7.
 - Ein Satz sagt, dass in Schritt 2 und 4 zuerst mit der Demo ausprobiert wird, danach erklärt der Text das Programm, und „Teste dich“ fragt es ab. Eine Liste sagt, was die Schritte 1 bis 6 zeigen; Schritt 6 ist der Bezug zum Kurstext.
+- Am Ende der Karte ein Block „Warum sortieren?“ mit drei Punkten: schneller suchen, wie im Telefonbuch und mit der binären Suche in Abschnitt 8.4.1; die größten Werte zuerst, nach drei Durchgängen stehen die drei größten hinten; übersichtliche Ausgaben.
 
 ### Handgriffe
 
@@ -210,9 +211,9 @@ Reiter: kurstext
 - Zu sehen ist eine Karte mit einer Tabelle und Text. Eine Demo gibt es hier nicht.
 - Die Tabelle nennt sechs Abschnitte des Kurstexts mit den gedruckten Seiten und was das Programm daraus verwendet: 5.3.2 Tupel-Zuweisung, 5.5.1 if-Anweisung, 5.5.3.2 for-Klausel, 6 Arrays, 6.1 Index-Position, 6.2 Durchlaufen eines Arrays.
 - Ein Satz sagt, dass die Fragen in „Wo wir stehen“ und „Teste dich“ eigene Beispiele sind.
-- Der Teil „Bubble Sort im Kurstext“: Im Kurstext wird Bubblesort in Abschnitt 8.4.2 behandelt, Seiten 225–226. Dort sortiert die Funktion `bubblesort` ein Array von Verbunden nach dem Namen und bekommt einen Zeiger auf das Array. Die Übung nimmt das Verfahren vorweg, mit ganzen Zahlen und ohne Funktion. Abschnitt 8.4.2 nennt die Zahl der Vergleiche.
+- Der Teil „Bubble Sort im Kurstext“: Im Kurstext wird Bubblesort in Abschnitt 8.4.2 behandelt, Seiten 225–226. Dort sortiert die Funktion `bubblesort` ein Array von Verbunden nach dem Namen und bekommt einen Zeiger auf das Array. Die Übung nimmt das Verfahren vorweg, mit ganzen Zahlen und ohne Funktion. Abschnitt 8.4.2 nennt die Zahl der Vergleiche. Den ersten Grund unter „Warum sortieren?“, das schnellere Suchen in einer sortierten Liste, nennt der Kurstext in Abschnitt 8.4.1 auf Seite 221.
 - Schritt 1 knüpft an die Lektion „Arrays in Go“ an. Im Kurstext steht die Begründung des Arrays in Kapitel 6 auf Seite 151, mit den Variablen z1 bis z6 der Lottoziehung.
-- Der Teil „Was über den Kurstext hinausgeht“: die Ausgabe mit `%d` und `%v`, das Paket `math/rand`, und alle Programme der Übung sind eigene Beispiele.
+- Der Teil „Was über den Kurstext hinausgeht“: die Ausgabe mit `%d` und `%v`, das Paket `math/rand`, und alle Programme der Übung sind eigene Beispiele. Die übrigen Gründe unter „Warum sortieren?“ in „Worum es geht“ ergänzt die Übung.
 
 ### Handgriffe
 

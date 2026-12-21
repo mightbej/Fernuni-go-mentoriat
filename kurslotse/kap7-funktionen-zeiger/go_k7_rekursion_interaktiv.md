@@ -52,6 +52,7 @@ Reiter: worum
 - Der Text sagt: Eine Funktion darf jede Funktion aufrufen, auch sich selbst. Eine solche Funktion heißt rekursiv, der Aufruf rekursiver Aufruf.
 - Der Codeblock ist kein Go. Er zeigt fünf Zeilen einer Rechnung: Summe bis 4 = 4 + Summe bis 3, weiter bis Summe bis 1 = 1 + Summe bis 0, zuletzt Summe bis 0 = 0. Jede Zeile führt die Aufgabe auf eine kleinere der gleichen Art zurück, nur die letzte kennt ihr Ergebnis sofort.
 - Ein Link führt auf Schritt 4 der Lektion „Unterprogramme und Funktionen“ aus Kapitel 2.
+- Vor „Wie die Lektion vorgeht“ ein Block „Warum Rekursion?“ mit drei Punkten: Sortieren, Quicksort sortiert beide Teile eines Arrays mit demselben Verfahren, die Programmierübung am Ende von Kapitel 7 schreibt dafür eine rekursive Funktion; Suchen, die binäre Suche in Kapitel 8 halbiert den Suchbereich und sucht in einer Hälfte weiter; Bäume, in Kapitel 9 besteht ein binärer Baum aus kleineren Bäumen, Funktionen zum Suchen und Einfügen rufen sich selbst auf.
 - Eine Liste nennt die sieben Schritte der Lektion. Ein Satz davor sagt, dass in Schritt 1 bis 5 zuerst ausprobiert wird.
 
 ### Handgriffe
@@ -249,7 +250,7 @@ Reiter: kurstext
 
 - Ein Absatz sagt, dass die Lektion Abschnitt 7.5 folgt, eigene Beispiele verwendet und einige Stücke auslässt.
 - Eine Tabelle hat je Schritt eine Zeile. Die Spalten: Schritt, Abschnitt im Kurstext mit gedruckten Seiten, was aus dem Kurstext stammt, was nicht im Kurstext steht.
-  - Wo wir stehen und Worum es geht: 3.4, Seiten 37–41; 7.1, Seiten 163–165; 7.2, Seiten 169–170; 7.5, Seite 185; 2.6, Seiten 15–17.
+  - Wo wir stehen und Worum es geht: 3.4, Seiten 37–41; 7.1, Seiten 163–165; 7.2, Seiten 169–170; 7.5, Seite 185; 2.6, Seiten 15–17. Unter „Warum Rekursion?“ stammen aus dem Kurstext die rekursive binäre Suche (8.4.1, Seiten 221–225) und die rekursiven Funktionen für binäre Bäume (9.3, Seiten 237–244). Das Beispiel Quicksort ergänzt die Lektion.
   - 1 Eine Funktion ruft sich selbst auf: 7.5, Seite 185; 7.5.1, Seiten 185–187. `countdown`, die Demo, das Modell mit den Rahmen und das Wort „Zweig ohne Aufruf“ ergänzt die Lektion.
   - 2 Rechnen auf dem Rückweg: 7.5.1, Seiten 185–187. Im Kurstext ist das Beispiel die Fakultät mit `fakultätIte` und `fakultätRek`.
   - 3 Wenn die Rekursion nicht endet: 7.5.5, Seiten 191–193. Die vier Programme und die Meldung `stack overflow` ergänzt die Lektion.

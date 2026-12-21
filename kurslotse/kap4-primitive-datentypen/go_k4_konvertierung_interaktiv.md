@@ -50,6 +50,7 @@ Reiter: worum
 
 - Zu sehen ist eine Karte mit Text. Eine Demo gibt es hier nicht.
 - Der Text erklärt am Beispiel von Noten, dass ein Programm oft mit Werten verschiedener Typen rechnet: Die Summe ist eine ganze Zahl, der Durchschnitt eine Gleitkommazahl. Go wandelt den Wert einer Variable nie von selbst in einen anderen Typ um. Eine Typkonvertierung macht aus einem Wert einen Wert eines anderen Typs, in Go steht sie immer ausdrücklich im Programm.
+- Vor „Wie die Lektion vorgeht“ ein Block „Warum Typkonvertierung?“ mit zwei Punkten: Bytes und Zahlen verbinden, `s[0]` ist ein `byte` und wird für eine Rechnung mit `int` erst mit `int(s[0])` umgewandelt; mit Zeichen rechnen, ein Kleinbuchstabe hat eine um 32 größere Nummer, `string(rune('a' - 32))` ergibt `"A"`.
 - Unter „Wie die Lektion vorgeht“ sagt ein Satz, dass in jedem Schritt mit Demo zuerst ausprobiert wird, danach erklärt der Text, was der Student gesehen hat, und „Teste dich“ fragt es ab. Darunter nennt eine Liste die neun Schritte der Lektion, Schritt 9 ist der Bezug zum Kurstext.
 
 ### Handgriffe
@@ -259,7 +260,7 @@ Reiter: kurstext
 
 - Ein Satz sagt, dass die Lektion nicht der Reihenfolge des Kurstexts folgt.
 - Eine Tabelle hat je Schritt eine Zeile. Die Spalten: Schritt, Abschnitt im Kurstext mit gedruckten Seiten, was aus dem Kurstext stammt, was nicht im Kurstext steht.
-  - Wo wir stehen und Worum es geht: 2.4, Seiten 11–12, und 4.7, Seiten 109–111.
+  - Wo wir stehen und Worum es geht: 2.4, Seiten 11–12, und 4.7, Seiten 109–111. Die Gründe unter „Warum Typkonvertierung?“ ergänzt die Lektion.
   - 1 Warum Go nicht mischt: 2.4, 4.1, Seiten 45–47, und 4.7, Seite 109. Die Zeilen, `int` und `int8`, die Meldungen und die Anpassung an `int8` ergänzt die Lektion.
   - 2 Explizite Typkonvertierung: 4.7, Seiten 109–110. `%T` ergänzt die Lektion.
   - 3 Abschneiden: 4.7, Seite 110, 4.3.5, Seiten 64–66, und 4.3.7.2.2, Seiten 75–78. `int` zu `int8` und die Meldungen ergänzt die Lektion.

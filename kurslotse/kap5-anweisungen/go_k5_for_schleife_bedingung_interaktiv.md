@@ -51,6 +51,7 @@ Reiter: worum
 
 - Zu sehen ist eine Karte mit Text. Eine Demo gibt es hier nicht.
 - Der Text sagt: Bisher läuft jede Zeile höchstens einmal, `if` und `switch` wiederholen nichts. Die Wiederholungsanweisung, kurz Schleife, führt einen Block aus, solange eine Bedingung erfüllt ist. In Go beginnt jede Schleife mit `for`, es gibt drei Arten. Diese Lektion zeigt die for-Anweisung mit Bedingung, die nächste die for-Klausel, die dritte Art kommt bei den Arrays. Am Ende berechnet der Student die Ziffernsumme einer Zahl.
+- Vor „Wie die Lektion vorgeht“ ein Block „Warum Schleifen?“ mit zwei Punkten: Code nur einmal schreiben, statt zehn Kopien für zehn Ziffern; Eingaben wiederholen, wie die Tipps im Zahlenraten am Ende von Kapitel 5.
 - Unter „Wie die Lektion vorgeht“ sagt ein Satz, dass in jedem Schritt mit Demo zuerst ausprobiert wird, danach erklärt der Text, was der Student gesehen hat, und „Teste dich“ fragt es ab. Darunter nennt eine Liste die acht Schritte der Lektion, Schritt 8 ist der Bezug zum Kurstext.
 
 ### Handgriffe
@@ -228,7 +229,7 @@ Reiter: kurstext
 
 - Ein Satz sagt, dass die Lektion dem Aufbau aller Lektionen zu den Anweisungen folgt: Form, Ablauf, Varianten, Fallstricke und Praxis.
 - Eine Tabelle hat je Schritt eine Zeile. Die Spalten: Schritt, Abschnitt im Kurstext mit gedruckten Seiten, was aus dem Kurstext stammt, was nicht im Kurstext steht.
-  - Wo wir stehen und Worum es geht: 4.3.7.1, Seiten 69–71; 4.5.2, Seiten 96–98; 5.3, Seiten 126–128; 5.5.1, Seiten 129–132; 5.5.2, Seiten 133–137; 5.5.3, Seiten 137–138.
+  - Wo wir stehen und Worum es geht: 4.3.7.1, Seiten 69–71; 4.5.2, Seiten 96–98; 5.3, Seiten 126–128; 5.5.1, Seiten 129–132; 5.5.2, Seiten 133–137; 5.5.3, Seiten 137–138. Die Gründe unter „Warum Schleifen?“ ergänzt die Lektion.
   - 1 Form: 5.5.3, Seiten 137–138; 5.5.3.1, Seite 138; Sprachvergleich 5.13, Seite 139.
   - 2 Ablauf: 5.5.3, Seite 137; 5.5.3.1, Seiten 139–140.
   - 3 Varianten: 5.5.3.1, Seiten 138–139; Sprachvergleich 5.13, Seite 139; Sprachvergleich 5.14, Seite 141; 5.5.3.1, Seiten 141–142, das Flag `ersterLauf`; Expertenwissen 5.16, Seiten 145–146.

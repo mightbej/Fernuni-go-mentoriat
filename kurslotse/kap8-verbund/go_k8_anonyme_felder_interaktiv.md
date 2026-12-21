@@ -54,6 +54,7 @@ Reiter: worum
 - Der Text nennt das Problem: Im hierarchischen Verbund ist der Zugriff lang, `s.wohnt.ort`. Er führt die Begriffe anonymes Feld und eingebetteter Verbund ein und zeigt den Typ `student` mit dem anonymen Feld `anschrift`. Mit diesem Typ genügt `s.ort`.
 - Ein Kasten sagt: Die Lektion ist eine Vertiefung. Für Kapitel 9 braucht man die rekursiven Verbund-Typen aus Abschnitt 8.3.1, die anonymen Felder nicht. Link auf die Lektion „Rekursive Verbund-Typen“.
 - „Worauf die Lektion aufbaut“ verweist auf die Lektionen „Hierarchische Verbünde“ und „Verbund in Go“, Schritt 2. Ein Satz sagt, dass die Lektion die Punktzahlen der früheren Lektionen weglässt, damit die Ausgaben kurz bleiben.
+- Vor „Wie die Lektion vorgeht“ ein Block „Warum ein anonymes Feld?“ mit zwei Punkten: die Ordnung bleibt erhalten, `anschrift` bleibt ein eigener Typ, mit `s.anschrift` erreicht das Programm die ganze Anschrift auf einmal; ein Baustein für mehrere Typen, auch ein Typ für einen Mentor kann `anschrift` einbetten, die Felder `strasse` und `ort` sind nur einmal deklariert.
 - „Wie die Lektion vorgeht“ nennt die sechs Schritte, Schritt 6 ist der Bezug zum Kurstext.
 
 ### Handgriffe
@@ -205,6 +206,7 @@ Reiter: kurstext
 
 - Zu sehen ist eine Tabelle mit sechs Zeilen, eine je Schritt. Jede nennt Abschnitt und Seiten im Kurstext, was aus dem Kurstext stammt und was nicht im Kurstext steht.
 - Die Seiten: Wo wir stehen und Worum es geht 8.3, Seiten 212–214, und 8.3.2, Seite 216. Schritt 1 Seiten 216–218. Schritt 2 Seiten 218–219. Schritt 3 Seiten 219–220. Quiz und Selbst ausprobieren Seiten 216–220.
+- In der Zeile „Wo wir stehen und Worum es geht“ steht außerdem: Die Gründe unter „Warum ein anonymes Feld?“ ergänzt die Lektion.
 - „Die Typen des Kurstexts“ zeigt `punkt` mit `x, y int`, `kreis` mit dem anonymen Feld `punkt` und `radius int`, `rad` mit dem anonymen Feld `kreis` und `speichen int`. Für ein Rad `r` meinen `r.x`, `r.kreis.x` und `r.kreis.punkt.x` dasselbe Feld. Der Kurstext hat damit zwei eingebettete Ebenen, die Seite eine.
 - „Wo das Thema im Kurstext noch vorkommt“ nennt Abschnitt 8.3 mit der Lektion „Hierarchische Verbünde“, Abschnitt 8.2.2 mit der Lektion „Verbund in Go“ und Abschnitt 8.3.1, Seiten 215–216, mit der Lektion „Rekursive Verbund-Typen“.
 

@@ -51,6 +51,7 @@ Reiter: worum
 - Die Tabelle zeigt die Punktzahlen von Anna, Ben und Cem in den Aufgaben 1 bis 6.
 - Der erste Codeblock legt drei Arrays `anna`, `ben` und `cem` vom Typ `[6]int` an. Der Text sagt: Über jedes Array kann eine Schleife laufen, über die drei Namen nicht. Das ist das gleiche Problem wie bei `p1` bis `p6` in der Lektion „Arrays in Go“.
 - Der zweite Codeblock zeigt das Literal `punkte := [3][6]int{…}` über fünf Zeilen und die Ausgabe `[[18 25 9 30 22 14] [20 17 28 12 26 19] [11 30 24 27 8 21]]`.
+- Vor „Wie die Lektion vorgeht“ ein Block „Warum ein zweidimensionales Array?“ mit drei Punkten: Tabellen aller Art wie Stundenplan, Spielfeld oder Sitzplan; Matrizen aus der linearen Algebra; nach Zeilen und nach Spalten auswerten, die Summe einer Spalte sind die Punkte aller Studenten in einer Aufgabe.
 - Eine Liste nennt die sechs Schritte der Lektion, Schritt 6 ist der Bezug zum Kurstext. Ein Satz davor sagt, dass in Schritt 1 bis 3 zuerst ausprobiert wird, danach erklärt der Text, was zu sehen war, und „Teste dich“ fragt es ab.
 
 ### Handgriffe
@@ -192,7 +193,7 @@ Reiter: kurstext
 
 - Ein Absatz sagt, dass die Lektion dem Abschnitt 6.3 folgt und eigene Beispiele verwendet.
 - Eine Tabelle hat je Schritt eine Zeile. Die Spalten: Schritt, Abschnitt im Kurstext mit gedruckten Seiten, was aus dem Kurstext stammt, was nicht im Kurstext steht.
-  - Wo wir stehen und Worum es geht: 6, Seiten 151–154; 6.1, Seiten 154–155; 6.2, Seiten 156–159; 6.3, Seiten 160–162.
+  - Wo wir stehen und Worum es geht: 6, Seiten 151–154; 6.1, Seiten 154–155; 6.2, Seiten 156–159; 6.3, Seiten 160–162. Unter „Warum ein zweidimensionales Array?“ stammt die Matrix aus der linearen Algebra aus dem Kurstext (Seite 160). Die Tabellen und das Auswerten nach Zeilen und Spalten unter „Warum ein zweidimensionales Array?“ ergänzt die Lektion.
   - 1 Typ und Literal: 6.3, Seiten 160–162. Aus dem Kurstext: Ein Array ist per Definition eindimensional, ein Array-Typ als Element-Typ ergibt ein zweidimensionales Array, der Typ `[3][2]int`, das Literal in einer und in mehreren Zeilen, die Ausgabe mit `fmt.Println`, der Vergleich mit Vektor und Matrix der linearen Algebra, die Matrix mit den Zeilen 1 2, 3 4 und 5 6. Die Lektion lässt Arrays mit mehr als zwei Dimensionen aus.
   - 2 Index: 6.3, Seiten 160–162. Aus dem Kurstext: `a[i][j]` mit einem Paar eckiger Klammern je Dimension und `len(a[i])`. Im Kurstext erscheint die Zeile als Variable `zeile` der range-Klausel.
   - 3 Durchlaufen: 6.3, Seiten 160–162; 6.2, Seiten 156–159. Aus dem Kurstext: verschachtelte Schleifen mit for-Klauseln und mit range-Klauseln, ein Programm, das die Matrix 1 2, 3 4, 5 6 Zeile für Zeile ausgibt, und ein Programm, das in einer Matrix mit 3 Zeilen und 4 Spalten alle negativen Elemente auf 0 setzt. Die Lektion lässt `fmt.Print` und `%3v` aus.

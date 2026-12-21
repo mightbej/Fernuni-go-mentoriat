@@ -49,6 +49,7 @@ Reiter: worum
 - Der Text erklärt Blockchain als gemeinsames Kassenbuch auf vielen tausend Rechnern, ohne Bank, und nennt Bitcoin seit 2009. Er führt Alice, Bob, Charlie und die Coins ein.
 - Unter „Was du aus dem Kurs schon kennst“ stehen die verkettete Liste aus Abschnitt 9.2 und die vorzeichenlosen Typen aus Abschnitt 4.3.6, mit Links auf „Verkettete Listen“ und „Ganzzahlen: Typen, Vorzeichen, Überlauf“.
 - Unter „Die Schritte“ steht je ein Satz zu den vier Schritten, dazu Schritt 5, Bezug zum Kurstext.
+- Vor „Wie der Exkurs vorgeht“ ein Block „Warum eine Blockchain im Kurs?“ mit zwei Punkten: ein Rechenfehler kostet Geld, ohne Prüfung ergibt 75 − 76 im Typ `uint64` eine riesige Zahl, aus einem fehlenden `if` entstehen Coins, die es nicht gibt; die Regeln stehen im Programm, Funktionen mit `if` entscheiden über Überweisung und Sperre, wer den Code liest, kennt die Regeln.
 - Unter „Wie der Exkurs vorgeht“ steht die Reihenfolge je Schritt: Ausprobieren, Erklärung, „Teste dich“.
 - Ein gelber Kasten sagt, dass das Thema nicht im Kurstext steht, und verlinkt die Vertiefung und den Exkurs „Vom Eisenbahnzug in den Maschinenraum von Tether“.
 
@@ -169,7 +170,7 @@ Reiter: kurstext
   - 2 Der Fingerabdruck, 4.3.8, Seiten 78–84: Überlauf: Der Überlauf, auf dem die Hashfunktion beruht, wird in Abschnitt 4.3.8 behandelt. Die Hashfunktion FNV-1a steht nicht im Kurstext, der Exkurs rechnet sie nicht vor.
   - 3 Guthaben als uint, 4.3.6, Seiten 66–68: Hinweis 4.7; 4.3.8, Seiten 78–84: Hinweis 4.7 und der Überlauf stammen aus dem Kurstext. Was nicht im Kurstext steht: Nichts.
   - 4 Regeln als Programm, kein Abschnitt: Aus dem Kurstext stammt nichts. Die Funktion ist ein eigenes Beispiel.
-- Die Fragen in „Wo wir stehen“ und „Teste dich“ sind eigene Beispiele.
+- Die Fragen in „Wo wir stehen“ und „Teste dich“ sind eigene Beispiele. Die Gründe unter „Warum eine Blockchain im Kurs?“ ergänzt der Exkurs. Die Warnung vor vorzeichenlosen Typen dahinter stammt aus Hinweis 4.7, Abschnitt 4.3.6, Seiten 66–68.
 - Unter „Wo das Thema im Kurstext noch vorkommt“ stehen diese Abschnitte:
   - Abschnitt 9.2, Seiten 229–236, verkettete Liste: Lektion: Verkettete Listen.
   - Abschnitt 4.3.6, Seiten 66–68, vorzeichenlose Typen: Lektion: Ganzzahlen: Typen, Vorzeichen, Überlauf.

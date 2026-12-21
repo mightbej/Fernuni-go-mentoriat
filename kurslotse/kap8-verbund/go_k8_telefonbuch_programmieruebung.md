@@ -55,6 +55,7 @@ Reiter: worum
 - Der Text sagt: In Abschnitt 8.4 des Kurstexts stehen die binäre Suche und Bubblesort auf einem Array von Verbünden. Die Übung ergänzt drei einfachere Aufgaben. Die Literale der sechs Einträge stehen ohne Feldnamen da, die Werte gehen der Reihe nach an die Felder.
 - Unter „Womit das Programm auskommt“ stehen Links auf die Lektionen „Verbund“, „Zeiger auf Verbünde“, „Zeiger“ (Schritt 4, Zeiger auf ein Array), „Zuweisungen in Go“ (Schritt 4, Tupel-Zuweisung) und auf die Programmierübung „Selection Sort mit Zeigern“ mit `findMin`.
 - Unter „Die Schritte“ steht, was jeder der fünf Schritte zeigt.
+- Am Ende der Karte, nach „Die Schritte“, ein Block „Warum ein Array von Verbünden?“ mit drei Punkten: ein Eintrag, ein Element, mit dem Index der jüngsten Person kennt das Programm auch Name und Nummer; ganze Einträge bewegen, `umkehren` tauscht ganze Verbünde, Name, Nummer und Alter bleiben zusammen; doppelte Namen erkennen, Meier und Becker stehen je zweimal im Telefonbuch, die binäre Suche im Kurstext setzt voraus, dass kein Name doppelt vorkommt.
 
 ### Handgriffe
 
@@ -189,7 +190,7 @@ Reiter: kurstext
 
 - Zu sehen ist eine Tabelle mit sechs Zeilen: Abschnitt 5.3.2, Kapitel 6, Abschnitt 7.4, 8.2.3, 8.2.5 und 8.4.2, jeweils mit den gedruckten Seiten und einem Satz, was das Programm daraus verwendet.
 - Darüber steht: Die vier Funktionen kommen im Kurstext nicht vor.
-- Unter der Tabelle steht außerdem: Die Funktionen sind eigene Beispiele. Der Zeiger auf das Array folgt Listing 8.2 auf Seite 226. Die Formel für die Zahl der Vergleiche in Schritt 2 steht in Abschnitt 8.4.2 auf Seite 225. Im Kurstext hat der Typ `person` die Felder `name` und `telefonnummer`, das Feld `alter` ergänzt die Übung.
+- Unter der Tabelle steht außerdem: Die Funktionen sind eigene Beispiele. Der Zeiger auf das Array folgt Listing 8.2 auf Seite 226. Die Formel für die Zahl der Vergleiche in Schritt 2 steht in Abschnitt 8.4.2 auf Seite 225. Im Kurstext hat der Typ `person` die Felder `name` und `telefonnummer`, das Feld `alter` ergänzt die Übung. Den Grund „Ein Eintrag, ein Element“ unter „Warum ein Array von Verbünden?“ ergänzt die Übung. Das Tauschen ganzer Verbünde steht in Abschnitt 8.4.2, Seiten 225–226, die Annahme der binären Suche ohne doppelte Namen in Abschnitt 8.4.1, Seiten 221–222.
 
 ### Handgriffe
 

@@ -54,6 +54,7 @@ Reiter: worum
 - Der Text stellt die zwei Verfahren gegenüber: Bubble Sort tauscht Nachbarn sofort und braucht für die zehn Zahlen 23 Tausche. Selection Sort wählt erst aus und tauscht dann, es braucht 7 Tausche. Das englische Wort selection heißt Auswahl.
 - Der Teil „Womit das Programm auskommt“ nennt vier Lektionen mit Links: „Arrays in Go“, „Die for-Anweisung mit for-Klausel“, „Die if-Anweisung“ und „Zuweisungen in Go“ mit Schritt 4 zur Tupel-Zuweisung. Funktionen braucht das Programm nicht, sie kommen in Kapitel 7.
 - Ein Satz sagt, dass in Schritt 2 und 4 zuerst mit der Demo ausprobiert wird, danach erklärt der Text das Programm, und „Teste dich“ fragt es ab. Eine Liste sagt, was die Schritte 1 bis 7 zeigen; Schritt 7 ist der Bezug zum Kurstext.
+- Am Ende der Karte ein Block „Warum sortieren?“ mit drei Punkten: schneller suchen, die binäre Suche in Abschnitt 8.4.1 braucht ein sortiertes Array; die kleinsten Werte zuerst, nach drei Runden stehen die drei kleinsten vorn; gleiche Werte finden durch den Vergleich mit dem Nachbarn.
 
 ### Handgriffe
 
@@ -232,8 +233,8 @@ Reiter: kurstext
 - Zu sehen ist eine Karte mit einer Tabelle und Text. Eine Demo gibt es hier nicht.
 - Die Tabelle nennt fünf Abschnitte des Kurstexts mit den gedruckten Seiten und was das Programm daraus verwendet: 5.3.2 Tupel-Zuweisung, 5.5.1 if-Anweisung, 5.5.3.2 for-Klausel, 6 Arrays, 6.1 Index-Position.
 - Ein Satz sagt, dass die Fragen in „Wo wir stehen“ und „Teste dich“ eigene Beispiele sind.
-- Der Teil „Selection Sort im Kurstext“: Selection Sort kommt im Kurstext nicht vor. Das einzige Sortierverfahren dort ist Bubblesort in Abschnitt 8.4.2. In Abschnitt 8.4.2 steht, dass der Vorkurs zwei einfache Sortierverfahren vorgestellt hat. Welche das sind, steht dort nicht. Dort steht auch die Zahl der Vergleiche von Bubblesort. Quicksort und Mergesort behandelt der Kurstext nicht.
-- Der Teil „Was über den Kurstext hinausgeht“: das Verfahren selbst, der Vergleich mit Bubble Sort, die Ausgabe mit `%d` und `%v`, alle Programme als eigene Beispiele und der Name `minIndex`, weil es seit Go 1.21 eine eingebaute Funktion `min` gibt.
+- Der Teil „Selection Sort im Kurstext“: Selection Sort kommt im Kurstext nicht vor. Das einzige Sortierverfahren dort ist Bubblesort in Abschnitt 8.4.2. In Abschnitt 8.4.2 steht, dass der Vorkurs zwei einfache Sortierverfahren vorgestellt hat. Welche das sind, steht dort nicht. Dort steht auch die Zahl der Vergleiche von Bubblesort. Quicksort und Mergesort behandelt der Kurstext nicht. Den ersten Grund unter „Warum sortieren?“, das schnellere Suchen in einer sortierten Liste, nennt der Kurstext in Abschnitt 8.4.1 auf Seite 221.
+- Der Teil „Was über den Kurstext hinausgeht“: das Verfahren selbst, der Vergleich mit Bubble Sort, die Ausgabe mit `%d` und `%v`, alle Programme als eigene Beispiele und der Name `minIndex`, weil es seit Go 1.21 eine eingebaute Funktion `min` gibt. Die übrigen Gründe unter „Warum sortieren?“ in „Worum es geht“ ergänzt die Übung.
 
 ### Handgriffe
 

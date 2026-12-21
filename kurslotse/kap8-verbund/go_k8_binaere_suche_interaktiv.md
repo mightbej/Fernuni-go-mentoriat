@@ -77,6 +77,7 @@ Reiter: worum
 - Zu sehen ist eine Karte mit Text und einem festen Codeblock mit dem Typ `student`. Eine Demo gibt es hier nicht.
 - Der Text sagt: Der Exkurs zur Laufzeit hat die binäre Suche genannt, hier wird sie zum Programm. Die Suche von vorn sieht im schlechtesten Fall alle zehn Namen an. Die binäre Suche vergleicht mit dem Namen in der Mitte und schließt mit jedem Vergleich die Hälfte der Namen aus.
 - Ein Absatz sagt, dass das Feld `punkte` den Null-Wert behält und die Bilder es weglassen.
+- Vor der Liste der Schritte ein Block „Warum die binäre Suche?“ mit drei Punkten: wie im Telefonbuch, sortiert nach Namen findet sich die Nummer zu einem Namen schnell, der Name zu einer Nummer nur mühsam; große Datenmengen, bei 1.000 Studenten höchstens 10 Blicke statt bis zu 1.000 Vergleichen von vorn; Fehlen schnell feststellen, auch ein fehlender Name ist ebenso schnell erkannt.
 - Eine Liste nennt die sieben Schritte der Lektion, Schritt 7 ist der Bezug zum Kurstext.
 
 ### Handgriffe
@@ -245,7 +246,7 @@ Reiter: kurstext
 
 - Zu sehen ist eine Karte mit Text. Eine Demo gibt es hier nicht.
 - Eine Tabelle hat je Schritt eine Zeile. Die Spalten: Schritt, Abschnitt im Kurstext mit gedruckten Seiten, was aus dem Kurstext stammt, was nicht im Kurstext steht.
-  - Wo wir stehen und Worum es geht: 8.4.1, Seiten 221–222, dazu 7.5, Seiten 185–193, und 4.5.2, Seiten 96–98.
+  - Wo wir stehen und Worum es geht: 8.4.1, Seiten 221–222, dazu 7.5, Seiten 185–193, und 4.5.2, Seiten 96–98. Unter „Warum die binäre Suche?“ stammen das Telefonbuch, das schnelle Feststellen eines fehlenden Namens und die logarithmische Laufzeit aus dem Kurstext, Seiten 221–222. Die Zahlen für 1.000 Studenten ergänzt die Lektion.
   - 1 Die Idee: 8.4.1, Seiten 221–222. Das Halbieren stammt aus dem Kurstext, dort ist das Beispiel ein Telefonbuch.
   - 2 Die Funktion: 8.4.1, Seiten 224–225, Listing 8.1. Die Parameter mit Zeiger und Grenzen, die Berechnung von `mitte` und der Wert −1 stammen aus Listing 8.1. Dort heißt die Funktion `binSuche`, der Typ `person` mit den Feldern `name` und `telefonnummer`, das Array `telbuch`. Listing 8.1 sammelt das Ergebnis in einer Variable `ergebnis` und hat eine return-Anweisung am Ende. Die Lektion schreibt in jeden Zweig eine eigene return-Anweisung.
   - 3 Aufruf für Aufruf: 8.4.1, Seiten 223–224. Im Kurstext werden sechs Fälle genannt: Der Name steht vorn, hinten oder dazwischen, oder er fehlt und ist kleiner als alle, größer als alle oder liegt zwischen zwei Namen.

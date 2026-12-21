@@ -51,6 +51,7 @@ Reiter: worum
 - Zu sehen ist eine Karte mit Text. Eine Demo gibt es hier nicht.
 - Der Text erklärt die Mehrfachverzweigung am Beispiel der Medaillen für Platz 1 bis 3. Mit `if` und `else if` steht der Vergleich `platz ==` in jedem Zweig. Die switch-Anweisung nennt den Wert nur einmal. Ein Codeblock zeigt die switch-Anweisung mit `switch platz {`, drei case-Abschnitten und `default`.
 - Ein Absatz sagt: Die switch-Anweisung ist wie die if-Anweisung eine Kontrollfluss-Anweisung. Am Ende berechnet der Student eine Note aus einer Punktzahl.
+- Vor „Wie die Lektion vorgeht“ ein Block „Warum eine switch-Anweisung?“ mit zwei Punkten: den Wert nur einmal ausrechnen, etwa `tag % 7`, statt in jeder Bedingung einer Kette mit `else if`; mehrere Werte in einem Zweig, `case 4, 6, 9, 11:` für die Monate mit 30 Tagen.
 - Unter „Wie die Lektion vorgeht“ sagt ein Satz, dass in jedem Schritt mit Demo zuerst ausprobiert wird, danach erklärt der Text, was der Student gesehen hat, und „Teste dich“ fragt es ab. Darunter nennt eine Liste die acht Schritte der Lektion, Schritt 8 ist der Bezug zum Kurstext.
 
 ### Handgriffe
@@ -233,7 +234,7 @@ Reiter: kurstext
 
 - Ein Satz sagt, dass die Lektion dem Abschnitt zur switch-Anweisung folgt, ihn nach Form, Ablauf und Varianten ordnet, Fallstricke und Faustregeln ergänzt und eigene Beispiele statt des Programms aus dem Kurstext verwendet.
 - Eine Tabelle hat je Schritt eine Zeile. Die Spalten: Schritt, Abschnitt im Kurstext mit gedruckten Seiten, was aus dem Kurstext stammt, was nicht im Kurstext steht.
-  - Wo wir stehen und Worum es geht: 5.5.1, Seiten 129–132; 4.5, Seite 93; 4.5.2, Seiten 96–98; 5.1.1, Seiten 114–116; 5.5.2, Seite 133.
+  - Wo wir stehen und Worum es geht: 5.5.1, Seiten 129–132; 4.5, Seite 93; 4.5.2, Seiten 96–98; 5.1.1, Seiten 114–116; 5.5.2, Seite 133. Unter „Warum eine switch-Anweisung?“ stammt aus dem Kurstext, dass Go den switch-Ausdruck nur einmal auswertet (Seite 136). Den Grund „Mehrere Werte, ein Zweig“ unter „Warum eine switch-Anweisung?“ ergänzt die Lektion.
   - 1 Form: 5.5.2, Seiten 133–134; 5.5.3.1, Seite 139, Sprachvergleich 5.13 zu den Klammern.
   - 2 Ablauf: 5.5.2, Seite 134.
   - 3 Varianten: 5.5.2, Seiten 134 und 135; Sprachvergleich 5.12, Seite 137.

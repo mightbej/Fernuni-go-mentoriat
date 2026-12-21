@@ -25,6 +25,7 @@ Reiter: worum
 - Erste Zeile der Tabelle: Der Wertebereich legt fest, welche Werte der Typ kennt. `int8` kennt die ganzen Zahlen von −128 bis 127. Das Speicherwerk hält den Wert als Bitmuster.
 - Zweite Zeile der Tabelle: Die Operationen legen fest, was man mit den Werten tun darf, zum Beispiel addieren, vergleichen oder den Rest einer Division bilden. Das Rechenwerk führt die Operation aus.
 - Unter der Tabelle steht, was die drei Schritte der Seite zeigen; Schritt 3 ist der Bezug zum Kurstext.
+- Am Ende der Karte ein Block „Warum der Rechner nach von Neumann?“ mit zwei Punkten: verstehen, was eine Anweisung bewirkt, `a = a + 4` holt einen Wert aus dem Speicherwerk, ändert ihn im Rechenwerk und schreibt ihn zurück, so ändert ein imperatives Programm Anweisung für Anweisung Werte im Speicher; Programm und Daten im gleichen Speicher, deshalb führt derselbe Rechner jedes Programm aus, das in seinen Speicher geladen wird.
 
 ### Handgriffe
 
@@ -117,7 +118,7 @@ Reiter: kurstext
 
 - Zu sehen ist eine Karte mit Text. Eine Demo gibt es hier nicht.
 - Eine Tabelle hat je Schritt eine Zeile. Die Spalten: Schritt, Abschnitt im Kurstext mit gedruckten Seiten, was aus dem Kurstext stammt, was nicht im Kurstext steht.
-  - Worum es geht, 2.2, Seiten 8–10: Speichern; 2.3, Seiten 10–11: Rechnen; 4.1, Seite 45: Datentyp: Speichern und Rechnen stammen aus Kapitel 2. Dass ein Datentyp aus Wertebereich und Operationen besteht, steht in Abschnitt 4.1. Die Zuordnung zu den Werken des Rechners gibt die Lektion dazu.
+  - Worum es geht, 2.2, Seiten 8–10: Speichern; 2.3, Seiten 10–11: Rechnen; 4.1, Seite 45: Datentyp: Speichern und Rechnen stammen aus Kapitel 2. Dass ein Datentyp aus Wertebereich und Operationen besteht, steht in Abschnitt 4.1. Die Zuordnung zu den Werken des Rechners gibt die Lektion dazu. Die Gründe unter „Warum der Rechner nach von Neumann?“ ergänzt die Lektion.
   - 1 Eine Anweisung läuft durch den Rechner, 2.3, Seiten 10–11: Ausdruck und Zuweisung; 2.7, Seiten 17–19: Maschinensprache: Dass der Rechner Bitmuster in andere Bitmuster umwandelt, steht in Abschnitt 2.3. Der Rechner nach von Neumann mit vier Werken und der Ablauf von a = a + 4 stehen nicht im Kurstext.
   - 2 Die vier Werke, 4.3.4, Seite 63: Ganzzahl-Typen; 4.1, Seiten 45–52: Operatoren; 4.2, Seiten 53–58: fmt.Printf; Kapitel 5: Anweisungen: Zu jedem Werk nennt die Lektion den Abschnitt, in dem sein Teil der Arbeit in Go vorkommt. Die vier Werke selbst stehen nicht im Kurstext.
 - Unter „Wo das Thema im Kurstext noch vorkommt“ stehen diese Abschnitte:

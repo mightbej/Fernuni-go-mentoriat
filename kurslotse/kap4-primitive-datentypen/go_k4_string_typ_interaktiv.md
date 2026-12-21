@@ -46,6 +46,7 @@ Reiter: worum
 
 - Zu sehen ist eine Karte mit Text. Eine Demo gibt es hier nicht.
 - Der Text erklärt: Ein String ist eine Folge von Zeichen beliebiger Länge, im Speicher eine Reihe von Bytes. Seine Größe ist anders als bei `byte` oder `int` nicht fest.
+- Vor „Wie die Lektion vorgeht“ ein Block „Warum Strings?“ mit drei Punkten: Text zusammensetzen, mit `+` wie in `"Guten Morgen, " + name`; Längen richtig prüfen, `len` zählt Bytes, ein Umlaut belegt in UTF-8 zwei; Wörter ordnen, `<` vergleicht nach den Nummern der Zeichen, Großbuchstaben vor Kleinbuchstaben.
 - Unter „Wie die Lektion vorgeht“ sagt ein Satz, dass in jedem Schritt mit Demo zuerst ausprobiert wird, danach erklärt der Text, was der Student gesehen hat, und „Teste dich“ fragt es ab. Darunter nennt eine Liste die neun Schritte der Lektion, Schritt 9 ist der Bezug zum Kurstext. Ein Satz sagt, dass Schritt 2, 3 und 6 denselben String zeigen.
 
 ### Handgriffe
@@ -266,7 +267,7 @@ Reiter: kurstext
 
 - Ein Satz sagt, dass die Lektion nicht der Reihenfolge des Kurstexts folgt und den Vergleich von Strings aus dem Abschnitt zum Typ `bool` hinzunimmt.
 - Eine Tabelle hat je Schritt eine Zeile. Die Spalten: Schritt, Abschnitt im Kurstext mit gedruckten Seiten, was aus dem Kurstext stammt, was nicht im Kurstext steht.
-  - Wo wir stehen und Worum es geht: 4.6.2, Seiten 102–105.
+  - Wo wir stehen und Worum es geht: 4.6.2, Seiten 102–105. Die Gründe unter „Warum Strings?“ ergänzt die Lektion.
   - 1 Literale: 4.6.1, Seiten 99–102. `\u` und `\U` mit dem Smiley stammen aus dem Kurstext. Das Beispiel `"T\u00fcr"`, `\x` und Oktalziffern, die Meldung `unknown escape` und die Demo ergänzt die Lektion.
   - 2 Eine Reihe von Bytes: 4.6.2, Seiten 102–105, und 4.6.2.1, Seiten 105–107. Die Meldung zu `var x string = s[0]`, der Abbruch bei `s[3]` und `%c` ergänzt die Lektion.
   - 3 UTF-8: 4.6.1, Seite 99, 4.6.2, Seiten 102–105, 4.3.4, Seite 63, und 4.3.6, Seiten 66–68. Die Variable vom Typ `rune` mit `'ü'`, die Bytes 195 und 188 und die Meldung zu `'€'` ergänzt die Lektion.

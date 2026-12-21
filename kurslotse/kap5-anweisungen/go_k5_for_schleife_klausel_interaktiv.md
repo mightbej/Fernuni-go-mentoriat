@@ -52,6 +52,7 @@ Reiter: worum
 - Der Text sagt: Viele Schleifen zählen, sie haben einen Startwert, einen festen Schritt und einen Zielwert. In der for-Anweisung mit Bedingung stehen diese drei Teile an drei Stellen.
 - Der erste Codeblock zeigt `i := 1`, `for i <= 5 {`, `fmt.Println(i * 10)`, `i++`, `}`. Der zweite zeigt die gleiche Schleife mit for-Klausel: `for i := 1; i <= 5; i++ {`. Beide geben 10, 20, 30, 40 und 50 aus.
 - Am Ende der Lektion gibt das eigene Programm Fläche und Umfang für die Radien 1 bis 10 als Tabelle aus.
+- Vor „Wie die Lektion vorgeht“ ein Block „Warum eine for-Klausel?“ mit drei Punkten: den Zählschritt nicht vergessen, er steht im Kopf der Schleife; die Laufvariable gilt nur in der Schleife, zwei Schleifen nacheinander können beide `i` verwenden; Arrays durchlaufen in Kapitel 6.
 - Unter „Wie die Lektion vorgeht“ sagt ein Satz, dass in jedem Schritt mit Demo zuerst ausprobiert wird, danach erklärt der Text, was der Student gesehen hat, und „Teste dich“ fragt es ab. Darunter nennt eine Liste die acht Schritte der Lektion, Schritt 8 ist der Bezug zum Kurstext.
 
 ### Handgriffe
@@ -235,7 +236,7 @@ Reiter: kurstext
 
 - Ein Satz sagt, dass die Lektion Abschnitt 5.5.3.2 folgt, eigene Beispiele statt Listing 5.6 verwendet und Fallstricke und Faustregeln ergänzt.
 - Eine Tabelle hat je Schritt eine Zeile. Die Spalten: Schritt, Abschnitt im Kurstext mit gedruckten Seiten, was aus dem Kurstext stammt, was nicht im Kurstext steht.
-  - Wo wir stehen und Worum es geht: 5.5.3.1, Seiten 138–142; 5.3.1, Seiten 127–128; 4.2.1, Seiten 54–57; 5.5.3.2, Seiten 142–143.
+  - Wo wir stehen und Worum es geht: 5.5.3.1, Seiten 138–142; 5.3.1, Seiten 127–128; 4.2.1, Seiten 54–57; 5.5.3.2, Seiten 142–143. Unter „Warum eine for-Klausel?“ stammt aus dem Kurstext, dass die Laufvariable nur in der Schleife gilt (Seite 144). Den vergessenen Zählschritt und das Durchlaufen eines Arrays unter „Warum eine for-Klausel?“ ergänzt die Lektion.
   - 1 Form: 5.5.3.2, Seiten 143–144; 5.4, Seite 129. Die Meldungen des Compilers und der Vergleich mit Java und C ergänzt die Lektion.
   - 2 Ablauf: 5.5.3.2, Seiten 143–144. Der Kurstext zeigt den Ablauf an den Quadratzahlen bis `11 <= 10`.
   - 3 Varianten: 5.5.3.2, Seite 144; Expertenwissen 5.15, Seite 145; Expertenwissen 5.16, Seiten 145–146. Rückwärts, Zweierschritte und `i *= 3` ergänzt die Lektion.

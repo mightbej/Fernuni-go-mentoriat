@@ -54,6 +54,7 @@ Reiter: worum
 - Der erste Codeblock zeigt zwei Arrays: `namen := [3]string{"Anna", "Ben", "Cem"}` und `punkte := [3][6]int{…}` mit den Punktzahlen der drei Studenten. Der Text sagt: Nur der gleiche Index hält den Namen und die Punktzahlen zusammen, und für die Matrikelnummer bräuchte das Programm ein drittes Array.
 - Der Text führt die Begriffe Verbund und Feld ein: Ein Verbund fasst Werte verschiedener Typen unter einem Namen zusammen, jedes Feld hat einen Namen und einen Typ.
 - Der zweite Codeblock zeigt die Deklaration `type student struct { name string; matrikel int; punkte [6]int }`, je Feld eine Zeile.
+- Vor „Wie die Lektion vorgeht“ ein Block „Warum ein Verbund?“ mit drei Punkten: Tauschen in einem Zug, mit einem Verbund genügt eine Tupel-Zuweisung statt getrennter Tausche in zwei Arrays; Suchen in einer Schleife, die im gleichen Element die Matrikelnummer von Ben liest, statt mehrere Arrays mit dem gleichen Index zu lesen; ein Parameter statt vieler, die Parameterliste bleibt gleich, wenn ein Feld dazukommt.
 - Unter „Wie die Lektion vorgeht“ nennt eine Liste die neun Schritte, Schritt 9 ist der Bezug zum Kurstext. Ein Satz davor sagt, dass in Schritt 1 bis 6 zuerst ausprobiert wird, danach erklärt der Text, was zu sehen war, und „Teste dich“ fragt es ab.
 
 ### Handgriffe
@@ -275,7 +276,7 @@ Reiter: kurstext
 
 - Zu sehen ist eine Karte mit Text. Eine Demo gibt es hier nicht.
 - Eine Tabelle hat je Schritt eine Zeile. Die Spalten: Schritt, Abschnitt im Kurstext mit gedruckten Seiten, was aus dem Kurstext stammt, was nicht im Kurstext steht.
-  - Wo wir stehen und Worum es geht: 6.3, Seiten 160–162; 7.2, Seiten 169–170; 8.1, Seiten 195–198. Im Kurstext heißt der Verbund auch Datensatz, englisch Record, und in Go Struct.
+  - Wo wir stehen und Worum es geht: 6.3, Seiten 160–162; 7.2, Seiten 169–170; 8.1, Seiten 195–198. Im Kurstext heißt der Verbund auch Datensatz, englisch Record, und in Go Struct. Unter „Warum ein Verbund?“ stammen das Tauschen in einem Zug und das Suchen in einer Schleife aus dem Kurstext, Seiten 195–198. Den einzelnen Parameter für einen ganzen Studenten ergänzt die Lektion.
   - 1 Wozu ein Verbund: 8.1, Seiten 195–198. Im Kurstext ist das Beispiel eine Lochkarte mit Personalnummer, Nachname, Vorname, Geburtsdatum und Gehalt.
   - 2 Typ und Literal: 8.2, Seiten 199–200; 8.2.1, Seiten 201–202; 8.2.2, Seiten 202–203; Hinweis 8.1, Seite 203. Im Kurstext heißt der Typ `person` und hat die Felder `vorname`, `nachname`, `gebJahr`, `ort` und `verheiratet`. Hinweis 8.1 rät zum Literal mit Feldnamen und nennt als Ausnahmen kleine Typen wie `koordinate` und `rgb`.
   - 3 Felder: 8.2.3, Seiten 204–205; 7.1 ohne 7.1.1 und 7.1.2, Seiten 163–165.

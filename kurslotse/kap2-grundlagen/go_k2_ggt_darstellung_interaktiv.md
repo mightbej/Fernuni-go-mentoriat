@@ -23,6 +23,7 @@ Reiter: worum
 
 - Zu sehen ist eine Karte mit Text. Bilder und einen Durchlauf gibt es hier nicht.
 - In einem dunklen Kasten steht das Programm aus Abschnitt 2.5 als Text mit fünf Zeilen: Eingabe, `WHILE n ≠ m`, `IF n > m THEN n ← n − m`, `ELSE m ← m − n`, Ausgabe.
+- Vor der Liste der Schritte ein Block „Warum ein Bild des Programms?“ mit zwei Punkten: Entwerfen ohne Programmiersprache, das Struktogramm gehört zu keiner Sprache, der Ablauf wird danach in Go geschrieben, wie Schritt 3 zeigt; ein Programm von Hand ausführen, Kasten für Kasten mit zwei Zahlen, um die zwei Fragen aus dem Kurstext ohne Rechner zu beantworten.
 - Darunter steht, was die vier Schritte der Seite zeigen; Schritt 5 nennt die Stellen im Kurstext.
 - Am Ende stehen die zwei Fragen aus dem Kurstext: was das Programm leistet und warum es bei positiven Zahlen immer zu einem Ende kommt.
 - Die Antworten auf die zwei Fragen sind verdeckt, bis der Student „Antworten zeigen“ wählt. Der Stand der Demo sagt, ob sie verdeckt oder aufgedeckt sind.
@@ -175,7 +176,7 @@ Reiter: kurstext
 
 - Zu sehen ist eine Karte mit Text. Eine Demo gibt es hier nicht.
 - Eine Tabelle hat je Schritt eine Zeile. Die Spalten: Schritt, Abschnitt im Kurstext mit gedruckten Seiten, was aus dem Kurstext stammt, was nicht im Kurstext steht.
-  - Worum es geht, 2.5, Seite 13: Das Programm in der Schreibweise mit Großbuchstaben und die zwei Fragen stammen aus dem Kurstext. Die Antwort auf Frage 1 steht dort in Fußnote 4. Die Antwort auf Frage 2 mit der kleiner werdenden Summe gibt die Lektion dazu.
+  - Worum es geht, 2.5, Seite 13: Das Programm in der Schreibweise mit Großbuchstaben und die zwei Fragen stammen aus dem Kurstext. Die Antwort auf Frage 1 steht dort in Fußnote 4. Die Antwort auf Frage 2 mit der kleiner werdenden Summe gibt die Lektion dazu. Die Gründe unter „Warum ein Bild des Programms?“ ergänzt die Lektion.
   - 1 Struktogramm, 2.5, Seite 14: Abbildung 2.3: Das Struktogramm stammt aus dem Kurstext. Den Durchlauf mit zwei Zahlen gibt die Lektion dazu. Die voreingestellten Zahlen 42 und 78 stammen aus Abschnitt 5.5.3.1.
   - 2 Flussdiagramm, 2.5, Seite 14: Abbildung 2.2: Das Flussdiagramm stammt aus dem Kurstext. Den Durchlauf an derselben Stelle wie in Schritt 1 gibt die Lektion dazu.
   - 3 Von der Darstellung zum Go-Code, 2.5, Seite 13; 5.5.3.1, Seite 140: Listing 5.5: Die Zeilen des Programms und ihre Schreibweise in Go stammen aus dem Kurstext. Die Gegenüberstellung Zeile für Zeile gibt die Lektion dazu.

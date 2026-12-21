@@ -62,6 +62,7 @@ Reiter: worum
 - Unter „Das Modell“ steht das Modell mit Zellen, Adressen und der Namenstabelle im Modell, danach, dass es die Tabelle und die kleinen Adressen so nicht gibt. Neu ist der Bauplan eines Verbund-Typs, auch er gehört zum Modell.
 - Unter „Der Typ dieser Lektion“ steht die Deklaration von `eintrag` als Code und der Grund für den eigenen Typ: Das Feld `punkte` von `student` allein belegt 48 Zellen.
 - Unter „Was die Darstellung zeigt“ steht: Teilschritte, Rahmen, Schilder „gelesen“ und „beschrieben“, mit Verweis auf die Lektion „Speichermodell: Zeiger“.
+- Vor „Wie die Lektion vorgeht“ ein Block „Warum das Speichermodell eines Verbunds?“ mit zwei Punkten: Kopien vorhersagen, `t = s` kopiert alle Zellen, eine Änderung an `t` lässt `s` unverändert; den Aufwand einschätzen, jede Zuweisung und jede Übergabe an eine Funktion kopiert alle Zellen, `student` belegt im Modell mehr als 48 Zellen, ein Zeiger nur eine Adresse.
 - Unter „Wie die Lektion vorgeht“ nennt eine Liste die sechs Schritte, Schritt 6 ist der Bezug zum Kurstext.
 
 ### Handgriffe
@@ -235,7 +236,7 @@ Reiter: kurstext
 ### Aufbau der Darstellung
 
 - Eine Tabelle nennt zu jedem Schritt den Abschnitt und die Seiten im Kurstext, was aus dem Kurstext stammt und was nicht: 8.2 auf den Seiten 199 bis 200, 8.2.3 auf den Seiten 204 bis 205, 4.3.4 auf Seite 63 für die Größe der ganzzahligen Typen.
-- Aus dem Kurstext stammen der Verbund-Typ, die Punkt-Notation, die Zuweisung eines ganzen Verbunds und die Aussage, dass jedes Feld selbst eine Variable und adressierbar ist. Bauplan, Abstände, Formel, Zellen, Adressen, Namenstabelle, Teilschritte und das Paket `unsafe` sind Ergänzungen.
+- Aus dem Kurstext stammen der Verbund-Typ, die Punkt-Notation, die Zuweisung eines ganzen Verbunds und die Aussage, dass jedes Feld selbst eine Variable und adressierbar ist. Bauplan, Abstände, Formel, Zellen, Adressen, Namenstabelle, Teilschritte und das Paket `unsafe` sind Ergänzungen. Unter „Warum das Speichermodell eines Verbunds?“ stammt der Aufwand des Kopierens aus Abschnitt 8.2.7, Seiten 210–211. Das Vorhersagen der Kopien ergänzt die Lektion.
 - Unter „Wo das Thema im Kurstext noch vorkommt“ stehen Abschnitt 2.2 mit dem Datenverbund, Kapitel 6 mit den Arrays und die Abschnitte 8.1 bis 8.2.3 mit ihren Lektionen.
 
 ### Handgriffe

@@ -47,6 +47,7 @@ Reiter: worum
 - Zu sehen ist eine Karte mit Text. Eine Demo gibt es hier nicht.
 - Der Text nennt die Aussage aus Abschnitt 7.2 und das Beispiel der Seite, die Funktion `swap`.
 - Unter „Was dazugehört“ stehen drei Punkte mit Links: die Lektion „Funktionen in Go“ mit Schritt 6 und der Funktion `kulanz`, die zwei Programmierübungen zum Sortieren aus Kapitel 6 und die Lektion „Zeiger in Go“, die auf den Exkurs folgt.
+- Vor „Wie der Exkurs vorgeht“ ein Block „Warum die Kopien zählen?“ mit drei Punkten: viele Aufrufe, die Kopien summieren sich; große Arrays, im Kurstext kopiert jeder Aufruf mit `[1000][1000]int` 1.000.000 Elemente; der Maßstab für den Zeiger, ein Tausch kopiert mit Kopie 20 Elemente, mit Zeiger keines.
 - Unter „Wie der Exkurs vorgeht“ steht, was die Schritte 1 bis 3 zeigen. In Schritt 2 schätzt der Text zusätzlich ab, wie lange das Kopieren dauert. Schritt 3 ist ein Ausblick.
 - Ein gelber Kasten sagt: Der Exkurs zählt Elemente. Ein Compiler darf eine Kopie einsparen.
 
@@ -148,6 +149,7 @@ Reiter: kurstext
   - 1 Ein Tausch, zwei Kopien, 7.2, Seiten 169–170: Listing 7.1: Die Wertübergabe stammt aus dem Kurstext. In Listing 7.1 bekommt die Funktion negToZeroValue ein Array als Kopie und gibt es zurück. Die Funktion swap ist ein eigenes Beispiel nach diesem Muster.
   - 2 Wie viel kopiert wird, 7.2, Seiten 169–170: Das Beispiel [1000][1000]int mit 1.000.000 Elementen je Aufruf stammt aus dem Kurstext. Die Rechnung steht nicht im Kurstext. Die Zahlen 45, 23, 9 und 7 stammen aus den Programmierübungen zu Kapitel 6. Der Kurstext sagt nur, dass die Kopie Rechenzeit und Speicherplatz kostet. Die Zugriffszeiten, die Rechnung mit 8 MB und 10 GB in der Sekunde, die Menschen-Einheiten und das Auslagern ergänzt der Exkurs.
   - 3 Mit einem Zeiger, 7.3, Seiten 171–172: Listing 7.2: Im Kurstext löst die Funktion negToZeroPointer in Listing 7.2 das gleiche Problem mit einem Zeiger auf das Array. Der Aufruf swap(&a, 0, 1) und die Tabelle mit dem Vergleich sind eigene Beispiele.
+- Unter der Tabelle steht: Die Fragen in „Wo wir stehen“ und „Teste dich“ sind eigene Beispiele. Unter „Warum die Kopien zählen?“ stammt das Array `[1000][1000]int` aus dem Kurstext, Abschnitt 7.2, Seiten 169–170. Die übrigen Gründe ergänzt der Exkurs.
 - Unter „Wo das Thema im Kurstext noch vorkommt“ stehen diese Abschnitte:
   - Abschnitt 5.3.2, Seiten 128–129, Tupel-Zuweisung: a, b = b, a. Lektion: Zuweisungen in Go, Schritt 4.
   - Kapitel 6, Seiten 151–162, Arrays: Die Programmierübungen zu Bubble Sort und Selection Sort zählen die Vergleiche und Tausche.

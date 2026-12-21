@@ -49,6 +49,7 @@ Reiter: worum
 - Zu sehen ist eine Karte mit Text und einem festen Codeblock. Eine Demo gibt es hier nicht.
 - Der Text beschreibt die Warteliste für ein Seminar: Sie wächst und schrumpft, während das Programm läuft. Ein Array passt dazu schlecht, denn seine Länge steht schon im Typ fest, `[3]string` fasst nie einen vierten Namen.
 - Der Codeblock zeigt `type platz struct { name string; naechster *platz }`, je Feld eine Zeile. Der Text sagt: Jeder Platz kennt einen Namen und den Platz dahinter. Ein Typ, der in seiner eigenen Deklaration den Typ `*platz` nennt, heißt rekursiver Verbund-Typ.
+- Vor „Wie die Lektion vorgeht“ ein Block „Warum ein rekursiver Verbund-Typ?“ mit zwei Punkten: Einfügen ohne Verschieben, für einen Namen in der Mitte der Warteliste bekommen nur zwei Zeiger einen neuen Wert, die Lektion zu verketteten Listen in Kapitel 9 zeigt es; Beziehungen abbilden, ein Verbund kann auf zwei Verbünde seiner Art zeigen, im Kurstext entsteht so ein Stammbaum mit Vater und Mutter.
 - Unter „Wie die Lektion vorgeht“ nennt eine Liste die sechs Schritte, Schritt 6 ist der Bezug zum Kurstext.
 
 ### Handgriffe
@@ -184,7 +185,7 @@ Reiter: kurstext
 
 ### Aufbau der Darstellung
 
-- Eine Tabelle nennt zu jedem Schritt den Abschnitt und die Seiten im Kurstext und trennt, was aus dem Kurstext stammt und was die Lektion ergänzt.
+- Eine Tabelle nennt zu jedem Schritt den Abschnitt und die Seiten im Kurstext und trennt, was aus dem Kurstext stammt und was die Lektion ergänzt. In der Zeile „Wo wir stehen und Worum es geht“ stammen beide Gründe unter „Warum ein rekursiver Verbund-Typ?“ aus dem Kurstext: das Einfügen ohne Verschieben aus Abschnitt 9.2, Seiten 229–236, der Stammbaum aus Abschnitt 8.3.1, Seiten 215–216.
 - Unter „Der Stammbaum des Kurstexts“ steht der Typ `mensch` mit den Feldern `name` und `vater, mutter *mensch`. Im Kurstext entsteht daraus ein Stammbaum aus sieben Verbünden, und `erik.vater.vater.name` liefert den Namen eines Großvaters. Das Programm dazu heißt `S224_rekursive_verbunde_demo.go`. Ein Verbund-Typ, dessen Felder Zeiger auf Verbünde des gleichen Typs enthalten, heißt im Kurstext rekursive Datenstruktur.
 - Unter „Wo das Thema im Kurstext noch vorkommt“ stehen die Abschnitte 7.3, 7.4, 7.5, 8.2.4, 8.3, 9.2 und 9.3 mit ihren Lektionen.
 

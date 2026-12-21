@@ -58,6 +58,7 @@ Reiter: worum
 - Zu sehen ist eine Karte mit Text und den zwei Funktionen des Programms mit Kopien. Eine Demo gibt es hier nicht.
 - Eine Liste nennt, was am Programm mit Kopien stört: der Umweg über `a = swap(a, i)` und die 910 kopierten Elemente.
 - Unter „Womit das Programm auskommt“ stehen Links auf die Lektion „Zeiger in Go“, Schritt 1 zu Adresse und Zeiger-Typ, Schritt 3 mit `verdopple` und Schritt 4 mit `kulanz` und dem Parameter `pa *[6]int`, und auf den Exkurs „Das Kopier-Problem“.
+- Vor „Die fünf Schritte“ ein Block „Warum Zeiger im Sortierprogramm?“ mit drei Punkten: große Arrays, die Zahl der kopierten Elemente wächst schneller als das Array, ein Zeiger bleibt gleich groß; so sortiert auch der Kurstext, in Kapitel 8 bekommt `bubblesort` einen Zeiger auf ein Array von Verbünden; ein Muster für die folgenden Übungen, auch Insertion Sort und Quicksort bekommen einen Zeiger auf das Array.
 - Unter „Die fünf Schritte“ steht, dass in Schritt 1 und 3 zuerst mit der Demo ausprobiert wird. Eine Liste sagt, was die Schritte 1 bis 5 zeigen.
 
 ### Handgriffe
@@ -186,6 +187,7 @@ Reiter: kurstext
 ### Aufbau der Darstellung
 
 - Zu sehen ist eine Tabelle mit sechs Zeilen: Abschnitt 5.3.2, 7.2, 7.3, 7.4 mit Hinweis 7.4, 7.4.1 und 8.4.2, jeweils mit den gedruckten Seiten und einem Satz, was das Programm daraus verwendet.
+- Unter der Tabelle steht: Die Fragen in „Wo wir stehen“ und „Teste dich“ sind eigene Beispiele. Unter „Warum Zeiger im Sortierprogramm?“ stammt aus dem Kurstext, dass `bubblesort` in Listing 8.2 einen Zeiger auf das Array bekommt (8.4.2, Seiten 225–226). Die übrigen Gründe ergänzt die Übung.
 - Unter „Was im Kurstext anders ist“ steht: Listing 7.2 führt den Zeiger als Parameter mit `negToZeroPointer` ein, den Seiteneffekt zeigt `incr`. Die Funktionen `isGreater` und `swap` und die Abwägung zwischen Kopie und Zeiger für eine Funktion, die nur liest, stehen nicht im Kurstext.
 - Unter „Was über den Kurstext hinausgeht“ steht: Der Hauptspeicher mit Blöcken ist ein Modell dieser Übung, die Adressen sind erfunden.
 

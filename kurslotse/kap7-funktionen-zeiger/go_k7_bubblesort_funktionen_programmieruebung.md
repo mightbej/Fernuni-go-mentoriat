@@ -56,6 +56,7 @@ Reiter: worum
 - Eine Liste nennt die zwei Teile, die in Funktionen wandern.
 - Der Text sagt: Jede der zwei Funktionen bekommt eine Kopie des Arrays, `swap` muss deshalb ihre geänderte Kopie zurückgeben.
 - Unter „Womit das Programm auskommt“ stehen Links auf die Programmierübung „Sortieren mit Bubble Sort“ in Kapitel 6 und auf die Lektion „Funktionen in Go“, Schritt 2 und 3 zu Parameter und Rückgabe und Schritt 6 zur Kopie mit `kulanz`. Zeiger braucht das Programm noch nicht.
+- Vor „Die fünf Schritte“ ein Block „Warum Funktionen im Sortierprogramm?“ mit drei Punkten: einen Teil austauschen, für absteigendes Sortieren ändert sich nur der Vergleich in `isGreater`; einzeln prüfen, `isGreater` und `swap` lassen sich mit einem einzigen Paar prüfen und Fehler eingrenzen; den Anlass für Zeiger sehen, erst die Funktionen machen die Kopien sichtbar, die nächste Übung beseitigt sie mit Zeigern.
 - Unter „Die fünf Schritte“ steht, dass der Student in Schritt 3 den Ablauf zuerst in der Demo ausprobiert. Danach erklärt der Text, und „Teste dich“ fragt den Inhalt ab. Eine Liste sagt, was die Schritte 1 bis 5 zeigen.
 - Ein gelber Kasten sagt: Die Funktionen machen das Programm lesbarer und nicht schneller.
 
@@ -178,6 +179,7 @@ Reiter: kurstext
 ### Aufbau der Darstellung
 
 - Zu sehen ist eine Tabelle mit sieben Zeilen: Abschnitt 3.4, 4.5, 5.3.2, 6.1, 7.1, 7.2 und 8.4.2, jeweils mit den gedruckten Seiten und einem Satz, was das Programm daraus verwendet.
+- Unter der Tabelle steht: Die Fragen in „Wo wir stehen“ und „Teste dich“ sind eigene Beispiele. Auch die Gründe unter „Warum Funktionen im Sortierprogramm?“ ergänzt die Übung.
 - Unter „Was im Kurstext anders ist“ steht: Listing 7.1 zeigt die Wertübergabe an `negToZeroValue`. Die Zerlegung in `isGreater` und `swap` kommt im Kurstext nicht vor.
 
 ### Handgriffe

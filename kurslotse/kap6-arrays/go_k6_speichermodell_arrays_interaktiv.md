@@ -52,6 +52,7 @@ Reiter: worum
 - Der Text stellt die Frage der Lektion: Wie findet der Rechner das Element `a[2]`?
 - Ein Absatz erinnert an das Modell mit Zellen, Adressen und der Namenstabelle im Modell, mit dem Satz, dass es die Tabelle so nicht gibt.
 - Ein Satz sagt, warum die Lektion `int16` statt `int` nimmt.
+- Vor „Wie die Lektion vorgeht“ ein Block „Warum ein Speichermodell für Arrays?“ mit drei Punkten: jedes Element gleich schnell, weil der Rechner die Adresse berechnet; der Index ab 0, weil er zählt, wie viele Elemente davor liegen; Laufzeitfehler verstehen, ein Index außerhalb träfe eine andere Variable.
 - Unter „Wie die Lektion vorgeht“ sagt ein Satz, dass in Schritt 1 bis 4 zuerst ausprobiert wird, danach erklärt der Text, was zu sehen war, und „Teste dich“ fragt es ab. Eine Liste nennt die sieben Schritte, Schritt 7 ist der Bezug zum Kurstext.
 - Ein gelber Kasten sagt, dass das Modell vereinfacht und dass die Rechnung mit Adressen nicht im Kurstext steht.
 
@@ -246,7 +247,7 @@ Reiter: kurstext
 - Ein Satz sagt, dass die Lektion zu Kapitel 6 und Abschnitt 6.1 gehört. Ein zweiter sagt, dass im Kurstext zu Arrays im Speicher nur eine Fußnote steht.
 - Eine Tabelle hat je Schritt eine Zeile. Die Spalten: Schritt, Abschnitt im Kurstext mit gedruckten Seiten, was aus dem Kurstext stammt, was nicht im Kurstext steht.
 - Aus dem Kurstext stammen: das Array als Folge von Elementen desselben Typs unter einem Namen, der Array-Typ mit Länge und Element-Typ und der Null-Wert der Elemente (Kapitel 6, Seiten 151–154); der Index ab 0, der Zugriff mit Index und die Meldungen bei ungültigem Index, beim Übersetzen für einen konstanten Index und zur Laufzeit für einen Index aus einer Variable (6.1, Seiten 154–155); die Größe von `int16`, `int32` und `byte` in Bit (4.3.4, Seite 63).
-- Nicht im Kurstext stehen: Zellen mit Adressen, die Namenstabelle im Modell, dass die Elemente lückenlos hintereinander liegen, die Zahl der Zellen eines Arrays, die Rechnung für die Adresse eines Elements, die Adresse ohne Prüfung, das Programm Zeile für Zeile, alle Fragen und Programme.
+- Nicht im Kurstext stehen: Zellen mit Adressen, die Namenstabelle im Modell, dass die Elemente lückenlos hintereinander liegen, die Zahl der Zellen eines Arrays, die Rechnung für die Adresse eines Elements, die Adresse ohne Prüfung, das Programm Zeile für Zeile, alle Fragen und Programme. Die Gründe unter „Warum ein Speichermodell für Arrays?“ ergänzt die Lektion.
 - Unter „Wo das Thema im Kurstext noch vorkommt“: 2.2, Seiten 8–10, zusammengesetzte Typen, mit der Lektion „Variablen, Typen und Speicher“, Schritt 3; 4.3.4, Seite 63, mit der Lektion „Speichermodell: Name, Typ und Adresse“, Schritt 1; 6.1, Seiten 154–155, mit der Lektion „Arrays in Go“.
 
 ### Handgriffe

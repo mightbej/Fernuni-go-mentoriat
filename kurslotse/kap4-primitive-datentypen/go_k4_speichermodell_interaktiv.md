@@ -52,6 +52,7 @@ Reiter: worum
 - Zu sehen ist eine Karte mit Text. Eine Demo gibt es hier nicht.
 - Der Text knüpft an die Lektion „Das erste eigene Programm“ an und sagt, was diese Lektion zeigt: wo der Wert einer Variable liegt, wie viel Platz er braucht und warum dasselbe Bitmuster je nach Typ etwas anderes bedeutet.
 - Ein Absatz sagt, dass die Lektion ein Modell des Hauptspeichers verwendet, das den echten Rechner vereinfacht.
+- Vor „Wie die Lektion vorgeht“ ein Block „Warum das Speichermodell?“ mit drei Punkten: den Platzbedarf abschätzen, ein `int8` belegt eine Zelle, ein `int64` acht, eine Million `int64` also acht Millionen Zellen; unerwartete Ausgaben erklären, 1111 1111 ist als `uint8` 255 und als `int8` −1; Kopien verstehen, nach `c = a` behält `c` seinen Wert, wenn sich `a` ändert.
 - Unter „Wie die Lektion vorgeht“ sagt ein Satz, dass in jedem Schritt mit Demo zuerst ausprobiert wird, danach erklärt der Text, was der Student gesehen hat, und „Teste dich“ fragt es ab. Darunter nennt eine Liste die sechs Schritte, Schritt 6 ist der Bezug zum Kurstext.
 
 ### Handgriffe
@@ -225,6 +226,7 @@ Reiter: kurstext
 - Eine Tabelle hat je Schritt eine Zeile. Die Spalten: Schritt, Abschnitt im Kurstext mit gedruckten Seiten, was aus dem Kurstext stammt, was nicht im Kurstext steht.
 - Aus dem Kurstext stammen: Deklaration und Zuweisung (3.3.3, Seiten 29–30, und 3.3.5, Seiten 33–35), in der Zeile zu „Wo wir stehen“; der Null-Wert (3.3.3, Seiten 29–30), in der Zeile zu Schritt 1; die Variable als Speicherplatz aus binären Speicherelementen, die Zuweisung an alle Speicherelemente und dass der Typ bestimmt, wie eine Folge von 0 und 1 als Wert gelesen wird (2.2, Seiten 8–10); die Größe der Ganzzahl-Typen (4.3.4, Seite 63); die Präfixe und der Unterstrich (4.3.1, Seiten 59–61); das Beispiel `123` und `0x7b` (4.3.3, Seite 63); die Codierung von `uint8` und `int8` mit −128 für das linke Bit (4.3.5, Seiten 64–66); ASCII (4.6, Seite 99); die Meldung „overflows“ zu `200 + 80` (4.3.8, Seiten 78–84).
 - Nicht im Kurstext stehen: Zellen mit Adressen, die Namenstabelle im Modell, das Programm Zeile für Zeile, die Größe von `bool` und seine zwei Bitmuster, das Lesen derselben Zelle unter vier Typen, alle Fragen und Programme.
+- In der Zeile zu „Wo wir stehen und Worum es geht“: Die Gründe unter „Warum das Speichermodell?“ ergänzt die Lektion.
 - Unter „Wo das Thema im Kurstext noch vorkommt“: 2.2 mit der Lektion „Variablen, Typen und Speicher“, Schritt 4; 4.3.5 Zweierkomplement mit der Lektion „Ganzzahlen: Typen, Vorzeichen, Überlauf“, Schritt 2; 4.6 ASCII und Unicode mit der Lektion „Bytes und Zeichen“, Schritt 4.
 
 ### Handgriffe

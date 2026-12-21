@@ -46,6 +46,7 @@ Reiter: worum
 
 - Zu sehen ist eine Karte mit Text. Eine Demo gibt es hier nicht.
 - Der Text erklärt `byte` als Alias für `uint8` und wann man im Quelltext `byte` und wann `uint8` schreibt. Das steht in Abschnitt 4.3.6, die HTML-Seite nennt den Abschnitt erst im Reiter „Bezug zum Kurstext“.
+- Vor „Wie die Lektion vorgeht“ ein Block „Warum Bytes?“ mit drei Punkten: Text speichern, jedes Zeichen liegt als Zahl im Speicher, A als 65; Dateien lesen, eine Datei ist eine Folge von Bytes, erst das Programm legt ihre Bedeutung fest; hexadezimal lesen, zwei hexadezimale Ziffern stehen für ein Byte, `0xFF` für 255, etwa in Farbangaben wie `#FF8800`.
 - Unter „Wie die Lektion vorgeht“ sagt ein Satz, dass in jedem Schritt mit Demo zuerst ausprobiert wird, danach erklärt der Text, was der Student gesehen hat, und „Teste dich“ fragt es ab. Darunter nennt eine Liste die neun Schritte der Lektion, darunter Schritt 7 „Quiz“ und Schritt 9, den Bezug zum Kurstext; Schritt 8 nennt vier kleine Programme. Ein Satz sagt, dass Schritt 1 bis 4 und 6 dasselbe Byte zeigen.
 
 ### Handgriffe
@@ -254,7 +255,7 @@ Reiter: kurstext
 
 - Ein Satz sagt, dass die Lektion nicht der Reihenfolge des Kurstexts folgt.
 - Eine Tabelle hat je Schritt eine Zeile. Die Spalten: Schritt, Abschnitt im Kurstext mit gedruckten Seiten, was aus dem Kurstext stammt, was nicht im Kurstext steht.
-  - Wo wir stehen und Worum es geht, 2.2, Seiten 8–10, und 4.3.6, Seiten 66–68: `byte` für Bitmuster steht in 4.3.6. Die Fragen zum Vorwissen gibt die Lektion dazu.
+  - Wo wir stehen und Worum es geht, 2.2, Seiten 8–10, und 4.3.6, Seiten 66–68: `byte` für Bitmuster steht in 4.3.6. Die Fragen zum Vorwissen gibt die Lektion dazu. Unter „Warum Bytes?“ stammen das Einlesen von Dateien (4.3.6, Seite 67) und zwei hexadezimale Ziffern für ein Byte (4.3.1, Seite 61) aus dem Kurstext. Den Grund „Text speichern“ und die Farbangabe ergänzt die Lektion.
   - 1 Acht Bits, 2.2, Seiten 8–10, und 4.3.1, Seiten 59–61: Bits im Speicher und Stellenwert stammen aus dem Kurstext. Das anklickbare Byte ergänzt die Lektion.
   - 2 Literale, 4.3.1, Seiten 59–61, und 4.3.3, Seite 63: Präfixe, Unterstrich und die zwei Ebenen mit `123` und `0x7b` stammen aus dem Kurstext. Die vier Literale für 65 sind ein eigenes Beispiel.
   - 3 Wertebereich, 4.3.4, Seite 63, 4.3.6, Seiten 66–68, und 4.3.8, Seiten 78–84: Wertebereich, Alias, 255 + 1 ergibt 0 und die Meldung des Compilers stammen aus dem Kurstext. Die Knöpfe ergänzt die Lektion.

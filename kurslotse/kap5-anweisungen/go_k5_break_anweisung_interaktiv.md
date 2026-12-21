@@ -49,6 +49,7 @@ Reiter: worum
 
 - Zu sehen ist eine Karte mit Text. Eine Demo gibt es hier nicht.
 - Der Text sagt: Eine Schleife endet, wenn ihre Bedingung `false` ergibt, und Go prüft die Bedingung nur vor jedem Schleifendurchlauf. Stellt ein Programm erst mitten im Rumpf fest, dass Weitermachen keinen Sinn hat, verlässt `break` die Schleife sofort. Am Ende berechnet der Student Fakultäten, bis das Ergebnis nicht mehr in den Typ passt.
+- Vor „Wie die Lektion vorgeht“ ein Block „Warum eine break-Anweisung?“ mit zwei Punkten: eine Schleife ohne Bedingung beenden, `for {` bis zum `break`, wie bei den Runden im Zahlenraten; Übersicht in einem langen Rumpf, der Rest des Rumpfs braucht keine weitere Bedingung.
 - Unter „Wie die Lektion vorgeht“ sagt ein Satz, dass in jedem Schritt mit Demo zuerst ausprobiert wird, danach erklärt der Text, was der Student gesehen hat, und „Teste dich“ fragt es ab. Darunter nennt eine Liste die acht Schritte der Lektion, Schritt 8 ist der Bezug zum Kurstext.
 
 ### Handgriffe
@@ -217,7 +218,7 @@ Reiter: kurstext
 ### Aufbau der Darstellung
 
 - Eine Tabelle hat je Schritt eine Zeile. Die Spalten: Schritt, Abschnitt im Kurstext mit gedruckten Seiten, was aus dem Kurstext stammt, was nicht im Kurstext steht.
-  - Wo wir stehen und Worum es geht: 5.5.3.1, Seiten 138–142; 5.5.3.2, Seiten 142–146; 5.5.2, Seiten 133–137; 4.3.8, Seiten 78–84.
+  - Wo wir stehen und Worum es geht: 5.5.3.1, Seiten 138–142; 5.5.3.2, Seiten 142–146; 5.5.2, Seiten 133–137; 4.3.8, Seiten 78–84. Unter „Warum eine break-Anweisung?“ stammt die Übersicht in einem langen Rumpf aus dem Kurstext (Seite 149). Die Schleife ohne Bedingung unter „Warum eine break-Anweisung?“ ergänzt die Lektion.
   - 1 Form und 2 Ablauf: 5.5.3.3, Seite 148.
   - 3 Varianten: 5.5.3.2, Seite 146, for ohne Bedingung; 5.5.3.3, Seite 148, break in switch. Dass `break` bei geschachtelten Schleifen nur die innere verlässt, steht nicht im Kurstext.
   - 4 Fallstricke: 5.5.3.3, Seite 148; 5.5.2, Seite 137, Sprachvergleich 5.12. Die drei Programme ergänzt die Lektion.

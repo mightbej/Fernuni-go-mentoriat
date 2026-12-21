@@ -52,6 +52,7 @@ Reiter: worum
 - Der Text nennt, was aus dem Einstieg bekannt ist (`var x int = 5`, `x := 5`, `x = 7`), und dass die Lektion „Speichermodell“ gezeigt hat, was dabei im Rechner geschieht.
 - Eine Liste nennt die drei Aufgaben der Deklaration im Modell: erzeugen (Zellen reservieren), belegen (Initialwert als Bitmuster in die Zellen), benennen (neue Zeile in der Namenstabelle).
 - Ein gelber Kasten sagt, dass die Namenstabelle nur ein Modell für die Arbeit des Compilers ist.
+- Vor „Wie die Lektion vorgeht“ ein Block „Warum Variablen deklarieren?“ mit vier Punkten: der passende Typ, `var klein int8 = 42` statt `klein := 42`; ein nachvollziehbarer Anfangswert durch den Null-Wert, anders als in C; Namen ohne Konflikt, weil ein Name nur in seinem Block gilt; Fehler früh finden, weil Go ungenutzte lokale Variablen meldet.
 - Unter „Wie die Lektion vorgeht“ sagt ein Satz, dass in jedem Schritt mit Demo zuerst ausprobiert wird, danach erklärt der Text, was der Student gesehen hat, und „Teste dich“ fragt es ab. Darunter nennt eine Liste die acht Schritte der Lektion, Schritt 8 ist der Bezug zum Kurstext. Zu Schritt 7 steht dort: vier Programme, die einen Preis mit Rabatt berechnen.
 
 ### Handgriffe
@@ -231,7 +232,7 @@ Reiter: kurstext
 ### Aufbau der Darstellung
 
 - Eine Tabelle hat je Schritt eine Zeile: Abschnitt mit Seiten, was aus dem Kurstext stammt, was nicht.
-  - Wo wir stehen und Worum es geht: 5.1, Seiten 113–114, 3.3.3, Seiten 29–30, und 2.2, Seiten 8–10. Die Namenstabelle im Modell stammt aus der Lektion „Speichermodell“, nicht aus dem Kurstext.
+  - Wo wir stehen und Worum es geht: 5.1, Seiten 113–114, 3.3.3, Seiten 29–30, und 2.2, Seiten 8–10. Die Namenstabelle im Modell stammt aus der Lektion „Speichermodell“, nicht aus dem Kurstext. Unter „Warum Variablen deklarieren?“ stammen aus dem Kurstext: der Null-Wert als nachvollziehbarer Anfangswert (Seite 115) und die ungenutzte Variable als Hinweis auf Probleme im Code (Seite 122). Den passenden Typ und die Namen ohne Konflikt unter „Warum Variablen deklarieren?“ ergänzt die Lektion.
   - 1 Ausführliche Deklaration: 5.1.1, Seiten 114–116, mit Sprachvergleich 5.1.
   - 2 Kurze Deklaration: 5.1.1, Seiten 115–116, und 5.1.2, Seiten 116–118, mit Hinweis 5.2 und Expertenwissen 5.3. Der Kurstext nimmt `x := 8`, `s` und `t` und das Datum 24.12.2006.
   - 3 Gültigkeitsbereich: 3.4, Seiten 37–41, und 5.1.3, Seiten 119–120, mit Hinweis 5.5. Im Kurstext zeigt Listing 5.1 das mit `klima` und `wetter`. Einen Block allein in einer Funktion zeigt der Kurstext nicht. Auch das Verdecken eines Namens im inneren Block steht nicht im Kurstext.

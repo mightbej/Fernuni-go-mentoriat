@@ -50,6 +50,7 @@ Reiter: worum
 
 - Zu sehen ist eine Karte mit Text. Eine Demo gibt es hier nicht.
 - Der Text sagt: `byte` ist nur einer von mehreren Ganzzahl-Typen. Go kennt Typen mit 8, 16, 32 und 64 Bit, mit und ohne Vorzeichen. Für jede Variable entscheidet man, welcher Typ passt.
+- Vor „Wie die Lektion vorgeht“ ein Block „Warum mehrere Ganzzahl-Typen?“ mit drei Punkten: negative Werte, Temperatur oder Kontostand brauchen einen Typ mit Vorzeichen, ein Byte aus einer Datei einen ohne; große Werte, rund 8 Milliarden Menschen passen nicht in `int32`, dafür `int64`; stille Fehler vermeiden, beim Überlauf meldet Go zur Laufzeit keinen Fehler, 127 + 1 ergibt bei `int8` −128, solche Fehler sind schwer zu finden.
 - Unter „Wie die Lektion vorgeht“ sagt ein Satz, dass in jedem Schritt mit Demo zuerst ausprobiert wird, danach erklärt der Text, was der Student gesehen hat, und „Teste dich“ fragt es ab. Darunter nennt eine Liste die acht Schritte der Lektion, Schritt 8 ist der Bezug zum Kurstext. Ein Satz sagt, dass Schritt 2, 3 und 5 dieselbe Variable `a` zeigen.
 
 ### Handgriffe
@@ -244,7 +245,7 @@ Reiter: kurstext
 
 - Ein Satz sagt, dass die Lektion nicht der Reihenfolge des Kurstexts folgt.
 - Eine Tabelle hat je Schritt eine Zeile. Die Spalten: Schritt, Abschnitt im Kurstext mit gedruckten Seiten, was aus dem Kurstext stammt, was nicht im Kurstext steht.
-  - Wo wir stehen und Worum es geht: 4.3.4, Seite 63.
+  - Wo wir stehen und Worum es geht: 4.3.4, Seite 63. Unter „Warum mehrere Ganzzahl-Typen?“ stammt der stille Fehler beim Überlauf aus dem Kurstext (4.3.8, Seite 78). Die Gründe „Negative Werte“ und „Große Werte“ ergänzt die Lektion.
   - 1 Typen und Wertebereiche: 4.3.4, Seite 63, und 4.3.6, Seiten 66–68 mit Hinweis 4.7. Die Demo und die Empfehlung ergänzt die Lektion.
   - 2 Vorzeichen: 4.3.5, Seiten 64–66. Das Negieren mit zwei Handgriffen, −119 und das fehlende Gegenstück zu −128 ergänzt die Lektion.
   - 3 Überlauf: 4.3.8, Seiten 78–81. Zahlenkreis, Naht und Knöpfe ergänzt die Lektion.

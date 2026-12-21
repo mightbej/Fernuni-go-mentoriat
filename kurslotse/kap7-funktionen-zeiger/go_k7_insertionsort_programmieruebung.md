@@ -57,6 +57,7 @@ Reiter: worum
 - Der Text führt Insertion Sort mit den Spielkarten in der Hand ein und nennt in einer Liste: den sortierten Teil, das Einfügen, das Ende.
 - Fünf Reihen mit Kärtchen zeigen die fünf Werte vor dem Sortieren und nach jedem Einfügen. Grün ist der sortierte Teil, gelb das gerade eingefügte Element. Vorher: 42 7 19 88 3. Nach „7 einfügen“: 7 42 19 88 3. Nach „19 einfügen“: 7 19 42 88 3. Nach „88 einfügen“: 7 19 42 88 3. Nach „3 einfügen“: 3 7 19 42 88.
 - Der Teil „Womit das Programm auskommt“ nennt mit Links: „Arrays in Go“ und „Die for-Anweisung mit Bedingung“, „Wahrheitswerte in Go“, „Funktionen in Go“ mit Schritt 6, „Zeiger in Go“ mit Schritt 4.
+- Vor „Die fünf Schritte“ ein Block „Warum Insertion Sort?“ mit drei Punkten: fast sortierte Daten, für zehn sortierte Werte 9 Vergleiche statt 45 bei Bubble Sort; Werte, die nach und nach kommen, ein neuer Wert wird an seinem Platz eingefügt, die Werte davor bleiben sortiert; üben an einem neuen Verfahren, ob Funktionen und Zeiger sitzen.
 - Der Teil „Die fünf Schritte“ sagt, dass in Schritt 1 bis 3 zuerst ausprobiert wird, danach der Text das Programm erklärt und „Teste dich“ es abfragt. Eine Liste nennt die Schritte 1 bis 5; Schritt 5 ist der Bezug zum Kurstext.
 - Ein gelber Kasten sagt: Die Übung verwendet nur, was der Kurs bis Abschnitt 7.4 gezeigt hat.
 
@@ -181,7 +182,7 @@ Reiter: kurstext
 ### Aufbau der Darstellung
 
 - Eine Tabelle nennt zu jedem Schritt den Abschnitt im Kurstext, was daraus stammt und was nicht im Kurstext steht: 4.5.1 Kurzschluss-Auswertung, 5.3 Tupel-Zuweisung, 5.5.3 for-Anweisung, 6.1 und 6.2 Array und Durchlaufen, 7.1 und 7.2 Funktion und Wertübergabe, 7.3 und 7.4 Zeiger auf ein Array.
-- Die Fragen in „Wo wir stehen“ und „Teste dich“ und alle Programme sind eigene Beispiele.
+- Die Fragen in „Wo wir stehen“ und „Teste dich“ und alle Programme sind eigene Beispiele. Auch die Gründe unter „Warum Insertion Sort?“ ergänzt die Übung.
 - Unter „Wo das Thema im Kurstext noch vorkommt“: Abschnitt 4.5.1 Kurzschluss-Auswertung, Abschnitt 5.5.3.1 for mit Bedingung, Bubblesort in Abschnitt 8.4.2, je mit Lektion.
 
 ### Handgriffe

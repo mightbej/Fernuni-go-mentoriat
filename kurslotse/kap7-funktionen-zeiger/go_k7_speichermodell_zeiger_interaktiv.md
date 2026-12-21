@@ -59,6 +59,7 @@ Reiter: worum
 - Ein Absatz erinnert an das Modell mit Zellen, Adressen und der Namenstabelle im Modell. Danach steht, dass es die Tabelle und die kleinen Adressen 100 bis 115 so nicht gibt.
 - Ein Absatz führt zum Zeiger: Eine Adresse ist selbst nur eine Zahl, eine Zahl lässt sich in einer Variable ablegen, eine Variable mit einer Adresse in ihren Zellen ist ein Zeiger.
 - Unter „Was die Darstellung zeigt“ steht: Der Rechner liest und beschreibt immer alle Zellen einer Variable zusammen. Deshalb umschließt ein Rahmen alle Zellen der Variable, mit dem Schild „gelesen“ oder „beschrieben“. Eine Programmzeile braucht einen oder zwei Teilschritte, jeder Klick führt einen aus.
+- Vor „Wie die Lektion vorgeht“ ein Block „Warum der Blick in den Hauptspeicher?“ mit vier Punkten: den Stern verstehen, `*p = 2000` ändert `b`, ohne `b` zu nennen; die Kosten einer Übergabe abschätzen, ein Zeiger belegt 8 Zellen, gleich wie groß die Variable ist, deshalb kopiert `kulanz(&punkte)` nur eine Adresse; die Regeln von Go verstehen, Go lässt kein Rechnen mit Zeigern zu, Schritt 3 zeigt im Modell, was eine verstellte Adresse anrichten würde; Vorbereitung auf Kapitel 9, Zeiger verbinden Variablen zu verketteten Listen und binären Bäumen.
 - Unter „Wie die Lektion vorgeht“ nennt eine Liste die fünf Schritte.
 - Ein gelber Kasten sagt, dass das Modell vereinfacht und dass Zellen, Adressen und Namenstabelle nicht im Kurstext stehen.
 
@@ -235,6 +236,7 @@ Reiter: kurstext
 - Eine Tabelle hat je Schritt eine Zeile. Die Spalten: Schritt, Abschnitt im Kurstext mit gedruckten Seiten, was aus dem Kurstext stammt, was nicht im Kurstext steht.
 - Aus dem Kurstext stammen: der Zeiger als Variable, deren Wert eine Adresse ist, der Zeiger-Typ, der Adressoperator, der Dereferenzierungsoperator und die Zuweisung über einen Zeiger (7.4, Seiten 173–178); die Größe von `int32` in Bit (4.3.4, Seite 63).
 - Nicht im Kurstext stehen: Zellen mit Adressen, die Namenstabelle im Modell, Rahmen, Schilder und Teilschritte, dass ein Zeiger 8 Zellen belegt, dass `&b` keine Zelle liest, der Pfeil, das Umschalten eines Bits im Zeiger, die zwei Meldungen von Go zum Rechnen mit einem Zeiger, das Paket `unsafe`, alle Fragen und Programme.
+- Zum Block „Warum der Blick in den Hauptspeicher?“: Dass Zeiger die verketteten Listen und binären Bäume in Kapitel 9 tragen, stammt aus dem Kurstext (7.4.6, Seite 184). Die übrigen Gründe ergänzt die Lektion.
 - Unter „Wo das Thema im Kurstext noch vorkommt“: 2.2, Seiten 8–10, Speicherplatz, mit der Lektion „Variablen, Typen und Speicher“, Schritt 4; 4.3.4, Seite 63, mit der Lektion „Speichermodell: Name, Typ und Adresse“, Schritt 1; 7.3 und 7.4, Seiten 171–178, mit der Lektion „Zeiger in Go“.
 
 ### Handgriffe

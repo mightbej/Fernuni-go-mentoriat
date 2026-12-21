@@ -50,6 +50,7 @@ Reiter: worum
 
 - Zu sehen ist eine Karte mit Text. Eine Demo gibt es hier nicht.
 - Der Text sagt: Eine Variable behält ihren Wert, bis eine Zuweisung ihr einen neuen gibt. Ein imperatives Programm ändert so Schritt für Schritt die Werte seiner Variablen. Oft hängt der neue Wert vom bisherigen ab, zum Beispiel bei einem Kontostand oder einem Zähler. Dafür hat Go kürzere Schreibweisen. Am Ende vertauscht der Student zwei Werte und schreibt einen Kontostand fort.
+- Vor „Wie die Lektion vorgeht“ ein Block „Warum mehrere Formen der Zuweisung?“ mit drei Punkten: deutlicher Code mit `konto += einzahlung`; Zählen mit `i++` in den Schleifen; Tauschen ohne Hilfsvariable mit `a, b = b, a`, wie in den Übungen zum Sortieren in Kapitel 6.
 - Unter „Wie die Lektion vorgeht“ sagt ein Satz, dass in jedem Schritt mit Demo zuerst ausprobiert wird, danach erklärt der Text, was der Student gesehen hat, und „Teste dich“ fragt es ab. Darunter nennt eine Liste die zehn Schritte der Lektion, Schritt 10 ist der Bezug zum Kurstext, darunter Schritt 8 „Quiz“.
 
 ### Handgriffe
@@ -281,7 +282,7 @@ Reiter: kurstext
 
 - Ein Satz sagt, dass die Lektion im Wesentlichen der Reihenfolge des Kurstexts folgt, die Zuweisung mit `=` aus Kapitel 3 heranzieht und Fallstricke und Faustregeln ergänzt.
 - Eine Tabelle hat je Schritt eine Zeile. Die Spalten: Schritt, Abschnitt im Kurstext mit gedruckten Seiten, was aus dem Kurstext stammt, was nicht im Kurstext steht.
-  - Wo wir stehen und Worum es geht: 3.3.5, Seiten 33–35; 5.1.2, Seiten 116–118; 5.2, Seiten 124–126; 4.3.7.1, Seiten 69–71.
+  - Wo wir stehen und Worum es geht: 3.3.5, Seiten 33–35; 5.1.2, Seiten 116–118; 5.2, Seiten 124–126; 4.3.7.1, Seiten 69–71. Unter „Warum mehrere Formen der Zuweisung?“ stammt der Tausch zweier Werte ohne Hilfsvariable aus dem Kurstext (Seite 128). Den deutlichen Code und das Zählen unter „Warum mehrere Formen der Zuweisung?“ ergänzt die Lektion.
   - 1 Zuweisung mit =: 3.3.5, Seiten 33–35, Hinweis 3.6; 5.3, Seite 126; 4.6.2.2, Seite 108.
   - 2 Kombinierte Operatoren: 5.3, Seiten 126–127; 4.1.2, Seite 50, Bindungsstärken 5 und 4. `+=` für Strings ergänzt die Lektion.
   - 3 ++ und --: 5.3.1, Seiten 127–128; Sprachvergleich 5.7, Seite 128. Die Meldungen des Compilers ergänzt die Lektion.

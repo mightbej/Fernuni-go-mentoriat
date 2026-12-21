@@ -53,6 +53,7 @@ Reiter: worum
 - Oben steht fest die Deklaration des Typs `student`.
 - Der Text: Übergibt `main` einen Studenten an eine Funktion, kopiert Go alle acht Werte in den Parameter. Die Funktion arbeitet mit ihrer Kopie, der Student von `main` bleibt unverändert. Vor dem gleichen Problem stand `kulanz` beim Array der Punktzahlen, und die Lösung ist die gleiche: Die Funktion bekommt die Adresse.
 - Zu jedem Typ gibt es einen Zeiger-Typ, also auch `*student`. Neu ist, wie man über einen solchen Zeiger ein Feld erreicht und wie ein Verbund ohne Namen entsteht.
+- Vor „Wie die Lektion vorgeht“ ein Block „Warum ein Zeiger auf einen Verbund?“ mit zwei Punkten: Kopieren sparen, auch eine Funktion, die nur liest, bekommt oft einen Zeiger, kopiert wird dann eine Adresse statt aller acht Werte; Verbünde zur Laufzeit anlegen, `neuerStudent` aus Schritt 4 legt bei jedem Aufruf einen neuen Verbund an, in Kapitel 9 entstehen so die Elemente einer verketteten Liste.
 - „Wie die Lektion vorgeht“ zählt die acht Schritte auf, Schritt 8 ist der Bezug zum Kurstext.
 
 ### Handgriffe
@@ -239,7 +240,7 @@ Reiter: kurstext
 
 - Zu sehen ist eine Karte mit Text. Eine Demo gibt es hier nicht.
 - Eine Tabelle hat je Schritt eine Zeile. Die Spalten: Schritt, Abschnitt im Kurstext mit gedruckten Seiten, was aus dem Kurstext stammt, was nicht im Kurstext steht.
-  - Wo wir stehen und Worum es geht: 7.2, Seiten 169–170; 7.4, Seiten 176–177, Hinweis 7.4; 8.2.3, Seiten 204–205.
+  - Wo wir stehen und Worum es geht: 7.2, Seiten 169–170; 7.4, Seiten 176–177, Hinweis 7.4; 8.2.3, Seiten 204–205. Unter „Warum ein Zeiger auf einen Verbund?“ stammt das Sparen der Kopie aus Abschnitt 8.2.7, Seiten 210–211. Das Anlegen von Verbünden zur Laufzeit ergänzt die Lektion.
   - 1 Feld-Zugriff über einen Zeiger: 8.2.4, Seiten 205–206, mit Hinweis 8.2 auf Seite 206. Im Kurstext heißt der Typ `person` und der Zeiger `pPer`, beide Schreibweisen weisen dem Feld `nachname` einen Wert zu.
   - 2 Ein Verbund als Parameter: 8.2.7, Seiten 210–211; 7.2, Seiten 169–170. Im Kurstext heißt der Typ `auto` mit den Feldern `marke`, `kennzeichen`, `tachostand` und `tüvJahr`. `tüvErneuern` bekommt einen Zeiger, `tüvErneuernWert` eine Kopie.
   - 3 Die Adresse eines Literals: 8.2.4, Seite 206; Expertenwissen 8.3, Seite 207, das auch zwei Adressen mit `f1 == f2` vergleicht wie die Demo mit `p == q`; 8.2.5, Seite 208. Im Kurstext heißt der Typ `rgb`, das Beispiel ist `&rgb{128, 0, 80}`. Verbund-Literale und Array-Literale heißen dort zusammengesetzte Literale und sind adressierbar. Das Literal als Argument mit `fügeHinzu(&rgb{0, 255, 10})` lässt die Lektion aus.

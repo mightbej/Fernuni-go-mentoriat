@@ -64,6 +64,7 @@ Reiter: worum
 - Der Anlass: Ein Programm fügt Punktzahlen ein und sucht nach einem Wert. Die sortierte verkettete Liste fügt mit zwei Zuweisungen ein, sucht aber von Element zu Element. Das sortierte Array findet einen Wert mit wenigen Blicken, beim Einfügen rücken aber viele Werte weiter. Der binäre Suchbaum verbindet beide Vorteile: Jeder Verbund hat zwei Zeiger, einen zu den kleineren und einen zu den größeren Werten.
 - Eine feste Tabelle mit zwei Zeilen vergleicht Liste, Array und Suchbaum: was beim Einfügen geschieht und wie die Suche abläuft.
 - Ein Satz verweist auf Schritt 6: Wie viel ein Vergleich ausschließt, hängt von der Form des Baums ab.
+- Vor der Liste der Schritte ein Block „Warum ein binärer Suchbaum?“ mit drei Punkten: viele Werte, geringe Höhe, ein Baum der Höhe 10 fasst bis zu 1.023 Werte, die Suche führt über höchstens 10 Knoten; sortiert ausgeben, `ausgeben` aus Schritt 5 liefert alle Werte aufsteigend, ohne dass das Programm sortiert; wachsen ohne feste Länge, wie die Liste wächst der Baum mit jedem eingefügten Wert.
 - Die Liste der neun Schritte, Schritt 9 ist der Bezug zum Kurstext.
 - Ein Hinweis sagt, dass die Zeichnung des Baums ein Modell ist: Ein Kasten steht für einen Verbund, ein Pfeil für einen Zeiger. Wo die Verbünde im Speicher liegen, zeigt das Modell nicht.
 
@@ -266,7 +267,7 @@ Reiter: kurstext
 
 ### Aufbau der Darstellung
 
-- Eine Tabelle nennt zu jedem Schritt den Abschnitt und die Seiten im Kurstext, was aus dem Kurstext stammt und was nicht im Kurstext steht.
+- Eine Tabelle nennt zu jedem Schritt den Abschnitt und die Seiten im Kurstext, was aus dem Kurstext stammt und was nicht im Kurstext steht. In der Zeile „Wo wir stehen und Worum es geht“ stammen unter „Warum ein binärer Suchbaum?“ die Zahl der Knoten je Höhe aus Abschnitt 9.3, Seiten 237–238, und die aufsteigende Ausgabe aus Abschnitt 9.3.2, Seiten 240–244. Das Wachsen ohne feste Länge ergänzt die Lektion.
 - „Der Baum des Kurstexts“: drei Suchbäume mit den Werten 17, 36, 42, 57, 71, 88, 93. Abbildung 9.5 entsteht aus 57, 36, 17, 42, 88, 93, 71 und hat die Höhe 3. Abbildung 9.6 entsteht aus 36, 88, 17, 93, 57, 42, 71 und hat die Höhe 4. Abbildung 9.7 entsteht aus der sortierten Folge und hat die Höhe 7. Abbildung 9.4 zeigt ein Mobile als Bild für den binären Baum.
 - „Die Funktionen in Listing 9.2“: eine Tabelle mit den Namen in der Lektion und im Kurstext: `einfuegen` und `einfügen`, `suchen` und `suchen` mit `istWertInBaum`, `ausgeben` und `baumAusgeben`, `summe` und `summeDesBaums`.
 - „Löschen“: die drei Fälle Blatt, ein Kind, zwei Kinder. Im Beispiel des Kurstexts wird im Baum aus Abbildung 9.6 die 88 gelöscht, an ihre Stelle tritt die 71.

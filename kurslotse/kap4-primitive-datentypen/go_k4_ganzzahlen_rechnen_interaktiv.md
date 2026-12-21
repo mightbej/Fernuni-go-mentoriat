@@ -47,6 +47,7 @@ Reiter: worum
 
 - Zu sehen ist eine Karte mit Text. Eine Demo gibt es hier nicht.
 - Der Text sagt: Die vorige Lektion zeigte die Typen für ganze Zahlen, diese zeigt, wie Go mit ihnen rechnet. Die Division zweier ganzer Zahlen liefert eine ganze Zahl, den Rest liefert ein eigener Operator. Am Ende rechnet der Student Sekunden in Stunden, Minuten und Sekunden um.
+- Vor „Wie die Lektion vorgeht“ ein Block „Warum Division und Rest?“ mit drei Punkten: gerade oder ungerade, `n % 2 == 0`, ebenso `jahr % 4 == 0` als Teil der Regel für Schaltjahre; Ziffern einer Zahl, `n % 10` liefert die letzte Ziffer, `n / 10` streicht sie; richtig klammern, `a + b / 2` ist nicht der Mittelwert, sondern `(a + b) / 2`.
 - Unter „Wie die Lektion vorgeht“ sagt ein Satz, dass in jedem Schritt mit Demo zuerst ausprobiert wird, danach erklärt der Text, was der Student gesehen hat, und „Teste dich“ fragt es ab. Darunter nennt eine Liste die acht Schritte der Lektion, Schritt 8 ist der Bezug zum Kurstext.
 
 ### Handgriffe
@@ -232,7 +233,7 @@ Reiter: kurstext
 
 - Ein Satz sagt, dass die Lektion nicht der Reihenfolge des Kurstexts folgt.
 - Eine Tabelle hat je Schritt eine Zeile. Die Spalten: Schritt, Abschnitt im Kurstext mit gedruckten Seiten, was aus dem Kurstext stammt, was nicht im Kurstext steht.
-  - Wo wir stehen und Worum es geht: 3.3.6, Seiten 35–36, 4.3.4, Seite 63, 4.3.8, Seiten 78–84.
+  - Wo wir stehen und Worum es geht: 3.3.6, Seiten 35–36, 4.3.4, Seite 63, 4.3.8, Seiten 78–84. Die Gründe unter „Warum Division und Rest?“ ergänzt die Lektion.
   - 1 Operatoren: 4.1, Seiten 45–47, 4.3.7, Seite 69, 4.3.7.1, Seiten 69–71.
   - 2 Ausdrücke auswerten: 4.1.1, Seiten 47–49, 4.1.2, Seiten 50–52. Die Ausdrücke mit `%` und der Rechenweg ergänzt die Lektion.
   - 3 Division und Rest: 4.3.7.1, Seiten 69–71. Die Schachteln, die Zahlengerade und die Beispiele mit 17 und 5 ergänzt die Lektion.

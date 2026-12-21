@@ -63,6 +63,7 @@ Reiter: worum
 - Der Text nennt den Anlass: Die binäre Suche setzt ein sortiertes Array voraus. Neu gegenüber den Programmierübungen zu Kapitel 6 und 7 ist, dass ein Element ein Verbund ist und nur ein Feld verglichen wird.
 - Der Codeblock zeigt den Typ `student` und den Kurs vor dem Sortieren.
 - Ein Absatz sagt, dass das Feld `punkte` den Null-Wert behält und die Bilder es weglassen.
+- Vor der Liste der Schritte ein Block „Warum Verbünde sortieren?“ mit drei Punkten: zusammen bleibt, was zusammengehört, ein Tausch bewegt den ganzen Verbund, mit getrennten Arrays müsste jedes Array einzeln geändert werden; einmal sortieren, oft suchen, der Aufwand aus Schritt 4 lohnt sich, wenn das Programm danach oft sucht; eine lesbare Liste, eine nach Namen geordnete Teilnehmerliste liest sich leichter.
 - Eine Liste nennt die sechs Schritte der Lektion, Schritt 6 ist der Bezug zum Kurstext.
 
 ### Handgriffe
@@ -209,7 +210,7 @@ Reiter: kurstext
 
 - Zu sehen ist eine Karte mit Text. Eine Demo gibt es hier nicht.
 - Eine Tabelle hat je Schritt eine Zeile. Die Spalten: Schritt, Abschnitt im Kurstext mit gedruckten Seiten, was aus dem Kurstext stammt, was nicht im Kurstext steht.
-  - Wo wir stehen und Worum es geht: 8.4.1 und 8.4.2, Seiten 221–226, dazu Kapitel 6, Seiten 151–162, und 7.3, Seiten 171–172.
+  - Wo wir stehen und Worum es geht: 8.4.1 und 8.4.2, Seiten 221–226, dazu Kapitel 6, Seiten 151–162, und 7.3, Seiten 171–172. Unter „Warum Verbünde sortieren?“ stammt aus dem Kurstext, dass ein Tausch den ganzen Verbund bewegt und ohne Verbünde umständlicher wäre, Seiten 225–226. Den Nutzen für häufiges Suchen und die lesbare Liste ergänzt die Lektion.
   - 1 Namen vergleichen: 8.4.2, Seiten 225–226, und 4.5.2, Seiten 96–98. Die fünf Vergleiche sind eigene Beispiele.
   - 2 Die Funktion: 8.4.2, Seite 226, Listing 8.2. Die zwei Schleifen, der Vergleich des Felds `name` und die Tupel-Zuweisung stammen aus Listing 8.2. Dort heißt die Funktion `bubblesort`, ihr Parameter `a` und der Typ `person` mit den Feldern `name` und `telefonnummer`.
   - 3 Durchgang für Durchgang: 8.4.2, Seite 226. Der Einzelschritt mit Rahmen und Streifen ist ergänzt.

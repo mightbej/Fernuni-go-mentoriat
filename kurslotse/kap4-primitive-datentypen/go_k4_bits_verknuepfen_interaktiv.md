@@ -48,6 +48,7 @@ Reiter: worum
 - Zu sehen ist eine Karte mit Text. Eine Demo gibt es hier nicht.
 - Der Text erklärt, wozu man einzelne Bits braucht: Ein Byte kann acht Schalter speichern, und ein Programm soll einen davon einschalten, ohne die anderen zu verändern.
 - Eine Tabelle nennt die sieben Operatoren mit Name: `a & b` AND, `a | b` OR, `a ^ b` XOR, `a &^ b` AND NOT oder bit-clear, `^a` NOT, `a << n` und `a >> n`.
+- Vor „Wie die Lektion vorgeht“ ein Block „Warum Bitoperatoren?“ mit drei Punkten: mehrere Rechte in einem Wert, unter Linux regeln drei Bits die Rechte des Besitzers einer Datei, `|` setzt mehrere zugleich, `&` prüft eines; mit Zweierpotenzen rechnen, Schieben verdoppelt oder halbiert ohne Multiplikation und Division; ein Byte zerlegen, `b >> 4` und `b & 0x0F` liefern die zwei hexadezimalen Ziffern.
 - Unter „Wie die Lektion vorgeht“ sagt ein Satz, dass in jedem Schritt mit Demo zuerst ausprobiert wird, danach erklärt der Text, was der Student gesehen hat, und „Teste dich“ fragt es ab. Darunter nennt eine Liste die neun Schritte der Lektion, Schritt 9 ist der Bezug zum Kurstext.
 
 ### Handgriffe
@@ -252,7 +253,7 @@ Reiter: kurstext
 
 - Ein Satz sagt, dass die Lektion zusammenfasst, was der Kurstext zu den Operatoren auf Bit-Ebene erklärt.
 - Eine Tabelle hat je Schritt eine Zeile. Die Spalten: Schritt, Abschnitt im Kurstext mit gedruckten Seiten, was aus dem Kurstext stammt, was nicht im Kurstext steht.
-  - Wo wir stehen und Worum es geht, 4.3.7.2, Seite 72, und 4.3.6, Seite 67: Operatoren auf Bit-Ebene für Typen ohne Vorzeichen, Bit-Masken als Einsatzzweck. Fragen zum Vorwissen und Übersicht der Operatoren ergänzt die Lektion.
+  - Wo wir stehen und Worum es geht, 4.3.7.2, Seite 72, und 4.3.6, Seite 67: Operatoren auf Bit-Ebene für Typen ohne Vorzeichen, Bit-Masken als Einsatzzweck. Fragen zum Vorwissen und Übersicht der Operatoren ergänzt die Lektion. Die Gründe unter „Warum Bitoperatoren?“ ergänzt die Lektion.
   - 1 Ein Bit verknüpfen, 4.3.7.2.1, Seiten 72–73, Expertenwissen 4.9 und 4.10: Operatoren, Regeln, nur `&^` nicht kommutativ. Wahrheitstafel und anklickbare Bits ergänzt die Lektion.
   - 2 Zwei Bytes verknüpfen, 4.3.7.2.1, Seiten 73–74, Expertenwissen 4.11: das Beispiel mit 10 und 12, `%08b`, Typ ohne Vorzeichen. `byte` statt `uint8`, die Demo und 255 − a ergänzt die Lektion.
   - 3 Schieben, 4.3.7.2.2, Seite 75: Operatoren, Nullen, logische Verschiebung, Beispiel 13. Die Demo ergänzt die Lektion, die arithmetische Verschiebung lässt sie weg.

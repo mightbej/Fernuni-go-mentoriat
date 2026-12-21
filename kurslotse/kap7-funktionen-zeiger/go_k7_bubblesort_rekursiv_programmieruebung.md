@@ -56,6 +56,7 @@ Reiter: worum
 - Zu sehen ist eine Karte mit Text und den zwei Schleifen aus der Programmierübung „Bubble Sort mit Zeigern“. Eine Demo gibt es hier nicht.
 - Der Text sagt: Die äußere Schleife wiederholt den gleichen Durchgang für einen immer kürzeren Anfang des Arrays. Das lässt sich rekursiv schreiben.
 - Unter „Womit das Programm auskommt“ stehen Links auf die Lektion „Rekursion in Go“, Schritt 1 und 2 und Schritt 3 „Wenn die Rekursion nicht endet“, auf die Programmierübung „Bubble Sort mit Zeigern“ und auf die Programmierübung „Sortieren mit Bubble Sort“ in Kapitel 6.
+- Vor „Die fünf Schritte“ ein Block „Warum Bubble Sort rekursiv?“ mit drei Punkten: ein bekanntes Verfahren, so bleibt nur zu beachten, wie aus der äußeren Schleife ein rekursiver Aufruf wird; Schleife und Rekursion ineinander übersetzen, wer beide Formen kennt, wählt die klarere; Vorbereitung auf Quicksort, dort ruft sich eine Funktion für zwei Teile des Arrays auf.
 - Unter „Die fünf Schritte“ steht, dass in Schritt 2 zuerst mit der Demo ausprobiert wird. Eine Liste sagt, was die Schritte 1 bis 5 zeigen.
 
 ### Handgriffe
@@ -181,6 +182,7 @@ Reiter: kurstext
 ### Aufbau der Darstellung
 
 - Zu sehen ist eine Tabelle mit sieben Zeilen: Abschnitt 7.3, 7.4, 7.5, 7.5.2, 7.5.3, 7.5.5 und 8.4.2, jeweils mit den gedruckten Seiten und einem Satz, was das Programm daraus verwendet.
+- Unter der Tabelle steht: Die Fragen in „Wo wir stehen“ und „Teste dich“ sind eigene Beispiele. Auch die Gründe unter „Warum Bubble Sort rekursiv?“ ergänzt die Übung.
 - Unter „Was im Kurstext anders ist“ steht: Ein rekursives Bubblesort kommt im Kurstext nicht vor. Dort stehen als Beispiele die Fakultät, die Fibonacci-Zahlen und die Türme von Hanoi.
 - Unter „Was über den Kurstext hinausgeht“ steht: Der Hauptspeicher mit Blöcken ist ein Modell dieser Übung, die Adressen und die 16 Zellen je Aufruf sind erfunden.
 

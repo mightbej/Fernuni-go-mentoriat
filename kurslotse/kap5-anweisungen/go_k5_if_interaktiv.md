@@ -49,6 +49,7 @@ Reiter: worum
 
 - Zu sehen ist eine Karte mit Text. Eine Demo gibt es hier nicht.
 - Der Text sagt: Bisher führt ein Programm jede Anweisung der Reihe nach aus. Viele Aufgaben verlangen eine Entscheidung, etwa eine Meldung nur bei einem Kontostand im Minus. Die bedingte Anweisung, in Go die if-Anweisung, führt einen Teil des Programms nur aus, wenn eine Bedingung erfüllt ist. Ob sie erfüllt ist, entscheidet sich erst zur Laufzeit. Die if-Anweisung ist eine Kontrollfluss-Anweisung.
+- Vor „Wie die Lektion vorgeht“ ein Block „Warum eine if-Anweisung?“ mit zwei Punkten: mehrere Fälle unterscheiden, aus einer Punktzahl wird eine Note; Fehler vermeiden, etwa vor einer Division durch 0 den Teiler prüfen.
 - Unter „Wie die Lektion vorgeht“ sagt ein Satz, dass in jedem Schritt mit Demo zuerst ausprobiert wird, danach erklärt der Text, was der Student gesehen hat, und „Teste dich“ fragt es ab. Darunter nennt eine Liste die zehn Schritte der Lektion, Schritt 10 ist der Bezug zum Kurstext, darunter Schritt 8 „Quiz“.
 
 ### Handgriffe
@@ -267,7 +268,7 @@ Reiter: kurstext
 
 - Ein Satz sagt, dass die Lektion Abschnitt 5.5.1 folgt und den Ablauf im Einzelschritt, die Anweisung vor der Bedingung, Fallstricke und Faustregeln ergänzt.
 - Eine Tabelle hat je Schritt eine Zeile. Die Spalten: Schritt, Abschnitt im Kurstext mit gedruckten Seiten, was aus dem Kurstext stammt, was nicht im Kurstext steht.
-  - Wo wir stehen und Worum es geht: 4.5.2, Seiten 96–98; 3.4, Seite 39; 5.4, Seite 129; 5.5.1, Seite 129.
+  - Wo wir stehen und Worum es geht: 4.5.2, Seiten 96–98; 3.4, Seite 39; 5.4, Seite 129; 5.5.1, Seite 129. Die Gründe unter „Warum eine if-Anweisung?“ ergänzt die Lektion.
   - 1 Form: 5.5.1, Seite 131, Aufbau; Seite 132, Sprachvergleiche 5.9 und 5.10; 3.3.2, Seiten 27–29, Semikolon am Zeilenende; Fußnote 10 auf Seite 28 nennt `gofmt`. Neu ist nur, dass `gofmt` die einzeilige if-Anweisung auf drei Zeilen verteilt.
   - 2 Ablauf: 5.5.1, Seiten 129 und 131.
   - 3 else: 5.5.1, Seiten 131–132.

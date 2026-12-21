@@ -54,6 +54,7 @@ Reiter: worum
 - Der Text: Eine Anschrift besteht selbst aus mehreren Werten. Statt zweier Felder in `student` bekommt sie einen eigenen Typ. Ein Verbund, der einen Verbund als Feld enthält, heißt hierarchischer Verbund.
 - Zwei Bauweisen: Mit `wohnt anschrift` enthält jeder Student seine eigene Anschrift. Mit `wohnt *anschrift` enthält er die Adresse einer Anschrift, und zwei Studenten können auf dieselbe Anschrift zeigen.
 - Ein Hinweis „Anschrift und Adresse“ trennt die zwei Wörter.
+- Vor „Wie die Lektion vorgeht“ ein Block „Warum ein Verbund als Feld?“ mit drei Punkten: den Typ mehrfach verwenden, auch ein Typ für eine Hochschule kann ein Feld vom Typ `anschrift` bekommen; die Anschrift als Ganzes zuweisen, `ben.wohnt = anna.wohnt`, Straße und Ort wechseln gemeinsam; eine Änderung für alle, zeigen zwei Studenten auf dieselbe Anschrift, ändert das Programm die Straße an einer Stelle.
 - „Wie die Lektion vorgeht“ zählt die sieben Schritte auf, Schritt 7 ist der Bezug zum Kurstext.
 
 ### Handgriffe
@@ -222,7 +223,7 @@ Reiter: kurstext
 
 - Zu sehen ist eine Karte mit Text. Eine Demo gibt es hier nicht.
 - Eine Tabelle hat je Schritt eine Zeile. Die Spalten: Schritt, Abschnitt im Kurstext mit gedruckten Seiten, was aus dem Kurstext stammt, was nicht im Kurstext steht.
-  - Wo wir stehen und Worum es geht: 8.2.3, Seiten 204–205; 8.2.4, Seiten 205–206; 8.3, Seite 212.
+  - Wo wir stehen und Worum es geht: 8.2.3, Seiten 204–205; 8.2.4, Seiten 205–206; 8.3, Seite 212. Unter „Warum ein Verbund als Feld?“ stammt aus dem Kurstext, dass sich zwei Verbünde über einen Zeiger denselben Verbund teilen, Seiten 212–214. Die mehrfache Verwendung des Typs und die Zuweisung der ganzen Anschrift ergänzt die Lektion.
   - 1 Ein Verbund als Feld: 8.3, Seite 212. Im Kurstext heißt der Typ `besitzerW` mit den Feldern `name`, `ort` und `fahrzeug`, und `fahrzeug` hat den Typ `auto`.
   - 2 Kopie: 8.3, Seiten 212–213; 8.2.3, Seiten 204–205. Im Kurstext steht daneben ein Zeiger `pMikesAuto` auf das Feld `fahrzeug`. Die Lektion lässt ihn aus.
   - 3 Ein Zeiger als Feld: 8.3, Seiten 213–214; 7.4, Seiten 173–178. Im Kurstext heißt der Typ `besitzerZ`, das Feld `fahrzeug` hat den Typ `*auto`, und Olaf und Olga teilen sich ein Auto. Das Feld mit dem Wert `nil` und den Abbruch zur Laufzeit ergänzt die Lektion.

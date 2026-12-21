@@ -52,6 +52,7 @@ Reiter: worum
 - Der Text sagt: Go übergibt jedes Argument als Kopie. Der Ausweg der letzten Lektion war `punkte = kulanz(punkte)`, dabei kopiert das Programm zwölf Elemente. Ohne Kopie des Arrays geht es, wenn `main` der Funktion die Adresse des Arrays gibt: `kulanz(&punkte)`, dabei kopiert das Programm eine Adresse.
 - Ein Wert, der die Adresse einer Variable ist, heißt Zeiger, englisch pointer.
 - Unter „Ein Zeichen, das du schon benutzt hast“: Im Zahlenraten stand `fmt.Scan(&geratenZahl)`. `&geratenZahl` ist die Adresse der Variable. `fmt.Scan` bekommt die Adresse und legt die Eingabe in der Variable ab. Mit dem Wert allein ginge das nicht, denn der käme als Kopie an.
+- Vor „Wie die Lektion vorgeht“ ein Block „Warum Zeiger?“ mit vier Punkten: die Größe spielt keine Rolle, eine Adresse ist gleich groß, im Kurstext kopiert jeder Aufruf mit `[1000][1000]int` ohne Zeiger 1.000.000 Elemente; Sortieren im Array von `main`, `swap` mit einem Zeiger tauscht in den Programmierübungen ohne Rückgabe und Zuweisung; Verbünde in Kapitel 8, eine Funktion bekommt einen Zeiger auf einen Verbund, auch wenn sie nur liest; Datenstrukturen in Kapitel 9, verkettete Listen und binäre Bäume.
 - Eine Liste nennt die sieben Schritte der Lektion. Ein Satz davor sagt, dass in Schritt 1 bis 5 zuerst ausprobiert wird, danach erklärt der Text, was zu sehen war, und „Teste dich“ fragt es ab.
 
 ### Handgriffe
@@ -252,7 +253,7 @@ Reiter: kurstext
 
 - Ein Absatz sagt, dass die Lektion den Abschnitten 7.3, 7.4 und 7.4.1 folgt, eigene Beispiele verwendet und die Fallstricke ergänzt.
 - Eine Tabelle hat je Schritt eine Zeile. Die Spalten: Schritt, Abschnitt im Kurstext mit gedruckten Seiten, was aus dem Kurstext stammt, was nicht im Kurstext steht.
-  - Wo wir stehen und Worum es geht: 7.2, Seiten 169–170; 7.3, Seiten 171–172; 7.4.1, Seiten 178–180.
+  - Wo wir stehen und Worum es geht: 7.2, Seiten 169–170; 7.3, Seiten 171–172; 7.4.1, Seiten 178–180. Unter „Warum Zeiger?“ stammen aus dem Kurstext: das Array `[1000][1000]int` (7.2, Seiten 169–170), der Zeiger auf einen Verbund für eine Funktion, die nur liest (8.2.7, Seiten 210–211), und die Datenstrukturen in Kapitel 9 (7.4.6, Seite 184). Das Sortieren mit `swap` ergänzt die Lektion.
   - 1 Adresse und Zeiger-Typ: 7.4, Seiten 173–178. Im Kurstext gibt das Programm die Adresse aus, zum Beispiel `0xc00000a0a8`. Den Zeiger auf einen Zeiger mit dem Typ `**int` und die Ausgabe von Typ und Wert mit `fmt.Printf` lässt die Lektion aus.
   - 2 Über den Zeiger lesen und schreiben: 7.4, Seiten 173–178. Hinweis 7.3 nennt die zwei Bedeutungen des Sterns.
   - 3 Zeiger als Parameter: 7.4.1, Seiten 178–180. Im Kurstext erhöht die Funktion `incr` eine Variable um 1 und liefert den neuen Wert zurück. Den Vergleich von `x++` mit `incr(&x)` lässt die Lektion aus.

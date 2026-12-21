@@ -48,6 +48,7 @@ Reiter: worum
 
 - Ein Text sagt, dass der Student sein erstes eigenes Programm schreibt.
 - Darunter steht ein festes Programm zum Einkauf: `hefte := 3`, `preis := 2`, `versand := 4`, `gesamt := 0`, `gesamt = hefte*preis + versand`, `fmt.Println("Gesamtpreis:", gesamt)`. Darunter seine Ausgabe `Gesamtpreis: 10`. Es ist ein eigenes Beispiel der Lektion. Schritt 4 wertet seinen Ausdruck aus.
+- Vor „Wie die Lektion vorgeht“ ein Block „Warum Variablen?“ mit zwei Punkten: Werte benennen, `hefte`, `preis` und `versand` sagen, wofür eine Zahl steht, der Ausdruck `3*2 + 4` sagt das nicht; Werte austauschen, kostet ein Heft 3 Euro, ändert der Student nur die Zeile `preis := 2`, den neuen Gesamtpreis rechnet das Programm selbst aus.
 - Ein Satz sagt, dass in Schritt 1 bis 6 zuerst mit der Demo ausprobiert wird, danach erklärt der Text, was der Student gesehen hat, und „Teste dich“ fragt es ab. Eine Liste nennt die neun Schritte der Lektion, Schritt 9 ist der Bezug zum Kurstext.
 
 ### Handgriffe
@@ -280,7 +281,7 @@ Reiter: kurstext
 
 - Ein Satz sagt, dass die Lektion die Abschnitte 3.1 bis 3.3 mit eigenen Beispielen statt der Listings zusammennimmt.
 - Eine Tabelle hat je Schritt eine Zeile. Die Spalten: Schritt, Abschnitt im Kurstext mit gedruckten Seiten, was aus dem Kurstext stammt, was nicht im Kurstext steht.
-  - Wo wir stehen und Worum es geht: 2.1, Seiten 5–8, und 2.7, Seiten 17–19.
+  - Wo wir stehen und Worum es geht: 2.1, Seiten 5–8, und 2.7, Seiten 17–19. Die Gründe unter „Warum Variablen?“ ergänzt die Lektion.
   - 1 Das Gerüst: 3.1, Seite 21, und 3.2, Seiten 22–24. Das Programm mit „Guten Morgen!“ ersetzt Listing 3.1.
   - 2 Anweisungen, Kommentare, Leerraum: 3.2, 3.3.1, Seiten 26–27, und 3.3.2, Seiten 27–29. Dazu 2.8, Seite 19, Idiomatic Go: Zeilenumbrüche und Einrückungen erhöhen die Lesbarkeit.
   - 3 Variablen: 3.3.3, Seiten 29–30, 5.1.1, Seiten 114–116, und 5.1.2, Seiten 116–118. Aus 5.1.1 stammt die Deklaration mit Typ und Anfangswert, aus 5.1.2 die kurze Deklaration. Den Null-Wert und die übrigen Formen der Deklaration aus 3.3.3 und 5.1 zeigt erst die Lektion „Variablen“. Die Konstantendeklaration aus 3.3.3 nimmt die Lektion nicht auf.

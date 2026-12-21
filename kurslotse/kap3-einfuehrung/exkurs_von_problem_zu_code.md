@@ -23,6 +23,7 @@ Reiter: worum
 ### Aufbau der Darstellung
 
 - Zu sehen sind zwei Karten. Die erste beschreibt das Vorgehen in vier Punkten: aufschreiben, was wir wollen, die Spezifikation in die Entwicklungsabteilung geben, spielen und prüfen, das Fehlende auf der nächsten Stufe festlegen.
+- Am Ende der ersten Karte ein Block „Warum eine Spezifikation?“ mit drei Punkten: prüfen können, nur an einer Spezifikation lässt sich prüfen, ob ein Programm richtig arbeitet, sie legt die richtige Ausgabe zu jeder Eingabe fest; Aufgaben lesen, auch eine Programmieraufgabe aus den Aufgabenpaketen ist eine Spezifikation, was dort nicht festgelegt ist, entscheidet der Student selbst; Mängel früh beheben, auf jeder Stufe behebt ein Satz einen Mangel des Spiels, im fertigen Programm kostet die Änderung mehr Arbeit.
 - Die zweite Karte „Die sechs Stufen“ ist eine Tabelle mit drei Spalten: Stufe, was am Spiel davor nicht gefallen hat, was die Stufe festlegt.
 - Die sechs Stufen: 1 Spielidee, 2 Zahlenbereich 1 bis 100, 3 höchstens 7 Versuche, 4 mehrere Runden und eine Wertung, 5 jeder Schritt des Ablaufs, 6 alles in Go.
 - Unter der Tabelle steht, dass das Spiel die Anweisungen aus Kapitel 5 des Kurstexts und die Typkonvertierung aus Abschnitt 4.7 braucht und dass der letzte Reiter jede Anweisung einem Abschnitt zuordnet.
@@ -201,9 +202,9 @@ Reiter: kurstext
   - `float64(…) / float64(…)`: Abschnitt 4.7, Seiten 109–111, Lektion „Typkonvertierung in Go“.
   - `switch { … }`: Abschnitt 5.5.2, Seiten 133–137, Lektion „Die switch-Anweisung“.
 - Unter „Was der Exkurs sonst aus dem Kurstext aufnimmt“ stehen zwei Abschnitte:
-  - Abschnitt 2.7, Seiten 17–19, Spezifikation: Sie legt fest, welche Eingaben gültig sind und welche Ausgabe zu welcher Eingabe richtig ist. Lektion „Wie ein Programm entsteht und läuft“, Schritt 5.
+  - Abschnitt 2.7, Seiten 17–19, Spezifikation: Sie legt fest, welche Eingaben gültig sind und welche Ausgabe zu welcher Eingabe richtig ist. Lektion „Wie ein Programm entsteht und läuft“, Schritt 5. Von Seite 19 stammt unter „Warum eine Spezifikation?“ der Grund „Prüfen können“.
   - Abschnitt 8.4.1, Seiten 221–225, binäre Suche: das Halbieren aus Stufe 3. Lektion „Binäre Suche in einem Verbund-Array“.
-- Unter „Was über den Kurstext hinausgeht“ steht: Die Stufen 1 bis 5 und das Sprachmodell als Entwicklungsabteilung stehen nicht im Kurstext. Das Paket `math/rand` mit `rand.Intn` kommt im Kurstext nicht vor.
+- Unter „Was über den Kurstext hinausgeht“ steht: Die Stufen 1 bis 5 und das Sprachmodell als Entwicklungsabteilung stehen nicht im Kurstext. Das Paket `math/rand` mit `rand.Intn` kommt im Kurstext nicht vor. Die Gründe „Aufgaben lesen“ und „Mängel früh beheben“ unter „Warum eine Spezifikation?“ ergänzt der Exkurs.
 
 ### Handgriffe
 

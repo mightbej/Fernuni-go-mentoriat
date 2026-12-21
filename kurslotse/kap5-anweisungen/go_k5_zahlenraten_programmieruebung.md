@@ -56,6 +56,7 @@ Reiter: worum
 - Die Liste „Was das Programm tun soll“ nennt sechs Aufgaben: Zahl wählen, raten lassen, Runde beenden, mitzählen, bewerten, weiterspielen.
 - Darunter steht, dass das ganze Programm in `main` steht und keine eigenen Funktionen vorkommen. Eingeführt werden eigene Funktionen in Abschnitt 3.4, ausführlich behandelt in Kapitel 7, mit Link auf die Lektion „Funktionen in Go“.
 - Eine Liste sagt, was die sieben Schritte der Seite zeigen.
+- Am Ende der Karte ein Block „Warum ein ganzes Programm?“ mit zwei Punkten: die Anweisungen aus Kapitel 5 wirken in einem Programm zusammen; Schritt für Schritt bauen und jeden Stand ausführen.
 
 ### Handgriffe
 
@@ -248,7 +249,7 @@ Reiter: kurstext
 - Zu sehen ist eine Tabelle mit vier Spalten: Stelle im Programm, was dort steht, Abschnitt im Kurstext, Lektion dazu. Sie hat zwölf Zeilen.
 - Die Zuordnung: Konstanten zu 5.2, globale Variablen zu 5.1.1 und 5.1.3, kurze Variablendeklaration zu 5.1.2, Zuweisungen zu 5.3, `if … else if … else` zu 5.5.1, `switch` zu 5.5.2, die Rateschleife zu 5.5.3.1, `for {` zu 5.5.3.2 mit dem Expertenwissen 5.16, `break` zu 5.5.3.3, `float64(…)` zu 4.7, `||` und `!` zu 4.5, `fmt.Printf` zu 4.2.
 - Die letzte Spalte verlinkt je Zeile eine Lektion des Mentoriats: „Konstanten in Go“, „Variablen“, „Zuweisungen in Go“, „Die if-Anweisung“, „Die switch-Anweisung“, „for mit Bedingung“, „for mit for-Klausel“, „Die break-Anweisung“, „Typkonvertierung in Go“, „Wahrheitswerte“ und „Formatierte Ausgabe mit fmt.Printf“.
-- Darunter steht, was über den Kurstext hinausgeht: Das Programm ist ein eigenes Beispiel des Mentoriats. Das Paket `math/rand` mit `rand.Intn` kommt im Kurstext nicht vor.
+- Darunter steht, was über den Kurstext hinausgeht: Das Programm ist ein eigenes Beispiel des Mentoriats. Das Paket `math/rand` mit `rand.Intn` kommt im Kurstext nicht vor. Die Gründe unter „Warum ein ganzes Programm?“ in „Worum es geht“ ergänzt die Übung.
 - Am Ende steht ein Link zur Übung „Sortieren mit Bubble Sort“ in Kapitel 6.
 
 ### Handgriffe

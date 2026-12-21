@@ -50,6 +50,7 @@ Reiter: worum
 
 - Zu sehen ist eine Karte mit Text. Eine Demo gibt es hier nicht.
 - Der Text nennt Werte, die sich nie ändern: 24 Stunden am Tag, ein Steuersatz von 19 Prozent, die Kreiszahl π. Eine Konstante verbindet einen Namen mit einem festen Wert und lässt sich nicht ändern. Den Wert kennt der Compiler schon beim Übersetzen.
+- Vor „Wie die Lektion vorgeht“ ein Block „Warum Konstanten?“ mit drei Punkten: verständlicher Code, `math.Pi` statt einer Zahl mit vielen Stellen; eine Stelle zum Ändern, etwa beim Steuersatz; die Bedeutung eines Werts, eine 12 für Monate oder für Stunden, mit `monateImJahr`.
 - Unter „Wie die Lektion vorgeht“ sagt ein Satz, dass in jedem Schritt mit Demo zuerst ausprobiert wird, danach erklärt der Text, was der Student gesehen hat, und „Teste dich“ fragt es ab. Darunter nennt eine Liste die acht Schritte der Lektion, Schritt 8 ist der Bezug zum Kurstext.
 
 ### Handgriffe
@@ -235,7 +236,7 @@ Reiter: kurstext
 
 - Ein Satz sagt, dass die Lektion Abschnitt 5.2 folgt und Stoff aus früheren Abschnitten aufgreift.
 - Eine Tabelle hat je Schritt eine Zeile. Die Spalten: Schritt, Abschnitt im Kurstext mit gedruckten Seiten, was aus dem Kurstext stammt, was nicht im Kurstext steht.
-  - Wo wir stehen und Worum es geht: 2.2, Seite 9, und 3.3.3, Seite 30, mit `const nullpunkt float64 = -273.15`.
+  - Wo wir stehen und Worum es geht: 2.2, Seite 9, und 3.3.3, Seite 30, mit `const nullpunkt float64 = -273.15`. Die Gründe unter „Warum Konstanten?“ stammen aus dem Kurstext: verständlicher Code (Seite 124), eine Stelle zum Ändern und die Bedeutung eines Werts (Seite 125). Das Beispiel mit dem Steuersatz unter „Warum Konstanten?“ ergänzt die Lektion.
   - 1 Die Deklaration: 5.2, Seite 124, und 3.3.4, Seite 32, Schlüsselwort `const`.
   - 2 Mit und ohne Typ: 5.2, Seiten 125–126, Expertenwissen 5.6; 5.1, Seite 114, Standardtyp; 4.7, Seiten 109–111.
   - 3 Konstante Ausdrücke: 4.1.2, Seite 52, und 5.2, Seiten 124–126.

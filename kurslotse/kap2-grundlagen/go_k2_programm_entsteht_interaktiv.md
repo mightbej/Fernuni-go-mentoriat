@@ -50,6 +50,7 @@ Reiter: worum
 - Zu sehen ist eine Karte mit Text. Eine Demo gibt es hier nicht.
 - Der Text erklärt: Der Prozessor führt nur Befehle seiner Maschinensprache aus, jeder Prozessortyp hat eine eigene. Ein Programm in einer höheren Sprache wie Go übersetzt meist der Compiler in Maschinensprache, den zweiten Weg ohne Übersetzung zeigt Schritt 3. Fehler fallen beim Übersetzen oder erst beim Lauf auf.
 - Ein Bild zeigt vier Stationen nebeneinander, mit Pfeilen von links nach rechts: Programm in höherer Sprache, Compiler, Programm in Maschinensprache, Prozessor. Der Compiler ist gelb hervorgehoben.
+- Vor „Wie die Lektion vorgeht“ ein Block „Warum Compiler und Interpreter kennen?“ mit drei Punkten: Meldungen des Compilers lesen, er prüft die Syntax vor dem Lauf und zerlegt dazu jede Anweisung in Token; Programme weitergeben, ein übersetztes Programm enthält die Maschinensprache eines Prozessortyps und wird für einen anderen neu übersetzt; Fehler außerhalb des eigenen Programms, ein Programm mit Interpreter hängt auch von dessen Fehlern ab, wie beim Ausfall von Moodle im Oktober 2026, den der Exkurs zur Lücke in PHP erklärt.
 - Ein Satz sagt, dass in Schritt 1 bis 5 zuerst mit der Demo ausprobiert wird, danach erklärt der Text, was der Student gesehen hat, und „Teste dich“ fragt es ab. Eine Liste nennt die acht Schritte der Lektion, darunter Schritt 6 „Quiz“, Schritt 7 „Compiler oder Laufzeit?“ und Schritt 8, den Bezug zum Kurstext.
 
 ### Handgriffe
@@ -271,7 +272,7 @@ Reiter: kurstext
 
 - Ein Satz sagt, dass die Lektion nicht der Reihenfolge des Kurstexts folgt.
 - Eine Tabelle hat je Schritt eine Zeile. Die Spalten: Schritt, Abschnitt im Kurstext mit gedruckten Seiten, was aus dem Kurstext stammt, was nicht im Kurstext steht.
-  - Wo wir stehen und Worum es geht: 2.7, Seiten 17–18, und 3.2, Seiten 22–24.
+  - Wo wir stehen und Worum es geht: 2.7, Seiten 17–18, und 3.2, Seiten 22–24. Die Gründe unter „Warum Compiler und Interpreter kennen?“ ergänzt die Lektion.
   - 1 Anweisungen nacheinander: 2.1, Seiten 5–8.
   - 2 Maschinensprache: 2.7, Seiten 17–18, und 2.5, Seite 13. Die sieben Befehle des Modells sind erfunden.
   - 3 Compiler und Interpreter: 2.7, Seite 18, und 3.2, Seiten 22–24. Der Hinweis auf PHP und Moodle steht nicht im Kurstext.
