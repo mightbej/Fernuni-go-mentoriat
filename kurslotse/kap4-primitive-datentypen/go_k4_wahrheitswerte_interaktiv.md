@@ -1,15 +1,15 @@
 # Wahrheitswerte in Go
 
-Die Seite nimmt zusammen, was der Kurstext zum Typ `bool` sagt, und folgt dabei nicht der Reihenfolge des Kurstexts. Schritt 1 zeigt den Typ `bool` mit seinen zwei Werten in einer Variable. Schritt 2 zeigt die sechs Vergleichsoperatoren an ganzen Zahlen. Schritt 3 zeigt die logischen Operatoren `!`, `&&` und `||` mit der Wahrheitstabelle und die Bindungsstärken der Operatoren. Schritt 4 zeigt die Kurzschluss-Auswertung, Schritt 5 vier Fallstricke, Schritt 6 die Ausgabe mit `fmt.Println` und `fmt.Printf`, Schritt 7 ein Quiz mit vier Fragen, Schritt 8 vier kleine Programme zum Ausführen, darunter das Schaltjahr. Vor „Worum es geht“ steht der Reiter „Wo wir stehen“ mit drei Fragen zum Vorwissen. Die Seite gehört zu den Abschnitten 4.5, 4.5.1 und 4.5.2 des Kurstexts, dazu 4.1 und 4.1.2 für die Bindungsstärken.
+Die Seite nimmt zusammen, was der Kurstext zum Typ `bool` sagt, und folgt dabei nicht der Reihenfolge des Kurstexts. Schritt 1 zeigt den Typ `bool` mit seinen zwei Werten in einer Variable. Schritt 2 zeigt die sechs Vergleichsoperatoren an ganzen Zahlen und den Vergleich von Strings. Schritt 3 zeigt die logischen Operatoren `!`, `&&` und `||` mit der Wahrheitstabelle und die Bindungsstärken der Operatoren. Schritt 4 zeigt die Kurzschluss-Auswertung, auch mit einem Funktionsaufruf als Operand, Schritt 5 vier Fallstricke, Schritt 6 die Ausgabe mit `fmt.Println` und `fmt.Printf`, Schritt 7 ein Quiz mit vier Fragen, Schritt 8 vier kleine Programme zum Ausführen, darunter das Schaltjahr. Vor „Worum es geht“ steht der Reiter „Wo wir stehen“ mit drei Fragen zum Vorwissen. Die Seite gehört zu den Abschnitten 4.5, 4.5.1 und 4.5.2 des Kurstexts, dazu 4.1 und 4.1.2 für die Bindungsstärken.
 
 Die Seite hat elf Reiter: Wo wir stehen, Worum es geht, die Schritte 1 bis 8 und Bezug zum Kurstext als Schritt 9. Sichtbar ist immer nur ein Reiter.
 
 Für alle Schritte gilt:
 
 - Der Typ `bool` hat die zwei Werte `true` und `false`, vordefinierte Konstanten. Ein Vergleich liefert immer einen Wert vom Typ `bool`.
-- Die Lektion kennt nur ganze Zahlen vom Typ `int` und Variablen mit `var` und `:=` aus der Lektion „Das erste eigene Programm“. Strings vergleichen gehört nicht zu dieser Lektion, das zeigt die Lektion „Logische Operatoren und Vergleiche“. Gleitkommazahlen kommen in einer späteren Lektion.
+- Die Lektion kennt nur ganze Zahlen vom Typ `int` und Variablen mit `var` und `:=` aus der Lektion „Das erste eigene Programm“. Strings vergleicht die Lektion in Schritt 2 mit Texten in Anführungszeichen, wie aus `fmt.Println("Hallo")` bekannt. Den Typ `string` erklärt die Lektion „Strings in Go“. Gleitkommazahlen kommen in einer späteren Lektion.
 - Bindungsstärke von stark nach schwach, wie im Kurstext in Abschnitt 4.1.2: einstellige Operatoren wie `!` und das Minus vor einer Zahl; `*`, `/` und `%`; `+` und `-`; die sechs Vergleichsoperatoren; `&&`; `||`. Operatoren mit gleicher Bindungsstärke wertet Go von links nach rechts aus.
-- Die Kurzschluss-Auswertung zeigt die Lektion ohne Funktionsaufruf. Funktionen kommen erst in Kapitel 7. Listing 4.2 mit der Funktion `f` steht in der Lektion „Wahrheitswerte und Kurzschluss-Auswertung“.
+- Funktionen kommen erst in Kapitel 7. Für das Programm mit der Funktion `pruefe` erklärt Schritt 4 in einem Satz, was der Aufruf `pruefe()` tut: Er führt die Zeilen zwischen den geschweiften Klammern von `pruefe` aus und liefert den Wert hinter `return`.
 - Grün hinterlegt heißt auf der Seite `true`, rot hinterlegt `false`.
 - Jeder Schritt 1 bis 6 außer Schritt 5 hat drei Teile: seit dem Umbau vom 2026-12-09 zuerst „Ausprobieren“ mit der Demo und einer kurzen Einleitung, dann die Unterweisung, zuletzt den blauen Kasten „Teste dich“ mit Fragen und aufklappbarer Auflösung. Schritt 5 besteht aus vier Programmen mit Auflösung.
 - Der Kurstext nennt für `fmt.Printf` das Verb `%v` für das Standardformat. Das Verb `%t` für Wahrheitswerte zeigt die Lektion nicht, es steht nicht im Kurstext.
@@ -46,6 +46,7 @@ Reiter: worum
 
 - Zu sehen ist eine Karte mit Text. Eine Demo gibt es hier nicht.
 - Der Text nennt Fragen, die ein Programm mit wahr oder falsch beantwortet: volljährig, Öffnungszeit, Schaltjahr. Für diese Werte hat Go den Typ `bool`, ein Wert dieses Typs heißt Wahrheitswert.
+- Vor „Wie die Lektion vorgeht“ ein Block „Warum Wahrheitswerte?“ mit drei Punkten: Entscheiden, in Kapitel 5 steuert ein Wahrheitswert die if-Anweisung und die Schleife; Bedingungen zusammensetzen, ein Alter zwischen 18 und 67 mit `&&` in einer Bedingung; Fehler vermeiden, die Kurzschluss-Auswertung in `x != 0 && 100/x > 10` schützt vor einer Division durch 0.
 - Unter „Wie die Lektion vorgeht“ sagt ein Satz, dass in jedem Schritt mit Demo zuerst ausprobiert wird, danach erklärt der Text, was der Student gesehen hat, und „Teste dich“ fragt es ab. Darunter nennt eine Liste die neun Schritte der Lektion; Schritt 8 nennt vier kleine Programme, darunter das Schaltjahr, Schritt 9 ist der Bezug zum Kurstext.
 
 ### Handgriffe
@@ -87,7 +88,8 @@ Reiter: vergleichen
 - Nach der Demo unter „Die Vergleichsoperatoren“: Eine Tabelle nennt die sechs Vergleichsoperatoren `==`, `!=`, `<`, `<=`, `>` und `>=` und wann der Vergleich `true` ist.
 - Ein festes Programm zeigt `alter := 17`, `volljaehrig := alter >= 18`, `fmt.Println(volljaehrig)` mit der Ausgabe `false`.
 - Ein Satz sagt: Die Vergleichsoperatoren binden schwächer als die Rechenoperatoren, `10*5 == 70-20` ist `true`.
-- Am Ende steht der blaue Kasten „Teste dich“ mit zwei Fragen: der Wert von `x*2 >= 15` bei x gleich 7, und mit welchem Operator man „höchstens 100“ prüft.
+- Unter „Strings vergleichen“: Einen String kennen die Studenten aus `fmt.Println("Hallo")`, mit Link auf die Lektion „Strings in Go“. `<`, `<=`, `>` und `>=` gibt es auch für Strings. Go vergleicht Zeichen für Zeichen von links, das erste Paar verschiedener Zeichen entscheidet, ist ein String vorher zu Ende, ist der längere der größere. Das heißt lexikographische Ordnung. Jedes Zeichen hat eine Nummer: Ziffern 48 bis 57, Großbuchstaben 65 bis 90, Kleinbuchstaben 97 bis 122. Ein festes Programm zeigt die fünf Vergleiche aus dem Kurstext, alle `true`: `"Maus" > "Katze"`, `"Katzen" > "Katze"`, `"affe" > "Ziege"`, `"sieben" > "8"`, `"56" > "199"`. Ein Satz sagt, dass Go Zeichen und keine Zahlen vergleicht, deshalb ist `"10" < "9"` wahr.
+- Am Ende steht der blaue Kasten „Teste dich“ mit drei Fragen: der Wert von `x*2 >= 15` bei x gleich 7, mit welchem Operator man „höchstens 100“ prüft, und der Wert von `"Zebra" < "apfel"`, nämlich `true`, weil `Z` die Nummer 90 hat und `a` die Nummer 97.
 
 ### Handgriffe
 
@@ -132,7 +134,8 @@ Reiter: kurzschluss
 - Darunter steht der Ausdruck mit farbigen Teilen und darunter die Auswertung in zwei Zeilen „Zuerst“ und „Danach“ und das Ergebnis. Grün heißt wahr, rot falsch, grau und durchgestrichen heißt, Go wertet den Teil nicht aus, schwarz heißt, bei diesem Teil bricht das Programm ab.
 - Darunter steht das Programm mit der Ausgabe als Kommentar. Steht die Division links und ist x gleich 0, bricht das Programm mit `panic: runtime error: integer divide by zero` ab.
 - Nach der Demo unter „Der linke Operand zuerst“: Der Text erklärt: Bei `&&` und `||` wertet Go zuerst den linken Operanden aus und den rechten nur, wenn das Ergebnis noch nicht feststeht. Bei `&&` mit linkem `false` und bei `||` mit linkem `true` lässt Go den rechten aus. Am Wert ändert das nichts, es spart Rechenzeit, und der linke Teil kann den rechten schützen.
-- Am Ende steht der blaue Kasten „Teste dich“ mit zwei Fragen: x gleich 4 mit `x != 0 && 100/x > 10`, und x gleich 0 mit `x == 0 || 100/x > 10`.
+- Unter „Ein Funktionsaufruf als Operand“: Ein Operand kann ein Funktionsaufruf sein, und wertet Go ihn nicht aus, ruft es die Funktion nicht auf. Ein Satz sagt, dass das Programm an Listing 4.2 im Kurstext anknüpft und das Listing aus Urheberrechtsgründen nicht abgedruckt ist. Ein Satz sagt, dass Funktionen erst in Kapitel 7 kommen, und was der Aufruf `pruefe()` tut. Darunter steht ein eigenes Programm: `pruefe` gibt `pruefe läuft` aus und liefert `true`, `main` gibt `false && pruefe()` und `false || pruefe()` aus. Darunter steht die Ausgabe `false`, `pruefe läuft`, `true`: Bei `&&` fehlt die Zeile von `pruefe`, bei `||` erscheint sie vor dem Ergebnis. Der Text erklärt das und nennt die Ausgabe von `pruefe` einen Seiteneffekt, der vom Wert des linken Operanden abhängt.
+- Am Ende steht der blaue Kasten „Teste dich“ mit drei Fragen: x gleich 4 mit `x != 0 && 100/x > 10`, x gleich 0 mit `x == 0 || 100/x > 10`, und was `fmt.Println(true || pruefe())` ausgibt, nämlich nur `true`, ohne Aufruf von `pruefe`.
 
 ### Handgriffe
 
@@ -212,7 +215,7 @@ Reiter: ausprobieren
 
 ### Aufbau der Darstellung
 
-- Der Teil „Ist ein Jahr ein Schaltjahr?“ erklärt die Regel: durch 4 teilbar, aber nicht durch 100, außer durch 400. 2024 und 2000 sind Schaltjahre, 2023 und 1900 nicht. Er erklärt den Operator `%` für den Rest einer ganzzahligen Division und dass `%` so stark bindet wie `*`. Ein Link führt zur Lektion „Rechnen mit Ganzzahlen: Division und Rest“.
+- Der Teil „Ist ein Jahr ein Schaltjahr?“ erklärt die Regel: durch 4 teilbar, aber nicht durch 100, außer durch 400. 2024 und 2000 sind Schaltjahre, 2023 und 1900 nicht. Er erklärt den Operator `%` für den Rest einer ganzzahligen Division und dass `%` so stark bindet wie `*`. Ein Link führt zur Lektion „Rechnen mit Ganzzahlen“.
 - Drei Vorschläge: im Programm „Schaltjahr“ andere Jahre einsetzen; dort Klammern setzen und prüfen, ob sich die Ausgabe ändert; im Programm „Division schützen“ die zwei Teile um `&&` vertauschen.
 - Ein Kasten mit vier Programmen zur Auswahl. Dort steht ein Editor mit „Ausführen“, wenn die Lektion im Editorlotsen läuft:
   - „Schaltjahr“: `jahr := 2024`, `schaltjahr := jahr%4 == 0 && jahr%100 != 0 || jahr%400 == 0`, `fmt.Println(jahr, schaltjahr)`. Ausgabe `2024 true`. Mit 1900 `1900 false`, mit 2000 `2000 true`, mit 2023 `2023 false`.
@@ -221,7 +224,7 @@ Reiter: ausprobieren
   - „Wahrheitswert und Zahl“: `fertig := true`, `fmt.Println(fertig == 1)`. Go übersetzt das Programm nicht und meldet in Zeile 7: `invalid operation: fertig == 1 (mismatched types bool and untyped int)`.
 - Jedes Programm hat `package main`, `import "fmt"` und `func main` und kommt ohne `if` und ohne Schleife aus. Das Schaltjahr gibt `true` oder `false` aus, ohne `if`.
 - Auf GitHub Pages zeigt der Kasten das Programm und die festgehaltene Ausgabe, dazu die Knöpfe „Diese Lektion im Editorlotsen öffnen“ und „Dieses Programm kopieren“.
-- Unter „Nächste Schritte“ stehen: die nächste Lektion „Bytes und Zeichen“, der Exkurs „Gatter aus Schaltern“, als Vertiefung die Lektionen „Logische Operatoren und Vergleiche“ und „Wahrheitswerte und Kurzschluss-Auswertung“, die Quiz „bool-Typ und Vergleichsoperatoren“ und „Logische Operatoren“.
+- Unter „Nächste Schritte“ stehen: die nächste Lektion „Bytes und Zeichen“, unter „In Kapitel 5“ die Lektion „Die if-Anweisung“ mit dem Programm zum Schaltjahr, die Quiz „bool-Typ und Vergleichsoperatoren“ und „Logische Operatoren“.
 - In Kapitel 5 gibt das Programm zum Schaltjahr in der Lektion „Die if-Anweisung“ die Antwort in Worten aus, mit Link.
 
 ### Handgriffe
@@ -243,9 +246,10 @@ Reiter: kurstext
 
 - Ein Satz sagt, dass die Lektion nicht der Reihenfolge des Kurstexts folgt und die Bindungsstärken aus Abschnitt 4.1 dazunimmt.
 - Eine Tabelle hat je Schritt eine Zeile. Die Spalten: Schritt, Abschnitt im Kurstext mit gedruckten Seiten, was aus dem Kurstext stammt, was nicht im Kurstext steht.
-- Aus dem Kurstext stammen: der Typ `bool` mit `true` und `false` (4.5, Seite 93, und schon 3.3.3), die sechs Vergleichsoperatoren (4.1 und 4.5.2), die Wahrheitstabelle und die Begriffe Negation, Konjunktion, Disjunktion (4.5), die Bindungsstärken (4.1.2, Seiten 50–52), die Kurzschluss-Auswertung mit `x != 0 && (100 / x) > 10` (4.5.1, Seiten 93–96), dass Go nicht zwischen `bool` und Zahlen umwandelt und `false < true` in C++ und Pascal gilt (Sprachvergleich 4.17 in 4.5.2), das Verb `%v` (4.2) und der Operator `%` (4.3.7.1).
-- Nicht im Kurstext stehen: die Fallstricke `=` statt `==`, `!x > 5` und `&&` vor `||` als Programme, die Ausgabe von `%d` mit einem Wahrheitswert, das Schaltjahr und alle übrigen Programme.
-- Unter „Wo das Thema im Kurstext noch vorkommt“: 2.3 mit dem ersten Beispiel zur Kurzschluss-Auswertung ohne Go, 4.5.2 Strings vergleichen mit der Lektion „Logische Operatoren und Vergleiche“, 5.5.1 Bedingung mit der Lektion „Die if-Anweisung in Go“.
+- Aus dem Kurstext stammen: der Typ `bool` mit `true` und `false` (4.5, Seite 93, und schon 3.3.3), die sechs Vergleichsoperatoren (4.1 und 4.5.2), der Vergleich von Strings nach der lexikographischen Ordnung mit den fünf Beispielen (4.5.2), dass Go eine Funktion im rechten Operanden nicht aufruft, wenn das Ergebnis schon feststeht, mit Listing 4.2 (4.5.1, Seiten 95–96; die Lektion zeigt dazu ein eigenes Programm mit `pruefe`, das Listing ist aus Urheberrechtsgründen nicht abgedruckt), die Wahrheitstabelle und die Begriffe Negation, Konjunktion, Disjunktion (4.5), die Bindungsstärken (4.1.2, Seiten 50–52), die Kurzschluss-Auswertung mit `x != 0 && (100 / x) > 10` (4.5.1, Seiten 93–96), dass Go nicht zwischen `bool` und Zahlen umwandelt und `false < true` in C++ und Pascal gilt (Sprachvergleich 4.17 in 4.5.2), das Verb `%v` (4.2) und der Operator `%` (4.3.7.1).
+- Zu „Worum es geht“: Unter „Warum Wahrheitswerte?“ stammt der Schutz vor der Division durch 0 aus Abschnitt 4.5.1, Seiten 94–95, die übrigen Gründe ergänzt die Lektion.
+- Nicht im Kurstext stehen: die Fallstricke `=` statt `==`, `!x > 5` und `&&` vor `||` als Programme, die Ausgabe von `%d` mit einem Wahrheitswert, die Nummern der Zeichen, `"10" < "9"`, die kurze Erklärung zu Funktionen, das Schaltjahr und alle übrigen Programme.
+- Unter „Wo das Thema im Kurstext noch vorkommt“: 2.3 mit dem ersten Beispiel zur Kurzschluss-Auswertung ohne Go, 5.5.1 Bedingung mit der Lektion „Die if-Anweisung in Go“.
 
 ### Handgriffe
 
