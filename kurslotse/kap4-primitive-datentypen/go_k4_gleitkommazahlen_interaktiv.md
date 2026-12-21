@@ -184,7 +184,7 @@ Bis 2026-11-16 hieß der Reiter „6 Rechnen“, Thomas' Wort am 2026-11-17: Der
 ### Aufbau der Darstellung
 
 - Zuerst, gleich unter der Überschrift des Schritts, „Ausprobieren: welche Rechnung übersetzt Go?“ mit einer kurzen Einleitung. Darunter stehen sieben Knöpfe für die Rechnung von `y`: `x / 2`, `x - 0.5`, `x * 1.5`, `7.0 / 2`, `7 / 2`, `x % 2`, `x * n`. Darunter steht das Programm: `var x float64 = 7`, wenn nötig `var n int = 2`, `var y float64 = …` und `fmt.Println(y)`. Darunter ein Kasten mit der Ausgabe von Go oder, rot umrandet, der Meldung von Go, und einem erklärenden Satz.
-- Nach der Demo unter „Die vier Operatoren“: Der Text erklärt: Es gibt `+`, `-`, `*` und `/`, die Division liefert Nachkommastellen. Den Operator `%` gibt es nur für ganze Zahlen. Die Operanden müssen denselben Typ haben; ein ganzzahliges Literal wie `2` passt Go an `float64` an, eine Variable vom Typ `int` nicht. Wie man sie umwandelt, zeigt die Lektion „Typkonvertierung“, mit Link. `var y float64 = 7 / 2` ergibt 3, weil Go zuerst mit ganzen Zahlen rechnet.
+- Nach der Demo unter „Die vier Operatoren“: Der Text erklärt: Es gibt `+`, `-`, `*` und `/`, die Division liefert Nachkommastellen. Den Operator `%` gibt es nur für ganze Zahlen. Die Operanden müssen denselben Typ haben; ein ganzzahliges Literal wie `2` passt Go an `float64` an, eine Variable vom Typ `int` nicht. Wie man sie umwandelt, zeigt die Lektion „Typkonvertierung in Go“, mit Link. `var y float64 = 7 / 2` ergibt 3, weil Go zuerst mit ganzen Zahlen rechnet.
 - Am Ende des Schritts steht der blaue Kasten „Teste dich“ mit drei Fragen zu `m` vom Typ `float64` mit dem Wert 9 und `k` vom Typ `int` mit dem Wert 4: Was ergibt `m / 4`? Übersetzt Go `m / k`? Welchen Wert hat `z` nach `var z float64 = 9 / 4`? Die Auflösungen: 2.25, nein, 2.
 
 ### Handgriffe
@@ -208,6 +208,7 @@ Reiter: grenzen
 - Der Teil „Vergleich mit Toleranz“: `==` vergleicht genau, `a + b == 0.3` liefert `false`. Stattdessen |a + b − 0,3| < ε, in Go zuerst `var d float64 = a + b - 0.3`, dann `d < 1e-9 && d > -1e-9`: Der Betrag von d ist kleiner als ε, wenn d zwischen −ε und ε liegt. Der Operator `&&` stammt aus der Lektion „Wahrheitswerte“, mit Link.
 - Ein gelber Kasten sagt: `0.1 + 0.2 == 0.3` nur mit Literalen liefert `true`, weil Go Ausdrücke aus Konstanten beim Übersetzen genau ausrechnet.
 - Der Teil „Zu groß und zu klein“: Überlauf ergibt `+Inf`, Unterlauf ergibt 0, mit einem festen Programm: `1e308 * 10` ergibt `+Inf`, `1e-300 / 1e100` ergibt `0`.
+- Der Teil „Wann eine Rechnung aufhören soll“: Ein Unterlauf kommt auch in richtigen Programmen vor, wenn ein Programm einen Wert immer weiter verkleinert und erst bei einer zu kleinen Schranke oder bei 0 aufhört. Die Schranke soll zur Aufgabe passen und sicher darstellbar sein. Ein Satz nennt das Beispiel des Kurstexts mit der Steigung einer Funktion und einer sehr kleinen Zahl ε. Ein festes Programm zeigt: Mit `h` gleich `1e-20` ist `h > 0` wahr und `1+h == 1` ebenfalls wahr. Eine kleinere Schranke liefert deshalb nicht von selbst ein genaueres Ergebnis.
 - Am Ende des Schritts steht der blaue Kasten „Teste dich“ mit zwei Fragen zu `a` mit dem Wert 0.1: Was gibt `fmt.Println(a*3 == 0.3)` aus? Und was gibt `fmt.Println(d < 1e-9 && d > -1e-9)` aus, wenn `d` den Wert von `a*3 - 0.3` hat? Die Auflösungen: `false` und `true`.
 
 ### Handgriffe
@@ -281,7 +282,7 @@ Reiter: ausprobieren
   - „int und float64 mischen“: `var r float64 = 2.5`, `var n int = 3`, `fmt.Println(r * n)`. Go übersetzt das Programm nicht und meldet in Zeile 8: `invalid operation: r * n (mismatched types float64 and int)`.
 - Jedes Programm hat `package main`, `import` und `func main` und kommt ohne `if` und ohne Schleife aus. Alle Programme haben nur `import "fmt"`.
 - Im Editorlotsen lässt sich das Programm ändern und ausführen. Auf GitHub Pages zeigt der Kasten das Programm und die festgehaltene Ausgabe, dazu die Knöpfe „Diese Lektion im Editorlotsen öffnen“ und „Dieses Programm kopieren“.
-- Unter „Nächste Schritte“ stehen, jeweils mit Link: die nächste Lektion „Strings“, die Lektion „Gleitkommazahlen: Mantisse, Exponent und Rundungsfehler“ als Vertiefung, die Lektion „Formatierte Ausgabe mit fmt.Printf“ zum Nachschlagen und das Quiz „float32 und float64“.
+- Unter „Nächste Schritte“ stehen, jeweils mit Link: die nächste Lektion „Strings“, die Lektion „Formatierte Ausgabe mit fmt.Printf“ zum Nachschlagen und das Quiz „float32 und float64“.
 - In Kapitel 5 berechnet das Programm „Kreis“ in der Lektion „Die for-Anweisung mit for-Klausel“ Fläche und Umfang für die Radien 1 bis 10 als Tabelle, mit Link.
 
 ### Handgriffe
@@ -312,7 +313,7 @@ Reiter: kurstext
   - 7 Grenzen: 4.4.4, Seiten 90–91, und 4.4.5, Seiten 91–92. 0.1 + 0.2, die Prüfung des Betrags mit `&&`, `+Inf` und der Hinweis zu Konstanten ergänzt die Lektion.
   - 8 Ausgabe: 4.2.1, Seiten 54–57. Im Kurstext an `%7.2f` gezeigt. Dazu 4.1.2, Seite 52, für `const`. Die Konstante `pi` mit dem Wert 3.14159 ergänzt die Lektion.
   - 9 Quiz und 10 Selbst ausprobieren: eigene Beispiele.
-- Unter „Wo das Thema im Kurstext noch vorkommt“: 2.4 Typen und Konversionen mit der Lektion „Typkonvertierung“, 4.2 `fmt.Printf` mit der Lektion „Formatierte Ausgabe mit fmt.Printf“, 5.1 `float64` als Standardtyp.
+- Unter „Wo das Thema im Kurstext noch vorkommt“: 2.4 Typen und Konversionen mit der Lektion „Typkonvertierung in Go“, 4.2 `fmt.Printf` mit der Lektion „Formatierte Ausgabe mit fmt.Printf“, 5.1 `float64` als Standardtyp.
 
 ### Handgriffe
 

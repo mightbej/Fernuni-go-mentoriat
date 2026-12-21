@@ -89,17 +89,17 @@ Reiter: werke
 - Das gewählte Werk ist gelb unterlegt. Es ist immer nur ein Werk gewählt. Am Anfang ist keines gewählt.
 - Unter dem Bild steht in einem grünen Kasten die Auskunft zum gewählten Werk: was das Werk tut und wo es im Kurstext vorkommt.
 - Auskunft zum Steuerwerk: Es holt Anweisung für Anweisung aus dem Speicherwerk und beauftragt die anderen Werke. Welche Anweisung als nächste an der Reihe ist, regeln in Go `if`, `switch` und `for`. Das ist Kapitel 5 des Kurstexts.
-- Auskunft zum Rechenwerk: Es bekommt Bitmuster und liefert ein neues Bitmuster. Jede Operation des Rechenwerks hat in Go einen Operator, zum Beispiel `+`, `<` oder `&&`. Die Operatoren stehen in Abschnitt 4.1. Ein Link führt zur Seite „Rechenwerk“, ein zweiter zur Seite „Gatter aus Schaltern“: Dort ist zu sehen, woraus ein Rechenwerk gebaut ist.
+- Auskunft zum Rechenwerk: Es bekommt Bitmuster und liefert ein neues Bitmuster. Jede Operation des Rechenwerks hat in Go einen Operator, zum Beispiel `+`, `<` oder `&&`. Die Operatoren stehen in Abschnitt 4.1. Ein Link führt zu Schritt 1 der Lektion „Bits verknüpfen und schieben“: Dort verknüpft Go einzelne Bits. Die bitweisen Operatoren stehen in Abschnitt 4.3.7.2.
 - Auskunft zum Speicherwerk: Es hält die Werte der Variablen und das Programm als Bitmuster. Der Typ einer Variable legt fest, wie viele Bits sie braucht und welche Werte hineinpassen. Das steht für die Ganzzahlen in Abschnitt 4.3.4. Ein Link führt zur Seite „Speichermodell“.
 - Auskunft zu „Ein- und Ausgabe“: Über die Eingabe kommen Daten in den Rechner, über die Ausgabe verlassen sie ihn. Die Funktion `fmt.Printf` gibt Werte aus, das steht in Abschnitt 4.2.
 - Unter dem grünen Kasten steht ein Hinweis: Auch das Programm liegt als Bitmuster im Speicherwerk. Einem Bitmuster sieht man nicht an, ob es eine Zahl, ein Zeichen oder eine Anweisung bedeutet.
-- Darunter steht ein Link auf die Lektion „Operatoren und Ausdrücke in Go“. Dort steht, welche Operationen das Rechenwerk für welchen Typ ausführt und wie Go sie in einem Ausdruck schreibt.
+- Darunter steht ein Link auf die Lektion „Rechnen mit Ganzzahlen“. Dort steht, welche Operationen das Rechenwerk für welchen Typ ausführt und wie Go sie in einem Ausdruck schreibt.
 - Am Ende des Schritts unter „Nächste Schritte“ steht ein Link zur Seite „Speichermodell“.
 
 ### Handgriffe
 
 - Eines der vier Werke anklicken: Steuerwerk, Rechenwerk, Speicherwerk oder „Ein- und Ausgabe“.
-- Den Links zu den Seiten „Speichermodell“, „Rechenwerk“, „Gatter aus Schaltern“ und „Operatoren und Ausdrücke in Go“ folgen. Die Links zu „Rechenwerk“ und „Gatter aus Schaltern“ erscheinen erst, wenn das Rechenwerk gewählt ist.
+- Den Links zu den Seiten „Speichermodell“, „Bits verknüpfen und schieben“ und „Rechnen mit Ganzzahlen“ folgen. Der Link zu „Bits verknüpfen und schieben“ erscheint erst, wenn das Rechenwerk gewählt ist.
 - Ein Programm läuft in diesem Schritt nicht. Den Ablauf zeigt Schritt 1 der Seite.
 
 ### Abschnitte des Kurstexts
@@ -122,7 +122,7 @@ Reiter: kurstext
   - 2 Die vier Werke, 4.3.4, Seite 63: Ganzzahl-Typen; 4.1, Seiten 45–52: Operatoren; 4.2, Seiten 53–58: fmt.Printf; Kapitel 5: Anweisungen: Zu jedem Werk nennt die Lektion den Abschnitt, in dem sein Teil der Arbeit in Go vorkommt. Die vier Werke selbst stehen nicht im Kurstext.
 - Unter „Wo das Thema im Kurstext noch vorkommt“ stehen diese Abschnitte:
   - Abschnitt 2.2, Seiten 8–10, Speichern: Eine Variable belegt Speicherplatz aus Speicherelementen mit 0 oder 1. Lektion: Variablen, Typen und Speicher, Schritt 4.
-  - Abschnitt 2.7, Seiten 17–19, Maschinensprache: Lektion: Höhere und niedrigere Programmiersprachen.
+  - Abschnitt 2.7, Seiten 17–19, Maschinensprache: Lektion: Wie ein Programm entsteht und läuft.
 
 ### Handgriffe
 

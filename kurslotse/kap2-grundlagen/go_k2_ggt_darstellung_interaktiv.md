@@ -84,7 +84,7 @@ Reiter: flussdiagramm
 - Die obere Raute fragt „n = m?“. Im Struktogramm steht dieselbe Bedingung umgekehrt als „n ≠ m“. Der Ausgang „nein“ der Raute entspricht der erfüllten Bedingung „n ≠ m“.
 - Gelb mit dickem Rand ist das Rechteck oder die Raute, die im Durchlauf gerade an der Reihe ist. Die Pfeile werden nicht markiert.
 - Über dem Flussdiagramm stehen die Felder für n und m und die Knöpfe des Durchlaufs. Darunter stehen das Feld mit Schritt, Werten und Ausgabe und der erklärende Satz.
-- Unter dem Flussdiagramm steht ein Link auf die Seite „Imperative Programmierung, Schritt 3“. Sie zeigt, wie Blöcke den Sprung ersetzen.
+- Unter dem Flussdiagramm steht ein Link auf die Seite „Wie ein Programm entsteht und läuft“, Schritt 1. Sie zeigt, wie Blöcke den Sprung ersetzen.
 
 ### Handgriffe
 
@@ -181,12 +181,12 @@ Reiter: kurstext
   - 3 Von der Darstellung zum Go-Code, 2.5, Seite 13; 5.5.3.1, Seite 140: Listing 5.5: Die Zeilen des Programms und ihre Schreibweise in Go stammen aus dem Kurstext. Die Gegenüberstellung Zeile für Zeile gibt die Lektion dazu.
   - 4 Das Go-Programm, 5.5.3.1, Seite 140: Listing 5.5: Listing 5.5 stammt unverändert aus dem Kurstext. Dort steht auch, dass die Funktion ggT mit Kopien der Werte arbeitet. Den Durchlauf an den Zeilen des Programms gibt die Lektion dazu.
 - Unter „Wo das Thema im Kurstext noch vorkommt“ stehen diese Abschnitte:
-  - Abschnitt 2.1, Seiten 6–8, Sprung und Block: Ein Pfeil zurück im Flussdiagramm ist ein Sprung, ein Kasten im Struktogramm ein Block. Lektion: Imperative Programmierung, Schritt 3.
-  - Abschnitt 2.7, Seiten 17–18, das Programm in Maschinensprache: Lektion: Höhere und niedrigere Programmiersprachen, Schritt 1.
+  - Abschnitt 2.1, Seiten 6–8, Sprung und Block: Ein Pfeil zurück im Flussdiagramm ist ein Sprung, ein Kasten im Struktogramm ein Block. Lektion: Wie ein Programm entsteht und läuft, Schritt 1.
+  - Abschnitt 2.7, Seiten 17–18, das Programm in Maschinensprache: Lektion: Wie ein Programm entsteht und läuft, Schritt 2.
   - Abschnitt 2.8, Seite 19, Einrückung: Blöcke werden eingerückt, damit man ihre Struktur auch im Programmtext sieht. Lektion: Das erste eigene Programm, Schritt 2.
-  - Abschnitt 5.3, Seiten 126–128, Zuweisung: n -= m ist die Kurzform von n = n - m. Lektion: Zuweisungen in Go: Überblick, Schritt 2.
-  - Abschnitt 5.5.1, Seiten 129–132, Verzweigung: Go schreibt if und else. Lektion: if-Anweisung in Go.
-  - Abschnitt 5.5.3.1, Seiten 138–142, Schleife mit Bedingung: Dort steht das Programm als Listing 5.5. Lektion: for-Anweisung mit Bedingung in Go.
+  - Abschnitt 5.3, Seiten 126–128, Zuweisung: n -= m ist die Kurzform von n = n - m. Lektion: Zuweisungen in Go, Schritt 2.
+  - Abschnitt 5.5.1, Seiten 129–132, Verzweigung: Go schreibt if und else. Lektion: Die if-Anweisung in Go.
+  - Abschnitt 5.5.3.1, Seiten 138–142, Schleife mit Bedingung: Dort steht das Programm als Listing 5.5. Lektion: Die for-Anweisung mit Bedingung.
   - Abschnitt 7.2, Seiten 169–170, Kopie des Arguments: Lektion: Funktionen in Go, Schritt 5.
 
 ### Handgriffe

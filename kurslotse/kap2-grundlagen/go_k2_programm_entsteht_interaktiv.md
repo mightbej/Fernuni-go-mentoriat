@@ -244,7 +244,7 @@ Reiter: laufzeit
   - Programm 5, soll den Mittelwert von 4 und 6 ausgeben: `fmt.Println(a + b / 2)`. Laufzeit: Ausgabe `7` statt 5, Punkt vor Strich.
 - Nach dem Klick wird die richtige Wahl grün, eine falsche rot. Darunter steht, was Go meldet oder ausgibt, und warum.
 - Sind alle fünf zugeordnet, erscheint ein blauer Kasten „Was die fünf Programme zeigen“: Der Compiler meldet, was er beim Übersetzen sicher erkennt; was von Werten in Variablen abhängt, sieht er nicht; ob ein Ergebnis zur Spezifikation passt, prüft er nie.
-- Darunter steht „Nächste Schritte“: die nächste Lektion „Das erste eigene Programm“ mit Link, die Lektionen „Imperative Programmierung“, „Höhere und niedrigere Programmiersprachen“ und „Größter gemeinsamer Teiler“ als Vertiefung, der Exkurs zu Moodle und PHP und die Lektion „Ganzzahlen: Typen, Vorzeichen, Überlauf“ zu Werten, die nicht in `int8` passen. Die Liste verrät das Ergebnis von Programm 3 nicht.
+- Darunter steht „Nächste Schritte“: die nächste Lektion „Das erste eigene Programm“ mit Link, die Lektion „Größter gemeinsamer Teiler“ als Vertiefung, der Exkurs zu Moodle und PHP und die Lektion „Ganzzahlen: Typen, Vorzeichen, Überlauf“ zu Werten, die nicht in `int8` passen. Die Liste verrät das Ergebnis von Programm 3 nicht.
 - Dass eine Division durch 0 zur Laufzeit zu einer Fehlermeldung führt, steht im Kurstext in Abschnitt 4.5.1. Den Wortlaut `panic: runtime error: integer divide by zero` nennt der Kurstext nicht, `panic` zeigt er erst bei Arrays. Dass ein konstanter Ausdruck zur Compile-Zeit ausgewertet wird und eine Division durch 0 oder ein zu großer Wert dabei gemeldet wird, steht im Kurstext.
 
 ### Handgriffe

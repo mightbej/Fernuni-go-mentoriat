@@ -152,7 +152,7 @@ Reiter: fibonacci
 - Bei n = 5 läuft die Funktion je einmal mit 5 und 4, zweimal mit 3, dreimal mit 2 und zweimal mit 1.
 - Nach der Demo unter „Lineare und kaskadenartige Rekursion“: die zwei Begriffe mit den Funktionen der Lektion als Beispiel.
 - Unter „Die Funktion rechnet das Gleiche mehrmals“: `fibo(4)` ruft noch einmal `fibo(3)` auf. Für `fibo(40)` sind es mehr als 200 Millionen Aufrufe, genau 204 668 309. Link auf den Exkurs „Laufzeit und Datenmenge“.
-- Unter „Mit einer Schleife“: ein fester Codeblock mit `fiboSchleife`: `a, b := 1, 1`, `for i := 3; i <= n; i++ {`, `a, b = b, a+b`, `}`, `return b`. Link auf die Tupel-Zuweisung in der Lektion „Zuweisungen“. Für n = 40 läuft der Schleifenrumpf 38-mal.
+- Unter „Mit einer Schleife“: ein fester Codeblock mit `fiboSchleife`: `a, b := 1, 1`, `for i := 3; i <= n; i++ {`, `a, b = b, a+b`, `}`, `return b`. Link auf die Tupel-Zuweisung in der Lektion „Zuweisungen in Go“. Für n = 40 läuft der Schleifenrumpf 38-mal.
 - Am Ende der blaue Kasten „Teste dich“: Bei `fibo(5)` läuft die Funktion dreimal mit dem Argument 2. Für n = 30 ist `fiboSchleife` schneller: 28 Durchläufe gegen 1 664 079 Aufrufe. `hoch` aus Schritt 1 ist linear rekursiv.
 
 ### Handgriffe

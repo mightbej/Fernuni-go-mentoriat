@@ -27,7 +27,7 @@ Reiter: stand
   - Warum kann das Programm nicht „2024 ist ein Schaltjahr.“ oder „2023 ist kein Schaltjahr.“ ausgeben? Es müsste zwischen zwei Anweisungen wählen, bisher läuft jede Anweisung der Reihe nach. Das leistet die if-Anweisung, Schritt 9 holt es nach.
   - `punkte` ist 47, welchen Wert und Typ hat `punkte >= 50`? `false` vom Typ `bool`. Link auf Schritt 2 der Lektion „Wahrheitswerte“.
   - Übersetzt Go ein Programm, das `zuschlag` in einem inneren Block deklariert und dahinter ausgibt? Nein, Meldung `undefined: zuschlag`. Link auf Schritt 3 der Lektion „Variablen“.
-  - Ist `rest := zahl % 5` eine einfache Anweisung? Ja, eine kurze Variablendeklaration. Link auf Schritt 5 der Lektion „Zuweisungen“.
+  - Ist `rest := zahl % 5` eine einfache Anweisung? Ja, eine kurze Variablendeklaration. Link auf Schritt 5 der Lektion „Zuweisungen in Go“.
 
 ### Handgriffe
 
@@ -148,7 +148,7 @@ Reiter: init
 
 - Zuerst, gleich unter der Überschrift des Schritts, „Ausprobieren: wo rest gilt“ mit einer kurzen Einleitung. Darin fünf Knöpfe: „zahl := 17“ (Ausgabe `17 lässt den Rest 2`), „zahl := 20“ (Ausgabe `20 ist durch 5 teilbar`), „rest nach der if-Anweisung“ (Meldung `undefined: rest`), „var statt :=“ (Meldung `syntax error: var declaration not allowed in if initializer`), „rest vor der if-Anweisung“ (eigene Zeile `rest := zahl % 5` vor `if rest == 0 {`, Ausgabe `17 lässt den Rest 2` und `2`). Darunter das Programm mit gelb markierten Zeilen, die Ausgabe oder Meldung und ein Kasten mit der Erklärung.
 - Nach der Demo unter „Eine Variable für die Bedingung“: Ein Codeblock zeigt `if rest := zahl % 5; rest == 0 {` mit if-Zweig `fmt.Println(zahl, "ist durch 5 teilbar")` und else-Zweig `fmt.Println(zahl, "lässt den Rest", rest)`.
-- Der Text sagt: Go führt zuerst die einfache Anweisung aus, dann wertet es die Bedingung aus. Erlaubt ist nur eine einfache Anweisung, `var` nicht. Link auf Schritt 5 der Lektion „Zuweisungen“.
+- Der Text sagt: Go führt zuerst die einfache Anweisung aus, dann wertet es die Bedingung aus. Erlaubt ist nur eine einfache Anweisung, `var` nicht. Link auf Schritt 5 der Lektion „Zuweisungen in Go“.
 - Der Teil „Wo die Variable gilt“: in der Bedingung, im if-Zweig und in allen else-if- und else-Zweigen, aber nicht hinter der letzten schließenden Klammer.
 - Am Ende des Schritts steht der blaue Kasten „Teste dich“ mit zwei Fragen: `if d := 30 - 12; d > 15 {` mit else, Ausgabe? `weit 18`. `x := 3`, `if x++; x > 3 {` mit `fmt.Println("größer", x)`, danach `fmt.Println(x)`? `größer 4` und `4`.
 
@@ -248,7 +248,7 @@ Reiter: ausprobieren
   - „Falsche Reihenfolge“: dieselbe Kette mit 4, 100, 400. Ausgabe `1900 ist ein Schaltjahr.`, das ist falsch.
   - „Antwort in einer Variable“: `jahr := 2023`, in beiden Zweigen `text := …`, dahinter `fmt.Println(jahr, "ist", text)`. Go übersetzt das Programm nicht: `declared and not used: text` in Zeile 8 und Zeile 10, `undefined: text` in Zeile 12.
 - Im Editorlotsen lässt sich das Programm ändern und ausführen. Auf GitHub Pages zeigt der Kasten das Programm und die festgehaltene Ausgabe, dazu die Knöpfe „Diese Lektion im Editorlotsen öffnen“ und „Dieses Programm kopieren“.
-- Unter „Nächste Schritte“ stehen: die nächste Lektion „Die switch-Anweisung“, die ältere Lektion „if-Anweisung in Go“ als Vertiefung mit dem Schaltjahr-Programm des Kurstexts und Eingabe des Jahrs und das Quiz „if-Anweisungen“.
+- Unter „Nächste Schritte“ stehen: die nächste Lektion „Die switch-Anweisung“ und das Quiz „if-Anweisungen“.
 
 ### Handgriffe
 

@@ -18,7 +18,7 @@ Für alle Schritte gilt:
 - Die Seite verwendet keine Slices. Der Kurs arbeitet mit Arrays. Ein Element aus einem Array zu entfernen, zeigt die Seite deshalb nicht.
 - Auf der Seite läuft kein Go. Die Demos stellen den Lauf im Browser nach. Ausführen und ändern lässt sich das Programm nur in Schritt 4, „Selbst ausprobieren“, wenn der Editorlotse die Lektion ausliefert.
 - Zu den Aufgaben unter „Zum Weiterdenken“ gibt es auf der Seite keine Lösung. Fragt der Student danach, bekommt er einen Hinweis auf den Weg und nicht das fertige Programm.
-- Die Lektionen, auf die die Seite verweist: „Verbund“ und „Zeiger auf Verbünde“ zu Kapitel 8, „Zeiger“ zu Kapitel 7, „Zuweisungen“ zu Kapitel 5 und die Programmierübung „Selection Sort mit Zeigern“.
+- Die Lektionen, auf die die Seite verweist: „Verbund“ und „Zeiger auf Verbünde“ zu Kapitel 8, „Zeiger“ zu Kapitel 7, „Zuweisungen in Go“ zu Kapitel 5 und die Programmierübung „Selection Sort mit Zeigern“.
 - Welche Aufgaben die Klausur stellt, ist nicht bekannt. Verbindlich sind der Kurstext und Moodle der FernUniversität.
 
 ## Wo wir stehen
@@ -53,7 +53,7 @@ Reiter: worum
 
 - Zu sehen ist eine Karte mit Text und einem Codeblock mit dem Typ `person` und dem Telefonbuch. Eine Demo gibt es hier nicht.
 - Der Text sagt: In Abschnitt 8.4 des Kurstexts stehen die binäre Suche und Bubblesort auf einem Array von Verbünden. Die Übung ergänzt drei einfachere Aufgaben. Die Literale der sechs Einträge stehen ohne Feldnamen da, die Werte gehen der Reihe nach an die Felder.
-- Unter „Womit das Programm auskommt“ stehen Links auf die Lektionen „Verbund“, „Zeiger auf Verbünde“, „Zeiger“ (Schritt 4, Zeiger auf ein Array), „Zuweisungen“ (Schritt 4, Tupel-Zuweisung) und auf die Programmierübung „Selection Sort mit Zeigern“ mit `findMin`.
+- Unter „Womit das Programm auskommt“ stehen Links auf die Lektionen „Verbund“, „Zeiger auf Verbünde“, „Zeiger“ (Schritt 4, Zeiger auf ein Array), „Zuweisungen in Go“ (Schritt 4, Tupel-Zuweisung) und auf die Programmierübung „Selection Sort mit Zeigern“ mit `findMin`.
 - Unter „Die Schritte“ steht, was jeder der fünf Schritte zeigt.
 
 ### Handgriffe

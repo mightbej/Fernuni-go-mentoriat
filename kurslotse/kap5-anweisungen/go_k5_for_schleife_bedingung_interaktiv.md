@@ -10,7 +10,7 @@ Für alle Schritte gilt:
 - Endet eine Schleife, prüft Go die Bedingung einmal öfter, als der Rumpf läuft.
 - Die Abbruchbedingung ist die Negation der Schleifenbedingung. Wird sie nie erfüllt, ist es eine Endlosschleife.
 - Die Bedingung steht ohne runde Klammern, die geschweiften Klammern sind Pflicht, die öffnende steht in derselben Zeile wie `for`. Ein Schlüsselwort `while` gibt es in Go nicht.
-- Der Student kennt `if` und `switch` aus den Lektionen 4 und 5, `/`, `%` und Vergleiche aus Kapitel 4, `+=`, `/=`, `++` und `--` aus der Lektion „Zuweisungen“. Die for-Klausel kommt erst in der nächsten Lektion, `break` in Lektion 8. Die Programme der Lektion verwenden außer der for-Anweisung mit Bedingung nur Bekanntes, `float64(i)` aus der Lektion „Typkonvertierung“ eingeschlossen, und lesen keine Eingabe.
+- Der Student kennt `if` und `switch` aus den Lektionen 4 und 5, `/`, `%` und Vergleiche aus Kapitel 4, `+=`, `/=`, `++` und `--` aus der Lektion „Zuweisungen in Go“. Die for-Klausel kommt erst in der nächsten Lektion, `break` in Lektion 8. Die Programme der Lektion verwenden außer der for-Anweisung mit Bedingung nur Bekanntes, `float64(i)` aus der Lektion „Typkonvertierung in Go“ eingeschlossen, und lesen keine Eingabe.
 - Jeder Schritt 1 bis 5 hat drei Teile: seit dem Umbau vom 2026-12-09 zuerst „Ausprobieren“ mit der Demo und einer kurzen Einleitung, dann die Unterweisung, zuletzt der blaue Kasten „Teste dich“ mit zwei Fragen und aufklappbarer Auflösung. Die Fragen nehmen andere Werte als Unterweisung und Demo.
 - Die Listings des Kurstexts (5.4 wiederholte Eingabe, 5.5 größter gemeinsamer Teiler) nennt nur der letzte Reiter. Die Lektion arbeitet mit eigenen Beispielen.
 - Auf der Seite läuft kein Go. Der Browser rechnet. Die Demos zeigen Meldungen des Compilers ohne Zeilen- und Spaltennummer.
@@ -26,7 +26,7 @@ Reiter: stand
 - Ein blauer Kasten „Was du schon kennst“ mit vier Fragen, jede mit aufklappbarer Auflösung:
   - Das Programm aus der Lektion „Rechnen mit Ganzzahlen“, das 7384 Sekunden mit `/` und `%` in Stunden, Minuten und Sekunden zerlegt und `2 3 4` und `2:03:04` ausgibt. Frage: Was müsste ein Programm können, das eine Zahl in ihre Ziffern zerlegt, wenn nicht feststeht, wie viele Ziffern sie hat? Antwort: die gleichen Anweisungen wiederholen, solange von der Zahl etwas übrig ist; `7384 % 10` ergibt 4, `7384 / 10` ergibt 738. Link auf den Reiter „Selbst ausprobieren“ jener Lektion.
   - `n` ist 0, Wert und Typ von `n > 0`? `false`, Typ `bool`. Link auf Schritt 2 der Lektion „Wahrheitswerte“.
-  - `k := 5`, `k -= 2`, `k--`, Wert von `k`? 2. Link auf die Lektion „Zuweisungen“.
+  - `k := 5`, `k -= 2`, `k--`, Wert von `k`? 2. Link auf die Lektion „Zuweisungen in Go“.
   - Wie oft führt eine if-Anweisung ihren Block höchstens aus, wie oft eine switch-Anweisung einen case-Abschnitt? Beide höchstens einmal, wiederholen kann keine. Links auf die Lektionen „Die if-Anweisung“ und „Die switch-Anweisung“.
 
 ### Handgriffe
@@ -208,7 +208,7 @@ Reiter: ausprobieren
   - „Sekunden zerlegen“: `rest := 7384`, im Rumpf `fmt.Println(rest % 60)` und `rest /= 60`. Ausgabe `4`, `3`, `2`.
   - „Neu deklariert“: wie die Ziffernsumme, aber mit `summe := summe + zahl % 10` im Rumpf. Go übersetzt das Programm nicht und meldet in Zeile 9: `declared and not used: summe`.
 - Im Editorlotsen lässt sich das Programm ändern und ausführen. Auf GitHub Pages zeigt der Kasten das Programm und die festgehaltene Ausgabe, dazu die Knöpfe „Diese Lektion im Editorlotsen öffnen“ und „Dieses Programm kopieren“.
-- Unter „Nächste Schritte“ stehen: die nächste Lektion „Die for-Anweisung mit for-Klausel“, die ältere Lektion „for-Anweisung mit Bedingung in Go“ als Vertiefung (mit der wiederholten Eingabe von der Tastatur), die Lektion „Größter gemeinsamer Teiler“ und das Quiz „for-Anweisung mit Bedingung“.
+- Unter „Nächste Schritte“ stehen: die nächste Lektion „Die for-Anweisung mit for-Klausel“, als Vertiefung die Lektion „Größter gemeinsamer Teiler“ und das Quiz „for-Anweisung mit Bedingung“.
 
 ### Handgriffe
 

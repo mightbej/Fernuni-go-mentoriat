@@ -198,7 +198,7 @@ Reiter: ausprobieren
   - „Zählen bis zum Überlauf“: `var a int8 = 125`, Ausgabe 125, 126, 127, `Überlauf: 127 + 1 ergibt -128`. Es greift das Programm aus der Lektion zu den Ganzzahlen wieder auf.
   - „break ohne Schleife“: Go meldet `.\main.go:11:3: break is not in a loop, switch, or select`.
 - Im Editorlotsen lässt sich das Programm ändern und ausführen. Auf GitHub Pages zeigt der Kasten das Programm und die festgehaltene Ausgabe, dazu die Knöpfe „Diese Lektion im Editorlotsen öffnen“ und „Dieses Programm kopieren“.
-- Unter „Nächste Schritte“ stehen: die Programmierübung Zahlenraten als Übung zu Kapitel 5, die ältere Lektion „break-Anweisung in Go“ als Vertiefung und das Quiz „Die break-Anweisung“.
+- Unter „Nächste Schritte“ stehen: die Programmierübung Zahlenraten als Übung zu Kapitel 5 und das Quiz „Die break-Anweisung“.
 
 ### Handgriffe
 

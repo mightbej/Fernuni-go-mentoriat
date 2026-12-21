@@ -18,7 +18,7 @@ Reiter: worum
 ### Aufbau der Darstellung
 
 - Zu sehen ist eine Karte mit Text und einem Bild des Rechners. Eine Demo gibt es hier nicht.
-- Eine Liste ordnet drei Abschnitte des Kurstexts je einem Werk des Rechners zu: Abschnitt 2.1 dem Steuerwerk, Abschnitt 2.2 dem Speicherwerk, Abschnitt 2.3 dem Rechenwerk. Beim Steuerwerk steht ein Link auf die Lektion „Imperative Programmierung“. Dort ändern Verzweigung und Schleife die Reihenfolge der Anweisungen.
+- Eine Liste ordnet drei Abschnitte des Kurstexts je einem Werk des Rechners zu: Abschnitt 2.1 dem Steuerwerk, Abschnitt 2.2 dem Speicherwerk, Abschnitt 2.3 dem Rechenwerk. Beim Steuerwerk steht ein Link auf die Lektion „Wie ein Programm entsteht und läuft“. Dort ändern Verzweigung und Schleife die Reihenfolge der Anweisungen.
 - Das Bild zeigt vier Kästen. Oben stehen Steuerwerk und Rechenwerk nebeneinander in einem gestrichelten Rahmen mit der Aufschrift „Prozessor“. Darunter stehen Speicherwerk und „Ein- und Ausgabe“ nebeneinander.
 - Der Kasten „Speicherwerk“ ist gelb hervorgehoben, weil die Seite zu Abschnitt 2.2 gehört. Die Kästen lassen sich nicht anklicken.
 - Die Aufteilung in vier Werke geht auf John von Neumann zurück. Der Kurstext nennt den Namen von Neumann nicht.
@@ -28,7 +28,7 @@ Reiter: worum
 ### Handgriffe
 
 - Mit den Reitern oben oder mit „Weiter zu Schritt 1“ zu einem anderen Schritt wechseln.
-- Dem Link zum Exkurs oder dem Link zur Lektion „Imperative Programmierung“ folgen.
+- Dem Link zum Exkurs oder dem Link zur Lektion „Wie ein Programm entsteht und läuft“ folgen.
 
 ### Abschnitte des Kurstexts
 
@@ -93,14 +93,14 @@ Reiter: begriffe
 - Implizit heißt: Der Rechner nimmt die Konversion von selbst vor, sie steht nicht im Programm. Explizit heißt: Der Programmierer schreibt die Konversion ins Programm.
 - Eine Sprache, die explizite Konversionen verlangt, heißt streng typisiert. Go ist streng typisiert.
 - In Go heißt die Konversion Typkonvertierung und wird als Typname mit runden Klammern geschrieben, zum Beispiel `float64(n)`. Den Typ einer Variable passt Go nie von selbst an. In Go wäre `n + y` deshalb ein Fehler, richtig ist `float64(n) + y`.
-- Die Variablen `n` und `y` kommen in den zwei Programmzeilen oben nicht vor. Der Teil zur Konversion ist reiner Lesetext. Ausprobieren lässt sich die Konversion erst auf der Seite „Typkonvertierung“, zu der der Link am Ende des Schritts führt.
+- Die Variablen `n` und `y` kommen in den zwei Programmzeilen oben nicht vor. Der Teil zur Konversion ist reiner Lesetext. Ausprobieren lässt sich die Konversion erst auf der Seite „Typkonvertierung in Go“, zu der der Link am Ende des Schritts führt.
 - Am Ende steht eine Liste mit den Stellen, an denen Literale, Konstanten, die Konkatenation und die Konversion in Go behandelt werden.
 
 ### Handgriffe
 
 - Einen hellen Teil der zwei Programmzeilen anklicken.
-- Den Links zu den Seiten „Konstanten“ und „Typkonvertierung“ folgen. „Typkonvertierung“ ist eine eigene HTML-Seite zu Kapitel 4 und kein Reiter dieser Seite. Auf dieser Seite lässt sich kein Go-Code ausführen.
-- Zur Konversion gibt es genau einen Handgriff: dem Link zur Seite „Typkonvertierung“ folgen.
+- Den Links zu den Seiten „Konstanten in Go“ und „Typkonvertierung in Go“ folgen. „Typkonvertierung in Go“ ist eine eigene HTML-Seite zu Kapitel 4 und kein Reiter dieser Seite. Auf dieser Seite lässt sich kein Go-Code ausführen.
+- Zur Konversion gibt es genau einen Handgriff: dem Link zur Seite „Typkonvertierung in Go“ folgen.
 - Die Programmzeilen lassen sich nicht ändern. Einen Wert für `r` kann der Student nicht eingeben, die Seite rechnet die Fläche nicht aus.
 
 ### Abschnitte des Kurstexts
@@ -175,7 +175,7 @@ Reiter: speicher
 - Einen der acht Kästen anklicken. Ein Kasten mit Fragezeichen wird mit 1 beschrieben. Ein Kasten mit 1 wechselt auf 0, ein Kasten mit 0 wechselt auf 1.
 - Jede ganze Zahl von 0 bis 255 lässt sich so einstellen: erst einen der drei Werte zuweisen, dann einzelne Kästen anklicken. Beispiel: 200 ist 128 + 64 + 8, das Bitmuster ist 11001000.
 - „von vorn“: Alle acht Kästen zeigen wieder das Fragezeichen.
-- Den Links zur Seite „Variablendeklaration“, zum Exkurs „Speichern und Rechnen im Rechner“, zum Speichermodell und zum Zahlenkreis folgen.
+- Den Links zur Seite „Variablen in Go“, zum Exkurs „Speichern und Rechnen im Rechner“, zum Speichermodell und zum Zahlenkreis folgen.
 - Mehr als acht Speicherelemente zeigt die Seite nicht.
 
 ### Abschnitte des Kurstexts
@@ -199,12 +199,12 @@ Reiter: kurstext
   - 4 Eine Variable ist Speicherplatz, 2.2, Seiten 9–10; 2.4, Seite 12: Die binären Speicherelemente, das Beschreiben und das Lesen je nach Typ stammen aus Abschnitt 2.2. Die Deklaration mit Name, Typ, Speicherplatz und Anfangswert stammt aus Abschnitt 2.4. Die Variable aus acht Speicherelementen, die Werte 65, 97 und 17 und das Lesen als Zeichen sind eigene Beispiele.
 - Unter „Wo das Thema im Kurstext noch vorkommt“ stehen diese Abschnitte:
   - Abschnitt 3.3.3, Seiten 29–30, die erste Variable in Go: var tempC float64 in Listing 3.2, mit Typ, Null-Wert und der Konstante nullpunkt. Lektion: Das erste eigene Programm, Schritt 3.
-  - Abschnitt 3.3.5, Seiten 33–35, Zuweisung: Go schreibt die Zuweisung mit =. Lektion: Zuweisungen in Go: Überblick, Schritt 1.
-  - Abschnitt 4.3.1, Seiten 59–61, Literale: Wie Go ganze Zahlen als Literale schreibt. Lektion: Zahlensysteme in Go, Schritt 2.
+  - Abschnitt 3.3.5, Seiten 33–35, Zuweisung: Go schreibt die Zuweisung mit =. Lektion: Zuweisungen in Go, Schritt 1.
+  - Abschnitt 4.3.1, Seiten 59–61, Literale: Wie Go ganze Zahlen als Literale schreibt. Lektion: Bytes und Zeichen, Schritt 2.
   - Abschnitt 4.3.4, Seite 63, Ganzzahl-Typen: Wie viele Bit ein Typ von Go belegt. Lektion: Speichermodell.
   - Abschnitt 4.6.2.2, Seiten 107–108, Konkatenation: Go hängt zwei Strings mit + aneinander. Lektion: Strings in Go, Schritt 4.
-  - Abschnitt 4.7, Seiten 109–111, Konversion: In Go heißt sie Typkonvertierung. Lektion: Typkonvertierung.
-  - Abschnitt 5.1, Seiten 113–123, Deklaration: Lektion: Variablendeklaration in Go.
+  - Abschnitt 4.7, Seiten 109–111, Konversion: In Go heißt sie Typkonvertierung. Lektion: Typkonvertierung in Go.
+  - Abschnitt 5.1, Seiten 113–123, Deklaration: Lektion: Variablen in Go.
   - Abschnitt 5.2, Seiten 124–126, Konstanten: Lektion: Konstanten in Go.
   - Kapitel 6, Seiten 151–162, Vektor: In Go heißt er Array. Lektion: Arrays in Go.
   - Kapitel 8, Seiten 195–214, Datenverbund: In Go heißt er Verbund, der Typ ist struct. Der Verbund im Verbund wird in Abschnitt 8.3 behandelt. Lektionen: Verbund in Go und Hierarchische Verbünde.

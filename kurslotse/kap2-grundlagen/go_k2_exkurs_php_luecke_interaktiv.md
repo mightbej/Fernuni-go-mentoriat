@@ -22,7 +22,7 @@ Reiter: worum
 - Der Text sagt, dass Moodle am 21. und 22. Oktober 2026 von außen nicht erreichbar war und dass der Fehler in einem Programm steckte, das Moodle zum Laufen braucht.
 - Eine Liste nennt die zwei Wege aus Abschnitt 2.7: mit Compiler wird vorher in Maschinensprache übersetzt, mit Interpreter liest ein weiteres Programm Befehl für Befehl und bildet die Wirkung nach.
 - Unter „Was PHP ist“: PHP ist wie Go eine imperative Sprache nach Abschnitt 2.1, entwickelt für Websites. Ein PHP-Programm läuft auf dem Server und stellt die HTML-Seite zusammen. PHP übersetzt ein Programm zuerst in einen Zwischencode, die Opcodes, und der Interpreter führt ihn aus. Ein Link führt zur Zwischensprache in Schritt 2 der Lektion zu Abschnitt 2.7. Go wird vollständig in Maschinensprache übersetzt.
-- Eine zweite Liste nennt die drei folgenden Schritte. Ein Link führt zur Lektion „Höhere und niedrigere Programmiersprachen“.
+- Eine zweite Liste nennt die drei folgenden Schritte. Ein Link führt zur Lektion „Wie ein Programm entsteht und läuft“.
 
 ### Handgriffe
 
@@ -43,7 +43,7 @@ Reiter: geschehen
 - Zu sehen ist eine Karte mit Text. Eine Demo gibt es hier nicht.
 - Unter „Die Lage am 21. und 22. Oktober 2026“ steht eine Liste: In Japan schalteten die Banken MUFG und Mizuho, ANA und JR West Teile ihrer Websites ab, die Premierministerin forderte die Betreiber auf, ihre Websites zu prüfen und Dienste notfalls auszusetzen. In Europa gingen Websites von Behörden in Frankreich, Dänemark, Finnland und den Niederlanden vom Netz. Die Universitäten Wien und Freiburg schalteten ab, an der FernUniversität war Moodle zwei Tage nicht erreichbar.
 - Unter „Die Lücke“ steht zuerst: Moodle ist in PHP programmiert, ein Fehler im Interpreter von PHP betraf deshalb auch das Moodle der FernUniversität. Danach nennt der Text die vier neuen Versionen von PHP vom 21.10.2026 und sagt, dass ein Angreifer ohne Anmeldung Code auf dem Server ausführen konnte.
-- PHP ist weit verbreitet: Nach Schätzungen läuft etwa 70 Prozent aller Websites mit PHP. In der Umfrage von Stack Overflow 2026 steht es auf Platz 13, direkt vor Go auf Platz 14. Ein Link führt zur Lektion „Imperative Programmierung“, Schritt 1, mit den Balken der Umfrage.
+- PHP ist weit verbreitet: Nach Schätzungen läuft etwa 70 Prozent aller Websites mit PHP. In der Umfrage von Stack Overflow 2026 steht es auf Platz 13, direkt vor Go auf Platz 14.
 - Unter „Warum es so eilte“ nennt eine Liste zwei Gründe: die Lücke selbst, die in jeder verbreiteten Version des Interpreters steckte, und die Geschwindigkeit der Angreifer. Amazon sah einen ersten Angriffsversuch am 17.10., Cloudflare zählte zehn Stunden vor der Veröffentlichung Tausende Angriffsversuche, Cloudflare zählte nach der Veröffentlichung in 45 Minuten Zehntausende, nach zwei Stunden Hunderttausende und bis zum 22.10. Millionen Angriffsversuche. Den Betreibern blieb keine Zeit, wer nicht sofort aktualisieren konnte, nahm die Server vom Netz. Einen gelungenen Einbruch hatten die Behörden in Deutschland, den Niederlanden und Japan bis zum 22.10. nicht bestätigt.
 - Eine Liste fasst die Meldungen zusammen: Der Fehler steckte im Interpreter, der in C geschrieben ist. Er wirkte beim Annehmen einer Anfrage mit einer Datei zum Hochladen. Betroffen war jede Website auf einem Server mit einer betroffenen Version.
 - Darunter stehen die Quellen mit Links: php.net, die Sicherheitsmeldungen GHSA-w8hw-w9fx-j79w und GHSA-6wmf-4rv5-p3rp, Japan Times, ABC7, IBTimes, Amazon und The Next Web.
@@ -76,7 +76,7 @@ Reiter: fehler
 - Die Anfrage des Angreifers hat fünf Schritte: der Angreifer schickt eine Anfrage ohne Anmeldung mit einer Datei zum Hochladen, der Webserver nimmt sie an, der Interpreter liest beim Verarbeiten Speicherplatz, dessen Inhalt der Angreifer bestimmt hat, und führt dadurch Code des Angreifers aus, der Code läuft mit den Rechten des Webservers und Moodle hat keine Zeile ausgeführt. Im fünften Schritt steht, was der Code mit diesen Rechten kann: die Konfigurationsdatei von Moodle mit dem Passwort der Datenbank lesen, eine eigene PHP-Datei als Hintertür ablegen, ein Programm herunterladen und starten. Daher der Name PHP2Shell, von PHP zu einer Kommandozeile auf dem Server. Der Code hat die Rechte des Webservers, keine weitergehenden.
 - Unter der Demo steht „Warum der Angriff so gefährlich war“: Der Code läuft mit den Rechten des Webservers und darf alles, was Moodle darf. Eine Liste nennt zwei Beispiele: die Konfigurationsdatei von Moodle mit dem Passwort der Datenbank lesen und damit an alle Daten von Moodle kommen, etwa Namen, E-Mail-Adressen und Beiträge in den Foren; Programme herunterladen, ablegen und starten, etwa eine Hintertür.
 - Unter „Was im Speicher schiefging“ steht in zwei Absätzen: Jede Variable belegt Speicherplatz im Hauptspeicher, Link auf „Variablen, Typen und Speicher“, Schritt 4. Der Interpreter ist in C geschrieben, reserviert Speicherplatz für eine Anfrage und gibt ihn danach frei. Er las Speicherplatz, in den er noch keinen neuen Wert geschrieben hatte, und benutzte freigegebenen Speicherplatz weiter. In beiden Fällen stand dort, was der Angreifer mit seinen Anfragen hineingebracht hatte. Wie der Angreifer das im Einzelnen erreicht, steht auf der Seite nicht.
-- Unter „Was Go hier anders macht“ steht eine Liste: Null-Wert, jede Variable bekommt in Go sofort einen Wert, Speicherplatz mit altem Inhalt liest ein Go-Programm nicht, in C gibt es Variablen ohne Anfangswert (Sprachvergleich 5.1, Seite 115, Link auf „Variablendeklaration in Go“, Schritt 1). Garbage-Collector, er gibt Speicherplatz erst frei, wenn keine Variable ihn mehr benutzt (Abschnitt 5.1, Seite 113).
+- Unter „Was Go hier anders macht“ steht eine Liste: Null-Wert, jede Variable bekommt in Go sofort einen Wert, Speicherplatz mit altem Inhalt liest ein Go-Programm nicht, in C gibt es Variablen ohne Anfangswert (Sprachvergleich 5.1, Seite 115, Link auf „Variablen in Go“, Schritt 1). Garbage-Collector, er gibt Speicherplatz erst frei, wenn keine Variable ihn mehr benutzt (Abschnitt 5.1, Seite 113).
 - Darunter steht, dass Abschnitt 7.4.4 den umgekehrten Fehler behandelt, Speicher, der nie freigegeben wird, mit Link auf „Zeiger als Rückgabe, Lebenszeit und new“, Schritt 2. Abschnitt 7.4.4 erklärt den Fehler im Interpreter nicht.
 
 ### Handgriffe
@@ -110,7 +110,7 @@ Reiter: reparatur
 - Darunter steht, dass der Student in Abschnitt 3.2 sein erstes Go-Programm mit `go run` übersetzt.
 - Am Ende des Schritts steht „Nächste Schritte“:
   - Nächste Lektion: In Kapitel 3 schreibst und übersetzt du dein erstes Go-Programm. Dazu gibt es die Lektion „Das erste eigene Programm“ (kap3-einfuehrung/go_k3_erstes_programm_interaktiv.html).
-  - Zum Nachlesen: Beide Wege, mit Compiler und mit Interpreter, zeigt Schritt 2 der Lektion „Höhere und niedrigere Programmiersprachen“.
+  - Zum Nachlesen: Beide Wege, mit Compiler und mit Interpreter, zeigt Schritt 3 der Lektion „Wie ein Programm entsteht und läuft“.
 
 ### Handgriffe
 
@@ -135,7 +135,7 @@ Reiter: kurstext
   - 1 Was geschah: kein Abschnitt. Die Angaben stammen aus den Meldungen des PHP-Projekts, von Amazon und aus der Presse.
   - 2 Wo der Fehler steckte, 2.2, Seiten 8–10, 2.7, Seite 18, 5.1, Seiten 113 und 115, und 7.4.4, Seiten 182–183: Dass der Interpreter ein weiteres Programm ist, steht in Abschnitt 2.7. Null-Wert, Garbage-Collector und der Vergleich mit C stehen in Abschnitt 5.1. Webserver, Anfrage und Anmeldung ergänzt der Exkurs. Abschnitt 7.4.4 behandelt den umgekehrten Fehler.
   - 3 Wie der Fehler behoben wird, 2.7, Seite 18, 3.1, Seite 21, 3.2, Seiten 22–24: Dass der Compiler Bibliotheksprogramme einbindet, wird in Abschnitt 2.7 nur erwähnt. Die Standardbibliothek steht in Abschnitt 3.1. Dass deshalb jedes Programm neu übersetzt werden muss, folgert der Exkurs daraus.
-- Unter „Wo das Thema im Kurstext noch vorkommt“ stehen die Abschnitte 2.1, 2.2, 2.7, 3.2, 5.1 und 7.4.4, mit Links auf die Lektionen „Imperative Programmierung“, „Variablen, Typen und Speicher“, „Höhere und niedrigere Programmiersprachen“, „Variablendeklaration in Go“ und „Zeiger in Go“.
+- Unter „Wo das Thema im Kurstext noch vorkommt“ stehen die Abschnitte 2.1, 2.2, 2.7, 3.2, 5.1 und 7.4.4, mit Links auf die Lektionen „Wie ein Programm entsteht und läuft“, „Variablen, Typen und Speicher“, „Wie ein Programm entsteht und läuft“, „Variablen in Go“ und „Zeiger in Go“.
 - Unter „Stand der Angaben“ steht, dass Versionsnummern, Einrichtungen und Zahlen zu den Angriffsversuchen für Oktober 2026 gelten.
 
 ### Handgriffe

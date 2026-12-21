@@ -239,7 +239,7 @@ Reiter: ausprobieren
   - „Gemischte Typen“: `var a int = 4`, `var f float64 = 0.5`, `fmt.Println(a * f)`. Go übersetzt es nicht und meldet in Zeile 8: `invalid operation: a * f (mismatched types int and float64)`. Mit `float64(a) * f` lautet die Ausgabe `2`.
 - Jedes Programm hat `package main`, `import "fmt"` und `func main` und kommt ohne `if` und ohne Schleife aus.
 - Im Editorlotsen lässt sich das Programm ändern und ausführen. Auf GitHub Pages zeigt der Kasten das Programm und die festgehaltene Ausgabe, dazu die Knöpfe „Diese Lektion im Editorlotsen öffnen“ und „Dieses Programm kopieren“.
-- Unter „Nächste Schritte“ stehen: die Lektion „Variablen in Go“ als Beginn von Kapitel 5, als Vertiefung die Lektionen „Typkonvertierung: implizite Typanpassung und explizite Typkonvertierung“ und „Konstanten in Go“ Schritt 2, die Quiz „Selbsttest: Typkonvertierung“ und „Go Quiz K4: Typkonvertierung“.
+- Unter „Nächste Schritte“ stehen: die Lektion „Variablen in Go“ als Beginn von Kapitel 5, als Vertiefung die Lektion „Konstanten in Go“, Schritt 2, die Quiz „Selbsttest: Typkonvertierung“ und „Go Quiz K4: Typkonvertierung“.
 
 ### Handgriffe
 

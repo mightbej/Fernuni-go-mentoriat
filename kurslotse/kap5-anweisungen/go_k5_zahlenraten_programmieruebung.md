@@ -25,7 +25,7 @@ Reiter: stand
 
 - Ein Satz sagt, dass die Übung die Lektionen zu Kapitel 5 in einem Programm zusammenführt. Die Zeilen der Fragen stehen jeweils im Rumpf von `main`.
 - Ein blauer Kasten „Was du schon kennst“ mit fünf Fragen, jede mit Code und aufklappbarer Auflösung:
-  - `const maxVersuche = 7`, `maxVersuche = 10`, `fmt.Println(maxVersuche)`: Go übersetzt das nicht und meldet `cannot assign to maxVersuche (neither addressable nor a map index expression)`. Einer Konstante lässt sich nichts zuweisen, man ändert die Deklaration. Link auf Schritt 4 der Lektion „Konstanten“.
+  - `const maxVersuche = 7`, `maxVersuche = 10`, `fmt.Println(maxVersuche)`: Go übersetzt das nicht und meldet `cannot assign to maxVersuche (neither addressable nor a map index expression)`. Einer Konstante lässt sich nichts zuweisen, man ändert die Deklaration. Link auf Schritt 4 der Lektion „Konstanten in Go“.
   - `tipp := 30`, `ziel := 42` und eine if-Anweisung mit `if tipp == ziel`, `else if tipp < ziel` und `else`: Ausgabe `zu klein`. Go prüft die Bedingungen von oben nach unten und führt nur den ersten Zweig aus, dessen Bedingung `true` ergibt. Link auf die Lektion „Die if-Anweisung“.
   - `punkte := 85` und `switch {` ohne switch-Ausdruck mit `case punkte >= 50:` „bestanden“, `case punkte >= 80:` „gut“, `default:` „nicht bestanden“: Ausgabe `bestanden`. Go führt den ersten case-Abschnitt aus, dessen Bedingung `true` ergibt. „gut“ kommt nie an die Reihe, die strengere Bedingung muss zuerst stehen. Link auf Schritt 3 der Lektion „Die switch-Anweisung“.
   - `versuch := 0`, `for versuch < 3 { versuch++; fmt.Println("Versuch", versuch) }`, danach `fmt.Println("Ende:", versuch)`: Der Rumpf läuft dreimal, die Ausgabe ist `Versuch 1`, `Versuch 2`, `Versuch 3`, `Ende: 3`. Link auf Schritt 2 der Lektion „for mit Bedingung“.
@@ -107,7 +107,7 @@ Reiter: daten
 ### Handgriffe
 
 - In diesem Schritt lässt sich nichts einstellen. Die Codeblöcke sind fest.
-- Den Links zu den Lektionen „Konstanten“ (Schritt 5, Aus der Praxis) und „Variablen“ (Schritt 3, Gültigkeitsbereich) folgen. Beide sind eigene HTML-Seiten.
+- Den Links zu den Lektionen „Konstanten in Go“ (Schritt 5, Aus der Praxis) und „Variablen“ (Schritt 3, Gültigkeitsbereich) folgen. Beide sind eigene HTML-Seiten.
 
 ### Abschnitte des Kurstexts
 
@@ -135,7 +135,7 @@ Reiter: raten
 ### Handgriffe
 
 - In diesem Schritt lässt sich nichts einstellen. Der Codeblock ist fest. Tipps lassen sich hier nicht eingeben.
-- Den Links folgen: Schritt 2 und Schritt 5 der Lektion „Die break-Anweisung“, dazu zur Vertiefung Schritt 2 der älteren Lektion „break-Anweisung“, die Listing 5.7 Anweisung für Anweisung ausführt. Jede ist eine eigene HTML-Seite.
+- Den Links folgen: Schritt 2 und Schritt 5 der Lektion „Die break-Anweisung“. Jede ist eine eigene HTML-Seite.
 
 ### Abschnitte des Kurstexts
 
@@ -164,7 +164,7 @@ Reiter: wertung
 ### Handgriffe
 
 - In diesem Schritt lässt sich nichts einstellen. Der Codeblock ist fest.
-- Den Links zu den Lektionen „Typkonvertierung“ (Schritt 4, Division) und „Die switch-Anweisung“ (Schritt 3, Varianten) folgen. Beide sind eigene HTML-Seiten.
+- Den Links zu den Lektionen „Typkonvertierung in Go“ (Schritt 4, Division) und „Die switch-Anweisung“ (Schritt 3, Varianten) folgen. Beide sind eigene HTML-Seiten.
 
 ### Abschnitte des Kurstexts
 
@@ -247,7 +247,7 @@ Reiter: kurstext
 
 - Zu sehen ist eine Tabelle mit vier Spalten: Stelle im Programm, was dort steht, Abschnitt im Kurstext, Lektion dazu. Sie hat zwölf Zeilen.
 - Die Zuordnung: Konstanten zu 5.2, globale Variablen zu 5.1.1 und 5.1.3, kurze Variablendeklaration zu 5.1.2, Zuweisungen zu 5.3, `if … else if … else` zu 5.5.1, `switch` zu 5.5.2, die Rateschleife zu 5.5.3.1, `for {` zu 5.5.3.2 mit dem Expertenwissen 5.16, `break` zu 5.5.3.3, `float64(…)` zu 4.7, `||` und `!` zu 4.5, `fmt.Printf` zu 4.2.
-- Die letzte Spalte verlinkt je Zeile eine Lektion des Mentoriats: „Konstanten“, „Variablen“, „Zuweisungen“, „Die if-Anweisung“, „Die switch-Anweisung“, „for mit Bedingung“, „for mit for-Klausel“, „Die break-Anweisung“ und zur Vertiefung von Listing 5.7 die ältere Lektion „break-Anweisung“, „Typkonvertierung“, „Wahrheitswerte“ und „Formatierte Ausgabe mit fmt.Printf“.
+- Die letzte Spalte verlinkt je Zeile eine Lektion des Mentoriats: „Konstanten in Go“, „Variablen“, „Zuweisungen in Go“, „Die if-Anweisung“, „Die switch-Anweisung“, „for mit Bedingung“, „for mit for-Klausel“, „Die break-Anweisung“, „Typkonvertierung in Go“, „Wahrheitswerte“ und „Formatierte Ausgabe mit fmt.Printf“.
 - Darunter steht, was über den Kurstext hinausgeht: Das Programm ist ein eigenes Beispiel des Mentoriats. Das Paket `math/rand` mit `rand.Intn` kommt im Kurstext nicht vor.
 - Am Ende steht ein Link zur Übung „Sortieren mit Bubble Sort“ in Kapitel 6.
 

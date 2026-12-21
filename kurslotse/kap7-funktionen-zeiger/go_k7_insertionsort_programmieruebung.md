@@ -20,7 +20,7 @@ Für alle Schritte gilt:
 - Die Demos in Schritt 1 und 3 stehen in zwei Spalten. Links steht das Programm in einem Kasten, der von selbst zur hervorgehobenen Zeile rollt, lange Zeilen brechen dort um. Rechts stehen die Knöpfe, darunter der Satz zum letzten Schritt, die Rahmen mit den Variablen und die Ausgabe. Ist die Seite schmal, zum Beispiel auf einem Telefon, steht das alles unter dem Programm.
 - Die Rahmen mit den Variablen sind ein Modell. Der Rechner zeichnet keine Rahmen.
 - Die Demos zeigen keine Zahl der Vergleiche. Mitgezählt wird nur im Programm „Schritt 3 mit Ausgabe jedes Einfügens“ in Schritt 4.
-- Die Lektionen, auf die die Seite verweist: „Funktionen in Go“ (Schritt 6, Übergabe eines Arrays als Kopie, Funktion `kulanz`), „Zeiger in Go“ (Schritt 3, Zeiger als Parameter, und Schritt 4, Zeiger auf ein Array), „Arrays in Go“, „for-Anweisung mit Bedingung in Go“, „Wahrheitswerte und Kurzschluss-Auswertung“, der Exkurs „Das Kopier-Problem“ und der Exkurs zur Laufzeit.
+- Die Lektionen, auf die die Seite verweist: „Funktionen in Go“ (Schritt 6, Übergabe eines Arrays als Kopie, Funktion `kulanz`), „Zeiger in Go“ (Schritt 3, Zeiger als Parameter, und Schritt 4, Zeiger auf ein Array), „Arrays in Go“, „Die for-Anweisung mit Bedingung“, „Wahrheitswerte in Go“, der Exkurs „Das Kopier-Problem“ und der Exkurs zur Laufzeit.
 - Fragt der Student nach der Lösung einer eigenen Aufgabe, zum Beispiel absteigend sortieren, bekommt er einen Hinweis auf den Weg und nicht das fertige Programm.
 - Welche Aufgaben die Klausur stellt, ist nicht bekannt. Verbindlich sind der Kurstext und Moodle der FernUniversität.
 
@@ -56,7 +56,7 @@ Reiter: worum
 
 - Der Text führt Insertion Sort mit den Spielkarten in der Hand ein und nennt in einer Liste: den sortierten Teil, das Einfügen, das Ende.
 - Fünf Reihen mit Kärtchen zeigen die fünf Werte vor dem Sortieren und nach jedem Einfügen. Grün ist der sortierte Teil, gelb das gerade eingefügte Element. Vorher: 42 7 19 88 3. Nach „7 einfügen“: 7 42 19 88 3. Nach „19 einfügen“: 7 19 42 88 3. Nach „88 einfügen“: 7 19 42 88 3. Nach „3 einfügen“: 3 7 19 42 88.
-- Der Teil „Womit das Programm auskommt“ nennt mit Links: „Arrays in Go“ und „for-Anweisung mit Bedingung in Go“, „Wahrheitswerte und Kurzschluss-Auswertung“, „Funktionen in Go“ mit Schritt 6, „Zeiger in Go“ mit Schritt 4.
+- Der Teil „Womit das Programm auskommt“ nennt mit Links: „Arrays in Go“ und „Die for-Anweisung mit Bedingung“, „Wahrheitswerte in Go“, „Funktionen in Go“ mit Schritt 6, „Zeiger in Go“ mit Schritt 4.
 - Der Teil „Die fünf Schritte“ sagt, dass in Schritt 1 bis 3 zuerst ausprobiert wird, danach der Text das Programm erklärt und „Teste dich“ es abfragt. Eine Liste nennt die Schritte 1 bis 5; Schritt 5 ist der Bezug zum Kurstext.
 - Ein gelber Kasten sagt: Die Übung verwendet nur, was der Kurs bis Abschnitt 7.4 gezeigt hat.
 
@@ -82,7 +82,7 @@ Reiter: array
 - Im Rahmen von `main` stehen `a`, `i`, `key` und `j`. Grün ist der sortierte Teil, so weit er vor dem Einfügen reichte. Gelb ist das Element am Index `j`, mit dem die innere Schleife vergleicht. Gelb ist auch der Platz, an den `key` kommt.
 - Die Ausgabe: `Vorher:  [42 7 19 88 3]` und `Nachher: [3 7 19 42 88]`.
 - Unter „Warum ein Array und zwei Schleifen“: Mit fünf einzelnen Variablen `a` bis `e` braucht jedes Einfügen eigene if-Anweisungen. Ein Codeblock zeigt den Teil für `c`: `if c < b { b, c = c, b }` und `if b < a { a, b = b, a }`. Für fünf Werte sind es zehn if-Anweisungen, für zehn Werte 45. Das ganze Programm steht in Schritt 4 unter „Fünf Variablen“. Eine Liste erklärt die äußere Schleife, die innere Schleife und das Einfügen.
-- Unter „Verschieben statt tauschen“: Das Programm verschiebt, `key` sichert den Wert. `j >= 0` muss links von `&&` stehen, mit Link auf „Wahrheitswerte und Kurzschluss-Auswertung“. Für die fünf Werte wertet das Programm achtmal `a[j] > key` aus, mit fünf Variablen waren es zehn Vergleiche.
+- Unter „Verschieben statt tauschen“: Das Programm verschiebt, `key` sichert den Wert. `j >= 0` muss links von `&&` stehen, mit Link auf „Wahrheitswerte in Go“. Für die fünf Werte wertet das Programm achtmal `a[j] > key` aus, mit fünf Variablen waren es zehn Vergleiche.
 - Unter „Was diesem Schritt fehlt“: Das Sortieren steht mitten in `main`.
 - Am Ende steht „Teste dich“ mit drei Fragen: warum die innere Schleife bei `i` gleich 3 nicht läuft (42 ist nicht größer als 88), was bei umgedrehter Bedingung passiert (Abbruch mit `index out of range [-1]`), und wie oft `a[j] > key` für `[5]int{1, 2, 3, 4, 5}` ausgewertet wird (viermal).
 

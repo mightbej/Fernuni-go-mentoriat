@@ -14,7 +14,7 @@ Für alle Schritte gilt:
 - Das Programm kommt ohne Funktionen aus. Es steht ganz in `main`.
 - Auf der Seite läuft kein Go. Die Demos stellen den Lauf im Browser nach. Ausführen und ändern lässt sich das Programm nur in Schritt 5, „Selbst ausprobieren“, wenn der Editorlotse die Lektion ausliefert.
 - Schritt 1 bis 4 enden mit einem blauen Kasten „Teste dich“ mit zwei oder drei Fragen. Unter jeder Frage steht eine aufklappbare „Auflösung“. Die Antwort ist verdeckt, bis der Student sie aufklappt. In Schritt 2 und 4 steht der Kasten hinter der Demo.
-- Die Lektionen, auf die die Seite verweist: „Arrays in Go“ zu Kapitel 6, „Die for-Anweisung mit for-Klausel“, „Die if-Anweisung“ und „Zuweisungen“ zu Kapitel 5.
+- Die Lektionen, auf die die Seite verweist: „Arrays in Go“ zu Kapitel 6, „Die for-Anweisung mit for-Klausel“, „Die if-Anweisung“ und „Zuweisungen in Go“ zu Kapitel 5.
 - Welche Aufgaben die Klausur stellt, ist nicht bekannt. Verbindlich sind der Kurstext und Moodle der FernUniversität.
 
 ## Wo wir stehen
@@ -27,7 +27,7 @@ Reiter: stand
 - Ein blauer Kasten „Was du schon kennst“ mit drei Fragen, jede mit aufklappbarer Auflösung:
   - Ein Array vom Typ `[10]int`: Das letzte Element hat den Index 9, allgemein `len(a)-1`. Link auf Schritt 2 der Lektion „Arrays in Go“.
   - `w := [4]int{3, 8, 2, 5}`, eine for-Klausel `i := 0; i < len(w); i++` addiert `w[i]` zu `summe`: Ausgabe `18`. Der Rumpf läuft viermal. Link auf Schritt 3 der Lektion „Arrays in Go“.
-  - `x, y := 4, 9`, `x, y = y, x`, `fmt.Println(x, y)`: Ausgabe `9 4`. Die Tupel-Zuweisung wertet erst beide Ausdrücke rechts aus und weist dann zu. Mit `x = y` und `y = x` hätten beide den Wert 9. Link auf Schritt 4 der Lektion „Zuweisungen“.
+  - `x, y := 4, 9`, `x, y = y, x`, `fmt.Println(x, y)`: Ausgabe `9 4`. Die Tupel-Zuweisung wertet erst beide Ausdrücke rechts aus und weist dann zu. Mit `x = y` und `y = x` hätten beide den Wert 9. Link auf Schritt 4 der Lektion „Zuweisungen in Go“.
 - Unten führt „Weiter zu „Worum es geht““ zum nächsten Reiter.
 
 ### Handgriffe
@@ -50,7 +50,7 @@ Reiter: worum
 - Zu sehen ist eine Karte mit Text. Eine Demo gibt es hier nicht.
 - Ein Codeblock zeigt das Array unsortiert und sortiert.
 - Der Teil „Die Idee von Bubble Sort“ nennt den einen Handgriff und das Bild der Luftblase: Ein großer Wert steigt Tausch für Tausch nach hinten auf.
-- Der Teil „Womit das Programm auskommt“ nennt vier Lektionen mit Links: „Arrays in Go“, „Die for-Anweisung mit for-Klausel“, „Die if-Anweisung“ und „Zuweisungen“ mit Schritt 4 zur Tupel-Zuweisung. Funktionen braucht das Programm nicht, sie kommen in Kapitel 7.
+- Der Teil „Womit das Programm auskommt“ nennt vier Lektionen mit Links: „Arrays in Go“, „Die for-Anweisung mit for-Klausel“, „Die if-Anweisung“ und „Zuweisungen in Go“ mit Schritt 4 zur Tupel-Zuweisung. Funktionen braucht das Programm nicht, sie kommen in Kapitel 7.
 - Ein Satz sagt, dass in Schritt 2 und 4 zuerst mit der Demo ausprobiert wird, danach erklärt der Text das Programm, und „Teste dich“ fragt es ab. Eine Liste sagt, was die Schritte 1 bis 6 zeigen; Schritt 6 ist der Bezug zum Kurstext.
 
 ### Handgriffe

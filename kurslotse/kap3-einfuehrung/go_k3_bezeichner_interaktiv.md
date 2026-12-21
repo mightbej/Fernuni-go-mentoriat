@@ -25,7 +25,7 @@ Reiter: worum
 - Zu sehen ist eine Karte mit Text. Eine Demo gibt es hier nicht.
 - Der Text nennt die Begriffe Programmelement, Bezeichner und Deklaration.
 - An der Zeile `var tempC float64 = 22` zeigt eine Liste drei Arten von Wörtern: `var` ist ein Schlüsselwort, `tempC` ein selbst gewählter Bezeichner, `float64` ein vorgegebener Bezeichner.
-- Unter „Was dazugehört“ stehen Links auf die Lektionen „Variablen, Typen und Speicher“, „Höhere und niedrigere Programmiersprachen“ und „Variablendeklaration in Go“.
+- Unter „Was dazugehört“ stehen Links auf die Lektionen „Variablen, Typen und Speicher“, „Wie ein Programm entsteht und läuft“ und „Variablen in Go“.
 
 ### Handgriffe
 
@@ -179,10 +179,10 @@ Reiter: kurstext
 - Schritt 5, Abschnitt 3.3.4, Seiten 30–32: Die Namen `größe`, `tempC` und `tempc` stammen aus dem Kurstext. Das Ausführen, die übrigen Programme und die Vorschläge gibt die Lektion dazu.
 - Unter „Wo das Thema im Kurstext noch vorkommt“ stehen fünf Abschnitte:
   - 2.2, Seiten 8–10, Variablen: Lektion „Variablen, Typen und Speicher“.
-  - 2.7, Seiten 17–19, Token: Lektion „Höhere und niedrigere Programmiersprachen“, Schritt 3.
+  - 2.7, Seiten 17–19, Token: Lektion „Wie ein Programm entsteht und läuft“, Schritt 4.
   - 3.1, Seite 21, Pakete: Eine Lektion gibt es nicht.
-  - 4.3.4, Seite 63, Integer-Datentypen: Lektion „Zahlenkreis“.
-  - 5.1, Seiten 113–114, Deklaration: Lektion „Variablendeklaration in Go“.
+  - 4.3.4, Seite 63, Integer-Datentypen: Lektion „Ganzzahlen: Typen, Vorzeichen, Überlauf“.
+  - 5.1, Seiten 113–114, Deklaration: Lektion „Variablen in Go“.
 
 ### Handgriffe
 

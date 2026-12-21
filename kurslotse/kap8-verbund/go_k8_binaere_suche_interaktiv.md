@@ -56,7 +56,7 @@ Reiter: stand
 - Ein blauer Kasten „Was du schon kennst“ mit drei Fragen, jede mit aufklappbarer Auflösung:
   - Wie viele Vergleiche braucht die Suche von vorn in einem Array mit zehn Elementen im schlechtesten Fall? Zehn. Link auf den Exkurs „Wie die Laufzeit mit der Datenmenge wächst“.
   - Was liefert `summeBis(3)`, und wie viele Aufrufe laufen? 6, mit vier Aufrufen. Der Codeblock zeigt `summeBis` mit `if n == 0 { return 0 }` und `return n + summeBis(n-1)`. Link auf Schritt 2 der Lektion „Rekursion“.
-  - Was vergleicht Go bei `"Koch" < "Lange"`? Byte für Byte, K hat den Wert 75, L den Wert 76, das Ergebnis ist `true`. Link auf Schritt 2 der Lektion „Logische Operatoren und Vergleiche in Go“.
+  - Was vergleicht Go bei `"Koch" < "Lange"`? Byte für Byte, K hat den Wert 75, L den Wert 76, das Ergebnis ist `true`. Link auf Schritt 2 der Lektion „Wahrheitswerte in Go“.
 
 ### Handgriffe
 

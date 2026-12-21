@@ -12,7 +12,7 @@ Für alle Schritte gilt:
 - Schritt 2, 3 und 6 zeigen denselben String `s`. Was der Student in einem dieser Schritte einstellt, steht in den anderen wieder da. Zu Beginn ist `s` der String `"Abo"`.
 - Der Typ `rune` ist ein anderer Name für `int32` und steht für die Unicode-Nummer eines Zeichens. Ein Zeichen in einfachen Anführungszeichen wie `'ü'` steht für seine Nummer. Das steht so nicht im Kurstext, der Kurstext nennt `rune` nur als Nummer eines Zeichens und als Alias für `int32`.
 - Der Kurstext nennt für `fmt.Printf` die Verben `%d`, `%b`, `%o`, `%O`, `%x`, `%X`, `%f`, `%v` und `%q`. `%q` steht in Abschnitt 4.6.2 bei Strings, `%v` in Abschnitt 4.2 als Standardformat. `%s` und `%c` nennt der Kurstext nicht, `%x` nur für ganze Zahlen und mit `%#x` für einzelne Bytes eines Strings.
-- Teile eines Strings mit dem Slice-Ausdruck `s[low:high]`, den Typ `[]rune` und Schleifen zeigt diese Seite nicht. Das zeigt die Lektion „Strings: Bytes und Zeichen“.
+- Teile eines Strings mit dem Slice-Ausdruck `s[low:high]`, den Typ `[]rune` und Schleifen zeigt diese Seite nicht.
 - Auf der Seite läuft kein Go. Der Browser rechnet.
 - Welche Aufgaben die Klausur stellt, ist nicht bekannt. Verbindlich sind der Kurstext und Moodle der FernUniversität.
 
@@ -244,8 +244,8 @@ Reiter: ausprobieren
   - „Ein Zeichen ändern“: `var s string = "Hand"` und `s[0] = 'L'`. Go übersetzt das Programm nicht und meldet in Zeile 7: `cannot assign to s[0] (neither addressable nor a map index expression)`.
 - Jedes Programm hat `package main`, `import` und `func main` und kommt ohne `if`, ohne Schleife und ohne Slice aus.
 - Im Editorlotsen lässt sich das Programm ändern und ausführen. Auf GitHub Pages zeigt der Kasten das Programm und die festgehaltene Ausgabe, dazu die Knöpfe „Diese Lektion im Editorlotsen öffnen“ und „Dieses Programm kopieren“.
-- Die erste Initiale eines Namens mit Umlaut vorn lässt sich ohne Slice-Ausdruck, `[]rune` oder Typkonvertierung nicht richtig ausgeben. Das zeigen erst die Lektionen „Strings: Bytes und Zeichen“ und „Typkonvertierung“.
-- Unter „Nächste Schritte“ stehen: die nächste Lektion „Typkonvertierung“ mit Link auf ihren Schritt 5 „Zahl und Zeichen“, die Lektionen „Strings: Bytes und Zeichen“ und „Strings in Go: Literale, Verkettung und Unveränderbarkeit“ als Vertiefung und die Quiz „Quiz zum Typ string“ und „Selbsttest zu den Strings“.
+- Die erste Initiale eines Namens mit Umlaut vorn lässt sich ohne Slice-Ausdruck, `[]rune` oder Typkonvertierung nicht richtig ausgeben. Wie es geht, zeigt diese Seite nicht.
+- Unter „Nächste Schritte“ stehen: die nächste Lektion „Typkonvertierung in Go“ mit Link auf ihren Schritt 5 „Zahl und Zeichen“ und die Quiz „Quiz zum Typ string“ und „Selbsttest zu den Strings“.
 
 ### Handgriffe
 
@@ -274,7 +274,7 @@ Reiter: kurstext
   - 5 Unveränderbar: 4.6.2.2, Seiten 107–108, Expertenwissen 4.19. Die Meldung und das Programm mit `"Haus"` ergänzt die Lektion.
   - 6 Ausgabe: 4.2, Seiten 53–58, und 4.6.2, Seiten 102–105. `%s`, `%x` und `%X` für einen ganzen String ergänzt die Lektion.
   - 7 Quiz und 8 Selbst ausprobieren: eigene Beispiele.
-- Unter „Wo das Thema im Kurstext noch vorkommt“: 2.2 Zeichenketten mit der Lektion „Variablen, Typen und Speicher“, 3.2 und 3.3.7 das erste String-Literal und die erste Verkettung, Kapitel 6 für Index- und Slice-Ausdruck mit der Lektion „Strings: Bytes und Zeichen“.
+- Unter „Wo das Thema im Kurstext noch vorkommt“: 2.2 Zeichenketten mit der Lektion „Variablen, Typen und Speicher“, 3.2 und 3.3.7 das erste String-Literal und die erste Verkettung, Kapitel 6 für Index- und Slice-Ausdruck.
 
 ### Handgriffe
 

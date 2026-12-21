@@ -121,7 +121,7 @@ Reiter: ueberlauf
 - Ein Kasten darunter beschreibt die letzte Rechnung: grün umrandet, wenn das Ergebnis passt, rot bei einem Überlauf. Dann nennt er das richtige Ergebnis, den Wertebereich, die acht rechten Bits und den Wert, den der Typ daraus liest.
 - Nach der Demo unter „Arithmetischer Überlauf“: Der Text erklärt den arithmetischen Überlauf: Go behält nur die Bits des Typs und meldet nichts. Bei `int8` wird aus 127 + 1 das Bitmuster 1000 0000, also −128, aus −128 − 1 wird 127. Für `byte` mit 255 + 1 verweist die Seite auf die Lektion „Bytes und Zeichen“.
 - Der Teil „Der Zahlenkreis, ein Modell“ erklärt: Im Modell stehen die 256 Bitmuster auf einem Kreis; den Kreis gibt es im Rechner nicht. Addieren geht im Uhrzeigersinn, Subtrahieren dagegen. Die Naht liegt bei `int8` zwischen 127 und −128, bei `uint8` zwischen 255 und 0.
-- Ein Satz sagt: Ein unerwartetes Minus zeigt einen Überlauf an, ein fehlendes Minus beweist nicht, dass keiner stattfand. Link auf die Lektion „Überlauf bei Ganzzahlen“.
+- Ein Satz sagt: Ein unerwartetes Minus zeigt einen Überlauf an, ein fehlendes Minus beweist nicht, dass keiner stattfand.
 - Am Ende der blaue Kasten „Teste dich“: `int8` 120, `a = a + 10`? −126. `int8` −100, `a = a - 50`? 106.
 
 ### Handgriffe
@@ -144,7 +144,7 @@ Reiter: fallstricke
 - Vier Kästen mit je einem kurzen Programm. Die Zeilen stehen im Rumpf von `main`. Unter jedem Programm steht eine aufklappbare „Auflösung“.
 - „Eine Konstante läuft nicht über“: `var b int8 = 100 + 100`, `fmt.Println(b)`. Go übersetzt nicht: `cannot use 100 + 100 (untyped int constant 200) as int8 value in variable declaration (overflows)`. Ein Ausdruck nur aus Literalen ist konstant, der Compiler rechnet ihn aus. „overflows“ heißt hier nur, dass die Konstante nicht passt. Mit einer Variable, `var a int8 = 100` und `fmt.Println(a + 100)`, gibt das Programm ohne Meldung `-56` aus.
 - „Ein Wert, der nur positiv sein kann“: `var laenge uint = 3`, `laenge = laenge - 4`, `fmt.Println(laenge)`. Ausgabe auf einem Rechner mit 64 Bit `18446744073709551615`, also 2^64 − 1. Im Kurstext ist das Hinweis 4.7, dort mit `uint8`.
-- „Gleich groß, aber nicht derselbe Typ“: `var a int = 5`, `var b int64 = a`. Go übersetzt nicht: `cannot use a (variable of type int) as int64 value in variable declaration`. Den Wert einer Variable weist Go nur einer Variable desselben Typs zu. Link auf die Lektion „Typkonvertierung“.
+- „Gleich groß, aber nicht derselbe Typ“: `var a int = 5`, `var b int64 = a`. Go übersetzt nicht: `cannot use a (variable of type int) as int64 value in variable declaration`. Den Wert einer Variable weist Go nur einer Variable desselben Typs zu. Link auf die Lektion „Typkonvertierung in Go“.
 - „Das Negative von −128“: `var m int8 = -128`, `m = -m`, `fmt.Println(m)`. Ausgabe `-128`.
 
 ### Handgriffe
@@ -167,7 +167,7 @@ Reiter: ausgabe
 - Eine Tabelle mit den Spalten Verb, was es ausgibt, „Ausgabe für a“: `%d`, `%b`, `%08b`, `%o`, `%O`, `%x`, `%X`, `%v`. Für −9 sind die Ausgaben `-9`, `-1001`, `-0001001`, `-11`, `-0o11`, `-9`, `-9`, `-9`.
 - Ein Link führt zur Lektion „Formatierte Ausgabe mit fmt.Printf“.
 - Nach der Demo unter „Println und Printf“: Der Text erklärt: `fmt.Println` gibt eine ganze Zahl dezimal aus, eine negative mit Minus. Bei einer negativen Zahl geben die Verben der Tabelle den Betrag mit einem Minus davor aus, `%b` zeigt für −9 also `-1001` und nicht das Bitmuster 1111 0111. Bei `%08b` zählt das Minus zu den acht Stellen.
-- Der Teil „Literal und Bitmuster“: Im Quelltext schreibt man −9 binär als `-0b1001`. `0b11110111` ist 247 und passt nicht in `int8`. Das Zweierkomplement kommt im Quelltext nicht vor. Wie man das Bitmuster ausgibt, zeigt Schritt 3 der Lektion „Zweierkomplement“, dort mit `uint8(b)`; diese Seite zeigt es nicht.
+- Der Teil „Literal und Bitmuster“: Im Quelltext schreibt man −9 binär als `-0b1001`. `0b11110111` ist 247 und passt nicht in `int8`. Das Zweierkomplement kommt im Quelltext nicht vor. Wie man das Bitmuster ausgibt, zeigt diese Seite nicht.
 - Am Ende der blaue Kasten „Teste dich“: `int8` −6 mit `%b`? `-110`. `int8` −20 mit `%x`? `-14`.
 
 ### Handgriffe
@@ -222,7 +222,7 @@ Reiter: ausprobieren
   - „Plätze ohne Vorzeichen“: `var plaetze uint8 = 5`, `plaetze = plaetze - 7`, `fmt.Println(plaetze)`. Ausgabe `254`.
 - Jedes Programm hat `package main`, `import "fmt"` und `func main` und kommt ohne `if` und ohne Schleife aus.
 - Im Editorlotsen lässt sich das Programm ändern und ausführen. Auf GitHub Pages zeigt der Kasten das Programm und die festgehaltene Ausgabe, dazu die Knöpfe „Diese Lektion im Editorlotsen öffnen“ und „Dieses Programm kopieren“.
-- Unter „Nächste Schritte“ stehen: die nächste Lektion „Rechnen mit Ganzzahlen“ mit Link; als Vertiefung die Lektionen „Zahlenkreis“, „Zweierkomplement“ und „Überlauf bei Ganzzahlen“; als Exkurs die Lektion „Rechenwerk“ ab Schritt 3; die Quiz „Ganzzahl-Typen und Wertebereiche“ und „Selbsttest: Zweierkomplement“.
+- Unter „Nächste Schritte“ stehen: die nächste Lektion „Rechnen mit Ganzzahlen“ mit Link; unter „In Kapitel 5“ die Lektion „Die break-Anweisung“, in der eine Schleife die Fakultät rechnet, bis der Typ überläuft; die Quiz „Ganzzahl-Typen und Wertebereiche“ und „Selbsttest: Zweierkomplement“.
 - In Kapitel 5 rechnet eine Schleife in der Lektion „Die break-Anweisung“ die Fakultät aus, bis der Typ überläuft, und `break` hält sie dann an, mit Link.
 
 ### Handgriffe
@@ -251,7 +251,7 @@ Reiter: kurstext
   - 4 Fallstricke: 4.3.8, Seiten 78–79, und 4.3.6, Seiten 66–68. Das Negative von −128 steht nicht im Kurstext.
   - 5 Ausgabe: 4.3.2, Seiten 62–63, 4.3.5, Seite 66, 4.3.7.2.1, Seiten 72–74, 4.3.7.2.2, Seite 77 mit Expertenwissen 4.12, 4.2, Seiten 53–58. Dass `%b` eine negative Zahl als Betrag mit Minus ausgibt, steht im Expertenwissen 4.12. Dass die übrigen Verben der Tabelle es ebenso tun, ergänzt die Lektion.
   - 6 Quiz und 7 Selbst ausprobieren: 4.3.4 bis 4.3.8, eigene Beispiele.
-- Unter „Wo das Thema im Kurstext noch vorkommt“: 2.2 Speicherelemente mit der Lektion „Speichermodell“, 2.3 Wertebereich mit der Lektion „Überlauf bei Ganzzahlen“, 3.3.3 mit dem ersten Auftreten von `int`, 4.3.7.2 Bit-Operatoren mit den Lektionen „Rechenwerk“ und „Bitverschiebung“.
+- Unter „Wo das Thema im Kurstext noch vorkommt“: 2.2 Speicherelemente mit der Lektion „Speichermodell“, 3.3.3 mit dem ersten Auftreten von `int`, 4.3.7.2 Bit-Operatoren mit der Lektion „Bits verknüpfen und schieben“, Schritt 1.
 
 ### Handgriffe
 

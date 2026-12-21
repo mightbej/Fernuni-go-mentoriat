@@ -26,7 +26,7 @@ Reiter: stand
 - Ein blauer Kasten „Was du schon kennst“ mit vier Fragen, jede mit aufklappbarer Auflösung:
   - Was gibt das Programm mit `a, b := 7, 2` und `fmt.Println(b, a)` aus? `2 7`, die kurze Deklaration erzeugt beide Variablen, der erste Wert gehört zur ersten Variable. Link auf die Lektion „Variablen“, Reiter kurz. Die Frage bereitet die Tupel-Zuweisung in Schritt 4 vor.
   - Welchen Wert hat `x` nach `x := 3` und `x = x*x - 1`? 8. Link auf Schritt 4 der Lektion „Das erste eigene Programm“.
-  - Übersetzt Go `const mwst = 19` und `mwst = 7`? Nein, Meldung `cannot assign to mwst (neither addressable nor a map index expression)`. Link auf die Lektion „Konstanten“.
+  - Übersetzt Go `const mwst = 19` und `mwst = 7`? Nein, Meldung `cannot assign to mwst (neither addressable nor a map index expression)`. Link auf die Lektion „Konstanten in Go“.
   - Welche Werte haben `17 / 5` und `17 % 5`? 3 und 2. Link auf Schritt 3 der Lektion „Rechnen mit Ganzzahlen“.
 
 ### Handgriffe
@@ -180,7 +180,7 @@ Reiter: fallstricke
 - Fünf Kästen mit je einem kurzen Programm. Die Zeilen stehen im Rumpf von `main`. Unter jedem Programm steht eine aufklappbare „Auflösung“.
 - „Eine Gewohnheit aus Java“: `x := 5`, `x = x++`. Meldung `syntax error: unexpected ++ at end of statement`.
 - „Zuweisung ohne Deklaration“: `summe = 10`. Meldung `undefined: summe` für beide Zeilen. Richtig ist `summe := 10`. Link auf die Lektion „Variablen“, Reiter fallstricke, für den umgekehrten Fehler.
-- „Der Typ passt nicht“: `var preis int = 10`, `preis = preis * 1.5`. Meldung `1.5 (untyped float constant) truncated to int`. Auch `preis = 9.99` und `preis *= 1.5` übersetzt Go nicht. Link auf die Lektion „Typkonvertierung“.
+- „Der Typ passt nicht“: `var preis int = 10`, `preis = preis * 1.5`. Meldung `1.5 (untyped float constant) truncated to int`. Auch `preis = 9.99` und `preis *= 1.5` übersetzt Go nicht. Link auf die Lektion „Typkonvertierung in Go“.
 - „Eine Kette von Zuweisungen“: `x, y := 1, 2`, `x = y = 5`. Meldung `syntax error: unexpected = at end of statement`. In Go schreibt man `x, y = 5, 5`.
 - „Zu früh überschrieben“: 135 Minuten mit `minuten = minuten % 60` vor `stunden := minuten / 60`. Ausgabe `0 15` statt `2 15`. Go meldet nichts, der Fehler liegt in der Reihenfolge.
 
@@ -261,7 +261,7 @@ Reiter: ausprobieren
   - „Zinsen mit Komma“: `konto := 300`, `konto += konto * 0.02`. Go übersetzt das Programm nicht und meldet in Zeile 7: `0.02 (untyped float constant) truncated to int`.
 - Jedes Programm hat `package main`, `import "fmt"` und `func main` und kommt ohne `if` und ohne Schleife aus.
 - Im Editorlotsen lässt sich das Programm ändern und ausführen. Auf GitHub Pages zeigt der Kasten das Programm und die festgehaltene Ausgabe, dazu die Knöpfe „Diese Lektion im Editorlotsen öffnen“ und „Dieses Programm kopieren“.
-- Unter „Nächste Schritte“ stehen: die nächste Lektion „Die if-Anweisung“, die ältere Lektion „Zuweisungen in Go: Überblick“ als Vertiefung und das Quiz „Zuweisungen in Go“.
+- Unter „Nächste Schritte“ stehen: die nächste Lektion „Die if-Anweisung“ und das Quiz „Zuweisungen in Go“.
 
 ### Handgriffe
 

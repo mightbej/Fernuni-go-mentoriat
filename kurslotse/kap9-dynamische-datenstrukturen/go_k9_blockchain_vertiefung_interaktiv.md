@@ -28,7 +28,7 @@ Reiter: worum
 - Der Text sagt, was eine Blockchain ist: ein Kassenbuch, das als Kopie auf vielen Rechnern liegt, mit Einträgen in verketteten Blöcken. Bekannt wurde sie 2009 mit Bitcoin.
 - Zwei Änderungen gegenüber der verketteten Liste: Die Richtung, ein neuer Block kommt vorn an und zeigt auf den älteren. Und der Fingerabdruck, jeder Block trägt den Hashwert seines Vorgängers.
 - Ein gelber Kasten sagt, dass Blockchain und Hashfunktion nicht im Kurstext stehen.
-- Unter „Was dazugehört“ stehen Links auf die Lektionen „Verkettete Listen“, „Überlauf bei Ganzzahlen in Go“, „Rechenwerk“ für XOR, „Strings: Bytes und Zeichen“, „Funktionen in Go“ und die Programmierübung „Ein Telefonbuch als Verbund-Array“.
+- Unter „Was dazugehört“ stehen Links auf die Lektionen „Verkettete Listen“, „Ganzzahlen: Typen, Vorzeichen, Überlauf“, „Bits verknüpfen und schieben“ für XOR, „Strings in Go“, „Funktionen in Go“ und die Programmierübung „Ein Telefonbuch als Verbund-Array“.
 - Unter „Die Schritte“ steht je ein Satz zu den sechs Schritten, dazu Schritt 7, Bezug zum Kurstext. Darunter steht ein Link auf `blockchain.go`.
 - Ein Link führt zur Lektion „Vom Eisenbahnzug in den Maschinenraum von Tether“. Sie zeigt die echten Blockchains und den Vertrag des Stablecoins USDT.
 
@@ -228,8 +228,8 @@ Reiter: kurstext
   - 6 Wer darf sperren?, kein Abschnitt: Aus dem Kurstext stammt nichts. Die Funktionen und das Programm sind eigene Beispiele.
 - Unter „Wo das Thema im Kurstext noch vorkommt“ stehen diese Abschnitte:
   - Abschnitt 9.2, Seiten 229–236, verkettete Liste: Lektion: Verkettete Listen.
-  - Abschnitt 4.3.8, Seiten 78–84, Überlauf: Lektion: Überlauf bei Ganzzahlen in Go.
-  - Abschnitt 4.3.7.2.1, Seiten 72–74, bit-weise Operatoren: ^ in der Hashfunktion. Lektion: Rechenwerk.
+  - Abschnitt 4.3.8, Seiten 78–84, Überlauf: Lektion: Ganzzahlen: Typen, Vorzeichen, Überlauf.
+  - Abschnitt 4.3.7.2.1, Seiten 72–74, bit-weise Operatoren: ^ in der Hashfunktion. Lektion: Bits verknüpfen und schieben.
   - Abschnitt 7.1, Seiten 163–165, zwei Rückgabewerte: Lektion: Funktionen in Go, Schritt 4, „Mehrere Rückgaben“.
   - Ohne Abschnitt im Kurstext, Tether: Wie echtes digitales Geld mit den gleichen Bausteinen arbeitet, zeigt der Exkurs Vom Eisenbahnzug in den Maschinenraum von Tether.
 - Unter „Was über den Kurstext hinausgeht“ steht:

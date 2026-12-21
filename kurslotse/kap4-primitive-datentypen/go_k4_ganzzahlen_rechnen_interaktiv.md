@@ -211,7 +211,7 @@ Reiter: ausprobieren
   - „Null als Divisor“: `var b int = 0`, `fmt.Println(10 % b)`. Go übersetzt, das Programm bricht beim Lauf ab: `panic: runtime error: integer divide by zero`.
 - Jedes Programm hat `package main`, `import "fmt"` und `func main` und kommt ohne `if` und ohne Schleife aus.
 - Im Editorlotsen lässt sich das Programm ändern und ausführen. Auf GitHub Pages zeigt der Kasten das Programm und die festgehaltene Ausgabe, dazu die Knöpfe „Diese Lektion im Editorlotsen öffnen“ und „Dieses Programm kopieren“.
-- Unter „Nächste Schritte“ stehen: die nächste Lektion „Gleitkommazahlen“, die Lektionen „Operatoren und Ausdrücke“ und „Rechnen mit Ganzzahlen: Division und Rest in Go“ als Vertiefung, die Lektion „Rechenwerk“ als Exkurs und die Quiz „Ganzzahl-Division und Modulo“ und „Selbsttest: Operatoren und Ausdrücke“.
+- Unter „Nächste Schritte“ stehen: die nächste Lektion „Gleitkommazahlen“, unter „In Kapitel 5“ die Lektion „Die for-Anweisung mit Bedingung“, in der eine Schleife eine Zahl mit `/ 10` und `% 10` in ihre Ziffern zerlegt, und die Quiz „Ganzzahl-Division und Modulo“ und „Selbsttest: Operatoren und Ausdrücke“.
 - In Kapitel 5 zerlegt eine Schleife in der Lektion „Die for-Anweisung mit Bedingung“ eine Zahl mit `/ 10` und `% 10` in ihre Ziffern, so wie das Programm zu den Sekunden mit `/` und `%` zerlegt, mit Link.
 
 ### Handgriffe
@@ -240,7 +240,7 @@ Reiter: kurstext
   - 5 Ausgabe: 4.2.1, Seiten 54–57, 4.3.2, Seiten 62–63, 4.3.7.2.1, Seiten 72–74, 4.3.7.2.2, Seiten 75–78.
   - 6 Quiz: 4.1.2 und 4.3.7.1.
   - 7 Selbst ausprobieren: 4.3.7.1, Seiten 69–71. Die Programme sind eigene Beispiele.
-- Unter „Wo das Thema im Kurstext noch vorkommt“: 2.3 mit dem Exkurs „Speichern und Rechnen im Rechner“, 3.3.5 und 3.3.6 mit der Lektion „Das erste eigene Programm“, 4.3.8 mit der Lektion „Ganzzahlen: Typen, Vorzeichen, Überlauf“, 4.7 mit der Lektion „Typkonvertierung“.
+- Unter „Wo das Thema im Kurstext noch vorkommt“: 2.3 mit dem Exkurs „Speichern und Rechnen im Rechner“, 3.3.5 und 3.3.6 mit der Lektion „Das erste eigene Programm“, 4.3.8 mit der Lektion „Ganzzahlen: Typen, Vorzeichen, Überlauf“, 4.7 mit der Lektion „Typkonvertierung in Go“.
 
 ### Handgriffe
 

@@ -27,7 +27,7 @@ Reiter: stand
   - Welchen Wert hat `n` nach `var n int`? 0, der Null-Wert. Link auf die Lektion „Variablen“.
   - In der Lektion „Gleitkommazahlen“ legt ein Programm die Kreiszahl mit `const pi = 3.14159` fest. Was gibt `fmt.Printf("%.3f\n", pi)` aus? `3.142`, die Genauigkeit `.3` verlangt drei Nachkommastellen, die letzte wird gerundet. Link auf Schritt 8 der Lektion „Gleitkommazahlen“. Die Frage fragt nicht, was eine Konstante ist, denn das ist der Stoff dieser Lektion.
   - Warum übersetzt Go `var b int8 = 100 + 100` nicht? Der Compiler rechnet 200 beim Übersetzen aus, das passt nicht in `int8`. Link auf Schritt 4 der Lektion „Ganzzahlen: Typen, Vorzeichen, Überlauf“.
-  - Warum übersetzt Go `f * 2` mit `f` vom Typ `float64`? Go passt den Typ des Literals an. Link auf Schritt 1 der Lektion „Typkonvertierung“.
+  - Warum übersetzt Go `f * 2` mit `f` vom Typ `float64`? Go passt den Typ des Literals an. Link auf Schritt 1 der Lektion „Typkonvertierung in Go“.
 
 ### Handgriffe
 
@@ -97,7 +97,7 @@ Reiter: typ
 
 - Zuerst, gleich unter der Überschrift des Schritts, „Ausprobieren: eine Konstante, drei Verwendungen“ mit einer kurzen Einleitung. Darin stehen zwei Reihen Knöpfe. Erste Reihe „Konstante“: `const faktor = 3` und `const faktor int = 3`. Zweite Reihe „Verwendung“: „mit int8“ (`var a int8 = 5`, `x := a * faktor`), „mit float64“ (`var b float64 = 2.5`, `x := b * faktor`), „allein“ (`x := faktor`). Am Ende steht immer `fmt.Printf("%v %T\n", x, x)`.
 - Darunter Programm und Ergebniskasten wie in Schritt 1. Ohne Typangabe: `15 int8`, `7.5 float64`, `3 int`. Mit Typangabe `int`: zweimal die Meldung `mismatched types int8 and int` bzw. `float64 and int`, und allein `3 int`.
-- Nach der Demo unter „Literale als Konstanten“: Der Text erklärt: Jeder Ausdruck mit festem Wert heißt Konstante. Ein Literal ist nicht typisiert, untyped integer oder untyped float. Es nimmt den Typ an, den die Stelle verlangt, sonst den Standardtyp `int` oder `float64`. Eine benannte Konstante ohne Typangabe verhält sich wie ihr Literal, eine mit Typangabe behält den Typ. Das Verb `%T` gibt den Typ aus, mit Link auf die Lektion „Typkonvertierung“.
+- Nach der Demo unter „Literale als Konstanten“: Der Text erklärt: Jeder Ausdruck mit festem Wert heißt Konstante. Ein Literal ist nicht typisiert, untyped integer oder untyped float. Es nimmt den Typ an, den die Stelle verlangt, sonst den Standardtyp `int` oder `float64`. Eine benannte Konstante ohne Typangabe verhält sich wie ihr Literal, eine mit Typangabe behält den Typ. Das Verb `%T` gibt den Typ aus, mit Link auf die Lektion „Typkonvertierung in Go“.
 - Am Ende des Schritts steht der blaue Kasten „Teste dich“ mit zwei Fragen zu `const anzahl = 4`, `var preis float64 = 2.5`, `x := preis * anzahl`: Wert und Typ von `x`? Die Auflösung: 10 und `float64`. Und mit `const anzahl uint8 = 4`? Die Auflösung: Go übersetzt das Programm nicht, `mismatched types float64 and uint8`.
 
 ### Handgriffe
@@ -215,7 +215,7 @@ Reiter: ausprobieren
   - „Preis in Cent“: `var nettoCent int = 4990`, `var steuerCent int = nettoCent * mwstSatz`. Go übersetzt das Programm nicht und meldet in Zeile 8: `mwstSatz (untyped float constant 0.19) truncated to int`.
 - Jedes Programm hat `package main`, `import "fmt"` und `func main` und kommt ohne `if` und ohne Schleife aus.
 - Im Editorlotsen steht dort ein Editor mit „Ausführen“, das Programm lässt sich ändern und ausführen. Auf GitHub Pages zeigt der Kasten das Programm und die festgehaltene Ausgabe, dazu die Knöpfe „Diese Lektion im Editorlotsen öffnen“ und „Dieses Programm kopieren“.
-- Unter „Nächste Schritte“ stehen: die nächste Lektion „Zuweisungen“, die Vertiefung „Konstanten in Go: ein fester Wert mit Namen“ mit den Konstanten des Pakets `math` und der Suche nach der Zahl 12 an einem längeren Programm, das Quiz „Konstanten in Go“.
+- Unter „Nächste Schritte“ stehen: die nächste Lektion „Zuweisungen in Go“ und das Quiz „Konstanten in Go“.
 
 ### Handgriffe
 
@@ -243,7 +243,7 @@ Reiter: kurstext
   - 5 Aus der Praxis: 5.2, Seiten 124–125, die Gründe für eine Konstante. Die Faustregeln ergänzt die Lektion.
   - 6 Quiz: 5.2 und 4.1.2.
   - 7 Selbst ausprobieren: 5.2 und 4.2.1, Seiten 54–57.
-- Unter „Wo das Thema im Kurstext noch vorkommt“: 3.3.4 mit `iota` unter den vorgegebenen Bezeichnern, ohne Erklärung im Kurstext; 4.7 mit der Lektion „Typkonvertierung“; 5.3 mit der Lektion „Zuweisungen“.
+- Unter „Wo das Thema im Kurstext noch vorkommt“: 3.3.4 mit `iota` unter den vorgegebenen Bezeichnern, ohne Erklärung im Kurstext; 4.7 mit der Lektion „Typkonvertierung in Go“; 5.3 mit der Lektion „Zuweisungen in Go“.
 
 ### Handgriffe
 

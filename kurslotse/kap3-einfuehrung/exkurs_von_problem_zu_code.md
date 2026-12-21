@@ -192,16 +192,16 @@ Reiter: kurstext
 - Eine Tabelle hat je Anweisung des Go-Programms aus Stufe 6 eine Zeile, zusammen neun Zeilen. Die Spalten: Anweisung in Go, was sie im Spiel tut, Abschnitt im Kurstext mit gedruckten Seiten, Lektion dazu mit Link.
 - Die Zuordnung:
   - `const ( … )`: Abschnitt 5.2, Seiten 124–126, Lektion „Konstanten in Go“.
-  - `var ( … )` außerhalb von `main`: Abschnitt 5.1.3, Seiten 119–120, Lektion „Variablendeklaration in Go“, Schritt 3.
-  - `for { … }`: Abschnitt 5.5.3.2, Seiten 142–146, Expertenwissen 5.16, Lektion „for-Anweisung mit for-Klausel“, Schritt 4.
-  - `zielZahl := …`: Abschnitt 5.1.2, Seiten 116–118, Lektion „Variablendeklaration in Go“, Schritt 2.
-  - `for versuchsZaehler < MAX_VERSUCHE { … }`: Abschnitt 5.5.3.1, Seiten 138–142, Lektion „for-Anweisung mit Bedingung“.
-  - `if … else if … else`: Abschnitt 5.5.1, Seiten 129–132, Lektion „if-Anweisung in Go“.
-  - `break`: Abschnitt 5.5.3.3, Seiten 146–149, Lektion „break-Anweisung in Go“.
-  - `float64(…) / float64(…)`: Abschnitt 4.7, Seiten 109–111, Lektion „Typkonvertierung“.
-  - `switch { … }`: Abschnitt 5.5.2, Seiten 133–137, Lektion „switch-Anweisung in Go“.
+  - `var ( … )` außerhalb von `main`: Abschnitt 5.1.3, Seiten 119–120, Lektion „Variablen in Go“, Schritt 3.
+  - `for { … }`: Abschnitt 5.5.3.2, Seiten 142–146, Expertenwissen 5.16, Lektion „Die for-Anweisung mit for-Klausel“, Schritt 3.
+  - `zielZahl := …`: Abschnitt 5.1.2, Seiten 116–118, Lektion „Variablen in Go“, Schritt 2.
+  - `for versuchsZaehler < MAX_VERSUCHE { … }`: Abschnitt 5.5.3.1, Seiten 138–142, Lektion „Die for-Anweisung mit Bedingung“.
+  - `if … else if … else`: Abschnitt 5.5.1, Seiten 129–132, Lektion „Die if-Anweisung in Go“.
+  - `break`: Abschnitt 5.5.3.3, Seiten 146–149, Lektion „Die break-Anweisung in Go“.
+  - `float64(…) / float64(…)`: Abschnitt 4.7, Seiten 109–111, Lektion „Typkonvertierung in Go“.
+  - `switch { … }`: Abschnitt 5.5.2, Seiten 133–137, Lektion „Die switch-Anweisung“.
 - Unter „Was der Exkurs sonst aus dem Kurstext aufnimmt“ stehen zwei Abschnitte:
-  - Abschnitt 2.7, Seiten 17–19, Spezifikation: Sie legt fest, welche Eingaben gültig sind und welche Ausgabe zu welcher Eingabe richtig ist. Lektion „Höhere und niedrigere Programmiersprachen“, Schritt 4.
+  - Abschnitt 2.7, Seiten 17–19, Spezifikation: Sie legt fest, welche Eingaben gültig sind und welche Ausgabe zu welcher Eingabe richtig ist. Lektion „Wie ein Programm entsteht und läuft“, Schritt 5.
   - Abschnitt 8.4.1, Seiten 221–225, binäre Suche: das Halbieren aus Stufe 3. Lektion „Binäre Suche in einem Verbund-Array“.
 - Unter „Was über den Kurstext hinausgeht“ steht: Die Stufen 1 bis 5 und das Sprachmodell als Entwicklungsabteilung stehen nicht im Kurstext. Das Paket `math/rand` mit `rand.Intn` kommt im Kurstext nicht vor.
 

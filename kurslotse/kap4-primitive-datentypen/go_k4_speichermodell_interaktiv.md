@@ -149,7 +149,7 @@ Reiter: typen
 - Nach der Demo unter „Der Typ entscheidet“: Die Unterweisung sagt: Eine Zelle enthält 8 Bit. Welcher Wert gemeint ist, steht nicht in der Zelle. Erst der Typ legt fest, wie die Bits zu lesen sind.
 - Eine Liste erklärt vier Lesarten: `uint8` als ganze Zahl ohne Vorzeichen von 0 bis 255; `int8` als ganze Zahl mit Vorzeichen, das linke Bit zählt −128, der Wert reicht von −128 bis 127; als Zeichen, der Wert ist die Nummer eines Zeichens, 65 ist `A`; `bool` als Wahrheitswert, Go verwendet nur 0000 0000 für `false` und 0000 0001 für `true`.
 - Eine Tabelle zeigt 01000001 und 11111111 in den drei Lesarten `int8`, `uint8` und Zeichen. 01000001 ist 65, 65 und `A`. 11111111 ist −1, 255 und kein einzelnes Zeichen.
-- Ein gelber Kasten sagt: In einem Go-Programm legt die Deklaration den Typ einer Variable fest, und er bleibt unverändert. Nur in dieser Demo lässt er sich für eine Zelle wechseln. Am nächsten kommt dem in Go die Konvertierung, zum Beispiel `int8(u)`. Ein Link führt zur Lektion „Typkonvertierung“.
+- Ein gelber Kasten sagt: In einem Go-Programm legt die Deklaration den Typ einer Variable fest, und er bleibt unverändert. Nur in dieser Demo lässt er sich für eine Zelle wechseln. Am nächsten kommt dem in Go die Konvertierung, zum Beispiel `int8(u)`. Ein Link führt zur Lektion „Typkonvertierung in Go“.
 - Am Ende steht der blaue Kasten „Teste dich“ mit zwei Fragen:
   - Welchen Wert hat 1111 1110 als `uint8` und als `int8`? 254 und −2.
   - Das große `C` hat die Nummer 67, das Bitmuster 0100 0011. Welches Bitmuster ergibt das kleine `c`? 0110 0011, die Nummer 99. Zwischen großem und kleinem Buchstaben liegt immer 32.

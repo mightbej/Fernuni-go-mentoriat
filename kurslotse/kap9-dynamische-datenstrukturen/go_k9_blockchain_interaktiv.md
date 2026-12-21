@@ -25,7 +25,7 @@ Reiter: stand
 
 - Zu sehen ist eine Karte mit Text und ein blauer Kasten „Was du schon kennst“ mit drei Fragen. Jede hat eine aufklappbare „Auflösung“ mit einem Link zur passenden Lektion.
 - Frage 1: Eine Liste enthält 9, 14 und 18. Wohin zeigt `kopf`, und was steht im Zeiger des Elements mit der 18? Antwort: `kopf` zeigt auf das Element mit der 9, der Zeiger des letzten Elements ist `nil`. Link: „Verkettete Listen“.
-- Frage 2: `var x uint8 = 0`, dann `x = x - 1`, dann `fmt.Println(x)`. Antwort: 255. Der Wert springt an das obere Ende des Wertebereichs, Go meldet nichts. Link: „Zahlenkreis“, Schritt 5.
+- Frage 2: `var x uint8 = 0`, dann `x = x - 1`, dann `fmt.Println(x)`. Antwort: 255. Der Wert springt an das obere Ende des Wertebereichs, Go meldet nichts. Link: „Ganzzahlen: Typen, Vorzeichen, Überlauf“, Schritt 3.
 - Frage 3: Ein neues Element soll an den Anfang einer Liste. Antwort: Zuerst bekommt der Zeiger des neuen Elements den Wert von `kopf`, danach zeigt `kopf` auf das neue Element. Umgekehrt ginge die Adresse des bisher ersten Elements verloren.
 
 ### Handgriffe
@@ -47,7 +47,7 @@ Reiter: worum
 
 - Zu sehen ist eine Karte mit Text. Eine Demo gibt es hier nicht.
 - Der Text erklärt Blockchain als gemeinsames Kassenbuch auf vielen tausend Rechnern, ohne Bank, und nennt Bitcoin seit 2009. Er führt Alice, Bob, Charlie und die Coins ein.
-- Unter „Was du aus dem Kurs schon kennst“ stehen die verkettete Liste aus Abschnitt 9.2 und die vorzeichenlosen Typen aus Abschnitt 4.3.6, mit Links auf „Verkettete Listen“ und „Zahlenkreis“.
+- Unter „Was du aus dem Kurs schon kennst“ stehen die verkettete Liste aus Abschnitt 9.2 und die vorzeichenlosen Typen aus Abschnitt 4.3.6, mit Links auf „Verkettete Listen“ und „Ganzzahlen: Typen, Vorzeichen, Überlauf“.
 - Unter „Die Schritte“ steht je ein Satz zu den vier Schritten, dazu Schritt 5, Bezug zum Kurstext.
 - Unter „Wie der Exkurs vorgeht“ steht die Reihenfolge je Schritt: Ausprobieren, Erklärung, „Teste dich“.
 - Ein gelber Kasten sagt, dass das Thema nicht im Kurstext steht, und verlinkt die Vertiefung und den Exkurs „Vom Eisenbahnzug in den Maschinenraum von Tether“.
@@ -172,8 +172,8 @@ Reiter: kurstext
 - Die Fragen in „Wo wir stehen“ und „Teste dich“ sind eigene Beispiele.
 - Unter „Wo das Thema im Kurstext noch vorkommt“ stehen diese Abschnitte:
   - Abschnitt 9.2, Seiten 229–236, verkettete Liste: Lektion: Verkettete Listen.
-  - Abschnitt 4.3.6, Seiten 66–68, vorzeichenlose Typen: Lektion: Zahlenkreis.
-  - Abschnitt 4.3.8, Seiten 78–84, Überlauf: Lektion: Überlauf bei Ganzzahlen in Go.
+  - Abschnitt 4.3.6, Seiten 66–68, vorzeichenlose Typen: Lektion: Ganzzahlen: Typen, Vorzeichen, Überlauf.
+  - Abschnitt 4.3.8, Seiten 78–84, Überlauf: Lektion: Ganzzahlen: Typen, Vorzeichen, Überlauf.
   - Vertiefung: Die gleiche Kette mit Hashfunktion, Speichersicht und Sperrliste zeigt die Lektion Vertiefung: Blockchain in Go.
   - Ohne Abschnitt im Kurstext, Tether: Wie echtes digitales Geld mit den gleichen Bausteinen arbeitet, zeigt der Exkurs Vom Eisenbahnzug in den Maschinenraum von Tether.
 - Unter „Was über den Kurstext hinausgeht“ steht:

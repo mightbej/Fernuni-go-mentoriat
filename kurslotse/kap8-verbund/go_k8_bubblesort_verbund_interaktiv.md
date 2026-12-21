@@ -215,7 +215,7 @@ Reiter: kurstext
   - 3 Durchgang für Durchgang: 8.4.2, Seite 226. Der Einzelschritt mit Rahmen und Streifen ist ergänzt.
   - 4 Aufwand: 8.4.2, Seiten 225–226. Die Formel und die quadratische Laufzeit stehen im Kurstext, die Tabelle ist ergänzt.
   - 5 Selbst ausprobieren: Die Übungsaufgabe zum Abbruch steht im Kurstext, die Programme sind eigene Beispiele.
-- Unter „Wo das Thema im Kurstext noch vorkommt“ stehen: Kapitel 6 mit der Programmierübung „Sortieren mit Bubble Sort“, Abschnitt 7.3 mit der Programmierübung „Bubble Sort mit Zeigern“, Abschnitt 4.5.2 mit der Lektion „Logische Operatoren und Vergleiche in Go“, Abschnitt 8.4.1 mit der Lektion „Binäre Suche in einem Verbund-Array“ und der Exkurs „Wie die Laufzeit mit der Datenmenge wächst“.
+- Unter „Wo das Thema im Kurstext noch vorkommt“ stehen: Kapitel 6 mit der Programmierübung „Sortieren mit Bubble Sort“, Abschnitt 7.3 mit der Programmierübung „Bubble Sort mit Zeigern“, Abschnitt 4.5.2 mit der Lektion „Wahrheitswerte in Go“, Abschnitt 8.4.1 mit der Lektion „Binäre Suche in einem Verbund-Array“ und der Exkurs „Wie die Laufzeit mit der Datenmenge wächst“.
 
 ### Handgriffe
 

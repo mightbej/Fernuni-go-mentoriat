@@ -153,7 +153,7 @@ Reiter: tupel
   - `x := kleinsteUndBeste(punkte)`: Meldung des Compilers `assignment mismatch: 1 variable but kleinsteUndBeste returns 2 values`.
 - Unter den Knöpfen stehen die Zeilen von `main` mit der gelb markierten Zeile des Aufrufs, ein Feld mit Ausgabe oder Meldung und eine Erklärung. Eine Meldung des Compilers ist rot.
 - Nach der Demo unter „Zwei Rückgabe-Typen“: Die Rückgabe-Typen stehen in runden Klammern hinter der Parameterliste. Hinter `return` steht für jeden Rückgabe-Typ ein Ausdruck. Die Reihenfolge zählt.
-- Unter „Die Werte entgegennehmen“: Das ist die Tupel-Zuweisung aus der Lektion „Zuweisungen“. Für einen Wert, der nicht gebraucht wird, steht der leere Bezeichner `_`. Der Aufruf darf allein als Argument eines anderen Aufrufs stehen.
+- Unter „Die Werte entgegennehmen“: Das ist die Tupel-Zuweisung aus der Lektion „Zuweisungen in Go“. Für einen Wert, der nicht gebraucht wird, steht der leere Bezeichner `_`. Der Aufruf darf allein als Argument eines anderen Aufrufs stehen.
 - Am Ende der blaue Kasten „Teste dich“: Mit `w := [6]int{4, 8, 2, 9, 5, 7}` und `k, _ := kleinsteUndBeste(w)` gibt `fmt.Println(k)` 2 aus. `x := kleinsteUndBeste(punkte)` übersetzt Go nicht, weil die Funktion zwei Werte liefert und links nur eine Variable steht.
 - Eine weitere Meldung, die auf der Seite nicht steht: Steht der Aufruf neben einem weiteren Argument, etwa `fmt.Println("Werte:", kleinsteUndBeste(punkte))`, meldet Go `multiple-value kleinsteUndBeste(punkte) (value of type (int, int)) in single-value context`.
 
@@ -276,7 +276,7 @@ Reiter: ausprobieren
 ### Aufbau der Darstellung
 
 - Ein Absatz erklärt: „Punkte auswerten“ ruft die drei Funktionen der Lektion auf, im „Gerüst für zwei Funktionen“ fehlen zwei Funktionsrümpfe, beide Funktionen liefern vorerst 0.
-- Fünf Vorschläge: den Rumpf von `durchschnitt` schreiben (Ergebnis 19.666666666666668, mit `float64(…)`, Link auf die Lektion „Typkonvertierung“); den Rumpf von `anzahlAb` schreiben (für die Grenze 15 ist das Ergebnis 4: 18, 25, 30 und 22); in `durchschnitt` die Funktion `summe` aufrufen; in „Kulanz“ die Zuweisung weglassen (Ausgabe dann `[18 25 9 30 22 14]`); „return fehlt“ reparieren, etwa mit `return "nicht bestanden"` vor der schließenden Klammer.
+- Fünf Vorschläge: den Rumpf von `durchschnitt` schreiben (Ergebnis 19.666666666666668, mit `float64(…)`, Link auf die Lektion „Typkonvertierung in Go“); den Rumpf von `anzahlAb` schreiben (für die Grenze 15 ist das Ergebnis 4: 18, 25, 30 und 22); in `durchschnitt` die Funktion `summe` aufrufen; in „Kulanz“ die Zuweisung weglassen (Ausgabe dann `[18 25 9 30 22 14]`); „return fehlt“ reparieren, etwa mit `return "nicht bestanden"` vor der schließenden Klammer.
 - Ein Kasten mit vier Programmen zur Auswahl:
   - „Punkte auswerten“: `note`, `summe` und `kleinsteUndBeste`, in `main` die Summe, die kleinste und beste Punktzahl und eine Schleife über alle Aufgaben. Ausgabe `Summe: 118`, `Kleinste: 9 Beste: 30`, `Aufgabe 1 18 bestanden`, `Aufgabe 2 25 sehr gut`, `Aufgabe 3 9 nicht bestanden`, `Aufgabe 4 30 sehr gut`, `Aufgabe 5 22 bestanden`, `Aufgabe 6 14 nicht bestanden`.
   - „Gerüst für zwei Funktionen“: `func durchschnitt(a [6]int) float64` und `func anzahlAb(a [6]int, grenze int) int`, beide mit `return 0`. Ausgabe `Durchschnitt: 0`, `Ab 15 Punkten: 0`. Mit richtigen Rümpfen: `Durchschnitt: 19.666666666666668`, `Ab 15 Punkten: 4`.

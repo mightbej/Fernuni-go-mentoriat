@@ -111,7 +111,7 @@ Reiter: kurstext
 
 - Eine Tabelle nennt zu jedem Schritt den Abschnitt im Kurstext, was aus dem Kurstext stammt und was nicht. Die meisten Angaben der Lektion stammen aus Moodle und vom Mentor.
 - Darunter steht, wo das Thema im Kurstext noch vorkommt: Abschnitt 3.2 mit dem ersten Programm. Die Lektion dazu gibt es im Editorlotsen.
-- Ganz unten steht der Link auf die nächste Lektion, „Imperative Programmierung: Anweisungen, Blöcke und Schleifen“ zu Kapitel 2.
+- Ganz unten steht der Link auf die nächste Lektion, „Wie ein Programm entsteht und läuft“ zu Kapitel 2.
 
 ### Handgriffe
 

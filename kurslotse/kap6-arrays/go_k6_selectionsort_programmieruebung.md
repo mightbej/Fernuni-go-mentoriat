@@ -16,7 +16,7 @@ Für alle Schritte gilt:
 - Das Programm kommt ohne Funktionen aus. Es steht ganz in `main`.
 - Auf der Seite läuft kein Go. Die Demos stellen den Lauf im Browser nach. Ausführen und ändern lässt sich das Programm nur in Schritt 6, „Selbst ausprobieren“, wenn der Editorlotse die Lektion ausliefert.
 - Schritt 1 bis 5 enden mit einem blauen Kasten „Teste dich“ mit zwei oder drei Fragen. Unter jeder Frage steht eine aufklappbare „Auflösung“. Die Antwort ist verdeckt, bis der Student sie aufklappt. In Schritt 2 und 4 steht der Kasten hinter der Demo.
-- Die Lektionen, auf die die Seite verweist: „Arrays in Go“ zu Kapitel 6, „Die for-Anweisung mit for-Klausel“, „Die if-Anweisung“ und „Zuweisungen“ zu Kapitel 5.
+- Die Lektionen, auf die die Seite verweist: „Arrays in Go“ zu Kapitel 6, „Die for-Anweisung mit for-Klausel“, „Die if-Anweisung“ und „Zuweisungen in Go“ zu Kapitel 5.
 - Welche Aufgaben die Klausur stellt, ist nicht bekannt. Verbindlich sind der Kurstext und Moodle der FernUniversität.
 
 ## Wo wir stehen
@@ -29,7 +29,7 @@ Reiter: stand
 - Ein blauer Kasten „Was du schon kennst“ mit drei Fragen, jede mit aufklappbarer Auflösung:
   - Ein Array vom Typ `[10]int` hat die Indizes 0 bis 9. Das letzte Element hat den Index 9, allgemein `len(a)-1`. Link auf Schritt 2 der Lektion „Arrays in Go“.
   - `w := [5]int{6, 2, 9, 1, 4}` und `for i := 2; i < len(w); i++ { fmt.Println(i, w[i]) }`: Ausgabe `2 9`, `3 1`, `4 4`. Die Schleife beginnt beim Index 2 und lässt die Elemente mit dem Index 0 und 1 aus. Link auf Schritt 3 der Lektion „Arrays in Go“.
-  - Das gleiche Array, `w[0], w[3] = w[3], w[0]`, `fmt.Println(w)`: Ausgabe `[1 2 9 6 4]`. Die Tupel-Zuweisung tauscht die zwei Elemente in einer Anweisung. Link auf Schritt 4 der Lektion „Zuweisungen“.
+  - Das gleiche Array, `w[0], w[3] = w[3], w[0]`, `fmt.Println(w)`: Ausgabe `[1 2 9 6 4]`. Die Tupel-Zuweisung tauscht die zwei Elemente in einer Anweisung. Link auf Schritt 4 der Lektion „Zuweisungen in Go“.
 - Unten führt „Weiter zu „Worum es geht““ zum nächsten Reiter.
 
 ### Handgriffe
@@ -52,7 +52,7 @@ Reiter: worum
 - Zu sehen ist eine Karte mit Text. Eine Demo gibt es hier nicht.
 - Ein Codeblock zeigt das Array am Start und sortiert.
 - Der Text stellt die zwei Verfahren gegenüber: Bubble Sort tauscht Nachbarn sofort und braucht für die zehn Zahlen 23 Tausche. Selection Sort wählt erst aus und tauscht dann, es braucht 7 Tausche. Das englische Wort selection heißt Auswahl.
-- Der Teil „Womit das Programm auskommt“ nennt vier Lektionen mit Links: „Arrays in Go“, „Die for-Anweisung mit for-Klausel“, „Die if-Anweisung“ und „Zuweisungen“ mit Schritt 4 zur Tupel-Zuweisung. Funktionen braucht das Programm nicht, sie kommen in Kapitel 7.
+- Der Teil „Womit das Programm auskommt“ nennt vier Lektionen mit Links: „Arrays in Go“, „Die for-Anweisung mit for-Klausel“, „Die if-Anweisung“ und „Zuweisungen in Go“ mit Schritt 4 zur Tupel-Zuweisung. Funktionen braucht das Programm nicht, sie kommen in Kapitel 7.
 - Ein Satz sagt, dass in Schritt 2 und 4 zuerst mit der Demo ausprobiert wird, danach erklärt der Text das Programm, und „Teste dich“ fragt es ab. Eine Liste sagt, was die Schritte 1 bis 7 zeigen; Schritt 7 ist der Bezug zum Kurstext.
 
 ### Handgriffe

@@ -10,7 +10,7 @@ Für alle Schritte gilt:
 - Die Init-Anweisung läuft genau einmal am Anfang. Die Schleifenbedingung wird vor jedem Schleifendurchlauf geprüft, auch vor dem ersten. Die Post-Anweisung läuft nach jedem Schleifendurchlauf, also nach dem Schleifenrumpf. Die Schleifenbedingung wird deshalb einmal öfter geprüft, als der Schleifenrumpf läuft.
 - Init- und Post-Anweisung sind einfache Anweisungen. `var` ist in der Init-Anweisung nicht erlaubt, eine kurze Variablendeklaration nicht in der Post-Anweisung. Um die for-Klausel stehen keine runden Klammern.
 - Die Laufvariable entsteht in der Init-Anweisung und gilt nur in der for-Anweisung, also in der for-Klausel und im Schleifenrumpf. Hinter der Schleife gibt es sie nicht mehr.
-- Die Lektion verwendet eigene Beispiele statt Listing 5.6. Das Listing mit den Quadratzahlen nennt nur der Reiter „Bezug zum Kurstext“. Es steht ausführlich in der älteren Lektion „for-Anweisung mit for-Klausel in Go“.
+- Die Lektion verwendet eigene Beispiele statt Listing 5.6. Das Listing mit den Quadratzahlen nennt nur der Reiter „Bezug zum Kurstext“.
 - Jeder Schritt 1 bis 5 hat drei Teile: seit dem Umbau vom 2026-12-09 zuerst „Ausprobieren“ mit der Demo und einer kurzen Einleitung, dann die Unterweisung, zuletzt der blaue Kasten „Teste dich“ mit zwei Fragen und aufklappbarer Auflösung. Die Fragen nehmen andere Werte als Unterweisung und Demo.
 - Die Programme verwenden nur, was bis zu dieser Lektion eingeführt ist: Variablen, Konstanten, Zuweisungen, `if`, `switch` und beide Formen von `for`. `break` kommt erst in der nächsten Lektion. Die Schleife ohne Schleifenbedingung zeigt die Seite deshalb nur als Text, nicht als Programm.
 - Auf der Seite läuft kein Go. Der Browser rechnet. Die Demos zeigen Meldungen des Compilers ohne Zeilen- und Spaltennummer.
@@ -26,7 +26,7 @@ Reiter: stand
 - Ein Satz sagt, dass die Lektion auf drei früheren Lektionen aufbaut und der Student die vier Fragen vor dem Weitergehen beantworten soll.
 - Ein blauer Kasten „Was du schon kennst“ mit vier Fragen, jede mit aufklappbarer Auflösung:
   - Was gibt `n := 3`, `for n > 0 { fmt.Println(n); n-- }` aus? 3, 2 und 1. Link auf die Lektion „Die for-Anweisung mit Bedingung“.
-  - `k` ist 5. Welchen Wert hat `k` nach `k++` und `k -= 2`? 4. Link auf die Schritte 2 und 3 der Lektion „Zuweisungen“.
+  - `k` ist 5. Welchen Wert hat `k` nach `k++` und `k -= 2`? 4. Link auf die Schritte 2 und 3 der Lektion „Zuweisungen in Go“.
   - Was gibt `fmt.Printf("|%7.2f|\n", w)` mit `w` gleich 7.25 aus? `|   7.25|`, drei Leerzeichen links. Link auf Schritt 8 der Lektion „Gleitkommazahlen“.
   - Das Programm „Kreis“ aus der Lektion „Gleitkommazahlen“: `const pi = 3.14159`, `var r float64 = 2.5`, Fläche `pi * r * r`, Umfang `2 * pi * r`, Ausgabe mit `fmt.Println` und zweimal `fmt.Printf` mit `%8.3f`. Frage: Was müsste man für die Radien 1 bis 10 ohne Schleife tun, und was verbessert eine Schleife? Ohne Schleife zehnmal abschreiben, mit Schleife stehen die Zeilen einmal da, und der Radius zählt von 1 bis 10. Link auf den Reiter „Selbst ausprobieren“ der Lektion „Gleitkommazahlen“.
 
@@ -73,7 +73,7 @@ Reiter: form
 - Zuerst, gleich unter der Überschrift des Schritts, „Ausprobieren: die Teile finden“ mit einer kurzen Einleitung. Darin vier Knöpfe: Init-Anweisung, Schleifenbedingung, Schleifenrumpf, Post-Anweisung. Links steht das Programm mit Bedingung, rechts das mit for-Klausel, beide mit Zeilennummern. Der gewählte Teil ist in beiden gelb markiert. Ein Kasten darunter erklärt den Teil und sagt, wo er links und rechts steht.
 - Nach der Demo unter „Drei Teile“: Ein Codeblock zeigt das Schema `for Init-Anweisung; Schleifenbedingung; Post-Anweisung {` mit dem Schleifenrumpf.
 - Eine Liste erklärt die drei Teile am Beispiel `i := 1`, `i <= 5` und `i++`. „Init“ ist die Kurzform von „initial“, „Post“ bedeutet „danach“. Die Variable aus der Init-Anweisung heißt Laufvariable, manchmal Kontrollvariable.
-- Unter „Was Go an der for-Klausel verlangt“ drei Regeln mit Meldungen des Compilers: `var` in der Init-Anweisung (`syntax error: var declaration not allowed in for initializer`), kurze Variablendeklaration in der Post-Anweisung (`syntax error: cannot declare in post statement of for loop`), runde Klammern wie in Java und C (`syntax error: unexpected :=, expected )`). Ein Link führt zu Schritt 5 der Lektion „Zuweisungen“, den einfachen Anweisungen.
+- Unter „Was Go an der for-Klausel verlangt“ drei Regeln mit Meldungen des Compilers: `var` in der Init-Anweisung (`syntax error: var declaration not allowed in for initializer`), kurze Variablendeklaration in der Post-Anweisung (`syntax error: cannot declare in post statement of for loop`), runde Klammern wie in Java und C (`syntax error: unexpected :=, expected )`). Ein Link führt zu Schritt 5 der Lektion „Zuweisungen in Go“, den einfachen Anweisungen.
 - Am Ende der blaue Kasten „Teste dich“: Welche Teile hat `for k := 10; k > 0; k -= 3 {`? `k := 10`, `k > 0`, `k -= 3`, Ausgabe 10, 7, 4, 1. Übersetzt Go `for n := 0; n < 4; n += 2 {`? Ja, `n += 2` ist eine einfache Anweisung; der Rumpf läuft zweimal, für 0 und 2.
 
 ### Handgriffe
@@ -206,7 +206,7 @@ Reiter: ausprobieren
 ### Aufbau der Darstellung
 
 - Ein Absatz sagt: Das erste Programm greift das Programm „Kreis“ aus der Lektion „Gleitkommazahlen“ auf und gibt Fläche und Umfang für die Radien 1 bis 10 als Tabelle aus.
-- Ein Absatz erklärt: Die Laufvariable `r` zählt als ganze Zahl, `float64(r)` macht daraus eine Gleitkommazahl (Link auf die Lektion „Typkonvertierung“). Die Mindestbreiten in `%6d` und `%8.3f` richten die Spalten aus. Die Überschrift ist mit Leerzeichen angepasst.
+- Ein Absatz erklärt: Die Laufvariable `r` zählt als ganze Zahl, `float64(r)` macht daraus eine Gleitkommazahl (Link auf die Lektion „Typkonvertierung in Go“). Die Mindestbreiten in `%6d` und `%8.3f` richten die Spalten aus. Die Überschrift ist mit Leerzeichen angepasst.
 - Vier Vorschläge: `r` bis 100 zählen lassen und beobachten, ab welchem Radius die Spalte der Fläche verrutscht (ab 57 hat die Fläche mehr als acht Zeichen); die Tabelle rückwärts von 10 bis 1 ausgeben (`for r := 10; r >= 1; r--`); im Programm „Radien in Zehnteln“ die for-Klausel durch `radius := 0.1; radius <= 1.0; radius += 0.1` ersetzen, die Zeile `var radius float64 = float64(r) / 10` löschen und `radius` mit `%v` statt `%6.1f` ausgeben (bleibt die Zeile stehen, meldet Go `undefined: r`; sonst zehn Zeilen mit den Radien 0.1, 0.2, `0.30000000000000004`, 0.4 bis 0.7, `0.7999999999999999`, `0.8999999999999999` und `0.9999999999999999`); „Radius als int“ reparieren, etwa mit `var radius float64 = float64(r)`.
 - Ein Kasten mit vier Programmen zur Auswahl, alle mit `const pi = 3.14159` und der Überschrift `Radius   Fläche   Umfang`:
   - „Kreistabelle“: `for r := 1; r <= 10; r++`, `float64(r)`, `fmt.Printf("%6d %8.3f %8.3f\n", r, flaeche, umfang)`. Erste Zeile `     1    3.142    6.283`, letzte `    10  314.159   62.832`.
@@ -214,7 +214,7 @@ Reiter: ausprobieren
   - „Radien in Zehnteln“: `for r := 1; r <= 10; r++` und `float64(r) / 10`, Ausgabe mit `%6.1f`. Von `   0.1    0.031    0.628` bis `   1.0    3.142    6.283`.
   - „Radius als int“: `pi * r * r` mit `r` vom Typ `int`. Go übersetzt das Programm nicht und meldet in Zeile 9 `pi (untyped float constant 3.14159) truncated to int` und in Zeile 10 `2 * pi (untyped float constant 6.28318) truncated to int`.
 - Im Editorlotsen lässt sich das Programm ändern und ausführen. Auf GitHub Pages zeigt der Kasten das Programm und die festgehaltene Ausgabe, dazu die Knöpfe „Diese Lektion im Editorlotsen öffnen“ und „Dieses Programm kopieren“.
-- Unter „Nächste Schritte“ stehen: die nächste Lektion „Die break-Anweisung“, die ältere Lektion „for-Anweisung mit for-Klausel in Go“ als Vertiefung, das Quiz „for-Anweisung mit for-Klausel“ und unter „In Kapitel 6“ der Vorverweis auf die Lektion „Arrays in Go“, Schritt 3: Dort läuft der Index der for-Klausel durch die Elemente eines Arrays.
+- Unter „Nächste Schritte“ stehen: die nächste Lektion „Die break-Anweisung“, das Quiz „for-Anweisung mit for-Klausel“ und unter „In Kapitel 6“ der Vorverweis auf die Lektion „Arrays in Go“, Schritt 3: Dort läuft der Index der for-Klausel durch die Elemente eines Arrays.
 
 ### Handgriffe
 

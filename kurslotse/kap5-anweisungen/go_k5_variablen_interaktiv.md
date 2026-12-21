@@ -28,7 +28,7 @@ Reiter: stand
   - Was legt der Typ einer Variable im Modell fest? Wie viele Zellen zur Variable gehören und wie ihre Bits zu lesen sind. Link auf Schritt 1 der Lektion „Speichermodell“.
   - `var a int8 = 5`, dann `a = 17`: Was ändert die zweite Zeile im Modell? Sie schreibt 17 in die Zelle von `a`. Die Namenstabelle bleibt gleich: Nur eine Deklaration trägt eine neue Zeile ein, eine Zuweisung nicht. Link auf Schritt 1 der Lektion „Speichermodell“.
   - Welchen Typ hat `x` nach `x := 5`, welchen `r` nach `r := 2.5`? `int` und `float64`, die Standardtypen der Literale. Links auf Schritt 3 der Lektion „Das erste eigene Programm“ und Schritt 5 der Lektion „Gleitkommazahlen“.
-  - `n := 3` und `x := 1.5`: Übersetzt Go `fmt.Println(n * x)`? Nein, Go meldet `invalid operation: n * x (mismatched types int and float64)`. Link auf Schritt 1 der Lektion „Typkonvertierung“. Die Frage bereitet das Programm „Rabatt als ganze Zahl“ in Schritt 7 vor.
+  - `n := 3` und `x := 1.5`: Übersetzt Go `fmt.Println(n * x)`? Nein, Go meldet `invalid operation: n * x (mismatched types int and float64)`. Link auf Schritt 1 der Lektion „Typkonvertierung in Go“. Die Frage bereitet das Programm „Rabatt als ganze Zahl“ in Schritt 7 vor.
 
 ### Handgriffe
 
@@ -211,7 +211,7 @@ Reiter: ausprobieren
   - „Rabatt als ganze Zahl“: `rabatt := 20` bekommt den Typ `int`. Go meldet in Zeile 8 `invalid operation: preis * rabatt (mismatched types float64 and int)`.
 - Jedes Programm hat `package main`, `import "fmt"` und `func main` und kommt ohne `if` und ohne Schleife aus.
 - Im Editorlotsen lässt sich das Programm ändern und ausführen. Auf GitHub Pages zeigt der Kasten das Programm und die festgehaltene Ausgabe.
-- Unter „Nächste Schritte“: die nächste Lektion „Konstanten“, die Vertiefung „Variablendeklaration in Go“, die Lektion „Bezeichner und Schlüsselwörter in Go“, die Lektion „Funktionen in Go“ aus Kapitel 7, die im Modell einen Rahmen je Funktion mit ihren lokalen Variablen zeigt, und der „Selbsttest zur Variablendeklaration“.
+- Unter „Nächste Schritte“: die nächste Lektion „Konstanten in Go“, die Lektion „Bezeichner und Schlüsselwörter in Go“, die Lektion „Funktionen in Go“ aus Kapitel 7, die im Modell einen Rahmen je Funktion mit ihren lokalen Variablen zeigt, und der „Selbsttest zur Variablendeklaration“.
 
 ### Handgriffe
 
@@ -238,7 +238,7 @@ Reiter: kurstext
   - 4 Fallstricke: 5.1.5, Seiten 122–123, und 5.1.3, Seite 119.
   - 5 Aus der Praxis: 5.1.4, Seite 121, und Hinweis 5.4, Seite 118. Die Faustregeln stammen aus [DK15].
   - 6 Quiz und 7 Selbst ausprobieren: eigene Beispiele, dazu 4.2.1, Seiten 54–57, und 4.7, Seiten 109–111.
-- Unter „Wo das Thema im Kurstext noch vorkommt“: 2.2 mit der Lektion „Speichermodell“, 3.3.3 mit der Lektion „Das erste eigene Programm“, 3.3.4 mit der Lektion „Bezeichner und Schlüsselwörter in Go“, 5.2 mit der Lektion „Konstanten“, 7.1.2 für die Mischform.
+- Unter „Wo das Thema im Kurstext noch vorkommt“: 2.2 mit der Lektion „Speichermodell“, 3.3.3 mit der Lektion „Das erste eigene Programm“, 3.3.4 mit der Lektion „Bezeichner und Schlüsselwörter in Go“, 5.2 mit der Lektion „Konstanten in Go“, 7.1.2 für die Mischform.
 
 ### Handgriffe
 

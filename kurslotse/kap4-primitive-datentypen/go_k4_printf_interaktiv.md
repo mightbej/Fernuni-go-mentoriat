@@ -117,8 +117,6 @@ Reiter: ausprobieren
 - Läuft die Lektion nicht im Editorlotsen, zeigt der Schritt das Programm und darunter, was Go ausgegeben hat. Der Knopf „Diese Lektion im Editorlotsen öffnen“ öffnet sie im Editorlotsen. Der Stand der Demo sagt, welcher Fall gilt.
 - Vorschläge: drei Nachkommastellen mit passender Mindestbreite, ein fünfter Kreis mit dem Radius 1000, eine Überschrift über den Spalten. Beim Radius 1000 ist die Fläche 3141592.65, also zehn Zeichen mit `%.2f`. Mit `%8.2f` stehen die Punkte dann nicht mehr untereinander.
 - Der Stand der Demo sagt, welches Programm gewählt ist, ob der Student es geändert hat und was der letzte Lauf ausgegeben oder gemeldet hat. Die Programmzeilen sind das Programm im Editor.
-- Am Ende des Schritts steht „Nächste Schritte“:
-  - Nächste Lektion: „Fehlersuche: drei Go-Programme mit mehreren Fehlern“.
 
 ### Handgriffe
 

@@ -10,7 +10,7 @@ Für alle Schritte gilt:
 - Go wertet den switch-Ausdruck einmal aus und vergleicht den Wert von oben nach unten mit den case-Ausdrücken. Beim ersten Treffer führt Go den Anweisungsteil aus, danach ist die switch-Anweisung zu Ende. Passt kein case-Ausdruck, läuft der default-case. Fehlt er, tut die switch-Anweisung nichts. Go führt also höchstens einen Anweisungsteil aus.
 - Go fällt nicht in den nächsten Abschnitt durch wie C, C++ und Java. Ein `break` ist nicht nötig. Das Schlüsselwort `fallthrough` nennt die Seite nur in einem Satz, der Kurs braucht es nicht.
 - Ohne switch-Ausdruck setzt Go `true` ein. Die case-Ausdrücke sind dann Bedingungen vom Typ `bool`, und Go führt den ersten Abschnitt aus, dessen Bedingung `true` ergibt. Die Reihenfolge entscheidet.
-- Die Seite verwendet eigene Beispiele: Ampel, Medaillen, Tage eines Monats, Temperatur, Antwort als String, Note aus einer Punktzahl. Das Programm zu den Wochentagen aus dem Kurstext steht nur in der älteren Lektion „switch-Anweisung in Go“, auf die „Nächste Schritte“ als Vertiefung verweist.
+- Die Seite verwendet eigene Beispiele: Ampel, Medaillen, Tage eines Monats, Temperatur, Antwort als String, Note aus einer Punktzahl.
 - Die Programme verwenden nur, was bis hierhin eingeführt ist: Variablen, Ausgabe mit `fmt.Println`, if-Anweisung und switch-Anweisung, keine Schleifen und keine Eingabe.
 - Jeder Schritt 1 bis 5 hat drei Teile: seit dem Umbau vom 2026-12-09 zuerst „Ausprobieren“ mit der Demo und einer kurzen Einleitung, dann die Unterweisung, zuletzt der blaue Kasten „Teste dich“ mit zwei Fragen und aufklappbarer Auflösung. Die Fragen nehmen andere Werte als Unterweisung und Demo.
 - Auf der Seite läuft kein Go. Der Browser rechnet. Die Demos zeigen Meldungen des Compilers ohne Zeilen- und Spaltennummer.
@@ -213,7 +213,7 @@ Reiter: ausprobieren
   - „Reihenfolge vertauscht“: `punkte := 95`, die Bedingungen in der Reihenfolge `>= 50`, `>= 70`, `>= 80`, `>= 90`. Ausgabe `95 Punkte: ausreichend`, ein logischer Fehler ohne Meldung.
   - „Bedingung nach switch punkte“: wie „Note aus Punktzahl“, aber `switch punkte {`. Go übersetzt das Programm nicht und meldet viermal `cannot convert punkte >= 90 (untyped bool value) to type int` und entsprechend für 80, 70 und 50, in den Zeilen 9, 11, 13 und 15.
 - Im Editorlotsen lässt sich das Programm ändern und ausführen. Auf GitHub Pages zeigt der Kasten das Programm und die festgehaltene Ausgabe, dazu die Knöpfe „Diese Lektion im Editorlotsen öffnen“ und „Dieses Programm kopieren“.
-- Unter „Nächste Schritte“ stehen: die nächste Lektion „Die for-Anweisung mit Bedingung“, die ältere Lektion „switch-Anweisung in Go“ als Vertiefung (Wochentage, Funktionsaufruf als switch-Ausdruck, Durchfallen in Java) und das Quiz „switch-Anweisung“.
+- Unter „Nächste Schritte“ stehen: die nächste Lektion „Die for-Anweisung mit Bedingung“ und das Quiz „switch-Anweisung“.
 
 ### Handgriffe
 

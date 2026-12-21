@@ -161,7 +161,7 @@ Reiter: fallstricke
 - „Eine führende Null“: `var b byte = 010` und `fmt.Println(b)`. Ausgabe `8`, weil eine führende 0 eine Oktalzahl einleitet. Die Auflösung sagt: „Der Kurstext warnt ausdrücklich davor.“ Gemeint ist Hinweis 4.6.
 - „Ein Überlauf ohne Meldung“: `var b byte = 255`, `b = b + 1`, `fmt.Println(b)`. Ausgabe `0`.
 - „Eine Zahl statt eines Zeichens“: `var b byte = 'A'` und `fmt.Println(b)`. Ausgabe `65`.
-- „Über das Alphabet hinaus“: `var b byte = 'Z'` und `fmt.Printf("%c\n", b+3)`. Ausgabe `]`, weil nach Z in ASCII `[`, `\` und `]` folgen. Zurück zu A führt erst der Rest einer Division, mit Link auf die Lektion „Rechnen mit Ganzzahlen: Division und Rest“.
+- „Über das Alphabet hinaus“: `var b byte = 'Z'` und `fmt.Printf("%c\n", b+3)`. Ausgabe `]`, weil nach Z in ASCII `[`, `\` und `]` folgen. Zurück zu A führt erst der Rest einer Division, mit Link auf Schritt 3 der Lektion „Rechnen mit Ganzzahlen“.
 
 ### Handgriffe
 
@@ -234,7 +234,7 @@ Reiter: ausprobieren
   - „Zu großes Literal“: `var b byte = 256`, `fmt.Println(b)`. Go übersetzt das Programm nicht und meldet in Zeile 6: `cannot use 256 (untyped int constant) as byte value in variable declaration (overflows)`.
 - Jedes Programm hat `package main`, `import "fmt"` und `func main` und kommt ohne `if` und ohne Schleife aus.
 - Im Editorlotsen lässt sich das Programm ändern und ausführen. Auf GitHub Pages zeigt der Kasten das Programm und die festgehaltene Ausgabe, dazu die Knöpfe „Diese Lektion im Editorlotsen öffnen“ und „Dieses Programm kopieren“.
-- Unter „Nächste Schritte“ stehen: die Lektionen „Zahlenkreis“ und „Zweierkomplement“ zu Ganzzahlen mit Vorzeichen, die Lektion „Bits verknüpfen und schieben“ als Vertiefung, mit `&`, `|`, `^`, `<<` und `>>` und die Quiz „Integer-Literale und Zahlensysteme“ und „Zahlensysteme umrechnen“.
+- Unter „Nächste Schritte“ stehen: die nächste Lektion „Ganzzahlen: Typen, Vorzeichen, Überlauf“ zu Ganzzahlen mit Vorzeichen, die Lektion „Bits verknüpfen und schieben“ als Vertiefung, mit `&`, `|`, `^`, `<<` und `>>` und die Quiz „Integer-Literale und Zahlensysteme“ und „Zahlensysteme umrechnen“.
 
 ### Handgriffe
 
@@ -263,7 +263,7 @@ Reiter: kurstext
   - 6 Ausgabe, 4.3.2, Seiten 62–63, 4.3.7.2.1, Seiten 72–74, und 4.2, Seiten 53–58: `%d`, `%b`, `%o`, `%x`, `%X` und `#` stammen aus 4.3.2, `%08b` aus 4.3.7.2.1. `%c` ergänzt die Lektion.
   - 7 Quiz, 4.3.1 bis 4.3.8: Literale, Wertebereich und Überlauf stammen aus dem Kurstext. Die vier Fragen sind eigene Beispiele.
   - 8 Selbst ausprobieren: Die Meldung zu `256` entspricht der im Kurstext zu `200 + 80`. Die Programme sind eigene Beispiele.
-- Unter „Wo das Thema im Kurstext noch vorkommt“: 4.3.5 Zweierkomplement, 4.3.7.2 Bit-Operatoren mit der Vertiefung „Bits verknüpfen und schieben“ und den Lektionen „Rechenwerk“ und „Bitverschiebung“, 4.6.2 Strings als Bytes mit der Lektion „Strings: Bytes und Zeichen“.
+- Unter „Wo das Thema im Kurstext noch vorkommt“: 4.3.5 Zweierkomplement, 4.3.7.2 Bit-Operatoren mit der Vertiefung „Bits verknüpfen und schieben“, 4.6.2 Strings als Bytes mit der Lektion „Strings in Go“.
 
 ### Handgriffe
 

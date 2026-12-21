@@ -227,7 +227,7 @@ Reiter: ausprobieren
 
 ### Aufbau der Darstellung
 
-- Ein Absatz erklärt „Punkte auswerten“: Eine einzige Schleife berechnet Summe und beste Punktzahl. Für den Durchschnitt wandelt `float64(…)` Summe und Länge um (Link auf die Lektion „Typkonvertierung“), sonst ergäbe 118 / 6 ganzzahlig 19. `%.1f` gibt eine Nachkommastelle aus.
+- Ein Absatz erklärt „Punkte auswerten“: Eine einzige Schleife berechnet Summe und beste Punktzahl. Für den Durchschnitt wandelt `float64(…)` Summe und Länge um (Link auf die Lektion „Typkonvertierung in Go“), sonst ergäbe 118 / 6 ganzzahlig 19. `%.1f` gibt eine Nachkommastelle aus.
 - Vier Vorschläge: zählen, wie viele Aufgaben mindestens 15 Punkte haben (Ergebnis 4: 18, 25, 30 und 22); eine Variable `schlechteste` für die kleinste Punktzahl (Ergebnis 9); eine siebte Punktzahl ins Literal schreiben und dazu die Länge im Typ auf 7 ändern, die Schleife bleibt gleich, weil sie `range` oder `len(punkte)` benutzt; „Länge aus einer Variable“ reparieren, etwa mit `const n = 6`.
 - Ein Kasten mit vier Programmen zur Auswahl, alle mit `punkte := [6]int{18, 25, 9, 30, 22, 14}` außer dem vierten:
   - „Punkte auswerten“: `for _, v := range punkte` mit Summe und bester Punktzahl, Ausgabe `Punktzahlen: [18 25 9 30 22 14]`, `Summe: 118`, `Durchschnitt: 19.7`, `Beste Punktzahl: 30`.

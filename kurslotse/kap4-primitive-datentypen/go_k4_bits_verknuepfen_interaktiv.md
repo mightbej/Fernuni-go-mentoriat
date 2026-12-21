@@ -12,7 +12,7 @@ Für alle Schritte gilt:
 - In Go ist `^` mit zwei Operanden XOR, mit einem Operanden NOT. `^` ist keine Potenz. Dass `^` keine Potenz ist, steht nicht ausdrücklich im Kurstext.
 - Bindungsstärken nach Abschnitt 4.1: `&`, `&^`, `<<` und `>>` binden so stark wie `*` und `/`, `|` und `^` so stark wie `+` und `-`. Gleich starke Operatoren wertet Go von links aus. Deshalb ist `b &^ 1<<5` dasselbe wie `(b &^ 1) << 5`, während `b | 1<<5` dasselbe ist wie `b | (1 << 5)`.
 - Jeder Schritt 1 bis 5 hat drei Teile: seit dem Umbau vom 2026-12-09 zuerst „Ausprobieren“ mit der Demo und einer kurzen Einleitung, dann die Unterweisung, zuletzt der blaue Kasten „Teste dich“ mit zwei Fragen und aufklappbarer Auflösung. Die Fragen nehmen andere Werte als Unterweisung und Demo.
-- Über den Kurstext hinaus zeigt die Lektion die Wahrheitstafel, das Wort „Maske“ für ein Bitmuster, das Umschalten mit `^`, das Prüfen eines Bits mit `&` und `!= 0` und das Beispiel, dass `'A'` und `'a'` sich nur in Bit 5 unterscheiden. Die arithmetische Verschiebung bei Typen mit Vorzeichen zeigt die Seite nicht, sie verweist dafür auf die Lektion „Bitverschiebung“.
+- Über den Kurstext hinaus zeigt die Lektion die Wahrheitstafel, das Wort „Maske“ für ein Bitmuster, das Umschalten mit `^`, das Prüfen eines Bits mit `&` und `!= 0` und das Beispiel, dass `'A'` und `'a'` sich nur in Bit 5 unterscheiden. Die arithmetische Verschiebung bei Typen mit Vorzeichen zeigt die Seite nicht.
 - Auf der Seite läuft kein Go. Der Browser rechnet.
 - Welche Aufgaben die Klausur stellt, ist nicht bekannt. Verbindlich sind der Kurstext und Moodle der FernUniversität.
 
@@ -111,7 +111,7 @@ Reiter: schieben
 - Die Bit-Tabelle hat drei Zeilen: oben `a << n`, in der Mitte `a` mit anklickbaren Bits, unten `a >> n`. Rechts steht der Wert. Herausgefallene Bits stehen rot durchgestrichen am Rand, links neben der oberen und rechts neben der unteren Zeile. Nachgerückte Bits sind blau gestrichelt umrandet.
 - Ein grüner Kasten erklärt beide Zeilen in Sätzen, mit der Rechnung a · 2^n und a / 2^n. Passt a · 2^n nicht in ein Byte, steht dort in Rot, dass das Ergebnis übergelaufen ist.
 - Ein Codeblock zeigt `var a byte = …` und zwei Zeilen `fmt.Printf("%08b %d\n", …)` mit der Ausgabe als Kommentar.
-- Nach der Demo unter „Nach links und nach rechts“: Der Text erklärt `a << n` und `a >> n`: Links beziehungsweise rechts fallen n Bits heraus, auf der anderen Seite rücken Nullen nach. Beispiel 13: `13 << 1` ergibt 26, `13 >> 1` ergibt 6. Das Byte bleibt acht Bits breit, das Ergebnis hat den Typ von `a`, n darf nicht negativ sein. Bei `byte` heißt das Schieben nach rechts logische Verschiebung. Für Typen mit Vorzeichen verweist ein Link auf die Lektion „Bitverschiebung“.
+- Nach der Demo unter „Nach links und nach rechts“: Der Text erklärt `a << n` und `a >> n`: Links beziehungsweise rechts fallen n Bits heraus, auf der anderen Seite rücken Nullen nach. Beispiel 13: `13 << 1` ergibt 26, `13 >> 1` ergibt 6. Das Byte bleibt acht Bits breit, das Ergebnis hat den Typ von `a`, n darf nicht negativ sein. Bei `byte` heißt das Schieben nach rechts logische Verschiebung. Bei einem Typ mit Vorzeichen rückt links das Vorzeichen-Bit nach.
 - Der blaue Kasten „Teste dich“ fragt nach `b << 2` und `b >> 3` für 0010 0110 (152 und 4) und nach dem herausfallenden Bit bei `b << 1` für 1100 0001 (das Bit mit der Wertigkeit 128, Ergebnis 130).
 
 ### Handgriffe
@@ -231,7 +231,7 @@ Reiter: ausprobieren
   - „Zu weit geschoben“: `var b byte = 1 << 8`, `fmt.Println(b)`. Go übersetzt das Programm nicht und meldet in Zeile 6: `cannot use 1 << 8 (untyped int constant 256) as byte value in variable declaration (overflows)`.
 - Jedes Programm hat `package main`, `import "fmt"` und `func main` und kommt ohne `if` und ohne Schleife aus.
 - Auf GitHub Pages zeigt der Kasten das Programm und die festgehaltene Ausgabe, dazu die Knöpfe „Diese Lektion im Editorlotsen öffnen“ und „Dieses Programm kopieren“.
-- Unter „Nächste Schritte“ stehen: zurück zur Lektion „Bytes und Zeichen“, die nächste Lektion „Ganzzahlen: Typen, Vorzeichen, Überlauf“, die Lektionen „Rechenwerk“ und „Bitverschiebung“ als weitere Vertiefung und das Quiz „Selbsttest: Bitverschiebung“.
+- Unter „Nächste Schritte“ stehen: zurück zur Lektion „Bytes und Zeichen“, die nächste Lektion „Ganzzahlen: Typen, Vorzeichen, Überlauf“ und das Quiz „Selbsttest: Bitverschiebung“.
 
 ### Handgriffe
 
@@ -260,7 +260,7 @@ Reiter: kurstext
   - 5 Masken, 4.3.7.2.2, Seite 78, Expertenwissen 4.13, und 4.3.7.2.1, Seite 73: `1 << i`, `|`, das Beispiel `1<<7 | 1<<6 | 1<<1 | 1<<0`, `&^` löscht. Maske, Umschalten, Prüfen und das Beispiel mit `'A'` ergänzt die Lektion.
   - 6 Fallstricke, 4.1, Seiten 50–51, und 4.3.8: Bindungsstärke, Linksassoziativität, Überlauf ohne Meldung. Dass `^` keine Potenz ist, sagt der Kurstext nicht ausdrücklich.
   - 7 Quiz und 8 Selbst ausprobieren, 4.3.7.2.1 und 4.3.7.2.2, Seiten 72–78: eigene Beispiele.
-- Unter „Wo das Thema im Kurstext noch vorkommt“: 4.3.5 und die arithmetische Verschiebung mit der Lektion „Bitverschiebung“, 2.3 Ausdrücke und Zuweisungen, wie ein Rechner Operationen auf der binären Darstellung ausführt, mit der Lektion „Rechenwerk“ für die Addition aus Verknüpfungen.
+- Unter „Wo das Thema im Kurstext noch vorkommt“: 2.3 Ausdrücke und Zuweisungen, wie ein Rechner Operationen auf der binären Darstellung ausführt.
 
 ### Handgriffe
 
