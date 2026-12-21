@@ -57,6 +57,7 @@ Reiter: worum
 - Zwei Reihen mit Kärtchen zeigen das Array vor und nach dem ersten Aufteilen um 42. Vorher: 42 7 19 88 3 25 71 14 60 9. Nachher: 9 7 19 3 25 14 42 88 60 71. Gelb ist das Pivot, grün sind die kleineren Werte, blau die größeren.
 - Danach sind zwei kleinere Aufgaben übrig: den linken und den rechten Teil sortieren.
 - Der Teil „Womit das Programm auskommt“ nennt mit Links: „Arrays in Go“, „Funktionen in Go“ mit Schritt 4 und 6, „Zeiger in Go“ mit Schritt 4, „Rekursion in Go“.
+- Vor „Die fünf Schritte“ ein Block „Warum Quicksort?“ mit drei Punkten: schnell bei großen Arrays, Bubble Sort und Selection Sort vergleichen n · (n − 1) / 2-mal, Quicksort im Durchschnitt viel seltener, ihre Zahl wächst im Durchschnitt wie n · log n, die Kurve dazu zeigt der Exkurs zur Laufzeit; ein Verfahren aus der Praxis, das Paket `sort` von Go sortiert seit Version 1.19 mit einer Variante von Quicksort; Kapitel 7 in einem Programm, Funktionen, Zeiger und Rekursion zugleich.
 - Der Teil „Die fünf Schritte“ sagt, dass in jedem Schritt zuerst ausprobiert wird, danach der Text das Programm erklärt und „Teste dich“ es abfragt. Eine Liste nennt die Schritte 1 bis 5.
 - Ein gelber Kasten sagt: Quicksort stammt von Tony Hoare, 1959. Die Übung verwendet nur, was der Kurs bis Abschnitt 7.5 gezeigt hat.
 
@@ -211,7 +212,7 @@ Reiter: kurstext
 ### Aufbau der Darstellung
 
 - Eine Tabelle nennt zu jedem Schritt den Abschnitt im Kurstext, was daraus stammt und was nicht im Kurstext steht: 5.3 Tupel-Zuweisung, 6.1 und 6.2 Array und Durchlaufen, 7.1 und 7.2 Funktion und Wertübergabe, 7.3 und 7.4 Zeiger auf ein Array, 7.5 Rekursion.
-- Die Fragen in „Wo wir stehen“ und „Teste dich“ und alle Programme sind eigene Beispiele.
+- Die Fragen in „Wo wir stehen“ und „Teste dich“ und alle Programme sind eigene Beispiele. Unter „Warum Quicksort?“ stammt die Zahl der Vergleiche von Bubble Sort aus dem Kurstext (8.4.2, Seiten 225–226). Die übrigen Gründe ergänzt die Übung.
 - Unter „Wo das Thema im Kurstext noch vorkommt“: Abschnitt 2.6 Unterprogramme, die Türme von Hanoi in Abschnitt 7.5.4 mit Link auf Schritt 5 der Lektion „Rekursion in Go“, die binäre Suche in Abschnitt 8.4.1, Bubblesort in Abschnitt 8.4.2, je mit Lektion.
 
 ### Handgriffe

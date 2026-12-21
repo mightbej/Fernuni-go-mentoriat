@@ -50,6 +50,7 @@ Reiter: worum
 
 - Zu sehen ist eine Karte mit Text und einem festen Codeblock mit `neuerZaehler`. Eine Demo gibt es hier nicht.
 - Der Text sagt: Bisher hat `main` eine Variable deklariert und ihre Adresse übergeben. Jetzt deklariert die Funktion die Variable und liefert ihre Adresse zurück. Das sieht nach einem Fehler aus, weil es lokale Variablen am Ende des Aufrufs bisher nicht mehr gab. In Go endet aber nur der Name `z`, die Variable bleibt bestehen, solange ein Zeiger auf sie zeigt.
+- Vor „Wie die Lektion vorgeht“ ein Block „Warum ein Zeiger als Rückgabe?“ mit drei Punkten: das Anlegen an einer Stelle, für einen anderen Anfangswert ändert sich nur `z := 0`; Speicherlecks vermeiden, solange ein Zeiger auf eine Variable zeigt, gibt Go ihren Speicherplatz nicht frei; Vorbereitung auf Kapitel 9, die Elemente einer verketteten Liste sind Variablen ohne Namen, erreichbar nur über Zeiger.
 - Eine Liste nennt die fünf Schritte der Lektion.
 
 ### Handgriffe
@@ -193,7 +194,7 @@ Reiter: kurstext
 
 - Ein Absatz sagt, dass die Lektion den Abschnitten 7.4.2 bis 7.4.6 folgt und eigene Beispiele verwendet.
 - Eine Tabelle hat je Schritt eine Zeile. Die Spalten: Schritt, Abschnitt im Kurstext mit gedruckten Seiten, was aus dem Kurstext stammt, was nicht im Kurstext steht.
-  - Wo wir stehen und Worum es geht: 7.4, Seiten 173–178; 7.4.1, Seiten 178–180; 7.4.2, Seite 180.
+  - Wo wir stehen und Worum es geht: 7.4, Seiten 173–178; 7.4.1, Seiten 178–180; 7.4.2, Seite 180. Unter „Warum ein Zeiger als Rückgabe?“ stammen aus dem Kurstext das Speicherleck (7.4.4, Seiten 182–183) und dass Zeiger die Datenstrukturen in Kapitel 9 tragen (7.4.6, Seite 184). Das Anlegen an einer Stelle ergänzt die Lektion.
   - 1 Zeiger als Rückgabe: 7.4.2, Seite 180. Im Kurstext liefert `giveMeFive` einen Zeiger auf eine Variable mit dem Wert 5. Dort gibt das Programm `5 5`, `true` für `*q == *r`, `false` für `q == r` und nach `*q = *q + *r` die Werte `10 5` aus.
   - 2 Lebenszeit: 7.4.3, Seiten 181–182; 7.4.4, Seiten 182–183. Im Kurstext heißt die Funktion `neueIntVar`, und das Programm gibt die Adressen aus. Die Schleife `for i := range 10` mit `i += i` und `p = &i`, nach der `fmt.Println(*p)` 18 ausgibt, und den Hinweis auf globale Variablen lässt die Lektion aus. Im Kurstext heißt es auch: Die Variable bricht aus der Funktion aus.
   - 3 new: 7.4.5, Seiten 183–184; 7.4.6, Seite 184. Im Kurstext heißt die kurze Funktion `neueIntVarNew`.

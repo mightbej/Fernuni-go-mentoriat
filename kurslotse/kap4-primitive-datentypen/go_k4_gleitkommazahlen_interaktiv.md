@@ -50,6 +50,7 @@ Reiter: worum
 - Zu sehen ist eine Karte mit Text. Eine Demo gibt es hier nicht.
 - Der Text nennt Beispiele für Größen, die keine ganzen Zahlen sind: ein Radius von 2,5 Metern, eine Temperatur von −0,5 Grad, die Kreiszahl π. Eine Gleitkommazahl ist eine Näherung einer reellen Zahl.
 - Er nennt die Typen `float32` und `float64`, `float64` für die Praxis, und dass 0.1 + 0.2 nicht genau 0.3 ergibt.
+- Vor „Wie die Lektion vorgeht“ ein Block „Warum Gleitkommazahlen?“ mit drei Punkten: sehr große und sehr kleine Zahlen, derselbe Typ fasst `3e8` und `1e-9`, ein Ganzzahl-Typ keinen Wert zwischen 0 und 1; berechnete Werte richtig vergleichen, nicht mit `==`, sondern über den Abstand; Rechenfehler einschätzen, 1000-mal 0.1 ergibt nicht genau 100, der Fehler kann mit jeder Rechnung wachsen.
 - Unter „Wie die Lektion vorgeht“ sagt ein Satz, dass in jedem Schritt mit Demo zuerst ausprobiert wird, danach erklärt der Text, was der Student gesehen hat, und „Teste dich“ fragt es ab. Darunter nennt eine Liste die elf Schritte der Lektion, Schritt 11 ist der Bezug zum Kurstext.
 
 ### Handgriffe
@@ -303,7 +304,7 @@ Reiter: kurstext
 
 - Ein Satz sagt, dass die Lektion Abschnitt 4.4 folgt und Stoff aus anderen Abschnitten aufnimmt.
 - Eine Tabelle hat je Schritt eine Zeile. Die Spalten: Schritt, Abschnitt im Kurstext mit gedruckten Seiten, was aus dem Kurstext stammt, was nicht im Kurstext steht.
-  - Wo wir stehen und Worum es geht: 2.3, Seiten 10–11, 3.3.3, Seiten 29–30, 4.4.2, Seiten 86–87.
+  - Wo wir stehen und Worum es geht: 2.3, Seiten 10–11, 3.3.3, Seiten 29–30, 4.4.2, Seiten 86–87. Unter „Warum Gleitkommazahlen?“ stammen aus dem Kurstext: sehr große und sehr kleine Beträge (4.4.2, Seite 86), wachsende Rundungsfehler (4.4.3, Seiten 87–88) und der Vergleich über den Abstand (4.4.4, Seiten 90–91). Die Beispiele Lichtgeschwindigkeit, Nanosekunde und 1000-mal 0.1 ergänzt die Lektion.
   - 1 Literale: 4.4.1, Seiten 85–86.
   - 2 Mantisse und Exponent im Dezimalsystem: 4.4.2, Seiten 86–87. Die Beispiele 123,4 und 12345, die Demo mit vier Ziffern und die Exponenten von −6 bis 6 ergänzt die Lektion.
   - 3 Mantisse und Exponent im Binärsystem: 4.4.2, Seiten 86–87, und 4.4.3, Seiten 87–90. Das Modell mit 8 Bit, 2/3, 0,67 und der Abstand 1/256 stammen aus dem Kurstext. Der Kurstext normiert binär auf 0,1… (2/3 als 0,10101010 · 2^0, 0,67 als 0,10101011 · 2^0), die Lektion wie im Dezimalsystem und wie `float64` auf 1,… (1,0101010 · 2^−1 und 1,0101011 · 2^−1); Werte und Fehler sind gleich, der Exponent ist um 1 kleiner.
