@@ -137,7 +137,7 @@ Reiter: guthaben
 ### Aufbau der Darstellung
 
 - Oben steht ein blauer Kasten mit einer Frage und einer aufklappbaren „Auflösung“.
-- Der Text nennt Hinweis 4.7 des Kurstexts: Vorzeichenlose Typen sollen nicht für Werte verwendet werden, die nur scheinbar positiv sind. Das Beispiel dort ist `10 − 15` im Typ `uint8` mit dem Ergebnis 251. Ein Link führt zum Zahlenkreis, Schritt 3, wo der Sprung über die Null zu sehen ist.
+- Der Text nennt Hinweis 4.7 des Kurstexts: Vorzeichenlose Typen sollen nicht für Werte verwendet werden, die nur scheinbar positiv sind. Das Beispiel dort ist `10 − 15` im Typ `uint8` mit dem Ergebnis 251. Ein Link führt zum Zahlenkreis in der Lektion „Ganzzahlen: Typen, Vorzeichen, Überlauf“, Schritt 4, wo der Sprung über die Null zu sehen ist.
 - Blockchains verwenden trotzdem vorzeichenlose Typen. Verträge in Solidity für Ethereum speichern Guthaben meist im Typ `uint256`. Deshalb muss jedes Programm vor dem Abziehen prüfen.
 - Ein Codeblock zeigt die Prüfung `if betrag > sender.guthaben` vor `sender.guthaben = sender.guthaben - betrag`.
 - Die Demo: Alice hat 75 Coins im Typ `uint64`. Vier Knöpfe wählen den Betrag: 25, 75, 76 oder 100. Zwei schwarze Felder nebeneinander zeigen das Ergebnis „Ohne Prüfung“ und „Mit Prüfung“. Ein Kasten darunter erklärt das Ergebnis.

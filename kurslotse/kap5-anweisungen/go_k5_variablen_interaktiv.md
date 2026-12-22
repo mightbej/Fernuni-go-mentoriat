@@ -27,7 +27,7 @@ Reiter: stand
 - Ein blauer Kasten „Was du schon kennst“ mit vier Fragen, jede mit aufklappbarer Auflösung. Die Fragen nehmen den Stoff dieser Lektion nicht vorweg:
   - Was legt der Typ einer Variable im Modell fest? Wie viele Zellen zur Variable gehören und wie ihre Bits zu lesen sind. Link auf Schritt 1 der Lektion „Speichermodell“.
   - `var a int8 = 5`, dann `a = 17`: Was ändert die zweite Zeile im Modell? Sie schreibt 17 in die Zelle von `a`. Die Namenstabelle bleibt gleich: Nur eine Deklaration trägt eine neue Zeile ein, eine Zuweisung nicht. Link auf Schritt 1 der Lektion „Speichermodell“.
-  - Welchen Typ hat `x` nach `x := 5`, welchen `r` nach `r := 2.5`? `int` und `float64`, die Standardtypen der Literale. Links auf Schritt 3 der Lektion „Das erste eigene Programm“ und Schritt 5 der Lektion „Gleitkommazahlen“.
+  - Welchen Typ hat `x` nach `x := 5`, welchen `r` nach `r := 2.5`? `int` und `float64`, die Standardtypen der Literale. Links auf Schritt 3 der Lektion „Das erste eigene Programm“ und Schritt 7 der Lektion „Gleitkommazahlen“.
   - `n := 3` und `x := 1.5`: Übersetzt Go `fmt.Println(n * x)`? Nein, Go meldet `invalid operation: n * x (mismatched types int and float64)`. Link auf Schritt 1 der Lektion „Typkonvertierung in Go“. Die Frage bereitet das Programm „Rabatt als ganze Zahl“ in Schritt 7 vor.
 
 ### Handgriffe

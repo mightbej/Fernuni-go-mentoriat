@@ -27,7 +27,7 @@ Reiter: stand
 - Ein blauer Kasten „Was du schon kennst“ mit vier Fragen, jede mit aufklappbarer Auflösung:
   - Was gibt `n := 3`, `for n > 0 { fmt.Println(n); n-- }` aus? 3, 2 und 1. Link auf die Lektion „Die for-Anweisung mit Bedingung“.
   - `k` ist 5. Welchen Wert hat `k` nach `k++` und `k -= 2`? 4. Link auf die Schritte 2 und 3 der Lektion „Zuweisungen in Go“.
-  - Was gibt `fmt.Printf("|%7.2f|\n", w)` mit `w` gleich 7.25 aus? `|   7.25|`, drei Leerzeichen links. Link auf Schritt 8 der Lektion „Gleitkommazahlen“.
+  - Was gibt `fmt.Printf("|%7.2f|\n", w)` mit `w` gleich 7.25 aus? `|   7.25|`, drei Leerzeichen links. Link auf Schritt 10 der Lektion „Gleitkommazahlen“.
   - Das Programm „Kreis“ aus der Lektion „Gleitkommazahlen“: `const pi = 3.14159`, `var r float64 = 2.5`, Fläche `pi * r * r`, Umfang `2 * pi * r`, Ausgabe mit `fmt.Println` und zweimal `fmt.Printf` mit `%8.3f`. Frage: Was müsste man für die Radien 1 bis 10 ohne Schleife tun, und was verbessert eine Schleife? Ohne Schleife zehnmal abschreiben, mit Schleife stehen die Zeilen einmal da, und der Radius zählt von 1 bis 10. Link auf den Reiter „Selbst ausprobieren“ der Lektion „Gleitkommazahlen“.
 
 ### Handgriffe
@@ -141,7 +141,7 @@ Reiter: fallstricke
   - „Zehntel richtig zählen“: ganzzahlige Laufvariable `i` von 0 bis 9 und `var x float64 = float64(i) / 10`. Ausgabe 0, 0.1 bis 0.9.
   - „Komma statt Semikolon“: `for i := 1, i <= 3, i++ {`. Meldung `syntax error: unexpected ++, expected {`.
 - Darunter das Programm mit der gelb markierten Zeile, die Ausgabe oder Meldung und eine Erklärung.
-- Nach der Demo unter „Vier Fehler“: Eine Liste nennt vier Fehler: die Laufvariable nach der Schleife (Link auf Schritt 3 der Lektion „Variablen“), um eins daneben (off-by-one error), eine Gleitkommazahl als Laufvariable (Link auf Schritt 7 der Lektion „Gleitkommazahlen“), Komma statt Semikolon.
+- Nach der Demo unter „Vier Fehler“: Eine Liste nennt vier Fehler: die Laufvariable nach der Schleife (Link auf Schritt 3 der Lektion „Variablen“), um eins daneben (off-by-one error), eine Gleitkommazahl als Laufvariable (Link auf Schritt 9 der Lektion „Gleitkommazahlen“), Komma statt Semikolon.
 - Am Ende der blaue Kasten „Teste dich“: `for i := 0; i <= 7; i++` läuft achtmal, für sieben Durchläufe `i < 7` oder Start bei 1. `for x := 0.0; x <= 0.3; x += 0.1` gibt nur 0, 0.1 und 0.2 aus.
 
 ### Handgriffe

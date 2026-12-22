@@ -25,7 +25,7 @@ Reiter: stand
 
 - Zu sehen ist eine Karte mit Text und ein blauer Kasten „Was du schon kennst“ mit drei Fragen. Jede hat eine aufklappbare „Auflösung“ mit einem Link zur passenden Lektion.
 - Frage 1: Eine Liste enthält 9, 14 und 18. Wohin zeigt `kopf`, und was steht im Zeiger des Elements mit der 18? Antwort: `kopf` zeigt auf das Element mit der 9, der Zeiger des letzten Elements ist `nil`. Link: „Verkettete Listen“.
-- Frage 2: `var x uint8 = 0`, dann `x = x - 1`, dann `fmt.Println(x)`. Antwort: 255. Der Wert springt an das obere Ende des Wertebereichs, Go meldet nichts. Link: „Ganzzahlen: Typen, Vorzeichen, Überlauf“, Schritt 3.
+- Frage 2: `var x uint8 = 0`, dann `x = x - 1`, dann `fmt.Println(x)`. Antwort: 255. Der Wert springt an das obere Ende des Wertebereichs, Go meldet nichts. Link: „Ganzzahlen: Typen, Vorzeichen, Überlauf“, Schritt 4.
 - Frage 3: Ein neues Element soll an den Anfang einer Liste. Antwort: Zuerst bekommt der Zeiger des neuen Elements den Wert von `kopf`, danach zeigt `kopf` auf das neue Element. Umgekehrt ginge die Adresse des bisher ersten Elements verloren.
 
 ### Handgriffe
@@ -119,7 +119,7 @@ Reiter: guthaben
 ### Aufbau der Darstellung
 
 - Zuerst die Demo „Ausprobieren: abziehen mit und ohne Prüfung“: Alice hat 75 Coins. Vier Knöpfe wählen den Betrag 25, 75, 76 oder 100. Zwei Codeblöcke nebeneinander, „Ohne Prüfung“ und „Mit Prüfung“ mit `if betrag > guthaben`, darunter je das Ergebnis. 75 − 76 ergibt ohne Prüfung 18446744073709551615, 75 − 100 ergibt 18446744073709551591.
-- Unter „Erst prüfen, dann abziehen“: Ein Codeblock zeigt `konto` mit `name string`, `guthaben uint64` und `gesperrt bool`. Der Text nennt Hinweis 4.7 des Kurstexts: Ergibt eine Rechnung mit einem vorzeichenlosen Typ eine negative Zahl, springt der Wert unbemerkt an das obere Ende des Wertebereichs. Ein Link führt zum Zahlenkreis, Schritt 5.
+- Unter „Erst prüfen, dann abziehen“: Ein Codeblock zeigt `konto` mit `name string`, `guthaben uint64` und `gesperrt bool`. Der Text nennt Hinweis 4.7 des Kurstexts: Ergibt eine Rechnung mit einem vorzeichenlosen Typ eine negative Zahl, springt der Wert unbemerkt an das obere Ende des Wertebereichs. Ein Link führt zum Zahlenkreis in der Lektion „Ganzzahlen: Typen, Vorzeichen, Überlauf“, Schritt 4.
 - Echte Blockchains verwenden trotzdem vorzeichenlose Typen, oft mit 256 Bit. Darum muss jedes Programm vor dem Abziehen prüfen.
 - „Teste dich“ mit drei Fragen: 10 − 10 ergibt 0, ohne Sprung. `uint8` 5 − 6 ergibt 255. Eine Prüfung `if guthaben < 0` nach dem Abziehen hilft nicht, weil ein `uint64` nie kleiner als 0 ist.
 

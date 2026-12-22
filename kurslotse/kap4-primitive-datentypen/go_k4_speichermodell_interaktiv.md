@@ -227,7 +227,7 @@ Reiter: kurstext
 - Aus dem Kurstext stammen: Deklaration und Zuweisung (3.3.3, Seiten 29–30, und 3.3.5, Seiten 33–35), in der Zeile zu „Wo wir stehen“; der Null-Wert (3.3.3, Seiten 29–30), in der Zeile zu Schritt 1; die Variable als Speicherplatz aus binären Speicherelementen, die Zuweisung an alle Speicherelemente und dass der Typ bestimmt, wie eine Folge von 0 und 1 als Wert gelesen wird (2.2, Seiten 8–10); die Größe der Ganzzahl-Typen (4.3.4, Seite 63); die Präfixe und der Unterstrich (4.3.1, Seiten 59–61); das Beispiel `123` und `0x7b` (4.3.3, Seite 63); die Codierung von `uint8` und `int8` mit −128 für das linke Bit (4.3.5, Seiten 64–66); ASCII (4.6, Seite 99); die Meldung „overflows“ zu `200 + 80` (4.3.8, Seiten 78–84).
 - Nicht im Kurstext stehen: Zellen mit Adressen, die Namenstabelle im Modell, das Programm Zeile für Zeile, die Größe von `bool` und seine zwei Bitmuster, das Lesen derselben Zelle unter vier Typen, alle Fragen und Programme.
 - In der Zeile zu „Wo wir stehen und Worum es geht“: Die Gründe unter „Warum das Speichermodell?“ ergänzt die Lektion.
-- Unter „Wo das Thema im Kurstext noch vorkommt“: 2.2 mit der Lektion „Variablen, Typen und Speicher“, Schritt 4; 4.3.5 Zweierkomplement mit der Lektion „Ganzzahlen: Typen, Vorzeichen, Überlauf“, Schritt 2; 4.6 ASCII und Unicode mit der Lektion „Bytes und Zeichen“, Schritt 4.
+- Unter „Wo das Thema im Kurstext noch vorkommt“: 2.2 mit der Lektion „Variablen, Typen und Speicher“, Schritt 4; 4.3.5 Zweierkomplement mit der Lektion „Ganzzahlen: Typen, Vorzeichen, Überlauf“, Schritt 3; 4.6 ASCII und Unicode mit der Lektion „Bytes und Zeichen“, Schritt 4.
 
 ### Handgriffe
 

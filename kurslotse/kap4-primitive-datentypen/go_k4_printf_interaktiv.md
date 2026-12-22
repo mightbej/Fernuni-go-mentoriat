@@ -136,7 +136,7 @@ Reiter: kurstext
 
 - Eine Tabelle nennt je Schritt der Lektion den Abschnitt, was aus dem Kurstext stammt und was nicht im Kurstext steht.
 - In der Tabelle steht bei „Worum es geht“: Der Kurstext zeigt die zwei Mängel an Listing 4.1 auf Seite 53 mit vier Temperaturen, die Lektion zeigt aus Urheberrechtsgründen ein eigenes Programm mit dem gleichen Stoff.
-- „Wo das Thema im Kurstext noch vorkommt“: 3.2 mit der Lektion „Das erste eigene Programm“, Schritt 1; 4.4 mit der Lektion „Gleitkommazahlen“, Schritt 3; 4.6.1 mit der Lektion „Strings“, Schritt 1.
+- „Wo das Thema im Kurstext noch vorkommt“: 3.2 mit der Lektion „Das erste eigene Programm“, Schritt 1; 4.4 mit der Lektion „Gleitkommazahlen“, Schritt 5; 4.6.1 mit der Lektion „Strings“, Schritt 1.
 
 ### Handgriffe
 
