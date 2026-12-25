@@ -2,7 +2,7 @@
 
 Die Seite ist eine Programmierübung. Sie baut Insertion Sort in drei Schritten auf: mit einem Array und zwei Schleifen, als Funktion und als Funktion mit einem Zeiger auf ein Array. Danach folgen „Selbst ausprobieren“ und der Bezug zum Kurstext. Vor „Worum es geht“ steht der Reiter „Wo wir stehen“ mit drei Fragen zum Vorwissen. Die Seite gehört zu Kapitel 7 des Kurstexts, Abschnitt 7.3, Seiten 171–172, und Abschnitt 7.4, Seiten 173–178.
 
-Die Seite hat sieben Reiter: Wo wir stehen, Worum es geht, die Schritte 1 bis 4 und Bezug zum Kurstext als Schritt 5. Sichtbar ist immer nur ein Reiter.
+Die Seite hat sieben Reiter: Wo wir stehen, Worum es geht, die Schritte 1 bis 4 und Bezug zum Kurstext, der nicht als Schritt zählt (Thomas am 2026-12-22). Sichtbar ist immer nur ein Reiter. Seit 2026-12-25 folgt die Seite den Regeln vom 2026-12-22: ein Absatz je Sinneinheit statt eines Zeilenumbruchs nach jedem Satz, Schlüsselwörter fett als roter Faden, und jede Demo stellt in ihrer Überschrift eine Frage. Der Inhalt ist dabei gleich geblieben.
 
 Für alle Schritte gilt:
 
@@ -18,7 +18,7 @@ Für alle Schritte gilt:
 - Auf der Seite läuft kein Go. Die Demos stellen im Browser nach, was das Programm tut. Programm und Werte der Demos lassen sich nicht ändern. Ändern und ausführen lässt sich ein Programm nur in Schritt 4, wenn der Editorlotse die Lektion ausliefert. Schlägt eine Antwort eine Änderung vor, verweist sie auf Schritt 4.
 - Jeder Schritt 1 bis 3 hat die gleiche Folge: zuerst „Ausprobieren“ mit einer kurzen Einleitung und der Demo, dann die Erklärung, am Ende ein blauer Kasten „Teste dich“ mit zwei oder drei Fragen. Unter jeder Frage steht eine aufklappbare „Auflösung“. Die Antwort ist verdeckt, bis der Student sie aufklappt.
 - Die Demos in Schritt 1 und 3 stehen in zwei Spalten. Links steht das Programm in einem Kasten, der von selbst zur hervorgehobenen Zeile rollt, lange Zeilen brechen dort um. Rechts stehen die Knöpfe, darunter der Satz zum letzten Schritt, die Rahmen mit den Variablen und die Ausgabe. Ist die Seite schmal, zum Beispiel auf einem Telefon, steht das alles unter dem Programm.
-- Die Rahmen mit den Variablen sind ein Modell. Der Rechner zeichnet keine Rahmen.
+- Für jeden laufenden Aufruf zeichnet die Demo einen Rahmen mit seinen Variablen.
 - Die Demos zeigen keine Zahl der Vergleiche. Mitgezählt wird nur im Programm „Schritt 3 mit Ausgabe jedes Einfügens“ in Schritt 4.
 - Die Lektionen, auf die die Seite verweist: „Funktionen in Go“ (Schritt 6, Übergabe eines Arrays als Kopie, Funktion `kulanz`), „Zeiger in Go“ (Schritt 3, Zeiger als Parameter, und Schritt 4, Zeiger auf ein Array), „Arrays in Go“, „Die for-Anweisung mit Bedingung“, „Wahrheitswerte in Go“, der Exkurs „Das Kopier-Problem“ und der Exkurs zur Laufzeit.
 - Fragt der Student nach der Lösung einer eigenen Aufgabe, zum Beispiel absteigend sortieren, bekommt er einen Hinweis auf den Weg und nicht das fertige Programm.
@@ -57,8 +57,8 @@ Reiter: worum
 - Der Text führt Insertion Sort mit den Spielkarten in der Hand ein und nennt in einer Liste: den sortierten Teil, das Einfügen, das Ende.
 - Fünf Reihen mit Kärtchen zeigen die fünf Werte vor dem Sortieren und nach jedem Einfügen. Grün ist der sortierte Teil, gelb das gerade eingefügte Element. Vorher: 42 7 19 88 3. Nach „7 einfügen“: 7 42 19 88 3. Nach „19 einfügen“: 7 19 42 88 3. Nach „88 einfügen“: 7 19 42 88 3. Nach „3 einfügen“: 3 7 19 42 88.
 - Der Teil „Womit das Programm auskommt“ nennt mit Links: „Arrays in Go“ und „Die for-Anweisung mit Bedingung“, „Wahrheitswerte in Go“, „Funktionen in Go“ mit Schritt 6, „Zeiger in Go“ mit Schritt 4.
-- Vor „Die fünf Schritte“ ein Block „Warum Insertion Sort?“ mit drei Punkten: fast sortierte Daten, für zehn sortierte Werte 9 Vergleiche statt 45 bei Bubble Sort; Werte, die nach und nach kommen, ein neuer Wert wird an seinem Platz eingefügt, die Werte davor bleiben sortiert; üben an einem neuen Verfahren, ob Funktionen und Zeiger sitzen.
-- Der Teil „Die fünf Schritte“ sagt, dass in Schritt 1 bis 3 zuerst ausprobiert wird, danach der Text das Programm erklärt und „Teste dich“ es abfragt. Eine Liste nennt die Schritte 1 bis 5; Schritt 5 ist der Bezug zum Kurstext.
+- Vor „Die vier Schritte“ ein Block „Warum Insertion Sort?“ mit drei Punkten: fast sortierte Daten, für zehn sortierte Werte 9 Vergleiche statt 45 bei Bubble Sort; Werte, die nach und nach kommen, ein neuer Wert wird an seinem Platz eingefügt, die Werte davor bleiben sortiert; üben an einem neuen Verfahren, ob Funktionen und Zeiger sitzen.
+- Der Teil „Die vier Schritte“ sagt, dass in Schritt 1 bis 3 zuerst ausprobiert wird, danach der Text das Programm erklärt und „Teste dich“ es abfragt. Eine Liste nennt die Schritte 1 bis 4. Ein letzter Punkt sagt, dass der Reiter „Bezug zum Kurstext“ nicht als Schritt zählt.
 - Ein gelber Kasten sagt: Die Übung verwendet nur, was der Kurs bis Abschnitt 7.4 gezeigt hat.
 
 ### Handgriffe
@@ -78,7 +78,7 @@ Reiter: array
 ### Aufbau der Darstellung
 
 - Der Schritt fasst die früheren Schritte „Fünf Variablen“ und „Ein Array“ zusammen. Die frühere Adresse `#variablen` führt hierher.
-- Oben steht „Ausprobieren: Einfügen mit zwei Schleifen“ mit einer kurzen Einleitung und der Demo.
+- Oben steht „Ausprobieren: wie fügen zwei Schleifen ein Element ein?“ mit einer kurzen Einleitung und der Demo.
 - Die Demo zeigt `main` mit 14 Zeilen: `a := [5]int{42, 7, 19, 88, 3}`, die äußere Schleife `for i := 1; i < len(a); i++`, darin `key := a[i]`, `j := i - 1`, die innere Schleife `for j >= 0 && a[j] > key` mit `a[j+1] = a[j]` und `j--`, danach `a[j+1] = key`. Die Demo hat 42 Schritte.
 - Im Rahmen von `main` stehen `a`, `i`, `key` und `j`. Grün ist der sortierte Teil, so weit er vor dem Einfügen reichte. Gelb ist das Element am Index `j`, mit dem die innere Schleife vergleicht. Gelb ist auch der Platz, an den `key` kommt.
 - Die Ausgabe: `Vorher:  [42 7 19 88 3]` und `Nachher: [3 7 19 42 88]`.
@@ -106,7 +106,7 @@ Reiter: funktion
 
 ### Aufbau der Darstellung
 
-- Oben steht „Ausprobieren: drei Aufrufe“. Darunter steht die Funktion `insertionSort(a [5]int) [5]int`. Sie sortiert ihre Kopie und liefert sie zurück.
+- Oben steht „Ausprobieren: welcher der drei Aufrufe sortiert das Array von main?“. Darunter steht die Funktion `insertionSort(a [5]int) [5]int`. Sie sortiert ihre Kopie und liefert sie zurück.
 - In `main` steht `a := [5]int{42, 7, 19, 88, 3}`. Eine Auswahl hat drei Möglichkeiten für die zwei Zeilen danach:
   - `b := insertionSort(a)` und `fmt.Println(a, b)`. Ausgabe: `[42 7 19 88 3] [3 7 19 42 88]`.
   - `insertionSort(a)` und `fmt.Println(a)`. Ausgabe: `[42 7 19 88 3]`. Go übersetzt den Aufruf, obwohl niemand das Ergebnis auffängt.
@@ -131,7 +131,7 @@ Reiter: zeiger
 
 ### Aufbau der Darstellung
 
-- Oben steht „Ausprobieren: Runde für Runde“ mit einer kurzen Einleitung und der Demo.
+- Oben steht „Ausprobieren: an welchen Index kommt key in jeder Runde?“ mit einer kurzen Einleitung und der Demo.
 - Die Demo zeigt 19 Zeilen: `insertionSort(pa *[10]int)` in den Zeilen 1 bis 12, `main` in den Zeilen 14 bis 19. `main` ruft `insertionSort(&a)` auf. Ein Schritt der Demo ist eine ganze Runde der äußeren Schleife, hervorgehoben ist dann Zeile 10, `pa[j+1] = key`. Die Demo hat 14 Schritte.
 - Im Rahmen von `insertionSort` stehen `pa` als „Adresse von a“, `i`, `key` und `j` nach der Runde. Im Array `a` von `main` ist grün der sortierte Teil, gelb der Platz, an den `key` gekommen ist.
 - Die neun Runden: 7 an Index 0, 19 an Index 1, 88 bleibt an Index 3, 3 an Index 0, 25 an Index 3, 71 an Index 5, 14 an Index 2, 60 an Index 6, 9 an Index 2.
@@ -167,7 +167,6 @@ Reiter: ausprobieren
 
 ### Handgriffe
 
-- Unten führt „Weiter zu Schritt 5“ zum Bezug zum Kurstext.
 - Ein Programm wählen, im Editor ändern und ausführen, wenn der Editorlotse die Lektion ausliefert.
 
 ### Abschnitte des Kurstexts
@@ -175,7 +174,7 @@ Reiter: ausprobieren
 - 7.3
 - 7.4
 
-## Schritt 5: Bezug zum Kurstext
+## Bezug zum Kurstext
 
 Reiter: kurstext
 

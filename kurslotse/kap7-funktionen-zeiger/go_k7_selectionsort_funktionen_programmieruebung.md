@@ -2,7 +2,7 @@
 
 Die Seite ist eine Programmierübung. Sie zerlegt das Sortierprogramm mit Selection Sort aus Kapitel 6 in Funktionen: Die Suche nach dem kleinsten Element wird zur Funktion `findMin`, der Tausch zur Funktion `swap`. Beide bekommen das Array als Kopie. Vor „Worum es geht“ steht der Reiter „Wo wir stehen“ mit drei Fragen zum Vorwissen. Die Seite baut auf der Lektion „Funktionen in Go“ auf und gehört zu Kapitel 7 des Kurstexts, Abschnitt 7.1 und 7.2, Seiten 163–170.
 
-Die Seite hat sieben Reiter: Wo wir stehen, Worum es geht, die Schritte 1 bis 4 und Bezug zum Kurstext als Schritt 5. Sichtbar ist immer nur ein Reiter.
+Die Seite hat sieben Reiter: Wo wir stehen, Worum es geht, die Schritte 1 bis 4 und Bezug zum Kurstext, der nicht als Schritt zählt (Thomas am 2026-12-22). Sichtbar ist immer nur ein Reiter. Seit 2026-12-25 folgt die Seite den Regeln vom 2026-12-22: ein Absatz je Sinneinheit statt eines Zeilenumbruchs nach jedem Satz, Schlüsselwörter fett als roter Faden, und jede Demo stellt in ihrer Überschrift eine Frage. Der Inhalt ist dabei gleich geblieben.
 
 Für alle Schritte gilt:
 
@@ -53,8 +53,8 @@ Reiter: worum
 - Zu sehen ist eine Karte mit Text und dem Kern des Programms aus Kapitel 6: äußere Schleife über `pos`, innere Schleife für die Suche, Tausch mit der Bedingung `minIndex != pos`. Eine Demo gibt es hier nicht.
 - Eine Liste nennt die zwei Teile einer Runde, die Funktionen werden: Suche und Tausch.
 - Unter „Womit das Programm auskommt“ stehen Links auf die Programmierübung „Sortieren mit Selection Sort“ in Kapitel 6, auf die Lektion „Funktionen in Go“ mit Schritt 1 bis 3 und Schritt 6 und auf die Programmierübung „Bubble Sort mit Funktionen“. Zeiger braucht das Programm nicht.
-- Vor „Die fünf Schritte“ ein Block „Warum Funktionen im Sortierprogramm?“ mit drei Punkten: einen Teil wiederverwenden, `findMin(a, 0)` liefert das kleinste Element des ganzen Arrays; Lesbarkeit, `minIndex := findMin(a, pos)` sagt, was die Runde sucht; die Kosten der Zerlegung vergleichen, 230 kopierte Elemente gegen 910 bei Bubble Sort mit Funktionen, den Unterschied macht die Zahl der Aufrufe mit dem ganzen Array.
-- Unter „Die fünf Schritte“ steht, was die Schritte 1 bis 5 zeigen; Schritt 5 ist der Bezug zum Kurstext. In Schritt 3 wird zuerst mit der Demo ausprobiert.
+- Vor „Die vier Schritte“ ein Block „Warum Funktionen im Sortierprogramm?“ mit drei Punkten: einen Teil wiederverwenden, `findMin(a, 0)` liefert das kleinste Element des ganzen Arrays; Lesbarkeit, `minIndex := findMin(a, pos)` sagt, was die Runde sucht; die Kosten der Zerlegung vergleichen, 230 kopierte Elemente gegen 910 bei Bubble Sort mit Funktionen, den Unterschied macht die Zahl der Aufrufe mit dem ganzen Array.
+- Unter „Die vier Schritte“ steht, was die Schritte 1 bis 4 zeigen. Ein letzter Punkt sagt, dass der Reiter „Bezug zum Kurstext“ nicht als Schritt zählt. In Schritt 3 wird zuerst mit der Demo ausprobiert.
 
 ### Handgriffe
 
@@ -114,9 +114,9 @@ Reiter: runden
 
 ### Aufbau der Darstellung
 
-- Zuerst „Ausprobieren: das ganze Sortieren, Aufruf für Aufruf“. Die Demo zeigt 25 Zeilen auf dunklem Grund: `findMin` in den Zeilen 1 bis 9, `swap` in den Zeilen 11 bis 14 und `main` in den Zeilen 16 bis 25. Die Zeile, die zuletzt lief, ist hell unterlegt.
+- Zuerst „Ausprobieren: wie viele Elemente kopiert das ganze Sortieren?“. Die Demo zeigt 25 Zeilen auf dunklem Grund: `findMin` in den Zeilen 1 bis 9, `swap` in den Zeilen 11 bis 14 und `main` in den Zeilen 16 bis 25. Die Zeile, die zuletzt lief, ist hell unterlegt.
 - Darunter stehen drei Knöpfe „nächste Anweisung“, „eine Anweisung zurück“ und „von vorn“, Rahmen mit Variablen, die Ausgabe und ein Kasten mit einem Satz.
-- Jede laufende Funktion hat einen Rahmen. Im Rahmen von `findMin` und von `swap` steht eine eigene Kopie des Arrays. Der Rahmen einer beendeten Funktion ist gestrichelt.
+- Für jeden laufenden Aufruf zeichnet die Demo einen Rahmen mit seinen Variablen. Im Rahmen von `findMin` und von `swap` steht eine eigene Kopie des Arrays. Der Rahmen einer beendeten Funktion ist gestrichelt.
 - Farben: Gelb unterlegt ist eine Variable, die neu ist oder gerade einen neuen Wert bekommen hat. Grün markiert ist das gefundene kleinste Element oder das getauschte Paar.
 - Ein Schritt der Demo ist ein Aufruf von `findMin`, die Prüfung `minIndex != pos` ohne Tausch, ein Aufruf von `swap` oder die Zuweisung der Rückgabe von `swap`. Die Demo hat 27 Schritte und zeigt alle neun Runden.
 - Der Satz unter der Demo zählt die kopierten Elemente: 10 für jeden Aufruf von `findMin`, 10 für jeden Aufruf von `swap` und 10 für jede Zuweisung der Rückgabe.
@@ -167,7 +167,7 @@ Reiter: ausprobieren
 - 7.1
 - 7.2
 
-## Schritt 5: Bezug zum Kurstext
+## Bezug zum Kurstext
 
 Reiter: kurstext
 

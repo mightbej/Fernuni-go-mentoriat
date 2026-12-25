@@ -2,7 +2,7 @@
 
 Die Seite ist eine Programmierübung und der Abschluss von Kapitel 7. Sie baut Quicksort in vier Schritten auf: mit einem Array und einer Schleife, als Funktion, mit Zeiger und Bereich und am Ende als rekursive Funktion. Danach folgen „Selbst ausprobieren“ und der Bezug zum Kurstext. Vor „Worum es geht“ steht der Reiter „Wo wir stehen“ mit drei Fragen zum Vorwissen. Die Seite gehört zu Kapitel 7 des Kurstexts, Abschnitt 7.5, Seiten 185–193.
 
-Die Seite hat acht Reiter: Wo wir stehen, Worum es geht, die Schritte 1 bis 5 und Bezug zum Kurstext als Schritt 6. Sichtbar ist immer nur ein Reiter.
+Die Seite hat acht Reiter: Wo wir stehen, Worum es geht, die Schritte 1 bis 5 und Bezug zum Kurstext, der nicht als Schritt zählt (Thomas am 2026-12-22). Sichtbar ist immer nur ein Reiter. Seit 2026-12-25 folgt die Seite den Regeln vom 2026-12-22: ein Absatz je Sinneinheit statt eines Zeilenumbruchs nach jedem Satz, Schlüsselwörter fett als roter Faden, und jede Demo stellt in ihrer Überschrift eine Frage. Der Inhalt ist dabei gleich geblieben.
 
 Für alle Schritte gilt:
 
@@ -17,7 +17,7 @@ Für alle Schritte gilt:
 - Die Seite verwendet keine Slices. Der Kurs arbeitet mit Arrays.
 - Jeder Schritt 1 bis 4 hat die gleiche Folge: zuerst „Ausprobieren“ mit einer kurzen Einleitung und der Demo, dann die Erklärung, am Ende ein blauer Kasten „Teste dich“ mit zwei oder drei Fragen. Unter jeder Frage steht eine aufklappbare „Auflösung“. Die Antwort ist verdeckt, bis der Student sie aufklappt.
 - Die Demos in Schritt 1, 3 und 4 haben oben zwei Spalten. Links steht das Programm in einem Kasten, der zur hervorgehobenen Zeile rollt, lange Zeilen brechen dort um. Rechts stehen die Knöpfe, darunter der Satz zum letzten Schritt und die Ausgabe. Die Rahmen mit den Variablen stehen darunter über die volle Breite. Ist die Seite schmal, zum Beispiel auf einem Telefon, steht alles untereinander.
-- Die Rahmen mit den Variablen sind ein Modell. Der Rechner zeichnet keine Rahmen, er hält aber für jeden laufenden Aufruf Speicherplatz für dessen Variablen bereit.
+- Jeder laufende Aufruf hat eigenen Speicherplatz für seine Variablen. Die Demo zeichnet ihn als Rahmen.
 - Auf der Seite läuft kein Go. Die Demos stellen im Browser nach, was das Programm tut. Programm und Werte der Demos lassen sich nicht ändern. Ausführen lässt sich ein Programm nur in Schritt 5, wenn der Editorlotse die Lektion ausliefert.
 - Die Lektionen, auf die die Seite verweist: „Funktionen in Go“ (Schritt 4, zwei Rückgabewerte, und Schritt 6, Übergabe eines Arrays als Kopie mit der Funktion `kulanz`), „Zeiger in Go“ (Schritt 4, Zeiger auf ein Array), „Rekursion in Go“ (Schritt 2 mit `summeBis`, Schritt 3 zum Ende der Rekursion, Schritt 4 Fibonacci-Zahlen, Schritt 5 Türme von Hanoi), „Arrays in Go“, der Exkurs „Das Kopier-Problem“ und der Exkurs zur Laufzeit.
 - Fragt der Student nach der Lösung einer eigenen Aufgabe, bekommt er einen Hinweis auf den Weg und nicht das fertige Programm.
@@ -78,7 +78,7 @@ Reiter: array
 ### Aufbau der Darstellung
 
 - Der Schritt fasst die früheren Schritte „Fünf Variablen“ und „Ein Array“ zusammen. Die frühere Adresse `#variablen` führt hierher.
-- Oben steht „Ausprobieren: einmal aufteilen“ mit einer kurzen Einleitung und der Demo.
+- Oben steht „Ausprobieren: wo landet das Pivot nach einmal Aufteilen?“ mit einer kurzen Einleitung und der Demo.
 - Die Demo zeigt `main` mit 15 Zeilen: `a := [5]int{42, 7, 19, 88, 3}`, `pivot := a[0]`, `left := 1`, die Schleife `for i := 1; i < len(a); i++` mit `if a[i] < pivot`, dem Tausch `a[i], a[left] = a[left], a[i]` und `left++`, danach `a[0], a[left-1] = a[left-1], a[0]` und zwei Ausgaben. Die Demo hat 22 Schritte.
 - Im Rahmen von `main` stehen `a`, `pivot`, `left` und `i`. Grün ist im Array, was links von der Grenze `left` steht. Gelb ist das Element am Index `i`. Nach dem letzten Tausch ist das Pivot gelb und die kleineren Elemente an den Indizes 0 bis 2 sind grün.
 - Der Ablauf: i = 1, 7 < 42, tauscht mit sich selbst, left = 2. i = 2, 19 < 42, tauscht mit sich selbst, left = 3. i = 3, 88 nicht kleiner. i = 4, 3 < 42, tauscht mit a[3], das Array ist `[42 7 19 3 88]`, left = 4. i = 5, die Schleife endet. Das Pivot tauscht mit a[3].
@@ -105,7 +105,7 @@ Reiter: funktion
 
 ### Aufbau der Darstellung
 
-- Oben steht „Ausprobieren: drei Aufrufe“. Darunter steht die Funktion `partition(a [5]int) ([5]int, int)`. Sie liefert das aufgeteilte Array und den Index des Pivots.
+- Oben steht „Ausprobieren: welcher der drei Aufrufe teilt das Array von main auf?“. Darunter steht die Funktion `partition(a [5]int) ([5]int, int)`. Sie liefert das aufgeteilte Array und den Index des Pivots.
 - In `main` steht `a := [5]int{42, 7, 19, 88, 3}`. Eine Auswahl hat drei Möglichkeiten für die zwei Zeilen danach:
   - `b, p := partition(a)` und `fmt.Println(a, b, p)`. Ausgabe: `[42 7 19 88 3] [3 7 19 42 88] 3`.
   - `partition(a)` und `fmt.Println(a)`. Ausgabe: `[42 7 19 88 3]`. Go übersetzt den Aufruf, obwohl niemand die Ergebnisse auffängt.
@@ -130,7 +130,7 @@ Reiter: zeiger
 
 ### Aufbau der Darstellung
 
-- Oben steht „Ausprobieren: dreimal aufteilen“ mit einer kurzen Einleitung und der Demo.
+- Oben steht „Ausprobieren: wo landet das Pivot bei jedem der drei Aufrufe?“ mit einer kurzen Einleitung und der Demo.
 - Die Demo zeigt `main` mit zehn Zeilen. `main` ruft `partition` dreimal auf: `partition(&a, 0, 9)`, `partition(&a, 0, p-1)`, `partition(&a, p+1, 9)`. Ein Schritt der Demo ist ein ganzer Aufruf. Die Demo hat acht Schritte.
 - Im Array ist gelb der Bereich des letzten Aufrufs, grün sind die Pivots, deren Platz feststeht.
 - Die Ausgabe:
@@ -158,7 +158,7 @@ Reiter: rekursion
 
 ### Aufbau der Darstellung
 
-- Oben steht „Ausprobieren: Aufruf für Aufruf“ mit einer kurzen Einleitung und der Demo. Die Einleitung sagt, dass die Rahmen ein Modell sind.
+- Oben steht „Ausprobieren: welchen Bereich bekommt jeder Aufruf von quickSort?“ mit einer kurzen Einleitung und der Demo. Die Einleitung sagt, dass jeder Aufruf eigenen Speicherplatz für `pa`, `start`, `end` und `p` belegt und die Demo ihn als Rahmen zeichnet.
 - Die Demo zeigt 15 Zeilen: `quickSort` in den Zeilen 1 bis 8 und `main` in den Zeilen 10 bis 15. `partition` und `swap` zeigt sie nicht.
 - Jeder laufende Aufruf hat einen Rahmen mit `pa`, `start`, `end` und `p`, zum Beispiel „quickSort, Bereich 3 bis 5“. `pa` steht in Worten da: „Adresse von a“. Im Array ist gelb der Bereich des jüngsten Aufrufs, grün sind die Elemente, deren Platz feststeht.
 - Ein Schritt der Demo ist ein Aufruf, ein Aufteilen oder eine Rückkehr. Die Demo hat 35 Schritte.
@@ -198,14 +198,13 @@ Reiter: ausprobieren
 
 ### Handgriffe
 
-- Unten führt „Weiter zu Schritt 6“ zum Bezug zum Kurstext.
 - Ein Programm wählen, im Editor ändern und ausführen, wenn der Editorlotse die Lektion ausliefert.
 
 ### Abschnitte des Kurstexts
 
 - 7.5
 
-## Schritt 6: Bezug zum Kurstext
+## Bezug zum Kurstext
 
 Reiter: kurstext
 

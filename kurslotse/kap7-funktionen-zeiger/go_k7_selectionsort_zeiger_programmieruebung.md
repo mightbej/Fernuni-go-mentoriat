@@ -2,7 +2,7 @@
 
 Die Seite ist eine Programmierübung. Sie stellt die Funktionen `findMin` und `swap` aus der Übung „Selection Sort mit Funktionen“ auf Zeiger um. Die Funktionen bekommen die Adresse des Arrays, das Programm kopiert kein Element mehr. Vor „Worum es geht“ steht der Reiter „Wo wir stehen“ mit drei Fragen zum Vorwissen. Die Seite baut auf der Lektion „Zeiger in Go“ auf und gehört zu Kapitel 7 des Kurstexts, Abschnitt 7.3 und 7.4, Seiten 171–180.
 
-Die Seite hat sieben Reiter: Wo wir stehen, Worum es geht, die Schritte 1 bis 4 und Bezug zum Kurstext als Schritt 5. Sichtbar ist immer nur ein Reiter.
+Die Seite hat sieben Reiter: Wo wir stehen, Worum es geht, die Schritte 1 bis 4 und Bezug zum Kurstext, der nicht als Schritt zählt (Thomas am 2026-12-22). Sichtbar ist immer nur ein Reiter. Seit 2026-12-25 folgt die Seite den Regeln vom 2026-12-22: ein Absatz je Sinneinheit statt eines Zeilenumbruchs nach jedem Satz, Schlüsselwörter fett als roter Faden, und jede Demo stellt in ihrer Überschrift eine Frage. Der Inhalt ist dabei gleich geblieben.
 
 Für alle Schritte gilt:
 
@@ -56,8 +56,8 @@ Reiter: worum
 - Zu sehen ist eine Karte mit Text und den vier Zeilen einer Runde aus dem Programm mit Kopien. Eine Demo gibt es hier nicht.
 - Der Text sagt: Das Programm mit Kopien kopiert für die zehn Zahlen 230 Elemente, und `swap` muss ihre Kopie zurückgeben. Diese Übung übergibt die Adresse des Arrays, das Verfahren bleibt gleich.
 - Unter „Womit das Programm auskommt“ stehen Links auf die Lektion „Zeiger in Go“ mit Schritt 1 und 2, Schritt 3 und Schritt 4, auf die Programmierübung „Bubble Sort mit Zeigern“ und auf den Exkurs „Das Kopier-Problem“.
-- Vor „Die fünf Schritte“ ein Block „Warum Zeiger im Sortierprogramm?“ mit drei Punkten: keine vergessene Zuweisung, `a = swap(a, pos, minIndex)` entfällt; Verfahren gerecht vergleichen, mit Zeigern kopieren beide Verfahren kein Element, es bleiben Vergleiche und Tausche; auch eine Funktion, die nur liest, `findMin` bekommt einen Zeiger, wie in Kapitel 8 viele Funktionen einen Zeiger auf einen Verbund.
-- Unter „Die fünf Schritte“ steht, was die Schritte 1 bis 5 zeigen; Schritt 5 ist der Bezug zum Kurstext. In Schritt 3 wird zuerst mit der Demo ausprobiert.
+- Vor „Die vier Schritte“ ein Block „Warum Zeiger im Sortierprogramm?“ mit drei Punkten: keine vergessene Zuweisung, `a = swap(a, pos, minIndex)` entfällt; Verfahren gerecht vergleichen, mit Zeigern kopieren beide Verfahren kein Element, es bleiben Vergleiche und Tausche; auch eine Funktion, die nur liest, `findMin` bekommt einen Zeiger, wie in Kapitel 8 viele Funktionen einen Zeiger auf einen Verbund.
+- Unter „Die vier Schritte“ steht, was die Schritte 1 bis 4 zeigen. Ein letzter Punkt sagt, dass der Reiter „Bezug zum Kurstext“ nicht als Schritt zählt. In Schritt 3 wird zuerst mit der Demo ausprobiert.
 
 ### Handgriffe
 
@@ -118,7 +118,7 @@ Reiter: runden
 
 ### Aufbau der Darstellung
 
-- Zuerst „Ausprobieren: das ganze Sortieren, Aufruf für Aufruf“. Die Demo zeigt 24 Zeilen auf dunklem Grund: `findMin` in den Zeilen 1 bis 9, `swap` in den Zeilen 11 bis 13 und `main` in den Zeilen 15 bis 24. Die Zeile, die zuletzt lief, ist hell unterlegt.
+- Zuerst „Ausprobieren: wie viele Arrays gibt es beim Sortieren mit Zeigern?“. Die Demo zeigt 24 Zeilen auf dunklem Grund: `findMin` in den Zeilen 1 bis 9, `swap` in den Zeilen 11 bis 13 und `main` in den Zeilen 15 bis 24. Die Zeile, die zuletzt lief, ist hell unterlegt.
 - Darunter stehen drei Knöpfe „nächste Anweisung“, „eine Anweisung zurück“ und „von vorn“, Rahmen mit Variablen, der Hauptspeicher des Modells, die Ausgabe und ein Kasten mit einem Satz.
 - Im Rahmen von `findMin` und von `swap` steht kein Array. Dort steht der Zeiger `pa` mit dem Wert „Adresse von a“. Es gibt nur ein Array, im Rahmen von `main`.
 - Farben: Gelb unterlegt ist eine Variable, die neu ist oder gerade einen neuen Wert bekommen hat. Grün markiert ist im Array von `main` das gefundene kleinste Element oder das getauschte Paar. Ein Block mit violettem Rand im Hauptspeicher ist ein Zeiger.
@@ -170,7 +170,7 @@ Reiter: ausprobieren
 - 7.3
 - 7.4
 
-## Schritt 5: Bezug zum Kurstext
+## Bezug zum Kurstext
 
 Reiter: kurstext
 
