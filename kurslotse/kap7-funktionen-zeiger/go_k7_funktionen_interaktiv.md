@@ -2,7 +2,7 @@
 
 Die Seite ist die neue Lektion 1 zu Kapitel 7. Sie führt die Funktion von Grund auf ein: Deklaration und Aufruf, Parameter und Argument, Rückgabe, mehrere Rückgaben, den Typ `error` als Rückgabe und die Übergabe des Arguments als Kopie. Schritt 7 zeigt vier Fallstricke, Schritt 8 ist ein Quiz mit fünf Fragen, Schritt 9 hat vier Programme zum Ausführen. Vor „Worum es geht“ steht der Reiter „Wo wir stehen“ mit drei Fragen zum Vorwissen. Die Seite gehört zu den Abschnitten 2.6, 3.4, 7.1, 7.1.1, 7.1.2 und 7.2 des Kurstexts.
 
-Die Seite hat zwölf Reiter: Wo wir stehen, Worum es geht, die Schritte 1 bis 9 und Bezug zum Kurstext als Schritt 10. Sichtbar ist immer nur ein Reiter.
+Die Seite hat zwölf Reiter: Wo wir stehen, Worum es geht, die Schritte 1 bis 9 und Bezug zum Kurstext, der nicht als Schritt zählt (Thomas am 2026-12-22). Sichtbar ist immer nur ein Reiter. Seit 2026-12-25 folgt die Seite den Regeln vom 2026-12-22: ein Absatz je Sinneinheit statt eines Zeilenumbruchs nach jedem Satz, Schlüsselwörter fett als roter Faden, und jede Demo stellt in ihrer Überschrift eine Frage. Der Inhalt ist dabei gleich geblieben.
 
 Für alle Schritte gilt:
 
@@ -69,12 +69,12 @@ Reiter: deklaration
 
 ### Aufbau der Darstellung
 
-- Zuerst „Ausprobieren: Zeile für Zeile“ mit einer kurzen Einleitung. Die Demo ist zweispaltig: links das Programm mit Zeilennummern, rechts die Knöpfe „Nächster Schritt“, „Einen Schritt zurück“ und „Von vorn“, die Rahmen des Modells, ein Kasten mit dem Satz zum Schritt und die Ausgabe. Auf einem schmalen Bildschirm stehen die Spalten untereinander.
+- Zuerst „Ausprobieren: wohin springt das Programm beim Aufruf?“ mit einer kurzen Einleitung. Die Demo ist zweispaltig: links das Programm mit Zeilennummern, rechts die Knöpfe „Nächster Schritt“, „Einen Schritt zurück“ und „Von vorn“, die Rahmen des Modells, ein Kasten mit dem Satz zum Schritt und die Ausgabe. Auf einem schmalen Bildschirm stehen die Spalten untereinander.
 - Das Programm: Zeile 1 bis 4 `func begruesse() {`, `fmt.Println("Hallo!")`, `fmt.Println("Schön, dass du da bist.")`, `}`. Zeile 6 bis 12 `func main() {`, `fmt.Println("Anfang")`, `begruesse()`, `fmt.Println("Mitte")`, `begruesse()`, `fmt.Println("Ende")`, `}`.
 - Der Lauf hat 13 Schritte und beginnt bei Zeile 6. Bei den Aufrufen in Zeile 8 und 10 entsteht ein Rahmen für `begruesse`, das Programm springt nach Zeile 2, und Zeile 8 oder 10 trägt den blauen Strich. Nach Zeile 4 ist der Rahmen gestrichelt, und das Programm läuft hinter dem Aufruf weiter.
 - Die Ausgabe am Ende: `Anfang`, `Hallo!`, `Schön, dass du da bist.`, `Mitte`, `Hallo!`, `Schön, dass du da bist.`, `Ende`.
 - Die Rahmen sind in diesem Schritt leer, denn keine der beiden Funktionen hat eine Variable.
-- Unter der Demo steht die Legende zu Gelb, grünem Strich und blauem Strich. Sie erklärt auch die Rahmen: Für jeden Aufruf steht ein Rahmen neben dem Programm, auch für `main`. In den Rahmen gehören die Parameter und die lokalen Variablen dieses Aufrufs. Endet der Aufruf, wird der Rahmen gestrichelt, im nächsten Schritt ist er verschwunden.
+- Unter der Demo steht die Legende zu Gelb, grünem Strich und blauem Strich. Sie erklärt auch die Rahmen: Im Modell steht für jeden Aufruf ein Rahmen neben dem Programm, auch für `main`. Im Rechner gibt es keine Rahmen (Befund des Lektorats vom 2026-12-25, seiten.md: der Hinweis auf das Modell steht bei der Demo). In den Rahmen gehören die Parameter und die lokalen Variablen dieses Aufrufs. Endet der Aufruf, wird der Rahmen gestrichelt, im nächsten Schritt ist er verschwunden.
 - Nach der Demo unter „Die Funktionsdeklaration“: die vier Teile der Deklaration, das Schlüsselwort `func`, der Name, die Parameterliste in runden Klammern und der Funktionsrumpf. Die Deklaration steht außerhalb von `main`, davor oder dahinter.
 - Unter „Der Funktionsaufruf“: Die Deklaration allein führt nichts aus. Beim Aufruf `begruesse()` springt das Programm in den Funktionsrumpf, am Ende des Rumpfs kehrt es zurück und läuft hinter dem Aufruf weiter. Eine Funktion lässt sich beliebig oft aufrufen. Der Compiler prüft jeden Aufruf, ob es die Funktion gibt und ob die Argumente zu den Parametern passen. Dafür muss die Funktion im Paket deklariert sein, sonst meldet Go `undefined: begruesse`. Wo im Paket die Deklaration steht, spielt keine Rolle: `main` darf eine Funktion aufrufen, die weiter unten steht. In Pascal muss eine Funktion vor ihrem ersten Aufruf stehen oder mit `forward` angekündigt werden. Eine Vorwärtsdeklaration gibt es in Go nicht.
 - Unter „Das Modell mit den Rahmen“: Die Rahmen zeigen, welche Variablen es in einem Augenblick gibt und zu welchem Aufruf sie gehören. Jeder Aufruf bekommt einen eigenen Rahmen, die zwei Aufrufe von `begruesse` also zwei. Beim Rücksprung verschwindet der Rahmen. Im Rechner gibt es keine Rahmen, er hält aber je Aufruf Speicherplatz für Parameter und lokale Variablen bereit und gibt ihn beim Rücksprung frei. Ab Schritt 2 stehen Parameter und Variablen in den Rahmen.
@@ -95,7 +95,7 @@ Reiter: parameter
 
 ### Aufbau der Darstellung
 
-- Zuerst „Ausprobieren: Zeile für Zeile“ mit einer kurzen Einleitung, Anordnung wie in Schritt 1.
+- Zuerst „Ausprobieren: welchen Wert hat der Parameter bei jedem Aufruf?“ mit einer kurzen Einleitung, Anordnung wie in Schritt 1.
 - Das Programm: Zeile 1 bis 7 `func zeigeNote(p int) {`, `if p >= 15 {`, `fmt.Println(p, "Punkte: bestanden")`, `} else {`, `fmt.Println(p, "Punkte: nicht bestanden")`, `}`, `}`. Zeile 9 bis 14 `func main() {`, `zeigeNote(18)`, `zeigeNote(25)`, `x := 9`, `zeigeNote(x)`, `}`.
 - Der Lauf hat 15 Schritte. Bei jedem Aufruf entsteht im Rahmen von `zeigeNote` der Kasten `p` mit dem Wert des Arguments: 18, dann 25, dann 9. Hinter Zeile 2 steht ein Schild mit dem Ergebnis der Bedingung, grün für `true`, rot für `false`. Am Ende des Aufrufs ist der Rahmen gestrichelt und ohne Variablen. Vor dem dritten Aufruf steht `x` mit dem Wert 9 im Rahmen von `main`.
 - Die Ausgabe am Ende: `18 Punkte: bestanden`, `25 Punkte: bestanden`, `9 Punkte: nicht bestanden`.
@@ -120,7 +120,7 @@ Reiter: rueckgabe
 
 ### Aufbau der Darstellung
 
-- Zuerst „Ausprobieren: Zeile für Zeile“ mit einer kurzen Einleitung, Anordnung wie in Schritt 1. Die Einleitung verweist für die Note aus einer Punktzahl zurück auf die Lektion „Die switch-Anweisung“, dort stand die switch-Anweisung in `main`. Zwischen den Rahmen und dem Satz zum Schritt erscheint bei einer return-Anweisung ein gestrichelter Kasten „Rückgabe“ mit dem Wert, der zu `main` zurückgeht.
+- Zuerst „Ausprobieren: welcher Wert geht an main zurück?“ mit einer kurzen Einleitung, Anordnung wie in Schritt 1. Die Einleitung verweist für die Note aus einer Punktzahl zurück auf die Lektion „Die switch-Anweisung“, dort stand die switch-Anweisung in `main`. Zwischen den Rahmen und dem Satz zum Schritt erscheint bei einer return-Anweisung ein gestrichelter Kasten „Rückgabe“ mit dem Wert, der zu `main` zurückgeht.
 - Das Programm: Zeile 1 bis 9 `func note(p int) string {`, `switch {`, `case p >= 25:`, `return "sehr gut"`, `case p >= 15:`, `return "bestanden"`, `}`, `return "nicht bestanden"`, `}`. Zeile 11 bis 17 `func summe(a [6]int) int {`, `s := 0`, `for _, v := range a {`, `s += v`, `}`, `return s`, `}`. Zeile 19 bis 24 `func main() {`, das Literal von `punkte`, `n := note(18)`, `fmt.Println(n)`, `fmt.Println(summe(punkte))`, `}`.
 - Der Lauf hat 19 Schritte. `note(18)`: Zeile 3 ergibt `false`, Zeile 5 ergibt `true`, Zeile 6 liefert `"bestanden"`, und `n` bekommt den Wert. `summe(punkte)`: Im Rahmen von `summe` stehen das Array `a` als Reihe von Kästen mit dem Index darüber, `s` und `v`. Das Element, das die Schleife gerade liest, ist gelb. `s` wächst über 18, 43, 52, 82, 104 auf 118. Zeile 16 liefert 118.
 - Die Ausgabe am Ende: `bestanden`, `118`.
@@ -145,7 +145,7 @@ Reiter: tupel
 
 ### Aufbau der Darstellung
 
-- Zuerst „Ausprobieren: vier Aufrufe“. Ein fester Codeblock zeigt die Funktion `kleinsteUndBeste(a [6]int) (int, int)`: `kleinste, beste := a[0], a[0]`, eine Schleife mit `for _, v := range a`, die `kleinste` bei `v < kleinste` und `beste` bei `v > beste` ersetzt, und `return kleinste, beste`.
+- Zuerst „Ausprobieren: wie nimmt main zwei Rückgabewerte entgegen?“. Ein fester Codeblock zeigt die Funktion `kleinsteUndBeste(a [6]int) (int, int)`: `kleinste, beste := a[0], a[0]`, eine Schleife mit `for _, v := range a`, die `kleinste` bei `v < kleinste` und `beste` bei `v > beste` ersetzt, und `return kleinste, beste`.
 - Darunter vier Knöpfe mit je einem Aufruf in `main`:
   - `k, b := kleinsteUndBeste(punkte)` mit `fmt.Println(k, b)`: Ausgabe `9 30`.
   - `_, b := kleinsteUndBeste(punkte)` mit `fmt.Println(b)`: Ausgabe `30`.
@@ -173,7 +173,7 @@ Reiter: fehler
 
 ### Aufbau der Darstellung
 
-- Zuerst „Ausprobieren: drei Eingaben“. Das Programm steht über den Knöpfen: `var a, b int`, `n, err := fmt.Scan(&a, &b)`, `fmt.Println(n, err)`, `fmt.Println(a, b)`. Zeile 2 ist gelb markiert.
+- Zuerst „Ausprobieren: was meldet fmt.Scan bei einer falschen Eingabe?“. Das Programm steht über den Knöpfen: `var a, b int`, `n, err := fmt.Scan(&a, &b)`, `fmt.Println(n, err)`, `fmt.Println(a, b)`. Zeile 2 ist gelb markiert.
 - Drei Knöpfe mit je einer Eingabe:
   - „Eingabe: 6 8“: Ausgabe `2 <nil>` und `6 8`.
   - „Eingabe: 7 ups“: Ausgabe `1 expected integer` und `7 0`.
@@ -198,7 +198,7 @@ Reiter: kopie
 
 ### Aufbau der Darstellung
 
-- Zuerst „Ausprobieren: Zeile für Zeile“ mit einer kurzen Einleitung. Über der Demo stehen drei Knöpfe zur Wahl des Programms, darunter die Anordnung wie in Schritt 1, mit dem Kasten „Rückgabe“ wie in Schritt 3.
+- Zuerst „Ausprobieren: ändert die Funktion die Variable von main?“ mit einer kurzen Einleitung. Über der Demo stehen drei Knöpfe zur Wahl des Programms, darunter die Anordnung wie in Schritt 1, mit dem Kasten „Rückgabe“ wie in Schritt 3.
   - „verdopple“: `func verdopple(n int) {`, `n = n * 2`, `fmt.Println("in verdopple:", n)`, `}`, in `main` `x := 21`, `verdopple(x)`, `fmt.Println("in main:", x)`. Der Lauf hat 8 Schritte. Ausgabe `in verdopple: 42`, `in main: 21`.
   - „kulanz ohne Rückgabe“: `func kulanz(a [6]int) {`, `for i := range a {`, `if a[i] < 10 {`, `a[i] = 10`, `}`, `}`, `fmt.Println("in kulanz:", a)`, `}`, in `main` das Literal von `punkte`, `kulanz(punkte)` in Zeile 12, `fmt.Println("in main:  ", punkte)` in Zeile 13. Der Lauf hat 14 Schritte. Ausgabe `in kulanz: [18 25 10 30 22 14]`, `in main:   [18 25 9 30 22 14]`.
   - „kulanz mit Rückgabe“: `func kulanz(a [6]int) [6]int {` mit der gleichen Schleife und `return a` in Zeile 7, in `main` `punkte = kulanz(punkte)` in Zeile 12 und `fmt.Println(punkte)`. Der Lauf hat 14 Schritte. Ausgabe `[18 25 10 30 22 14]`.
@@ -224,7 +224,7 @@ Reiter: fallstricke
 
 ### Aufbau der Darstellung
 
-- Zuerst „Ausprobieren: was Go dazu sagt“ mit einer kurzen Einleitung. Darin vier Knöpfe:
+- Zuerst „Ausprobieren: übersetzt Go das Programm, und was gibt es aus?“ mit einer kurzen Einleitung. Darin vier Knöpfe:
   - „Rückgabe nicht zugewiesen“: `func verdoppelt(n int) int { return n * 2 }`, in `main` `x := 21`, `verdoppelt(x)`, `fmt.Println(x)`. Ausgabe `21`. Go meldet nichts. Richtig ist `x = verdoppelt(x)`.
   - „return fehlt“: `func note(p int) string` mit `return "bestanden"` nur im if-Zweig. Meldung des Compilers `missing return`.
   - „Zwei Rückgaben, eine Variable“: `func geordnet(a, b int) (int, int)` liefert die zwei Zahlen aufsteigend, in `main` `q := geordnet(7, 3)`. Meldung `assignment mismatch: 1 variable but geordnet returns 2 values`. Mit `k, g := geordnet(7, 3)` gibt `fmt.Println(k, g)` `3 7` aus.
@@ -297,7 +297,7 @@ Reiter: ausprobieren
 - 7.2
 - 4.7
 
-## Schritt 10: Bezug zum Kurstext
+## Bezug zum Kurstext
 
 Reiter: kurstext
 
