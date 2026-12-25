@@ -2,7 +2,7 @@
 
 Die Seite nimmt zusammen, was der Kurstext zu Gleitkommazahlen sagt, und ergänzt es um das Rechnen mit Gleitkommazahlen und ihre Ausgabe. Schritt 1 zeigt Gleitkomma-Literale wie `3.14` und `1e3` und ihren Typ `float64`. Schritt 2 zeigt Mantisse und Exponent im Dezimalsystem an Ziffernfolge und Zehnerpotenz. Schritt 3 zeigt mit vier Ziffern, warum Gleitkommazahlen Fehler erzeugen. Schritt 4 zeigt das gleiche Prinzip im Binärsystem an einem Modell mit 8 Bit Mantisse, Schritt 5 die Fehler, die dort entstehen. Schritt 6 erklärt, warum 0,1 + 0,2 nicht 0,3 ergibt und wie Fehler beim Rechnen wachsen. Schritt 7 vergleicht `float32` und `float64`. Schritt 8 zeigt die Operatoren, dass es `%` nur für ganze Zahlen gibt und dass Go `float64` und `int` nicht mischt. Schritt 9 zeigt, warum 0.1 + 0.2 nicht 0.3 ergibt, den Vergleich mit Toleranz, Überlauf und Unterlauf. Schritt 10 zeigt die Ausgabe mit `%v`, `%f`, `%.2f` und `%8.3f`, Schritt 11 ein Quiz mit sechs Fragen, Schritt 12 vier kleine Programme zum Ausführen. Vor „Worum es geht“ steht der Reiter „Wo wir stehen“ mit drei Fragen zum Vorwissen. Die Seite gehört zu Abschnitt 4.4 des Kurstexts mit 4.4.1 bis 4.4.5, dazu 4.1 für die Operatoren und 4.2.1 für die Ausgabe.
 
-Die Seite hat fünfzehn Reiter: Wo wir stehen, Worum es geht, die Schritte 1 bis 12 und Bezug zum Kurstext als Schritt 13. Seit 2026-11-16 hat das Dezimalsystem mit Schritt 2 einen eigenen Reiter (Anker `dezimal`), das Binärsystem folgt als Schritt 4 (Anker `binaer`) und Schritt 5 (Anker `speichern`), Thomas' Wort: „im Prinzip parallel zum Dezimalsystem“. Sichtbar ist immer nur ein Reiter.
+Die Seite hat fünfzehn Reiter: Wo wir stehen, Worum es geht, die Schritte 1 bis 12 und Bezug zum Kurstext, der nicht als Schritt zählt (Thomas am 2026-12-22). Seit 2026-11-16 hat das Dezimalsystem mit Schritt 2 einen eigenen Reiter (Anker `dezimal`), das Binärsystem folgt als Schritt 4 (Anker `binaer`) und Schritt 5 (Anker `speichern`), Thomas' Wort: „im Prinzip parallel zum Dezimalsystem“. Sichtbar ist immer nur ein Reiter.
 
 Für alle Schritte gilt:
 
@@ -51,7 +51,7 @@ Reiter: worum
 - Der Text nennt Beispiele für Größen, die keine ganzen Zahlen sind: ein Radius von 2,5 Metern, eine Temperatur von −0,5 Grad, die Kreiszahl π. Eine Gleitkommazahl ist eine Näherung einer reellen Zahl.
 - Er nennt die Typen `float32` und `float64`, `float64` für die Praxis, und dass 0.1 + 0.2 nicht genau 0.3 ergibt.
 - Vor „Wie die Lektion vorgeht“ ein Block „Warum Gleitkommazahlen?“ mit drei Punkten: sehr große und sehr kleine Zahlen, derselbe Typ fasst `3e8` und `1e-9`, ein Ganzzahl-Typ keinen Wert zwischen 0 und 1; berechnete Werte richtig vergleichen, nicht mit `==`, sondern über den Abstand; Rechenfehler einschätzen, 1000-mal 0.1 ergibt nicht genau 100, der Fehler kann mit jeder Rechnung wachsen.
-- Unter „Wie die Lektion vorgeht“ steht der Aufbau: jedes Problem zuerst im Dezimalsystem, dann im Binärsystem. Fünf Punkte fassen die Schritte zusammen: Schreiben (1), Dezimalsystem (2 und 3), Binärsystem (4 bis 6), in Go anwenden (7 bis 10), Üben (11 und 12). Schritt 13 ist der Bezug zum Kurstext.
+- Unter „Wie die Lektion vorgeht“ steht der Aufbau: jedes Problem zuerst im Dezimalsystem, dann im Binärsystem. Fünf Punkte fassen die Schritte zusammen: Schreiben (1), Dezimalsystem (2 und 3), Binärsystem (4 bis 6), in Go anwenden (7 bis 10), Üben (11 und 12). Den Bezug zum Kurstext nennt der letzte Reiter, er zählt nicht als Schritt.
 
 ### Handgriffe
 
@@ -337,7 +337,7 @@ Reiter: ausprobieren
 - 4.4
 - 4.2.1
 
-## Schritt 13: Bezug zum Kurstext
+## Bezug zum Kurstext
 
 Reiter: kurstext
 
