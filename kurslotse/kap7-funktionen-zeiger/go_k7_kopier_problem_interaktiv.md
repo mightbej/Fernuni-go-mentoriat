@@ -2,7 +2,7 @@
 
 Die Seite ist ein Exkurs. Sie rechnet an einer Funktion `swap` aus, wie viele Elemente ein Programm kopiert, wenn es ein Array als Wert an eine Funktion übergibt. Am Ende kündigt sie den Ausweg mit einem Zeiger an. Sie steht zwischen der Lektion „Funktionen in Go“ und der Lektion „Zeiger in Go“ und gehört zu Kapitel 7 des Kurstexts, Abschnitt 7.2 und 7.3, Seiten 169–172.
 
-Die Seite hat sechs Reiter: Wo wir stehen, Worum es geht, die Schritte 1 bis 3 und Bezug zum Kurstext als Schritt 4. Sichtbar ist immer nur ein Reiter.
+Die Seite hat sechs Reiter: Wo wir stehen, Worum es geht, die Schritte 1 bis 3 und Bezug zum Kurstext, der nicht als Schritt zählt (Thomas am 2026-12-22). Sichtbar ist immer nur ein Reiter. Seit 2026-12-25 folgt die Seite den Regeln vom 2026-12-22: ein Absatz je Sinneinheit statt eines Zeilenumbruchs nach jedem Satz, Schlüsselwörter fett als roter Faden, und jede Demo stellt in ihrer Überschrift eine Frage. Der Inhalt ist dabei gleich geblieben.
 
 Für alle Schritte gilt:
 
@@ -67,8 +67,8 @@ Reiter: tausch
 
 ### Aufbau der Darstellung
 
-- Zuerst „Ausprobieren: ein Aufruf von swap“. Die Demo zeigt zehn Zeilen auf dunklem Grund: die Funktion `swap(a [10]int, i int, j int) [10]int` mit `a[i], a[j] = a[j], a[i]` und `return a`, darunter `main` mit dem Array, `a = swap(a, 0, 1)` und `fmt.Println(a)`. Die Zeile, die zuletzt lief, ist hell unterlegt.
-- Darunter stehen drei Knöpfe „nächste Anweisung“, „eine Anweisung zurück“ und „von vorn“, dann die Rahmen mit Variablen, die Ausgabe und ein Kasten mit einem Satz zur letzten Anweisung. Jede laufende Funktion hat einen Rahmen. Ein Array steht als Reihe kleiner Felder da.
+- Zuerst „Ausprobieren: wie viele Elemente kopiert ein Aufruf von swap?“. Die Demo zeigt zehn Zeilen auf dunklem Grund: die Funktion `swap(a [10]int, i int, j int) [10]int` mit `a[i], a[j] = a[j], a[i]` und `return a`, darunter `main` mit dem Array, `a = swap(a, 0, 1)` und `fmt.Println(a)`. Die Zeile, die zuletzt lief, ist hell unterlegt.
+- Darunter stehen drei Knöpfe „nächste Anweisung“, „eine Anweisung zurück“ und „von vorn“, dann die Rahmen mit Variablen, die Ausgabe und ein Kasten mit einem Satz zur letzten Anweisung. Für jeden laufenden Aufruf zeichnet die Demo einen Rahmen mit seinen Variablen. Ein Array steht als Reihe kleiner Felder da.
 - Farben: Gelb unterlegt ist eine Variable, die neu ist oder gerade einen neuen Wert bekommen hat. Grün sind die Elemente, die die letzte Anweisung getauscht hat. Der Rahmen einer beendeten Funktion ist gestrichelt.
 - Der Ablauf hat sechs Schritte: Array anlegen. Aufruf: Der Parameter `a` bekommt eine Kopie aller zehn Elemente, kopiert sind 10. Tausch in der Kopie, das Array in `main` ist unverändert. `return a`. Zuweisung in `main`: zehn Elemente zurück, kopiert sind 20. Ausgabe `[7 42 19 88 3 25 71 14 60 9]`.
 - Der Satz unter der Demo zählt die kopierten Elemente mit.
@@ -91,7 +91,7 @@ Reiter: zaehlen
 
 ### Aufbau der Darstellung
 
-- Zuerst „Ausprobieren: die Länge des Arrays wählen“. Die Demo hat vier Knöpfe für die Länge: 10, 100, 1.000 und 1.000.000 Elemente. Eine Tabelle zeigt die kopierten Elemente für einen Aufruf von `swap`, für Selection Sort mit `findMin` und `swap` und für Bubble Sort mit `isGreater` und `swap`. Ein Kasten darunter nennt die Zahl für einen Aufruf von `swap` in einem Satz.
+- Zuerst „Ausprobieren: wie wächst die Zahl der Kopien mit der Länge des Arrays?“. Die Demo hat vier Knöpfe für die Länge: 10, 100, 1.000 und 1.000.000 Elemente. Eine Tabelle zeigt die kopierten Elemente für einen Aufruf von `swap`, für Selection Sort mit `findMin` und `swap` und für Bubble Sort mit `isGreater` und `swap`. Ein Kasten darunter nennt die Zahl für einen Aufruf von `swap` in einem Satz.
 - Die Zahlen: Bei 10 Elementen 20, höchstens 270 und höchstens 1.350. Bei 100 Elementen 200, höchstens 29.700 und höchstens 1.485.000. Bei 1.000 Elementen 2.000, höchstens 2.997.000 und höchstens 1.498.500.000. Bei 1.000.000 Elementen 2.000.000, höchstens 2.999.997.000.000 und höchstens 1.499.998.500.000.000.000.
 - Ein `int` belegt auf einem 64-Bit-Rechner 8 Byte. Bei 1.000.000 Elementen kopiert ein Aufruf von `swap` 16 Megabyte. Das sagt der Kasten, wenn diese Länge gewählt ist.
 - Danach „Die Rechnung“: Ein Aufruf von `swap` kopiert bei einem Array der Länge n zweimal n Elemente.
@@ -138,7 +138,7 @@ Reiter: zeiger
 
 - 7.3
 
-## Schritt 4: Bezug zum Kurstext
+## Bezug zum Kurstext
 
 Reiter: kurstext
 

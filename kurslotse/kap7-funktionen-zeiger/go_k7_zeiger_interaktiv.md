@@ -2,7 +2,7 @@
 
 Die Seite ist die neue Lektion 2 zu Kapitel 7. Sie zeigt den Zeiger: die Adresse einer Variable und den Zeiger-Typ, das Lesen und Schreiben über den Zeiger, den Zeiger als Parameter, den Zeiger auf ein Array und die Fallstricke dabei. Schritt 6 ist ein Quiz mit fünf Fragen, Schritt 7 hat vier kleine Programme zum Ausführen. Vor „Worum es geht“ steht der Reiter „Wo wir stehen“ mit drei Fragen zum Vorwissen. Die Seite gehört zu den Abschnitten 7.3, 7.4 und 7.4.1 des Kurstexts, Seiten 171–180.
 
-Die Seite hat zehn Reiter: Wo wir stehen, Worum es geht, die Schritte 1 bis 7 und Bezug zum Kurstext als Schritt 8. Sichtbar ist immer nur ein Reiter.
+Die Seite hat zehn Reiter: Wo wir stehen, Worum es geht, die Schritte 1 bis 7 und Bezug zum Kurstext, der nicht als Schritt zählt (Thomas am 2026-12-22). Sichtbar ist immer nur ein Reiter. Seit 2026-12-25 folgt die Seite den Regeln vom 2026-12-22: ein Absatz je Sinneinheit statt eines Zeilenumbruchs nach jedem Satz, Schlüsselwörter fett als roter Faden, und jede Demo stellt in ihrer Überschrift eine Frage. Der Inhalt ist dabei gleich geblieben.
 
 Für alle Schritte gilt:
 
@@ -11,8 +11,8 @@ Für alle Schritte gilt:
 - Das begleitende Beispiel sind die Punktzahlen von sechs Einsendeaufgaben aus Kapitel 6: `punkte := [6]int{18, 25, 9, 30, 22, 14}`. Die Funktion `kulanz` hebt jede Punktzahl unter 10 auf 10 an, das Ergebnis ist `[18 25 10 30 22 14]`. In der Lektion „Funktionen in Go“ hat `kulanz` nur ihre Kopie geändert. Hier bekommt sie die Adresse des Arrays.
 - Die Lektion verwendet eigene Beispiele statt der Beispiele des Kurstexts: `x`, `p`, `verdopple(p *int)` und `kulanz(pa *[6]int)`. Listing 7.2 mit `negToZeroPointer`, die Funktion `incr`, der Zeiger auf einen Zeiger mit dem Typ `**int`, die Ausgabe mit `%p` und der Sprachvergleich mit C und Java stehen nur im Reiter „Bezug zum Kurstext“.
 - Die Demos im Einzelschritt sind zweispaltig: links das Programm mit Zeilennummern, rechts die Knöpfe „Nächster Schritt“, „Einen Schritt zurück“ und „Von vorn“, darunter die Rahmen, ein Kasten mit dem Satz zum Schritt und die Ausgabe. Gelb ist die Zeile, die gerade läuft. Ein grüner Strich links zeigt eine Zeile, die schon gelaufen ist, ein blauer Strich die Zeile, in der `main` auf das Ende eines Aufrufs wartet.
-- Die Rahmen sind ein Modell: Jede Funktion, die gerade läuft, hat einen Rahmen mit ihren Variablen als Kästen. Ein gelber Kasten ist eben entstanden oder hat sich geändert. Ein gestrichelter Rahmen gehört zu einer Funktion, die eben zu Ende gegangen ist.
-- Ein Zeiger ist ein Kasten mit orangefarbenem Rand. In ihm steht „Adresse von“ und der Name der Variable, oder `nil`. Von ihm geht ein orangefarbener Pfeil zu der Variable, deren Adresse er enthält, auch von einem Rahmen in einen anderen. Der Pfeil ist ein Modell: Im Rechner steht im Zeiger eine Zahl, die Adresse. Das sagt Schritt 1 unter „Das Modell mit dem Pfeil“.
+- Für jeden laufenden Aufruf zeichnet die Demo einen Rahmen mit seinen Variablen als Kästen. Ein gelber Kasten ist eben entstanden oder hat sich geändert. Ein gestrichelter Rahmen gehört zu einer Funktion, die eben zu Ende gegangen ist.
+- Ein Zeiger ist ein Kasten mit orangefarbenem Rand. In ihm steht „Adresse von“ und der Name der Variable, oder `nil`. Von ihm geht ein orangefarbener Pfeil zu der Variable, deren Adresse er enthält, auch von einem Rahmen in einen anderen. Im Zeiger steht eine Zahl, die Adresse. Das sagt Schritt 1 unter „Was in p steht“.
 - Adressen als Zahlen zeigt die Lektion nicht, auch keinen Hauptspeicher mit Zellen. Das zeigt die nächste Lektion „Speichermodell: Zeiger“. Ein echtes Programm gibt für einen Zeiger eine Zahl wie `0xc00000a0a8` aus, bei jedem Lauf eine andere.
 - Zeiger als Rückgabe, die Lebenszeit einer Variable und `new` stehen nicht mehr in dieser Lektion. Dafür gibt es die eigene Lektion „Zeiger als Rückgabe, Lebenszeit und new“, mit Link unter „Nächste Schritte“ in Schritt 7. Die alten Adressen `#rueckgabe`, `#lebenszeit` und `#new` führen auf Schritt 7.
 - Jeder Schritt 1 bis 5 hat drei Teile: zuerst „Ausprobieren“ mit der Demo und einer kurzen Einleitung, dann die Unterweisung, die erklärt, was die Demo gezeigt hat, zuletzt der blaue Kasten „Teste dich“ mit zwei oder drei Fragen und aufklappbarer Auflösung. Die Fragen nehmen andere Werte als Unterweisung und Demo.
@@ -71,14 +71,14 @@ Reiter: adresse
 
 ### Aufbau der Darstellung
 
-- Zuerst „Ausprobieren: Zeile für Zeile“ mit einer kurzen Einleitung. Die Demo führt dieses Programm aus:
+- Zuerst „Ausprobieren: was steht im Zeiger p?“ mit einer kurzen Einleitung. Die Demo führt dieses Programm aus:
   - Zeile 1 `func main() {`, Zeile 2 `x := 42`, Zeile 3 `var p *int`, Zeile 4 `fmt.Println(p == nil)`, Zeile 5 `p = &x`, Zeile 6 `fmt.Println(p == nil)`, Zeile 7 `}`.
   - Ausgabe: `true`, danach `false`.
 - Im Rahmen von `main` stehen die Kästen `x` mit 42 und `p`. Nach Zeile 3 steht in `p` der Wert `nil`, ohne Pfeil. Nach Zeile 5 steht in `p` „Adresse von x“, und ein Pfeil geht von `p` zu `x`. Der Wert von `x` ändert sich dabei nicht.
 - Nach der Demo unter „Der Adressoperator“: Jede Variable belegt Platz im Speicher, und der Platz hat eine Adresse. `&x` ist die Adresse von `x`. Der Operand ist eine Variable. Eine Ausnahme sind zusammengesetzte Literale, sie folgen in Kapitel 8 in der Lektion „Zeiger auf Verbünde“. Auch ein Element eines Arrays wie `punkte[2]` hat eine Adresse.
 - Unter „Der Zeiger-Typ“: Zu jedem Typ `T` gibt es den Zeiger-Typ `*T`. `*int` heißt „Zeiger auf int“. `var p *int` nimmt die Adresse einer `int`-Variable auf. Der Null-Wert ist `nil`, der Zeiger zeigt dann auf keine Variable. In `p` passt nicht die Adresse einer `float64`-Variable.
 - Unter „p zeigt auf x“: die Sprechweisen „`p` zeigt auf `x`“ und „`p` enthält die Adresse von `x`“. `x` und `p` sind zwei Variablen.
-- Unter „Das Modell mit dem Pfeil“: Der Pfeil ist ein Modell, im Rechner gibt es keinen Pfeil. In `p` steht eine Zahl, bei jedem Lauf eine andere, zum Beispiel `0xc00000a0a8`. Link auf die Lektion „Speichermodell: Zeiger“.
+- Unter „Was in p steht“: In `p` steht eine Zahl, bei jedem Lauf eine andere, zum Beispiel `0xc00000a0a8`. Link auf die Lektion „Speichermodell: Zeiger“.
 - Am Ende der blaue Kasten „Teste dich“: `&f` hat bei `f` vom Typ `float64` den Typ `*float64`. `var q *string` und `fmt.Println(q == nil)` gibt `true` aus. `f := 1.5` und `var p *int = &f` übersetzt Go nicht, Meldung `cannot use &f (value of type *float64) as *int value in variable declaration`.
 
 ### Handgriffe
@@ -95,7 +95,7 @@ Reiter: operatoren
 
 ### Aufbau der Darstellung
 
-- Zuerst „Ausprobieren: Zeile für Zeile“ mit einer kurzen Einleitung. Die Demo führt dieses Programm aus:
+- Zuerst „Ausprobieren: welche Variable ändert die Zuweisung über *p?“ mit einer kurzen Einleitung. Die Demo führt dieses Programm aus:
   - Zeile 1 `func main() {`, Zeile 2 `x := 42`, Zeile 3 `p := &x`, Zeile 4 `fmt.Println(*p)`, Zeile 5 `*p = 33`, Zeile 6 `fmt.Println(x)`, Zeile 7 `x = 50`, Zeile 8 `fmt.Println(*p)`, Zeile 9 `}`.
   - Ausgabe: `42`, `33`, `50`.
 - Im Rahmen von `main` stehen `x` und `p` mit dem Pfeil von `p` zu `x`. In Zeile 5 wird der Kasten von `x` gelb und zeigt 33, obwohl der Name `x` in der Zeile nicht vorkommt. In Zeile 7 bekommt `x` über den Namen den Wert 50, und Zeile 8 liest ihn über `*p`.
@@ -118,7 +118,7 @@ Reiter: parameter
 
 ### Aufbau der Darstellung
 
-- Zuerst „Ausprobieren: Zeile für Zeile“ mit einer kurzen Einleitung. Die Demo führt dieses Programm aus:
+- Zuerst „Ausprobieren: wie ändert verdopple die Variable x von main?“ mit einer kurzen Einleitung. Die Demo führt dieses Programm aus:
   - Zeile 1 `func verdopple(p *int) {`, Zeile 2 `*p = *p * 2`, Zeile 3 `}`, Zeile 5 `func main() {`, Zeile 6 `x := 21`, Zeile 7 `verdopple(&x)`, Zeile 8 `fmt.Println("in main:", x)`, Zeile 9 `}`.
   - Ausgabe: `in main: 42`.
 - Zu sehen sind zwei Rahmen. Beim Aufruf in Zeile 7 entsteht im Rahmen von `verdopple` der Parameter `p` mit „Adresse von x“, und ein Pfeil geht von dort zum Kasten `x` im Rahmen von `main`. In Zeile 2 wird der Kasten `x` im Rahmen von `main` gelb und zeigt 42. Nach Zeile 3 ist der Rahmen von `verdopple` gestrichelt, `x` bleibt 42.
@@ -144,7 +144,7 @@ Reiter: array
 
 ### Aufbau der Darstellung
 
-- Zuerst „Ausprobieren: Zeile für Zeile“ mit einer kurzen Einleitung. Darin zwei Programme zur Wahl:
+- Zuerst „Ausprobieren: ändert kulanz jetzt das Array von main?“ mit einer kurzen Einleitung. Darin zwei Programme zur Wahl:
   - „kulanz mit Zeiger“: Zeile 1 `func kulanz(pa *[6]int) {`, Zeile 2 `for i := range *pa {`, Zeile 3 `if (*pa)[i] < 10 {`, Zeile 4 `(*pa)[i] = 10`, Zeile 9 `func main() {`, Zeile 10 `punkte := [6]int{18, 25, 9, 30, 22, 14}`, Zeile 11 `kulanz(&punkte)`, Zeile 12 `fmt.Println(punkte)`. Ausgabe `[18 25 10 30 22 14]`.
   - „zum Vergleich: kulanz mit Kopie“: das Programm aus der Lektion „Funktionen in Go“ mit `func kulanz(a [6]int)`, `kulanz(punkte)` und zwei Ausgaben. Ausgabe `in kulanz: [18 25 10 30 22 14]`, danach `in main:   [18 25 9 30 22 14]`.
 - Im Programm mit Zeiger steht das Array nur im Rahmen von `main`. Im Rahmen von `kulanz` stehen `pa` mit „Adresse von punkte“ und `i`. Ein Pfeil geht von `pa` zum Array im Rahmen von `main`. Das Schild hinter Zeile 11 heißt „Aufruf: 1 Adresse kopiert“. Gelb ist das Element, das die Schleife prüft, grün das Element mit dem Index 2 nach der Zuweisung. Beide Markierungen stehen im Rahmen von `main`.
@@ -170,7 +170,7 @@ Reiter: fallstricke
 
 ### Aufbau der Darstellung
 
-- Zuerst „Ausprobieren: was Go dazu sagt“ mit einer kurzen Einleitung. Darin sechs Knöpfe. Die Zeilen stehen im Rumpf von `main`:
+- Zuerst „Ausprobieren: übersetzt Go das Programm, und was gibt es aus?“ mit einer kurzen Einleitung. Darin sechs Knöpfe. Die Zeilen stehen im Rumpf von `main`:
   - „*p bei nil“: `var p *int`, `fmt.Println(*p)`. Abbruch zur Laufzeit `panic: runtime error: invalid memory address or nil pointer dereference`.
   - „*x bei einem int“: `x := 42`, `fmt.Println(*x)`. Meldung des Compilers `invalid operation: cannot indirect x (variable of type int)`.
   - „p = x“: `x := 42`, `var p *int`, `p = x`. Meldung `cannot use x (variable of type int) as *int value in assignment`.
@@ -178,7 +178,7 @@ Reiter: fallstricke
   - „p + 1“: `x := 42`, `p := &x`, `p = p + 1`. Meldung `invalid operation: p + 1 (mismatched types *int and untyped int)`.
   - „Zeiger vergleichen“: `y, z := 5, 5`, `fmt.Println(y == z)`, `fmt.Println(&y == &z)`, `p, q := &y, &y`, `fmt.Println(p == q)`. Ausgabe `true`, `false`, `true`.
 - Darunter das Programm mit der gelb markierten Zeile, die Art des Ergebnisses (Meldung des Compilers, Abbruch zur Laufzeit oder Ausgabe), das Ergebnis und eine Erklärung. Vom Abbruch zur Laufzeit zeigt die Demo die erste Zeile.
-- Unter „Ein Zeiger mit dem Wert nil“: Go übersetzt `*p`, das Programm bricht zur Laufzeit ab. Wer nicht sicher ist, prüft vorher mit `p != nil`.
+- Unter „Ein Zeiger mit dem Wert nil“: Go übersetzt `*p`, das Programm bricht zur Laufzeit ab. Bist du nicht sicher, prüfe vorher mit `p != nil`.
 - Unter „Stern und & an der falschen Stelle“: Der Stern folgt nur einem Zeiger. In einen Zeiger passt nur eine Adresse, richtig ist `p = &x`. Ein einfaches Literal wie `42` hat keine Adresse. Eine Ausnahme sind zusammengesetzte Literale: `&[3]int{1, 2, 3}` übersetzt Go, darauf baut die Lektion „Zeiger auf Verbünde“ in Kapitel 8 auf.
 - Unter „Mit einem Zeiger wird nicht gerechnet“: `p + 1` und `p++` übersetzt Go nicht. Gemeint ist fast immer `*p + 1`.
 - Unter „Zeiger vergleichen“: Zwei Zeiger sind gleich, wenn sie auf dieselbe Variable zeigen oder beide `nil` sind. `&y == &z` ergibt `false`, auch wenn `y == z` den Wert `true` hat.
@@ -245,7 +245,7 @@ Reiter: ausprobieren
 - 7.3
 - 7.4.1
 
-## Schritt 8: Bezug zum Kurstext
+## Bezug zum Kurstext
 
 Reiter: kurstext
 

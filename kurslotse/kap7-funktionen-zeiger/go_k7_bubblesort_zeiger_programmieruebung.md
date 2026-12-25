@@ -2,7 +2,7 @@
 
 Die Seite ist eine Programmierübung. Sie stellt die Funktionen `isGreater` und `swap` aus der Übung „Bubble Sort mit Funktionen“ auf Zeiger um. Die Funktionen bekommen die Adresse des Arrays, das Programm kopiert kein Element mehr. Vor „Worum es geht“ steht der Reiter „Wo wir stehen“ mit drei Fragen zum Vorwissen. Die Seite gehört zu Kapitel 7 des Kurstexts, Abschnitt 7.3 und 7.4, Seiten 171–180.
 
-Die Seite hat sieben Reiter: Wo wir stehen, Worum es geht, die Schritte 1 bis 4 und Bezug zum Kurstext als Schritt 5. Sichtbar ist immer nur ein Reiter.
+Die Seite hat sieben Reiter: Wo wir stehen, Worum es geht, die Schritte 1 bis 4 und Bezug zum Kurstext, der nicht als Schritt zählt (Thomas am 2026-12-22). Sichtbar ist immer nur ein Reiter. Seit 2026-12-25 folgt die Seite den Regeln vom 2026-12-22: ein Absatz je Sinneinheit statt eines Zeilenumbruchs nach jedem Satz, Schlüsselwörter fett als roter Faden, und jede Demo stellt in ihrer Überschrift eine Frage. Der Inhalt ist dabei gleich geblieben.
 
 Für alle Schritte gilt:
 
@@ -58,8 +58,8 @@ Reiter: worum
 - Zu sehen ist eine Karte mit Text und den zwei Funktionen des Programms mit Kopien. Eine Demo gibt es hier nicht.
 - Eine Liste nennt, was am Programm mit Kopien stört: der Umweg über `a = swap(a, i)` und die 910 kopierten Elemente.
 - Unter „Womit das Programm auskommt“ stehen Links auf die Lektion „Zeiger in Go“, Schritt 1 zu Adresse und Zeiger-Typ, Schritt 3 mit `verdopple` und Schritt 4 mit `kulanz` und dem Parameter `pa *[6]int`, und auf den Exkurs „Das Kopier-Problem“.
-- Vor „Die fünf Schritte“ ein Block „Warum Zeiger im Sortierprogramm?“ mit drei Punkten: große Arrays, die Zahl der kopierten Elemente wächst schneller als das Array, ein Zeiger bleibt gleich groß; so sortiert auch der Kurstext, in Kapitel 8 bekommt `bubblesort` einen Zeiger auf ein Array von Verbünden; ein Muster für die folgenden Übungen, auch Insertion Sort und Quicksort bekommen einen Zeiger auf das Array.
-- Unter „Die fünf Schritte“ steht, dass in Schritt 1 und 3 zuerst mit der Demo ausprobiert wird. Eine Liste sagt, was die Schritte 1 bis 5 zeigen.
+- Vor „Die vier Schritte“ ein Block „Warum Zeiger im Sortierprogramm?“ mit drei Punkten: große Arrays, die Zahl der kopierten Elemente wächst schneller als das Array, ein Zeiger bleibt gleich groß; so sortiert auch der Kurstext, in Kapitel 8 bekommt `bubblesort` einen Zeiger auf ein Array von Verbünden; ein Muster für die folgenden Übungen, auch Insertion Sort und Quicksort bekommen einen Zeiger auf das Array.
+- Unter „Die vier Schritte“ steht, dass in Schritt 1 und 3 zuerst mit der Demo ausprobiert wird. Eine Liste sagt, was die Schritte 1 bis 4 zeigen. Ein letzter Punkt sagt, dass der Reiter „Bezug zum Kurstext“ nicht als Schritt zählt.
 
 ### Handgriffe
 
@@ -78,7 +78,7 @@ Reiter: tausch
 
 ### Aufbau der Darstellung
 
-- Zuerst, gleich unter der Überschrift des Schritts, „Ausprobieren: ein Tausch über den Zeiger“ mit einer kurzen Einleitung: Die Demo führt einen einzigen Aufruf `swap(&a, 0)` aus. Ein zweiter Absatz stellt den Hauptspeicher als Modell vor und sagt, dass die Adressen erfunden sind.
+- Zuerst, gleich unter der Überschrift des Schritts, „Ausprobieren: wo tauscht swap die zwei Elemente?“ mit einer kurzen Einleitung: Die Demo führt einen einzigen Aufruf `swap(&a, 0)` aus. Ein zweiter Absatz stellt den Hauptspeicher als Modell vor und sagt, dass die Adressen erfunden sind.
 - Die Demo zeigt neun Zeilen als nummerierte Liste auf dunklem Grund: `swap` in den Zeilen 1 bis 3 und `main` in den Zeilen 5 bis 9 mit dem Array, dem Aufruf `swap(&a, 0)` und `fmt.Println(a)`.
 - Darunter stehen drei Knöpfe „nächste Anweisung“, „eine Anweisung zurück“ und „von vorn“, Rahmen mit Variablen, der Hauptspeicher mit Blöcken, die Ausgabe und ein Kasten mit einem Satz.
 - Die Demo hat 5 Schritte: `main` legt das Array an. `main` ruft `swap(&a, 0)` auf, `pa` bekommt die Adresse von `a`, `i` bekommt 0. Die Tupel-Zuweisung tauscht `a[0]` und `a[1]` im Array von `main`. Die Funktion endet ohne Rückgabe. `fmt.Println` gibt `[7 42 19 88 3 25 71 14 60 9]` aus. Kopiert wird kein Element.
@@ -131,7 +131,7 @@ Reiter: durchgang
 
 ### Aufbau der Darstellung
 
-- Zuerst, gleich unter der Überschrift des Schritts, „Ausprobieren: der erste Durchgang, Aufruf für Aufruf“ mit einer kurzen Einleitung.
+- Zuerst, gleich unter der Überschrift des Schritts, „Ausprobieren: wie viele Elemente kopiert der erste Durchgang jetzt?“ mit einer kurzen Einleitung.
 - Die Demo zeigt 17 Zeilen: `isGreater` in den Zeilen 1 bis 3, `swap` in den Zeilen 5 bis 7 und `main` mit einer Schleife für einen Durchgang in den Zeilen 9 bis 17.
 - Darunter stehen drei Knöpfe „nächste Anweisung“, „eine Anweisung zurück“ und „von vorn“, Rahmen mit Variablen, der Hauptspeicher mit Blöcken, die Ausgabe und ein Kasten mit einem Satz.
 - Im Rahmen von `isGreater` und von `swap` steht kein Array. Dort steht der Zeiger `pa` mit dem Wert „Adresse von a“. Es gibt nur ein Array, im Rahmen von `main`.
@@ -180,7 +180,7 @@ Reiter: ausprobieren
 - 7.3
 - 7.4
 
-## Schritt 5: Bezug zum Kurstext
+## Bezug zum Kurstext
 
 Reiter: kurstext
 

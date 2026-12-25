@@ -2,7 +2,7 @@
 
 Die Seite zeigt im Modell, was ein Zeiger im Hauptspeicher ist: eine Variable, in deren Zellen die Adresse einer anderen Variable steht. Schritt 1 zeigt, was nach `p := &b` in den Zellen von `p` steht. Schritt 2 zeigt, welche Variable der Rechner bei `*p = 2000` liest und welche er beschreibt. Schritt 3 lässt den Studenten im Modell ein Bit der Adresse umschalten. Schritt 4 ist ein Quiz mit fünf Fragen, Schritt 5 bietet vier kleine Programme zum Ausführen. Vor „Worum es geht“ steht der Reiter „Wo wir stehen“ mit drei Fragen zum Vorwissen. Die Seite gehört zu Kapitel 7 und zu Abschnitt 7.4 des Kurstexts. Sie ist die dritte von vier HTML-Seiten mit dem gleichen Modell.
 
-Die Seite hat acht Reiter: Wo wir stehen, Worum es geht, die Schritte 1 bis 5 und Bezug zum Kurstext als Schritt 6. Sichtbar ist immer nur ein Reiter. Die Reiterfolge ist die aller neuen Lektionen.
+Die Seite hat acht Reiter: Wo wir stehen, Worum es geht, die Schritte 1 bis 5 und Bezug zum Kurstext, der nicht als Schritt zählt (Thomas am 2026-12-22). Sichtbar ist immer nur ein Reiter. Seit 2026-12-25 folgt die Seite den Regeln vom 2026-12-22: ein Absatz je Sinneinheit statt eines Zeilenumbruchs nach jedem Satz, Schlüsselwörter fett als roter Faden, und jede Demo stellt in ihrer Überschrift eine Frage. Der Inhalt ist dabei gleich geblieben. Die Reiterfolge ist die aller neuen Lektionen.
 
 Für alle Schritte gilt:
 
@@ -77,7 +77,7 @@ Reiter: zeiger
 
 ### Aufbau der Darstellung
 
-- Zuerst, gleich unter der Überschrift des Schritts, „Ausprobieren: das Programm bis Zeile 3“ mit einer kurzen Einleitung. Der Student soll das Programm bis zum Ende von Zeile 3 ausführen. Das sind vier Teilschritte.
+- Zuerst, gleich unter der Überschrift des Schritts, „Ausprobieren: was steht nach Zeile 3 in den Zellen von p?“ mit einer kurzen Einleitung. Der Student soll das Programm bis zum Ende von Zeile 3 ausführen. Das sind vier Teilschritte.
 - Das Programm steht als nummerierte Liste mit fünf Zeilen: `var b int32`, `b = 1000`, `p := &b`, `*p = 2000`, `fmt.Println(b)`. Die Zeilen stehen im Rumpf von `main`. Die Zeile, zu der der letzte Teilschritt gehört, steht weiß auf dunklem Grund mit gelbem Strich. Die Zeilen davor sind hell, die Zeilen danach blass.
 - Darunter stehen drei Knöpfe: „nächster Teilschritt“, „einen Teilschritt zurück“ und „von vorn“.
 - Links liegt der Hauptspeicher: 16 Zellen mit den Adressen 100 bis 115, auf einem breiten Bildschirm in zwei Reihen zu je 8 Zellen. In jeder Zelle steht oben die Adresse und darunter das Bitmuster aus acht Bits.
@@ -126,7 +126,7 @@ Reiter: zugriff
 
 ### Aufbau der Darstellung
 
-- Zuerst, gleich unter der Überschrift des Schritts, „Ausprobieren: die Zeilen 4 und 5“ mit einer kurzen Einleitung. Der Knopf „bis Zeile 3 ausführen“ führt das Programm von vorn bis zum Ende von Zeile 3 aus und zeigt Zelle 111 groß.
+- Zuerst, gleich unter der Überschrift des Schritts, „Ausprobieren: welche Zellen liest und beschreibt der Rechner bei *p = 2000?“ mit einer kurzen Einleitung. Der Knopf „bis Zeile 3 ausführen“ führt das Programm von vorn bis zum Ende von Zeile 3 aus und zeigt Zelle 111 groß.
 - Darunter steht dieselbe Demo wie in Schritt 1, mit demselben Stand. Was der Student in Schritt 1 getan hat, ist hier zu sehen, und umgekehrt.
 - Zeile 4, `*p = 2000`, braucht zwei Teilschritte: Im ersten trägt `p` den Rahmen „gelesen“, der Rechner liest die Zellen 104 bis 111 und findet die Zahl 100. Im zweiten trägt `b` den Rahmen „beschrieben“, der Rechner schreibt 2000 in die Zellen 100 bis 103.
 - Zeile 5, `fmt.Println(b)`, braucht einen Teilschritt: `b` trägt den Rahmen „gelesen“, die Ausgabe ist `2000`.
@@ -155,7 +155,7 @@ Reiter: verstellen
 
 ### Aufbau der Darstellung
 
-- Zuerst, gleich unter der Überschrift des Schritts, „Ausprobieren: ein Bit im Zeiger umschalten“. Die Einleitung sagt: In Go lässt sich eine Adresse nicht von Hand verstellen. Nur das Modell erlaubt es, damit der Student sieht, dass eine Adresse eine Zahl ist.
+- Zuerst, gleich unter der Überschrift des Schritts, „Ausprobieren: was geschieht, wenn in p die Zahl 101 steht?“. Die Einleitung sagt: In Go lässt sich eine Adresse nicht von Hand verstellen. Nur das Modell erlaubt es, damit der Student sieht, dass eine Adresse eine Zahl ist.
 - Eine Anleitung in vier Punkten: „bis Zeile 3 ausführen“ wählen, danach zeigt die Demo Zelle 111 groß, sie enthält 01100100; das Bit mit der Wertigkeit 1 einschalten, die Zelle enthält dann 01100101 und in `p` steht die Zahl 101; ansehen, wohin der Pfeil führt und welche Zellen die gestrichelte Linie umschließt; die Zeilen 4 und 5 ausführen.
 - Darunter steht dieselbe Demo wie in Schritt 1 und 2, mit demselben Stand.
 - Nur in diesem Schritt umschließt eine gestrichelte schwarze Linie mit dem Schild `*p` die 4 Zellen, die `*p` erreicht. Die Legende hat dafür einen dritten Eintrag: „Diese Zellen erreicht `*p`.“
@@ -226,7 +226,7 @@ Reiter: ausprobieren
 
 - 7.4
 
-## Schritt 6: Bezug zum Kurstext
+## Bezug zum Kurstext
 
 Reiter: kurstext
 

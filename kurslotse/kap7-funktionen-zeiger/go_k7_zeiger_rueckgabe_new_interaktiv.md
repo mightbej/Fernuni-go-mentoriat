@@ -2,7 +2,7 @@
 
 Die Seite ist die neue, kurze Lektion 4 zu Kapitel 7. Sie zeigt, wie eine Funktion einen Zeiger auf ihre lokale Variable zurückliefert, wie lange eine Variable lebt und wie `new` eine Variable ohne Namen erzeugt. Schritt 4 ist ein Quiz mit fünf Fragen, Schritt 5 hat drei kleine Programme zum Ausführen. Vor „Worum es geht“ steht der Reiter „Wo wir stehen“ mit drei Fragen zum Vorwissen. Die Seite gehört zu den Abschnitten 7.4.2 bis 7.4.6 des Kurstexts, Seiten 180–184.
 
-Die Seite hat acht Reiter: Wo wir stehen, Worum es geht, die Schritte 1 bis 5 und Bezug zum Kurstext als Schritt 6. Sichtbar ist immer nur ein Reiter.
+Die Seite hat acht Reiter: Wo wir stehen, Worum es geht, die Schritte 1 bis 5 und Bezug zum Kurstext, der nicht als Schritt zählt (Thomas am 2026-12-22). Sichtbar ist immer nur ein Reiter. Seit 2026-12-25 folgt die Seite den Regeln vom 2026-12-22: ein Absatz je Sinneinheit statt eines Zeilenumbruchs nach jedem Satz, Schlüsselwörter fett als roter Faden, und jede Demo stellt in ihrer Überschrift eine Frage. Der Inhalt ist dabei gleich geblieben.
 
 Für alle Schritte gilt:
 
@@ -12,9 +12,9 @@ Für alle Schritte gilt:
 - `new(T)` erzeugt eine Variable vom Typ `T`, gibt ihr den Null-Wert und liefert ihre Adresse vom Typ `*T`. Eine solche Variable heißt anonyme oder unbenannte Variable.
 - Die Lektion verwendet eigene Beispiele statt der Beispiele des Kurstexts. `giveMeFive`, `neueIntVar`, `neueIntVarNew` und die Schleife mit `for i := range 10` stehen nur im Reiter „Bezug zum Kurstext“.
 - Die Demos im Einzelschritt sind zweispaltig: links das Programm mit Zeilennummern, rechts die Knöpfe „Nächster Schritt“, „Einen Schritt zurück“ und „Von vorn“, darunter die Rahmen, in Schritt 1 und 2 der Kasten „Rückgabe“, ein Kasten mit dem Satz zum Schritt und die Ausgabe. Gelb ist die Zeile, die gerade läuft. Ein grüner Strich links zeigt eine Zeile, die schon gelaufen ist, ein blauer Strich die Zeile, in der `main` auf das Ende eines Aufrufs wartet.
-- Die Rahmen sind ein Modell. Ein grauer Rahmen steht für eine Funktion, die gerade läuft, mit ihren Variablen als Kästen. Ein gestrichelter grauer Rahmen gehört zu einer Funktion, die eben zu Ende gegangen ist.
-- Der grüne Rahmen „Variablen ohne gültigen Namen“ gehört zum Modell: Er sammelt die Variablen, deren Name nicht mehr gilt oder die nie einen hatten und die das Programm nur über einen Zeiger erreicht. Der Rechner führt keinen solchen Rahmen, er hält nur den Speicherplatz dieser Variablen weiter bereit. Das sagt Schritt 1 unter „Das Modell mit dem grünen Rahmen“. Die Kästen dort tragen die Aufschrift „hieß z, 1. Aufruf“, „hieß z, 2. Aufruf“, „hieß z“ oder „int, ohne Namen“.
-- Ein Zeiger ist ein Kasten mit orangefarbenem Rand. In ihm steht „Adresse“, „Adresse von x“ oder `nil`. Von ihm geht ein orangefarbener Pfeil zu der Variable, deren Adresse er enthält. Der Pfeil ist ein Modell, im Rechner steht im Zeiger eine Zahl.
+- Ein grauer Rahmen steht für eine Funktion, die gerade läuft, mit ihren Variablen als Kästen. Ein gestrichelter grauer Rahmen gehört zu einer Funktion, die eben zu Ende gegangen ist.
+- Der grüne Rahmen „Variablen ohne gültigen Namen“ sammelt die Variablen, deren Name nicht mehr gilt oder die nie einen hatten und die das Programm nur über einen Zeiger erreicht. Für diese Variablen hält Go den Speicherplatz weiter bereit, auch wenn der Aufruf geendet hat. Das sagt Schritt 1 unter „Speicherplatz, der den Aufruf überdauert“. Die Kästen dort tragen die Aufschrift „hieß z, 1. Aufruf“, „hieß z, 2. Aufruf“, „hieß z“ oder „int, ohne Namen“.
+- Ein Zeiger ist ein Kasten mit orangefarbenem Rand. In ihm steht „Adresse“, „Adresse von x“ oder `nil`. Von ihm geht ein orangefarbener Pfeil zu der Variable, deren Adresse er enthält. Im Zeiger selbst steht eine Zahl, die Adresse.
 - Adressen als Zahlen zeigt die Lektion nicht, auch keinen Hauptspeicher mit Zellen. Das zeigt die Lektion „Speichermodell: Zeiger“.
 - Jeder Schritt 1 bis 3 hat drei Teile: zuerst „Ausprobieren“ mit der Demo und einer kurzen Einleitung, dann die Unterweisung, zuletzt der blaue Kasten „Teste dich“ mit drei Fragen und aufklappbarer Auflösung. Die Fragen nehmen andere Werte als Unterweisung und Demo.
 - Auf der Seite läuft kein Go. Der Browser stellt nach, was das Programm tut. Die Demos lassen `package main` und `import "fmt"` weg.
@@ -67,7 +67,7 @@ Reiter: rueckgabe
 
 ### Aufbau der Darstellung
 
-- Zuerst „Ausprobieren: Zeile für Zeile“ mit einer kurzen Einleitung. Die Demo führt dieses Programm aus:
+- Zuerst „Ausprobieren: was geschieht mit z, wenn neuerZaehler endet?“ mit einer kurzen Einleitung. Die Demo führt dieses Programm aus:
   - Zeile 1 `func neuerZaehler() *int {`, Zeile 2 `z := 0`, Zeile 3 `return &z`, Zeile 4 `}`, Zeile 6 `func main() {`, Zeile 7 `a := neuerZaehler()`, Zeile 8 `b := neuerZaehler()`, Zeile 9 `*a++`, Zeile 10 `*a++`, Zeile 11 `fmt.Println(*a, *b)`, Zeile 12 `fmt.Println(a == b)`, Zeile 13 `}`.
   - Ausgabe: `2 0`, danach `false`.
 - Während des Aufrufs steht `z` im grauen Rahmen von `neuerZaehler`. Bei `return &z` wird dieser Rahmen gestrichelt, die Variable steht jetzt im grünen Rahmen mit der Aufschrift „hieß z, 1. Aufruf“, und der Kasten „Rückgabe“ zeigt „die Adresse der Variable, die z hieß“. Danach steht in `a` „Adresse“, und ein Pfeil geht von `a` zu dieser Variable. Der zweite Aufruf erzeugt eine zweite Variable „hieß z, 2. Aufruf“, auf die `b` zeigt.
@@ -75,7 +75,7 @@ Reiter: rueckgabe
 - Nach der Demo unter „Ein Zeiger-Typ als Rückgabe-Typ“: Der Rückgabe-Typ ist `*int`, hinter `return` steht `&z`.
 - Unter „Der Name endet, die Variable bleibt“: Der Name `z` gilt nur im Rumpf von `neuerZaehler`. Das betrifft den Namen, nicht zwingend die Variable. `main` erreicht sie mit `*a`.
 - Unter „Jeder Aufruf erzeugt eine neue Variable“: `a` und `b` zeigen auf zwei verschiedene Variablen, `a == b` ergibt `false`.
-- Unter „Das Modell mit dem grünen Rahmen“: Der grüne Rahmen ist ein Modell, der Rechner führt keinen solchen Rahmen.
+- Unter „Speicherplatz, der den Aufruf überdauert“: Endet ein Aufruf, wird der Speicherplatz seiner Variablen in der Regel wieder freigegeben. Für `z` gilt das nicht, solange ein Zeiger auf `z` zeigt. In der Demo stehen solche Variablen im grünen Rahmen.
 - Am Ende der blaue Kasten „Teste dich“ mit `func neueZahl() *int { n := 7; return &n }`: `p := neueZahl()`, `q := neueZahl()`, `*p = 9`, `fmt.Println(*p, *q)` gibt `9 7` aus. `fmt.Println(p == q, *p == *q)` gleich nach den Aufrufen gibt `false true` aus. `p := neueZahl()`, `r := p`, `*r = 1`, `fmt.Println(*p)` gibt 1 aus.
 
 ### Handgriffe
@@ -92,7 +92,7 @@ Reiter: lebenszeit
 
 ### Aufbau der Darstellung
 
-- Zuerst „Ausprobieren: Zeile für Zeile“ mit einer kurzen Einleitung. Die Demo führt dieses Programm aus:
+- Zuerst „Ausprobieren: wann wird die Variable aus neuerZaehler unerreichbar?“ mit einer kurzen Einleitung. Die Demo führt dieses Programm aus:
   - Zeilen 1 bis 4 `neuerZaehler` wie in Schritt 1, Zeile 6 `func main() {`, Zeile 7 `x := 8`, Zeile 8 `var p, q *int`, Zeile 9 `p = neuerZaehler()`, Zeile 10 `q = p`, Zeile 11 `*q = 5`, Zeile 12 `fmt.Println(*p)`, Zeile 13 `p = &x`, Zeile 14 `q = nil`, Zeile 15 `fmt.Println(*p)`, Zeile 16 `}`.
   - Ausgabe: `5`, danach `8`.
 - Unter der Variable „hieß z“ im grünen Rahmen steht, wie viele Zeiger auf sie zeigen: bei `return &z` „ihre Adresse ist unterwegs zu main“, nach Zeile 9 „1 Zeiger zeigt auf sie“, nach Zeile 10 „2 Zeiger zeigen auf sie“, nach Zeile 13 wieder 1, nach Zeile 14 in roter Schrift „kein Zeiger mehr: unerreichbar“ mit gestricheltem Kasten. In Zeile 15 ist der grüne Rahmen verschwunden.
@@ -118,7 +118,7 @@ Reiter: new
 
 ### Aufbau der Darstellung
 
-- Zuerst „Ausprobieren: Zeile für Zeile“ mit einer kurzen Einleitung. Die Demo führt dieses Programm aus:
+- Zuerst „Ausprobieren: welchen Anfangswert hat die Variable aus new?“ mit einer kurzen Einleitung. Die Demo führt dieses Programm aus:
   - Zeile 1 `func main() {`, Zeile 2 `p := new(int)`, Zeile 3 `fmt.Println(*p)`, Zeile 4 `*p = 15`, Zeile 5 `fmt.Println(*p)`, Zeile 6 `fmt.Println(new(int) == new(int))`, Zeile 7 `}`.
   - Ausgabe: `0`, `15`, `false`.
 - Nach Zeile 2 steht im grünen Rahmen ein Kasten „int, ohne Namen“ mit dem Wert 0, und ein Pfeil geht von `p` dorthin. In Zeile 4 bekommt er den Wert 15. In Zeile 6 erscheinen zwei weitere Kästen „int, ohne Namen“ mit dem Wert 0, gestrichelt und mit „kein Zeiger mehr: unerreichbar“, weil das Programm ihre Adressen nur vergleicht und nirgends ablegt.
@@ -186,7 +186,7 @@ Reiter: ausprobieren
 - 7.4.2
 - 7.4.5
 
-## Schritt 6: Bezug zum Kurstext
+## Bezug zum Kurstext
 
 Reiter: kurstext
 

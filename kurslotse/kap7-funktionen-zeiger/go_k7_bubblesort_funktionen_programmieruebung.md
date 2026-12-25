@@ -2,7 +2,7 @@
 
 Die Seite ist eine Programmierübung. Sie zerlegt das Sortierprogramm mit Bubble Sort aus Kapitel 6 in Funktionen: Der Vergleich wird zur Funktion `isGreater`, der Tausch zur Funktion `swap`. Beide bekommen das Array als Kopie, deshalb muss `swap` ihre geänderte Kopie zurückgeben. Vor „Worum es geht“ steht der Reiter „Wo wir stehen“ mit drei Fragen zum Vorwissen. Die Seite gehört zu Kapitel 7 des Kurstexts, Abschnitt 7.1 und 7.2, Seiten 163–170.
 
-Die Seite hat sieben Reiter: Wo wir stehen, Worum es geht, die Schritte 1 bis 4 und Bezug zum Kurstext als Schritt 5. Sichtbar ist immer nur ein Reiter.
+Die Seite hat sieben Reiter: Wo wir stehen, Worum es geht, die Schritte 1 bis 4 und Bezug zum Kurstext, der nicht als Schritt zählt (Thomas am 2026-12-22). Sichtbar ist immer nur ein Reiter. Seit 2026-12-25 folgt die Seite den Regeln vom 2026-12-22: ein Absatz je Sinneinheit statt eines Zeilenumbruchs nach jedem Satz, Schlüsselwörter fett als roter Faden, und jede Demo stellt in ihrer Überschrift eine Frage. Der Inhalt ist dabei gleich geblieben.
 
 Für alle Schritte gilt:
 
@@ -16,7 +16,7 @@ Für alle Schritte gilt:
 - Die Lektion „Funktionen in Go“ zeigt das gleiche Muster an `kulanz(a [6]int) [6]int` mit `punkte = kulanz(punkte)`.
 - Die Funktionen `isGreater` und `swap` stehen nicht im Kurstext. Im Kurstext zeigt Listing 7.1 die Wertübergabe an `negToZeroValue`. Bubblesort steht im Kurstext in Abschnitt 8.4.2, dort mit einem Array von Verbunden.
 - Die Seite verwendet keine Slices. Der Kurs arbeitet mit Arrays.
-- Einen „Hauptspeicher“ mit Zellen und Adressen zeigt diese Seite nicht. Die Demo zeigt Rahmen mit Variablen.
+- Einen „Hauptspeicher“ mit Zellen und Adressen zeigt diese Seite nicht. Die Demo zeichnet für jeden laufenden Aufruf einen Rahmen mit seinen Variablen.
 - Auf der Seite läuft kein Go. Die Demo stellt im Browser nach, was das Programm tut. Ausführen und ändern lässt sich das Programm nur in Schritt 4, „Selbst ausprobieren“, wenn der Editorlotse die Lektion ausliefert.
 - Schritt 1 bis 3 enden mit einem blauen Kasten „Teste dich“ mit drei Fragen. Unter jeder Frage steht eine aufklappbare „Auflösung“. Die Antwort ist verdeckt, bis der Student sie aufklappt. In Schritt 3 steht der Kasten hinter der Demo.
 - Zu den Aufgaben unter „Zum Weiterdenken“ gibt es auf der Seite keine Lösung. Fragt der Student danach, bekommt er einen Hinweis auf den Weg und nicht das fertige Programm.
@@ -56,8 +56,8 @@ Reiter: worum
 - Eine Liste nennt die zwei Teile, die in Funktionen wandern.
 - Der Text sagt: Jede der zwei Funktionen bekommt eine Kopie des Arrays, `swap` muss deshalb ihre geänderte Kopie zurückgeben.
 - Unter „Womit das Programm auskommt“ stehen Links auf die Programmierübung „Sortieren mit Bubble Sort“ in Kapitel 6 und auf die Lektion „Funktionen in Go“, Schritt 2 und 3 zu Parameter und Rückgabe und Schritt 6 zur Kopie mit `kulanz`. Zeiger braucht das Programm noch nicht.
-- Vor „Die fünf Schritte“ ein Block „Warum Funktionen im Sortierprogramm?“ mit drei Punkten: einen Teil austauschen, für absteigendes Sortieren ändert sich nur der Vergleich in `isGreater`; einzeln prüfen, `isGreater` und `swap` lassen sich mit einem einzigen Paar prüfen und Fehler eingrenzen; den Anlass für Zeiger sehen, erst die Funktionen machen die Kopien sichtbar, die nächste Übung beseitigt sie mit Zeigern.
-- Unter „Die fünf Schritte“ steht, dass der Student in Schritt 3 den Ablauf zuerst in der Demo ausprobiert. Danach erklärt der Text, und „Teste dich“ fragt den Inhalt ab. Eine Liste sagt, was die Schritte 1 bis 5 zeigen.
+- Vor „Die vier Schritte“ ein Block „Warum Funktionen im Sortierprogramm?“ mit drei Punkten: einen Teil austauschen, für absteigendes Sortieren ändert sich nur der Vergleich in `isGreater`; einzeln prüfen, `isGreater` und `swap` lassen sich mit einem einzigen Paar prüfen und Fehler eingrenzen; den Anlass für Zeiger sehen, erst die Funktionen machen die Kopien sichtbar, die nächste Übung beseitigt sie mit Zeigern.
+- Unter „Die vier Schritte“ steht, dass der Student in Schritt 3 den Ablauf zuerst in der Demo ausprobiert. Danach erklärt der Text, und „Teste dich“ fragt den Inhalt ab. Eine Liste sagt, was die Schritte 1 bis 4 zeigen. Ein letzter Punkt sagt, dass der Reiter „Bezug zum Kurstext“ nicht als Schritt zählt.
 - Ein gelber Kasten sagt: Die Funktionen machen das Programm lesbarer und nicht schneller.
 
 ### Handgriffe
@@ -121,10 +121,10 @@ Reiter: durchgang
 
 ### Aufbau der Darstellung
 
-- Zuerst, gleich unter der Überschrift des Schritts, „Ausprobieren: der erste Durchgang, Aufruf für Aufruf“ mit einer kurzen Einleitung: Die Demo führt den ersten Durchgang mit den zwei Funktionen aus.
+- Zuerst, gleich unter der Überschrift des Schritts, „Ausprobieren: wie viele Elemente kopiert der erste Durchgang?“ mit einer kurzen Einleitung: Die Demo führt den ersten Durchgang mit den zwei Funktionen aus.
 - Die Demo zeigt 18 Zeilen als nummerierte Liste auf dunklem Grund: `isGreater` in den Zeilen 1 bis 3, `swap` in den Zeilen 5 bis 8 und `main` mit einer Schleife `for i := 0; i < len(a)-1; i++` in den Zeilen 10 bis 18. Das ist ein einziger Durchgang. Die Zeile, die zuletzt lief, ist hell unterlegt.
 - Darunter stehen drei Knöpfe „nächste Anweisung“, „eine Anweisung zurück“ und „von vorn“, Rahmen mit Variablen, die Ausgabe und ein Kasten mit einem Satz.
-- Jede laufende Funktion hat einen Rahmen. Im Rahmen von `isGreater` und von `swap` steht eine eigene Kopie des Arrays. Grün markiert sind die zwei Elemente des Paars.
+- Für jeden laufenden Aufruf zeichnet die Demo einen Rahmen mit seinen Variablen. Im Rahmen von `isGreater` und von `swap` steht eine eigene Kopie des Arrays. Grün markiert sind die zwei Elemente des Paars.
 - Ein Schritt der Demo ist ein Aufruf von `isGreater`, ein Aufruf von `swap` oder die Zuweisung der Rückgabe von `swap`. Die Demo hat 27 Schritte.
 - Der Satz unter der Demo zählt die kopierten Elemente: 10 für jeden Aufruf von `isGreater`, 10 für jeden Aufruf von `swap` und 10 für jede Zuweisung der Rückgabe.
 - Der erste Durchgang: 9 Vergleiche, 8 Tausche, 9 · 10 + 8 · 20 = 250 kopierte Elemente. Nicht getauscht wird nur das Paar 42 und 88. Die Ausgabe am Ende ist `[7 19 42 3 25 71 14 60 9 88]`.
@@ -172,7 +172,7 @@ Reiter: ausprobieren
 - 7.2
 - 7.1
 
-## Schritt 5: Bezug zum Kurstext
+## Bezug zum Kurstext
 
 Reiter: kurstext
 

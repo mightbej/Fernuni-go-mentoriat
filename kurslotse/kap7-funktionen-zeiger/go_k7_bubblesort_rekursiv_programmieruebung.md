@@ -2,7 +2,7 @@
 
 Die Seite ist eine Programmierübung. Sie ersetzt die äußere Schleife von Bubble Sort durch einen rekursiven Aufruf: Die Funktion `bubbleSort` macht einen Durchgang und ruft sich dann für ein Element weniger selbst auf. Vor „Worum es geht“ steht der Reiter „Wo wir stehen“ mit drei Fragen zum Vorwissen. Die Seite gehört zu Kapitel 7 des Kurstexts, Abschnitt 7.5, Seiten 185–193.
 
-Die Seite hat sieben Reiter: Wo wir stehen, Worum es geht, die Schritte 1 bis 4 und Bezug zum Kurstext als Schritt 5. Sichtbar ist immer nur ein Reiter.
+Die Seite hat sieben Reiter: Wo wir stehen, Worum es geht, die Schritte 1 bis 4 und Bezug zum Kurstext, der nicht als Schritt zählt (Thomas am 2026-12-22). Sichtbar ist immer nur ein Reiter. Seit 2026-12-25 folgt die Seite den Regeln vom 2026-12-22: ein Absatz je Sinneinheit statt eines Zeilenumbruchs nach jedem Satz, Schlüsselwörter fett als roter Faden, und jede Demo stellt in ihrer Überschrift eine Frage. Der Inhalt ist dabei gleich geblieben.
 
 Für alle Schritte gilt:
 
@@ -56,8 +56,8 @@ Reiter: worum
 - Zu sehen ist eine Karte mit Text und den zwei Schleifen aus der Programmierübung „Bubble Sort mit Zeigern“. Eine Demo gibt es hier nicht.
 - Der Text sagt: Die äußere Schleife wiederholt den gleichen Durchgang für einen immer kürzeren Anfang des Arrays. Das lässt sich rekursiv schreiben.
 - Unter „Womit das Programm auskommt“ stehen Links auf die Lektion „Rekursion in Go“, Schritt 1 und 2 und Schritt 3 „Wenn die Rekursion nicht endet“, auf die Programmierübung „Bubble Sort mit Zeigern“ und auf die Programmierübung „Sortieren mit Bubble Sort“ in Kapitel 6.
-- Vor „Die fünf Schritte“ ein Block „Warum Bubble Sort rekursiv?“ mit drei Punkten: ein bekanntes Verfahren, so bleibt nur zu beachten, wie aus der äußeren Schleife ein rekursiver Aufruf wird; Schleife und Rekursion ineinander übersetzen, wer beide Formen kennt, wählt die klarere; Vorbereitung auf Quicksort, dort ruft sich eine Funktion für zwei Teile des Arrays auf.
-- Unter „Die fünf Schritte“ steht, dass in Schritt 2 zuerst mit der Demo ausprobiert wird. Eine Liste sagt, was die Schritte 1 bis 5 zeigen.
+- Vor „Die vier Schritte“ ein Block „Warum Bubble Sort rekursiv?“ mit drei Punkten: ein bekanntes Verfahren, so bleibt nur zu beachten, wie aus der äußeren Schleife ein rekursiver Aufruf wird; Schleife und Rekursion ineinander übersetzen, wer beide Formen kennt, wählt die klarere; Vorbereitung auf Quicksort, dort ruft sich eine Funktion für zwei Teile des Arrays auf.
+- Unter „Die vier Schritte“ steht, dass in Schritt 2 zuerst mit der Demo ausprobiert wird. Eine Liste sagt, was die Schritte 1 bis 4 zeigen. Ein letzter Punkt sagt, dass der Reiter „Bezug zum Kurstext“ nicht als Schritt zählt.
 
 ### Handgriffe
 
@@ -97,7 +97,7 @@ Reiter: funktion
 
 ### Aufbau der Darstellung
 
-- Zuerst, gleich unter der Überschrift des Schritts, „Ausprobieren: bubbleSort, Aufruf für Aufruf“ mit einer kurzen Einleitung: Die Demo führt `bubbleSort(&a, len(a))` aus. Ein zweiter Absatz stellt den Hauptspeicher als Modell vor und sagt, dass die Adressen erfunden sind.
+- Zuerst, gleich unter der Überschrift des Schritts, „Ausprobieren: was kommt mit jedem rekursiven Aufruf von bubbleSort dazu?“ mit einer kurzen Einleitung: Die Demo führt `bubbleSort(&a, len(a))` aus. Ein zweiter Absatz stellt den Hauptspeicher als Modell vor und sagt, dass die Adressen erfunden sind.
 - Die Demo zeigt 17 Zeilen: `bubbleSort` in den Zeilen 1 bis 11 und `main` in den Zeilen 13 bis 17. `isGreater` und `swap` zeigt die Demo nicht.
 - Darunter stehen drei Knöpfe „nächste Anweisung“, „eine Anweisung zurück“ und „von vorn“, Rahmen mit Variablen, der Hauptspeicher mit Blöcken, die Ausgabe und ein Kasten mit einem Satz.
 - Jeder Aufruf von `bubbleSort` hat einen eigenen Rahmen mit `pa` und `n`, zum Beispiel „Funktion bubbleSort, Aufruf mit n = 8“. Die Rahmen stehen in der Reihenfolge der Aufrufe nebeneinander. Der Wert von `pa` steht in Worten da: „Adresse von a“.
@@ -175,7 +175,7 @@ Reiter: ausprobieren
 - 7.5
 - 7.5.5
 
-## Schritt 5: Bezug zum Kurstext
+## Bezug zum Kurstext
 
 Reiter: kurstext
 
