@@ -2,7 +2,7 @@
 
 Die Seite erklärt, was geschieht, wenn ein Ergebnis nicht in einen Ganzzahl-Typ passt. Die zentrale Aussage: Ein Typ hat nur endlich viele Bits. Passt ein Ergebnis zur Laufzeit nicht hinein, entsteht ein Überlauf, das Programm rechnet mit einem anderen Wert weiter, und Go meldet nichts. Schritt 1 stellt ein Rätsel: Warum ergibt 127 + 1 bei `int8` −128? Schritt 2 zeigt am Zahlenkreis, einem Modell mit 4 Bit, was nach dem größten Wert kommt. Schritt 3 zeigt am selben Kreis negative Zahlen im Zweierkomplement. Schritt 4 geht auf 8 Bit über und löst das Rätsel. Schritt 5 zeigt die Typen von Go und welchen man nimmt, Schritt 6 drei Fallstricke, Schritt 7 die Ausgabe mit `fmt.Printf`, Schritt 8 ein Quiz mit fünf Fragen, Schritt 9 vier kleine Programme zum Ausführen. Vor „Worum es geht“ steht der Reiter „Wo wir stehen“ mit drei Fragen zum Vorwissen. Die Seite gehört zu den Abschnitten 4.3.4 bis 4.3.6 und 4.3.8 des Kurstexts und folgt nicht der Reihenfolge des Kurstexts.
 
-Die Seite hat zwölf Reiter: Wo wir stehen, Worum es geht, die Schritte 1 bis 9 und Bezug zum Kurstext als Schritt 10. Sichtbar ist immer nur ein Reiter.
+Die Seite hat zwölf Reiter: Wo wir stehen, Worum es geht, die Schritte 1 bis 9 und Bezug zum Kurstext, der nicht als Schritt zählt. Sichtbar ist immer nur ein Reiter.
 
 Für alle Schritte gilt:
 
@@ -52,8 +52,8 @@ Reiter: worum
 
 - Zu sehen ist eine Karte mit Text. Eine Demo gibt es hier nicht.
 - Der Text sagt: In der Mathematik gibt es unendlich viele ganze Zahlen, ein Computer hat nur begrenzten Speicherplatz. Der Datentyp legt fest, wie viele Bits eine ganze Zahl belegt, und damit den Wertebereich. Liegt ein Ergebnis außerhalb, spricht man von einem Überlauf. Wie ein Programm darauf reagiert, hängt von der Programmiersprache ab, Go meldet ihn bei Ganzzahlen zur Laufzeit nicht automatisch.
-- „Warum mehrere Ganzzahl-Typen?“ nennt die Typen mit 8, 16, 32 und 64 Bit, mit und ohne Vorzeichen, und drei Gründe. Anwendung: Eine Temperatur braucht ein Vorzeichen, rund 8 Milliarden Menschen brauchen 64 Bit. Speicherplatz: Eine Million Messwerte belegen mit 64 Bit 8 Megabyte, mit 8 Bit 1 Megabyte. Geschwindigkeit: Bei großen Datenmengen muss der Prozessor mit kleineren Typen weniger Bytes laden. Einen einzelnen Wert lädt ein Rechner mit 64 Bit in der Regel gleich schnell, ob 32 oder 64 Bit. Darunter „Für Fortgeschrittene“ mit einem Link auf den Exkurs „Das Kopier-Problem“, Schritt 2: Dort stehen die Zugriffszeiten von Register, Cache und Hauptspeicher, umgerechnet in Menschen-Einheiten, ein Registerzugriff dauert dort eine Sekunde.
-- Unter „Wie die Lektion vorgeht“ stehen vier Punkte: ein Programm mit einem überraschenden Ergebnis in Schritt 1, der Zahlenkreis in Schritt 2 bis 4, in Go anwenden in Schritt 5 bis 7, üben in Schritt 8 und 9. Schritt 10 nennt die Seiten im Kurstext.
+- „Warum mehrere Ganzzahl-Typen?“ nennt die Typen mit 8, 16, 32 und 64 Bit, mit und ohne Vorzeichen, und drei Gründe. Anwendung: Eine Temperatur braucht ein Vorzeichen, rund 8 Milliarden Menschen brauchen 64 Bit. Speicherplatz: Eine Million Messwerte belegen mit 64 Bit 8 Megabyte, mit 8 Bit 1 Megabyte. Geschwindigkeit: Bei großen Datenmengen muss der Prozessor mit kleineren Typen weniger Bytes laden. Einen einzelnen Wert lädt ein Rechner mit 64 Bit in der Regel gleich schnell, ob 32 oder 64 Bit. Darunter „Für Fortgeschrittene“ mit einem Link auf den Exkurs „Das Kopier-Problem“, Schritt 3 „Wie lange eine Kopie dauert“: Dort stehen die Zugriffszeiten von Register, Cache und Hauptspeicher, umgerechnet in Menschen-Einheiten, ein Registerzugriff dauert dort eine Sekunde.
+- Unter „Wie die Lektion vorgeht“ stehen vier Punkte: ein Programm mit einem überraschenden Ergebnis in Schritt 1, der Zahlenkreis in Schritt 2 bis 4, in Go anwenden in Schritt 5 bis 7, üben in Schritt 8 und 9. Der letzte Reiter, „Bezug zum Kurstext“, nennt die Seiten im Kurstext und zählt nicht als Schritt.
 
 ### Handgriffe
 
@@ -278,7 +278,7 @@ Reiter: ausprobieren
 - 4.3.6
 - 4.3.8
 
-## Schritt 10: Bezug zum Kurstext
+## Bezug zum Kurstext
 
 Reiter: kurstext
 
