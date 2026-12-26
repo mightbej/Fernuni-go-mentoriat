@@ -14,7 +14,7 @@ Für alle Schritte gilt:
 - `&` ist der Adressoperator, `*` vor einem Zeiger der Dereferenzierungsoperator. So heißen sie im Kurstext.
 - `&b` liest keine Zelle. Im Modell hat der Compiler die Adresse von `b` beim Übersetzen festgelegt, sie steht in der Namenstabelle. Die echte Adresse entsteht erst, wenn das Programm läuft, und ist bei jedem Lauf eine andere.
 - `*p` braucht immer zuerst einen Lesezugriff auf `p`: Der Rechner liest die Adresse aus den Zellen des Zeigers. Erst danach liest oder beschreibt er die Zellen an dieser Adresse.
-- Die Darstellung markiert die ganze Variable und nicht einzelne Zellen. Ein Rahmen umschließt alle Zellen der Variable, die der letzte Teilschritt gelesen oder beschrieben hat. Am Rahmen hängt ein Schild: „gelesen“ auf blauem Grund oder „beschrieben“ auf magentafarbenem Grund. Über dem Hauptspeicher steht dazu eine Legende. Läuft eine Variable über zwei Reihen von Zellen, hat jede Reihe ein Stück des Rahmens mit eigenem Schild, und der Rahmen ist an der Bruchstelle offen.
+- Die Darstellung markiert die ganze Variable und nicht einzelne Zellen. Eine Markierung umschließt alle Zellen der Variable, die der letzte Teilschritt gelesen oder beschrieben hat. An der Markierung hängt ein Schild: „gelesen“ auf blauem Grund oder „beschrieben“ auf magentafarbenem Grund. Über dem Hauptspeicher steht dazu eine Legende. Läuft eine Variable über zwei Reihen von Zellen, hat jede Reihe ein Stück der Markierung mit eigenem Schild, und die Markierung ist an der Bruchstelle offen.
 - Eine Programmzeile besteht aus einem oder zwei Teilschritten. Jeder Klick auf „nächster Teilschritt“ führt einen Teilschritt aus. In einem Teilschritt liest der Rechner höchstens eine Variable, oder er beschreibt eine. Lesen und Schreiben geschehen nie im selben Klick.
 - Der Pfeil im Hauptspeicher führt vom Zeiger zu der Zelle, deren Adresse in ihm steht. Er gehört nur zur Darstellung. Im Hauptspeicher steht kein Pfeil, sondern eine Zahl.
 - Das Modell vereinfacht. Die Adressen sind erfunden. Ein Wert aus mehreren Zellen steht im Modell so, dass die vorderen Bits in der Zelle mit der kleineren Adresse stehen. Ein echter Rechner mit Intel- oder AMD-Prozessor legt die Zellen in umgekehrter Reihenfolge ab. Das steht nicht auf der Seite und nicht im Kurstext.
@@ -58,7 +58,7 @@ Reiter: worum
 - Der Text stellt die Frage der Lektion: Was steht in den Zellen eines Zeigers?
 - Ein Absatz erinnert an das Modell mit Zellen, Adressen und der Namenstabelle im Modell. Danach steht, dass es die Tabelle und die kleinen Adressen 100 bis 115 so nicht gibt.
 - Ein Absatz führt zum Zeiger: Eine Adresse ist selbst nur eine Zahl, eine Zahl lässt sich in einer Variable ablegen, eine Variable mit einer Adresse in ihren Zellen ist ein Zeiger.
-- Unter „Was die Darstellung zeigt“ steht: Der Rechner liest und beschreibt immer alle Zellen einer Variable zusammen. Deshalb umschließt ein Rahmen alle Zellen der Variable, mit dem Schild „gelesen“ oder „beschrieben“. Eine Programmzeile braucht einen oder zwei Teilschritte, jeder Klick führt einen aus.
+- Unter „Was die Darstellung zeigt“ steht: Der Rechner liest und beschreibt immer alle Zellen einer Variable zusammen. Deshalb umschließt eine Markierung alle Zellen der Variable, mit dem Schild „gelesen“ oder „beschrieben“. Eine Programmzeile braucht einen oder zwei Teilschritte, jeder Klick führt einen aus.
 - Vor „Wie die Lektion vorgeht“ ein Block „Warum der Blick in den Hauptspeicher?“ mit vier Punkten: den Stern verstehen, `*p = 2000` ändert `b`, ohne `b` zu nennen; die Kosten einer Übergabe abschätzen, ein Zeiger belegt 8 Zellen, gleich wie groß die Variable ist, deshalb kopiert `kulanz(&punkte)` nur eine Adresse; die Regeln von Go verstehen, Go lässt kein Rechnen mit Zeigern zu, Schritt 3 zeigt im Modell, was eine verstellte Adresse anrichten würde; Vorbereitung auf Kapitel 9, Zeiger verbinden Variablen zu verketteten Listen und binären Bäumen.
 - Unter „Wie die Lektion vorgeht“ nennt eine Liste die fünf Schritte.
 - Ein gelber Kasten sagt, dass das Modell vereinfacht und dass Zellen, Adressen und Namenstabelle nicht im Kurstext stehen.
@@ -83,21 +83,21 @@ Reiter: zeiger
 - Links liegt der Hauptspeicher: 16 Zellen mit den Adressen 100 bis 115, auf einem breiten Bildschirm in zwei Reihen zu je 8 Zellen. In jeder Zelle steht oben die Adresse und darunter das Bitmuster aus acht Bits.
 - Über dem Hauptspeicher steht die Legende: ein blaues Schild „gelesen“ mit dem Satz „Diese Variable hat der Teilschritt gelesen.“ und ein magentafarbenes Schild „beschrieben“ mit dem Satz „Diese Variable hat der Teilschritt beschrieben.“
 - Eine freie Zelle ist weiß mit grauer Schrift. Die Zellen von `b` sind grün, die Zellen von `p` gelb. Die gleiche Farbe steht vor dem Namen in der Namenstabelle. Einzelne Zellen werden nicht rot oder blau umrandet.
-- Der Rahmen mit dem Schild umschließt alle Zellen der Variable, die der letzte Teilschritt gelesen oder beschrieben hat. `p` belegt die Zellen 104 bis 111 und läuft über zwei Reihen. Sein Rahmen besteht dann aus zwei Stücken, jedes mit Schild.
+- Die Markierung mit dem Schild umschließt alle Zellen der Variable, die der letzte Teilschritt gelesen oder beschrieben hat. `p` belegt die Zellen 104 bis 111 und läuft über zwei Reihen. Seine Markierung besteht dann aus zwei Stücken, jedes mit Schild.
 - Unter dem Hauptspeicher steht eine Zelle groß: acht Bits als Knöpfe, über jedem Bit seine Wertigkeit. Darüber steht, zu welcher Variable die Zelle gehört. Darunter steht, wie der Typ die Zellen zusammen als Zahl oder als Adresse liest. Für eine Zelle von `p` steht dort zusätzlich, wohin die Adresse führt und welche Zellen `*p` erreicht.
 - Rechts steht die „Namenstabelle im Modell“ mit den Spalten Name, Typ, Adresse und Zellen. Darunter steht der Kasten „Was der Rechner in dieser Zeile tut“. Er nennt oben die Zeile und den Teilschritt, zum Beispiel „Zeile 3, Teilschritt 1 von 2“, und darunter die Teilschritte dieser Zeile als nummerierte Liste. Frühere Teilschritte der Zeile sind grau. Der Kasten nennt die Zellen mit ihren Adressen, zum Beispiel „Der Rechner schreibt 1000 in die Zellen 100 bis 103“.
 - Die sieben Teilschritte des ganzen Programms:
-  - Zeile 1, ein Teilschritt: Der Rechner reserviert die Zellen 100 bis 103 für `b` und schreibt 0 hinein. `b` trägt den Rahmen „beschrieben“.
-  - Zeile 2, ein Teilschritt: Der Rechner schreibt 1000 in die Zellen 100 bis 103, Bitmuster 00000000 00000000 00000011 11101000. `b` trägt den Rahmen „beschrieben“.
-  - Zeile 3, Teilschritt 1: `&b` ist die Adresse 100 aus der Namenstabelle. Der Rechner liest keine Zelle. Keine Variable trägt einen Rahmen, in der Namenstabelle ist die Zeile von `b` gelb hinterlegt.
-  - Zeile 3, Teilschritt 2: Der Rechner reserviert die Zellen 104 bis 111 für `p` und schreibt die Zahl 100 hinein. In Zelle 111 steht 01100100, in den Zellen 104 bis 110 stehen Nullen. `p` trägt den Rahmen „beschrieben“. Der Pfeil führt von Zelle 104 zu Zelle 100.
-  - Zeile 4, Teilschritt 1: Der Rechner liest die Zellen 104 bis 111 und findet die Zahl 100. `p` trägt den Rahmen „gelesen“.
-  - Zeile 4, Teilschritt 2: Der Rechner schreibt 2000 in die Zellen 100 bis 103, Bitmuster 00000000 00000000 00000111 11010000. `b` trägt den Rahmen „beschrieben“.
-  - Zeile 5, ein Teilschritt: Der Rechner liest die Zellen 100 bis 103, `b` trägt den Rahmen „gelesen“. Die Ausgabe ist `2000` und steht unten im Kasten.
+  - Zeile 1, ein Teilschritt: Der Rechner reserviert die Zellen 100 bis 103 für `b` und schreibt 0 hinein. `b` ist als „beschrieben“ markiert.
+  - Zeile 2, ein Teilschritt: Der Rechner schreibt 1000 in die Zellen 100 bis 103, Bitmuster 00000000 00000000 00000011 11101000. `b` ist als „beschrieben“ markiert.
+  - Zeile 3, Teilschritt 1: `&b` ist die Adresse 100 aus der Namenstabelle. Der Rechner liest keine Zelle. Keine Variable ist markiert, in der Namenstabelle ist die Zeile von `b` gelb hinterlegt.
+  - Zeile 3, Teilschritt 2: Der Rechner reserviert die Zellen 104 bis 111 für `p` und schreibt die Zahl 100 hinein. In Zelle 111 steht 01100100, in den Zellen 104 bis 110 stehen Nullen. `p` ist als „beschrieben“ markiert. Der Pfeil führt von Zelle 104 zu Zelle 100.
+  - Zeile 4, Teilschritt 1: Der Rechner liest die Zellen 104 bis 111 und findet die Zahl 100. `p` ist als „gelesen“ markiert.
+  - Zeile 4, Teilschritt 2: Der Rechner schreibt 2000 in die Zellen 100 bis 103, Bitmuster 00000000 00000000 00000111 11010000. `b` ist als „beschrieben“ markiert.
+  - Zeile 5, ein Teilschritt: Der Rechner liest die Zellen 100 bis 103, `b` ist als „gelesen“ markiert. Die Ausgabe ist `2000` und steht unten im Kasten.
 - Nach der Demo unter „Ein Zeiger ist eine Variable“: `p` hat in der Namenstabelle eine Zeile wie jede Variable, Name `p`, Typ `*int32`, Adresse 104. In seinen Zellen steht die Zahl 100, die Adresse von `b`.
 - Unter „Was der Typ `*int32` festlegt“: Der Zeiger-Typ legt fest, dass in den Zellen eine Adresse steht und dass an dieser Adresse ein `int32` liegt, also 4 Zellen.
 - Unter „Jeder Zeiger belegt 8 Zellen“: Auf einem 64-Bit-Rechner hat jede Adresse 64 Bit. Ein `int8` belegt 1 Zelle, ein Zeiger vom Typ `*int8` 8 Zellen. Für die Adresse 100 genügt die Zelle 111.
-- Unter „`&b` liest keine Zelle“: Der Adressoperator liefert die Adresse, die der Compiler festgelegt hat. Der Wert 1000 spielt keine Rolle. Deshalb zeigt der erste Teilschritt von Zeile 3 keinen Rahmen.
+- Unter „`&b` liest keine Zelle“: Der Adressoperator liefert die Adresse, die der Compiler festgelegt hat. Der Wert 1000 spielt keine Rolle. Deshalb zeigt der erste Teilschritt von Zeile 3 keine Markierung.
 - Unter „Der Pfeil“: Er gehört nur zur Darstellung. Im Hauptspeicher steht die Zahl 100.
 - Am Ende steht der blaue Kasten „Teste dich“ mit drei Fragen:
   - `var k int16` beginnt an der Adresse 100, danach `q := &k`. Welche Zellen belegt `q`, welche Zahl steht darin? Die Zellen 102 bis 109, darin die Zahl 100.
@@ -128,14 +128,14 @@ Reiter: zugriff
 
 - Zuerst, gleich unter der Überschrift des Schritts, „Ausprobieren: welche Zellen liest und beschreibt der Rechner bei *p = 2000?“ mit einer kurzen Einleitung. Der Knopf „bis Zeile 3 ausführen“ führt das Programm von vorn bis zum Ende von Zeile 3 aus und zeigt Zelle 111 groß.
 - Darunter steht dieselbe Demo wie in Schritt 1, mit demselben Stand. Was der Student in Schritt 1 getan hat, ist hier zu sehen, und umgekehrt.
-- Zeile 4, `*p = 2000`, braucht zwei Teilschritte: Im ersten trägt `p` den Rahmen „gelesen“, der Rechner liest die Zellen 104 bis 111 und findet die Zahl 100. Im zweiten trägt `b` den Rahmen „beschrieben“, der Rechner schreibt 2000 in die Zellen 100 bis 103.
-- Zeile 5, `fmt.Println(b)`, braucht einen Teilschritt: `b` trägt den Rahmen „gelesen“, die Ausgabe ist `2000`.
+- Zeile 4, `*p = 2000`, braucht zwei Teilschritte: Im ersten ist `p` als „gelesen“ markiert, der Rechner liest die Zellen 104 bis 111 und findet die Zahl 100. Im zweiten ist `b` als „beschrieben“ markiert, der Rechner schreibt 2000 in die Zellen 100 bis 103.
+- Zeile 5, `fmt.Println(b)`, braucht einen Teilschritt: `b` ist als „gelesen“ markiert, die Ausgabe ist `2000`.
 - Nach der Demo unter „Zwei Teilschritte für `*p = 2000`“: `*p` heißt, geh zu der Adresse, die in `p` steht. Eine Liste nennt die zwei Teilschritte.
 - Unter „Woher der Rechner die Zahl der Zellen kennt“: In `p` steht nur die Adresse 100. Der Typ `*int32` legt fest, dass dort 4 Zellen liegen.
 - Unter „`b` ändert sich, ohne genannt zu werden“: Zu den Zellen 100 bis 103 führen zwei Wege, der Name `b` und die Adresse in `p`.
 - Unter „Lesen über den Zeiger“: Für `fmt.Println(*p)` liest der Rechner zuerst `p` und dann die 4 Zellen ab der Adresse 100. Das sind zwei Lesezugriffe in zwei Teilschritten. Diese Zeile steht nicht im Programm der Demo.
 - Am Ende steht der blaue Kasten „Teste dich“ mit drei Fragen:
-  - Welche Variable trägt im ersten Teilschritt von Zeile 4 den Rahmen, mit welchem Schild? `p` mit „gelesen“, erst danach `b` mit „beschrieben“.
+  - Welche Variable ist im ersten Teilschritt von Zeile 4 markiert, mit welchem Schild? `p` mit „gelesen“, erst danach `b` mit „beschrieben“.
   - Ein Programm mit `var t int32`, `t = 7`, `u := &t`, `*u = *u + 1`, `fmt.Println(t)`: Die Ausgabe ist `8`. Für `*u` rechts liest der Rechner `u` und dann `t`, für `*u` links liest er `u` und beschreibt `t`.
   - Was wollte `p = 2000` ohne Stern beschreiben? Die Zellen von `p` selbst, 104 bis 111. Go übersetzt die Zeile nicht und meldet dazu `cannot use 2000 (untyped int constant) as *int32 value in assignment`.
 
@@ -160,7 +160,7 @@ Reiter: verstellen
 - Darunter steht dieselbe Demo wie in Schritt 1 und 2, mit demselben Stand.
 - Nur in diesem Schritt umschließt eine gestrichelte schwarze Linie mit dem Schild `*p` die 4 Zellen, die `*p` erreicht. Die Legende hat dafür einen dritten Eintrag: „Diese Zellen erreicht `*p`.“
 - Mit der Zahl 101 in `p` führt der Pfeil zu Zelle 101. Die gestrichelte Linie umschließt die Zellen 101 bis 104: 3 Zellen von `b` und 1 Zelle von `p`. Unter der großen Zelle steht: „Die Adresse 101 liegt mitten in b. *p erreicht die Zellen 101 bis 104: 3 Zellen von b und 1 Zelle von p. In Go kann das nicht geschehen.“
-- Führt der Student dann Zeile 4 aus, liest der Rechner im ersten Teilschritt `p` und findet 101. Im zweiten Teilschritt schreibt das Modell 2000 in die Zellen 101 bis 104. Der Rahmen „beschrieben“ umschließt diese vier Zellen und damit keine einzelne Variable. Danach hat `b` den Wert 7, denn in den Zellen 100 bis 103 steht 00000000 00000000 00000000 00000111. In `p` steht die Zahl 14987979559889010789, denn in Zelle 104 steht jetzt 11010000. Diese Adresse gibt es im Modell nicht, der Pfeil und die gestrichelte Linie verschwinden. Zeile 5 gibt im Modell `7` aus. Das alles ist nur im Modell möglich und nicht mit Go nachzustellen.
+- Führt der Student dann Zeile 4 aus, liest der Rechner im ersten Teilschritt `p` und findet 101. Im zweiten Teilschritt schreibt das Modell 2000 in die Zellen 101 bis 104. Die Markierung „beschrieben“ umschließt diese vier Zellen und damit keine einzelne Variable. Danach hat `b` den Wert 7, denn in den Zellen 100 bis 103 steht 00000000 00000000 00000000 00000111. In `p` steht die Zahl 14987979559889010789, denn in Zelle 104 steht jetzt 11010000. Diese Adresse gibt es im Modell nicht, der Pfeil und die gestrichelte Linie verschwinden. Zeile 5 gibt im Modell `7` aus. Das alles ist nur im Modell möglich und nicht mit Go nachzustellen.
 - Steht in `p` eine Zahl, ab der keine 4 Zellen des Modells liegen, führt das Modell Zeile 4 nicht aus und sagt das im Kasten.
 - Nach der Demo unter „Eine Adresse ist eine Zahl“: 01100100 steht für 100, 01100101 für 101.
 - Unter „Was `*p` mit der Adresse 101 erreicht“: Der Typ `*int32` gilt weiter, `*p` erreicht die Zellen 101 bis 104. Der Rechner würde sie als eine einzige Zahl lesen oder beschreiben. Im Modell hat `b` nach Zeile 4 den Wert 7, und in `p` steht keine Adresse des Modells mehr.
@@ -235,7 +235,7 @@ Reiter: kurstext
 - Ein Satz sagt, dass die Lektion zu Abschnitt 7.4 gehört. Ein zweiter sagt, dass im Kurstext steht, dass der Wert eines Zeigers eine Adresse ist.
 - Eine Tabelle hat je Schritt eine Zeile. Die Spalten: Schritt, Abschnitt im Kurstext mit gedruckten Seiten, was aus dem Kurstext stammt, was nicht im Kurstext steht.
 - Aus dem Kurstext stammen: der Zeiger als Variable, deren Wert eine Adresse ist, der Zeiger-Typ, der Adressoperator, der Dereferenzierungsoperator und die Zuweisung über einen Zeiger (7.4, Seiten 173–178); die Größe von `int32` in Bit (4.3.4, Seite 63).
-- Nicht im Kurstext stehen: Zellen mit Adressen, die Namenstabelle im Modell, Rahmen, Schilder und Teilschritte, dass ein Zeiger 8 Zellen belegt, dass `&b` keine Zelle liest, der Pfeil, das Umschalten eines Bits im Zeiger, die zwei Meldungen von Go zum Rechnen mit einem Zeiger, das Paket `unsafe`, alle Fragen und Programme.
+- Nicht im Kurstext stehen: Zellen mit Adressen, die Namenstabelle im Modell, Markierungen, Schilder und Teilschritte, dass ein Zeiger 8 Zellen belegt, dass `&b` keine Zelle liest, der Pfeil, das Umschalten eines Bits im Zeiger, die zwei Meldungen von Go zum Rechnen mit einem Zeiger, das Paket `unsafe`, alle Fragen und Programme.
 - Zum Block „Warum der Blick in den Hauptspeicher?“: Dass Zeiger die verketteten Listen und binären Bäume in Kapitel 9 tragen, stammt aus dem Kurstext (7.4.6, Seite 184). Die übrigen Gründe ergänzt die Lektion.
 - Unter „Wo das Thema im Kurstext noch vorkommt“: 2.2, Seiten 8–10, Speicherplatz, mit der Lektion „Variablen, Typen und Speicher“, Schritt 4; 4.3.4, Seite 63, mit der Lektion „Speichermodell: Name, Typ und Adresse“, Schritt 1; 7.3 und 7.4, Seiten 171–178, mit der Lektion „Zeiger in Go“.
 
