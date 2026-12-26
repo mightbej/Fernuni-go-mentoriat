@@ -2,7 +2,7 @@
 
 Die Seite ist eine Programmierübung. Drei Funktionen arbeiten auf einem Array von Verbünden: `indexJüngste` sucht die jüngste Person, `zähleDoppelte` zählt Paare mit dem gleichen Namen, `umkehren` kehrt die Reihenfolge um. Die Seite gehört zu Kapitel 8 des Kurstexts, Abschnitt 8.4, Seiten 221–226. Die Funktionen selbst stehen nicht im Kurstext.
 
-Die Seite hat sieben Reiter: Wo wir stehen, Worum es geht, die Schritte 1 bis 4 und Bezug zum Kurstext als Schritt 5. Sichtbar ist immer nur ein Reiter.
+Die Seite hat sieben Reiter: Wo wir stehen, Worum es geht, die Schritte 1 bis 4 und Bezug zum Kurstext, der nicht als Schritt zählt (Thomas am 2026-12-22). Sichtbar ist immer nur ein Reiter. Seit 2026-12-26 folgt die Seite den Regeln vom 2026-12-22: ein Absatz je Sinneinheit statt eines Zeilenumbruchs nach jedem Satz, Schlüsselwörter fett als roter Faden, und jede Demo stellt in ihrer Überschrift eine Frage. Der Inhalt ist dabei gleich geblieben.
 
 Für alle Schritte gilt:
 
@@ -18,7 +18,7 @@ Für alle Schritte gilt:
 - Die Seite verwendet keine Slices. Der Kurs arbeitet mit Arrays. Ein Element aus einem Array zu entfernen, zeigt die Seite deshalb nicht.
 - Auf der Seite läuft kein Go. Die Demos stellen den Lauf im Browser nach. Ausführen und ändern lässt sich das Programm nur in Schritt 4, „Selbst ausprobieren“, wenn der Editorlotse die Lektion ausliefert.
 - Zu den Aufgaben unter „Zum Weiterdenken“ gibt es auf der Seite keine Lösung. Fragt der Student danach, bekommt er einen Hinweis auf den Weg und nicht das fertige Programm.
-- Die Lektionen, auf die die Seite verweist: „Verbund“ und „Zeiger auf Verbünde“ zu Kapitel 8, „Zeiger“ zu Kapitel 7, „Zuweisungen in Go“ zu Kapitel 5 und die Programmierübung „Selection Sort mit Zeigern“.
+- Die Lektionen, auf die die Seite verweist: „Verbund in Go“ und „Zeiger auf Verbünde“ zu Kapitel 8, „Zeiger in Go“ zu Kapitel 7, „Zuweisungen in Go“ zu Kapitel 5 und die Programmierübung „Selection Sort mit Zeigern“.
 - Welche Aufgaben die Klausur stellt, ist nicht bekannt. Verbindlich sind der Kurstext und Moodle der FernUniversität.
 
 ## Wo wir stehen
@@ -27,7 +27,7 @@ Reiter: stand
 
 ### Aufbau der Darstellung
 
-- Ein Satz sagt, dass die Übung drei Dinge aus den Lektionen „Verbund“ und „Zeiger auf Verbünde“ voraussetzt.
+- Ein Satz sagt, dass die Übung drei Dinge aus den Lektionen „Verbund in Go“ und „Zeiger auf Verbünde“ voraussetzt, beide verlinkt.
 - Ein blauer Kasten „Was du schon kennst“ mit drei Fragen, jede mit aufklappbarer Auflösung:
   - Das Array `kurs` hat den Typ `[3]student`, der Typ `student` hat ein Feld `name`. Der Name des zweiten Studenten ist `kurs[1].name`: Der Index wählt den Verbund aus, der Feldname hinter dem Punkt das Feld. Link auf Schritt 5 der Lektion „Verbund“.
   - `s` ist ein `student` mit dem Namen Anna. `t := s`, `t.name = "Ben"`, `fmt.Println(s.name, t.name)`: Ausgabe `Anna Ben`. Die Zuweisung kopiert alle Felder, `s` und `t` sind zwei getrennte Variablen. Link auf Schritt 4 der Lektion „Verbund“.
@@ -53,8 +53,8 @@ Reiter: worum
 
 - Zu sehen ist eine Karte mit Text und einem Codeblock mit dem Typ `person` und dem Telefonbuch. Eine Demo gibt es hier nicht.
 - Der Text sagt: In Abschnitt 8.4 des Kurstexts stehen die binäre Suche und Bubblesort auf einem Array von Verbünden. Die Übung ergänzt drei einfachere Aufgaben. Die Literale der sechs Einträge stehen ohne Feldnamen da, die Werte gehen der Reihe nach an die Felder.
-- Unter „Womit das Programm auskommt“ stehen Links auf die Lektionen „Verbund“, „Zeiger auf Verbünde“, „Zeiger“ (Schritt 4, Zeiger auf ein Array), „Zuweisungen in Go“ (Schritt 4, Tupel-Zuweisung) und auf die Programmierübung „Selection Sort mit Zeigern“ mit `findMin`.
-- Unter „Die Schritte“ steht, was jeder der fünf Schritte zeigt.
+- Unter „Womit das Programm auskommt“ stehen Links auf die Lektionen „Verbund in Go“, „Zeiger auf Verbünde“, „Zeiger in Go“ (Schritt 4, Zeiger auf ein Array), „Zuweisungen in Go“ (Schritt 4, Tupel-Zuweisung) und auf die Programmierübung „Selection Sort mit Zeigern“ mit `findMin`.
+- Unter „Die Schritte“ steht, was jeder der vier Schritte zeigt. Der Reiter „Bezug zum Kurstext“ zählt nicht als Schritt.
 - Am Ende der Karte, nach „Die Schritte“, ein Block „Warum ein Array von Verbünden?“ mit drei Punkten: ein Eintrag, ein Element, mit dem Index der jüngsten Person kennt das Programm auch Name und Nummer; ganze Einträge bewegen, `umkehren` tauscht ganze Verbünde, Name, Nummer und Alter bleiben zusammen; doppelte Namen erkennen, Meier und Becker stehen je zweimal im Telefonbuch, die binäre Suche im Kurstext setzt voraus, dass kein Name doppelt vorkommt.
 
 ### Handgriffe
@@ -73,7 +73,7 @@ Reiter: juengste
 
 ### Aufbau der Darstellung
 
-- Der Schritt beginnt mit „Ausprobieren: Anweisung für Anweisung“. Eine kurze Einleitung sagt, worauf der Student achten soll: auf die Variable `minIndex`.
+- Der Schritt beginnt mit „Ausprobieren: welchen Index hat minIndex am Ende?“. Eine kurze Einleitung sagt, worauf der Student achten soll: auf die Variable `minIndex`.
 - Über dem Programm steht der Rahmen von `main` mit dem Telefonbuch. Darunter stehen die neun Zeilen von `indexJüngste`, die drei Knöpfe „nächste Anweisung“, „eine Anweisung zurück“ und „von vorn“, der Rahmen von `indexJüngste`, die Ausgabe und ein Kasten mit einem Satz.
 - Die Variable `j` aus `main`, die den Rückgabewert aufnimmt, steht nicht im Rahmen von `main`. Der Rückgabewert 2 steht im Satz des letzten Schritts und in der Ausgabe.
 - Die Funktion merkt sich in `minIndex` den Index der jüngsten Person bisher. Sie beginnt bei 0 und vergleicht `a[i].alter < a[minIndex].alter` für i von 1 bis 5.
@@ -103,7 +103,7 @@ Reiter: doppelt
 
 ### Aufbau der Darstellung
 
-- Der Schritt beginnt mit „Ausprobieren: Eintrag für Eintrag“ und einer kurzen Einleitung.
+- Der Schritt beginnt mit „Ausprobieren: wie viele Paare haben den gleichen Namen?“ und einer kurzen Einleitung.
 - Die Demo zeigt die elf Zeilen von `zähleDoppelte`: eine äußere Schleife über i von 0 bis 4, eine innere Schleife über j von i+1 bis 5, den Vergleich `a[i].name == a[j].name` und `anzahl++`.
 - Ein Schritt der Demo ist ein ganzer Durchlauf der inneren Schleife für ein i. Die Demo hat 7 Schritte. Grün sind der Eintrag am Index i und jeder spätere Eintrag mit dem gleichen Namen.
 - Der Lauf: Bei i = 0 steht am Index 3 der gleiche Name Meier. Bei i = 1 steht am Index 5 der gleiche Name Becker. Bei i = 2, 3 und 4 ist kein Name gleich. Die Funktion liefert 2.
@@ -130,7 +130,7 @@ Reiter: umkehren
 
 ### Aufbau der Darstellung
 
-- Der Schritt beginnt mit „Ausprobieren: Tausch für Tausch“ und einer kurzen Einleitung.
+- Der Schritt beginnt mit „Ausprobieren: wie viele Tausche kehren das Telefonbuch um?“ und einer kurzen Einleitung.
 - Die Demo zeigt die fünf Zeilen von `umkehren`: `for i, j := 0, len(a)-1; i < j; i, j = i+1, j-1` und im Rumpf `a[i], a[j] = a[j], a[i]`.
 - Der Lauf: Tausch der Indizes 0 und 5, dann 1 und 4, dann 2 und 3. Danach ist i gleich 3 und j gleich 2, die Schleife endet. Es sind drei Vertauschungen.
 - Die Demo hat 9 Schritte. Die Ausgabe am Ende ist die Zeile „Umgekehrt: …“ mit Becker 1234 vorn und Meier 4711 hinten.
@@ -155,7 +155,7 @@ Reiter: umkehren
 
 Reiter: ausprobieren
 
-Früher hieß der Schritt „Das ganze Programm“ und hatte den Anker `programm`. Die Adresse mit `#programm` öffnet diesen Reiter. Unten führt „Weiter zu Schritt 5“ zum Bezug zum Kurstext.
+Früher hieß der Schritt „Das ganze Programm“ und hatte den Anker `programm`. Die Adresse mit `#programm` öffnet diesen Reiter. Einen Knopf weiter zum Reiter „Bezug zum Kurstext“ gibt es nicht.
 
 ### Aufbau der Darstellung
 
@@ -182,7 +182,7 @@ Früher hieß der Schritt „Das ganze Programm“ und hatte den Anker `programm
 - 8.4
 - 7.4
 
-## Schritt 5: Bezug zum Kurstext
+## Bezug zum Kurstext
 
 Reiter: kurstext
 

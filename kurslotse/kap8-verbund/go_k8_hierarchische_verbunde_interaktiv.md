@@ -2,7 +2,7 @@
 
 Die Seite ist die neue Lektion 4 zu Kapitel 8. Sie zeigt Verbünde, die einen Verbund als Feld enthalten: Jeder Student bekommt eine Anschrift. Schritt 1 zeigt den Verbund als Feld mit dem Literal im Literal und dem Zugriff `s.wohnt.ort`. Schritt 2 zeigt, dass eine Zuweisung die Anschrift kopiert. Schritt 3 zeigt den Zeiger als Feld, mit dem zwei Studenten auf dieselbe Anschrift zeigen. Schritt 4 stellt die zwei Bauweisen in einer Tabelle nebeneinander. Schritt 5 ist ein Quiz mit fünf Fragen, Schritt 6 hat fünf Programme zum Ausführen. Vor „Worum es geht“ steht der Reiter „Wo wir stehen“ mit drei Fragen zum Vorwissen. Die Seite gehört zu Abschnitt 8.3 des Kurstexts.
 
-Die Seite hat neun Reiter: Wo wir stehen, Worum es geht, die Schritte 1 bis 6 und Bezug zum Kurstext als Schritt 7. Sichtbar ist immer nur ein Reiter.
+Die Seite hat neun Reiter: Wo wir stehen, Worum es geht, die Schritte 1 bis 6 und Bezug zum Kurstext, der nicht als Schritt zählt (Thomas am 2026-12-22). Sichtbar ist immer nur ein Reiter. Seit 2026-12-26 folgt die Seite den Regeln vom 2026-12-22: ein Absatz je Sinneinheit statt eines Zeilenumbruchs nach jedem Satz, Schlüsselwörter fett als roter Faden, und jede Demo stellt in ihrer Überschrift eine Frage. Der Inhalt ist dabei gleich geblieben.
 
 Für alle Schritte gilt:
 
@@ -10,8 +10,8 @@ Für alle Schritte gilt:
 - Die Studenten: Anna, Matrikelnummer 4711, und Ben, 4712. Ihre Anschrift ist zuerst „Feldweg 3“ in „Hagen“, nach dem Umzug „Uferweg 8“ in „Bonn“. Cem hat in Schritt 3 keine Anschrift.
 - „Anschrift“ ist in dieser Lektion der Ort, an dem ein Student wohnt. „Adresse“ ist immer die Stelle im Speicher, an der eine Variable liegt. Der Kurslotse hält die zwei Wörter auseinander.
 - Fachwörter wie im Kurstext: Verbund, Plural „Verbünde“, hierarchischer Verbund, Verbund-Typ, Verbund-Variable, Feld, Verbund-Literal, Zeiger, dereferenzieren, Null-Wert. Die zwei Bauweisen heißen „Verbund als Feld“ und „Zeiger als Feld“.
-- Die Demos zeigen ein Modell: Der Rahmen „Funktion main“ enthält die Variablen. Ein Verbund ist ein Kasten mit einer Zeile je Feld, links der Feldname, rechts der Wert. Ist ein Feld selbst ein Verbund, steht rechts ein Kasten im Kasten. Ist ein Feld ein Zeiger, hat seine Zeile einen orangefarbenen Rand, in ihr steht „Adresse“ oder „nil“, und von ihr geht ein orangefarbener Pfeil zu der Variable, auf die der Zeiger zeigt.
-- Ein grüner Rahmen „Variablen ohne gültigen Namen“ enthält im Modell die Anschrift, die das Literal mit `&` anlegt. Er stammt aus der Lektion „Zeiger als Rückgabe, Lebenszeit und new“. Das Wort „Heap“ verwendet die Lektion nicht.
+- In den Demos enthält der Rahmen „Funktion main“ die Variablen. Ein Verbund hat eine Zeile je Feld, links der Feldname, rechts der Wert. Ist ein Feld selbst ein Verbund, steht rechts wieder ein Verbund mit seinen Feldern. Ist ein Feld ein Zeiger, hat seine Zeile einen orangefarbenen Rand, in ihr steht „Adresse“ oder „nil“, und von ihr geht ein orangefarbener Pfeil zu der Variable, auf die der Zeiger zeigt.
+- Ein grüner Bereich „Variablen ohne gültigen Namen“ enthält die Anschrift, die das Literal mit `&` anlegt. Er stammt aus der Lektion „Zeiger als Rückgabe, Lebenszeit und new“. Das Wort „Heap“ verwendet die Lektion nicht.
 - Adressen als Zahlen zeigt die Lektion nicht, auch keinen Hauptspeicher mit Zellen. Fragt ein Student danach, verweist der Kurslotse auf die Lektion „Speichermodell: Verbund“.
 - In den Demos im Einzelschritt gilt: Gelb markiert ist die Zeile, die das Programm gerade ausführt. Ein grüner Strich links zeigt eine Zeile, die schon gelaufen ist. Grün ist das Feld, das die Zeile geändert hat. Gelb ist, was die Zeile liest oder neu anlegt.
 - Die Demos lassen `package main`, `import "fmt"` und die Deklarationen der zwei Typen weg. Meldungen erscheinen ohne Zeilen- und Spaltennummer, vom Abbruch zur Laufzeit zeigt die Seite nur die erste Zeile.
@@ -55,7 +55,7 @@ Reiter: worum
 - Zwei Bauweisen: Mit `wohnt anschrift` enthält jeder Student seine eigene Anschrift. Mit `wohnt *anschrift` enthält er die Adresse einer Anschrift, und zwei Studenten können auf dieselbe Anschrift zeigen.
 - Ein Hinweis „Anschrift und Adresse“ trennt die zwei Wörter.
 - Vor „Wie die Lektion vorgeht“ ein Block „Warum ein Verbund als Feld?“ mit drei Punkten: den Typ mehrfach verwenden, auch ein Typ für eine Hochschule kann ein Feld vom Typ `anschrift` bekommen; die Anschrift als Ganzes zuweisen, `ben.wohnt = anna.wohnt`, Straße und Ort wechseln gemeinsam; eine Änderung für alle, zeigen zwei Studenten auf dieselbe Anschrift, ändert das Programm die Straße an einer Stelle.
-- „Wie die Lektion vorgeht“ zählt die sieben Schritte auf, Schritt 7 ist der Bezug zum Kurstext.
+- „Wie die Lektion vorgeht“ zählt die sechs Schritte auf. Der Reiter „Bezug zum Kurstext“ zählt nicht als Schritt.
 
 ### Handgriffe
 
@@ -71,9 +71,9 @@ Reiter: feld
 
 ### Aufbau der Darstellung
 
-- Unter „Ausprobieren: Zeile für Zeile“ steht eine Demo im Einzelschritt mit einem Programm aus sieben Zeilen: in Zeile 2 `s := student{name: "Anna", matrikel: 4711, wohnt: anschrift{strasse: "Feldweg 3", ort: "Hagen"}}`, in Zeile 3 `s.wohnt.ort = "Bonn"`, in Zeile 4 `fmt.Println(s.wohnt.ort)`, in Zeile 5 `fmt.Println(s.wohnt)`, in Zeile 6 `fmt.Println(s)`. Die Ausgabe ist `Bonn`, `{Feldweg 3 Bonn}` und `{Anna 4711 {Feldweg 3 Bonn}}`.
+- Unter „Ausprobieren: wie gibt Go einen Verbund in einem Verbund aus?“ steht eine Demo im Einzelschritt mit einem Programm aus sieben Zeilen: in Zeile 2 `s := student{name: "Anna", matrikel: 4711, wohnt: anschrift{strasse: "Feldweg 3", ort: "Hagen"}}`, in Zeile 3 `s.wohnt.ort = "Bonn"`, in Zeile 4 `fmt.Println(s.wohnt.ort)`, in Zeile 5 `fmt.Println(s.wohnt)`, in Zeile 6 `fmt.Println(s)`. Die Ausgabe ist `Bonn`, `{Feldweg 3 Bonn}` und `{Anna 4711 {Feldweg 3 Bonn}}`.
 - Oben steht das Programm mit Zeilennummern, darunter stehen die Knöpfe „Nächster Schritt“, „Einen Schritt zurück“ und „Von vorn“, der Rahmen „Funktion main“, ein Satz zur Zeile und die Ausgabe.
-- Im Rahmen steht der Verbund `s` als Kasten mit drei Zeilen. In der Zeile `wohnt` steht rechts ein kleinerer Kasten mit den Zeilen `strasse` und `ort`.
+- Im Rahmen steht der Verbund `s` mit drei Zeilen. In der Zeile `wohnt` steht rechts ein kleinerer Verbund mit den Zeilen `strasse` und `ort`.
 - „Das Feld ist ein Verbund“: Ein Feld darf jeden Typ haben, auch einen Verbund-Typ. `s` enthält vier Werte: Name, Matrikelnummer, Straße und Ort.
 - „Ein Literal im Literal“: Im Literal von `student` steht für das Feld `wohnt` ein zweites Literal, das mit `anschrift` beginnt. Ein Codeblock zeigt das Literal über mehrere Zeilen. Ohne den Namen `anschrift` meldet Go `missing type in composite literal`. Fehlt das Feld `wohnt` im Literal, bekommt es den Null-Wert, eine Anschrift mit zwei leeren Strings.
 - „Zwei Punkte“: `s.wohnt` ist die Anschrift, `s.wohnt.ort` ihr Feld `ort`. Der Ausdruck wird von links nach rechts gelesen. `student` selbst hat kein Feld `ort`.
@@ -96,11 +96,11 @@ Reiter: kopie
 
 ### Aufbau der Darstellung
 
-- Unter „Ausprobieren: Ben zieht bei Anna ein“ steht eine Demo im Einzelschritt mit einem Programm aus neun Zeilen: in Zeile 2 `anna := student{…}` mit der Anschrift Feldweg 3 in Hagen, in Zeile 3 `ben := student{name: "Ben", matrikel: 4712}`, in Zeile 4 `ben.wohnt = anna.wohnt`, in Zeile 5 `anna.wohnt.strasse = "Uferweg 8"`, in Zeile 6 `anna.wohnt.ort = "Bonn"`, in Zeile 7 `fmt.Println(anna.name, anna.wohnt)`, in Zeile 8 `fmt.Println(ben.name, ben.wohnt)`. Die Ausgabe ist `Anna {Uferweg 8 Bonn}` und `Ben {Feldweg 3 Hagen}`.
+- Unter „Ausprobieren: wo wohnt Ben nach dem Umzug?“ steht eine Demo im Einzelschritt mit einem Programm aus neun Zeilen: in Zeile 2 `anna := student{…}` mit der Anschrift Feldweg 3 in Hagen, in Zeile 3 `ben := student{name: "Ben", matrikel: 4712}`, in Zeile 4 `ben.wohnt = anna.wohnt`, in Zeile 5 `anna.wohnt.strasse = "Uferweg 8"`, in Zeile 6 `anna.wohnt.ort = "Bonn"`, in Zeile 7 `fmt.Println(anna.name, anna.wohnt)`, in Zeile 8 `fmt.Println(ben.name, ben.wohnt)`. Die Ausgabe ist `Anna {Uferweg 8 Bonn}` und `Ben {Feldweg 3 Hagen}`.
 - Die Geschichte dazu: Anna und Ben gründen eine Wohngemeinschaft, Zeile 4 gibt Ben die Anschrift von Anna. Später zieht die Wohngemeinschaft um, und das Programm trägt die neue Anschrift nur bei Anna ein.
-- Im Rahmen stehen die Verbünde `anna` und `ben` untereinander, jeder mit einem eigenen Kasten im Feld `wohnt`. Nach Zeile 3 enthält die Anschrift von `ben` zwei leere Strings. Nach Zeile 4 stehen zwei Anschriften mit den gleichen Werten da.
+- Im Rahmen stehen die Verbünde `anna` und `ben` untereinander, jeder mit einer eigenen Anschrift im Feld `wohnt`. Nach Zeile 3 enthält die Anschrift von `ben` zwei leere Strings. Nach Zeile 4 stehen zwei Anschriften mit den gleichen Werten da.
 - „Die Zuweisung kopiert die Anschrift“: `ben.wohnt = anna.wohnt` weist einen Verbund zu, Go kopiert Straße und Ort.
-- „Jeder hat seine eigene Anschrift“: Die Zeilen 5 und 6 ändern nur die Anschrift in `anna`. Wer die Anschrift als Verbund im Feld speichert, muss sie bei jedem Bewohner einzeln ändern.
+- „Jeder hat seine eigene Anschrift“: Die Zeilen 5 und 6 ändern nur die Anschrift in `anna`. Speicherst du die Anschrift als Verbund im Feld, musst du sie bei jedem Bewohner einzeln ändern.
 - „Auch die Kopie eines Studenten kopiert die Anschrift“: `t := anna` kopiert alle Felder und damit auch die Anschrift. Das Gleiche gilt für einen Parameter vom Typ `student`.
 - „Teste dich“ hat drei Fragen zu Dana und Emil nach `emil.wohnt = dana.wohnt` und `emil.wohnt.strasse = "Am Markt 2"`: die Ausgabe von `fmt.Println(dana.wohnt.strasse, emil.wohnt.strasse, emil.wohnt.ort)` (`Am Markt 1 Am Markt 2 Soest`), wie viele Variablen vom Typ `anschrift` es gibt (zwei), und die Ausgabe nach `x := dana` und `x.wohnt.ort = "Unna"` (`Soest Unna`).
 
@@ -121,8 +121,8 @@ Reiter: zeiger
 ### Aufbau der Darstellung
 
 - Oben steht fest die Deklaration von `student` mit dem Feld `wohnt *anschrift`.
-- Unter „Ausprobieren: eine Anschrift für zwei“ steht eine Demo im Einzelschritt mit einem Programm aus elf Zeilen: in Zeile 2 `wg := &anschrift{strasse: "Feldweg 3", ort: "Hagen"}`, in Zeile 3 `anna := student{name: "Anna", matrikel: 4711, wohnt: wg}`, in Zeile 4 `ben := student{name: "Ben", matrikel: 4712, wohnt: wg}`, in Zeile 5 `anna.wohnt.strasse = "Uferweg 8"`, in Zeile 6 `anna.wohnt.ort = "Bonn"`, in Zeile 7 `fmt.Println(ben.name, *ben.wohnt)`, in Zeile 8 `fmt.Println(anna.wohnt == ben.wohnt)`, in Zeile 9 `var cem student`, in Zeile 10 `fmt.Println(cem.wohnt == nil)`. Die Ausgabe ist `Ben {Uferweg 8 Bonn}`, `true` und `true`.
-- Im Modell stehen links der Rahmen „Funktion main“ mit dem Zeiger `wg` und den Verbünden `anna`, `ben` und `cem` und rechts der grüne Rahmen mit der einen Anschrift, beschriftet „anschrift, ohne Namen, aus Zeile 2“. Von `wg`, vom Feld `wohnt` in `anna` und vom Feld `wohnt` in `ben` führt je ein Pfeil zu ihr. Im Feld `wohnt` von `cem` steht „nil“, von ihm geht kein Pfeil aus.
+- Unter „Ausprobieren: wo wohnt Ben diesmal?“ steht eine Demo im Einzelschritt mit einem Programm aus elf Zeilen: in Zeile 2 `wg := &anschrift{strasse: "Feldweg 3", ort: "Hagen"}`, in Zeile 3 `anna := student{name: "Anna", matrikel: 4711, wohnt: wg}`, in Zeile 4 `ben := student{name: "Ben", matrikel: 4712, wohnt: wg}`, in Zeile 5 `anna.wohnt.strasse = "Uferweg 8"`, in Zeile 6 `anna.wohnt.ort = "Bonn"`, in Zeile 7 `fmt.Println(ben.name, *ben.wohnt)`, in Zeile 8 `fmt.Println(anna.wohnt == ben.wohnt)`, in Zeile 9 `var cem student`, in Zeile 10 `fmt.Println(cem.wohnt == nil)`. Die Ausgabe ist `Ben {Uferweg 8 Bonn}`, `true` und `true`.
+- In der Demo stehen links der Rahmen „Funktion main“ mit dem Zeiger `wg` und den Verbünden `anna`, `ben` und `cem` und rechts der grüne Bereich mit der einen Anschrift, beschriftet „anschrift, ohne Namen, aus Zeile 2“. Von `wg`, vom Feld `wohnt` in `anna` und vom Feld `wohnt` in `ben` führt je ein Pfeil zu ihr. Im Feld `wohnt` von `cem` steht „nil“, von ihm geht kein Pfeil aus.
 - „Eine Anschrift, mehrere Zeiger“: Die Anschrift gibt es nur einmal, `anna.wohnt == ben.wohnt` ergibt `true`.
 - „Der Zugriff bleibt gleich“: Auch mit einem Zeiger im Feld heißt es `anna.wohnt.ort`, Go dereferenziert von selbst. Die lange Schreibweise ist `(*anna.wohnt).ort`. `*ben.wohnt` liest Go als `*(ben.wohnt)`, das ist die Anschrift. Ohne den Stern gibt `fmt.Println` für das Feld `&{Uferweg 8 Bonn}` aus. `fmt.Println(ben)` gibt für das Feld `wohnt` nur die Adresse als Zahl aus.
 - „Eine Änderung wirkt für alle“: Die Zeilen 5 und 6 ändern die eine Anschrift, auch Ben wohnt für das Programm in Bonn. Zieht nur Anna um, braucht sie eine neue Anschrift: `anna.wohnt = &anschrift{strasse: "Uferweg 8", ort: "Bonn"}`.
@@ -215,7 +215,7 @@ Reiter: ausprobieren
 
 - 8.3
 
-## Schritt 7: Bezug zum Kurstext
+## Bezug zum Kurstext
 
 Reiter: kurstext
 
