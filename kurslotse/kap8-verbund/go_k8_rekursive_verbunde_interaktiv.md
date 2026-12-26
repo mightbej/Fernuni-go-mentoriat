@@ -2,16 +2,16 @@
 
 Die Seite ist die neue Lektion zu Abschnitt 8.3.1 des Kurstexts, Seiten 215–216. Sie zeigt, warum ein Verbund sich nicht selbst als Feld enthalten darf, wohl aber einen Zeiger auf den eigenen Typ, wie aus solchen Verbünden eine Kette entsteht und wie eine Schleife der Kette folgt. Sie bereitet die Lektion „Verkettete Listen“ zu Kapitel 9 vor. Schritt 4 ist ein Quiz mit fünf Fragen, Schritt 5 hat vier Programme zum Ausführen. Vor „Worum es geht“ steht der Reiter „Wo wir stehen“ mit drei Fragen zum Vorwissen.
 
-Die Seite hat acht Reiter: Wo wir stehen, Worum es geht, die Schritte 1 bis 5 und Bezug zum Kurstext als Schritt 6. Sichtbar ist immer nur ein Reiter.
+Die Seite hat acht Reiter: Wo wir stehen, Worum es geht, die Schritte 1 bis 5 und Bezug zum Kurstext, der nicht als Schritt zählt (Thomas am 2026-12-22). Sichtbar ist immer nur ein Reiter. Seit 2026-12-26 folgt die Seite den Regeln vom 2026-12-22: ein Absatz je Sinneinheit statt eines Zeilenumbruchs nach jedem Satz, Schlüsselwörter fett als roter Faden, und jede Demo stellt in ihrer Überschrift eine Frage. Der Inhalt ist dabei gleich geblieben.
 
 Für alle Schritte gilt:
 
 - Das begleitende Beispiel ist eine Warteliste für ein Seminar mit dem Typ `platz`: `type platz struct { name string; naechster *platz }`. Auf der Warteliste stehen Anna, Ben und Cem, in dieser Reihenfolge.
 - Die Kette entsteht in allen Demos mit diesen drei Zeilen: `cem := &platz{name: "Cem"}`, `ben := &platz{name: "Ben", naechster: cem}`, `erster := &platz{name: "Anna", naechster: ben}`. `erster` zeigt auf den Platz von Anna.
 - Fachwörter: rekursiver Verbund-Typ, Verbund, Verbund-Typ, Feld, Zeiger-Typ, Verbund-Literal, Null-Wert, `nil`. Die Reihe der Plätze heißt Kette. Im Kurstext heißt ein solcher Typ auch rekursive Datenstruktur.
-- Die Zeichnung der Kette ist ein Modell. In der oberen Reihe steht links der Kasten der Zeiger-Variable `erster`, dahinter stehen die Plätze in der Reihenfolge der Zeiger, am Ende steht `nil` in einem gestrichelten Kasten. Ein Platz ist ein Kasten mit den Zeilen `name` und `naechster`. Für eine Adresse steht ein orangefarbener Punkt, von dem ein Pfeil zu dem Verbund führt, auf den der Zeiger zeigt. In der unteren Reihe stehen die übrigen Zeiger-Variablen von `main`: `ben`, `cem` und in Schritt 3 `p`. Ihre Pfeile führen nach oben zu ihrem Platz.
+- In der Zeichnung der Kette steht in der oberen Reihe links die Zeiger-Variable `erster`, dahinter stehen die Plätze in der Reihenfolge der Zeiger, am Ende steht `nil`, gestrichelt umrandet. Ein Platz ist ein Verbund mit den Zeilen `name` und `naechster`. Für eine Adresse steht ein orangefarbener Punkt, von dem ein Pfeil zu dem Verbund führt, auf den der Zeiger zeigt. In der unteren Reihe stehen die übrigen Zeiger-Variablen von `main`: `ben`, `cem` und in Schritt 3 `p`. Ihre Pfeile führen nach oben zu ihrem Platz.
 - Adressen als Zahlen und einen Hauptspeicher zeigt die Lektion nicht.
-- In den Demos im Einzelschritt gilt: Gelb markiert ist die Zeile, die das Programm gerade ausführt. Ein grüner Strich links zeigt eine Zeile, die schon gelaufen ist. Ein gelber Kasten ist neu angelegt, ein gelbes Feld wird gelesen. Ein grüner Kasten und ein grüner Pfeil zeigen, was die Zeile eben geändert hat.
+- In den Demos im Einzelschritt gilt: Gelb markiert ist die Zeile, die das Programm gerade ausführt. Ein grüner Strich links zeigt eine Zeile, die schon gelaufen ist. Eine gelbe Variable ist neu angelegt, ein gelbes Feld wird gelesen. Eine grüne Variable und ein grüner Pfeil zeigen, was die Zeile eben geändert hat.
 - Die Lektion verwendet ein eigenes Beispiel. Den Typ `mensch` mit den Feldern `vater` und `mutter` und den Stammbaum des Kurstexts nennt nur der Reiter „Bezug zum Kurstext“.
 - Die Typen `element` und `liste` und das Einfügen in eine Kette kommen in dieser Lektion nicht vor. Fragt ein Student danach, verweist der Kurslotse auf die Lektion „Verkettete Listen“. Zwei Zeiger je Verbund behandelt die Lektion „Binäre Suchbäume“.
 - Jeder Schritt 1 bis 3 hat drei Teile: zuerst „Ausprobieren“ mit der Demo und einer kurzen Einleitung, dann die Unterweisung, zuletzt der blaue Kasten „Teste dich“ mit Fragen und aufklappbarer Auflösung. Die Fragen nehmen andere Werte als die Demo.
@@ -49,8 +49,8 @@ Reiter: worum
 - Zu sehen ist eine Karte mit Text und einem festen Codeblock. Eine Demo gibt es hier nicht.
 - Der Text beschreibt die Warteliste für ein Seminar: Sie wächst und schrumpft, während das Programm läuft. Ein Array passt dazu schlecht, denn seine Länge steht schon im Typ fest, `[3]string` fasst nie einen vierten Namen.
 - Der Codeblock zeigt `type platz struct { name string; naechster *platz }`, je Feld eine Zeile. Der Text sagt: Jeder Platz kennt einen Namen und den Platz dahinter. Ein Typ, der in seiner eigenen Deklaration den Typ `*platz` nennt, heißt rekursiver Verbund-Typ.
-- Vor „Wie die Lektion vorgeht“ ein Block „Warum ein rekursiver Verbund-Typ?“ mit zwei Punkten: Einfügen ohne Verschieben, für einen Namen in der Mitte der Warteliste bekommen nur zwei Zeiger einen neuen Wert, die Lektion zu verketteten Listen in Kapitel 9 zeigt es; Beziehungen abbilden, ein Verbund kann auf zwei Verbünde seiner Art zeigen, im Kurstext entsteht so ein Stammbaum mit Vater und Mutter.
-- Unter „Wie die Lektion vorgeht“ nennt eine Liste die sechs Schritte, Schritt 6 ist der Bezug zum Kurstext.
+- Vor „Wie die Lektion vorgeht“ ein Block „Warum ein rekursiver Verbund-Typ?“ mit zwei Punkten: Einfügen ohne Verschieben, für einen Namen in der Mitte der Warteliste bekommen nur zwei Zeiger einen neuen Wert, die Lektion „Verkettete Listen“ in Kapitel 9 zeigt es, mit Link; Beziehungen abbilden, ein Verbund kann auf zwei Verbünde seiner Art zeigen, im Kurstext entsteht so ein Stammbaum mit Vater und Mutter.
+- Unter „Wie die Lektion vorgeht“ nennt eine Liste die fünf Schritte. Der Reiter „Bezug zum Kurstext“ zählt nicht als Schritt.
 
 ### Handgriffe
 
@@ -66,8 +66,8 @@ Reiter: verbot
 
 ### Aufbau der Darstellung
 
-- Unter „Ausprobieren: zwei Deklarationen“ stehen zwei Knöpfe: „naechster platz“ und „naechster *platz“. Darunter erscheinen die vier Zeilen der gewählten Deklaration mit Zeilennummern, Zeile 3 ist gelb markiert, dazu die Meldung des Compilers, ein Bild und ein Satz.
-- „naechster platz“: Go meldet `invalid recursive type: platz refers to itself`. Das Bild zeigt einen Kasten mit den Zeilen `name` und `naechster`. In der Zeile `naechster` steckt wieder ein ganzer Kasten, darin der nächste, vier Kästen tief, danach steht „und so weiter, ohne Ende“.
+- Unter „Ausprobieren: welche der zwei Deklarationen übersetzt Go?“ stehen zwei Knöpfe: „naechster platz“ und „naechster *platz“. Darunter erscheinen die vier Zeilen der gewählten Deklaration mit Zeilennummern, Zeile 3 ist gelb markiert, dazu die Meldung des Compilers, ein Bild und ein Satz.
+- „naechster platz“: Go meldet `invalid recursive type: platz refers to itself`. Das Bild zeigt einen Verbund mit den Zeilen `name` und `naechster`. In der Zeile `naechster` steckt wieder ein ganzer Verbund, darin der nächste, vier Verbünde tief, danach steht „und so weiter, ohne Ende“.
 - „naechster *platz“: Go meldet nichts und übersetzt die Deklaration. Das Bild zeigt zwei Plätze nebeneinander, den von Anna und den von Ben. Vom Feld `naechster` im Platz von Anna führt ein Pfeil zum Platz von Ben, von dessen Feld `naechster` ein Pfeil zu `nil`.
 - „Der Verbund enthielte sich selbst“: Die Felder eines Verbunds liegen im Verbund. Ein Feld vom Typ `platz` wäre ein ganzer Platz im Platz, die Deklaration käme nie an ein Ende, und der Verbund wäre unendlich groß.
 - „Ein Zeiger ist immer gleich groß“: Ein Feld vom Typ `*platz` enthält eine Adresse. Der Platz, auf den es zeigt, liegt an anderer Stelle. Eine Adresse belegt immer gleich viel Speicherplatz. Mit `nil` im Feld `naechster` bekommt die Reihe der Plätze ein Ende.
@@ -90,7 +90,7 @@ Reiter: kette
 
 ### Aufbau der Darstellung
 
-- Unter „Ausprobieren: Zeile für Zeile“ steht eine Demo im Einzelschritt mit einem Programm aus sechs Zeilen: in Zeile 2 `cem := &platz{name: "Cem"}`, in Zeile 3 `ben := &platz{name: "Ben", naechster: cem}`, in Zeile 4 `erster := &platz{name: "Anna", naechster: ben}`, in Zeile 5 `fmt.Println(erster.name, erster.naechster.name)`. Die Ausgabe ist `Anna Ben`. Der Lauf hat sechs Schritte.
+- Unter „Ausprobieren: wohin zeigt der neue Pfeil?“ steht eine Demo im Einzelschritt mit einem Programm aus sechs Zeilen: in Zeile 2 `cem := &platz{name: "Cem"}`, in Zeile 3 `ben := &platz{name: "Ben", naechster: cem}`, in Zeile 4 `erster := &platz{name: "Anna", naechster: ben}`, in Zeile 5 `fmt.Println(erster.name, erster.naechster.name)`. Die Ausgabe ist `Anna Ben`. Der Lauf hat sechs Schritte.
 - Oben steht das Programm mit Zeilennummern, darunter stehen die Knöpfe „Nächster Schritt“, „Einen Schritt zurück“ und „Von vorn“, die Zeichnung der Kette, ein Satz zur Zeile und die Ausgabe.
 - Die Kette wächst von hinten nach vorn. Nach Zeile 2 steht in der oberen Reihe der Platz von Cem mit einem Pfeil zu `nil`, in der unteren Reihe der Zeiger `cem`. Nach Zeile 3 steht der Platz von Ben davor, sein Feld `naechster` zeigt auf den Platz von Cem. Nach Zeile 4 steht die ganze Kette da: `erster`, Anna, Ben, Cem, `nil`. Der neue Platz ist gelb, sein Pfeil grün.
 - „Von hinten nach vorn“: Jeder Platz entsteht mit einem Literal und dem Adressoperator. Das Feld `naechster` bekommt die Adresse des Platzes dahinter, und diese Adresse muss es schon geben. Deshalb entsteht zuerst Cem, dann Ben, dann Anna.
@@ -115,12 +115,12 @@ Reiter: folgen
 
 ### Aufbau der Darstellung
 
-- Unter „Ausprobieren: eine Schleife über die Kette“ steht eine Demo im Einzelschritt mit einem Programm aus neun Zeilen. Die Zeilen 2 bis 4 bauen die Kette aus Schritt 2 auf. Zeile 5 ist `fmt.Println(erster.naechster.naechster.name)`. Zeile 6 ist `for p := erster; p != nil; p = p.naechster {`, Zeile 7 `fmt.Println(p.name)`. Die Ausgabe ist `Cem`, `Anna`, `Ben`, `Cem`. Der Lauf hat 13 Schritte.
-- In der unteren Reihe der Zeichnung steht ab Zeile 6 der Zeiger `p`. Sein Pfeil führt erst zum Platz von Anna, dann zum Platz von Ben, dann zum Platz von Cem. Der Platz, auf den `p` zeigt, hat einen gelben Rand. Zuletzt steht im Kasten von `p` das Wort `nil`.
+- Unter „Ausprobieren: wohin zeigt p als Nächstes?“ steht eine Demo im Einzelschritt mit einem Programm aus neun Zeilen. Die Zeilen 2 bis 4 bauen die Kette aus Schritt 2 auf. Zeile 5 ist `fmt.Println(erster.naechster.naechster.name)`. Zeile 6 ist `for p := erster; p != nil; p = p.naechster {`, Zeile 7 `fmt.Println(p.name)`. Die Ausgabe ist `Cem`, `Anna`, `Ben`, `Cem`. Der Lauf hat 13 Schritte.
+- In der unteren Reihe der Zeichnung steht ab Zeile 6 der Zeiger `p`. Sein Pfeil führt erst zum Platz von Anna, dann zum Platz von Ben, dann zum Platz von Cem. Der Platz, auf den `p` zeigt, hat einen gelben Rand. Zuletzt steht in der Variable `p` das Wort `nil`.
 - Zeile 6 ist viermal an der Reihe. Hinter ihr steht ein Schild, das den Teil der for-Klausel nennt: „p := erster“ beim ersten Mal, danach „p = p.naechster“.
 - „Punkt für Punkt“: `erster.naechster.naechster.name` ist eine Reihe von Feld-Zugriffen. Go folgt bei jedem Punkt hinter einem Zeiger dem Zeiger von selbst, das ist die kurze Schreibweise aus „Zeiger auf Verbünde“.
 - „Die Schleife über die Kette“: `for p := erster; p != nil; p = p.naechster`. Eine Tabelle stellt sie neben die for-Klausel über ein Array: Anfang `i := 0` und `p := erster`, Bedingung `i < len(a)` und `p != nil`, Weiter `i++` und `p = p.naechster`, Zugriff `a[i]` und `p.name`. Das Array kennt seine Länge, die Schleife über die Kette erkennt das Ende an `nil`.
-- „Vor jedem Pfeil prüfen“: Ein Feld-Zugriff über `nil` bricht das Programm ab. Die Schleife prüft `p != nil` vor jedem Schleifendurchlauf. Ein Ausdruck wie `erster.naechster.naechster.name` prüft nichts.
+- „Vor jedem Zugriff prüfen“: Ein Feld-Zugriff über `nil` bricht das Programm ab. Die Schleife prüft `p != nil` vor jedem Schleifendurchlauf. Ein Ausdruck wie `erster.naechster.naechster.name` prüft nichts.
 - „Teste dich“ hat drei Fragen: was die Schleife bei einer leeren Kette ausgibt (nichts, der Rumpf läuft nie), was bei `fmt.Println(erster.naechster.naechster.naechster.name)` geschieht (Go übersetzt, das Programm bricht ab mit `panic: runtime error: invalid memory address or nil pointer dereference`) und wie oft die Schleife bei drei Plätzen die Bedingung prüft (viermal).
 
 ### Handgriffe
@@ -179,7 +179,7 @@ Reiter: ausprobieren
 
 - 8.3.1
 
-## Schritt 6: Bezug zum Kurstext
+## Bezug zum Kurstext
 
 Reiter: kurstext
 

@@ -2,7 +2,7 @@
 
 Die Seite erklärt anonyme Felder: ein Feld, das nur mit seinem Verbund-Typ und ohne Namen deklariert ist, und den verkürzten Zugriff auf die Felder des eingebetteten Verbunds. Sie gehört zu Kapitel 8 des Kurstexts, Abschnitt 8.3.2, Seiten 216–220. Die Lektion ist eine Vertiefung: Für Kapitel 9 braucht der Student sie nicht.
 
-Die Seite hat acht Reiter: Wo wir stehen, Worum es geht, die Schritte 1 bis 5 und Bezug zum Kurstext als Schritt 6. Sichtbar ist immer nur ein Reiter.
+Die Seite hat acht Reiter: Wo wir stehen, Worum es geht, die Schritte 1 bis 5 und Bezug zum Kurstext, der nicht als Schritt zählt (Thomas am 2026-12-22). Sichtbar ist immer nur ein Reiter. Seit 2026-12-26 folgt die Seite den Regeln vom 2026-12-22: ein Absatz je Sinneinheit statt eines Zeilenumbruchs nach jedem Satz, Schlüsselwörter fett als roter Faden, und jede Demo stellt in ihrer Überschrift eine Frage. Der Inhalt ist dabei gleich geblieben.
 
 Für alle Schritte gilt:
 
@@ -55,7 +55,7 @@ Reiter: worum
 - Ein Kasten sagt: Die Lektion ist eine Vertiefung. Für Kapitel 9 braucht man die rekursiven Verbund-Typen aus Abschnitt 8.3.1, die anonymen Felder nicht. Link auf die Lektion „Rekursive Verbund-Typen“.
 - „Worauf die Lektion aufbaut“ verweist auf die Lektionen „Hierarchische Verbünde“ und „Verbund in Go“, Schritt 2. Ein Satz sagt, dass die Lektion die Punktzahlen der früheren Lektionen weglässt, damit die Ausgaben kurz bleiben.
 - Vor „Wie die Lektion vorgeht“ ein Block „Warum ein anonymes Feld?“ mit zwei Punkten: die Ordnung bleibt erhalten, `anschrift` bleibt ein eigener Typ, mit `s.anschrift` erreicht das Programm die ganze Anschrift auf einmal; ein Baustein für mehrere Typen, auch ein Typ für einen Mentor kann `anschrift` einbetten, die Felder `strasse` und `ort` sind nur einmal deklariert.
-- „Wie die Lektion vorgeht“ nennt die sechs Schritte, Schritt 6 ist der Bezug zum Kurstext.
+- „Wie die Lektion vorgeht“ nennt die fünf Schritte. Der Reiter „Bezug zum Kurstext“ zählt nicht als Schritt.
 
 ### Handgriffe
 
@@ -73,7 +73,7 @@ Reiter: varianten
 
 ### Aufbau der Darstellung
 
-- Der Schritt beginnt mit „Ausprobieren: drei Varianten“. Drei Knöpfe wählen eine Variante. Darunter stehen die Deklarationen der Typen und fünf Zeilen mit dem Zugriff, dann ein Kasten mit einem Satz.
+- Der Schritt beginnt mit „Ausprobieren: wie spricht jede Variante den Ort an?“. Drei Knöpfe wählen eine Variante. Darunter stehen die Deklarationen der Typen und fünf Zeilen mit dem Zugriff, dann ein Kasten mit einem Satz.
 - Variante 1, flach: `studentV1` mit den Feldern `name`, `matrikel`, `strasse` und `ort`. Der Zugriff ist kurz, `s1.ort`. Dem Typ ist nicht anzusehen, dass Straße und Ort zusammen eine Anschrift sind.
 - Variante 2, hierarchisch: `studentV2` mit `name`, `matrikel` und `wohnt anschrift`. Der Zugriff lautet `s2.wohnt.strasse` und `s2.wohnt.ort`.
 - Variante 3, eingebettet: `student` mit `name`, `matrikel` und dem anonymen Feld `anschrift`. Der Zugriff lautet `s.strasse` und `s.ort`.
@@ -99,10 +99,10 @@ Reiter: zugriff
 
 ### Aufbau der Darstellung
 
-- Der Schritt beginnt mit „Ausprobieren: Anweisung für Anweisung“. Ein Codeblock zeigt die Typen der Variante 3.
+- Der Schritt beginnt mit „Ausprobieren: auf welchen zwei Wegen erreicht das Programm die Anschrift?“. Ein Codeblock zeigt die Typen der Variante 3.
 - Die Demo zeigt acht Zeilen aus dem Rumpf von `main`: `var s student`, `s.name = "Anna"`, `s.matrikel = 4711`, `s.strasse = "Seeweg 3"`, `s.ort = "Hagen"`, `fmt.Printf("%+v\n", s)`, `s.anschrift.ort = "Köln"`, `fmt.Println(s.ort)`.
-- Darunter stehen die Knöpfe „Nächster Schritt“, „Einen Schritt zurück“ und „Von vorn“, der Rahmen von `main` mit dem Kasten von `s`, die Ausgabe und ein Kasten mit einem Satz.
-- Der Kasten von `s` hat eine Zeile je Feld. Der gestrichelte Kasten darin ist der eingebettete Verbund `anschrift` mit `strasse` und `ort`. Grün ist das Feld, das die Anweisung geändert oder gelesen hat.
+- Darunter stehen die Knöpfe „Nächster Schritt“, „Einen Schritt zurück“ und „Von vorn“, der Rahmen von `main` mit der Variable `s`, die Ausgabe und ein Kasten mit einem Satz.
+- Die Variable `s` hat eine Zeile je Feld. Gestrichelt umrandet ist darin der eingebettete Verbund `anschrift` mit `strasse` und `ort`. Grün ist das Feld, das die Anweisung geändert oder gelesen hat.
 - Die Demo hat 8 Schritte. Zeile 6 gibt `{name:Anna matrikel:4711 anschrift:{strasse:Seeweg 3 ort:Hagen}}` aus, Zeile 8 gibt `Köln` aus.
 - Zeile 4 und 5 nehmen den kurzen Weg, Zeile 7 den langen mit dem impliziten Feldnamen. Beide ändern dasselbe Feld.
 - Unter der Demo: „Der implizite Feldname“ erklärt, warum `%+v` den Namen `anschrift` ausgibt. „Zwei Wege zum selben Feld“ stellt `s.ort = "Köln"` und `s.anschrift.ort = "Köln"` nebeneinander. `fmt.Println(s.anschrift)` gibt am Ende `{Seeweg 3 Köln}` aus.
@@ -129,7 +129,7 @@ Reiter: literale
 
 ### Aufbau der Darstellung
 
-- Der Schritt beginnt mit „Ausprobieren: fünf Literale“. Fünf Knöpfe wählen ein Literal. Darunter steht, was `fmt.Printf("%+v\n", s)` danach ausgibt, oder die Meldung des Compilers, dann ein Kasten mit einem Satz. Die Meldungen stehen ohne Zeilen- und Spaltennummer da.
+- Der Schritt beginnt mit „Ausprobieren: welche Literale übersetzt Go?“. Fünf Knöpfe wählen ein Literal. Darunter steht, was `fmt.Printf("%+v\n", s)` danach ausgibt, oder die Meldung des Compilers, dann ein Kasten mit einem Satz. Die Meldungen stehen ohne Zeilen- und Spaltennummer da.
 - Literal 1: `s = student{"Anna", 4711, anschrift{"Seeweg 3", "Hagen"}}`. Ausgabe `{name:Anna matrikel:4711 anschrift:{strasse:Seeweg 3 ort:Hagen}}`.
 - Literal 2: `s = student{name: "Anna", matrikel: 4711, anschrift: anschrift{strasse: "Seeweg 3", ort: "Hagen"}}`. Die gleiche Ausgabe.
 - Literal 3: `s = student{name: "Ben", anschrift: anschrift{ort: "Köln"}}`. Ausgabe `{name:Ben matrikel:0 anschrift:{strasse: ort:Köln}}`.
@@ -198,7 +198,7 @@ Reiter: ausprobieren
 
 - 8.3.2
 
-## Schritt 6: Bezug zum Kurstext
+## Bezug zum Kurstext
 
 Reiter: kurstext
 
