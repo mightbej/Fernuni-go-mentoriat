@@ -2,15 +2,15 @@
 
 Die Seite ist die neue Lektion 3 zu Kapitel 8. Sie zeigt, wie ein Zeiger auf einen Verbund zeigt: den Feld-Zugriff über einen Zeiger in der langen und in der kurzen Schreibweise, den Verbund als Parameter einmal als Kopie und einmal als Zeiger, die Adresse eines Verbund-Literals und den Verbund-Zeiger als Rückgabe. Schritt 5 zeigt drei Fallstricke, Schritt 6 ist ein Quiz mit fünf Fragen, Schritt 7 hat fünf Programme zum Ausführen. Vor „Worum es geht“ steht der Reiter „Wo wir stehen“ mit drei Fragen zum Vorwissen. Die Seite gehört zu den Abschnitten 8.2.4, 8.2.6 und 8.2.7 des Kurstexts. Sie nimmt auch den Stoff der früheren Lektion „Verbünde und Funktionen: Zeiger oder Kopie“ auf.
 
-Die Seite hat zehn Reiter: Wo wir stehen, Worum es geht, die Schritte 1 bis 7 und Bezug zum Kurstext als Schritt 8. Sichtbar ist immer nur ein Reiter.
+Die Seite hat zehn Reiter: Wo wir stehen, Worum es geht, die Schritte 1 bis 7 und Bezug zum Kurstext, der nicht als Schritt zählt (Thomas am 2026-12-22). Sichtbar ist immer nur ein Reiter. Seit 2026-12-26 folgt die Seite den Regeln vom 2026-12-22: ein Absatz je Sinneinheit statt eines Zeilenumbruchs nach jedem Satz, Schlüsselwörter fett als roter Faden, und jede Demo stellt in ihrer Überschrift eine Frage. Der Inhalt ist dabei gleich geblieben.
 
 Für alle Schritte gilt:
 
 - Das begleitende Beispiel ist der Typ `student` mit den Feldern `name string`, `matrikel int` und `punkte [6]int`, wie in der Lektion „Verbund in Go“. Die drei Studenten: Anna, Matrikelnummer 4711, Punktzahlen 18, 25, 9, 30, 22, 14. Ben, 4712, Punktzahlen 20, 17, 28, 12, 26, 19. Cem, 4713, Punktzahlen 11, 30, 24, 27, 8, 21.
 - Die Funktionen der Lektion sind eigene Beispiele: `befoerdere` erhöht die Matrikelnummer um 1, `neuerStudent(name string, matrikel int) *student` liefert die Adresse eines neuen Verbunds zurück, `bonus(p *student, aufgabe int)` gibt in einer Aufgabe zwei Punkte dazu. Die Namen haben keinen Umlaut.
 - Fachwörter wie im Kurstext: Verbund, Plural „Verbünde“, Verbund-Typ, Verbund-Variable, Feld, Verbund-Literal, Zeiger-Typ, Adressoperator, dereferenzieren, Rückgabe-Typ, call-by-value, Seiteneffekt, Null-Wert, anonyme Variable. Eine Funktion „liefert zurück“.
-- Die Demos zeigen ein Modell: Jede Funktion, die gerade läuft, hat einen Rahmen mit ihren Variablen. Ein Verbund ist ein Kasten mit einer Zeile je Feld, links der Feldname, rechts der Wert. Das Feld `punkte` ist eine Reihe von sechs kleinen Kästen mit dem Index darüber. Der Kasten eines Zeigers hat einen orangefarbenen Rand, in ihm steht „Adresse“, und von ihm geht ein orangefarbener Pfeil zu dem Verbund, auf den er zeigt.
-- Ein grüner Rahmen „Variablen ohne gültigen Namen“ enthält im Modell die Verbünde, die keinen Namen haben. Er stammt aus der Lektion „Zeiger als Rückgabe, Lebenszeit und new“. Das Wort „Heap“ verwendet die Lektion nicht.
+- Für jeden laufenden Aufruf zeichnet die Demo einen Rahmen mit seinen Variablen. Ein Verbund hat eine Zeile je Feld, links der Feldname, rechts der Wert. Das Feld `punkte` ist eine Reihe von sechs Elementen mit dem Index darüber. Ein Zeiger hat einen orangefarbenen Rand, in ihm steht „Adresse“, und von ihm geht ein orangefarbener Pfeil zu dem Verbund, auf den er zeigt.
+- Ein grüner Bereich „Variablen ohne gültigen Namen“ enthält die Verbünde, die keinen Namen haben. Er stammt aus der Lektion „Zeiger als Rückgabe, Lebenszeit und new“. Das Wort „Heap“ verwendet die Lektion nicht.
 - Adressen als Zahlen zeigt die Lektion nicht, auch keinen Hauptspeicher mit Zellen. Fragt ein Student danach, verweist der Kurslotse auf die Lektionen „Speichermodell: Zeiger“ und „Speichermodell: Verbund“.
 - In den Demos im Einzelschritt gilt: Gelb markiert ist die Zeile, die das Programm gerade ausführt. Ein grüner Strich links zeigt eine Zeile, die schon gelaufen ist. Ein blauer Strich zeigt die Zeile, in der `main` auf das Ende eines Aufrufs wartet. Grün ist das Feld oder das Element, das die Zeile geändert hat. Gelb ist, was die Zeile liest oder neu anlegt. Ein gestrichelter Rahmen gehört zu einer Funktion, die eben zu Ende gegangen ist.
 - Die Demos lassen `package main`, `import "fmt"` und die Deklaration des Typs `student` weg. Meldungen erscheinen ohne Zeilen- und Spaltennummer, vom Abbruch zur Laufzeit zeigt die Seite nur die erste Zeile.
@@ -54,7 +54,7 @@ Reiter: worum
 - Der Text: Übergibt `main` einen Studenten an eine Funktion, kopiert Go alle acht Werte in den Parameter. Die Funktion arbeitet mit ihrer Kopie, der Student von `main` bleibt unverändert. Vor dem gleichen Problem stand `kulanz` beim Array der Punktzahlen, und die Lösung ist die gleiche: Die Funktion bekommt die Adresse.
 - Zu jedem Typ gibt es einen Zeiger-Typ, also auch `*student`. Neu ist, wie man über einen solchen Zeiger ein Feld erreicht und wie ein Verbund ohne Namen entsteht.
 - Vor „Wie die Lektion vorgeht“ ein Block „Warum ein Zeiger auf einen Verbund?“ mit zwei Punkten: Kopieren sparen, auch eine Funktion, die nur liest, bekommt oft einen Zeiger, kopiert wird dann eine Adresse statt aller acht Werte; Verbünde zur Laufzeit anlegen, `neuerStudent` aus Schritt 4 legt bei jedem Aufruf einen neuen Verbund an, in Kapitel 9 entstehen so die Elemente einer verketteten Liste.
-- „Wie die Lektion vorgeht“ zählt die acht Schritte auf, Schritt 8 ist der Bezug zum Kurstext.
+- „Wie die Lektion vorgeht“ zählt die sieben Schritte auf. Der Reiter „Bezug zum Kurstext“ zählt nicht als Schritt.
 
 ### Handgriffe
 
@@ -71,9 +71,9 @@ Reiter: zugriff
 
 ### Aufbau der Darstellung
 
-- Unter „Ausprobieren: Zeile für Zeile“ steht eine Demo im Einzelschritt mit einem Programm aus acht Zeilen: in Zeile 2 `s := student{name: "Anna", matrikel: 4711, punkte: [6]int{18, 25, 9, 30, 22, 14}}`, in Zeile 3 `p := &s`, in Zeile 4 `(*p).matrikel = 4720`, in Zeile 5 `p.name = "Anna Maier"`, in Zeile 6 `p.punkte[2] = 10`, in Zeile 7 `fmt.Println(s.name, s.matrikel, s.punkte[2])`. Die Ausgabe ist `Anna Maier 4720 10`.
+- Unter „Ausprobieren: was gibt Zeile 7 aus, wenn die Zeilen 4 bis 6 nur p benutzen?“ steht eine Demo im Einzelschritt mit einem Programm aus acht Zeilen: in Zeile 2 `s := student{name: "Anna", matrikel: 4711, punkte: [6]int{18, 25, 9, 30, 22, 14}}`, in Zeile 3 `p := &s`, in Zeile 4 `(*p).matrikel = 4720`, in Zeile 5 `p.name = "Anna Maier"`, in Zeile 6 `p.punkte[2] = 10`, in Zeile 7 `fmt.Println(s.name, s.matrikel, s.punkte[2])`. Die Ausgabe ist `Anna Maier 4720 10`.
 - Oben steht das Programm mit Zeilennummern, darunter stehen die Knöpfe „Nächster Schritt“, „Einen Schritt zurück“ und „Von vorn“, der Rahmen „Funktion main“, ein Satz zur Zeile und die Ausgabe.
-- Im Rahmen stehen der Verbund `s` als Kasten mit drei Zeilen und darunter der Zeiger `p`. Von `p` führt ein Pfeil zu `s`. Die Zeilen 4 bis 6 ändern Felder von `s`, ohne `s` zu nennen. Das geänderte Feld ist grün.
+- Im Rahmen stehen der Verbund `s` mit drei Zeilen und darunter der Zeiger `p`. Von `p` führt ein Pfeil zu `s`. Die Zeilen 4 bis 6 ändern Felder von `s`, ohne `s` zu nennen. Das geänderte Feld ist grün.
 - „Ein Zeiger auf einen Verbund“: `&s` liefert die Adresse von `s`, `p` hat den Zeiger-Typ `*student`, man sagt: `p` zeigt auf `s`. Den Verbund gibt es weiterhin nur einmal.
 - „Die lange Schreibweise“: `*p` steht für den Verbund, auf den `p` zeigt. `(*p).matrikel` geht zuerst vom Zeiger zum Verbund, danach zum Feld. Die Klammern sind nötig, denn der Punkt bindet stärker als der Stern. Ohne Klammern liest Go `*p.matrikel` als `*(p.matrikel)`.
 - „Die kurze Schreibweise“: Statt `(*p).name` darf `p.name` stehen. Go dereferenziert den Zeiger beim Zugriff auf ein Feld von selbst. Beide Schreibweisen bedeuten das Gleiche, üblich ist die kurze. Das Muster ist das gleiche wie bei `pa[i]`.
@@ -95,9 +95,9 @@ Reiter: parameter
 
 ### Aufbau der Darstellung
 
-- Unter „Ausprobieren: Kopie oder Zeiger“ steht eine Demo im Einzelschritt mit zwei Programmen zur Wahl, „befoerdere mit Kopie“ und „befoerdere mit Zeiger“. Die Funktion `befoerdere` soll die Matrikelnummer eines Studenten um 1 erhöhen.
-- „befoerdere mit Kopie“ hat zehn Zeilen: `func befoerdere(s student)` mit `s.matrikel++` und `fmt.Println("in befoerdere:", s.matrikel)`, in `main` die Variable `anna` mit der Matrikelnummer 4711, in Zeile 8 `befoerdere(anna)`, in Zeile 9 `fmt.Println("in main:", anna.matrikel)`. Die Ausgabe ist `in befoerdere: 4712` und `in main: 4711`. Im Modell stehen während des Aufrufs zwei Rahmen, und der Verbund steht zweimal da: `anna` in `main` und die Kopie `s` in `befoerdere`.
-- „befoerdere mit Zeiger“ hat neun Zeilen: `func befoerdere(p *student)` mit `p.matrikel++`, in Zeile 7 `befoerdere(&anna)`, in Zeile 8 `fmt.Println("in main:", anna.matrikel)`. Die Ausgabe ist `in main: 4712`. Im Modell steht im Rahmen von `befoerdere` nur der Zeiger `p`, und ein Pfeil führt zu `anna` im Rahmen von `main`.
+- Unter „Ausprobieren: welche Matrikelnummer gibt main am Ende aus?“ steht eine Demo im Einzelschritt mit zwei Programmen zur Wahl, „befoerdere mit Kopie“ und „befoerdere mit Zeiger“. Die Funktion `befoerdere` soll die Matrikelnummer eines Studenten um 1 erhöhen.
+- „befoerdere mit Kopie“ hat zehn Zeilen: `func befoerdere(s student)` mit `s.matrikel++` und `fmt.Println("in befoerdere:", s.matrikel)`, in `main` die Variable `anna` mit der Matrikelnummer 4711, in Zeile 8 `befoerdere(anna)`, in Zeile 9 `fmt.Println("in main:", anna.matrikel)`. Die Ausgabe ist `in befoerdere: 4712` und `in main: 4711`. Während des Aufrufs stehen in der Demo zwei Rahmen, und den Verbund gibt es zweimal: `anna` in `main` und die Kopie `s` in `befoerdere`.
+- „befoerdere mit Zeiger“ hat neun Zeilen: `func befoerdere(p *student)` mit `p.matrikel++`, in Zeile 7 `befoerdere(&anna)`, in Zeile 8 `fmt.Println("in main:", anna.matrikel)`. Die Ausgabe ist `in main: 4712`. Im Rahmen von `befoerdere` steht nur der Zeiger `p`, und ein Pfeil führt zu `anna` im Rahmen von `main`.
 - „Der Parameter ist eine Kopie“: In Go gilt call-by-value. Go kopiert den Namen, die Matrikelnummer und die sechs Punktzahlen in den Parameter. Die Funktion ändert die Kopie, `anna` bleibt unverändert.
 - „Der Parameter ist ein Zeiger“: Das Argument ist `&anna`. Auch die Adresse wird kopiert, aber sie ist ein einziger Wert. `p.matrikel++` erhöht das Feld von `anna`. Das ist ein Seiteneffekt, und hier ist er gewollt. Genauso hat `kulanz` mit dem Parameter `pa *[6]int` das Array von `main` geändert.
 - „Wann du was nimmst“: Soll die Funktion den Verbund ändern, braucht sie einen Zeiger. Liest sie nur und ist der Verbund groß, nimmt man oft auch einen Zeiger. Darf sie den Verbund auf keinen Fall ändern, nimmt man die Kopie.
@@ -120,8 +120,8 @@ Reiter: literal
 
 ### Aufbau der Darstellung
 
-- Unter „Ausprobieren: zwei Literale mit &“ steht eine Demo im Einzelschritt mit einem Programm aus neun Zeilen: in Zeile 2 `p := &student{name: "Anna", matrikel: 4711}`, in Zeile 3 `q := &student{name: "Anna", matrikel: 4711}`, in Zeile 4 `fmt.Println(p == q)`, in Zeile 5 `fmt.Println(*p == *q)`, in Zeile 6 `q.matrikel = 4712`, in Zeile 7 `fmt.Println(p.matrikel, q.matrikel)`, in Zeile 8 `fmt.Println(*p == *q)`. Die Ausgabe ist `false`, `true`, `4711 4712`, `false`.
-- Im Modell stehen links der Rahmen „Funktion main“ mit den Zeigern `p` und `q` und rechts der grüne Rahmen „Variablen ohne gültigen Namen“ mit zwei Verbünden, beschriftet „student, ohne Namen, aus Zeile 2“ und „aus Zeile 3“. Von jedem Zeiger führt ein Pfeil zu seinem Verbund.
+- Unter „Ausprobieren: was ergeben die zwei Vergleiche?“ steht eine Demo im Einzelschritt mit einem Programm aus neun Zeilen: in Zeile 2 `p := &student{name: "Anna", matrikel: 4711}`, in Zeile 3 `q := &student{name: "Anna", matrikel: 4711}`, in Zeile 4 `fmt.Println(p == q)`, in Zeile 5 `fmt.Println(*p == *q)`, in Zeile 6 `q.matrikel = 4712`, in Zeile 7 `fmt.Println(p.matrikel, q.matrikel)`, in Zeile 8 `fmt.Println(*p == *q)`. Die Ausgabe ist `false`, `true`, `4711 4712`, `false`.
+- In der Demo stehen links der Rahmen „Funktion main“ mit den Zeigern `p` und `q` und rechts der grüne Bereich „Variablen ohne gültigen Namen“ mit zwei Verbünden, beschriftet „student, ohne Namen, aus Zeile 2“ und „aus Zeile 3“. Von jedem Zeiger führt ein Pfeil zu seinem Verbund.
 - „Ein Verbund ohne Namen“: `&student{…}` legt eine neue Verbund-Variable mit den Werten des Literals an und liefert ihre Adresse zurück. Die Variable hat keinen Namen, das Programm erreicht sie nur über den Zeiger.
 - „Die Kurzschreibweise für new“: Das Literal mit `&` steht für `p := new(student)` mit den Zuweisungen `p.name = "Anna"` und `p.matrikel = 4711`. Vor einem Literal wie `4711` ist der Adressoperator nicht erlaubt, Go meldet `invalid operation: cannot take address of 4711 (untyped int constant)`.
 - „Zeiger vergleichen, Verbünde vergleichen“: `p == q` vergleicht die zwei Adressen, `*p == *q` vergleicht die zwei Verbünde Feld für Feld. Zwei Zeiger sind genau dann gleich, wenn sie auf dieselbe Variable zeigen oder beide `nil` sind.
@@ -143,8 +143,8 @@ Reiter: rueckgabe
 
 ### Aufbau der Darstellung
 
-- Unter „Ausprobieren: zwei Aufrufe“ steht eine Demo im Einzelschritt mit einem Programm aus elf Zeilen: `func neuerStudent(name string, matrikel int) *student` mit der einen Zeile `return &student{name: name, matrikel: matrikel}`, in `main` in Zeile 6 `a := neuerStudent("Anna", 4711)`, in Zeile 7 `b := neuerStudent("Ben", 4712)`, in Zeile 8 `a.punkte[0] = 18`, in Zeile 9 `fmt.Println(a.name, a.punkte[0])`, in Zeile 10 `fmt.Println(b.name, b.punkte[0])`. Die Ausgabe ist `Anna 18` und `Ben 0`.
-- Im Modell stehen der Rahmen „Funktion main“ mit den Zeigern `a` und `b`, der grüne Rahmen mit den zwei Verbünden „student, ohne Namen, 1. Aufruf“ und „2. Aufruf“ und während eines Aufrufs rechts der Rahmen „Funktion neuerStudent“ mit den Parametern `name` und `matrikel`. Ein gestrichelter Kasten „Rückgabe“ zeigt „die Adresse des neuen Verbunds“.
+- Unter „Ausprobieren: wie viele Verbünde entstehen?“ steht eine Demo im Einzelschritt mit einem Programm aus elf Zeilen: `func neuerStudent(name string, matrikel int) *student` mit der einen Zeile `return &student{name: name, matrikel: matrikel}`, in `main` in Zeile 6 `a := neuerStudent("Anna", 4711)`, in Zeile 7 `b := neuerStudent("Ben", 4712)`, in Zeile 8 `a.punkte[0] = 18`, in Zeile 9 `fmt.Println(a.name, a.punkte[0])`, in Zeile 10 `fmt.Println(b.name, b.punkte[0])`. Die Ausgabe ist `Anna 18` und `Ben 0`.
+- In der Demo stehen der Rahmen „Funktion main“ mit den Zeigern `a` und `b`, der grüne Bereich mit den zwei Verbünden „student, ohne Namen, 1. Aufruf“ und „2. Aufruf“ und während eines Aufrufs rechts der Rahmen „Funktion neuerStudent“ mit den Parametern `name` und `matrikel`. Eine gestrichelte Anzeige „Rückgabe“ zeigt „die Adresse des neuen Verbunds“.
 - „Der Rückgabe-Typ *student“: Die Funktion legt einen Verbund ohne Namen an und liefert seine Adresse zurück. Der Verbund bleibt nach dem Ende der Funktion bestehen, denn `main` erreicht ihn über den Zeiger.
 - „Jeder Aufruf legt einen neuen Verbund an“: `a` und `b` zeigen auf zwei verschiedene Verbünde. `a.punkte[0] = 18` ändert nur den ersten. Die Punktzahlen haben sonst den Null-Wert.
 - „Wozu das dient“: Ein Array hat eine feste Länge. Mit einer Funktion wie `neuerStudent` legt ein Programm so viele Verbünde an, wie es zur Laufzeit braucht. In Kapitel 9 entstehen so die Elemente einer verketteten Liste.
@@ -166,7 +166,7 @@ Reiter: fallstricke
 
 ### Aufbau der Darstellung
 
-- Unter „Ausprobieren: was Go dazu sagt“ stehen drei Knöpfe. Jeder zeigt ein Programm mit einer gelb markierten Zeile, darunter die Meldung, den Abbruch oder die Ausgabe und einen Satz.
+- Unter „Ausprobieren: übersetzt Go das Programm, und was geschieht dann?“ stehen drei Knöpfe. Jeder zeigt ein Programm mit einer gelb markierten Zeile, darunter die Meldung, den Abbruch oder die Ausgabe und einen Satz.
 - Die drei Programme:
   1. „Feld-Zugriff über nil“: `var p *student` und `fmt.Println(p.name)`. Go übersetzt das Programm. Zur Laufzeit bricht es ab: `panic: runtime error: invalid memory address or nil pointer dereference`.
   2. „& vergessen“: `befoerdere(p *student)` und der Aufruf `befoerdere(anna)`. Go meldet `cannot use anna (variable of struct type student) as *student value in argument to befoerdere`. Richtig ist `befoerdere(&anna)`.
@@ -232,7 +232,7 @@ Reiter: ausprobieren
 
 - 8.2.7
 
-## Schritt 8: Bezug zum Kurstext
+## Bezug zum Kurstext
 
 Reiter: kurstext
 

@@ -2,7 +2,7 @@
 
 Die Seite zeigt im Modell, wie ein Verbund im Hauptspeicher liegt und wie der Rechner die Zellen eines Felds findet. Schritt 1 zeigt den Bauplan des Typs `eintrag` mit dem Abstand jedes Felds vom Anfang. Schritt 2 zeigt die Rechnung Adresse des Verbunds + Abstand des Felds. Schritt 3 führt ein Programm mit zwei Verbünden in Teilschritten aus. Schritt 4 ist ein Quiz mit fünf Fragen, Schritt 5 bietet vier kleine Programme zum Ausführen. Vor „Worum es geht“ steht der Reiter „Wo wir stehen“ mit drei Fragen zum Vorwissen. Die Seite gehört zu Kapitel 8 und zu den Abschnitten 8.2 und 8.2.3 des Kurstexts. Sie ist die vierte von vier HTML-Seiten mit dem gleichen Modell.
 
-Die Seite hat acht Reiter: Wo wir stehen, Worum es geht, die Schritte 1 bis 5 und Bezug zum Kurstext als Schritt 6. Sichtbar ist immer nur ein Reiter. Die Reiterfolge ist die aller neuen Lektionen.
+Die Seite hat acht Reiter: Wo wir stehen, Worum es geht, die Schritte 1 bis 5 und Bezug zum Kurstext, der nicht als Schritt zählt (Thomas am 2026-12-22). Sichtbar ist immer nur ein Reiter. Seit 2026-12-26 folgt die Seite den Regeln vom 2026-12-22: ein Absatz je Sinneinheit statt eines Zeilenumbruchs nach jedem Satz, Schlüsselwörter fett als roter Faden, und jede Demo stellt in ihrer Überschrift eine Frage. Der Inhalt ist dabei gleich geblieben. Die Reiterfolge ist die aller neuen Lektionen.
 
 Für alle Schritte gilt:
 
@@ -16,7 +16,7 @@ Für alle Schritte gilt:
 - In der Namenstabelle im Modell hat ein Verbund eine einzige Zeile, wie ein Array. Die Felder haben keine eigenen Zeilen.
 - Der Unterschied zum Array: Dort sind alle Elemente gleich groß, der Rechner rechnet Index · Zellen je Element, oft erst beim Lauf, weil der Index eine Variable sein darf. Beim Verbund steht der Abstand fertig im Bauplan, weil der Name eines Felds fest im Programm steht.
 - Ein echter Compiler darf zwischen zwei Feldern Zellen frei lassen, damit jedes Feld an einer Adresse liegt, auf die der Prozessor schnell zugreifen kann. Beim Typ `eintrag` bleibt keine Zelle frei, weil die Felder von groß nach klein geordnet sind. Das Modell kennt keine freien Zellen. Das Programm „Andere Reihenfolge“ in Schritt 5 zeigt einen Typ, bei dem Go Zellen frei lässt. Die Wörter „Padding“ und „Alignment“ stehen nicht auf der Seite.
-- Die Darstellung in Schritt 3 ist die der Lektion „Speichermodell: Zeiger“: Ein Rahmen umschließt alle Zellen, die der letzte Teilschritt gelesen oder beschrieben hat. Am Rahmen hängt ein Schild: „gelesen“ auf blauem Grund oder „beschrieben“ auf magentafarbenem Grund. Über dem Hauptspeicher steht dazu eine Legende. Je Klick geschieht höchstens eines: Der Rechner liest eine Variable, oder er beschreibt eine.
+- Die Darstellung in Schritt 3 ist die der Lektion „Speichermodell: Zeiger“: Eine Markierung umschließt alle Zellen, die der letzte Teilschritt gelesen oder beschrieben hat. An der Markierung hängt ein Schild: „gelesen“ auf blauem Grund oder „beschrieben“ auf magentafarbenem Grund. Über dem Hauptspeicher steht dazu eine Legende. Je Klick geschieht höchstens eines: Der Rechner liest eine Variable, oder er beschreibt eine.
 - In den Schritten 1 und 2 umschließt eine gestrichelte schwarze Linie die Zellen des gewählten Felds. An ihr hängt ein Schild mit dem Ausdruck, zum Beispiel `s.note`.
 - Die Variable `s` ist grün, `t` gelb. Die Felder einer Variable sind abwechselnd hell und dunkel getönt, damit ihre Grenzen zu sehen sind.
 - Das Modell vereinfacht. Die Adressen sind erfunden. Ein Wert aus mehreren Zellen steht im Modell so, dass die vorderen Bits in der Zelle mit der kleineren Adresse stehen. Ein echter Rechner mit Intel- oder AMD-Prozessor legt die Zellen in umgekehrter Reihenfolge ab. Das steht nicht auf der Seite und nicht im Kurstext.
@@ -61,9 +61,9 @@ Reiter: worum
 - Ein Absatz sagt, warum die Rechnung mit dem Index nicht gelingt: Die Felder sind verschieden groß, und ein Feld hat keinen Index, sondern einen Namen.
 - Unter „Das Modell“ steht das Modell mit Zellen, Adressen und der Namenstabelle im Modell, danach, dass es die Tabelle und die kleinen Adressen so nicht gibt. Neu ist der Bauplan eines Verbund-Typs, auch er gehört zum Modell.
 - Unter „Der Typ dieser Lektion“ steht die Deklaration von `eintrag` als Code und der Grund für den eigenen Typ: Das Feld `punkte` von `student` allein belegt 48 Zellen.
-- Unter „Was die Darstellung zeigt“ steht: Teilschritte, Rahmen, Schilder „gelesen“ und „beschrieben“, mit Verweis auf die Lektion „Speichermodell: Zeiger“.
+- Unter „Was die Darstellung zeigt“ steht: Teilschritte, Markierung, Schilder „gelesen“ und „beschrieben“, mit Verweis auf die Lektion „Speichermodell: Zeiger“.
 - Vor „Wie die Lektion vorgeht“ ein Block „Warum das Speichermodell eines Verbunds?“ mit zwei Punkten: Kopien vorhersagen, `t = s` kopiert alle Zellen, eine Änderung an `t` lässt `s` unverändert; den Aufwand einschätzen, jede Zuweisung und jede Übergabe an eine Funktion kopiert alle Zellen, `student` belegt im Modell mehr als 48 Zellen, ein Zeiger nur eine Adresse.
-- Unter „Wie die Lektion vorgeht“ nennt eine Liste die sechs Schritte, Schritt 6 ist der Bezug zum Kurstext.
+- Unter „Wie die Lektion vorgeht“ nennt eine Liste die fünf Schritte. Der Reiter „Bezug zum Kurstext“ zählt nicht als Schritt.
 
 ### Handgriffe
 
@@ -80,7 +80,7 @@ Reiter: bauplan
 
 ### Aufbau der Darstellung
 
-- Oben steht „Ausprobieren: ein Feld wählen“ mit einer kurzen Einleitung.
+- Oben steht „Ausprobieren: wo beginnt jedes Feld?“ mit einer kurzen Einleitung.
 - Darunter eine Reihe mit vier Knöpfen: `matrikel`, `semester`, `note`, `versuch`. Der gewählte Knopf ist grün. Zu Beginn ist `note` gewählt.
 - Links der „Hauptspeicher, Zellen 100 bis 107“: acht grüne Zellen der Variable `s`, alle mit dem Bitmuster 00000000. Die Felder sind abwechselnd hell und dunkel getönt. Eine gestrichelte Linie mit dem Schild `s.` und dem Feldnamen umschließt die Zellen des gewählten Felds: `matrikel` 100 bis 103, `semester` 104 und 105, `note` 106, `versuch` 107.
 - Rechts der „Bauplan des Typs eintrag im Modell“ als Tabelle mit den Spalten Feld, Typ des Felds, Abstand vom Anfang in Zellen, Zellen des Felds. Die Zeile des gewählten Felds ist gelb hervorgehoben.
@@ -108,7 +108,7 @@ Reiter: adresse
 
 ### Aufbau der Darstellung
 
-- Oben steht „Ausprobieren: Variable und Feld wählen“ mit einer kurzen Einleitung. Der Student soll die Rechnung lesen und voraussagen, welche Zellen die gestrichelte Linie umschließt.
+- Oben steht „Ausprobieren: an welcher Adresse beginnt das Feld?“ mit einer kurzen Einleitung. Der Student soll die Rechnung lesen und voraussagen, welche Zellen die gestrichelte Linie umschließt.
 - Darunter zwei Reihen mit Knöpfen: „Variable“ mit `s` und `t`, „Feld“ mit den vier Feldern. Zu Beginn sind `s` und `semester` gewählt.
 - Links der „Hauptspeicher, Zellen 100 bis 115“: `s` in den Zellen 100 bis 107 grün, `t` in den Zellen 108 bis 115 gelb, alle mit dem Bitmuster 00000000. Eine gestrichelte Linie mit dem Schild, zum Beispiel `t.note`, umschließt die Zellen des gewählten Felds.
 - Rechts die „Namenstabelle im Modell“ mit zwei Zeilen: `s`, `eintrag`, 100, 8 und `t`, `eintrag`, 108, 8. Die Zeile der gewählten Variable ist gelb hervorgehoben.
@@ -135,7 +135,7 @@ Reiter: programm
 
 ### Aufbau der Darstellung
 
-- Oben steht „Ausprobieren: Teilschritt für Teilschritt“ mit einer kurzen Einleitung. Der Student soll vor jedem Klick voraussagen, welche Zellen den Rahmen tragen und welches Schild daran hängt.
+- Oben steht „Ausprobieren: welche Zellen liest und beschreibt das Programm?“ mit einer kurzen Einleitung. Der Student soll vor jedem Klick voraussagen, welche Zellen die Markierung umschließt und welches Schild daran hängt.
 - Darunter das Programm mit neun nummerierten Zeilen. Zeile 1 ist die Deklaration des Typs über sechs Textzeilen und steht vor `main`, die Zeilen 2 bis 9 stehen im Rumpf von `main`:
   1. `type eintrag struct { matrikel int32; semester int16; note int8; versuch int8 }`
   2. `var s eintrag`
@@ -148,22 +148,22 @@ Reiter: programm
   9. `fmt.Println(s, t)`
 - Die zuletzt ausgeführte Zeile ist hell hinterlegt.
 - Das Programm hat 11 Teilschritte. Die Zeilen 7 und 9 haben je zwei, alle anderen einen:
-  - Zeile 1: kein Rahmen, die Zeile reserviert keine Zelle und legt nur den Bauplan fest.
-  - Zeile 2: Rahmen „beschrieben“ um die Zellen 100 bis 107, die Namenstabelle bekommt die Zeile für `s`.
-  - Zeile 3: Rahmen „beschrieben“ um die Zellen 100 bis 103.
-  - Zeile 4: Rahmen „beschrieben“ um die Zellen 104 und 105.
-  - Zeile 5: Rahmen „beschrieben“ um die Zelle 106.
-  - Zeile 6: Rahmen „beschrieben“ um die Zellen 108 bis 115, die Namenstabelle bekommt die Zeile für `t`.
-  - Zeile 7, Teilschritt 1: Rahmen „gelesen“ um die Zellen 100 bis 107. Teilschritt 2: Rahmen „beschrieben“ um die Zellen 108 bis 115.
-  - Zeile 8: Rahmen „beschrieben“ um die Zelle 114.
-  - Zeile 9, Teilschritt 1: Rahmen „gelesen“ um die Zellen 100 bis 107. Teilschritt 2: Rahmen „gelesen“ um die Zellen 108 bis 115, dazu die Ausgabe `{1234567 3 2 0} {1234567 3 1 0}`.
+  - Zeile 1: keine Markierung, die Zeile reserviert keine Zelle und legt nur den Bauplan fest.
+  - Zeile 2: Markierung „beschrieben“ um die Zellen 100 bis 107, die Namenstabelle bekommt die Zeile für `s`.
+  - Zeile 3: Markierung „beschrieben“ um die Zellen 100 bis 103.
+  - Zeile 4: Markierung „beschrieben“ um die Zellen 104 und 105.
+  - Zeile 5: Markierung „beschrieben“ um die Zelle 106.
+  - Zeile 6: Markierung „beschrieben“ um die Zellen 108 bis 115, die Namenstabelle bekommt die Zeile für `t`.
+  - Zeile 7, Teilschritt 1: Markierung „gelesen“ um die Zellen 100 bis 107. Teilschritt 2: Markierung „beschrieben“ um die Zellen 108 bis 115.
+  - Zeile 8: Markierung „beschrieben“ um die Zelle 114.
+  - Zeile 9, Teilschritt 1: Markierung „gelesen“ um die Zellen 100 bis 107. Teilschritt 2: Markierung „gelesen“ um die Zellen 108 bis 115, dazu die Ausgabe `{1234567 3 2 0} {1234567 3 1 0}`.
 - Links der „Hauptspeicher, Zellen 100 bis 115“ mit der Legende für die zwei Schilder. Jede Zelle zeigt ihre Adresse und ihr Bitmuster. Freie Zellen sind weiß, die Zellen von `s` grün, die von `t` gelb.
 - Unter dem Hauptspeicher zeigt ein Feld eine Zelle groß, mit der Wertigkeit über jedem Bit. Es sagt, zu welchem Feld die Zelle gehört, zum Beispiel „die 2. von 2 Zellen von s.semester mit dem Typ int16“, und liest die Zellen des Felds als Zahl.
 - Rechts die „Namenstabelle im Modell“ mit den Spalten Name, Typ, Adresse, Zellen.
 - Darunter der Kasten „Was der Rechner in dieser Zeile tut“: oben Zeile und Teilschritt, darunter die Teilschritte der Zeile als Liste, frühere Teilschritte grau. Bei einer Zuweisung an ein Feld nennt er Adresse des Verbunds, Abstand des Felds, die Rechnung und die beschriebenen Zellen.
 - Darunter die Unterweisung: „Eine Zuweisung an ein Feld beschreibt nur das Feld“, „Go füllt jedes Feld mit Nullen“ (das Feld `versuch` behält seinen Null-Wert 0), „Die Zuweisung t = s kopiert alle Zellen“ (Zelle für Zelle, ohne die Felder zu unterscheiden), „Zwei Variablen, zwei Bereiche“.
 - Im Kasten „Teste dich“ stehen drei Fragen:
-  - Rahmen bei `t.matrikel = 7654321` nach Zeile 8: Zellen 108 bis 111, Schild „beschrieben“, denn `t` beginnt an der Adresse 108.
+  - Markierung bei `t.matrikel = 7654321` nach Zeile 8: Zellen 108 bis 111, Schild „beschrieben“, denn `t` beginnt an der Adresse 108.
   - Welche Zellen beschreibt `t.semester = 5`: 112 und 113.
   - Ein Programm mit `e.semester = 5`, `e.versuch = 2`, `f := e`, `f.semester++`: Ausgabe `{0 5 0 2} {0 6 0 2}`.
 
@@ -229,7 +229,7 @@ Reiter: ausprobieren
 
 - 8.2
 
-## Schritt 6: Bezug zum Kurstext
+## Bezug zum Kurstext
 
 Reiter: kurstext
 

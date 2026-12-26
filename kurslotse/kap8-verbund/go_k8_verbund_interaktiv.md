@@ -2,7 +2,7 @@
 
 Die Seite ist die neue Lektion 1 zu Kapitel 8. Sie führt den Verbund von Grund auf ein: wozu er dient, wie ein Verbund-Typ deklariert und ein Verbund-Literal geschrieben wird, wie ein Programm auf ein Feld zugreift, was Zuweisung und Vergleich mit einem ganzen Verbund tun und wie ein Array von Verbünden durchlaufen wird. Schritt 6 zeigt vier Fallstricke, Schritt 7 ist ein Quiz mit fünf Fragen, Schritt 8 hat vier Programme zum Ausführen. Vor „Worum es geht“ steht der Reiter „Wo wir stehen“ mit drei Fragen zum Vorwissen. Die Seite gehört zu den Abschnitten 8.1, 8.2, 8.2.1, 8.2.2, 8.2.3 und 8.2.5 des Kurstexts.
 
-Die Seite hat elf Reiter: Wo wir stehen, Worum es geht, die Schritte 1 bis 8 und Bezug zum Kurstext als Schritt 9. Sichtbar ist immer nur ein Reiter.
+Die Seite hat elf Reiter: Wo wir stehen, Worum es geht, die Schritte 1 bis 8 und Bezug zum Kurstext, der nicht als Schritt zählt (Thomas am 2026-12-22). Sichtbar ist immer nur ein Reiter. Seit 2026-12-26 folgt die Seite den Regeln vom 2026-12-22: ein Absatz je Sinneinheit statt eines Zeilenumbruchs nach jedem Satz, Schlüsselwörter fett als roter Faden, und jede Demo stellt in ihrer Überschrift eine Frage. Der Inhalt ist dabei gleich geblieben.
 
 Für alle Schritte gilt:
 
@@ -10,7 +10,7 @@ Für alle Schritte gilt:
 - Die drei Studenten stammen aus der Lektion „Zweidimensionale Arrays“: Anna, Matrikelnummer 4711, Punktzahlen 18, 25, 9, 30, 22, 14, Summe 118. Ben, 4712, Punktzahlen 20, 17, 28, 12, 26, 19, Summe 122. Cem, 4713, Punktzahlen 11, 30, 24, 27, 8, 21, Summe 121.
 - Die Funktion `summe(a [6]int) int` stammt aus der Lektion „Funktionen in Go“ und addiert die sechs Punktzahlen.
 - Fachwörter wie im Kurstext: Verbund, Plural „Verbünde“, Verbund-Typ, Verbund-Variable, Feld, Feldname, Feld-Variable, Verbund-Literal, Punkt-Notation, Verbund-Array, Null-Wert. In Go heißt der Verbund `struct`.
-- In den Demos ist ein Verbund ein Kasten mit einer Zeile je Feld: links der Feldname, rechts der Wert. Das Feld `punkte` ist eine Reihe kleiner Kästen, über jedem steht sein Index. Die Variablen stehen in einem Rahmen „Funktion main“. Den Hauptspeicher und Adressen zeigt diese Lektion nicht, das tut die Lektion „Speichermodell: Verbund“.
+- In den Demos hat ein Verbund eine Zeile je Feld: links der Feldname, rechts der Wert. Das Feld `punkte` ist eine Reihe von Elementen, über jedem steht sein Index. Die Variablen stehen in einem Rahmen „Funktion main“. Den Hauptspeicher und Adressen zeigt diese Lektion nicht, das tut die Lektion „Speichermodell: Verbund“.
 - In den Demos im Einzelschritt gilt: Gelb markiert ist die Zeile, die das Programm gerade ausführt. Ein grüner Strich links zeigt eine Zeile, die schon gelaufen ist. Grün ist das Feld oder das Element, das die Zeile geändert hat. Gelb ist, was die Zeile liest oder neu anlegt.
 - Die Zuweisung eines Verbunds kopiert alle Felder, auch das Array im Feld `punkte`. Das Gleiche gilt für die Übergabe an eine Funktion und für die Variable `v` in `for _, v := range kurs`.
 - Zeiger auf Verbünde kommen in dieser Lektion nicht vor. Fragt ein Student, wie eine Funktion einen Verbund von `main` ändert, verweist der Kurslotse auf die Lektion „Zeiger auf Verbünde“.
@@ -55,7 +55,7 @@ Reiter: worum
 - Der Text führt die Begriffe Verbund und Feld ein: Ein Verbund fasst Werte verschiedener Typen unter einem Namen zusammen, jedes Feld hat einen Namen und einen Typ.
 - Der zweite Codeblock zeigt die Deklaration `type student struct { name string; matrikel int; punkte [6]int }`, je Feld eine Zeile.
 - Vor „Wie die Lektion vorgeht“ ein Block „Warum ein Verbund?“ mit drei Punkten: Tauschen in einem Zug, mit einem Verbund genügt eine Tupel-Zuweisung statt getrennter Tausche in zwei Arrays; Suchen in einer Schleife, die im gleichen Element die Matrikelnummer von Ben liest, statt mehrere Arrays mit dem gleichen Index zu lesen; ein Parameter statt vieler, die Parameterliste bleibt gleich, wenn ein Feld dazukommt.
-- Unter „Wie die Lektion vorgeht“ nennt eine Liste die neun Schritte, Schritt 9 ist der Bezug zum Kurstext. Ein Satz davor sagt, dass in Schritt 1 bis 6 zuerst ausprobiert wird, danach erklärt der Text, was zu sehen war, und „Teste dich“ fragt es ab.
+- Unter „Wie die Lektion vorgeht“ nennt eine Liste die acht Schritte. Der Reiter „Bezug zum Kurstext“ zählt nicht als Schritt. Ein Satz davor sagt, dass in Schritt 1 bis 6 zuerst ausprobiert wird, danach erklärt der Text, was zu sehen war, und „Teste dich“ fragt es ab.
 
 ### Handgriffe
 
@@ -71,12 +71,12 @@ Reiter: wozu
 
 ### Aufbau der Darstellung
 
-- Unter „Ausprobieren: zwei Studenten tauschen“ steht eine Demo im Einzelschritt mit zwei Programmen zur Wahl, „Zwei Arrays“ und „Ein Array von Verbünden“. Beide sollen die Studenten nach dem Namen ordnen und tauschen dazu die ersten zwei Plätze, Cem und Anna.
+- Unter „Ausprobieren: zu wem gehören die Punktzahlen nach dem Tausch?“ steht eine Demo im Einzelschritt mit zwei Programmen zur Wahl, „Zwei Arrays“ und „Ein Array von Verbünden“. Beide sollen die Studenten nach dem Namen ordnen und tauschen dazu die ersten zwei Plätze, Cem und Anna.
 - Oben steht das Programm mit Zeilennummern, darunter stehen die Knöpfe „Nächster Schritt“, „Einen Schritt zurück“ und „Von vorn“, der Rahmen „Funktion main“ mit den Variablen, ein Satz zur Zeile und die Ausgabe.
 - „Zwei Arrays“ hat zehn Zeilen: `namen := [3]string{"Cem", "Anna", "Ben"}`, `punkte := [3][6]int{…}` mit den Punktzahlen in der Reihenfolge Cem, Anna, Ben, in Zeile 8 `namen[0], namen[1] = namen[1], namen[0]`, in Zeile 9 `fmt.Println(namen[0], punkte[0])`. Die Ausgabe ist `Anna [11 30 24 27 8 21]`. Das sind die Punktzahlen von Cem.
 - „Ein Array von Verbünden“ hat fünfzehn Zeilen: die Deklaration von `student`, `kurs := [3]student{…}` mit Cem, Anna und Ben, in Zeile 13 `kurs[0], kurs[1] = kurs[1], kurs[0]`, in Zeile 14 `fmt.Println(kurs[0].name, kurs[0].punkte)`. Die Ausgabe ist `Anna [18 25 9 30 22 14]`.
-- Im Rahmen steht das Array `kurs` als drei Kästen nebeneinander, über jedem sein Index. Jeder Kasten ist ein Verbund mit den Zeilen `name`, `matrikel` und `punkte`.
-- Die Unterweisung hat zwei Teile. „Zwei Arrays: Nur der Index hält die Daten zusammen“: Zeile 8 tauscht nur die Namen, Go meldet nichts, und wer die Namen tauscht, muss an derselben Stelle auch die Punktzahlen tauschen. „Ein Verbund: Alles wechselt mit“: Zeile 13 tauscht zwei Verbünde als Ganzes.
+- Im Rahmen steht das Array `kurs` mit drei Elementen nebeneinander, über jedem sein Index. Jedes Element ist ein Verbund mit den Zeilen `name`, `matrikel` und `punkte`.
+- Die Unterweisung hat zwei Teile. „Zwei Arrays: Nur der Index hält die Daten zusammen“: Zeile 8 tauscht nur die Namen, Go meldet nichts, und tauschst du die Namen, musst du an derselben Stelle auch die Punktzahlen tauschen. „Ein Verbund: Alles wechselt mit“: Zeile 13 tauscht zwei Verbünde als Ganzes.
 - „Teste dich“ hat drei Fragen: welche Punktzahlen „Zwei Arrays“ für Anna ausgibt (`[11 30 24 27 8 21]`, die von Cem), welche Zeile hinter Zeile 8 fehlt (`punkte[0], punkte[1] = punkte[1], punkte[0]`), und wie viele Tupel-Zuweisungen ein Tausch bei drei Arrays braucht (drei, mit einem Array von Verbünden eine).
 
 ### Handgriffe
@@ -96,7 +96,7 @@ Reiter: literal
 ### Aufbau der Darstellung
 
 - Oben steht fest die Deklaration des Typs `student`.
-- Unter „Ausprobieren: fünf Deklarationen“ stehen fünf Knöpfe. Jeder zeigt eine Deklaration der Variable `s`, danach die Zeilen `fmt.Println(s)` und `fmt.Printf("%+v\n", s)`. Darunter stehen der Kasten der Variable `s` mit ihren drei Feldern, die zwei Ausgaben und ein Satz.
+- Unter „Ausprobieren: welchen Wert bekommt jedes Feld?“ stehen fünf Knöpfe. Jeder zeigt eine Deklaration der Variable `s`, danach die Zeilen `fmt.Println(s)` und `fmt.Printf("%+v\n", s)`. Darunter stehen die Variable `s` mit ihren drei Feldern, die zwei Ausgaben und ein Satz.
 - Die fünf Deklarationen und ihre Ausgaben:
   1. `var s student`: `{ 0 [0 0 0 0 0 0]}` und `{name: matrikel:0 punkte:[0 0 0 0 0 0]}`.
   2. Das Literal mit allen Feldern über mehrere Zeilen, `name: "Anna"`, `matrikel: 4711`, `punkte: [6]int{18, 25, 9, 30, 22, 14}`: `{Anna 4711 [18 25 9 30 22 14]}` und `{name:Anna matrikel:4711 punkte:[18 25 9 30 22 14]}`.
@@ -126,10 +126,10 @@ Reiter: felder
 
 ### Aufbau der Darstellung
 
-- Unter „Ausprobieren: Zeile für Zeile“ steht eine Demo im Einzelschritt: links das Programm, rechts Knöpfe, Rahmen, Satz und Ausgabe.
+- Unter „Ausprobieren: welches Feld ändert sich in jeder Zeile?“ steht eine Demo im Einzelschritt: links das Programm, rechts Knöpfe, Rahmen, Satz und Ausgabe.
 - Das Programm hat neun Zeilen: `var s student`, `s.name = "Anna"`, `s.matrikel = 4711`, `s.punkte = [6]int{18, 25, 9, 30, 22, 14}`, `s.punkte[2] = 10`, `fmt.Println(s.name, s.punkte[2])`, `fmt.Println(summe(s.punkte))`. Die Deklarationen von `student` und `summe` lässt die Demo weg.
 - Die Ausgabe ist `Anna 10` und `119`. Die Summe ist 119 und nicht 118, weil Zeile 6 die dritte Punktzahl von 9 auf 10 gesetzt hat.
-- Im Kasten von `s` ist grün, welches Feld oder Element die Zeile geändert hat. Beim Aufruf von `summe` zeigt ein gestrichelter Kasten „Rückgabe“ den Wert 119.
+- In der Variable `s` ist grün, welches Feld oder Element die Zeile geändert hat. Beim Aufruf von `summe` zeigt eine gestrichelte Anzeige „Rückgabe“ den Wert 119.
 - „Die Punkt-Notation“: erst der Name der Verbund-Variable, dann ein Punkt, dann der Feldname. `s.name` verhält sich wie eine Variable vom Typ des Felds und heißt im Kurstext Feld-Variable.
 - „Ein Feld mit einem Array“: `s.punkte` ist ein Array vom Typ `[6]int`, `s.punkte[2]` sein Element mit dem Index 2. `summe(s.punkte)` übergibt das Feld wie jedes andere Array.
 - „Index oder Name“: Ein Element eines Arrays spricht das Programm mit dem Index an, ein Feld eines Verbunds mit dem Namen.
@@ -150,10 +150,10 @@ Reiter: ganzes
 
 ### Aufbau der Darstellung
 
-- Unter „Ausprobieren: Zeile für Zeile“ steht eine Demo im Einzelschritt: links das Programm, rechts Knöpfe, Rahmen, Satz und Ausgabe.
+- Unter „Ausprobieren: was ändert sich in t und was in s?“ steht eine Demo im Einzelschritt: links das Programm, rechts Knöpfe, Rahmen, Satz und Ausgabe.
 - Das Programm hat dreizehn Zeilen: `s := student{…}` mit Anna, 4711 und ihren Punktzahlen über mehrere Zeilen, in Zeile 7 `t := s`, in Zeile 8 `fmt.Println(s == t)`, in Zeile 9 `t.name = "Ben"`, in Zeile 10 `t.punkte[0] = 0`, in Zeile 11 `fmt.Println(s == t)`, in Zeile 12 `fmt.Println(s.name, s.punkte[0])`.
 - Die Ausgabe ist `true`, `false` und `Anna 18`.
-- Im Rahmen stehen zwei Kästen untereinander, `s` und `t`. Nach Zeile 7 ist `t` gelb, weil die Variable neu entstanden ist. Nach Zeile 9 und 10 ist in `t` das geänderte Feld oder Element grün, `s` bleibt unverändert. Hinter den Zeilen 8 und 11 steht ein Schild mit dem Ergebnis des Vergleichs.
+- Im Rahmen stehen zwei Variablen untereinander, `s` und `t`. Nach Zeile 7 ist `t` gelb, weil die Variable neu entstanden ist. Nach Zeile 9 und 10 ist in `t` das geänderte Feld oder Element grün, `s` bleibt unverändert. Hinter den Zeilen 8 und 11 steht ein Schild mit dem Ergebnis des Vergleichs.
 - „Die Zuweisung kopiert alle Felder“: `t := s` kopiert den Namen, die Matrikelnummer und alle sechs Punktzahlen. Danach sind `s` und `t` zwei getrennte Variablen. Das Gleiche gilt für die Übergabe an eine Funktion, mit Link auf die Lektion „Zeiger auf Verbünde“.
 - „Der Vergleich“: `s == t` vergleicht Feld für Feld. Für Verbünde gibt es nur `==` und `!=`, `<` und `>` sind nicht erlaubt.
 - „Deshalb genügt ein Tausch“: Rückblick auf Schritt 1.
@@ -175,10 +175,10 @@ Reiter: array
 
 ### Aufbau der Darstellung
 
-- Unter „Ausprobieren: Zeile für Zeile“ steht eine Demo im Einzelschritt mit zwei Programmen zur Wahl, „Name und Summe“ und „v oder kurs[i]“. Beide beginnen mit `kurs := [3]student{…}` mit Anna, Ben und Cem in den Zeilen 2 bis 6. Die Deklarationen von `student` und `summe` lässt die Demo weg.
+- Unter „Ausprobieren: welche Schleife ändert das Array?“ steht eine Demo im Einzelschritt mit zwei Programmen zur Wahl, „Name und Summe“ und „v oder kurs[i]“. Beide beginnen mit `kurs := [3]student{…}` mit Anna, Ben und Cem in den Zeilen 2 bis 6. Die Deklarationen von `student` und `summe` lässt die Demo weg.
 - „Name und Summe“ hat fünfzehn Zeilen: `beste := 0`, die Schleife `for i := range kurs` mit `fmt.Println(kurs[i].name, summe(kurs[i].punkte))` und `if summe(kurs[i].punkte) > summe(kurs[beste].punkte) { beste = i }`, am Ende `fmt.Println("Beste Summe:", kurs[beste].name)`. Die Ausgabe ist `Anna 118`, `Ben 122`, `Cem 121` und `Beste Summe: Ben`.
 - „v oder kurs[i]“ hat fünfzehn Zeilen: in Zeile 7 bis 9 die Schleife `for _, v := range kurs { v.matrikel = 0 }`, in Zeile 10 `fmt.Println(kurs[0].matrikel)`, in Zeile 11 bis 13 die Schleife `for i := range kurs { kurs[i].matrikel = 0 }`, in Zeile 14 noch einmal `fmt.Println(kurs[0].matrikel)`. Die Ausgabe ist `4711` und `0`.
-- Im Rahmen steht das Array `kurs` als drei Kästen nebeneinander. Gelb markiert ist der Student, bei dem die Schleife gerade steht. Im zweiten Programm steht darunter die Variable `v` als eigener Kasten, eine Kopie des Elements.
+- Im Rahmen steht das Array `kurs` mit drei Elementen nebeneinander. Gelb markiert ist der Student, bei dem die Schleife gerade steht. Im zweiten Programm steht darunter die Variable `v`, eine Kopie des Elements.
 - „Das Array von Verbünden“: `[3]student` ist ein Array-Typ mit der Länge 3 und dem Element-Typ `student`. Im Kurstext heißt ein solches Array Verbund-Array. Der Typname darf vor den inneren Literalen fehlen.
 - „Der Zugriff“: `kurs[1]` ist ein `student`, `kurs[1].name` ein `string`, `kurs[1].punkte` ein `[6]int`, `kurs[1].punkte[2]` ein `int`.
 - „v ist wieder eine Kopie“: `v.matrikel = 0` ändert nur die Kopie, `kurs[i].matrikel = 0` ändert das Array. Link auf die Fallstricke der Lektion „Arrays in Go“.
@@ -201,7 +201,7 @@ Reiter: fallstricke
 
 ### Aufbau der Darstellung
 
-- Unter „Ausprobieren: was Go dazu sagt“ stehen vier Knöpfe mit je einem Programm. Darunter stehen die Zeilen des Programms, die Meldung des Compilers und ein Satz. Gelb markiert ist die Zeile, auf die es ankommt.
+- Unter „Ausprobieren: übersetzt Go das Programm?“ stehen vier Knöpfe mit je einem Programm. Darunter stehen die Zeilen des Programms, die Meldung des Compilers und ein Satz. Gelb markiert ist die Zeile, auf die es ankommt.
 - Die vier Programme und ihre Meldungen:
   1. „Zu wenige Werte“: `s := student{"Anna", 4711}` ergibt `too few values in struct literal of type student`.
   2. „Feld gibt es nicht“: `s := student{name: "Anna", alter: 20}` ergibt `unknown field alter in struct literal of type student`.
@@ -268,7 +268,7 @@ Reiter: ausprobieren
 - 8.1
 - 8.2.3
 
-## Schritt 9: Bezug zum Kurstext
+## Bezug zum Kurstext
 
 Reiter: kurstext
 
